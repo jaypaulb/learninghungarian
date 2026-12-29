@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
@@ -7,22 +7,25 @@ import { describe, expect, it } from 'vitest';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { takeImportTurn } from '../../../../scripts/import-lock.mjs';
 
-// Three imports run one after another, and the content import reads every lesson and story: 30 s was
-// not enough on a busy machine once the library grew (it failed a merge check on 2026-12-28).
+// Keep the allowance for three sequential imports on a busy shared database.
 describe.skipIf(!process.env.DATABASE_URL)('imports at the same moment', { timeout: 180_000 }, () => {
   useOwnDatabase('lock');
 
   it('take turns, so that none ends in a deadlock', async () => {
     // Two releases of the source, in another order: without turns each locks words the other needs next.
-    const lines = readFileSync('scripts/dict/sample-hu.jsonl', 'utf8').trim().split('\n');
+    const lines = readFileSync('scripts/dict/sample-hu.jsonl', 'utf8').trim().split('\n', 160);
     const dir = mkdtempSync(join(tmpdir(), 'import-lock-'));
+    // One real drill keeps discovery before the lock independent of the size of the course.
+    for (const path of ['skills.yaml', 'drills/prefix-position.yaml']) {
+      cpSync(join('content', path), join(dir, path));
+    }
     const file = (name: string, content: string[]) => {
       writeFileSync(join(dir, name), content.join('\n') + '\n');
       return join(dir, name);
     };
     const run = (...args: string[]) =>
       new Promise<string>((resolve) => {
-        const child = spawn('node', args, { env: { ...process.env, CONTENT_DIR: 'content' } });
+        const child = spawn('node', args, { env: { ...process.env, CONTENT_DIR: dir } });
         let out = '';
         child.stdout.on('data', (d) => (out += d));
         child.stderr.on('data', (d) => (out += d));

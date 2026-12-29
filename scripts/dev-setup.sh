@@ -85,7 +85,9 @@ Stop it, then run this again."
   fi
   # Loopback only, because the password is public. Extra connections, because every worktree shares it.
   docker run -d --name pg-dev -e POSTGRES_USER=hungarian -e POSTGRES_PASSWORD=hungarian \
-    -e POSTGRES_DB=hungarian -p 127.0.0.1:5433:5432 postgres:16 -c max_connections=400 >/dev/null ||
+    -e POSTGRES_DB=hungarian -p 127.0.0.1:5433:5432 postgres:16 -c max_connections=400 \
+    -c max_wal_size=8GB -c checkpoint_timeout=30min -c synchronous_commit=off \
+    -c max_parallel_workers_per_gather=0 -c max_parallel_maintenance_workers=0 >/dev/null ||
     pg_exists || die "could not create pg-dev. Docker's message is above."
 fi
 if [ "$(docker container inspect -f '{{.State.Running}}' pg-dev)" != true ]; then
@@ -104,6 +106,19 @@ for _ in $(seq 60); do
   sleep 1
 done
 [ "$ready" = 1 ] || die "pg-dev did not accept connections within 60 seconds. Look at: docker logs --tail 50 pg-dev"
+
+# Concurrent dictionary imports need room between checkpoints. This test data is rebuildable.
+# Parallel dictionary queries can exhaust Docker's default 64 MB of shared memory.
+settings="$(pg_psql "SELECT current_setting('max_wal_size'), current_setting('checkpoint_timeout'), current_setting('synchronous_commit'),
+  current_setting('max_parallel_workers_per_gather'), current_setting('max_parallel_maintenance_workers')")"
+if [ "$settings" != '8GB|30min|off|0|0' ]; then
+  pg_psql "ALTER SYSTEM SET max_wal_size = '8GB'"
+  pg_psql "ALTER SYSTEM SET checkpoint_timeout = '30min'"
+  pg_psql "ALTER SYSTEM SET synchronous_commit = off"
+  pg_psql "ALTER SYSTEM SET max_parallel_workers_per_gather = 0"
+  pg_psql "ALTER SYSTEM SET max_parallel_maintenance_workers = 0"
+  [ "$(pg_psql 'SELECT pg_reload_conf()')" = t ] || die "could not reload pg-dev settings"
+fi
 
 if [ "$reset" = 1 ]; then
   echo "Dropping $LH_DB"

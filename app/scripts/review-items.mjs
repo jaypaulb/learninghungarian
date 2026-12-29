@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { relative } from 'node:path';
 import { audioId, audioUrlFor, PAIR_VOICES } from './audio-lib.mjs';
+import { usualItem } from './dict/review-usual.mjs';
 import { hasVoice } from './audio-manifest.mjs';
 
 const LEVEL = /(?:^|\/)([ABC][12])\//;
@@ -31,6 +32,11 @@ const withFiles = (/** @type {any} */ docs) =>
  * @param {{ contentDir: string, manifest: import('./audio-manifest.mjs').Manifest }} options
  */
 export function reviewRows(type, docs, { contentDir, manifest }) {
+  if (type.reviewKind === 'usual') {
+    /** @type {import('./dict/usual.mjs').Usual[]} */
+    const choices = docs.usual;
+    return choices.filter((row) => row.source === 'frequency').map(usualItem);
+  }
   if (type.review === false) return [];
   const byFile = Map.groupBy(withFiles(docs), (d) => d.file);
   const rows = new Map();
@@ -109,5 +115,6 @@ export async function syncReviewItems(client, found, options) {
     [JSON.stringify(rows)]
   );
   const clips = rows.filter((r) => r.kind === 'audio').length;
-  return `${rows.length - clips} sentences and ${clips} clips for review`;
+  const usual = rows.filter((r) => r.kind === 'usual').length;
+  return `${rows.length - clips - usual} sentences, ${clips} clips and ${usual} usual forms for review`;
 }

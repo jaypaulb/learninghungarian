@@ -1,0 +1,84 @@
+id: drill-small-words-for-emphasis
+title: "Only, still, after all"
+skill: opinions
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: still-working
+    ask: choice
+    hu: "Anna ___ dolgozik, később jön."
+    en: "Anna is still working; she is coming later."
+    options: ["már", "úgyis", "még"]
+    answer: "még"
+    why: "Still: még."
+  - id: no-longer-lives
+    ask: choice
+    hu: "Péter ___ nem lakik itt, tavaly elköltözött."
+    en: "Péter doesn't live here any more; he moved away last year."
+    options: ["csak", "már", "még"]
+    answer: "már"
+    why: "Not any more: már nem."
+  - id: train-not-yet
+    ask: choice
+    hu: "A vonat ___ nem érkezett meg, várunk."
+    en: "The train hasn't arrived yet; we are waiting."
+    options: ["bizony", "még", "már"]
+    answer: "még"
+    why: "Not yet: még nem."
+  - id: only-anna
+    ask: choice
+    hu: "___ Anna jött el, a többiek nem."
+    en: "Only Anna came; the others didn't."
+    options: ["Csak", "Még", "Már"]
+    answer: "Csak"
+    why: "Only: csak, before the person it limits."
+  - id: after-all
+    ask: choice
+    hu: "Jól beszélsz magyarul, ___ itt élsz."
+    en: "You speak Hungarian well; after all, you live here."
+    options: ["hiszen", "bár", "vagy"]
+    answer: "hiszen"
+    why: "A reason you both know: hiszen."
+  - id: arent-you
+    ask: choice
+    hu: "Te is jössz, ___?"
+    en: "You're coming too, aren't you?"
+    options: ["bizony", "ugye", "hiszen"]
+    answer: "ugye"
+    why: "Asking for agreement: ugye."
+  - id: anyway
+    ask: choice
+    hu: "Ne hívd fel Pétert, ___ alszik!"
+    en: "Don't phone Péter; he is asleep anyway!"
+    options: ["ugye", "úgyis", "bár"]
+    answer: "úgyis"
+    why: "In any case: úgyis."
+  - id: do-sit
+    ask: choice
+    hu: "Ülj ___ le!"
+    en: "Do sit down! (friendly)"
+    options: ["még", "úgyis", "csak"]
+    answer: "csak"
+    why: "Here csak makes the invitation friendly."
+  - id: indeed
+    ask: choice
+    hu: "Ez ___ nem könnyű."
+    en: "This is not easy, that's for sure."
+    options: ["bár", "bizony", "hiszen"]
+    answer: "bizony"
+    why: "Stressing that it is true: bizony."
+  - id: taken
+    ask: choice
+    hu: "Elnézést, ez a hely ___ foglalt."
+    en: "Sorry, this seat is already taken."
+    options: ["már", "még", "csak"]
+    answer: "már"
+    why: "Already: már."
