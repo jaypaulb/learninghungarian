@@ -1,6 +1,6 @@
 id: rights-duties
 title: { en: "Rights and duties", hu: "Alapvető jogok és kötelezettségek" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -53,3 +53,224 @@ words:
   - { hu: "gondoskodik", en: "to take care (of somebody)" }
   - { hu: "kár", en: "damage, harm" }
   - { hu: "környezet", en: "environment" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  guide-p42: { title: "Official study guide (Budapest Government Office, September 2026), page 42", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=42" }
+  guide-p43: { title: "Official study guide (Budapest Government Office, September 2026), page 43", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=43" }
+questions:
+  - id: rights-duties-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p42]
+    explanation: "The state gives the same rights to every citizen, rich or poor, man or woman."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit jelent az, hogy a törvény előtt mindenki egyenlő?"
+      translation: "What does it mean that everyone is equal before the law? (The law applies to everyone in the same way / Everyone has the same opinion / Everyone has the same job / Everyone has the same amount of money)"
+      options: ["A törvény mindenkire ugyanúgy vonatkozik.", "Mindenkinek ugyanaz a véleménye.", "Mindenkinek ugyanaz a munkája.", "Mindenkinek ugyanannyi pénze van."]
+      correctIndex: 0
+  - id: rights-duties-02
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law says that every Hungarian citizen has a duty to defend the country. Going to church and joining a party are not general duties of citizens."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az alábbiak közül mi a magyar állampolgárok kötelessége?"
+      translation: "Which of these is a duty of Hungarian citizens? (going to church / the defence of the homeland / joining a political party / buying a flat)"
+      options: ["a templomba járás", "a haza védelme", "a pártba való belépés", "a lakásvásárlás"]
+      correctIndex: 1
+  - id: rights-duties-03
+    type: dropdown
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law promises free and compulsory primary education."
+    payload:
+      prompt: "Az Alaptörvény szerint az alapfokú oktatás Magyarországon ___."
+      translation: "According to the Fundamental Law, primary education in Hungary is ___. (free and compulsory / free but not compulsory / compulsory but not free)"
+      options: ["ingyenes és kötelező", "ingyenes, de nem kötelező", "kötelező, de nem ingyenes"]
+      correct: "ingyenes és kötelező"
+  - id: rights-duties-04
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Every adult Hungarian citizen has the right to vote, unless a court has taken it away."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kinek van joga szavazni az országgyűlési választáson?"
+      translation: "Who has the right to vote in a parliamentary election? (adult Hungarian citizens / only party members / every foreign tourist / only men)"
+      options: ["a nagykorú magyar állampolgároknak", "csak a párttagoknak", "minden külföldi turistának", "csak a férfiaknak"]
+      correctIndex: 0
+  - id: rights-duties-05
+    type: mcq
+    points: 2
+    sources: [guide-p43]
+    explanation: "It was abolished in 1990, after the Constitutional Court found it unconstitutional."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor törölték el a halálbüntetést Magyarországon?"
+      translation: "When was the death penalty abolished in Hungary? (in 1920 / in 1956 / in 1990 / in 2012)"
+      options: ["1920-ban", "1956-ban", "1990-ben", "2012-ben"]
+      correctIndex: 2
+  - id: rights-duties-06
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p43]
+    explanation: "These three freedoms are in the Fundamental Law. Paying your share of common costs is a duty."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik mondat melyik jogot mutatja be a legjobban? Párosítsa össze!"
+      translation: "Which sentence shows which right best? Match them. freedom of expression / freedom of religion / freedom of assembly. Choices: I can freely choose a religion / I can take part in a peaceful demonstration / I do not have to pay tax / I can say what I think."
+      left: ["a véleménynyilvánítás szabadsága", "a vallás szabadsága", "a gyülekezés szabadsága"]
+      right: ["Szabadon választhatok vallást.", "Részt vehetek egy békés tüntetésen.", "Nem kell adót fizetnem.", "Elmondhatom, amit gondolok."]
+      pairs: [[0, 3], [1, 0], [2, 1]]
+  - id: rights-duties-07
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law says that the child of a Hungarian citizen is a Hungarian citizen by birth."
+    payload:
+      prompt: "Melyik ország állampolgára lesz a születésével az a gyermek, akinek a szülője magyar állampolgár? ___"
+      translation: "Of which country does a child become a citizen at birth if a parent is a Hungarian citizen? ___"
+      answer: "Magyarország"
+      accept: ["Magyarországé", "magyar", "Magyarország állampolgára", "magyar állampolgár"]
+  - id: rights-duties-08
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "All three duties are in the Fundamental Law. Ministers are appointed by the president of the republic."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kinek mi a kötelessége? Párosítsa össze!"
+      translation: "Who has which duty? Match them. the parent / the adult child / a person who damages the environment. Choices: restores the environment or pays for restoring it / appoints the ministers / takes care of their child who is a minor / takes care of their parents in need."
+      left: ["a szülő", "a nagykorú gyermek", "aki kárt okoz a környezetben"]
+      right: ["helyreállítja a környezetet, vagy kifizeti a helyreállítást", "kinevezi a minisztereket", "gondoskodik a kiskorú gyermekéről", "gondoskodik a rászoruló szüleiről"]
+      pairs: [[0, 2], [1, 3], [2, 0]]
+  - id: rights-duties-09
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Women and men have equal rights ('egyenlő jogok')."
+    payload:
+      prompt: "A nők és a férfiak egyenjogúak. Ez azt jelenti, hogy ___ jogaik vannak."
+      translation: "Women and men are equal in rights. This means that they have ___ rights."
+      answer: "egyenlő"
+      accept: ["azonos", "ugyanolyan", "egyforma", "ugyanazok a"]
+  - id: rights-duties-10
+    type: match
+    points: 3
+    sources: [guide-p42]
+    explanation: "Three steps in the history of human rights: England in 1215, Hungary in 1222, and Europe in 1950."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik dokumentum melyik évből való? Párosítsa össze!"
+      translation: "Which document is from which year? Match them. the Magna Carta / the Golden Bull / the European Convention on Human Rights. Choices: 1215 / 1867 / 1222 / 1950."
+      left: ["a Magna Charta", "az Aranybulla", "az Emberi Jogok Európai Egyezménye"]
+      right: ["1215", "1867", "1222", "1950"]
+      pairs: [[0, 0], [1, 2], [2, 3]]
+  - id: rights-duties-11
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The commissioner for fundamental rights (ombudsman) can investigate such cases. Anyone may send in a complaint."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ön szerint egy hivatal megsértette az alapvető jogait. Kihez fordulhat, hogy ezt kivizsgálják?"
+      translation: "You believe an office has violated your fundamental rights. Who can you turn to so that it is investigated? (the Hungarian Academy of Sciences / the central bank of Hungary / the commissioner for fundamental rights / the Hungarian armed forces)"
+      options: ["a Magyar Tudományos Akadémiához", "a Magyar Nemzeti Bankhoz", "az alapvető jogok biztosához", "a Magyar Honvédséghez"]
+      correctIndex: 2
+  - id: rights-duties-12
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Nobody may be considered guilty until a court has decided so in a final judgment."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor lehet valakit bűnösnek tekinteni?"
+      translation: "When can someone be considered guilty? (when their neighbours say so / when a newspaper writes so / when the police suspect them / when a court has said so in a final decision)"
+      options: ["ha a szomszédai azt mondják", "ha egy újság azt írja", "ha a rendőrség gyanúsítja", "ha a bíróság jogerősen kimondta"]
+      correctIndex: 3
+  - id: rights-duties-13
+    type: dropdown
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Freedom of religion includes choosing a religion and changing it."
+    payload:
+      prompt: "Magyarországon mindenki ___ vallást."
+      translation: "In Hungary everyone ___. (may choose a religion only with permission / is obliged to choose a religion / may freely choose a religion)"
+      options: ["csak engedéllyel választhat", "köteles választani", "szabadon választhat"]
+      correct: "szabadon választhat"
+  - id: rights-duties-14
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Parents must take care of their minor children, and see to their education."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi a szülők kötelessége az Alaptörvény szerint?"
+      translation: "What is the duty of parents according to the Fundamental Law? (to choose a religion for their child / to buy a flat for their child / to teach their child at home / to take care of their children who are minors)"
+      options: ["vallást választani a gyermeküknek", "lakást venni a gyermeküknek", "otthon tanítani a gyermeküket", "gondoskodni a kiskorú gyermekükről"]
+      correctIndex: 3
+  - id: rights-duties-15
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p43]
+    explanation: "Everyone has the right to the protection of their personal data ('személyes adat')."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik jogunkat sérti, ha valaki jogtalanul kiteszi az internetre a lakcímünket?"
+      translation: "Which of our rights is violated if someone unlawfully puts our home address on the internet? (the right to vote / the right to the protection of personal data / the right to inherit / the right to work)"
+      options: ["a választójogot", "a személyes adatok védelméhez való jogot", "az örökléshez való jogot", "a munkához való jogot"]
+      correctIndex: 1
+  - id: rights-duties-16
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "All three rights are in the Fundamental Law. The law itself is binding on everyone."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik mondat melyik jogot mutatja be a legjobban? Párosítsa össze!"
+      translation: "Which sentence shows which right best? Match them. the right to property / the free choice of occupation / the employee's right to rest. Choices: I do not have to obey the laws / I can go on paid leave every year / I can have my own house / I can decide what I would like to be."
+      left: ["a tulajdonhoz való jog", "a foglalkozás szabad megválasztása", "a munkavállaló joga a pihenéshez"]
+      right: ["Nem kell betartanom a törvényeket.", "Évente fizetett szabadságra mehetek.", "Lehet saját házam.", "Eldönthetem, mi szeretnék lenni."]
+      pairs: [[0, 2], [1, 3], [2, 1]]
+  - id: rights-duties-17
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Members of Parliament are elected in a direct and secret vote ('titkos szavazás')."
+    payload:
+      prompt: "Az Alaptörvény szerint az országgyűlési választás közvetlen és ___: nem kell elmondanunk, kire szavaztunk."
+      translation: "According to the Fundamental Law the parliamentary election is direct and ___: we do not have to say who we voted for."
+      answer: "titkos"
+  - id: rights-duties-18
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "'Emberi méltóság' is human dignity. The phrase 'joga van' takes the ending -hoz, -hez or -höz: 'méltósághoz'."
+    payload:
+      prompt: "Minden embernek joga van az élethez és az emberi ___."
+      translation: "Every human being has the right to life and to human ___."
+      answer: "méltósághoz"
+  - id: rights-duties-19
+    type: match
+    points: 3
+    sources: [guide-p42]
+    explanation: "The Magna Carta is English (1215), the Golden Bull is Hungarian (1222), and the Declaration is French (1789)."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Az emberi jogok történetében melyik dokumentum melyik országból való? Párosítsa össze!"
+      translation: "In the history of human rights, which document is from which country? Match them. the Magna Carta / the Golden Bull of 1222 / the Declaration of the Rights of Man and of the Citizen. Choices: England / Hungary / Germany / France."
+      left: ["a Magna Charta", "az 1222-es Aranybulla", "az Emberi és Polgári Jogok Nyilatkozata"]
+      right: ["Anglia", "Magyarország", "Németország", "Franciaország"]
+      pairs: [[0, 0], [1, 1], [2, 3]]
+  - id: rights-duties-20
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The word is 'kár' (damage), here with the object ending: 'kárt okoz' (to cause damage)."
+    payload:
+      prompt: "Aki a környezetben ___ okoz, annak helyre kell állítania a környezetet, vagy ki kell fizetnie a helyreállítás költségét."
+      translation: "Anyone who causes ___ to the environment must restore it or pay the cost of restoring it."
+      answer: "kárt"
+      accept: ["károsodást", "károkat"]

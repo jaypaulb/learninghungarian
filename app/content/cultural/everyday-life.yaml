@@ -1,6 +1,6 @@
 id: everyday-life
 title: { en: "Europe and Hungary in everyday life", hu: "Európa és Magyarország a mindennapokban" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -51,3 +51,243 @@ words:
   - { hu: "rendőrség", en: "police" }
   - { hu: "mentő", en: "ambulance" }
   - { hu: "tűzoltó", en: "firefighter" }
+sources:
+  guide-p45: { title: "Official study guide (Budapest Government Office, September 2026), page 45", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=45" }
+  eu-balaton: { title: "EU Space Programme: Lake Balaton", url: "https://eu-space.europa.eu/components/earth-observation-copernicus/image-of-the-day/lake-balaton-hungary" }
+  eu-hungary: { title: "European Union: Hungary", url: "https://european-union.europa.eu/principles-countries-history/eu-countries/hungary_hu" }
+  guide-p50: { title: "Official study guide (Budapest Government Office, September 2026), page 50", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=50" }
+  eu-112: { title: "European Commission: 112, the emergency number", url: "https://digital-strategy.ec.europa.eu/en/policies/112" }
+  eu-emergency: { title: "Your Europe: emergencies", url: "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/indexamp_hu.htm" }
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  guide-p48: { title: "Official study guide (Budapest Government Office, September 2026), page 48", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=48" }
+  guide-p47: { title: "Official study guide (Budapest Government Office, September 2026), page 47", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=47" }
+  guide-p49: { title: "Official study guide (Budapest Government Office, September 2026), page 49", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=49" }
+  eu-flag: { title: "European Union: the European flag", url: "https://european-union.europa.eu/principles-countries-history/symbols/european-flag_hu" }
+  eu-anthem: { title: "European Union: the European anthem", url: "https://european-union.europa.eu/principles-countries-history/symbols/european-anthem_hu" }
+  guide-p51: { title: "Official study guide (Budapest Government Office, September 2026), page 51", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=51" }
+  labour-code: { title: "Labour Code (Act I of 2012)", url: "https://njt.jog.gov.hu/jogszabaly/2012-1-00-00" }
+  eu-austria: { title: "European Union: Austria", url: "https://european-union.europa.eu/principles-countries-history/eu-countries/austria_hu" }
+  eu-slovakia: { title: "European Union: Slovakia", url: "https://european-union.europa.eu/principles-countries-history/eu-countries/slovakia_hu" }
+  eu-romania: { title: "European Union: Romania", url: "https://european-union.europa.eu/principles-countries-history/eu-countries/romania_hu" }
+  unesco-buso: { title: "UNESCO: Busó festivities at Mohács", url: "https://ich.unesco.org/en/RL/busojaras-at-mohacs-masked-end-of-winter-carnival-custom-00252" }
+  hungarikum-lace: { title: "Hungarikum collection: Halas lace", url: "https://www.hungarikum.hu/hu/node/375" }
+  guide-p46: { title: "Official study guide (Budapest Government Office, September 2026), page 46", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=46" }
+questions:
+  - id: everyday-life-01
+    type: mcq
+    points: 2
+    sources: [guide-p45, eu-balaton]
+    explanation: "The Balaton is the largest lake in Hungary, and in the whole of Central Europe."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik a legnagyobb tó Magyarországon?"
+      translation: "Which is the largest lake in Hungary? (Lake Fertő / Balaton / Lake Velence)"
+      options: ["Fertő tó", "Balaton", "Velencei-tó"]
+      correctIndex: 1
+  - id: everyday-life-02
+    type: mcq
+    points: 2
+    sources: [guide-p45]
+    explanation: "Hungary has seven neighbours: Slovakia, Ukraine, Romania, Serbia, Croatia, Slovenia and Austria."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az alábbi országok közül melyik nem szomszédja Magyarországnak?"
+      translation: "Which of these countries is not a neighbour of Hungary? (Austria / Slovakia / Poland / Croatia)"
+      options: ["Ausztria", "Szlovákia", "Lengyelország", "Horvátország"]
+      correctIndex: 2
+  - id: everyday-life-03
+    type: dropdown
+    points: 2
+    sources: [eu-hungary, guide-p50]
+    explanation: "Hungary joined on 1 May 2004."
+    payload:
+      prompt: "Magyarország ___ óta tagja az Európai Uniónak."
+      translation: "Hungary has been a member of the European Union since ___. (1990 / 2004 / 2012)"
+      options: ["1990", "2004", "2012"]
+      correct: "2004"
+  - id: everyday-life-04
+    type: mcq
+    points: 2
+    sources: [eu-112, eu-emergency]
+    explanation: "112 is the emergency number everywhere in the European Union, and the call is free."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Magyarországon baleset történt, és azonnal segítségre van szüksége. Melyik számot hívja?"
+      translation: "There has been an accident in Hungary and you need help at once. Which number do you call? (100 / 112 / 1848 / 199)"
+      options: ["100", "112", "1848", "199"]
+      correctIndex: 1
+  - id: everyday-life-05
+    type: mcq
+    points: 2
+    sources: [fundamental-law, eu-hungary]
+    explanation: "Hungary is in the European Union, but its currency is the forint."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi Magyarország hivatalos pénzneme?"
+      translation: "What is the official currency of Hungary? (the euro / the crown / the franc / the forint)"
+      options: ["az euró", "a korona", "a frank", "a forint"]
+      correctIndex: 3
+  - id: everyday-life-06
+    type: match
+    points: 3
+    sources: [guide-p48]
+    explanation: "Onions from Makó, ground paprika from Kalocsa and Szeged, and Tokaji aszú wine are all 'hungarikumok'."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik város melyik termékről híres? Párosítsa össze!"
+      translation: "Which town is famous for which product? Match them. Makó / Kalocsa / Tokaj. Choices: ground paprika / aszú wine / onions / lace."
+      left: ["Makó", "Kalocsa", "Tokaj"]
+      right: ["őrölt fűszerpaprika", "aszúbor", "hagyma", "csipke"]
+      pairs: [[0, 2], [1, 0], [2, 1]]
+  - id: everyday-life-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p47]
+    explanation: "The three towns were united on 17 November 1873."
+    payload:
+      prompt: "Pest és Buda mellett melyik harmadik város lett Budapest része 1873-ban? ___"
+      translation: "Beside Pest and Buda, which third town became part of Budapest in 1873? ___"
+      answer: "Óbuda"
+  - id: everyday-life-08
+    type: match
+    points: 3
+    sources: [guide-p49]
+    explanation: "Christmas celebrates the birth of Jesus, Easter his resurrection, and 20 August is Saint Stephen's day."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik ünnephez mi tartozik? Párosítsa össze!"
+      translation: "What belongs to which holiday? Match them. Christmas / Easter / 20 August. Choices: the day of Hungarian music / the birth of Jesus / the resurrection of Jesus / King Saint Stephen."
+      left: ["karácsony", "húsvét", "augusztus 20."]
+      right: ["a magyar zene napja", "Jézus születése", "Jézus feltámadása", "Szent István király"]
+      pairs: [[0, 1], [1, 2], [2, 3]]
+  - id: everyday-life-09
+    type: fill_blank
+    points: 3
+    sources: [guide-p45]
+    explanation: "The study guide lists four large rivers: the Danube, the Tisza, the Dráva and the Rába."
+    payload:
+      prompt: "A hivatalos tananyag Magyarország négy nagy folyóját sorolja fel. Melyik szerepel a listán a Dunán kívül? Egyet írjon! ___"
+      translation: "The official study guide lists four large rivers of Hungary. Apart from the Danube, which other river is on the list? Write one. ___"
+      answer: "Tisza"
+      accept: ["a Tisza", "Dráva", "a Dráva", "Rába", "a Rába"]
+  - id: everyday-life-10
+    type: match
+    points: 3
+    sources: [eu-flag, eu-anthem, guide-p50]
+    explanation: "The flag has twelve stars whatever the number of members. The anthem is from Beethoven's Ninth Symphony. The double cross is on the Hungarian coat of arms."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mi tartozik az Európai Unióhoz? Párosítsa össze!"
+      translation: "What belongs to the European Union? Match them. its anthem / its flag / its centre. Choices: a double cross on a triple hill / the melody of the Ode to Joy / Brussels / twelve golden stars on blue."
+      left: ["a himnusza", "a zászlaja", "a központja"]
+      right: ["kettős kereszt egy hármas halmon", "az Örömóda dallama", "Brüsszel", "tizenkét arany csillag kék alapon"]
+      pairs: [[0, 1], [1, 3], [2, 2]]
+  - id: everyday-life-11
+    type: mcq
+    points: 2
+    sources: [guide-p47]
+    explanation: "Budapest has had 23 districts since 1994."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány kerülete van Budapestnek?"
+      translation: "How many districts does Budapest have? (12 / 19 / 23 / 27)"
+      options: ["12", "19", "23", "27"]
+      correctIndex: 2
+  - id: everyday-life-12
+    type: mcq
+    points: 2
+    sources: [guide-p51]
+    explanation: "There are 27 member states."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány tagállama van az Európai Uniónak?"
+      translation: "How many member states does the European Union have? (12 / 19 / 23 / 27)"
+      options: ["12", "19", "23", "27"]
+      correctIndex: 3
+  - id: everyday-life-13
+    type: mcq
+    points: 2
+    sources: [guide-p48]
+    explanation: "A 'hungarikum' is something regarded as uniquely Hungarian. Goulash soup is one."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az alábbi ételek közül melyik hungarikum?"
+      translation: "Which of these dishes is a hungarikum? (pizza / paella / goulash soup / sushi)"
+      options: ["a pizza", "a paella", "a gulyásleves", "a szusi"]
+      correctIndex: 2
+  - id: everyday-life-14
+    type: dropdown
+    points: 2
+    sources: [guide-p50]
+    explanation: "European elections are held every five years."
+    payload:
+      prompt: "Két rendes európai parlamenti választás között ___ év telik el."
+      translation: "___ years pass between two regular elections to the European Parliament. (two / five / ten)"
+      options: ["két", "öt", "tíz"]
+      correct: "öt"
+  - id: everyday-life-15
+    type: mcq
+    points: 2
+    sources: [labour-code]
+    explanation: "1 November is All Saints' Day. The Labour Code lists the public holidays."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az alábbi napok közül melyik munkaszüneti nap minden évben Magyarországon?"
+      translation: "Which of these days is a public holiday (a day off work) in Hungary every year? (11 November / 1 November / 11 April / 14 February)"
+      options: ["november 11.", "november 1.", "április 11.", "február 14."]
+      correctIndex: 1
+  - id: everyday-life-16
+    type: match
+    points: 3
+    sources: [eu-austria, eu-slovakia, eu-romania]
+    explanation: "Vienna is 'Bécs' in Hungarian and Bratislava is 'Pozsony'. Belgrade is the capital of Serbia, also a neighbour."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szomszédos országnak mi a fővárosa? Párosítsa össze!"
+      translation: "Which is the capital of which neighbouring country? Match them. Austria / Slovakia / Romania. Choices: Belgrade / Vienna / Bucharest / Bratislava."
+      left: ["Ausztria", "Szlovákia", "Románia"]
+      right: ["Belgrád", "Bécs", "Bukarest", "Pozsony"]
+      pairs: [[0, 1], [1, 3], [2, 2]]
+  - id: everyday-life-17
+    type: fill_blank
+    points: 3
+    sources: [eu-hungary, guide-p50]
+    explanation: "The Schengen area ('schengeni övezet') makes it possible to cross the borders between its members freely. Checks can come back for a time."
+    payload:
+      prompt: "Magyarország 2007 óta a ___ övezet tagja. A tagországok közös határain általában nincs útlevél-ellenőrzés."
+      translation: "Hungary has been a member of the ___ area since 2007. There is usually no passport check at the borders between its members."
+      answer: "schengeni"
+  - id: everyday-life-18
+    type: match
+    points: 3
+    sources: [guide-p48, unesco-buso, hungarikum-lace]
+    explanation: "All three are 'hungarikumok': the 'busójárás' is a carnival custom in Mohács, the puli is a Hungarian sheepdog, and Halas lace is made entirely by hand."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mi ez? Párosítsa össze!"
+      translation: "What is it? Match them. the Busó festivities of Mohács / the puli / Halas lace. Choices: a soup / needlework / a dog / a folk custom."
+      left: ["a busójárás", "a puli", "a halasi csipke"]
+      right: ["leves", "kézimunka", "kutya", "népszokás"]
+      pairs: [[0, 3], [1, 2], [2, 1]]
+  - id: everyday-life-19
+    type: fill_blank
+    points: 3
+    sources: [guide-p46, eu-hungary]
+    explanation: "There are nineteen counties. The capital, Budapest, is not one of them. The study guide still uses their earlier name, 'vármegye'."
+    payload:
+      prompt: "Magyarországon ___ megye van."
+      translation: "There are ___ counties in Hungary."
+      answer: "tizenkilenc"
+      accept: ["19"]
+  - id: everyday-life-20
+    type: match
+    points: 3
+    sources: [guide-p45, guide-p47]
+    explanation: "The Alföld is a large plain, the Dráva is one of the largest rivers, and the basilica is a church in Budapest."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mi ez? Párosítsa össze!"
+      translation: "What is it? Match them. the Great Plain / the Dráva / Saint Stephen's Basilica. Choices: a river / a region / a neighbouring country / a church."
+      left: ["Alföld", "Dráva", "Szent István-bazilika"]
+      right: ["folyó", "tájegység", "szomszédos ország", "templom"]
+      pairs: [[0, 1], [1, 0], [2, 3]]
