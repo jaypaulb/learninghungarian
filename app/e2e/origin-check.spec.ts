@@ -6,6 +6,7 @@ import pg from 'pg';
 import { test, expect } from './helpers/test';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { buildApp, copyApp, startApp } from './helpers/app';
+import { WITH_LANGUAGES } from './helpers/languages';
 import { STATE_CHANGING } from './helpers/state-changing';
 
 // Requests here are made with Node's fetch, which adds no Origin and no content type of its own.
@@ -599,26 +600,33 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
 
 for (const [name, make] of CASES) {
   test(`${name} refuses a cross-site request, changes nothing, and takes a normal one`, async () => {
-    const c = await make();
-    const before = await c.state();
-    for (const [what, origin, withType, status] of [
-      ['foreign origin', FOREIGN, true, 403],
-      ['opaque origin', 'null', true, 403],
-      ['no origin', null, true, 403],
-      ['foreign origin, no content type', FOREIGN, false, 403],
-      ['no origin, no content type', null, false, 403],
-      ['own origin, no content type', base, false, 415]
-    ] as const) {
-      const res = await post(c, origin, withType);
-      expect(res.status, what).toBe(status);
-      expect(res.headers.getSetCookie(), what).toEqual([]);
-    }
-    expect(await c.state()).toEqual(before);
+    // The shared test stack offers no language to choose, and has no such address.
+    const own = name === '/language' ? await startApp(WITH_LANGUAGES) : undefined;
+    const at = own?.url ?? base;
+    try {
+      const c = await make();
+      const before = await c.state();
+      for (const [what, origin, withType, status] of [
+        ['foreign origin', FOREIGN, true, 403],
+        ['opaque origin', 'null', true, 403],
+        ['no origin', null, true, 403],
+        ['foreign origin, no content type', FOREIGN, false, 403],
+        ['no origin, no content type', null, false, 403],
+        ['own origin, no content type', at, false, 415]
+      ] as const) {
+        const res = await post(c, origin, withType, at);
+        expect(res.status, what).toBe(status);
+        expect(res.headers.getSetCookie(), what).toEqual([]);
+      }
+      expect(await c.state()).toEqual(before);
 
-    const res = await post(c, base);
-    expect(res.status).toBe(c.ok);
-    if (c.answers) await c.answers(res);
-    else expect(await c.state()).not.toEqual(before);
+      const res = await post(c, at, true, at);
+      expect(res.status).toBe(c.ok);
+      if (c.answers) await c.answers(res);
+      else expect(await c.state()).not.toEqual(before);
+    } finally {
+      own?.app.kill();
+    }
   });
 }
 
