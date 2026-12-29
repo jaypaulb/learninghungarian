@@ -144,7 +144,7 @@
         <p class="mt-4 text-sm text-error" role="alert">Your result could not be saved. Note it down, or take the test again later.</p>
       {/if}
       <p class="mt-5 text-sm">
-        <a href="/can-do" class="text-action underline">See what you can do at each level</a>
+        <a href="/can-do" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">See what you can do at each level</a>
       </p>
       <button type="button" class="mt-3 py-2 text-sm text-text-muted hover:underline" onclick={start}>Take the test again</button>
     </section>

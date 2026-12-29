@@ -42,7 +42,7 @@ I checked the document width at 320, 390, 640 and 1280 CSS pixels. The 640 × 40
 
 - At 320 px, Tutor reached 327 px, staff review coverage 365 px and feedback 363 px. The message field can shrink, the wide table scrolls within a named keyboard-focusable region, and long feedback identifiers wrap. The optional staff note now has an explicit accessible name.
 - The voice and player groups clipped outer focus rings. Removing the clipping keeps the outline visible.
-- Header voice buttons measured 32 px high, exercise choices 30 px, letter keys 36 px wide and several links just one line high. The phone rules now give controls a 44 px minimum. Compact audio keeps its enlarged hit area.
+- Header voice buttons measured 32 px high, exercise choices 30 px, letter keys 36 px wide and several links just one line high. The phone rules now give controls a 44 px minimum. Compact audio keeps its enlarged hit area. The first version applied the minimum to links in sentences too, making lines taller. The revised rule leaves those links inline and sizes standalone links separately. The [390 px comparisons](screens/X07/) use be8be928 as the baseline.
 - On the playing audio button the original action text on the action-line background fell below 4.5:1. Switching to action-hover on that same background raised contrast from 4.34:1 to 6.02:1. The old opacity pulse could dim the text further. The remaining colour transition runs only when motion is allowed. No colour variable changed.
 - The two dots and double acute were hard to separate in the 12 px navigation subtitles. These now use 14 px. The relevant pairs are `ő` and `ö` (long and short rounded front o), and `ű` and `ü` (long and short rounded front u).
 

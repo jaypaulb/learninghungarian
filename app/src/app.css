@@ -47,7 +47,6 @@
     --color-info-strong: 7 89 133;
     --color-info-tint: 224 242 254;
   }
-  /* Keeps a focused control clear of the phone's fixed bottom bar (WCAG 2.4.11). */
   @media (max-width: 767px) {
     /* Inline corrections are part of the text. Compact audio buttons extend via ::after. */
     button:not(.h-8, [data-at], [data-testid="marked-text"] button),
@@ -55,14 +54,19 @@
     input:not([type=checkbox], [type=radio]),
     select,
     textarea,
-    a:where([href]:not(.sr-only)) {
+    :where(a.block, a.inline-block, a.flex, a.inline-flex) {
       min-height: 44px;
       min-width: 44px;
     }
-    :where(a[href]:not(.sr-only)) {
+    /* Keep links in prose inline. :only-child also matches a link surrounded by text. */
+    :where(header, nav, main, td, h2, h3, .flex, .grid) > a:where([href]:not(.sr-only, .prose *)),
+    :where(nav li, footer > .space-x-3) > a {
+      min-height: 44px;
+      min-width: 44px;
       display: inline-flex;
       align-items: center;
     }
+    /* Keep focus clear of the fixed bottom bar (WCAG 2.4.11). */
     html {
       scroll-padding-bottom: 4.5rem;
     }

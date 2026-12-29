@@ -24,6 +24,17 @@ for (const path of publicPages) {
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page).toHaveURL(path);
     await expectNoA11yViolations(page);
+    if (path === '/help') {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const link = page.locator('main p a[href="/learn"]').first();
+      await expect(link).toBeVisible();
+      expect(await link.evaluate((a) => a.getBoundingClientRect().height)).toBeLessThan(44);
+      for (const target of [page.locator('nav[aria-label="Main"]:visible a').first(), page.locator('header button:visible').first()]) {
+        await expect(target).toBeVisible();
+        const box = await target.boundingBox();
+        expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
+      }
+    }
     if (path === '/credits') await expectPhoneReflow(page);
     if (screens[path]) await shots(page, 'G01', screens[path]);
   });
