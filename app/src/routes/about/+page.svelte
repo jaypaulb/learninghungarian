@@ -12,7 +12,7 @@
   <section class="mt-6 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-heading">What this is</h2>
     <p>
-      Magyarul is a free Hungarian course from the alphabet to B2, built as a personal project. It
+      Magyarul is a free Hungarian course from the alphabet to B2, with the first lessons at C1, built as a personal project. It
       is open source, so you can read how it works and suggest changes.
     </p>
   </section>

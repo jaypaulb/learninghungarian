@@ -17,7 +17,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | wav2vec2 models `jonatasgrosman/wav2vec2-large-xlsr-53-hungarian` and `facebook/wav2vec2-xlsr-53-espeak-cv-ft` | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | The pronunciation service (`services/pron`) and its research (`tools/pron-lab`). Used unchanged. Keep the licence with any copy we distribute. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
-| Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
+| Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. The Credits page links to it. Do not sell the font on its own. |
 | OpenAI image output, made through Codex | OpenAI terms | Default for illustrations. The terms of use (effective 2026-01-01, read 2026-12-28) assign the output to us: "you ... own the Output". Do not present it as made by a person, and do not train a competing model with it. In `image-manifest.json` the generator and CLI version are recorded and its `seed` is 0: a seed cannot remake it. |
 | ElevenLabs output, spoken replies included | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
