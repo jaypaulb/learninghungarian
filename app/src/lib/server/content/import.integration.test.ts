@@ -31,7 +31,8 @@ async function snapshot() {
 }
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
-describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }, () => {
+// 120 s: a test imports the whole course twice, about 27 s each on a busy machine, and it grows with the content.
+describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 120_000 }, () => {
   useOwnDatabase('content'); // these tests commit changed content and count every row
 
   it('imports the repo content and is idempotent', async () => {
