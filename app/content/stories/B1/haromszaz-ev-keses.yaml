@@ -1,0 +1,463 @@
+id: story-haromszaz-ev-keses
+title: "Háromszáz év késés"
+titleEn: "Three hundred years late"
+level: B1
+series: hungary
+position: 20
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["könyvtáros", "szultán", "holló", "sereg", "török", "szakad", "csőr", "címer"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Budapest Government Office, study guide of September 2026 (King Matthias ruled from 1458 to 1490; Mohács 1526; Buda taken in 1541 and the country in three parts; the siege of Eger 1552; Buda retaken in 1686): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+  - "Wikipedia, Bibliotheca Corviniana (the library of King Matthias in Buda; about 2,500 volumes at his death, by estimate; many books went to Constantinople; Hungarian scholars found some of them in the palace in 1862; the raven with a ring in the arms of the family; books shown on the internet): https://hu.wikipedia.org/wiki/Bibliotheca_Corviniana"
+  - "Magyar Könyvszemle 122 (2006), p. 322 (in 1877 the sultan gave 35 volumes to the university library in Budapest, and fourteen of them were certainly from King Matthias's library): https://epa.oszk.hu/00000/00021/00050/pdf/MKSZ_EPA00021_2006_122_03_315-337.pdf"
+  - "Wikipedia, Egri csillagok (about two thousand defenders at Eger): https://hu.wikipedia.org/wiki/Egri_csillagok"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Máté egy könyvvel a kezében áll a könyvtár előtt. Fél bemenni."
+    en: "Máté is standing outside the library with a book in his hand. He is afraid to go in."
+    tokens:
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvvel", g: "with a book", lemma: "könyv", parts: ["könyv", "vel"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezében", g: "in his hand", lemma: "kéz" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtár", g: "library", lemma: "könyvtár" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "Fél", g: "is afraid", lemma: "fél", pos: "verb" }
+      - { t: "bemenni", g: "to go in", lemma: "bemegy" }
+  - id: s2
+    hu: "Két éve vitte haza a könyvet, és csak tegnap találta meg az ágya alatt."
+    en: "He took the book home two years ago, and only found it yesterday, under his bed."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "éve", g: "years ago", lemma: "év", parts: ["év", "e"] }
+      - { t: "vitte", g: "he took (with haza: took home)", lemma: "visz" }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "találta", g: "he found", lemma: "talál", parts: ["talál", "t", "a"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágya", g: "his bed", lemma: "ágy", parts: ["ágy", "a"] }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+  - id: s3
+    hu: "– Jó napot kívánok! Visszahoztam ezt a könyvet – mondja. – Egy kicsit elkéstem."
+    en: "\"Good afternoon! I've brought this book back,\" he says. \"I'm a little late.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Visszahoztam", g: "I have brought back", lemma: "visszahoz", checked: "vissza (back) and hoz (to bring), first person singular past" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Egy", g: "(with kicsit: a little)", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "elkéstem", g: "I am late", lemma: "elkésik", parts: ["elkés", "t", "em"] }
+  - id: s4
+    hu: "Judit néni, a könyvtáros, megnézi a dátumot. – Két év? Az semmi! Hallottál már Mátyás király könyvtáráról?"
+    en: "Judit, the librarian, looks at the date. \"Two years? That's nothing! Have you ever heard of King Matthias's library?\""
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "néni", g: "(respectful title for an older woman)", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtáros", g: "librarian", lemma: "könyvtáros" }
+      - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dátumot", g: "date (object)", lemma: "dátum", parts: ["dátum", "ot"] }
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+      - { t: "Hallottál", g: "have you heard", lemma: "hall", parts: ["Hall", "ott", "ál"] }
+      - { t: "már", g: "ever (already)", lemma: "már" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "könyvtáráról", g: "about the library of", lemma: "könyvtár", parts: ["könyvtár", "á", "ról"] }
+  - id: s5
+    hu: "– Mátyás királyt a mesékből ismerem. Ő volt az igazságos király."
+    en: "\"I know King Matthias from the folk tales. He was the just king.\""
+    tokens:
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "királyt", g: "king (object)", lemma: "király", parts: ["király", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mesékből", g: "from the tales", lemma: "mese", parts: ["mesé", "k", "ből"] }
+      - { t: "ismerem", g: "I know", lemma: "ismer", parts: ["ismer", "em"] }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "igazságos", g: "fair", lemma: "igazságos" }
+      - { t: "király", g: "king", lemma: "király" }
+  - id: s6
+    hu: "– A mesékben igen. De az igazi Mátyás a könyveket is szerette. Harminckét évig volt király. Budán hatalmas könyvtára volt."
+    en: "\"In the tales, yes. But the real Matthias loved books as well. He was king for thirty-two years. He had a huge library in Buda.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "mesékben", g: "in the tales", lemma: "mese", parts: ["mesé", "k", "ben"] }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "igazi", g: "real", lemma: "igazi" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyveket", g: "books (object)", lemma: "könyv", parts: ["könyv", "ek", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "szerette", g: "loved", lemma: "szeret", parts: ["szeret", "t", "e"], pos: "verb" }
+      - { t: "Harminckét", g: "thirty-two", lemma: "harminckét" }
+      - { t: "évig", g: "for ... years", lemma: "év", parts: ["év", "ig"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Budán", g: "in Buda", name: true }
+      - { t: "hatalmas", g: "huge", lemma: "hatalmas" }
+      - { t: "könyvtára", g: "library (his)", lemma: "könyvtár", parts: ["könyvtár", "a"] }
+      - { t: "volt", g: "there was (he had)", lemma: "van", parts: ["vol", "t"] }
+  - id: s7
+    hu: "– Hány könyve volt?"
+    en: "\"How many books did he have?\""
+    tokens:
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "könyve", g: "his book", lemma: "könyv", parts: ["könyv", "e"] }
+      - { t: "volt", g: "there was (did he have)", lemma: "van", parts: ["vol", "t"] }
+  - id: s8
+    hu: "– Talán kétezer-ötszáz. Nagyon szép és nagyon drága könyvek voltak."
+    en: "\"Perhaps two thousand five hundred. They were very beautiful and very expensive books.\""
+    tokens:
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "kétezer-ötszáz", g: "two thousand five hundred", lemma: "kétezer-ötszáz" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "drága", g: "expensive", lemma: "drága" }
+      - { t: "könyvek", g: "books", lemma: "könyv", parts: ["könyv", "ek"] }
+      - { t: "voltak", g: "they were", lemma: "van" }
+  - id: s9
+    hu: "– És hol vannak most?"
+    en: "\"And where are they now?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "most", g: "now", lemma: "most" }
+  - id: s10
+    hu: "– Ez hosszú történet. Mátyás halála után nehéz idők jöttek. 1526-ban a török sereg Mohácsnál legyőzte a magyarokat."
+    en: "\"That's a long story. After Matthias died, hard times came. In 1526 the Turkish army defeated the Hungarians at Mohács.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "történet", g: "story", lemma: "történet" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "halála", g: "death of", lemma: "halál", parts: ["halál", "a"] }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "nehéz", g: "hard", lemma: "nehéz", pos: "adj" }
+      - { t: "idők", g: "times", lemma: "idő", parts: ["idő", "k"] }
+      - { t: "jöttek", g: "came", lemma: "jön" }
+      - { t: "1526-ban", g: "in 1526", lemma: "1526", checked: "a number in figures with its case ending" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "török", g: "Turkish", lemma: "török" }
+      - { t: "sereg", g: "army", lemma: "sereg" }
+      - { t: "Mohácsnál", g: "at Mohács", name: true }
+      - { t: "legyőzte", g: "defeated", lemma: "legyőz", parts: ["legyőz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyarokat", g: "Hungarians (object)", lemma: "magyar" }
+  - id: s11
+    hu: "– 1541-ben a törökök elfoglalták Budát, és az ország három részre szakadt."
+    en: "\"In 1541 the Turks took Buda, and the country split into three parts.\""
+    tokens:
+      - { t: "1541-ben", g: "in 1541", lemma: "1541", checked: "a number in figures with its case ending" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törökök", g: "Turks", lemma: "török", parts: ["török", "ök"] }
+      - { t: "elfoglalták", g: "they took (occupied)", lemma: "elfoglal", parts: ["elfoglal", "t", "ák"] }
+      - { t: "Budát", g: "Buda (object)", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "részre", g: "into parts", lemma: "rész", parts: ["rész", "re"] }
+      - { t: "szakadt", g: "split", lemma: "szakad", parts: ["szakad", "t"] }
+  - id: s12
+    hu: "– És senki sem harcolt ellenük?"
+    en: "\"And did nobody fight against them?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (neither)", lemma: "sem" }
+      - { t: "harcolt", g: "fought", lemma: "harcol", parts: ["harcol", "t"] }
+      - { t: "ellenük", g: "against them", lemma: "ellene" }
+  - id: s13
+    hu: "– De igen! 1552-ben Eger várában körülbelül kétezer ember harcolt egy óriási sereg ellen, és ők győztek."
+    en: "\"Of course they did! In 1552 about two thousand people in the castle of Eger fought against an enormous army, and they won.\""
+    tokens:
+      - { t: "De", g: "but (yes, they did)", lemma: "de" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "1552-ben", g: "in 1552", lemma: "1552", checked: "a number in figures with its case ending" }
+      - { t: "Eger", g: "Eger", name: true }
+      - { t: "várában", g: "in the castle of", lemma: "vár", parts: ["vár", "á", "ban"] }
+      - { t: "körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "kétezer", g: "two thousand", lemma: "kétezer" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "harcolt", g: "fought", lemma: "harcol", parts: ["harcol", "t"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "óriási", g: "enormous", lemma: "óriási" }
+      - { t: "sereg", g: "army", lemma: "sereg" }
+      - { t: "ellen", g: "against", lemma: "ellen", pos: "postp" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ők", g: "they", lemma: "ők" }
+      - { t: "győztek", g: "they won", lemma: "győz", parts: ["győz", "t", "ek"] }
+  - id: s14
+    hu: "– Buda azonban csak 1686-ban lett újra szabad. A legtöbb könyv akkor már nem volt ott."
+    en: "\"Buda, however, was not freed until 1686. By then most of the books were no longer there.\""
+    tokens:
+      - { t: "Buda", g: "Buda", name: true }
+      - { t: "azonban", g: "however", lemma: "azonban" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "1686-ban", g: "in 1686", lemma: "1686", checked: "a number in figures with its case ending" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "legtöbb", g: "most", lemma: "legtöbb" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "már", g: "already (with nem: no longer)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+  - id: s15
+    hu: "– Elégtek? – kérdezi Máté."
+    en: "\"Did they burn?\" asks Máté."
+    tokens:
+      - { t: "Elégtek", g: "did they burn", lemma: "elég", pos: "verb" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Máté", g: "Máté", name: true }
+  - id: s16
+    hu: "– Sok könyv eltűnt. Másokat a törökök már 1526-ban magukkal vittek a szultán palotájába."
+    en: "\"Many books disappeared. The Turks took others with them to the sultan's palace as early as 1526.\""
+    tokens:
+      - { t: "Sok", g: "many", lemma: "sok" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "eltűnt", g: "disappeared", lemma: "eltűnik", parts: ["eltűn", "t"] }
+      - { t: "Másokat", g: "others (object)", lemma: "más" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törökök", g: "Turks", lemma: "török", parts: ["török", "ök"] }
+      - { t: "már", g: "already (as early as)", lemma: "már" }
+      - { t: "1526-ban", g: "in 1526", lemma: "1526", checked: "a number in figures with its case ending" }
+      - { t: "magukkal", g: "with them", lemma: "maguk", parts: ["maguk", "kal"] }
+      - { t: "vittek", g: "they took", lemma: "visz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szultán", g: "sultan", lemma: "szultán" }
+      - { t: "palotájába", g: "to the palace of", lemma: "palota", parts: ["palotá", "já", "ba"] }
+  - id: s17
+    hu: "– 1862-ben magyar tudósok jártak a palotában, és megtalálták Mátyás néhány könyvét."
+    en: "\"In 1862 Hungarian scholars visited the palace and found some of Matthias's books.\""
+    tokens:
+      - { t: "1862-ben", g: "in 1862", lemma: "1862", checked: "a number in figures with its case ending" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "tudósok", g: "scholars", lemma: "tudós", parts: ["tudós", "ok"] }
+      - { t: "jártak", g: "they visited (were in)", lemma: "jár", parts: ["jár", "t", "ak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "palotában", g: "in the palace", lemma: "palota", parts: ["palotá", "ban"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megtalálták", g: "they found", lemma: "megtalál", parts: ["megtalál", "t", "ák"] }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "néhány", g: "some", lemma: "néhány" }
+      - { t: "könyvét", g: "books of", lemma: "könyv", parts: ["könyv", "é", "t"] }
+  - id: s18
+    hu: "Máté gyorsan számol. – Az több mint háromszáz év!"
+    en: "Máté quickly does the sum. \"That's more than three hundred years!\""
+    tokens:
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "számol", g: "calculates", lemma: "számol" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "több", g: "more", lemma: "több" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "háromszáz", g: "three hundred", lemma: "háromszáz" }
+      - { t: "év", g: "year", lemma: "év" }
+  - id: s19
+    hu: "– Bizony. Aztán 1877-ben a szultán harmincöt régi könyvet küldött ajándékba. Ezek közül tizennégy Mátyás könyve volt."
+    en: "\"It certainly is. Then in 1877 the sultan sent thirty-five old books as a gift. Fourteen of them had been Matthias's.\""
+    tokens:
+      - { t: "Bizony", g: "indeed", lemma: "bizony" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "1877-ben", g: "in 1877", lemma: "1877", checked: "a number in figures with its case ending" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szultán", g: "sultan", lemma: "szultán" }
+      - { t: "harmincöt", g: "thirty-five", lemma: "harmincöt" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "küldött", g: "sent", lemma: "küld", parts: ["küld", "ött"] }
+      - { t: "ajándékba", g: "as a gift", lemma: "ajándék", parts: ["ajándék", "ba"] }
+      - { t: "Ezek", g: "these", lemma: "ez", parts: ["Ez", "ek"] }
+      - { t: "közül", g: "of (out of)", lemma: "közül" }
+      - { t: "tizennégy", g: "fourteen", lemma: "tizennégy" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "könyve", g: "book of", lemma: "könyv", parts: ["könyv", "e"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s20
+    hu: "– És mennyit kellett fizetnie, mert ilyen sokat késett?"
+    en: "\"And how much did he have to pay for being so late?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mennyit", g: "how much (object)", lemma: "mennyi", parts: ["mennyi", "t"] }
+      - { t: "kellett", g: "was it necessary", lemma: "kell", parts: ["kell", "ett"] }
+      - { t: "fizetnie", g: "for him to pay", lemma: "fizet", parts: ["fizet", "nie"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "késett", g: "he was late", lemma: "késik", parts: ["kés", "ett"] }
+  - id: s21
+    hu: "– Semmit. Egy szultántól nem kérünk pénzt."
+    en: "\"Nothing. We don't ask a sultan for money.\""
+    tokens:
+      - { t: "Semmit", g: "nothing (object)", lemma: "semmi", parts: ["Semmi", "t"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "szultántól", g: "from a sultan", lemma: "szultán", parts: ["szultán", "tól"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kérünk", g: "we ask for", lemma: "kér", parts: ["kér", "ünk"] }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+  - id: s22
+    hu: "Máté mosolyog. – És tőlem?"
+    en: "Máté smiles. \"And from me?\""
+    tokens:
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "tőlem", g: "from me", lemma: "tőle" }
+  - id: s23
+    hu: "Judit néni is mosolyog. – Te nem vagy szultán. Kétszáz forintot kérek."
+    en: "Judit smiles too. \"You are not a sultan. Two hundred forints, please.\""
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "néni", g: "(respectful title for an older woman)", lemma: "néni" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "szultán", g: "sultan", lemma: "szultán" }
+      - { t: "Kétszáz", g: "two hundred", lemma: "kétszáz" }
+      - { t: "forintot", g: "forint (object)", lemma: "forint", parts: ["forint", "ot"] }
+      - { t: "kérek", g: "I ask for", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s24
+    hu: "Máté fizet, aztán a könyvtáros mutat neki valamit a számítógépen: Mátyás egyik könyvét."
+    en: "Máté pays, and then the librarian shows him something on the computer: one of Matthias's books."
+    tokens:
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "fizet", g: "pays", lemma: "fizet" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtáros", g: "librarian", lemma: "könyvtáros" }
+      - { t: "mutat", g: "shows", lemma: "mutat" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "számítógépen", g: "on the computer", lemma: "számítógép", parts: ["számítógép", "en"] }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "könyvét", g: "his book (object)", lemma: "könyv", parts: ["könyv", "é", "t"] }
+  - id: s25
+    hu: "A könyvön egy fekete madár van, a csőrében gyűrűvel."
+    en: "On the book there is a black bird with a ring in its beak."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "könyvön", g: "on the book", lemma: "könyv", parts: ["könyv", "ön"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "madár", g: "bird", lemma: "madár" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csőrében", g: "in its beak", lemma: "csőr", pos: "noun" }
+      - { t: "gyűrűvel", g: "with a ring", lemma: "gyűrű", parts: ["gyűrű", "vel"] }
+  - id: s26
+    hu: "– Ez egy holló – mondja Judit néni. – Mátyás családjának a címerében is ott van."
+    en: "\"That is a raven,\" says Judit. \"It's in the coat of arms of Matthias's family too.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "holló", g: "raven", lemma: "holló" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "néni", g: "(respectful title for an older woman)", lemma: "néni" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "családjának", g: "of the family of", lemma: "család", parts: ["család", "já", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címerében", g: "in the coat of arms of", lemma: "címer", parts: ["címer", "é", "ben"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s27
+    hu: "Máté sokáig nézi a képet. – Gyönyörű. Én ezt sosem adnám vissza."
+    en: "Máté looks at the picture for a long time. \"It's beautiful. I would never give this back.\""
+    tokens:
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+      - { t: "Gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "sosem", g: "never", lemma: "sosem" }
+      - { t: "adnám", g: "I would give", lemma: "ad", parts: ["ad", "ná", "m"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+  - id: s28
+    hu: "– Tudom – feleli Judit néni, és gyorsan kikapcsolja a számítógépet."
+    en: "\"I know,\" answers Judit, and quickly switches off the computer."
+    tokens:
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "néni", g: "(respectful title for an older woman)", lemma: "néni" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "kikapcsolja", g: "switches off", lemma: "kikapcsol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "számítógépet", g: "computer (object)", lemma: "számítógép", parts: ["számítógép", "et"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért fél Máté bemenni a könyvtárba?"
+      options: ["Mert két évet késett.", "Mert otthon hagyta a könyvet.", "Mert nem szeret olvasni."]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt Mátyás király könyvtára?"
+      options: ["Egerben", "Mohácsnál", "Budán"]
+      correctIndex: 2
+  - id: q3
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "1526-ban a török sereg ___ győzte le a magyarokat."
+      options: ["Budánál", "Mohácsnál", "Egernél"]
+      correct: "Mohácsnál"
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált a szultán 1877-ben?"
+      options: ["Eladta a könyveket.", "Régi könyveket küldött ajándékba.", "Új könyvtárat épített."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Egy kicsit elkéstem.", en: "I'm a little late." }
+  - { n: 2, hu: "És hol vannak most?", en: "And where are they now?" }
+  - { n: 3, hu: "Ez hosszú történet.", en: "That's a long story." }

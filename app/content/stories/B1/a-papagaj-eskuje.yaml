@@ -1,0 +1,408 @@
+id: story-a-papagaj-eskuje
+title: "A papagáj esküje"
+titleEn: "The parrot's oath"
+level: B1
+series: hungary
+position: 27
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["papagáj", "eskü", "esküszik", "állampolgár", "polgármester", "állampolgársági", "köztársasági", "városháza"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), Article G (the child of a Hungarian citizen is a Hungarian citizen by birth): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Act LV of 1993 on Hungarian Citizenship, §4, §6 and §7 (as a rule eight years of living in Hungary; the President of the Republic decides; the oath before the mayor, its words, and citizenship from the day of the oath): https://njt.jog.gov.hu/jogszabaly/1993-55-00-00"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Daniela tizenegy éve él Magyarországon. Van egy férje, egy kisfia, Máté, és egy zöld papagája, Rió."
+    en: "Daniela has lived in Hungary for eleven years. She has a husband, a little son, Máté, and a green parrot, Rió."
+    tokens:
+      - { t: "Daniela", g: "Daniela", name: true }
+      - { t: "tizenegy", g: "eleven", lemma: "tizenegy" }
+      - { t: "éve", g: "for years", lemma: "év", parts: ["év", "e"] }
+      - { t: "él", g: "lives", lemma: "él" }
+      - { t: "Magyarországon", g: "in Hungary", name: true }
+      - { t: "Van", g: "she has (there is)", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férje", g: "husband (hers)", lemma: "férj", parts: ["férj", "e"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisfia", g: "little son (hers)", lemma: "kisfiú" }
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "papagája", g: "parrot (hers)", lemma: "papagáj", parts: ["papagáj", "a"] }
+      - { t: "Rió", g: "Rió", name: true }
+  - id: s2
+    hu: "Tavaly letette az állampolgársági vizsgát. Ma végre levelet kapott: a köztársasági elnök igent mondott."
+    en: "Last year she passed the citizenship exam. Today she finally received a letter: the President of the Republic has said yes."
+    tokens:
+      - { t: "Tavaly", g: "last year", lemma: "tavaly" }
+      - { t: "letette", g: "she passed", lemma: "letesz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állampolgársági", g: "citizenship", lemma: "állampolgársági" }
+      - { t: "vizsgát", g: "exam (object)", lemma: "vizsga", parts: ["vizsgá", "t"] }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "köztársasági", g: "of the republic", lemma: "köztársasági" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+      - { t: "igent", g: "yes (object)", lemma: "igen", parts: ["igen", "t"] }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+  - id: s3
+    hu: "– Akkor most már magyar vagy? – kérdezi Máté."
+    en: "\"So are you Hungarian now?\" asks Máté."
+    tokens:
+      - { t: "Akkor", g: "so (then)", lemma: "akkor" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "vagy", g: "are you", lemma: "van", pos: "verb" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Máté", g: "Máté", name: true }
+  - id: s4
+    hu: "– Még nem. Előbb esküt kell tennem a polgármester előtt. Azon a napon leszek magyar állampolgár."
+    en: "\"Not yet. First I have to take an oath before the mayor. On that day I'll become a Hungarian citizen.\""
+    tokens:
+      - { t: "Még", g: "yet (with nem: not yet)", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "Előbb", g: "first", lemma: "előbb" }
+      - { t: "esküt", g: "oath (object)", lemma: "eskü", parts: ["eskü", "t"] }
+      - { t: "kell", g: "(I) must", lemma: "kell" }
+      - { t: "tennem", g: "to take (for me)", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármester", g: "mayor", lemma: "polgármester" }
+      - { t: "előtt", g: "before (in front of)", lemma: "előtt" }
+      - { t: "Azon", g: "on that", lemma: "az", parts: ["Az", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "napon", g: "on (that) day", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "leszek", g: "I will become", lemma: "lesz", parts: ["lesz", "ek"] }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "állampolgár", g: "citizen", lemma: "állampolgár" }
+  - id: s5
+    hu: "– Nekem is kell esküdnöm?"
+    en: "\"Do I have to swear an oath too?\""
+    tokens:
+      - { t: "Nekem", g: "for me", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kell", g: "(I) must", lemma: "kell" }
+      - { t: "esküdnöm", g: "to swear (for me)", lemma: "esküszik" }
+  - id: s6
+    hu: "– Neked nem. Apa magyar állampolgár, ezért te is az vagy születésed óta."
+    en: "\"Not you. Dad is a Hungarian citizen, so you are one too, and have been since you were born.\""
+    tokens:
+      - { t: "Neked", g: "for you", lemma: "te" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "állampolgár", g: "citizen", lemma: "állampolgár" }
+      - { t: "ezért", g: "so", lemma: "ezért" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "az", g: "one (a citizen)", lemma: "az" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "születésed", g: "your birth", lemma: "születés", parts: ["születés", "ed"] }
+      - { t: "óta", g: "since", lemma: "óta" }
+  - id: s7
+    hu: "Daniela minden este a konyhában gyakorol."
+    en: "Daniela practises in the kitchen every evening."
+    tokens:
+      - { t: "Daniela", g: "Daniela", name: true }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "gyakorol", g: "practises", lemma: "gyakorol" }
+  - id: s8
+    hu: "– Én, Daniela, esküszöm, hogy Magyarországot hazámnak tekintem…"
+    en: "\"I, Daniela, swear that I regard Hungary as my homeland…\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "Daniela", g: "Daniela", name: true }
+      - { t: "esküszöm", g: "I swear", lemma: "esküszik", parts: ["esküsz", "öm"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "Magyarországot", g: "Hungary (object)", name: true }
+      - { t: "hazámnak", g: "as my homeland", lemma: "haza", parts: ["hazá", "m", "nak"] }
+      - { t: "tekintem", g: "I regard", lemma: "tekint", parts: ["tekint", "em"] }
+  - id: s9
+    hu: "A szöveg nem hosszú, de egy szónál mindig megáll."
+    en: "The text isn't long, but she always stops at one word."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szöveg", g: "text", lemma: "szöveg" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "szónál", g: "at (the) word", lemma: "szó", parts: ["szó", "nál"] }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "megáll", g: "she stops", lemma: "megáll" }
+  - id: s10
+    hu: "– Az Alap… az Alap… – mondja. – Az Alaptörvényt! – kiabálja Rió."
+    en: "\"The Funda… the Funda…\" she says. \"The Fundamental Law!\" shouts Rió."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "Alap", g: "Funda-", name: true, checked: "the first half of the title Alaptörvény (Fundamental Law), broken off" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Alap", g: "Funda-", name: true, checked: "the first half of the title Alaptörvény (Fundamental Law), broken off" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "Alaptörvényt", g: "Fundamental Law (object)", name: true }
+      - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
+      - { t: "Rió", g: "Rió", name: true }
+  - id: s11
+    hu: "Máté nevet. – Rió már jobban tudja, mint te!"
+    en: "Máté laughs. \"Rió already knows it better than you!\""
+    tokens:
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "Rió", g: "Rió", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "jobban", g: "better", lemma: "jól" }
+      - { t: "tudja", g: "knows (it)", lemma: "tud" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "te", g: "you", lemma: "te" }
+  - id: s12
+    hu: "Két hét múlva a papagáj már kívülről tudja az egész esküt. Reggel hatkor kezdi."
+    en: "Two weeks later the parrot already knows the whole oath by heart. It starts at six in the morning."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papagáj", g: "parrot", lemma: "papagáj" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "kívülről", g: "by heart", lemma: "kívülről" }
+      - { t: "tudja", g: "knows (it)", lemma: "tud" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "esküt", g: "oath (object)", lemma: "eskü", parts: ["eskü", "t"] }
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "hatkor", g: "at six", lemma: "hat", parts: ["hat", "kor"] }
+      - { t: "kezdi", g: "he starts (it)", lemma: "kezd", parts: ["kezd", "i"] }
+  - id: s13
+    hu: "– Esküszöm! – kiabálja olyan hangosan, hogy a szomszédok is felébrednek."
+    en: "\"I swear!\" it shouts so loudly that the neighbours wake up too."
+    tokens:
+      - { t: "Esküszöm", g: "I swear", lemma: "esküszik", parts: ["Esküsz", "öm"] }
+      - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "felébrednek", g: "they wake up", lemma: "felébred", parts: ["felébred", "nek"] }
+  - id: s14
+    hu: "Az eskü napján Daniela piros ruhát vesz fel. A férje virágot hoz, Máté pedig egy nagy dobozt."
+    en: "On the day of the oath Daniela puts on a red dress. Her husband brings flowers, and Máté a big box."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "eskü", g: "oath", lemma: "eskü" }
+      - { t: "napján", g: "on the day of", lemma: "nap", parts: ["nap", "já", "n"] }
+      - { t: "Daniela", g: "Daniela", name: true }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "ruhát", g: "dress (object)", lemma: "ruha", parts: ["ruhá", "t"] }
+      - { t: "vesz", g: "puts on (with fel)", lemma: "vesz" }
+      - { t: "fel", g: "on (completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férje", g: "husband (hers)", lemma: "férj", parts: ["férj", "e"] }
+      - { t: "virágot", g: "flowers (object)", lemma: "virág", parts: ["virág", "ot"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+  - id: s15
+    hu: "– Mi van a dobozban? – Meglepetés – feleli a kisfiú."
+    en: "\"What's in the box?\" \"A surprise,\" answers the little boy."
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozban", g: "in the box", lemma: "doboz", parts: ["doboz", "ban"] }
+      - { t: "Meglepetés", g: "surprise", lemma: "meglepetés" }
+      - { t: "feleli", g: "he answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+  - id: s16
+    hu: "A városházán a polgármester kedvesen fogadja őket."
+    en: "The mayor welcomes them warmly at the town hall."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "városházán", g: "at the town hall", lemma: "városháza", parts: ["városházá", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármester", g: "mayor", lemma: "polgármester" }
+      - { t: "kedvesen", g: "kindly", lemma: "kedves", parts: ["kedves", "en"] }
+      - { t: "fogadja", g: "welcomes", lemma: "fogad" }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+  - id: s17
+    hu: "Daniela feláll, és hangosan beszélni kezd. Az első mondat jól megy. A másodikat is elkezdi."
+    en: "Daniela stands up and starts to speak loudly. The first sentence goes well. She starts the second one too."
+    tokens:
+      - { t: "Daniela", g: "Daniela", name: true }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "beszélni", g: "to speak", lemma: "beszél", parts: ["beszél", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "mondat", g: "sentence", lemma: "mondat" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "másodikat", g: "second one (object)", lemma: "második", parts: ["második", "at"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elkezdi", g: "she starts", lemma: "elkezd", parts: ["elkezd", "i"] }
+  - id: s18
+    hu: "Aztán hirtelen megáll. Nem jut eszébe a következő szó. Mindenki vár."
+    en: "Then she suddenly stops. She can't think of the next word. Everyone is waiting."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "hirtelen", g: "suddenly", lemma: "hirtelen" }
+      - { t: "megáll", g: "she stops", lemma: "megáll" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "jut", g: "comes (with eszébe: comes to her mind)", lemma: "jut" }
+      - { t: "eszébe", g: "into her mind", lemma: "ész" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "következő", g: "next", lemma: "következő" }
+      - { t: "szó", g: "word", lemma: "szó" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "vár", g: "is waiting", lemma: "vár" }
+  - id: s19
+    hu: "– Az Alaptörvényt! – kiabálja valaki a dobozból."
+    en: "\"The Fundamental Law!\" shouts someone from the box."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "Alaptörvényt", g: "Fundamental Law (object)", name: true }
+      - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozból", g: "from the box", lemma: "doboz", parts: ["doboz", "ból"] }
+  - id: s20
+    hu: "Az egész terem nevet. Daniela is nevet, és már egyáltalán nem fél. Szépen végigmondja az esküt."
+    en: "The whole room laughs. Daniela laughs too, and she isn't afraid at all any more. She recites the rest of the oath beautifully."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "terem", g: "hall", lemma: "terem" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "Daniela", g: "Daniela", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "már", g: "any more (with nem)", lemma: "már" }
+      - { t: "egyáltalán", g: "at all", lemma: "egyáltalán" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fél", g: "she is afraid", lemma: "fél", pos: "verb" }
+      - { t: "Szépen", g: "beautifully", lemma: "szép", parts: ["Szép", "en"] }
+      - { t: "végigmondja", g: "she says to the end", lemma: "végigmond", checked: "végig (to the end) and mond (to say), third person singular present, definite" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esküt", g: "oath (object)", lemma: "eskü", parts: ["eskü", "t"] }
+  - id: s21
+    hu: "– Gratulálok! – mondja a polgármester. – Ön mától magyar állampolgár."
+    en: "\"Congratulations!\" says the mayor. \"From today you are a Hungarian citizen.\""
+    tokens:
+      - { t: "Gratulálok", g: "congratulations (I congratulate)", lemma: "gratulál", parts: ["Gratulál", "ok"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármester", g: "mayor", lemma: "polgármester" }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "mától", g: "from today", lemma: "ma", parts: ["má", "tól"] }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "állampolgár", g: "citizen", lemma: "állampolgár" }
+  - id: s22
+    hu: "Aztán a dobozra néz. – És ez az úr? Ő is szeretne az lenni?"
+    en: "Then he looks at the box. \"And this gentleman? Would he like to be one too?\""
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozra", g: "at the box", lemma: "doboz", parts: ["doboz", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "úr", g: "gentleman", lemma: "úr" }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "szeretne", g: "would he like", lemma: "szeret", parts: ["szeret", "ne"] }
+      - { t: "az", g: "one (a citizen)", lemma: "az" }
+      - { t: "lenni", g: "to be", lemma: "lesz" }
+  - id: s23
+    hu: "– Ő még csak két éve lakik itt – mondja Máté. – Általában nyolc év kell hozzá."
+    en: "\"He's only lived here for two years,\" says Máté. \"Usually you need eight.\""
+    tokens:
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "még", g: "yet (with csak: only ... so far)", lemma: "még" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "éve", g: "for years", lemma: "év", parts: ["év", "e"] }
+      - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "Általában", g: "usually", lemma: "általában" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "hozzá", g: "for it", lemma: "hozzá" }
+  - id: s24
+    hu: "– Addig tanulhat a vizsgára – mondja a polgármester."
+    en: "\"He can study for the exam until then,\" says the mayor."
+    tokens:
+      - { t: "Addig", g: "until then", lemma: "addig" }
+      - { t: "tanulhat", g: "he can study", lemma: "tanul", parts: ["tanul", "hat"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizsgára", g: "for the exam", lemma: "vizsga", parts: ["vizsgá", "ra"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármester", g: "mayor", lemma: "polgármester" }
+  - id: s25
+    hu: "– Esküszöm! – feleli Rió."
+    en: "\"I swear!\" answers Rió."
+    tokens:
+      - { t: "Esküszöm", g: "I swear", lemma: "esküszik", parts: ["Esküsz", "öm"] }
+      - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Rió", g: "Rió", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki dönt arról, hogy Daniela magyar állampolgár lehet?"
+      options: ["A polgármester", "A köztársasági elnök", "A férje"]
+      correctIndex: 1
+  - id: q2
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Daniela akkor lesz magyar állampolgár, amikor ___."
+      options: ["leteszi az esküt", "levelet kap", "levizsgázik"]
+      correct: "leteszi az esküt"
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért magyar állampolgár Máté?"
+      options: ["Mert letette a vizsgát.", "Mert tud egy magyar esküt.", "Mert az apja magyar állampolgár."]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mond a papagáj a városházán, amikor Daniela megáll?"
+      options: ["„Az Alaptörvényt!”", "„Gratulálok!”", "„Meglepetés!”"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Nem jut eszembe a szó.", en: "I can't think of the word." }
+  - { n: 2, hu: "Gratulálok!", en: "Congratulations!" }
+  - { n: 3, hu: "Mi van a dobozban?", en: "What's in the box?" }

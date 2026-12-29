@@ -7,6 +7,9 @@ provenance:
   validatedBy: "codex (OpenAI)"
   validatedOn: "2026-12-29"
   moeVerdict: "pass-with-fixes"
+readers:
+  - story-a-papagaj-eskuje
+  - story-pali-bacsi-utlevele
 words:
   - { hu: "állampolgár", en: "citizen" }
   - { hu: "állampolgárság", en: "citizenship" }

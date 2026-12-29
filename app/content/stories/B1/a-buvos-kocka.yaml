@@ -1,0 +1,459 @@
+id: story-a-buvos-kocka
+title: "A bűvös kocka"
+titleEn: "The magic cube"
+level: B1
+series: hungary
+position: 23
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["kocka", "matrica", "bűvös", "mágnes", "gumi", "forgatás", "Nobel-díj"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Wikipedia, Rubik-kocka (invented by Ernő Rubik in 1974; sold as the magic cube, renamed in 1980; rubber bands and magnets did not hold it together, the shape of the pieces does; made to show movement in space; over 43 quintillion positions; twenty turns are enough from any of them): https://hu.wikipedia.org/wiki/Rubik-kocka"
+  - "Nobel Prize, Albert Szent-Györgyi (the prize of 1937, at the University of Szeged): https://www.nobelprize.org/prizes/medicine/1937/szent-gyorgyi/facts/"
+  - "Nobel Prize, Katalin Karikó (the prize of 2023, with Drew Weissman; professor at Szeged University): https://www.nobelprize.org/prizes/medicine/2023/kariko/facts/"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Bence és a nagyapja vonattal utazik Szegedre. Az út hosszú, és Bence otthon felejtette a telefonját."
+    en: "Bence and his grandfather are travelling to Szeged by train. The journey is long, and Bence has left his phone at home."
+    tokens:
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagyapja", g: "his grandfather", lemma: "nagyapa" }
+      - { t: "vonattal", g: "by train", lemma: "vonat", parts: ["vonat", "tal"] }
+      - { t: "utazik", g: "travels", lemma: "utazik", parts: ["utaz", "ik"] }
+      - { t: "Szegedre", g: "to Szeged", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "út", g: "journey", lemma: "út" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "felejtette", g: "left (forgot)", lemma: "felejt", parts: ["felejt", "ett", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonját", g: "his phone (object)", lemma: "telefon", parts: ["telefon", "já", "t"] }
+  - id: s2
+    hu: "– Van itt valami jobb – mondja nagyapa, és egy régi, színes kockát vesz elő a táskájából."
+    en: "\"I have something better here,\" says Grandpa, and takes an old, coloured cube out of his bag."
+    tokens:
+      - { t: "Van", g: "is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "jobb", g: "better", lemma: "jó" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "nagyapa", g: "Grandpa", lemma: "nagyapa" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "színes", g: "coloured", lemma: "színes" }
+      - { t: "kockát", g: "cube (object)", lemma: "kocka", parts: ["kocká", "t"] }
+      - { t: "vesz", g: "takes (with elő: takes out)", lemma: "vesz" }
+      - { t: "elő", g: "out", lemma: "elő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskájából", g: "out of his bag", lemma: "táska", parts: ["táská", "já", "ból"] }
+  - id: s3
+    hu: "– 1979-ben vettem. Akkor még bűvös kocka volt a neve."
+    en: "\"I bought it in 1979. In those days it was still called the magic cube.\""
+    tokens:
+      - { t: "1979-ben", g: "in 1979", lemma: "1979", checked: "a number in figures with its case ending" }
+      - { t: "vettem", g: "I bought", lemma: "vesz" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "bűvös", g: "magic", lemma: "bűvös" }
+      - { t: "kocka", g: "cube", lemma: "kocka" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "neve", g: "its name", lemma: "név" }
+  - id: s4
+    hu: "Bence forgatni kezdi. Öt perc múlva minden oldala tele van különböző színekkel."
+    en: "Bence starts to turn it. Five minutes later every side is full of different colours."
+    tokens:
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "forgatni", g: "to turn", lemma: "forgat", parts: ["forgat", "ni"] }
+      - { t: "kezdi", g: "begins", lemma: "kezd", parts: ["kezd", "i"] }
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "oldala", g: "side of it", lemma: "oldal", parts: ["oldal", "a"] }
+      - { t: "tele", g: "full", lemma: "tele" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "különböző", g: "different", lemma: "különböző" }
+      - { t: "színekkel", g: "with colours", lemma: "szín", parts: ["szín", "ek", "kel"] }
+  - id: s5
+    hu: "– Ki találta ki ezt? – kérdezi mérgesen."
+    en: "\"Who invented this?\" he asks angrily."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "találta", g: "thought up (with ki: invented)", lemma: "talál", parts: ["talál", "t", "a"] }
+      - { t: "ki", g: "(part of the verb: invent)", lemma: "ki", pos: "adv" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "mérgesen", g: "angrily", lemma: "mérges", parts: ["mérges", "en"] }
+  - id: s6
+    hu: "– Rubik Ernő, 1974-ben. Neki sem volt könnyű dolga."
+    en: "\"Ernő Rubik, in 1974. It wasn't easy for him either.\""
+    tokens:
+      - { t: "Rubik", g: "Rubik", name: true }
+      - { t: "Ernő", g: "Ernő", name: true }
+      - { t: "1974-ben", g: "in 1974", lemma: "1974", checked: "a number in figures with its case ending" }
+      - { t: "Neki", g: "for him", lemma: "ő" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "volt", g: "had (there was)", lemma: "van", parts: ["vol", "t"] }
+      - { t: "könnyű", g: "easy", lemma: "könnyű" }
+      - { t: "dolga", g: "task (his)", lemma: "dolog" }
+  - id: s7
+    hu: "– Először gumiszalagokkal kötötte össze a kis kockákat, de a szalagok elszakadtak. Aztán mágnesekkel próbálta, de a kocka szétesett."
+    en: "\"First he tied the little cubes together with rubber bands, but they snapped. Then he tried magnets, but the cube fell apart.\""
+    tokens:
+      - { t: "Először", g: "first", lemma: "először" }
+      - { t: "gumiszalagokkal", g: "with rubber bands", lemma: "gumiszalag", checked: "gumi (rubber) and szalag (band), plural, with -val (with)" }
+      - { t: "kötötte", g: "he tied", lemma: "köt", parts: ["köt", "ött", "e"] }
+      - { t: "össze", g: "together", lemma: "össze" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "kockákat", g: "cubes (object)", lemma: "kocka", parts: ["kocká", "k", "at"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szalagok", g: "bands", lemma: "szalag", parts: ["szalag", "ok"] }
+      - { t: "elszakadtak", g: "broke (snapped)", lemma: "elszakad", checked: "elszakad (to break, to snap), third person plural past" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "mágnesekkel", g: "with magnets", lemma: "mágnes", parts: ["mágnes", "ek", "kel"] }
+      - { t: "próbálta", g: "he tried", lemma: "próbál", parts: ["próbál", "t", "a"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kocka", g: "cube", lemma: "kocka" }
+      - { t: "szétesett", g: "fell apart", lemma: "szétesik", parts: ["szétes", "ett"] }
+  - id: s8
+    hu: "– És mit csinált?"
+    en: "\"And what did he do?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "csinált", g: "did", lemma: "csinál", parts: ["csinál", "t"] }
+  - id: s9
+    hu: "– A kis kockáknak olyan formát adott, hogy összetartsák egymást. Nézd, ebben nincs sem gumi, sem mágnes!"
+    en: "\"He gave the little cubes a shape that makes them hold each other together. Look, there's no rubber band in this and no magnet!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "kockáknak", g: "to the cubes", lemma: "kocka", parts: ["kocká", "k", "nak"] }
+      - { t: "olyan", g: "such", lemma: "olyan" }
+      - { t: "formát", g: "shape (object)", lemma: "forma", parts: ["formá", "t"] }
+      - { t: "adott", g: "gave", lemma: "ad", parts: ["ad", "ott"] }
+      - { t: "hogy", g: "that (so that)", lemma: "hogy", pos: "conj" }
+      - { t: "összetartsák", g: "they hold together", lemma: "összetart", checked: "össze (together) and tart (to hold), third person plural subjunctive, definite" }
+      - { t: "egymást", g: "each other (object)", lemma: "egymás", parts: ["egymás", "t"] }
+      - { t: "Nézd", g: "look", lemma: "néz", parts: ["Néz", "d"] }
+      - { t: "ebben", g: "in this", lemma: "ez" }
+      - { t: "nincs", g: "there is not", lemma: "nincs" }
+      - { t: "sem", g: "neither", lemma: "sem" }
+      - { t: "gumi", g: "rubber band", lemma: "gumi" }
+      - { t: "sem", g: "nor", lemma: "sem" }
+      - { t: "mágnes", g: "magnet", lemma: "mágnes" }
+  - id: s10
+    hu: "– Pedig először nem is játékot akart csinálni. Csak azt akarta megmutatni, hogyan mozognak a dolgok a térben."
+    en: "\"And yet at first he didn't even want to make a toy. He only wanted to show how things move in space.\""
+    tokens:
+      - { t: "Pedig", g: "and yet", lemma: "pedig" }
+      - { t: "először", g: "at first", lemma: "először" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "játékot", g: "toy (object)", lemma: "játék", parts: ["játék", "ot"] }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "csinálni", g: "to make", lemma: "csinál", parts: ["csinál", "ni"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "akarta", g: "he wanted", lemma: "akar", parts: ["akar", "t", "a"] }
+      - { t: "megmutatni", g: "to show", lemma: "megmutat", parts: ["megmutat", "ni"] }
+      - { t: "hogyan", g: "how", lemma: "hogyan" }
+      - { t: "mozognak", g: "they move", lemma: "mozog", parts: ["mozog", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dolgok", g: "things", lemma: "dolog" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "térben", g: "in space", lemma: "tér", parts: ["tér", "ben"] }
+  - id: s11
+    hu: "– Csak később jött rá, hogy a kocka játéknak is jó. Aztán az egész világ ezt forgatta."
+    en: "\"Only later did he realise that the cube made a good toy too. Then the whole world was turning it.\""
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "jött", g: "came (with rá: realised)", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "rá", g: "(part of the verb: realise)", lemma: "rá", pos: "adv" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kocka", g: "cube", lemma: "kocka" }
+      - { t: "játéknak", g: "as a toy", lemma: "játék", parts: ["játék", "nak"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "világ", g: "world", lemma: "világ" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "forgatta", g: "was turning", lemma: "forgat", parts: ["forgat", "t", "a"] }
+  - id: s12
+    hu: "Bence tovább forgatja a kockát. Az egyik oldala már majdnem kész."
+    en: "Bence goes on turning the cube. One side is already almost done."
+    tokens:
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "tovább", g: "further (goes on turning)", lemma: "tovább", pos: "adv" }
+      - { t: "forgatja", g: "turns", lemma: "forgat", parts: ["forgat", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kockát", g: "cube (object)", lemma: "kocka", parts: ["kocká", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "oldala", g: "side of it", lemma: "oldal", parts: ["oldal", "a"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "kész", g: "done", lemma: "kész" }
+  - id: s13
+    hu: "Velük szemben egy nő mosolyog. – Tudod, hogy húsz forgatás mindig elég?"
+    en: "Opposite them a woman smiles. \"Do you know that twenty turns are always enough?\""
+    tokens:
+      - { t: "Velük", g: "them (with szemben: opposite them)", lemma: "vele" }
+      - { t: "szemben", g: "opposite", lemma: "szemben" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "Tudod", g: "you know", lemma: "tud", parts: ["Tud", "od"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "forgatás", g: "turn", lemma: "forgatás", pos: "noun", checked: "forgat (to turn) with -ás: a turn" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+  - id: s14
+    hu: "– Húsz? Én már kétszázat csináltam!"
+    en: "\"Twenty? I've already done two hundred!\""
+    tokens:
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "kétszázat", g: "two hundred (object)", lemma: "kétszáz", parts: ["kétszáz", "at"] }
+      - { t: "csináltam", g: "I did", lemma: "csinál", parts: ["csinál", "t", "am"] }
+  - id: s15
+    hu: "– Matematikát tanítok Szegeden – mondja a nő. – Ne csak egy színt nézz, hanem az egész kockát!"
+    en: "\"I teach mathematics in Szeged,\" says the woman. \"Don't look at just one colour. Look at the whole cube!\""
+    tokens:
+      - { t: "Matematikát", g: "mathematics (object)", lemma: "matematika", parts: ["Matematiká", "t"] }
+      - { t: "tanítok", g: "I teach", lemma: "tanít", parts: ["tanít", "ok"] }
+      - { t: "Szegeden", g: "in Szeged", lemma: "Szeged" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "színt", g: "colour (object)", lemma: "szín", parts: ["szín", "t"], pos: "noun" }
+      - { t: "nézz", g: "look", lemma: "néz", parts: ["néz", "z"] }
+      - { t: "hanem", g: "but", lemma: "hanem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "kockát", g: "cube (object)", lemma: "kocka", parts: ["kocká", "t"] }
+  - id: s16
+    hu: "– Szegeden sok okos ember él – mondja nagyapa. – Szent-Györgyi Albert is ott dolgozott, amikor 1937-ben Nobel-díjat kapott."
+    en: "\"A lot of clever people live in Szeged,\" says Grandpa. \"Albert Szent-Györgyi was working there too when he won the Nobel Prize in 1937.\""
+    tokens:
+      - { t: "Szegeden", g: "in Szeged", name: true }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "okos", g: "clever", lemma: "okos" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "él", g: "lives", lemma: "él" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "nagyapa", g: "Grandpa", lemma: "nagyapa" }
+      - { t: "Szent-Györgyi", g: "Szent-Györgyi", name: true }
+      - { t: "Albert", g: "Albert", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "dolgozott", g: "was working", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "1937-ben", g: "in 1937", lemma: "1937", checked: "a number in figures with its case ending" }
+      - { t: "Nobel-díjat", g: "Nobel Prize (object)", lemma: "Nobel-díj", parts: ["Nobel-díj", "at"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s17
+    hu: "– És Karikó Katalin is a szegedi egyetem professzora – teszi hozzá a nő. – Ő 2023-ban kapott Nobel-díjat."
+    en: "\"And Katalin Karikó is a professor at the university in Szeged too,\" adds the woman. \"She won a Nobel Prize in 2023.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "Karikó", g: "Karikó", name: true }
+      - { t: "Katalin", g: "Katalin", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szegedi", g: "of Szeged", lemma: "szegedi" }
+      - { t: "egyetem", g: "university", lemma: "egyetem" }
+      - { t: "professzora", g: "professor of", lemma: "professzor", parts: ["professzor", "a"] }
+      - { t: "teszi", g: "adds (with hozzá)", lemma: "tesz", parts: ["tesz", "i"] }
+      - { t: "hozzá", g: "to it (completes the verb)", lemma: "hozzá" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "2023-ban", g: "in 2023", lemma: "2023", checked: "a number in figures with its case ending" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "Nobel-díjat", g: "Nobel Prize (object)", lemma: "Nobel-díj", parts: ["Nobel-díj", "at"] }
+  - id: s18
+    hu: "– Ők biztosan ki tudnák rakni – mondja Bence."
+    en: "\"I'm sure they could solve it,\" says Bence."
+    tokens:
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "ki", g: "(part of the verb: solve)", lemma: "ki", pos: "adv" }
+      - { t: "tudnák", g: "they could", lemma: "tud", parts: ["tud", "ná", "k"] }
+      - { t: "rakni", g: "to put (with ki: to solve)", lemma: "rak", parts: ["rak", "ni"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Bence", g: "Bence", name: true }
+  - id: s19
+    hu: "– Ne add fel! Ők sem egy nap alatt lettek híresek."
+    en: "\"Don't give up! They didn't become famous in a day either.\""
+    tokens:
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "add", g: "give (with fel: give up)", lemma: "ad", parts: ["ad", "d"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "alatt", g: "in (under)", lemma: "alatt" }
+      - { t: "lettek", g: "they became", lemma: "lesz", parts: ["le", "tt", "ek"] }
+      - { t: "híresek", g: "famous", lemma: "híres", parts: ["híres", "ek"] }
+  - id: s20
+    hu: "Kecskeméten már két oldal kész. Szegeden mindenki leszáll, csak Bence ül még a helyén."
+    en: "By Kecskemét two sides are already done. At Szeged everyone gets off; only Bence is still in his seat."
+    tokens:
+      - { t: "Kecskeméten", g: "in Kecskemét", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "oldal", g: "side", lemma: "oldal" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "Szegeden", g: "in Szeged", name: true }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "leszáll", g: "gets off", lemma: "leszáll" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "helyén", g: "in his place", lemma: "hely", parts: ["hely", "é", "n"] }
+  - id: s21
+    hu: "– Még egy perc! – kéri. – Már csak három kis kocka van rossz helyen!"
+    en: "\"One more minute!\" he asks. \"There are only three little cubes in the wrong place now!\""
+    tokens:
+      - { t: "Még", g: "(one) more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "kéri", g: "asks", lemma: "kér", parts: ["kér", "i"] }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "kocka", g: "cube", lemma: "kocka" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "rossz", g: "wrong (bad)", lemma: "rossz" }
+      - { t: "helyen", g: "in a place", lemma: "hely", parts: ["hely", "en"] }
+  - id: s22
+    hu: "– Majd a buszon befejezed – mondja nagyapa."
+    en: "\"You can finish it on the bus,\" says Grandpa."
+    tokens:
+      - { t: "Majd", g: "then (in the future)", lemma: "majd" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "buszon", g: "on the bus", lemma: "busz", parts: ["busz", "on"] }
+      - { t: "befejezed", g: "you (will) finish", lemma: "befejez", parts: ["befejez", "ed"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "nagyapa", g: "Grandpa", lemma: "nagyapa" }
+  - id: s23
+    hu: "A buszon Bence végre boldog. – Kész! Nézd, nagyapa! Te hány nap alatt raktad ki először?"
+    en: "On the bus Bence is happy at last. \"Done! Look, Grandpa! How many days did it take you to solve it the first time?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "buszon", g: "on the bus", lemma: "busz", parts: ["busz", "on"] }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "Kész", g: "done", lemma: "kész" }
+      - { t: "Nézd", g: "look", lemma: "néz", parts: ["Néz", "d"] }
+      - { t: "nagyapa", g: "Grandpa", lemma: "nagyapa" }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "hány", g: "how many", lemma: "hány" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "alatt", g: "in (under)", lemma: "alatt" }
+      - { t: "raktad", g: "did you put (with ki: solve)", lemma: "rak", parts: ["rak", "t", "ad"] }
+      - { t: "ki", g: "(part of the verb: solve)", lemma: "ki", pos: "adv" }
+      - { t: "először", g: "for the first time", lemma: "először" }
+  - id: s24
+    hu: "Nagyapa az ablakon néz ki. – Én egy este alatt."
+    en: "Grandpa looks out of the window. \"Me? One evening.\""
+    tokens:
+      - { t: "Nagyapa", g: "Grandpa", lemma: "nagyapa" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakon", g: "through the window", lemma: "ablak", parts: ["ablak", "on"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "ki", g: "out", lemma: "ki", pos: "adv" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "alatt", g: "in (under)", lemma: "alatt" }
+  - id: s25
+    hu: "– Egy este alatt? Hogyan?"
+    en: "\"In one evening? How?\""
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "alatt", g: "in (under)", lemma: "alatt" }
+      - { t: "Hogyan", g: "how", lemma: "hogyan" }
+  - id: s26
+    hu: "– Egyszerűen – feleli nagyapa. – Levettem róla a színes matricákat, és színek szerint ragasztottam vissza őket."
+    en: "\"Easily,\" answers Grandpa. \"I took the coloured stickers off and stuck them back on by colour.\""
+    tokens:
+      - { t: "Egyszerűen", g: "simply", lemma: "egyszerűen" }
+      - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "nagyapa", g: "Grandpa", lemma: "nagyapa" }
+      - { t: "Levettem", g: "I took off", lemma: "levesz" }
+      - { t: "róla", g: "off it", lemma: "róla" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színes", g: "coloured", lemma: "színes" }
+      - { t: "matricákat", g: "stickers (object)", lemma: "matrica", parts: ["matricá", "k", "at"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "színek", g: "colours", lemma: "szín", parts: ["szín", "ek"] }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "ragasztottam", g: "I stuck (with vissza: stuck back)", lemma: "ragaszt", parts: ["ragaszt", "ott", "am"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit akart először megmutatni Rubik Ernő a kockával?"
+      options: ["Hogyan mozognak a dolgok a térben", "Hogyan kell színeket keverni", "Hogyan működik a mágnes"]
+      correctIndex: 0
+  - id: q2
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A nő szerint mindig elég ___ forgatás."
+      options: ["öt", "tíz", "húsz"]
+      correct: "húsz"
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor kapott Karikó Katalin Nobel-díjat?"
+      options: ["1937-ben", "1974-ben", "2023-ban"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hogyan rakta ki nagyapa a kockát egy este alatt?"
+      options: ["Megkérdezett egy tanárt.", "Levette és visszaragasztotta a matricákat.", "Húsz forgatással."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ki találta ki ezt?", en: "Who invented this?" }
+  - { n: 2, hu: "Ne add fel!", en: "Don't give up!" }
+  - { n: 3, hu: "Még egy perc!", en: "One more minute!" }

@@ -1,0 +1,439 @@
+id: story-biro-leszek
+title: "Bíró leszek"
+titleEn: "I'm going to be a judge"
+level: B1
+series: hungary
+position: 25
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["bíróság", "ügyész", "ügyvéd", "bűnös", "síp", "foci", "alkotmánybíróság", "döntő"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), Articles XXVIII, 24, 25, 26 and 29 (nobody may be considered guilty until a court has said so in a final judgment; the right to a defence; the fifteen members of the Constitutional Court, who check laws against the Fundamental Law; the Kúria is the highest court; judges are independent, subject only to the law and at least thirty-five years old; the prosecutor is the public accuser): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Marci kilencéves, és nagyon szereti a focit. Az édesanyja bíró."
+    en: "Marci is nine and loves football. His mother is a judge."
+    tokens:
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "kilencéves", g: "nine years old", lemma: "kilencéves", checked: "kilenc + éves, nine years old" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szereti", g: "loves", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "focit", g: "football (object)", lemma: "foci", parts: ["foci", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "édesanyja", g: "his mother", lemma: "édesanya" }
+      - { t: "bíró", g: "judge (also: referee)", lemma: "bíró" }
+  - id: s2
+    hu: "– Csak éppen sípja nincs – mondja Marci mindig az iskolában."
+    en: "\"Except that she hasn't got a whistle,\" Marci always says at school."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "éppen", g: "just", lemma: "éppen" }
+      - { t: "sípja", g: "whistle (hers)", lemma: "síp", parts: ["síp", "ja"] }
+      - { t: "nincs", g: "there is not", lemma: "nincs" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "at school", lemma: "iskola", parts: ["iskolá", "ban"] }
+  - id: s3
+    hu: "Ma nyílt nap van a bíróságon. A gyerekek is bemehetnek, és mindent megnézhetnek."
+    en: "Today is open day at the court. Children can go in too and look at everything."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nyílt", g: "open", lemma: "nyílt" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bíróságon", g: "at the court", lemma: "bíróság", parts: ["bíróság", "on"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "bemehetnek", g: "they can go in", lemma: "bemegy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "megnézhetnek", g: "they can look at", lemma: "megnéz", pos: "verb" }
+  - id: s4
+    hu: "Marci egy sárga és egy piros lapot tesz a zsebébe."
+    en: "Marci puts a yellow card and a red card in his pocket."
+    tokens:
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "lapot", g: "card (object)", lemma: "lap", parts: ["lap", "ot"] }
+      - { t: "tesz", g: "puts", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebébe", g: "into his pocket", lemma: "zseb", parts: ["zseb", "é", "be"] }
+  - id: s5
+    hu: "Az anyja egy nagy teremben várja. Hosszú, fekete ruha van rajta."
+    en: "His mother is waiting for him in a big courtroom. She is wearing a long black robe."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "teremben", g: "in a hall", lemma: "terem", parts: ["terem", "ben"] }
+      - { t: "várja", g: "is waiting for him", lemma: "vár" }
+      - { t: "Hosszú", g: "long", lemma: "hosszú" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "ruha", g: "robe (dress)", lemma: "ruha" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "rajta", g: "on her", lemma: "rajta", pos: "pron" }
+  - id: s6
+    hu: "– Anya, itt kinek adsz piros lapot? – kérdezi Marci."
+    en: "\"Mum, who do you give a red card to here?\" asks Marci."
+    tokens:
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "kinek", g: "to whom", lemma: "ki", parts: ["ki", "nek"] }
+      - { t: "adsz", g: "do you give", lemma: "ad", parts: ["ad", "sz"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "lapot", g: "card (object)", lemma: "lap", parts: ["lap", "ot"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Marci", g: "Marci", name: true }
+  - id: s7
+    hu: "– Senkinek – nevet az anyja. – Itt én döntöm el, hogy valaki bűnös-e. De előbb mindenkit meghallgatok."
+    en: "\"Nobody,\" laughs his mother. \"Here I decide whether someone is guilty. But first I listen to everybody.\""
+    tokens:
+      - { t: "Senkinek", g: "to nobody", lemma: "senki", parts: ["Senki", "nek"] }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "döntöm", g: "I decide (with el)", lemma: "dönt", parts: ["dönt", "öm"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "hogy", g: "(introduces the question: whether)", lemma: "hogy", pos: "conj" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "bűnös-e", g: "whether (someone is) guilty", lemma: "bűnös", checked: "bűnös (guilty) with the question particle -e (whether)" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "előbb", g: "first", lemma: "előbb" }
+      - { t: "mindenkit", g: "everybody (object)", lemma: "mindenki", parts: ["mindenki", "t"] }
+      - { t: "meghallgatok", g: "I listen to", lemma: "meghallgat", parts: ["meghallgat", "ok"] }
+  - id: s8
+    hu: "– Ott ül az ügyész. Ő azt mondja: ez az ember rosszat tett."
+    en: "\"The prosecutor sits there. He says: this person has done something wrong.\""
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ügyész", g: "prosecutor", lemma: "ügyész" }
+      - { t: "Ő", g: "he (or she)", lemma: "ő" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "rosszat", g: "(something) bad (object)", lemma: "rossz", parts: ["rossz", "at"] }
+      - { t: "tett", g: "did", lemma: "tesz", parts: ["te", "tt"] }
+  - id: s9
+    hu: "– A másik oldalon az ügyvéd ül. Ő védi azt az embert."
+    en: "\"The lawyer sits on the other side. She defends that person.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "oldalon", g: "on the side", lemma: "oldal", parts: ["oldal", "on"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ügyvéd", g: "lawyer", lemma: "ügyvéd" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "Ő", g: "she (or he)", lemma: "ő" }
+      - { t: "védi", g: "defends", lemma: "véd", parts: ["véd", "i"] }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "embert", g: "person (object)", lemma: "ember", parts: ["ember", "t"] }
+  - id: s10
+    hu: "– És ha az ügyész nagyon hangosan beszél? – Az sem segít neki."
+    en: "\"And if the prosecutor talks very loudly?\" \"That doesn't help him either.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ügyész", g: "prosecutor", lemma: "ügyész" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "beszél", g: "speaks", lemma: "beszél" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+      - { t: "neki", g: "him (to him)", lemma: "ő" }
+  - id: s11
+    hu: "– Senkit sem szabad bűnösnek tekinteni a bíróság végső döntése előtt. Ez nagyon fontos szabály."
+    en: "\"Nobody may be considered guilty before the court's final decision. That is a very important rule.\""
+    tokens:
+      - { t: "Senkit", g: "nobody (object)", lemma: "senki", parts: ["Senki", "t"] }
+      - { t: "sem", g: "(with senkit: nobody)", lemma: "sem" }
+      - { t: "szabad", g: "(it is) allowed", lemma: "szabad", pos: "adj" }
+      - { t: "bűnösnek", g: "guilty (as)", lemma: "bűnös", parts: ["bűnös", "nek"] }
+      - { t: "tekinteni", g: "to consider", lemma: "tekint", parts: ["tekint", "eni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bíróság", g: "court", lemma: "bíróság" }
+      - { t: "végső", g: "final", lemma: "végső" }
+      - { t: "döntése", g: "decision of", lemma: "döntés", parts: ["döntés", "e"] }
+      - { t: "előtt", g: "before", lemma: "előtt" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "szabály", g: "rule", lemma: "szabály" }
+  - id: s12
+    hu: "Marci gondolkodik. – És neked ki parancsol? A miniszter?"
+    en: "Marci thinks. \"And who gives you orders? The minister?\""
+    tokens:
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "neked", g: "to you", lemma: "te" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "parancsol", g: "gives orders", lemma: "parancsol" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "miniszter", g: "minister", lemma: "miniszter" }
+  - id: s13
+    hu: "– Senki. A bíró független. Csak a törvényt kell követnie."
+    en: "\"Nobody. A judge is independent. She only has to follow the law.\""
+    tokens:
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bíró", g: "judge", lemma: "bíró" }
+      - { t: "független", g: "independent", lemma: "független" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvényt", g: "law (object)", lemma: "törvény", parts: ["törvény", "t"] }
+      - { t: "kell", g: "(he or she) must", lemma: "kell" }
+      - { t: "követnie", g: "follow (his or her following)", lemma: "követ", parts: ["követ", "nie"] }
+  - id: s14
+    hu: "– Ez sokkal jobb, mint a foci! Ott mindig kiabálnak a bíróval."
+    en: "\"That's much better than football! There they always shout at the referee.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "sokkal", g: "much", lemma: "sokkal" }
+      - { t: "jobb", g: "better", lemma: "jó" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "foci", g: "football", lemma: "foci" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "kiabálnak", g: "they shout", lemma: "kiabál", parts: ["kiabál", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bíróval", g: "at the referee (with)", lemma: "bíró", parts: ["bíró", "val"] }
+  - id: s15
+    hu: "– És döntő is van? – Döntő nincs, de van Kúria. Az a legfőbb bíróság."
+    en: "\"And is there a final too?\" \"There's no final, but there is the Kúria. That's the highest court.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "döntő", g: "final", lemma: "döntő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Döntő", g: "final", lemma: "döntő" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Kúria", g: "Kúria", name: true }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legfőbb", g: "highest", lemma: "fő", parts: ["leg", "fő", "bb"] }
+      - { t: "bíróság", g: "court", lemma: "bíróság" }
+  - id: s16
+    hu: "– Van egy Alkotmánybíróság is. Ez a bíróság azt vizsgálja, hogy egy törvény megfelel-e az Alaptörvénynek."
+    en: "\"There's a Constitutional Court too. This court examines whether a law complies with the Fundamental Law.\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "Alkotmánybíróság", g: "Constitutional Court", lemma: "alkotmánybíróság" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bíróság", g: "court", lemma: "bíróság" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "vizsgálja", g: "examines", lemma: "vizsgál" }
+      - { t: "hogy", g: "(introduces the question: whether)", lemma: "hogy", pos: "conj" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "megfelel-e", g: "whether it complies with", lemma: "megfelel", checked: "megfelel (to agree with, to meet) with the question particle -e (whether)" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Alaptörvénynek", g: "with the Fundamental Law", name: true }
+  - id: s17
+    hu: "– Ott hány bíró van? – Tizenöt."
+    en: "\"How many judges are there?\" \"Fifteen.\""
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "hány", g: "how many", lemma: "hány" }
+      - { t: "bíró", g: "judge", lemma: "bíró" }
+      - { t: "van", g: "are there", lemma: "van" }
+      - { t: "Tizenöt", g: "fifteen", lemma: "tizenöt" }
+  - id: s18
+    hu: "– Értem – bólint Marci. – Tizenegy játékos és négy csere."
+    en: "\"I see,\" nods Marci. \"Eleven players and four substitutes.\""
+    tokens:
+      - { t: "Értem", g: "I understand", lemma: "ért" }
+      - { t: "bólint", g: "nods", lemma: "bólint" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "Tizenegy", g: "eleven", lemma: "tizenegy" }
+      - { t: "játékos", g: "player", lemma: "játékos" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "csere", g: "substitute", lemma: "csere" }
+  - id: s19
+    hu: "Hazafelé Marci nagyon komoly. – Anya, én is bíró leszek!"
+    en: "On the way home Marci is very serious. \"Mum, I'm going to be a judge too!\""
+    tokens:
+      - { t: "Hazafelé", g: "on the way home", lemma: "hazafelé" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "bíró", g: "judge", lemma: "bíró" }
+      - { t: "leszek", g: "I will be", lemma: "lesz", parts: ["lesz", "ek"] }
+  - id: s20
+    hu: "– Ahhoz legalább harmincöt évesnek kell lenned. – Nem baj. Addig focizom."
+    en: "\"You have to be at least thirty-five for that.\" \"That's all right. I'll play football until then.\""
+    tokens:
+      - { t: "Ahhoz", g: "for that", lemma: "az" }
+      - { t: "legalább", g: "at least", lemma: "legalább" }
+      - { t: "harmincöt", g: "thirty-five", lemma: "harmincöt" }
+      - { t: "évesnek", g: "years old", lemma: "éves", parts: ["éves", "nek"] }
+      - { t: "kell", g: "(you) must", lemma: "kell" }
+      - { t: "lenned", g: "be (your being)", lemma: "lesz" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "baj", g: "problem (trouble)", lemma: "baj" }
+      - { t: "Addig", g: "until then", lemma: "addig" }
+      - { t: "focizom", g: "I (will) play football", lemma: "focizik", checked: "focizik (to play football), first person singular present" }
+  - id: s21
+    hu: "Este az anyja kinyitja a hűtőt. A csokoládétorta fele hiányzik."
+    en: "In the evening his mother opens the fridge. Half the chocolate cake is missing."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőt", g: "fridge (object)", lemma: "hűtő", parts: ["hűtő", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "csokoládétorta", g: "chocolate cake", lemma: "csokoládétorta" }
+      - { t: "fele", g: "half of", lemma: "fél" }
+      - { t: "hiányzik", g: "is missing", lemma: "hiányzik", parts: ["hiányz", "ik"] }
+  - id: s22
+    hu: "– Marci! Ki ette meg a torta felét?"
+    en: "\"Marci! Who ate half the cake?\""
+    tokens:
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "ette", g: "ate", lemma: "eszik", parts: ["e", "tt", "e"] }
+      - { t: "meg", g: "up (completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "felét", g: "half of (object)", lemma: "fél" }
+  - id: s23
+    hu: "Marci az ajtóban áll. Csokoládés az egész arca."
+    en: "Marci is standing in the doorway. His whole face is covered in chocolate."
+    tokens:
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "in the doorway", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "Csokoládés", g: "covered in chocolate", lemma: "csokoládés", checked: "csokoládé (chocolate) with -s: with chocolate on it" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+  - id: s24
+    hu: "– Senkit sem szabad bűnösnek tekinteni a bíróság végső döntése előtt – feleli."
+    en: "\"Nobody may be considered guilty before the court's final decision,\" he answers."
+    tokens:
+      - { t: "Senkit", g: "nobody (object)", lemma: "senki", parts: ["Senki", "t"] }
+      - { t: "sem", g: "(with senkit: nobody)", lemma: "sem" }
+      - { t: "szabad", g: "(it is) allowed", lemma: "szabad", pos: "adj" }
+      - { t: "bűnösnek", g: "guilty (as)", lemma: "bűnös", parts: ["bűnös", "nek"] }
+      - { t: "tekinteni", g: "to consider", lemma: "tekint", parts: ["tekint", "eni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bíróság", g: "court", lemma: "bíróság" }
+      - { t: "végső", g: "final", lemma: "végső" }
+      - { t: "döntése", g: "decision of", lemma: "döntés", parts: ["döntés", "e"] }
+      - { t: "előtt", g: "before", lemma: "előtt" }
+      - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
+  - id: s25
+    hu: "– Rendben. Akkor mondd el, mi történt! Van ügyvéded?"
+    en: "\"All right. Then tell me what happened. Have you got a lawyer?\""
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "mondd", g: "tell (me)", lemma: "mond", parts: ["mond", "d"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "ügyvéded", g: "lawyer (yours)", lemma: "ügyvéd", parts: ["ügyvéd", "ed"] }
+  - id: s26
+    hu: "Marci a kutyára néz. A kutya feláll, és kimegy a konyhából."
+    en: "Marci looks at the dog. The dog gets up and walks out of the kitchen."
+    tokens:
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutyára", g: "at the dog", lemma: "kutya", parts: ["kutyá", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kimegy", g: "goes out", lemma: "kimegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhából", g: "from the kitchen", lemma: "konyha", parts: ["konyhá", "ból"] }
+  - id: s27
+    hu: "Marci végül előveszi a piros lapot, felmutatja magának, és bemegy a szobájába."
+    en: "In the end Marci takes out the red card, shows it to himself, and goes to his room."
+    tokens:
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "előveszi", g: "takes out", lemma: "elővesz", checked: "elő (out) and vesz (to take), third person singular present, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "lapot", g: "card (object)", lemma: "lap", parts: ["lap", "ot"] }
+      - { t: "felmutatja", g: "holds up (shows)", lemma: "felmutat", checked: "fel (up) and mutat (to show), third person singular present, definite" }
+      - { t: "magának", g: "to himself", lemma: "maga", parts: ["magá", "nak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "bemegy", g: "goes in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szobájába", g: "into his room", lemma: "szoba", parts: ["szobá", "já", "ba"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinál az ügyvéd a bíróságon?"
+      options: ["Védi azt az embert, akiről a bíróság dönt.", "Piros lapot ad az embereknek.", "Parancsol a bírónak."]
+      correctIndex: 0
+  - id: q2
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A bíró független, csak ___ kell követnie."
+      options: ["a minisztert", "az ügyészt", "a törvényt"]
+      correct: "a törvényt"
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány tagja van az Alkotmánybíróságnak?"
+      options: ["Tizenegy", "Tizenöt", "Harmincöt"]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki ette meg valószínűleg a torta felét?"
+      options: ["Marci", "A kutya", "Az ügyvéd"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ki ette meg a torta felét?", en: "Who ate half the cake?" }
+  - { n: 2, hu: "Én is bíró leszek.", en: "I'm going to be a judge too." }
+  - { n: 3, hu: "Ez nagyon fontos szabály.", en: "That is a very important rule." }

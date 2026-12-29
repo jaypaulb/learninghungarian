@@ -1,0 +1,424 @@
+id: story-merre-van-fehervar
+title: "Merre van Fehérvár?"
+titleEn: "Which way is Fehérvár?"
+level: B1
+series: hungary
+position: 24
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["kolostor", "hadi", "ábécé", "jegyzetel", "latin", "vizsgázik", "irodalom", "alapítólevél"]
+newGrammar: ["present-participle"]
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Budapest Government Office, study guide of September 2026 (the exam topic of literature: medieval, Renaissance and Baroque writers, among them Janus Pannonius and Bálint Balassi): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+  - "Wikipedia, Tihanyi alapítólevél (King Andrew I founded the monastery and had its land written down in 1055; a Latin text with 58 Hungarian words in it, among them the military road that goes to Fehérvár): https://hu.wikipedia.org/wiki/Tihanyi_alap%C3%ADt%C3%B3lev%C3%A9l"
+  - "Wikipedia, Halotti beszéd és könyörgés (the earliest Hungarian text in Latin letters, written between 1192 and 1195; hard to read, because there were too few Latin letters for the Hungarian sounds): https://hu.wikipedia.org/wiki/Halotti_besz%C3%A9d_%C3%A9s_k%C3%B6ny%C3%B6rg%C3%A9s"
+  - "Wikipedia, Janus Pannonius (wrote his poems in Latin): https://hu.wikipedia.org/wiki/Janus_Pannonius"
+  - "Wikipedia, Balassi Bálint (wrote his poems in Hungarian): https://hu.wikipedia.org/wiki/Balassi_B%C3%A1lint"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Réka és Olivér Tihanyban nyaralt. Ma biciklivel mennek haza Székesfehérvárra."
+    en: "Réka and Olivér have been on holiday in Tihany. Today they are cycling home to Székesfehérvár."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Olivér", g: "Olivér", name: true }
+      - { t: "Tihanyban", g: "in Tihany", name: true }
+      - { t: "nyaralt", g: "have been on holiday", lemma: "nyaral", parts: ["nyaral", "t"] }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "biciklivel", g: "by bicycle", lemma: "bicikli", parts: ["bicikli", "vel"] }
+      - { t: "mennek", g: "they are going", lemma: "megy" }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "Székesfehérvárra", g: "to Székesfehérvár", name: true }
+  - id: s2
+    hu: "Réka hétfőn irodalomból vizsgázik, ezért útközben is tanul."
+    en: "Réka has a literature exam on Monday, so she studies on the way too."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "hétfőn", g: "on Monday", lemma: "hétfő", parts: ["hétfő", "n"] }
+      - { t: "irodalomból", g: "in literature", lemma: "irodalom", parts: ["irodalom", "ból"] }
+      - { t: "vizsgázik", g: "has an exam", lemma: "vizsgázik", parts: ["vizsgáz", "ik"] }
+      - { t: "ezért", g: "so", lemma: "ezért" }
+      - { t: "útközben", g: "on the way", lemma: "útközben" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tanul", g: "studies", lemma: "tanul" }
+  - id: s3
+    hu: "– Janus Pannonius még latin nyelven írt – mondja. – Balassi Bálint már magyarul."
+    en: "\"Janus Pannonius still wrote in Latin,\" she says. \"Bálint Balassi was already writing in Hungarian.\""
+    tokens:
+      - { t: "Janus", g: "Janus", name: true }
+      - { t: "Pannonius", g: "Pannonius", name: true }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "latin", g: "Latin", lemma: "latin" }
+      - { t: "nyelven", g: "in (the) ... language", lemma: "nyelv", parts: ["nyelv", "en"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Balassi", g: "Balassi", name: true }
+      - { t: "Bálint", g: "Bálint", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+  - id: s4
+    hu: "– Engem most csak az érdekel, merre kell menni – feleli Olivér. – Nem működik a telefonom."
+    en: "\"All I'm interested in now is which way to go,\" answers Olivér. \"My phone isn't working.\""
+    tokens:
+      - { t: "Engem", g: "me", lemma: "én" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "az", g: "that (what follows)", lemma: "az" }
+      - { t: "érdekel", g: "interests", lemma: "érdekel" }
+      - { t: "merre", g: "which way", lemma: "merre" }
+      - { t: "kell", g: "(one) must", lemma: "kell" }
+      - { t: "menni", g: "to go", lemma: "megy" }
+      - { t: "feleli", g: "he answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Olivér", g: "Olivér", name: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "működik", g: "works", lemma: "működik", parts: ["működ", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonom", g: "my phone", lemma: "telefon", parts: ["telefon", "om"] }
+  - id: s5
+    hu: "Egy padon öreg bácsi ül. Könyvet olvas, és almát eszik."
+    en: "An old man is sitting on a bench. He is reading a book and eating an apple."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "padon", g: "on a bench", lemma: "pad", parts: ["pad", "on"] }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "bácsi", g: "man (uncle)", lemma: "bácsi" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "Könyvet", g: "book (object)", lemma: "könyv", parts: ["Könyv", "et"] }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "almát", g: "apple (object)", lemma: "alma", parts: ["almá", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s6
+    hu: "– Jó napot kívánok! Merre van Fehérvár?"
+    en: "\"Good afternoon! Which way is Fehérvár?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Merre", g: "which way", lemma: "merre" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Fehérvár", g: "Fehérvár", name: true }
+  - id: s7
+    hu: "A bácsi leteszi a könyvet. – Ez nagyon régi kérdés. Már 1055-ben is írtak a fehérvári útról."
+    en: "The old man puts down his book. \"That's a very old question. People were already writing about the road to Fehérvár in 1055.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bácsi", g: "old man", lemma: "bácsi" }
+      - { t: "leteszi", g: "puts down", lemma: "letesz", parts: ["letesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "kérdés", g: "question", lemma: "kérdés" }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "1055-ben", g: "in 1055", lemma: "1055", checked: "a number in figures with its case ending" }
+      - { t: "is", g: "even (as early as)", lemma: "is" }
+      - { t: "írtak", g: "they wrote", lemma: "ír", parts: ["ír", "t", "ak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fehérvári", g: "(to) Fehérvár", lemma: "fehérvári", checked: "Fehérvár with -i: of or to Fehérvár" }
+      - { t: "útról", g: "about the road", lemma: "út", parts: ["út", "ról"] }
+  - id: s8
+    hu: "– András király akkor alapított itt egy kolostort. Az alapítólevélben leírták, hol van a kolostor földje."
+    en: "\"King Andrew founded a monastery here then. The founding charter says where the monastery's land was.\""
+    tokens:
+      - { t: "András", g: "András", name: true }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "alapított", g: "founded", lemma: "alapít", parts: ["alapít", "ott"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kolostort", g: "monastery (object)", lemma: "kolostor", parts: ["kolostor", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "alapítólevélben", g: "in the founding charter", lemma: "alapítólevél", checked: "alapító (founding) and levél (letter, document): a founding charter, with -ben (in)" }
+      - { t: "leírták", g: "they wrote down", lemma: "leír", parts: ["leír", "t", "ák"] }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolostor", g: "monastery", lemma: "kolostor" }
+      - { t: "földje", g: "land of", lemma: "föld", parts: ["föld", "je"] }
+  - id: s9
+    hu: "– Az alapítólevél latin nyelvű, de van benne ötvennyolc magyar szó is."
+    en: "\"The charter is in Latin, but it has fifty-eight Hungarian words in it too.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "alapítólevél", g: "founding charter", lemma: "alapítólevél", checked: "alapító (founding) and levél (letter, document): a founding charter" }
+      - { t: "latin", g: "Latin", lemma: "latin" }
+      - { t: "nyelvű", g: "in ... language", lemma: "nyelvű" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "ötvennyolc", g: "fifty-eight", lemma: "ötvennyolc" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "szó", g: "word", lemma: "szó" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s10
+    hu: "– És mik ezek a szavak? – kérdezi Réka. Már nem is siet."
+    en: "\"And what are these words?\" asks Réka. She is not in a hurry any more."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mik", g: "what (plural)", lemma: "mi", parts: ["mi", "k"] }
+      - { t: "ezek", g: "these", lemma: "ez", parts: ["ez", "ek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szavak", g: "words", lemma: "szó" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "Már", g: "any more (with the negative)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "siet", g: "she is in a hurry", lemma: "siet" }
+  - id: s11
+    hu: "– Például ez: „a Fehérvárra menő hadi útra”. Vagyis arra az útra, amelyen a katonák Fehérvárra mentek."
+    en: "\"This, for example: 'onto the military road going to Fehérvár'. That is, onto the road along which the soldiers went to Fehérvár.\""
+    tokens:
+      - { t: "Például", g: "for example", lemma: "például" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Fehérvárra", g: "to Fehérvár", name: true }
+      - { t: "menő", g: "going", lemma: "megy", pos: "verb" }
+      - { t: "hadi", g: "military", lemma: "hadi" }
+      - { t: "útra", g: "onto the road", lemma: "út", parts: ["út", "ra"] }
+      - { t: "Vagyis", g: "that is", lemma: "vagyis" }
+      - { t: "arra", g: "onto that", lemma: "az" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "útra", g: "onto the road", lemma: "út", parts: ["út", "ra"] }
+      - { t: "amelyen", g: "on which", lemma: "amely", parts: ["amely", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "katonák", g: "soldiers", lemma: "katona", parts: ["katoná", "k"] }
+      - { t: "Fehérvárra", g: "to Fehérvár", name: true }
+      - { t: "mentek", g: "they went", lemma: "megy" }
+  - id: s12
+    hu: "– Majdnem ezeréves, és értem! – mondja Réka."
+    en: "\"It's almost a thousand years old, and I understand it!\" says Réka."
+    tokens:
+      - { t: "Majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "ezeréves", g: "a thousand years old", lemma: "ezeréves" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "értem", g: "I understand", lemma: "ért" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Réka", g: "Réka", name: true }
+  - id: s13
+    hu: "– Mert mai magyar nyelven mondom – nevet a bácsi. – Akkor egészen másképp írták."
+    en: "\"Because I'm saying it in modern Hungarian,\" laughs the old man. \"In those days it was written quite differently.\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "mai", g: "modern (of today)", lemma: "mai" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "nyelven", g: "in (the) ... language", lemma: "nyelv", parts: ["nyelv", "en"] }
+      - { t: "mondom", g: "I am saying it", lemma: "mond", parts: ["mond", "om"] }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bácsi", g: "old man", lemma: "bácsi" }
+      - { t: "Akkor", g: "then (in those days)", lemma: "akkor" }
+      - { t: "egészen", g: "quite", lemma: "egészen" }
+      - { t: "másképp", g: "differently", lemma: "másképp" }
+      - { t: "írták", g: "they wrote (it)", lemma: "ír", parts: ["ír", "t", "ák"] }
+  - id: s14
+    hu: "– A latin ábécében túl kevés betű volt a magyar hangokhoz. Ezért ma nem könnyű elolvasni a régi szövegeket."
+    en: "\"There were too few letters in the Latin alphabet for the Hungarian sounds. That's why the old texts are not easy to read today.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "latin", g: "Latin", lemma: "latin" }
+      - { t: "ábécében", g: "in the alphabet", lemma: "ábécé", parts: ["ábécé", "ben"] }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "kevés", g: "few", lemma: "kevés" }
+      - { t: "betű", g: "letter", lemma: "betű" }
+      - { t: "volt", g: "there were", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "hangokhoz", g: "for the sounds", lemma: "hang", parts: ["hang", "ok", "hoz"] }
+      - { t: "Ezért", g: "that is why", lemma: "ezért" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "könnyű", g: "easy", lemma: "könnyű" }
+      - { t: "elolvasni", g: "to read", lemma: "elolvas", parts: ["elolvas", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "szövegeket", g: "texts (object)", lemma: "szöveg", parts: ["szöveg", "ek", "et"] }
+  - id: s15
+    hu: "– A Halotti beszédet is ezért nehéz elolvasni, ugye? Az is kell a vizsgára."
+    en: "\"That's why the Funeral Sermon is hard to read too, isn't it? I need that for the exam as well.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Halotti", g: "funeral", lemma: "halotti" }
+      - { t: "beszédet", g: "speech (object)", lemma: "beszéd", parts: ["beszéd", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ezért", g: "that is why", lemma: "ezért" }
+      - { t: "nehéz", g: "hard", lemma: "nehéz", pos: "adj" }
+      - { t: "elolvasni", g: "to read", lemma: "elolvas", parts: ["elolvas", "ni"] }
+      - { t: "ugye", g: "isn't it so", lemma: "ugye" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizsgára", g: "for the exam", lemma: "vizsga", parts: ["vizsgá", "ra"] }
+  - id: s16
+    hu: "– Igen. Az a legrégebbi ismert magyar szöveg latin betűkkel, a tizenkettedik század végéről."
+    en: "\"Yes. That's the oldest known Hungarian text in Latin letters, from the end of the twelfth century.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legrégebbi", g: "oldest", lemma: "régi" }
+      - { t: "ismert", g: "known", lemma: "ismert", pos: "adj" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "szöveg", g: "text", lemma: "szöveg" }
+      - { t: "latin", g: "Latin", lemma: "latin" }
+      - { t: "betűkkel", g: "with letters", lemma: "betű", parts: ["betű", "k", "kel"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tizenkettedik", g: "twelfth", lemma: "tizenkettedik" }
+      - { t: "század", g: "century", lemma: "század" }
+      - { t: "végéről", g: "from the end of", lemma: "vég", parts: ["vég", "é", "ről"] }
+  - id: s17
+    hu: "Réka gyorsan jegyzetel. Olivér az óráját nézi. Lassan este lesz."
+    en: "Réka quickly takes notes. Olivér looks at his watch. It will soon be evening."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "jegyzetel", g: "takes notes", lemma: "jegyzetel" }
+      - { t: "Olivér", g: "Olivér", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "óráját", g: "his watch (object)", lemma: "óra", parts: ["órá", "já", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "Lassan", g: "soon (slowly)", lemma: "lassan" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+  - id: s18
+    hu: "– Elnézést, de merre van Fehérvár? – kérdezi újra."
+    en: "\"Excuse me, but which way is Fehérvár?\" he asks again."
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "merre", g: "which way", lemma: "merre" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Fehérvár", g: "Fehérvár", name: true }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "újra", g: "again", lemma: "újra" }
+  - id: s19
+    hu: "– Ja, az út! Várjanak, leírom!"
+    en: "\"Oh, the road! Wait, I'll write it down!\""
+    tokens:
+      - { t: "Ja", g: "oh", lemma: "ja" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "út", g: "road", lemma: "út" }
+      - { t: "Várjanak", g: "wait (polite, plural)", lemma: "vár", parts: ["Vár", "j", "anak"] }
+      - { t: "leírom", g: "I will write (it) down", lemma: "leír", parts: ["leír", "om"] }
+  - id: s20
+    hu: "A bácsi elővesz egy papírt, és nagy betűkkel ír rá valamit."
+    en: "The old man takes out a piece of paper and writes something on it in big letters."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bácsi", g: "old man", lemma: "bácsi" }
+      - { t: "elővesz", g: "takes out", lemma: "elővesz", checked: "elő (out) and vesz (to take), third person singular present" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "betűkkel", g: "with letters", lemma: "betű", parts: ["betű", "k", "kel"] }
+      - { t: "ír", g: "writes", lemma: "ír" }
+      - { t: "rá", g: "onto it", lemma: "ő" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+  - id: s21
+    hu: "A papíron ez áll: „Fehérvárra menő út: jobbra.”"
+    en: "The paper says: \"Road going to Fehérvár: right.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "papíron", g: "on the paper", lemma: "papír", parts: ["papír", "on"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "Fehérvárra", g: "to Fehérvár", name: true }
+      - { t: "menő", g: "going", lemma: "megy", pos: "verb" }
+      - { t: "út", g: "road", lemma: "út" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+  - id: s22
+    hu: "– Nézd! – mondja Réka. – Majdnem ugyanaz a szöveg!"
+    en: "\"Look!\" says Réka. \"It's almost the same text!\""
+    tokens:
+      - { t: "Nézd", g: "look", lemma: "néz", parts: ["Néz", "d"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "Majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "ugyanaz", g: "the same", lemma: "ugyanaz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szöveg", g: "text", lemma: "szöveg" }
+  - id: s23
+    hu: "Este tízkor érnek haza. Olivér azonnal elalszik, Réka még tanul egy kicsit."
+    en: "They get home at ten in the evening. Olivér falls asleep at once; Réka studies a little more."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "tízkor", g: "at ten", lemma: "tíz", parts: ["tíz", "kor"] }
+      - { t: "érnek", g: "they arrive (get)", lemma: "ér", pos: "verb" }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "Olivér", g: "Olivér", name: true }
+      - { t: "azonnal", g: "at once", lemma: "azonnal" }
+      - { t: "elalszik", g: "falls asleep", lemma: "elalszik", parts: ["elalsz", "ik"] }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "még", g: "more (still)", lemma: "még" }
+      - { t: "tanul", g: "studies", lemma: "tanul" }
+      - { t: "egy", g: "(with kicsit: a little)", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s24
+    hu: "Hétfőn a tanár megkérdezi tőle: – Mit tud a tihanyi alapítólevélről?"
+    en: "On Monday the teacher asks her, \"What do you know about the Tihany founding charter?\""
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "megkérdezi", g: "asks", lemma: "megkérdez", parts: ["megkérdez", "i"] }
+      - { t: "tőle", g: "her (from her)", lemma: "tőle" }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "tud", g: "do you know (polite)", lemma: "tud" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tihanyi", g: "(from) Tihany", lemma: "tihanyi", checked: "Tihany with -i: of Tihany" }
+      - { t: "alapítólevélről", g: "about the founding charter", lemma: "alapítólevél", checked: "alapító (founding) and levél (letter, document): a founding charter, with -ről (about)" }
+  - id: s25
+    hu: "– Nagyon hasznos szöveg – feleli Réka. – Azzal találtunk haza."
+    en: "\"It's a very useful text,\" answers Réka. \"We found our way home with it.\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hasznos", g: "useful", lemma: "hasznos" }
+      - { t: "szöveg", g: "text", lemma: "szöveg" }
+      - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "Azzal", g: "with that", lemma: "az", parts: ["Az", "zal"] }
+      - { t: "találtunk", g: "we found our way (with haza)", lemma: "talál", parts: ["talál", "t", "unk"] }
+      - { t: "haza", g: "home", lemma: "haza" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért kér segítséget Olivér?"
+      options: ["Nem tudja, merre van Fehérvár.", "Elveszett a biciklije.", "Nem érti Balassi verseit."]
+      correctIndex: 0
+  - id: q2
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A tihanyi alapítólevél latin nyelvű, de vannak benne ___ szavak is."
+      options: ["német", "magyar", "török"]
+      correct: "magyar"
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nehéz elolvasni a régi magyar szövegeket?"
+      options: ["Mert nagyon rövidek.", "Mert katonák írták őket.", "Mert kevés latin betű volt a magyar hangokhoz."]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit ír a bácsi a papírra?"
+      options: ["Hogy merre kell menni", "Egy verset latinul", "A vizsga kérdéseit"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Merre kell menni?", en: "Which way should we go?" }
+  - { n: 2, hu: "Elnézést, merre van Fehérvár?", en: "Excuse me, which way is Fehérvár?" }
+  - { n: 3, hu: "Várjanak, leírom!", en: "Wait, I'll write it down!" }

@@ -50,6 +50,7 @@ test('the citizenship exam has a track of its own: nine topics, a word list and 
   await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
   const topics = page.locator('[data-topic]');
   await expect(topics).toHaveCount(9);
+  for (const topic of await topics.all()) await expect(topic.locator('a[href^="/read/"]').first()).toBeVisible();
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);
   await shots(page, 'Z08', 'track');
@@ -60,6 +61,11 @@ test('the citizenship exam has a track of its own: nine topics, a word list and 
   await page.getByTestId('topic-words').getByRole('button', { name: 'Add all to my review' }).click();
   await expect(page.getByTestId('topic-words').getByRole('button', { name: 'All in your review' })).toBeVisible();
   await shots(page, 'Z08', 'topic');
+
+  await page.locator('main a[href="/read/story-ket-tanacs"]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Két tanács');
+  await shots(page, 'Z08', 'reader');
+  await page.goBack();
 
   await page.getByRole('link', { name: 'Practice quiz: 20 questions' }).click();
   const [first] = parse(readFileSync('content/citizenship/europe.yaml', 'utf8')).questions;
