@@ -150,7 +150,7 @@ test('a visitor takes a quiz: the English at a tap, and each answer explained at
   await box.getByRole('button', { name: 'Check' }).click();
   await expect(box.getByTestId('feedback')).toContainText('Not right');
   await expect(box.getByTestId('feedback')).toContainText(right);
-  await expect(box.getByTestId('feedback')).toContainText(first.explanation);
+  await expect(box.getByTestId('feedback')).toContainText(first.explanation.replaceAll('`', ''));
   const status = box.getByRole('status');
   await expect(status).toContainText('Checked in:');
   const sources = status.getByRole('link');

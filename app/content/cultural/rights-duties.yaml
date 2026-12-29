@@ -1,6 +1,6 @@
 id: rights-duties
 title: { en: "Rights and duties", hu: "Alapvető jogok és kötelezettségek" }
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -150,7 +150,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "Women and men have equal rights ('egyenlő jogok')."
+    explanation: "Women and men have equal rights ('`egyenlő jogok`')."
     payload:
       prompt: "A nők és a férfiak egyenjogúak. Ez azt jelenti, hogy ___ jogaik vannak."
       translation: "Women and men are equal in rights. This means that they have ___ rights."
@@ -215,7 +215,7 @@ questions:
     type: mcq
     points: 2
     sources: [fundamental-law, guide-p43]
-    explanation: "Everyone has the right to the protection of their personal data ('személyes adat')."
+    explanation: "Everyone has the right to the protection of their personal data ('`személyes adat`')."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Melyik jogunkat sérti, ha valaki jogtalanul kiteszi az internetre a lakcímünket?"
@@ -238,7 +238,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "Members of Parliament are elected in a direct and secret vote ('titkos szavazás')."
+    explanation: "Members of Parliament are elected in a direct and secret vote ('`titkos szavazás`')."
     payload:
       prompt: "Az Alaptörvény szerint az országgyűlési választás közvetlen és ___: nem kell elmondanunk, kire szavaztunk."
       translation: "According to the Fundamental Law the parliamentary election is direct and ___: we do not have to say who we voted for."
@@ -247,7 +247,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "'Emberi méltóság' is human dignity. The phrase 'joga van' takes the ending -hoz, -hez or -höz: 'méltósághoz'."
+    explanation: "'`Emberi méltóság`' is human dignity. The phrase '`joga van`' takes the ending `-hoz`, `-hez` or `-höz`: '`méltósághoz`'."
     payload:
       prompt: "Minden embernek joga van az élethez és az emberi ___."
       translation: "Every human being has the right to life and to human ___."
@@ -268,7 +268,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "The word is 'kár' (damage), here with the object ending: 'kárt okoz' (to cause damage)."
+    explanation: "The word is '`kár`' (damage), here with the object ending: '`kárt okoz`' (to cause damage)."
     payload:
       prompt: "Aki a környezetben ___ okoz, annak helyre kell állítania a környezetet, vagy ki kell fizetnie a helyreállítás költségét."
       translation: "Anyone who causes ___ to the environment must restore it or pay the cost of restoring it."
