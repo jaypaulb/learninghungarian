@@ -15,11 +15,12 @@ export default defineConfig(({ isSsrBuild }) => ({
             // page loads anyway (the layout's, and Meta) go with it for the same reason.
             // Tappable words travel with the audio button, which the same pages load, and add no
             // file of their own, and so does the headword's recording, which the popover and the word page
-            // share. The answer checker too: lessons and the review page use it. The popover is left out: it loads at the first tap.
+            // share, and the word list under a story and on an exam topic. The answer checker too: lessons and
+            // the review page use it. The popover is left out: it loads at the first tap.
             manualChunks: (id: string) =>
               /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte/.test(id)
                 ? 'framework'
-                : /src\/lib\/(word\/(HuText|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio)/.test(id)
+                : /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio)/.test(id)
                   ? 'hungarian'
                   : undefined
           }
