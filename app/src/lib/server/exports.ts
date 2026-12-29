@@ -33,8 +33,9 @@ async function exampleFile() {
 }
 
 function headers(level: Level, kind: string, ...columns: string[]) {
-  return ['#separator:Tab', '#html:false', `#deck:Magyarul::${kind}::${level}`, `#tags:Magyarul ${level}`,
-    '#columns:' + row('Hungarian', 'English', ...columns)];
+  // Anki matches field names. Language labels leave Back empty and can turn English into tags.
+  return ['#separator:Tab', '#html:false', '#notetype:Basic', `#deck:Magyarul::${kind}::${level}`, `#tags:Magyarul ${level}`,
+    '#columns:' + row('Front', 'Back', ...columns)];
 }
 
 async function dictionaryDeck(level: Level) {

@@ -41,10 +41,11 @@
   <ol class="mt-3 list-decimal space-y-3 pl-5 marker:font-semibold">
     <li>Save one of the files above. Open Anki on your computer (version 2.1.54 or later).</li>
     <li>Choose <strong>File → Import</strong> and open the downloaded .txt file.</li>
-    <li>Check the destination deck or create one. Choose <strong>Basic</strong> for two-sided cards.
-      Check that the preview uses tabs and HTML is off.</li>
-    <li>Map Hungarian to Front and English to Back. For course cards, map Lesson to Tags.
-      To keep the extra dictionary columns in Anki, use a note type with matching fields, including Credit.</li>
+    <li>Check the deck name and the <strong>Basic</strong> note type. The separator should be Tab and HTML should be off.</li>
+    <li>Check that Front shows Hungarian and Back shows English. Tags should use column 3, the lesson ID for
+      course cards or the part of speech for dictionary cards. Basic skips dictionary columns 4–6 (example,
+      translation and credit). To keep all six, choose a note type with six fields, clear the Tags mapping
+      and map each column to its own field.</li>
     <li>Choose how to handle duplicates, then select <strong>Import</strong>. Anki checks the first field.
       Import as new notes to keep different meanings of the same word on your first import.</li>
   </ol>

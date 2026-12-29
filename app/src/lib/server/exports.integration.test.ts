@@ -30,11 +30,12 @@ describe.skipIf(!process.env.DATABASE_URL)('text exports', () => {
         const body = (await first)!;
         const lines = body.trimEnd().split('\n');
         expect(lines).toEqual(expect.arrayContaining([
-          '#separator:Tab', '#html:false', `#tags:Magyarul ${level}`,
+          '#separator:Tab', '#html:false', '#notetype:Basic', `#tags:Magyarul ${level}`,
           `#deck:Magyarul::${course ? 'Course' : 'Dictionary'}::${level}`
         ]));
         const width = course ? 3 : 6;
-        expect(lines.find((l) => l.startsWith('#columns:'))?.split('\t')).toHaveLength(width);
+        expect(lines).toContain(course ? '#columns:Front\tBack\tLesson' :
+          '#columns:Front\tBack\tPart of speech\tExample sentence\tExample translation\tCredit');
         const rows = lines.filter((l) => !l.startsWith('#')).map((l) => l.split('\t'));
         expect(rows.length).toBeGreaterThan(0);
         expect(rows.every((r) => r.length === width && r[0] && r[1])).toBe(true);

@@ -20,6 +20,7 @@
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ['downloads', 'Printing and downloads'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
@@ -117,6 +118,18 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#snippet downloads()}
+    <p>
+      Press “Print” on a lesson{#if grammar} or a grammar page{/if} to print it or save it as a PDF.
+      The exercises have space for your answers. The answer key starts on a page of its own.
+    </p>
+    <p>
+      Open <a href="/data" class={link}>Downloads</a> for word lists, example sentences and course guides.
+      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
+    </p>
+  {/snippet}
+  {@render section('downloads', '', '', downloads)}
 
   {#if $page.data.dictionary}
     {#snippet words()}
