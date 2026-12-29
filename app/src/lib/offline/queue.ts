@@ -1,3 +1,4 @@
+import { offlineReviews } from './enabled';
 import { all, put, remove, swept, type Waiting } from './db';
 
 /** In localStorage, because signing out has to know at once whether to wait (`mayWait`). */
@@ -27,12 +28,12 @@ async function events(): Promise<Waiting[]> {
   return found;
 }
 
-/** Everything else needs the server at once: the grade of a review, above all, decides what comes next. */
+/** Only endpoints that accept a repeated answer without counting it again. */
 const CAN_WAIT = /^\/(api\/attempts|api\/words\/reveal|read\/[^/]+\/progress)$/;
 
 /** Throws if it cannot be kept. */
 export async function keep(event: Waiting) {
-  if (!CAN_WAIT.test(event.url)) throw new Error(`${event.url} is never kept on the device`);
+  if (!CAN_WAIT.test(event.url) && !(offlineReviews() && event.url === '/api/review')) throw new Error(`${event.url} is never kept on the device`);
   await swept();
   await put('events', event);
   mark(true);

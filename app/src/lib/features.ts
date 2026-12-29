@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/public';
+import { hasOffline, offlineReviews } from './offline/enabled';
 
 /**
  * Every main area of the site, in menu order. `alwaysOn: false` areas appear only when their id is
@@ -43,8 +44,9 @@ export const DESTINATIONS = destinationsFor(env.PUBLIC_FEATURES);
  * offers to save a page, and /offline answers 404. A registered worker stays in a visitor's browser, so this is
  * switched on only once the app has been tried on the devices it is for.
  */
-export const hasOffline = (publicFeatures = '') => publicFeatures.split(',').some((s) => s.trim().toLowerCase() === 'offline');
+export { hasOffline };
 export const OFFLINE = hasOffline(env.PUBLIC_FEATURES);
+export const OFFLINE_REVIEWS = offlineReviews();
 export const MENU = menuFor(DESTINATIONS);
 export const MORE = { href: '/more', label: 'More', hu: 'Továbbiak' };
 

@@ -115,6 +115,7 @@ export const USER_DATA: UserDataEntry[] = [
     'eventId',
     'reviewedAt',
     'elapsedDays',
+    'beforeCard',
     'scheduledDays'
   ]),
   exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'lastRevealId', 'markedKnownAt', 'updatedAt']),
