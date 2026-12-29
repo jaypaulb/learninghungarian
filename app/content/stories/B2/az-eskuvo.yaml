@@ -4,7 +4,7 @@ titleEn: "The wedding"
 level: B2
 series: budapest
 position: 70
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -47,6 +47,7 @@ sentences:
   - id: s3
     hu: "– Három perc alatt megvert – mesélte mindenkinek büszkén. – Akkor tudtam, hogy ő az igazi."
     en: "\"She beat me in three minutes,\" he told everybody proudly. \"That was when I knew she was the right one.\""
+    paragraph: true
     tokens:
       - { t: "Három", g: "three", lemma: "három" }
       - { t: "perc", g: "minute", lemma: "perc" }
@@ -64,6 +65,7 @@ sentences:
   - id: s4
     hu: "David már két hete készült a beszédére."
     en: "David had been preparing for his speech for two weeks."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "már", g: "already", lemma: "már" }
@@ -123,6 +125,7 @@ sentences:
   - id: s8
     hu: "Szombaton azonban mindenki egyszerre készült, és nagy volt a zaj."
     en: "On Saturday, however, everybody was getting ready at the same time, and there was a lot of noise."
+    paragraph: true
     tokens:
       - { t: "Szombaton", g: "on Saturday", lemma: "szombat", parts: ["Szombat", "on"] }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -169,6 +172,7 @@ sentences:
   - id: s11
     hu: "A vacsora egy kis étterem kertjében volt, a fák alatt."
     en: "The dinner was in the garden of a small restaurant, under the trees."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "vacsora", g: "dinner", lemma: "vacsora" }
@@ -197,6 +201,7 @@ sentences:
   - id: s13
     hu: "A leves után Ádám felállt, és egy kanállal megkocogtatta a poharát."
     en: "After the soup Ádám stood up and tapped his glass with a spoon."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "leves", g: "soup", lemma: "leves" }
@@ -212,6 +217,7 @@ sentences:
   - id: s14
     hu: "– Most a legjobb barátom fog beszélni – mondta. – Kérem, figyeljenek, mert sokat dolgozott a beszédén!"
     en: "\"Now my best friend is going to speak,\" he said. \"Please listen, because he has worked hard on his speech!\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "a", g: "the", lemma: "a" }
@@ -230,6 +236,7 @@ sentences:
   - id: s15
     hu: "Száz ember fordult David felé."
     en: "A hundred people turned towards David."
+    paragraph: true
     tokens:
       - { t: "Száz", g: "hundred", lemma: "száz" }
       - { t: "ember", g: "person", lemma: "ember" }
@@ -259,6 +266,7 @@ sentences:
   - id: s18
     hu: "A beszéd otthon maradt, a hűtő ajtaján, és már nem volt idő hazamenni érte."
     en: "The speech had stayed at home, on the fridge door, and there was no time now to go home for it."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "beszéd", g: "speech", lemma: "beszéd" }
@@ -311,6 +319,7 @@ sentences:
   - id: s21
     hu: "David két hétig tanulta a mondatokat, és most egyetlenegy sem jutott eszébe."
     en: "David had been learning the sentences for two weeks, and now not a single one came to his mind."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "két", g: "two", lemma: "két" }
@@ -345,6 +354,7 @@ sentences:
   - id: s23
     hu: "– „Maradunk” – mondta halkan."
     en: "\"We're staying,\" he said quietly."
+    paragraph: true
     tokens:
       - { t: "Maradunk", g: "we stay", lemma: "marad", parts: ["Marad", "unk"] }
       - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -352,6 +362,7 @@ sentences:
   - id: s24
     hu: "A vendégek egymásra néztek, aztán elmosolyodtak."
     en: "The guests looked at one another, then smiled."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "vendégek", g: "guests", lemma: "vendég", parts: ["vendég", "ek"] }
@@ -362,6 +373,7 @@ sentences:
   - id: s25
     hu: "– „Itt már tudom, mi hol van” – olvasta tovább David."
     en: "\"Here I already know where everything is,\" David read on."
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "már", g: "already", lemma: "már" }
@@ -375,6 +387,7 @@ sentences:
   - id: s26
     hu: "– Ez gyönyörű! – mondta Juli nagymamája."
     en: "\"That's beautiful!\" said Juli's grandmother."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "gyönyörű", g: "beautiful", lemma: "gyönyörű", pos: "adj" }
@@ -384,6 +397,7 @@ sentences:
   - id: s27
     hu: "David ettől egy kicsit bátrabb lett."
     en: "This made David a little braver."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "ettől", g: "from this", lemma: "ez" }
@@ -394,6 +408,7 @@ sentences:
   - id: s28
     hu: "– „Önök az egyetlenek, akik mindig megkérdezik, hogy vagyok, és a választ is megvárják.”"
     en: "\"You are the only ones who always ask how I am, and wait for the answer, too.\""
+    paragraph: true
     tokens:
       - { t: "Önök", g: "you (formal, plural)", lemma: "ön", parts: ["Ön", "ök"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -411,6 +426,7 @@ sentences:
   - id: s29
     hu: "Az első asztalnál valaki már a zsebkendőjét kereste."
     en: "At the first table somebody was already looking for a handkerchief."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -423,6 +439,7 @@ sentences:
   - id: s30
     hu: "– „Lili az egyetlen, aki nevet a vicceimen” – folytatta. – „Ki fog örülni a virágaimnak?”"
     en: "\"Lili is the only one who laughs at my jokes,\" he went on. \"Who will be glad of my flowers?\""
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -440,6 +457,7 @@ sentences:
   - id: s31
     hu: "Aztán a másik oldalhoz ért, és nem volt ideje gondolkodni."
     en: "Then he got to the other side, and he had no time to think."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "a", g: "the", lemma: "a" }
@@ -454,6 +472,7 @@ sentences:
   - id: s32
     hu: "– „Megyünk: magasabb fizetés és egy ház, amelyben van lift.”"
     en: "\"We're going: higher pay, and a building with a lift.\""
+    paragraph: true
     tokens:
       - { t: "Megyünk", g: "we go", lemma: "megy", parts: ["Megy", "ünk"] }
       - { t: "magasabb", g: "higher", lemma: "magas", parts: ["magas", "abb"] }
@@ -467,6 +486,7 @@ sentences:
   - id: s33
     hu: "Erre az egész kert nevetni kezdett, és Juli apja nevetett a leghangosabban."
     en: "At this the whole garden began to laugh, and Juli's father laughed loudest."
+    paragraph: true
     tokens:
       - { t: "Erre", g: "at this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }
@@ -483,6 +503,7 @@ sentences:
   - id: s34
     hu: "– Ez az igazi házasság! – kiáltotta. – Az ember mindig liftet akar!"
     en: "\"That's real marriage!\" he shouted. \"One always wants a lift!\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }
@@ -497,6 +518,7 @@ sentences:
   - id: s35
     hu: "David letette a papírt, és Ádámra nézett."
     en: "David put the paper down and looked at Ádám."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "letette", g: "put down", lemma: "letesz" }
@@ -532,6 +554,7 @@ sentences:
   - id: s38
     hu: "– Ezt a listát tavasszal írtam, amikor még azt hittem, hogy döntés előtt meg kell számolni az érveket."
     en: "\"I wrote this list in the spring, when I still thought that before a decision you have to count the arguments.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -600,6 +623,7 @@ sentences:
   - id: s42
     hu: "Hosszú taps következett, és Ádám olyan erősen ölelte meg, hogy majdnem elestek."
     en: "Long applause followed, and Ádám hugged him so hard that they almost fell over."
+    paragraph: true
     tokens:
       - { t: "Hosszú", g: "long", lemma: "hosszú" }
       - { t: "taps", g: "applause", lemma: "taps" }
@@ -616,6 +640,7 @@ sentences:
   - id: s43
     hu: "Kati néni az asztal másik végén sírt és evett egyszerre."
     en: "At the other end of the table Auntie Kati was crying and eating at the same time."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -630,6 +655,7 @@ sentences:
   - id: s44
     hu: "– Két hétig javítottuk a beszédét – súgta Péter a feleségének –, és egyetlen szót sem használt belőle."
     en: "\"We corrected his speech for two weeks,\" Péter whispered to his wife, \"and he didn't use a single word of it.\""
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "hétig", g: "for ... weeks", lemma: "hét", parts: ["hét", "ig"] }
@@ -649,6 +675,7 @@ sentences:
   - id: s45
     hu: "– Hála istennek – felelte Zsófi."
     en: "\"Thank goodness,\" answered Zsófi."
+    paragraph: true
     tokens:
       - { t: "Hála", g: "thanks", lemma: "hála" }
       - { t: "istennek", g: "to God", lemma: "isten", parts: ["isten", "nek"] }
@@ -657,6 +684,7 @@ sentences:
   - id: s46
     hu: "Később Miklós énekelt, a pék pedig behozta a háromemeletes tortát."
     en: "Later Miklós sang, and the baker brought in the three-tiered cake."
+    paragraph: true
     tokens:
       - { t: "Később", g: "later", lemma: "későn" }
       - { t: "Miklós", g: "Miklós", name: true }
@@ -671,6 +699,7 @@ sentences:
   - id: s47
     hu: "– Lift nincs benne – jegyezte meg."
     en: "\"There's no lift in it,\" he remarked."
+    paragraph: true
     tokens:
       - { t: "Lift", g: "lift", lemma: "lift" }
       - { t: "nincs", g: "there is no", lemma: "nincs" }
@@ -680,6 +709,7 @@ sentences:
   - id: s48
     hu: "Juli erre a legnagyobb szeletet Davidnek adta."
     en: "At this Juli gave the biggest slice to David."
+    paragraph: true
     tokens:
       - { t: "Juli", g: "Juli", name: true }
       - { t: "erre", g: "at this", lemma: "ez" }
@@ -691,6 +721,7 @@ sentences:
   - id: s49
     hu: "Emma és David lassan táncoltak a lámpák alatt."
     en: "Emma and David danced slowly under the lamps."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "és", g: "and", lemma: "és" }
@@ -703,6 +734,7 @@ sentences:
   - id: s50
     hu: "– Tudod, melyik szót olvastad először? – kérdezte Emma."
     en: "\"Do you know which word you read first?\" asked Emma."
+    paragraph: true
     tokens:
       - { t: "Tudod", g: "you know", lemma: "tud", parts: ["Tud", "od"] }
       - { t: "melyik", g: "which", lemma: "melyik" }
@@ -714,6 +746,7 @@ sentences:
   - id: s51
     hu: "– Véletlen volt – felelte David."
     en: "\"It was an accident,\" answered David."
+    paragraph: true
     tokens:
       - { t: "Véletlen", g: "accidental", lemma: "véletlen", pos: "adj" }
       - { t: "volt", g: "it was", lemma: "van" }
@@ -722,6 +755,7 @@ sentences:
   - id: s52
     hu: "Emma nem szólt többet, csak a vállára tette a fejét."
     en: "Emma said nothing more, but only laid her head on his shoulder."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -736,6 +770,7 @@ sentences:
   - id: s53
     hu: "Már csak három nap volt május végéig."
     en: "There were only three days left until the end of May."
+    paragraph: true
     tokens:
       - { t: "Már", g: "now", lemma: "már" }
       - { t: "csak", g: "only", lemma: "csak" }

@@ -4,7 +4,7 @@ titleEn: "Where is the parcel?"
 level: B1
 series: budapest
 position: 48
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["csomag", "futár", "feladó", "emelet", "továbbad"]
@@ -57,6 +57,7 @@ sentences:
   - id: s3
     hu: "Biztosan Kati néninél van! Ma reggel David kopog az ajtaján."
     en: "It must be at Auntie Kati's! This morning David knocks at her door."
+    paragraph: true
     tokens:
       - { t: "Biztosan", g: "surely", lemma: "biztosan" }
       - { t: "Kati", g: "Kati", name: true }
@@ -71,6 +72,7 @@ sentences:
   - id: s4
     hu: "– Itt volt a futár – mondja Kati néni. – De éppen a piacra indultam, ezért odaadtam a csomagot Ádámnak."
     en: "\"The courier was here,\" says Auntie Kati. \"But I was just leaving for the market, so I gave the parcel to Ádám.\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "volt", g: "was", lemma: "van" }
@@ -108,6 +110,7 @@ sentences:
   - id: s6
     hu: "David lemegy az első emeletre a tányérral. Ádám nyitja ki az ajtót."
     en: "David goes down to the first floor with the plate. Ádám opens the door."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "lemegy", g: "goes down", lemma: "lemegy" }
@@ -124,6 +127,7 @@ sentences:
   - id: s7
     hu: "– A csomag? Nálam nincs semmi. Dolgozni indultam, ezért továbbadtam Zsófinak a negyediken."
     en: "\"The parcel? I don't have anything. I was leaving for work, so I passed it on to Zsófi on the fourth.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "csomag", g: "parcel", lemma: "csomag" }
@@ -140,6 +144,7 @@ sentences:
   - id: s8
     hu: "– Köszönöm. Kérsz süteményt? – kérdezi David."
     en: "\"Thank you. Would you like some cake?\" asks David."
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "Kérsz", g: "you ask for (would you like)", lemma: "kér", parts: ["Kér", "sz"] }
@@ -149,6 +154,7 @@ sentences:
   - id: s9
     hu: "– Hű, igen! Várj, adok valamit érte. – Ádám egy üveg lekvárt hoz a konyhából."
     en: "\"Wow, yes! Wait, I'll give you something for it.\" Ádám brings a jar of jam from the kitchen."
+    paragraph: true
     tokens:
       - { t: "Hű", g: "wow", lemma: "hű" }
       - { t: "igen", g: "yes", lemma: "igen" }
@@ -166,6 +172,7 @@ sentences:
   - id: s10
     hu: "Lift nincs. David lassan felmegy a negyedik emeletre a tányérral és a lekvárral."
     en: "There is no lift. David slowly goes up to the fourth floor with the plate and the jam."
+    paragraph: true
     tokens:
       - { t: "Lift", g: "lift", lemma: "lift" }
       - { t: "nincs", g: "there is no", lemma: "nincs" }
@@ -183,6 +190,7 @@ sentences:
   - id: s11
     hu: "– Szia, David! – mondja Péter vidáman. – A csomag? Az tegnap este még itt volt. De Zsófi ma reggel odaadta valakinek."
     en: "\"Hello, David!\" says Péter cheerfully. \"The parcel? It was still here last night. But Zsófi gave it to somebody this morning.\""
+    paragraph: true
     tokens:
       - { t: "Szia", g: "hi", lemma: "szia" }
       - { t: "David", g: "David", name: true }
@@ -206,6 +214,7 @@ sentences:
   - id: s12
     hu: "– Mit írt a futár a papírra? – kérdezi Péter. – Nem tudom elolvasni. – Én sem. Talán azt, hogy „Zsófi”. Vagy azt, hogy „zokni”."
     en: "\"What did the courier write on the paper?\" asks Péter. \"I can't read it.\" \"Nor can I. Perhaps it says 'Zsófi'. Or perhaps 'sock'.\""
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
@@ -231,6 +240,7 @@ sentences:
   - id: s13
     hu: "– Kinek adta oda? – Nem tudom. Zsófi dolgozik. De kérsz egy kis levest?"
     en: "\"Who did she give it to?\" \"I don't know. Zsófi is at work. But would you like a little soup?\""
+    paragraph: true
     tokens:
       - { t: "Kinek", g: "to whom", lemma: "ki", parts: ["Ki", "nek"] }
       - { t: "adta", g: "she gave", lemma: "ad", parts: ["ad", "t", "a"] }
@@ -247,6 +257,7 @@ sentences:
   - id: s14
     hu: "David megint a lépcsőn van. A kezében most sütemény, lekvár és egy fazék leves van. De csomag nincs."
     en: "David is on the stairs again. In his hands now there are cake, jam and a pot of soup. But there is no parcel."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "megint", g: "again", lemma: "megint" }
@@ -283,6 +294,7 @@ sentences:
   - id: s16
     hu: "Ekkor hazaér Lili az iskolából. – Apa, miért vacsorázol a lépcsőn?"
     en: "Just then Lili gets home from school. \"Dad, why are you having dinner on the stairs?\""
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "at this time", lemma: "ekkor" }
       - { t: "hazaér", g: "gets home", lemma: "hazaér" }
@@ -297,6 +309,7 @@ sentences:
   - id: s17
     hu: "– Egy csomagot keresek. Az egész ház látta, csak én nem!"
     en: "\"I'm looking for a parcel. The whole building has seen it, everybody but me!\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "csomagot", g: "parcel (object)", lemma: "csomag", parts: ["csomag", "ot"] }
@@ -311,6 +324,7 @@ sentences:
   - id: s18
     hu: "– A barna dobozt? Az az ágyam alatt van – mondja Lili."
     en: "\"The brown box? It's under my bed,\" says Lili."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "barna", g: "brown", lemma: "barna" }
@@ -325,6 +339,7 @@ sentences:
   - id: s19
     hu: "– Honnan tudod? – Zsófi reggel ideadta. Azt mondta, hogy a tiéd. Azt hittem, hogy meglepetés!"
     en: "\"How do you know?\" \"Zsófi gave it to me this morning. She said it was yours. I thought it was a surprise!\""
+    paragraph: true
     tokens:
       - { t: "Honnan", g: "from where", lemma: "honnan" }
       - { t: "tudod", g: "you know", lemma: "tud", parts: ["tud", "od"] }
@@ -343,6 +358,7 @@ sentences:
   - id: s20
     hu: "David végre kinyitja a dobozt. A feladó David anyja, és a csomag Angliából jött. Tíz doboz tea van benne."
     en: "David opens the box at last. The sender is David's mother, and the parcel came from England. There are ten boxes of tea in it."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "végre", g: "at last", lemma: "végre" }
@@ -366,6 +382,7 @@ sentences:
   - id: s21
     hu: "A süteményre, a lekvárra és a levesre néz. Aztán felhívja Ádámot. – Gyertek fel hozzánk! Van tea."
     en: "He looks at the cake, the jam and the soup. Then he calls Ádám. \"Come up to our place! There's tea.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "süteményre", g: "at the cake", lemma: "sütemény", parts: ["sütemény", "re"] }
@@ -386,6 +403,7 @@ sentences:
   - id: s22
     hu: "Este nyolcan ülnek az asztalnál, és mindenki teát iszik. Ekkor kopognak. A futár áll az ajtóban egy másik csomaggal."
     en: "In the evening eight people are sitting at the table, and everybody is drinking tea. Then there is a knock. The courier is standing in the doorway with another parcel."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "nyolcan", g: "eight people", lemma: "nyolcan" }
@@ -409,6 +427,7 @@ sentences:
   - id: s23
     hu: "– Jó estét! Ez Kovács Ádámnak jött, de nincs otthon. Elveszik?"
     en: "\"Good evening! This came for Ádám Kovács, but he isn't at home. Will you take it?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }

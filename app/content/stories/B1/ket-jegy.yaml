@@ -4,7 +4,7 @@ titleEn: "Two tickets"
 level: B1
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 8
 newWords: ["bicikli", "színház", "serpenyő", "tolvaj", "jegy"]
@@ -33,6 +33,7 @@ sentences:
   - id: s2
     hu: "– Régi bicikli volt – mondta Júlia, a felesége. – Talán csak elvitte valaki egy kis időre. – Te mindenkiről csak jót gondolsz – felelte Miklós mérgesen."
     en: "\"It was an old bicycle,\" said Júlia, his wife. \"Perhaps somebody only took it for a little while.\" \"You only ever think well of people,\" answered Miklós angrily."
+    paragraph: true
     tokens:
       - { t: "Régi", g: "old", lemma: "régi" }
       - { t: "bicikli", g: "bicycle", lemma: "bicikli" }
@@ -59,6 +60,7 @@ sentences:
   - id: s3
     hu: "Szerdán a bicikli megint ott állt a kapu előtt. Tiszta volt, és a lámpája is működött."
     en: "On Wednesday the bicycle was standing in front of the gate again. It was clean, and its light worked, too."
+    paragraph: true
     tokens:
       - { t: "Szerdán", g: "on Wednesday", lemma: "szerda", parts: ["Szerdá", "n"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -110,6 +112,7 @@ sentences:
   - id: s5
     hu: "– Milyen kedves ember! – mondta Júlia. – Tíz éve nem voltunk színházban!"
     en: "\"What a kind person!\" said Júlia. \"We haven't been to the theatre for ten years!\""
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "what a (how)", lemma: "milyen" }
       - { t: "kedves", g: "kind", lemma: "kedves" }
@@ -124,6 +127,7 @@ sentences:
   - id: s6
     hu: "Miklós sokáig nézte a jegyeket. – Nem értesz semmit – mondta. – Ez egy régi trükk. Mi szombaton a színházban ülünk, a tolvaj pedig közben elviszi a tévénket."
     en: "Miklós looked at the tickets for a long time. \"You don't understand anything,\" he said. \"This is an old trick. On Saturday we'll be sitting in the theatre, and meanwhile the thief will take our TV.\""
+    paragraph: true
     tokens:
       - { t: "Miklós", g: "Miklós", name: true }
       - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
@@ -153,6 +157,7 @@ sentences:
   - id: s7
     hu: "– A mi tévénket? – nevetett Júlia. – Azt tizenöt éve vettük!"
     en: "\"Our TV?\" laughed Júlia. \"We bought that fifteen years ago!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "mi", g: "our (we)", lemma: "mi", pos: "pron" }
@@ -166,6 +171,7 @@ sentences:
   - id: s8
     hu: "De Miklós nem nevetett. – Te menj el! – mondta. – Én itthon maradok, és várom a tolvajt."
     en: "But Miklós did not laugh. \"You go!\" he said. \"I'll stay at home and wait for the thief.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "Miklós", g: "Miklós", name: true }
@@ -185,6 +191,7 @@ sentences:
   - id: s9
     hu: "Szombaton Júlia felvette a kék ruháját, és elment. Miklós lekapcsolta a lámpákat, és leült a sötétben egy székre. Egy nagy serpenyő volt a kezében."
     en: "On Saturday Júlia put on her blue dress and left. Miklós turned off the lights and sat down on a chair in the dark. He had a big frying pan in his hand."
+    paragraph: true
     tokens:
       - { t: "Szombaton", g: "on Saturday", lemma: "szombat", parts: ["Szombat", "on"] }
       - { t: "Júlia", g: "Júlia", name: true }
@@ -213,6 +220,7 @@ sentences:
   - id: s10
     hu: "Hétkor kezdődött az előadás. Júlia mellett üres maradt egy szék, ezért odatette a kabátját."
     en: "The performance began at seven. The seat beside Júlia stayed empty, so she put her coat on it."
+    paragraph: true
     tokens:
       - { t: "Hétkor", g: "at seven", lemma: "hét", parts: ["Hét", "kor"] }
       - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
@@ -231,6 +239,7 @@ sentences:
   - id: s11
     hu: "Fél nyolckor Miklós lépéseket hallott a folyosón. Felállt, és felemelte a serpenyőt. De csak a szomszéd jött haza a kutyájával."
     en: "At half past seven Miklós heard footsteps in the corridor. He stood up and raised the frying pan. But it was only the neighbour coming home with their dog."
+    paragraph: true
     tokens:
       - { t: "Fél", g: "half (to)", lemma: "fél" }
       - { t: "nyolckor", g: "at eight", lemma: "nyolc", parts: ["nyolc", "kor"] }
@@ -255,6 +264,7 @@ sentences:
   - id: s12
     hu: "Nyolckor Júlia annyira nevetett, hogy sírt. Miklós közben éhes lett, de nem merte kinyitni a hűtőt, mert abban lámpa van."
     en: "At eight Júlia was laughing so much that she was crying. Meanwhile Miklós got hungry, but he did not dare to open the fridge, because there was a light in it."
+    paragraph: true
     tokens:
       - { t: "Nyolckor", g: "at eight", lemma: "nyolc", parts: ["Nyolc", "kor"] }
       - { t: "Júlia", g: "Júlia", name: true }
@@ -279,6 +289,7 @@ sentences:
   - id: s13
     hu: "A szomszéd telefonált is neki: – Miklós, nincs áram nálatok? – De, van – mondta Miklós halkan. – Csak gondolkodom."
     en: "The neighbour even phoned him. \"Miklós, is your electricity off?\" \"No, it's on,\" said Miklós quietly. \"I'm just thinking.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szomszéd", g: "neighbour", lemma: "szomszéd", pos: "noun" }
@@ -299,6 +310,7 @@ sentences:
   - id: s14
     hu: "A szünetben Júlia egy idős hölggyel beszélgetett. – A férje nem szereti a színházat? – kérdezte a hölgy. – De, szereti – mondta Júlia. – Csak ma este a tévére vigyáz."
     en: "In the interval Júlia talked to an elderly lady. \"Doesn't your husband like the theatre?\" asked the lady. \"Yes, he does,\" said Júlia. \"It's just that he's looking after the TV this evening.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szünetben", g: "in the interval", lemma: "szünet", parts: ["szünet", "ben"] }
@@ -329,6 +341,7 @@ sentences:
   - id: s15
     hu: "– Az én férjem az autónkra vigyázott – nevetett a hölgy. – Harminc évig!"
     en: "\"My husband looked after our car,\" laughed the lady. \"For thirty years!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "én", g: "my (I)", lemma: "én", pos: "pron" }
@@ -344,6 +357,7 @@ sentences:
   - id: s16
     hu: "Kilenckor valami leesett a fürdőszobában. – Megvagy! – kiáltotta Miklós, és kinyitotta az ajtót. Egy sampon volt."
     en: "At nine something fell down in the bathroom. \"Got you!\" shouted Miklós, and opened the door. It was a bottle of shampoo."
+    paragraph: true
     tokens:
       - { t: "Kilenckor", g: "at nine", lemma: "kilenc", parts: ["Kilenc", "kor"] }
       - { t: "valami", g: "something", lemma: "valami" }
@@ -363,6 +377,7 @@ sentences:
   - id: s17
     hu: "Tízkor megszólalt a csengő. Miklós a serpenyővel ment ajtót nyitni. Egy fiatal férfi állt ott virággal."
     en: "At ten the doorbell rang. Miklós went to answer the door with the frying pan in his hand. A young man was standing there with flowers."
+    paragraph: true
     tokens:
       - { t: "Tízkor", g: "at ten", lemma: "tíz", parts: ["Tíz", "kor"] }
       - { t: "megszólalt", g: "rang", lemma: "megszólal", parts: ["megszólal", "t"] }
@@ -383,6 +398,7 @@ sentences:
   - id: s18
     hu: "– Jó estét! Ákos vagyok – mondta. – Én vittem el a biciklijüket. Csak le akartam tenni ezt a virágot az ajtó elé. De miért nincs a színházban?"
     en: "\"Good evening. I'm Ákos,\" he said. \"I'm the one who took your bicycle. I only wanted to put these flowers down in front of the door. But why aren't you at the theatre?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -412,6 +428,7 @@ sentences:
   - id: s19
     hu: "Miklós a háta mögé tette a serpenyőt. – Én éppen... főzök – mondta. – A sötétben? – kérdezte Ákos."
     en: "Miklós put the frying pan behind his back. \"I'm just... cooking,\" he said. \"In the dark?\" asked Ákos."
+    paragraph: true
     tokens:
       - { t: "Miklós", g: "Miklós", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -431,6 +448,7 @@ sentences:
   - id: s20
     hu: "Fél tizenegykor Júlia hazaért. A konyhában égett a lámpa. Miklós és egy idegen férfi tojást ettek a serpenyőből."
     en: "At half past ten Júlia got home. The light was on in the kitchen. Miklós and a man she did not know were eating eggs from the frying pan."
+    paragraph: true
     tokens:
       - { t: "Fél", g: "half (to)", lemma: "fél" }
       - { t: "tizenegykor", g: "at eleven", lemma: "tizenegy", parts: ["tizenegy", "kor"] }
@@ -453,6 +471,7 @@ sentences:
   - id: s21
     hu: "– Ő a tolvaj! – mondta Miklós boldogan. – Ákosnak hívják. Az anyja már sokkal jobban van."
     en: "\"This is the thief!\" said Miklós happily. \"His name is Ákos. His mother is much better now.\""
+    paragraph: true
     tokens:
       - { t: "Ő", g: "he", lemma: "ő" }
       - { t: "a", g: "the", lemma: "a" }
@@ -471,6 +490,7 @@ sentences:
   - id: s22
     hu: "– És milyen volt az előadás? – kérdezte Ákos. – Csodálatos! – felelte Júlia. – Egy emberről szólt, aki soha senkinek nem hitt."
     en: "\"And how was the performance?\" asked Ákos. \"Wonderful!\" answered Júlia. \"It was about a man who never believed anybody.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "milyen", g: "how", lemma: "milyen" }
@@ -493,6 +513,7 @@ sentences:
   - id: s23
     hu: "Miklós a serpenyőre nézett. – És mi lett vele a végén? – Szerencséje volt – mondta Júlia, és kivett egy harmadik villát a fiókból."
     en: "Miklós looked at the frying pan. \"And what became of him in the end?\" \"He was lucky,\" said Júlia, and took a third fork out of the drawer."
+    paragraph: true
     tokens:
       - { t: "Miklós", g: "Miklós", name: true }
       - { t: "a", g: "the", lemma: "a" }
