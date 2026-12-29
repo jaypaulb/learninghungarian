@@ -42,7 +42,7 @@ def threshold(values, method):
     return limit if method.startswith("length") else min(0.0, limit)
 
 
-def show(hits_n):
+def show(hits_n, digits=0):
     """Rate, count and 95% Wilson interval."""
     hits, n = hits_n
     if not n:
@@ -50,7 +50,7 @@ def show(hits_n):
     z, p = 1.96, hits / n
     middle, spread = p + z * z / (2 * n), z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
     low, high = (max(0, (middle + side * spread) / (1 + z * z / n)) for side in (-1, 1))
-    return f"{100 * p:.1f}% of {n} ({100 * low:.0f}-{100 * high:.0f})"
+    return f"{100 * p:.1f}% of {n} ({100 * low:.{digits}f}-{100 * high:.{digits}f})"
 
 
 def rate(hits_n):
@@ -109,6 +109,26 @@ COLUMNS = {
 }
 
 
+def one_per_sentence(rows, contrast, method):
+    """Sentences with ONE sound judged, picked from the text alone: the first sound of the contrast in the longest word
+    that has one. Per sound: correct speech flagged, and correct speech caught when judged against a wrong text."""
+    sentences = [r for r in rows if r["kind"] == "right" and r["set"] in ("cv", "fleurs")]
+
+    def pick(sounds):
+        best = {}  # rows of a sentence are in the order of its text
+        for r in sentences:
+            if r["sound"] in sounds and len(r["word"]) > len(best.get(r["file"], {"word": ""})["word"]):
+                best[r["file"]] = r
+        return list(best.values())
+
+    out = {}
+    for sound in contrast:
+        limits = measure(rows, sound, method)["limits"]
+        count = lambda chosen: (sum(value(r, method, sound) < limits[half(r)] for r in chosen), len(chosen))
+        out[sound] = count([r for r in pick(contrast) if r["sound"] == sound]), count(pick(core.RIVALS[sound]))
+    return out
+
+
 def main(clips, rows):
     for kind, n in sorted(collections.Counter((r["set"], r["kind"]) for r in rows).items()):
         print(kind, n)
@@ -135,6 +155,13 @@ def main(clips, rows):
             if missed:
                 print(f"{sound}: {sum(value(r, 'confidence') >= 0 for r in missed)} of {len(missed)}:", ", ".join(sorted({r["said"] for r in missed})))
     print("Pairs tested:", {s: len({(r["word"], r["said"]) for r in groups(rows, s)["wrong"]}) for c in core.CONTRASTS for s in c})
+
+    print("\nOne sound per sentence\n\n| Expected | Model | Correct speech flagged | Correct speech against a wrong text, caught |\n|---|---|---|---|")
+    for contrast in core.CONTRASTS:
+        if contrast[0] in RECOMMENDED:
+            method = "confidence" if contrast == ("s", "sz") else "letters"
+            for sound, (wrong, caught) in one_per_sentence(rows, contrast, method).items():
+                print(f"| `{sound}` | {'phoneme' if method == 'confidence' else 'letter'} | {show(wrong, 1)} | {show(caught, 1)} |")
 
     print("\nWrong clips caught, by what was said instead, with the threshold of each half (letter model)")
     for sound in ("gy", "ty", "ny"):

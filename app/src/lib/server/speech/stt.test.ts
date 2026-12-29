@@ -1,4 +1,4 @@
-import { recordingForm, refuseLargeRecording } from './recording';
+import { recordingForm, recordingIn, refuseLargeRecording } from './recording';
 import { afterEach, expect, it, vi } from 'vitest';
 import { DailySpeechLimit, reserveDaily, resolveSttProvider } from './stt';
 
@@ -51,8 +51,13 @@ for (const mode of ['production', 'test']) {
 it('refuses oversized bodies and the 21st recording before reading it', async () => {
   vi.stubEnv('AUTH_RATE_LIMIT', 'on');
   const user = crypto.randomUUID();
-  const request = new Request('http://localhost', { headers: { 'content-length': '3000000' } });
+  const request = new Request('http://localhost', { headers: { 'content-length': String(512 * 1024 + 1) } });
   expect(() => refuseLargeRecording(request)).toThrow(expect.objectContaining({ status: 413 }));
+  // What the Node adapter lets in, and the largest recording that fits in it.
+  expect(() => refuseLargeRecording(new Request('http://localhost', { headers: { 'content-length': String(512 * 1024) } }))).not.toThrow();
+  const form = new FormData();
+  form.set('audio', new Blob([new Uint8Array(508 * 1024 + 1)]));
+  expect(() => recordingIn(form)).toThrow(expect.objectContaining({ status: 413 }));
   const read = vi.spyOn(request, 'formData').mockResolvedValue(new FormData());
   for (let i = 0; i < 20; i++) await recordingForm(user, request);
   await expect(recordingForm(user, request)).rejects.toMatchObject({ status: 429 });
