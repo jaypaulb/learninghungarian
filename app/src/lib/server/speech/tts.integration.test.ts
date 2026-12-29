@@ -14,7 +14,7 @@ const answer = (reply: () => Response | Promise<Response>) => {
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 };
-const used = async () => Number((await getDb().execute(sql`SELECT sum(characters) AS n FROM speech_months`)).rows[0].n ?? 0);
+const used = async () => Number((await getDb().execute(sql`SELECT sum(characters) AS n FROM speech_months WHERE month NOT LIKE 'stt:%'`)).rows[0].n ?? 0);
 const today = async (userId: string) =>
   Number((await getDb().execute(sql`SELECT characters FROM speech_days WHERE user_id = ${userId}`)).rows[0]?.characters ?? 0);
 const person = async () => (await getOrCreateUserByEmail(`speech-${crypto.randomUUID()}@example.com`)).id;
@@ -26,7 +26,7 @@ describe.skipIf(!process.env.DATABASE_URL)('spoken replies through ElevenLabs', 
   let log: ReturnType<typeof vi.spyOn>;
   beforeEach(async () => {
     await getDb().execute(sql`DELETE FROM speech_clips`);
-    await getDb().execute(sql`DELETE FROM speech_months`);
+    await getDb().execute(sql`DELETE FROM speech_months WHERE month NOT LIKE 'stt:%'`);
     me = await person();
     vi.stubEnv('ELEVENLABS_API_KEY', KEY);
     vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', '20');

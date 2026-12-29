@@ -108,7 +108,9 @@
       missing, the exercise says so.
     </p>
     <p>
-      Speaking exercises ask you to say a phrase into your microphone. They need an account. If something in a
+      Speaking exercises ask you to say a phrase into your microphone. They need an account.
+      {#if data.recordingNotice}{data.recordingNotice}{/if}
+      If something in a
       lesson looks wrong, sign in and use “Suggest a correction or improvement” at the end of it.
     </p>
   {/snippet}
