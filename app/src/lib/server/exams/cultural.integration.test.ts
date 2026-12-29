@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
@@ -77,7 +77,11 @@ describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge to
     await getDb().transaction(async (tx) => {
       await tx.select().from(users).where(eq(users.id, id)).for('no key update');
       adding = add(id); // sees no card yet, then waits for the lock
-      await new Promise((r) => setTimeout(r, 500));
+      const { rows } = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`);
+      // Asked from another connection: this one would keep seeing its first answer.
+      const waiting = async () =>
+        (await getDb().execute(sql`select 1 from pg_stat_activity where ${rows[0].pid} = any(pg_blocking_pids(pid))`)).rows.length;
+      await expect.poll(waiting, { timeout: 20_000 }).toBe(1);
       await addCard(tx, id, await deckItem(entry, tx));
     });
     expect((await adding!).status).toBe(200);
