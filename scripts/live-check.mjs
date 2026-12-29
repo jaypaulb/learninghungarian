@@ -108,8 +108,18 @@ try {
   await card.getByRole('button', { name: 'flip card' }).click();
   await saves(card.getByRole('button', { name: "Didn't know" }), '/api/attempts', 'an answer is saved');
   await go('/review');
-  await button('flip review card').click();
-  await saves(button('Knew it'), '/api/review', 'a review grade is saved');
+  // Which kind of card comes first depends on the sentences and clips the site has.
+  const flip = button('flip review card');
+  const typed = page.locator('main form input[lang="hu"]');
+  const choice = page.getByTestId('review-choice').getByRole('button');
+  await flip.or(typed).or(choice.first()).waitFor();
+  if (await flip.count()) {
+    await flip.click();
+    await saves(button('Knew it'), '/api/review', 'a review grade is saved');
+  } else if (await typed.count()) {
+    await typed.fill('nyolc');
+    await saves(button('Check'), '/api/review', 'a typed review answer is saved');
+  } else await saves(choice.first(), '/api/review', 'a chosen review answer is saved');
 
   await button('Sign out').click();
   await page.waitForURL(`${base}/`);

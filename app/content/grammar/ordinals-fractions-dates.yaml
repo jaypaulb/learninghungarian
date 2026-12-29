@@ -4,7 +4,7 @@ title: "Third, one and a half, 28 December: numbers further"
 summary: "Third is harmadik, a third is harmad, and the 28th of December is december huszonnyolcadika. One ending leads to the next."
 level: B2
 skill: numbers
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
@@ -38,8 +38,9 @@ blocks:
     payload:
       text: >-
         A date goes from large to small: year, month, day. The day has a his or her ending: május
-        harmadika (the third of May). For on, add -n: május harmadikán. Years are read as one
-        number, and in takes -ban or -ben: kétezer-húszban (in 2020).
+        harmadika (the third of May). For on, add -n: május harmadikán. The first of May is május
+        elseje, and on the first of May is május elsején. Years are read as one number, and in
+        takes -ban or -ben: kétezerhúszban (in 2020).
   - type: table
     lang: [en, hu, en]
     payload:
@@ -65,7 +66,7 @@ blocks:
       english: "The train was an hour and a half late."
   - type: example
     payload:
-      hungarian: "Kétezer-húszban költöztem Budapestre."
+      hungarian: "Kétezerhúszban költöztem Budapestre."
       english: "I moved to Budapest in 2020."
   - type: callout
     payload:

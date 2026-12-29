@@ -12,7 +12,7 @@ type Doc = Record<string, any>;
 /** What is deliberately not reviewed: the only list, each entry with its reason. */
 const NOT_REVIEWED: { why: string; path: RegExp; when?: (doc: Doc) => boolean }[] = [
   // Names the files and the importer use; a learner never reads them as text.
-  { why: 'ids, keys and file names', path: /(^|\.)(id|file|moduleId|series|skill|drill|redirect|exam|lemmaOf)$|(^|\.)(lessons|related|prerequisites)\.\d+$/ },
+  { why: 'ids, keys and file names', path: /(^|\.)(id|file|moduleId|series|skill|drill|redirect|exam|lemmaOf)$|(^|\.)(lessons|related|prerequisites)\.\d+$|^links\.\w+\.\d+$/ },
   { why: 'settings: which kind of thing, which language, which level', path: /(^|\.)(type|kind|ask|of|mode|status|level|tier|register|voice|speaker|examTopic)$|(^|\.)lang(\.|$)/ },
   { why: 'skill tags and review card links', path: /(^|\.)(skills|defaultSkills|srs|newGrammar)\.\d+$/ },
   { why: 'audio paths', path: /(^|\.)(audio|audioUrl)(\.|$)/ },
@@ -57,6 +57,8 @@ const hashes = (name: string, doc: Doc) => rowsOf(name, doc).map((r) => r.conten
 function documents(name: string): Doc[] {
   const found = type(name).discover('content', { includeDrafts: true }) as any;
   if (name === 'course') return [...found.lessons, ...found.assessments];
+  // The questions a paper takes from the cultural topics (`fromBank`) are queued with their topic.
+  if (name === 'exams') return found.map((paper: Doc) => ({ ...paper, sections: paper.sections.filter((s: Doc) => !s.fromBank) }));
   return name === 'placement' ? [found] : found;
 }
 

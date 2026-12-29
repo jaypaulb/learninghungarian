@@ -11,9 +11,9 @@
   import { page } from '$app/stores';
   import { SvelteSet } from 'svelte/reactivity';
   import { EVENTS, track } from '$lib/analytics';
-  import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
+  import { blocksOf, defaultMode, paragraphsOf, repeatedDash, senseKey, wordKey, type Mode } from '$lib/engine/reader';
   import type { StoryWords } from '$lib/server/stories/stories';
-  import type { StoryPicture, StorySeries, StoryToken } from '$lib/engine/story';
+  import type { StoryNote, StoryPicture, StorySeries, StoryToken } from '$lib/engine/story';
   import HuText from '$lib/word/HuText.svelte';
   import { keep } from '$lib/offline/queue';
   import { offline } from '$lib/offline/status';
@@ -29,7 +29,8 @@
     title: string;
     level: string;
     series: StorySeries;
-    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[]; audioUrl: string | null; image: StoryPicture | null }[];
+    notes: StoryNote[];
+    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; paragraph: boolean; tokens: StoryToken[]; audioUrl: string | null; image: StoryPicture | null }[];
     next: { id: string; title: string; titleEn: string } | null;
   };
   let {
@@ -442,18 +443,26 @@
     {#each paragraphsOf(sentences) as paragraph (paragraph[0].sid)}
       {@render picture(paragraph[0].image)}
       <p>
-        {@render speaker(paragraph[0].speaker)}{#each paragraph as sentence (sentence.sid)}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
+        {#each paragraph as sentence, i (sentence.sid)}{@const skip = repeatedDash(sentence, paragraph[i - 1])}{#if sentence.speaker !== paragraph[i - 1]?.speaker}{@render speaker(sentence.speaker)}{/if}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
             id={sentence.sid}
             tabindex="-1"
             lang="hu"
             use:watch={sentence.index}
             aria-current={audio.current === sentence.index || undefined}
             class="scroll-mb-8 scroll-mt-4 rounded aria-[current]:bg-action-line/50 {covered(sentence.index) ? 'bg-line [&>*]:invisible' : ''}"
-            ><HuText text={sentence.hu} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at)?.token.g} /></span></span
+            ><HuText text={sentence.hu.slice(skip)} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at + skip)?.token.g} /></span></span
           >{' '}{/each}
       </p>
     {/each}
   </div>
+{/if}
+
+{#if story.notes.length}
+  <aside aria-label="Story notes" class="mt-4 space-y-2 break-words border-l-4 border-action-line px-4 text-text-muted">
+    {#each story.notes as note}
+      <p><strong lang="hu" class="font-semibold text-text-strong">{note.hu}</strong> — {note.en}</p>
+    {/each}
+  </aside>
 {/if}
 
 <div class="mt-6">

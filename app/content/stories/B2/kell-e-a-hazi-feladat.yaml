@@ -4,7 +4,7 @@ titleEn: "Is homework necessary?"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -64,6 +64,7 @@ sentences:
   - id: s4
     hu: "Egy dologban azonban tíz éve nem tudnak megegyezni: kell-e házi feladat."
     en: "But for ten years there has been one thing they cannot agree on: whether homework is necessary."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "dologban", g: "in a matter", lemma: "dolog", parts: ["dolog", "ban"] }
@@ -104,6 +105,7 @@ sentences:
   - id: s7
     hu: "„Úszni sem lehet úgy megtanulni, hogy csak nézzük, ahogy más úszik” – magyarázza Ágnes."
     en: "\"You can't learn to swim just by watching somebody else swim, either,\" explains Ágnes."
+    paragraph: true
     tokens:
       - { t: "Úszni", g: "to swim", lemma: "úszik", parts: ["Úsz", "ni"] }
       - { t: "sem", g: "not either", lemma: "sem" }
@@ -150,6 +152,7 @@ sentences:
   - id: s10
     hu: "Szerinte napi negyed óra gyakorlás senkinek sem teszi tönkre a gyerekkorát."
     en: "In her view, a quarter of an hour's practice a day does not ruin anybody's childhood."
+    paragraph: true
     tokens:
       - { t: "Szerinte", g: "in her opinion", lemma: "szerinte" }
       - { t: "napi", g: "daily", lemma: "napi" }
@@ -200,6 +203,7 @@ sentences:
   - id: s13
     hu: "Ágnes bevallja, hogy gyerekkorában ő is utálta a házit."
     en: "Ágnes confesses that she hated homework, too, when she was a child."
+    paragraph: true
     tokens:
       - { t: "Ágnes", g: "Ágnes", name: true }
       - { t: "bevallja", g: "confesses", lemma: "bevall" }
@@ -227,6 +231,7 @@ sentences:
   - id: s15
     hu: "Márton a fejét rázza."
     en: "Márton shakes his head."
+    paragraph: true
     tokens:
       - { t: "Márton", g: "Márton", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -244,6 +249,7 @@ sentences:
   - id: s17
     hu: "„Mi a munka után hazamegyünk, és felháborodunk, ha a főnök este is ír” – mondja."
     en: "\"We go home after work, and we are outraged if the boss writes to us in the evening as well,\" he says."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "a", g: "the", lemma: "a" }
@@ -303,6 +309,7 @@ sentences:
   - id: s21
     hu: "Van azonban egy fontosabb oka is."
     en: "But he has a more important reason, too."
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -363,6 +370,7 @@ sentences:
   - id: s25
     hu: "Ágnes erre nem szokott azonnal válaszolni."
     en: "Ágnes does not usually answer this straight away."
+    paragraph: true
     tokens:
       - { t: "Ágnes", g: "Ágnes", name: true }
       - { t: "erre", g: "to this", lemma: "ez" }
@@ -384,6 +392,7 @@ sentences:
   - id: s27
     hu: "Tavaly ő is rájött, hogy egy fiú minden feladatát a bátyja írta meg, méghozzá hibátlanul."
     en: "Last year she, too, realised that one boy's homework was all being written by his older brother, and without a single mistake at that."
+    paragraph: true
     tokens:
       - { t: "Tavaly", g: "last year", lemma: "tavaly" }
       - { t: "ő", g: "she", lemma: "ő" }
@@ -442,6 +451,7 @@ sentences:
   - id: s30
     hu: "Márton is engedett egy kicsit."
     en: "Márton has given way a little, too."
+    paragraph: true
     tokens:
       - { t: "Márton", g: "Márton", name: true }
       - { t: "is", g: "also", lemma: "is" }
@@ -498,6 +508,7 @@ sentences:
   - id: s34
     hu: "Az egyik nagyapa például bevallotta, hogy ő a házi feladatát rendszeresen megetette a kecskével."
     en: "One grandfather, for example, confessed that he had regularly fed his homework to the goat."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "egyik", g: "one of", lemma: "egyik" }
@@ -535,6 +546,7 @@ sentences:
   - id: s36
     hu: "„Vagyis házi feladatot adtál” – jegyzi meg Ágnes."
     en: "\"In other words, you gave them homework,\" remarks Ágnes."
+    paragraph: true
     tokens:
       - { t: "Vagyis", g: "in other words", lemma: "vagyis" }
       - { t: "házi", g: "home (adj)", lemma: "házi" }
@@ -546,6 +558,7 @@ sentences:
   - id: s37
     hu: "„Dehogy! Csak felkeltettem az érdeklődésüket.”"
     en: "\"Not at all! I only aroused their interest.\""
+    paragraph: true
     tokens:
       - { t: "Dehogy", g: "not at all", lemma: "dehogy" }
       - { t: "Csak", g: "only", lemma: "csak" }
@@ -555,6 +568,7 @@ sentences:
   - id: s38
     hu: "A szülők sem tudnak megegyezni."
     en: "The parents cannot agree, either."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szülők", g: "parents", lemma: "szülő", parts: ["szülő", "k"] }
@@ -616,6 +630,7 @@ sentences:
   - id: s42
     hu: "És mit szólnak ehhez azok, akikről szó van?"
     en: "And what do the people it is all about say to this?"
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
@@ -660,6 +675,7 @@ sentences:
   - id: s45
     hu: "Osztálytársa, Bence egyszerűbben látja a dolgot."
     en: "Her classmate Bence sees the matter more simply."
+    paragraph: true
     tokens:
       - { t: "Osztálytársa", g: "her classmate", lemma: "osztálytárs", parts: ["Osztálytárs", "a"] }
       - { t: "Bence", g: "Bence", name: true }
@@ -683,6 +699,7 @@ sentences:
   - id: s47
     hu: "A két tanár egymásra néz, és hosszú idő után először egyetért."
     en: "The two teachers look at each other, and for the first time in a long while they agree."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "két", g: "two", lemma: "két" }

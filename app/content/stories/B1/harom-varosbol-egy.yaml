@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 16
 examTopic: everyday-life
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["híd", "jég", "nővér", "főváros", "oroszlán"]
@@ -79,6 +79,7 @@ sentences:
   - id: s4
     hu: "– Olyan nagy a zaj nálad! – kiabálta Buda a másik partra."
     en: "\"There's so much noise at your place!\" Buda shouted across to the other bank."
+    paragraph: true
     tokens:
       - { t: "Olyan", g: "so", lemma: "olyan" }
       - { t: "nagy", g: "big", lemma: "nagy" }
@@ -93,6 +94,7 @@ sentences:
   - id: s5
     hu: "– De nálad semmi sem történik! – kiabálta vissza Pest."
     en: "\"But nothing ever happens at your place!\" Pest shouted back."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "nálad", g: "at your place", lemma: "nála" }
@@ -105,6 +107,7 @@ sentences:
   - id: s6
     hu: "Állandó híd nem volt közöttük. Télen jég úszott a Dunán, és akkor nagyon nehéz volt átmenni."
     en: "There was no permanent bridge between them. In winter ice floated on the Danube, and then it was very difficult to cross."
+    paragraph: true
     tokens:
       - { t: "Állandó", g: "permanent", lemma: "állandó" }
       - { t: "híd", g: "bridge", lemma: "híd" }
@@ -125,6 +128,7 @@ sentences:
   - id: s7
     hu: "1820 telén egy fiatal gróf, Széchenyi István Bécsbe akart utazni az apja miatt."
     en: "In the winter of 1820 a young count, István Széchenyi, wanted to travel to Vienna because of his father."
+    paragraph: true
     tokens:
       - { t: "1820", g: "1820", lemma: "1820" }
       - { t: "telén", g: "in the winter of", lemma: "tél", parts: ["tel", "é", "n"] }
@@ -158,6 +162,7 @@ sentences:
   - id: s9
     hu: "– Ha lesz itt egy híd, egy egész évi jövedelmemet odaadom érte! – mondta végül."
     en: "\"If there is ever a bridge here, I'll give a whole year's income for it!\" he said in the end."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "lesz", g: "there will be", lemma: "lesz" }
@@ -175,6 +180,7 @@ sentences:
   - id: s10
     hu: "Csak 1839-ben kezdték építeni. Egy angol mérnök tervezte, és egy skót mérnök vezette a munkát."
     en: "They only began to build it in 1839. An English engineer designed it, and a Scottish engineer led the work."
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "1839-ben", g: "in 1839", lemma: "1839", checked: "a number in figures with its case ending" }
@@ -213,6 +219,7 @@ sentences:
   - id: s12
     hu: "Később négy nagy oroszlán is érkezett a hídra. Kettő a budai végén ült le, kettő a pesti végén."
     en: "Later four big lions arrived on the bridge too. Two sat down at the Buda end and two at the Pest end."
+    paragraph: true
     tokens:
       - { t: "Később", g: "later", lemma: "későn" }
       - { t: "négy", g: "four", lemma: "négy" }
@@ -235,6 +242,7 @@ sentences:
   - id: s13
     hu: "– Most már mindennap ihatunk együtt egy kávét – mondta Pest Budának. – A híd nem fél a jégtől."
     en: "\"Now we can drink a coffee together every day,\" said Pest to Buda. \"The bridge isn't afraid of the ice.\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "already", lemma: "már" }
@@ -255,6 +263,7 @@ sentences:
   - id: s14
     hu: "– Most már egy család vagyunk – mondta Buda. – Legyünk egy város is!"
     en: "\"Now we're one family,\" said Buda. \"Let's be one city too!\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "already", lemma: "már" }
@@ -270,6 +279,7 @@ sentences:
   - id: s15
     hu: "– Jó, de mi legyen a nevünk? – kérdezte Pest."
     en: "\"All right, but what should our name be?\" asked Pest."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "all right", lemma: "jó" }
       - { t: "de", g: "but", lemma: "de" }
@@ -282,6 +292,7 @@ sentences:
   - id: s16
     hu: "– Én vagyok a legszebb, tehát Buda!"
     en: "\"I'm the most beautiful, so Buda!\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "vagyok", g: "I am", lemma: "van" }
@@ -292,6 +303,7 @@ sentences:
   - id: s17
     hu: "– Nincs igazad! Én vagyok a legnagyobb, tehát Pest! – mondta a másik."
     en: "\"You're wrong! I'm the biggest, so Pest!\" said the other."
+    paragraph: true
     tokens:
       - { t: "Nincs", g: "there is not", lemma: "nincs" }
       - { t: "igazad", g: "your truth (you are not right)", lemma: "igaz", parts: ["igaz", "ad"] }
@@ -307,6 +319,7 @@ sentences:
   - id: s18
     hu: "– Én pedig a legidősebb – mondta Óbuda, de senki sem hallotta."
     en: "\"And I'm the oldest,\" said Óbuda, but nobody heard her."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "pedig", g: "and", lemma: "pedig" }
@@ -321,6 +334,7 @@ sentences:
   - id: s19
     hu: "Széchenyi már 1831-ben leírta ezt a nevet egy könyvében: Budapest."
     en: "Széchenyi had already written down this name in a book of his in 1831: Budapest."
+    paragraph: true
     tokens:
       - { t: "Széchenyi", g: "Széchenyi", name: true }
       - { t: "már", g: "already", lemma: "már" }
@@ -353,6 +367,7 @@ sentences:
   - id: s21
     hu: "– Én hol vagyok a névben? – kérdezte szomorúan Óbuda."
     en: "\"Where am I in the name?\" asked Óbuda sadly."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -365,6 +380,7 @@ sentences:
   - id: s22
     hu: "A két nővér egymásra nézett. Erre nem gondoltak. – Te vagy a legidősebb – mondták végül. – Neked nem kell név, téged mindenki ismer."
     en: "The two sisters looked at each other. They had not thought of that. \"You're the oldest,\" they said in the end. \"You don't need a name. Everybody knows you.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "két", g: "two", lemma: "két" }
@@ -390,6 +406,7 @@ sentences:
   - id: s23
     hu: "Ma Budapestnek huszonhárom kerülete van, és mindenki siet."
     en: "Today Budapest has twenty-three districts, and everybody is in a hurry."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "Budapestnek", g: "Budapest (has)", name: true }

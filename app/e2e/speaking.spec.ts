@@ -76,10 +76,10 @@ for (const provider of ['whisper', 'elevenlabs']) {
         await page.goto(`${url}/${path}`);
         const notice = page.getByText('We send your recording to ElevenLabs to turn it into text and do not keep it.');
         if (provider === 'elevenlabs') {
-          await expect(notice).toHaveCount(path === 'about' ? 2 : 1);
+          await expect(notice).toHaveCount(2); // About: lessons and mock exams. Help: speaking and the mock exam's speaking part.
           await expect(notice.first()).toBeVisible();
           await expect(page.getByText('text on this site’s own server')).toHaveCount(0);
-          if (path === 'help') await shots(page, '419', 'privacy', notice);
+          if (path === 'help') await shots(page, '419', 'privacy', notice.first());
         } else {
           await expect(notice).toHaveCount(0);
           if (path === 'about') {
@@ -94,29 +94,41 @@ for (const provider of ['whisper', 'elevenlabs']) {
   });
 }
 
-test('no seconds left for speech checking', async ({ page }) => {
-  const { app, url } = await startApp({ STT_PROVIDER: 'elevenlabs', ELEVENLABS_API_KEY: 'test-only', STT_MONTHLY_SECONDS: '0' });
-  try {
-    await page.addInitScript(() => {
-      const start = MediaRecorder.prototype.start;
-      MediaRecorder.prototype.start = function () {
-        this.addEventListener('dataavailable', (event) => {
-          if (event.data.size) document.body.dataset.recorded = 'yes';
-        });
-        start.call(this, 100);
-      };
+for (const [name, status, message] of [
+  ['limit', 503, 'Speech checking is unavailable right now.'],
+  ['daily-limit', 429, "You have used today's speech checking. It comes back tomorrow."]
+] as const) {
+  test(`speech checking refused at the ${name}`, async ({ page }) => {
+    const { app, url } = await startApp({
+      STT_PROVIDER: 'elevenlabs', ELEVENLABS_API_KEY: 'test-only',
+      STT_MONTHLY_SECONDS: status === 429 ? '1' : '0', STT_DAILY_SECONDS_PER_LEARNER: '1'
     });
-    await page.goto(`${url}/learn/a1-alphabet`);
-    const ex = page.locator('[data-exercise-id="a1-alphabet-ex10"]');
-    await ex.getByTestId('record').click();
-    await expect(page.locator('body')).toHaveAttribute('data-recorded', 'yes');
-    const response = page.waitForResponse((r) => r.url().endsWith('/api/speech'));
-    await ex.getByTestId('stop').click();
-    expect((await response).status()).toBe(503);
-    const unavailable = ex.getByText('Speech checking is unavailable right now.');
-    await expect(unavailable).toBeVisible();
-    await shots(page, '419', 'limit', unavailable);
-  } finally {
-    app.kill();
-  }
-});
+    try {
+      // A two-second chunk exceeds both one-second limits. The daily refusal must come first.
+      await page.addInitScript(() => {
+        const start = MediaRecorder.prototype.start;
+        MediaRecorder.prototype.start = function () {
+          this.addEventListener('dataavailable', (event) => {
+            if (event.data.size) document.body.dataset.recorded = 'yes';
+          });
+          start.call(this, 2000);
+        };
+      });
+      await page.goto(`${url}/learn/a1-alphabet`);
+      const ex = page.locator('[data-exercise-id="a1-alphabet-ex10"]');
+      await ex.getByTestId('record').click();
+      await expect(page.locator('body')).toHaveAttribute('data-recorded', 'yes');
+      const response = page.waitForResponse((r) => r.url().endsWith('/api/speech'));
+      await ex.getByTestId('stop').press('Space');
+      expect((await response).status()).toBe(status);
+      const unavailable = ex.locator('[aria-live="polite"]').getByText(message);
+      await expect(unavailable).toBeVisible();
+      await expect(ex.getByTestId('record')).toBeFocused();
+      await shots(page, '419', name, unavailable);
+      await page.keyboard.press('Enter');
+      await expect(ex.getByTestId('stop')).toBeFocused();
+    } finally {
+      app.kill();
+    }
+  });
+}

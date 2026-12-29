@@ -28,6 +28,22 @@ describe('stripDiacritics', () => {
 });
 
 describe('classifyAnswer', () => {
+  it('accepts either clock separator and an optional leading zero on the hour', () => {
+    for (const time of ['03.00', '3:00', '03:00']) expect(classifyAnswer(time, '3.00')).toBe('correct');
+    expect(classifyAnswer('8.30', '08:30')).toBe('correct');
+    expect(classifyAnswer('12.00', '12:00')).toBe('correct');
+    expect(classifyAnswer('12.00-ig', '12:00-ig')).toBe('correct');
+    expect(classifyAnswer('From 03:00 to 8.30.', 'From 3.00 to 08:30')).toBe('correct');
+  });
+  it('keeps suffixes, minutes, decimal commas and non-time numbers distinct', () => {
+    expect(classifyAnswer('12.00-ig', '12.00')).toBe('wrong');
+    expect(classifyAnswer('3.00', '3.30')).toBe('wrong');
+    expect(classifyAnswer('3,5', '3.5')).toBe('wrong');
+    expect(classifyAnswer('3,00', '3:00')).toBe('wrong');
+    expect(classifyAnswer('25.00', '25:00')).toBe('wrong');
+    expect(classifyAnswer('3.60', '03:60')).toBe('wrong');
+    expect(classifyAnswer('2026.03.01', '2026.3:01')).toBe('wrong');
+  });
   it('exact match is correct', () => {
     expect(classifyAnswer('vagyok', 'vagyok')).toBe('correct');
   });

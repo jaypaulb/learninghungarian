@@ -4,7 +4,7 @@ titleEn: "The shepherd who never lied"
 level: B2
 series: classics
 position: 14
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["juhász", "burkus"]
@@ -59,6 +59,7 @@ sentences:
   - id: s3
     hu: "– Úgy hallom, van egy arany bárányod – mondta a vendég."
     en: "\"I hear you have a golden lamb,\" said the guest."
+    paragraph: true
     tokens:
       - { t: "Úgy", g: "so", lemma: "úgy" }
       - { t: "hallom", g: "I hear", lemma: "hall", parts: ["hall", "om"] }
@@ -72,6 +73,7 @@ sentences:
   - id: s4
     hu: "– Van – felelte Mátyás. – És van egy juhászom is, aki még soha életében nem hazudott."
     en: "\"I have,\" answered Matthias. \"And I also have a shepherd who has never told a lie in his life.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -106,6 +108,7 @@ sentences:
   - id: s6
     hu: "– Olyan ember nincs – nevetett a burkus király. – Fogadjunk, hogy miattam hazudni fog!"
     en: "\"There's no such person,\" laughed the Prussian king. \"I bet that he'll lie because of me!\""
+    paragraph: true
     tokens:
       - { t: "Olyan", g: "such", lemma: "olyan" }
       - { t: "ember", g: "person", lemma: "ember" }
@@ -122,6 +125,7 @@ sentences:
   - id: s7
     hu: "– Fogadjunk! – mondta Mátyás. – Én a fél országomat teszem fel, te pedig a tiédnek a felét."
     en: "\"Let's bet!\" said Matthias. \"I'll stake half my country, and you half of yours.\""
+    paragraph: true
     tokens:
       - { t: "Fogadjunk", g: "let us bet", lemma: "fogad", parts: ["Fogad", "j", "unk"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -141,6 +145,7 @@ sentences:
   - id: s8
     hu: "Kezet fogtak, és a burkus király már másnap egyszerű ruhába öltözött, és elment a mezőre a juhászhoz."
     en: "They shook hands, and the very next day the Prussian king put on simple clothes and went out to the shepherd in the fields."
+    paragraph: true
     tokens:
       - { t: "Kezet", g: "hand (object)", lemma: "kéz" }
       - { t: "fogtak", g: "they shook", lemma: "fog", parts: ["fog", "t", "ak"] }
@@ -162,6 +167,7 @@ sentences:
   - id: s9
     hu: "– Jó napot, fiam! – mondta neki."
     en: "\"Good day, my son!\" he said to him."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -171,6 +177,7 @@ sentences:
   - id: s10
     hu: "– Jó napot, királyom! – felelte a juhász."
     en: "\"Good day, my king!\" answered the shepherd."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -181,6 +188,7 @@ sentences:
   - id: s11
     hu: "– Honnan tudod, hogy király vagyok?"
     en: "\"How do you know that I'm a king?\""
+    paragraph: true
     tokens:
       - { t: "Honnan", g: "from where", lemma: "honnan" }
       - { t: "tudod", g: "you know", lemma: "tud", parts: ["tud", "od"] }
@@ -190,6 +198,7 @@ sentences:
   - id: s12
     hu: "– A hangjáról. Aki egész életében parancsol, az másképp köszön."
     en: "\"By your voice. A man who has given orders all his life says hello differently.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "hangjáról", g: "from your voice", lemma: "hang", parts: ["hang", "já", "ról"] }
@@ -203,6 +212,7 @@ sentences:
   - id: s13
     hu: "– Akkor halld a parancsomat! Add nekem az arany bárányt!"
     en: "\"Then hear my order! Give me the golden lamb!\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "halld", g: "hear", lemma: "hall", parts: ["hall", "d"] }
@@ -232,6 +242,7 @@ sentences:
   - id: s15
     hu: "– A világ minden kincséért sem adom – felelte a juhász –, mert Mátyás király rám bízta."
     en: "\"I won't give it for all the treasure in the world,\" answered the shepherd, \"because King Matthias entrusted it to me.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "világ", g: "world", lemma: "világ" }
@@ -250,6 +261,7 @@ sentences:
   - id: s16
     hu: "A burkus király szomorúan ment vissza, és vacsorázni sem akart."
     en: "The Prussian king went back sadly and did not even want any supper."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
@@ -278,6 +290,7 @@ sentences:
   - id: s18
     hu: "– Elveszítem a fél országomat, mert az a juhász nem adja oda a bárányt."
     en: "\"I'm going to lose half my country, because that shepherd won't give me the lamb.\""
+    paragraph: true
     tokens:
       - { t: "Elveszítem", g: "I lose", lemma: "elveszít", parts: ["Elveszít", "em"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -295,6 +308,7 @@ sentences:
   - id: s19
     hu: "– Bízza csak rám, édesapám! – mondta a lány."
     en: "\"Just leave it to me, Father!\" said the girl."
+    paragraph: true
     tokens:
       - { t: "Bízza", g: "leave (it)", lemma: "bíz" }
       - { t: "csak", g: "just", lemma: "csak" }
@@ -306,6 +320,7 @@ sentences:
   - id: s20
     hu: "Egy üveg jó bort tett a kosarába, és ő is elment a mezőre."
     en: "She put a bottle of good wine in her basket and went out to the fields, too."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "üveg", g: "bottle", lemma: "üveg" }
@@ -362,6 +377,7 @@ sentences:
   - id: s24
     hu: "– Pénz nekem nem kell – mondta végül a juhász. – De ha a feleségem leszel, neked adom a bárányt."
     en: "\"I don't need the money,\" said the shepherd at last. \"But if you'll be my wife, I'll give you the lamb.\""
+    paragraph: true
     tokens:
       - { t: "Pénz", g: "money", lemma: "pénz" }
       - { t: "nekem", g: "for me", lemma: "én" }
@@ -383,6 +399,7 @@ sentences:
   - id: s25
     hu: "A lány nem gondolkodott sokáig, mert ő is megszerette a juhászt."
     en: "The girl did not think about it for long, because she had grown fond of the shepherd, too."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -398,6 +415,7 @@ sentences:
   - id: s26
     hu: "Így került az arany bárány a burkus királyhoz."
     en: "That is how the golden lamb came to the Prussian king."
+    paragraph: true
     tokens:
       - { t: "Így", g: "so", lemma: "így" }
       - { t: "került", g: "got", lemma: "kerül", parts: ["kerül", "t"] }
@@ -421,6 +439,7 @@ sentences:
   - id: s28
     hu: "Reggel aztán a juhász nagyon megijedt: mit fog mondani Mátyásnak?"
     en: "But in the morning the shepherd got very frightened: what would he say to Matthias?"
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "aztán", g: "then", lemma: "aztán" }
@@ -452,6 +471,7 @@ sentences:
   - id: s30
     hu: "– Te vagy Mátyás király – mondta a botnak. – Jó napot, királyom!"
     en: "\"You are King Matthias,\" he said to the staff. \"Good day, my king!\""
+    paragraph: true
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
@@ -466,6 +486,7 @@ sentences:
   - id: s31
     hu: "– Jó napot, juhász! Mi hír az arany bárányról? – kérdezte saját magától mély hangon."
     en: "\"Good day, shepherd! What news of the golden lamb?\" he asked himself in a deep voice."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -483,11 +504,13 @@ sentences:
   - id: s32
     hu: "– Elveszett."
     en: "\"It got lost.\""
+    paragraph: true
     tokens:
-      - { t: "Elveszett", g: "it got lost", lemma: "elvesz", pos: "verb", tags: ["3sg", "indefinite", "past"] }
+      - { t: "Elveszett", g: "it got lost", lemma: "elvész", parts: ["Elvesz", "ett"], pos: "verb", tags: ["3sg", "indefinite", "past"] }
   - id: s33
     hu: "– Hazudsz! A kutyáid megtalálták volna."
     en: "\"You're lying! Your dogs would have found it.\""
+    paragraph: true
     tokens:
       - { t: "Hazudsz", g: "you lie", lemma: "hazudik", parts: ["Hazud", "sz"] }
       - { t: "A", g: "the", lemma: "a" }
@@ -497,6 +520,7 @@ sentences:
   - id: s34
     hu: "Ment egy kicsit, aztán megint felállította a botot."
     en: "He went on a little, then set up the staff again."
+    paragraph: true
     tokens:
       - { t: "Ment", g: "he went", lemma: "megy" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -509,6 +533,7 @@ sentences:
   - id: s35
     hu: "– Megette a farkas."
     en: "\"The wolf ate it.\""
+    paragraph: true
     tokens:
       - { t: "Megette", g: "ate", lemma: "megeszik", pos: "verb", checked: "meg and eszik (to eat): to eat up" }
       - { t: "a", g: "the", lemma: "a" }
@@ -516,6 +541,7 @@ sentences:
   - id: s36
     hu: "– Hazudsz! Akkor a többit is megette volna."
     en: "\"You're lying! Then it would have eaten the others, too.\""
+    paragraph: true
     tokens:
       - { t: "Hazudsz", g: "you lie", lemma: "hazudik", parts: ["Hazud", "sz"] }
       - { t: "Akkor", g: "then", lemma: "akkor" }
@@ -527,6 +553,7 @@ sentences:
   - id: s37
     hu: "Nem sokkal később megint megállt."
     en: "Not much later he stopped again."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "sokkal", g: "much", lemma: "sokkal" }
@@ -536,11 +563,13 @@ sentences:
   - id: s38
     hu: "– Ellopták."
     en: "\"It was stolen.\""
+    paragraph: true
     tokens:
       - { t: "Ellopták", g: "they stole it", lemma: "ellop", parts: ["Ellop", "t", "ák"] }
   - id: s39
     hu: "– Hazudsz! Akkor miért nem kiabáltál?"
     en: "\"You're lying! Then why didn't you shout?\""
+    paragraph: true
     tokens:
       - { t: "Hazudsz", g: "you lie", lemma: "hazudik", parts: ["Hazud", "sz"] }
       - { t: "Akkor", g: "then", lemma: "akkor" }
@@ -550,6 +579,7 @@ sentences:
   - id: s40
     hu: "Mire a palotához ért, egyetlen jó hazugságot sem talált."
     en: "By the time he reached the palace, he had not found a single good lie."
+    paragraph: true
     tokens:
       - { t: "Mire", g: "by the time", lemma: "mire" }
       - { t: "a", g: "the", lemma: "a" }
@@ -577,6 +607,7 @@ sentences:
   - id: s42
     hu: "Mátyás az asztalnál ült, mellette a burkus király és a lánya."
     en: "Matthias was sitting at the table, with the Prussian king and his daughter beside him."
+    paragraph: true
     tokens:
       - { t: "Mátyás", g: "Mátyás", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -592,6 +623,7 @@ sentences:
   - id: s43
     hu: "– Na, juhász, mi hír az arany bárányról? – kérdezte Mátyás."
     en: "\"Well, shepherd, what news of the golden lamb?\" asked Matthias."
+    paragraph: true
     tokens:
       - { t: "Na", g: "well", lemma: "na" }
       - { t: "juhász", g: "shepherd", lemma: "juhász" }
@@ -605,6 +637,7 @@ sentences:
   - id: s44
     hu: "A burkus király már előre örült."
     en: "The Prussian king was already delighted at the thought of winning."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
@@ -627,6 +660,7 @@ sentences:
   - id: s46
     hu: "– Odaadtam, királyom – felelte a juhász –, egy még szebbért."
     en: "\"I gave it away, my king,\" answered the shepherd, \"for one that is even more beautiful.\""
+    paragraph: true
     tokens:
       - { t: "Odaadtam", g: "I gave (it) away", lemma: "odaad", checked: "oda (there) and ad (to give): to hand over", parts: ["Odaad", "t", "am"] }
       - { t: "királyom", g: "my king", lemma: "király", parts: ["király", "om"] }
@@ -639,6 +673,7 @@ sentences:
   - id: s47
     hu: "– És hol van az a szebb?"
     en: "\"And where is that more beautiful one?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -649,6 +684,7 @@ sentences:
   - id: s48
     hu: "– Itt ül az asztalnál, a két király között."
     en: "\"Sitting here at the table, between the two kings.\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "ül", g: "sits", lemma: "ül" }
@@ -661,6 +697,7 @@ sentences:
   - id: s49
     hu: "– Látod, barátom? – kiáltotta Mátyás. – Nem hazudott!"
     en: "\"You see, my friend?\" cried Matthias. \"He didn't lie!\""
+    paragraph: true
     tokens:
       - { t: "Látod", g: "you see", lemma: "lát", parts: ["Lát", "od"] }
       - { t: "barátom", g: "my friend", lemma: "barát", parts: ["barát", "om"] }
@@ -671,6 +708,7 @@ sentences:
   - id: s50
     hu: "Mátyás a fél országot, amelyet nyert, rögtön a juhásznak adta."
     en: "Matthias at once gave the shepherd the half of the country that he had won."
+    paragraph: true
     tokens:
       - { t: "Mátyás", g: "Mátyás", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -705,6 +743,7 @@ sentences:
   - id: s52
     hu: "Nagy esküvőt tartottak, és az arany bárány is ott táncolt a vendégek között."
     en: "They held a great wedding, and the golden lamb danced there among the guests, too."
+    paragraph: true
     tokens:
       - { t: "Nagy", g: "big", lemma: "nagy" }
       - { t: "esküvőt", g: "wedding (object)", lemma: "esküvő", parts: ["esküvő", "t"] }
@@ -722,6 +761,7 @@ sentences:
   - id: s53
     hu: "Ha valaki azt mondja, hogy ez nem igaz, kérdezze meg a juhászt: ő nem hazudik."
     en: "If anybody says that this is not true, let them ask the shepherd: he does not lie."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "valaki", g: "somebody", lemma: "valaki" }

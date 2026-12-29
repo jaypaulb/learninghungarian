@@ -12,6 +12,7 @@
   const grammar = !isSwitchedOff('/grammar');
   const dictionary = !isSwitchedOff('/dictionary');
   const read = !isSwitchedOff('/read');
+  const speaking = !isSwitchedOff('/speak');
 
   let { data } = $props();
   // Also needs the language service, which a site may run without.
@@ -20,18 +21,21 @@
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ...(read || grammar || practice || speaking ? [['keep-going', 'After a lesson']] : []),
+    ['downloads', 'Printing and downloads'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ...(OFFLINE ? [['offline', 'Without a connection']] : []),
+    ...(data.placement ? [['placement', 'Placement test']] : []),
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
@@ -39,7 +43,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['cultural-mock', 'Mock exams for the cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-writing', 'Writing in a mock exam'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -57,6 +61,8 @@
   <section aria-labelledby={id} class="mt-10 border-t border-line pt-6">
     <h2 {id} class="scroll-mt-4 text-lg font-semibold text-text-strong">{contents.find(([key]) => key === id)![1]}</h2>
     <div class="mt-3 space-y-3 leading-relaxed">{@render text()}</div>
+    <!-- A section whose picture has not been taken yet shows its text alone. -->
+    {#if screens[`./screens/${picture}-390.png`]}
     <picture>
       <source media="(min-width: 768px)" srcset={screens[`./screens/${picture}-1280.png`]} width="1280" height="800" />
       <img
@@ -68,6 +74,7 @@
         class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full"
       />
     </picture>
+    {/if}
   </section>
 {/snippet}
 
@@ -113,6 +120,35 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if read || grammar || practice || speaking}
+    {#snippet keepGoing()}
+      <p>
+        After its last exercise a lesson may have “Keep going”: what to do next on the same topic. A card is there
+        only when we have something that fits the lesson, so some lessons have fewer cards than others.
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        {#if read}<li><strong>Read</strong>: a story that uses what the lesson taught.</li>{/if}
+        {#if grammar}<li><strong>Look it up</strong>: the page of the grammar guide with the rule.</li>{/if}
+        {#if practice}<li><strong>Practise</strong>: a short round of questions on the point.</li>{/if}
+        {#if speaking}<li><strong>Speak</strong>: an everyday situation to act out.</li>{/if}
+      </ul>
+    {/snippet}
+    <!-- The picture has all four cards, so it is shown only where all four can appear. -->
+    {@render section('keep-going', read && grammar && practice && speaking ? 'keep-going' : '', 'The end of the lesson on the accusative: cards with a story, a grammar page, a drill and a conversation.', keepGoing)}
+  {/if}
+
+  {#snippet downloads()}
+    <p>
+      Press “Print” on a lesson{#if grammar} or a grammar page{/if} to print it or save it as a PDF.
+      The exercises have space for your answers. The answer key starts on a page of its own.
+    </p>
+    <p>
+      Open <a href="/data" class={link}>Downloads</a> for word lists, example sentences and course guides.
+      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
+    </p>
+  {/snippet}
+  {@render section('downloads', '', '', downloads)}
 
   {#if $page.data.dictionary}
     {#snippet words()}
@@ -233,6 +269,23 @@
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
   {/if}
 
+  {#snippet placement()}
+    <p>
+      Already know some Hungarian? The <a href="/placement" class={link}>placement test</a> suggests the level to start
+      at. It asks three questions of a level at a time and takes less than ten minutes. Your first answer counts,
+      an answer with its accents wrong counts as right, and “I don’t know” is better than a guess. “Stop the test”
+      leaves it at any point.
+    </p>
+    <p>
+      The result says which level to start at, and marks no lesson as done. If it is too hard, choose the level
+      below on the same screen. Signed in, it is saved to your account and Today starts there. It offers an earlier
+      lesson only while you are in one you opened yourself. Without an account it is kept in this browser only.
+    </p>
+  {/snippet}
+  {#if data.placement}
+    {@render section('placement', 'placement', 'The result of the placement test: the level to start at, with a button to its first lesson.', placement)}
+  {/if}
+
   {#snippet today()}
     <p>
       Signed in, <a href="/" class={link}>Today</a> plans a session for you: the reviews that are due, the next part
@@ -241,10 +294,8 @@
     </p>
     <p>
       The times are estimates. To do only one thing, use the buttons below the plan. In a new account, it starts
-      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="/placement" class={link}>placement test</a>
-      while signed in, and Today starts at your level. It offers an earlier lesson only while you are in one you
-      opened yourself. If the suggested level is too hard, choose the level below on the result screen, and
-      Today starts there.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
+      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="#placement" class={link}>placement test</a>
+      while signed in, and Today starts at your level.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
     </p>
   {/snippet}
   {@render section('today', 'today', 'Today with a session of two steps, reviews and a lesson, a Start button and three lengths to choose from.', today)}
@@ -306,7 +357,11 @@
     </p>
     <p>
       You are asked at most 30 cards a day, a number you can change on your <a href="/account" class={link}>account page</a>.
-      A word you keep getting wrong is set aside and listed on the review page, with a button to try it again.
+      When that many are done, Today says “Today’s reviews are done” and how many are waiting for another day.
+    </p>
+    <p>
+      A word you keep getting wrong is set aside and listed on the review page under “Words that keep slipping”,
+      with a button to try it again.
     </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
@@ -337,6 +392,11 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet storyNotes()}
+      <p>Some stories have notes below the last sentence. They explain in English when or why someone uses a Hungarian word or phrase. You can read them in either reading mode.</p>
+    {/snippet}
+    {@render section('story-notes', 'story-notes', 'A Hungarian word and its English explanation below the story.', storyNotes)}
 
     {#snippet dialogues()}
       <p>
@@ -461,7 +521,8 @@
     {#snippet byEar()}
       <p>
         <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
-        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30.
+        You can also write just the two numbers in words, like <span lang="hu">nyolc ötvenöt</span> (8:55). For a date, pick one of
         the four. Other questions go the other way: you see the digits and write the Hungarian words.
       </p>
     {/snippet}
@@ -510,11 +571,11 @@
       A text also gets a spelling check when the spelling service is running. When AI feedback is on, mistakes are marked in your text: tap one to see
       the correction and the reason. Exam-style tasks also get an estimate on the five criteria the ECL exam
       marks. It is not an official mark, and the AI can be wrong. When AI feedback is off, you get a checklist and
-      a model answer instead, as in the picture.
+      a model answer instead.
     </p>
   {/snippet}
   {#if !isSwitchedOff('/write')}
-    {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+    {@render section('write', 'write', 'A marked text: a mistake picked out, with its correction and the reason.', write)}
   {/if}
 
   {#snippet examGuide()}
@@ -527,9 +588,23 @@
   {#snippet culturalKnowledge()}
     <p>
       <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
-      Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. You do not need an account to
-      read them. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
-      plan is for this exam, the Today page leads you to the next topic.
+      Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
+      in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
+      account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      plan is for this exam, the Today page leads you to the next topic, and to the mock exams once you have read every story.
+    </p>
+  {/snippet}
+  {#snippet culturalMock()}
+    <p>
+      There are five <a href="/exams/cultural-knowledge#mocks" class={link}>mock exams</a> for the cultural knowledge exam,
+      sat signed in. As in the real exam, you have 60 minutes for 12 questions, two on each topic, and pass with 16 of 30
+      points. The types of question are our own choice, because the official ones are not published.
+    </p>
+    <p>
+      While you sit one, everything in it is in Hungarian and nothing tells you whether an answer is right. Finish with
+      “<span lang="hu">Befejezem a vizsgát</span>” (I finish the exam), then “<span lang="hu">Igen, befejezem</span>” (yes, I
+      finish). The result is in English: your points, whether you passed, and why each answer is right. No question comes
+      up in two of the mocks.
     </p>
   {/snippet}
   {#snippet examPlan()}
@@ -538,7 +613,7 @@
       reach and your exam date, and save. The lessons, stories, grammar pages and mock exams that are left are spread
       over the weeks until then, with the last two weeks kept for mocks while any is left (the date can be at most 1,095
       days ahead), and the page says about how many minutes a day
-      that takes. After a placement test, only the lessons from your starting level on are counted. You can change or remove
+      that takes. If that is more than an hour a day, it names the first date that would do. After a placement test, only the lessons from your starting level on are counted. You can change or remove
       the plan at any time.
     </p>
   {/snippet}
@@ -551,6 +626,7 @@
   {#if !isSwitchedOff('/exams')}
     {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
     {@render section('cultural-knowledge', 'cultural-topic', 'A topic of the cultural knowledge exam: its stories and its word list.', culturalKnowledge)}
+    {@render section('cultural-mock', 'cultural-mock', 'A cultural knowledge mock exam being sat: the time left and the first questions, in Hungarian.', culturalMock)}
     {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
     <div class="mt-3 leading-relaxed">{@render examPace()}</div>
     <picture>
@@ -563,8 +639,20 @@
     <p>
       <a href="/exams" class={link}>Mock exams</a> are timed practice papers, sat signed in. Each section has its
       own countdown, which keeps running if you close the page. Answers are saved as you give them, and at zero
-      the section is handed in as it stands.
+      the section is handed in as it stands. A finished section cannot be opened again.
     </p>
+    <p>
+      There are three papers each at A2, B1 and B2 in the format of the ECL exam, with reading, writing, listening and
+      speaking, and two short samples that show how it works. They are our own texts: Magyarul is not connected to ECL.
+      A recording plays only as often as it says beside it, and a short answer needs its accents right.
+    </p>
+    <p>
+      You see which answers were right only at the end. The result gives your points for each section, says whether each
+      pass rule is met, and explains every question. The exam’s own page keeps your past attempts. A result is practice, not proof of a
+      level.
+    </p>
+  {/snippet}
+  {#snippet examWriting()}
     <p>
       In a writing section, type each text under the list of points to cover; the letter buttons give the accents,
       and the word count shows how far you are. When AI marking is on, your texts are sent to an AI provider after
@@ -574,14 +662,15 @@
     </p>
   {/snippet}
   {#if !isSwitchedOff('/exams')}
-    {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
+    {@render section('exams', 'exam-hub', 'The exams page: links to the exam guide and the study plan, then the mock exams with their levels.', exams)}
+    {@render section('exam-writing', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', examWriting)}
   {/if}
 
   {#snippet speakingExam()}
     <p>
       A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
       and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
-      type; what was heard is put in the box for you to correct first. Only what you type, correct or confirm as what
+      type; what was heard is put in the box for you to correct first. {#if data.recordingNotice}{data.recordingNotice}{/if} Only what you type, correct or confirm as what
       you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
       your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
       When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself
@@ -594,12 +683,13 @@
 
   {#snippet tutor()}
     <p>
-      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. When it is
-      switched off, its page says so, as in the picture. Everything else works without it. It is told your
-      level, from your placement result and the lessons you have finished, and the skills you find hardest.
+      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. It is told your
+      level, from your placement result and the lessons you have finished, and the skills you find hardest. It
+      can be wrong. When it is switched off, or the site’s budget for the month is used up, its page says so.
+      Everything else works without it.
     </p>
   {/snippet}
-  {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}
+  {@render section('tutor', 'tutor', 'The tutor’s answer to a question about Hungarian.', tutor)}
 
   {#snippet explain()}
     <p>

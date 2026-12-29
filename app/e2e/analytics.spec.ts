@@ -1,6 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createServer } from 'node:net';
 import { test, expect, waitForHydration } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { shots } from './helpers/screens';
 import type { Page } from '@playwright/test';
 
@@ -96,10 +97,10 @@ test('sign-up and review are counted, a rejected sign-up is not', async ({ page 
   await expect(page).toHaveURL(`${origin}/learn`);
   await expect.poll(umami.names).toEqual(['signup']);
 
-  // A wrong answer makes its word due at once.
+  // A wrong answer makes the card due at once.
   const res = await page.request.post(`${origin}/api/attempts`, {
     headers: { Origin: origin },
-    data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' }
+    data: { exerciseId: FLIP_EXERCISE, result: 'wrong' }
   });
   expect(res.ok()).toBeTruthy();
   await page.goto(`${origin}/review`);

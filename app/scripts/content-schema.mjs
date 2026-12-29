@@ -143,6 +143,11 @@ export const srsItemSchema = z.object({
   lang: marks
 });
 
+// "Keep going" at the end of a lesson: what to read, look up, practise and act out next. checkLessonLinks
+// (content-types.mjs) finds out whether they exist.
+const linkIds = z.array(z.string().min(1)).min(1).refine((ids) => unique(ids), 'an id is listed twice').optional();
+export const lessonLinksSchema = z.object({ stories: linkIds, grammar: linkIds, drills: linkIds, scenarios: linkIds }).strict();
+
 export const lessonSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -159,7 +164,8 @@ export const lessonSchema = z.object({
   blocks: z.array(contentBlockSchema).default([]),
   hungarianInEnglish: z.array(z.string().min(1)).default([]),
   srsItems: z.array(srsItemSchema).default([]),
-  exercises: z.array(exerciseSchema).default([])
+  exercises: z.array(exerciseSchema).default([]),
+  links: lessonLinksSchema.default({})
 });
 
 export const assessmentSchema = z.object({
@@ -279,7 +285,8 @@ const sectionBase = {
 };
 const items = z.array(examItem).min(1);
 const sectionSchema = z.discriminatedUnion('kind', [
-  z.object({ ...sectionBase, kind: z.literal('quiz'), parts: z.array(z.object({ items }).strict()).min(1) }),
+  // `fromBank`: the ids of the cultural topics' questions its one part was made of (content-types.mjs).
+  z.object({ ...sectionBase, kind: z.literal('quiz'), fromBank: z.array(z.string()).min(1).optional(), parts: z.array(z.object({ items }).strict()).min(1) }),
   z.object({ ...sectionBase, kind: z.literal('reading'), parts: z.array(z.object({ text: z.string().min(1).optional(), items }).strict()).min(1) }),
   z.object({
     ...sectionBase,
@@ -737,6 +744,7 @@ const storySentence = z
     hu: hungarian.refine((s) => s.length <= 250, 'a sentence is at most 250 characters'),
     en: z.string().trim().min(1),
     speaker: z.enum(['a', 'b']).nullable().default(null),
+    paragraph: z.boolean().optional().transform((start) => start || undefined), // omit false from the content hash
     image: illustrationSchema.optional(), // the reader shows it above the sentence
     tokens: z.array(storyTokenSchema).min(1)
   })
@@ -781,6 +789,7 @@ export const storySchema = z
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     minutes: z.number().int().positive(),
     illustration: illustrationSchema.optional(),
+    notes: z.array(z.object({ hu: hungarian, en: z.string().trim().min(1) }).strict()).optional(),
     newWords: z.array(hungarian).max(8, 'at most 8 new words').default([]),
     newGrammar: z.array(z.union([grammarTag, z.enum(COMBINATIONS)])).default([]),
     sources: z.array(z.string()).default([]),
@@ -835,6 +844,8 @@ export const grammarLevelsSchema = z
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing: ${missing.join(', ') || 'none'}; not a tag: ${extra.join(', ') || 'none'}` });
   });
 
+const bankItem = examItem.and(z.object({ sources: z.array(z.string()).min(1) }));
+
 /** content/cultural/<topic>.yaml: one topic of the cultural knowledge exam (docs/content-authoring.md). */
 export const culturalSchema = z
   .object({
@@ -846,6 +857,20 @@ export const culturalSchema = z
     words: z
       .array(z.object({ hu: hungarian, en: z.string().min(1) }).strict())
       .min(30)
-      .max(50)
+      .max(50),
+    // By key: where the facts of the questions were checked. A question names its own.
+    sources: z.record(z.string(), z.object({ title: z.string().min(1), url: z.string().url().startsWith('https://') }).strict()),
+    questions: z.array(bankItem).length(20)
   })
-  .strict();
+  .strict()
+  .superRefine((t, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    t.questions.forEach((q, i) => {
+      // Learners' answers are kept by this id, and the mocks name it.
+      const id = `${t.id}-${String(i + 1).padStart(2, '0')}`;
+      if (q.id !== id) fail(`question ${i + 1} must have the id ${id}, not ${q.id}`);
+      if (!(/** @type {{ translation?: string }} */ (q.payload).translation)) fail(`${q.id}: no translation`);
+      for (const key of q.sources) if (!t.sources[key]) fail(`${q.id}: no source ${key}`);
+    });
+    for (const key of Object.keys(t.sources)) if (!t.questions.some((q) => q.sources.includes(key))) fail(`source ${key} is not used`);
+  });

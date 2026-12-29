@@ -1,0 +1,337 @@
+id: story-a-postas-es-a-kutya
+title: "A postás és a kutya"
+titleEn: "The postman and the dog"
+level: A2
+series: single
+version: 2
+status: reviewed
+minutes: 4
+newWords: [ "postás", "képeslap" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Feri bácsi postás volt. Minden reggel kilenckor egy zöld kapu előtt állt."
+    en: "Uncle Feri was a postman. Every morning at nine he stood in front of a green gate."
+    tokens:
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "reggel", g: "morning", lemma: "reggel", pos: noun }
+      - { t: "kilenckor", g: "nine + at", lemma: "kilenc", parts: ["kilenc", "kor"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "kapu", g: "gate", lemma: "kapu" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s2
+    hu: "A kapu mögött Bundás lakott, egy nagy fekete kutya."
+    en: "Behind the gate lived Bundás, a big black dog."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kapu", g: "gate", lemma: "kapu" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "lakott", g: "lived", lemma: "lakik", parts: ["lak", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s3
+    hu: "Bundás minden reggel nagyon hangosan ugatott."
+    en: "Every morning Bundás barked very loudly."
+    tokens:
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "reggel", g: "morning", lemma: "reggel", pos: noun }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "ugatott", g: "barked", lemma: "ugat", parts: ["ugat", "ott"] }
+  - id: s4
+    hu: "– Jó reggelt, Bundás! – mondta a postás. – Ma is mérges vagy?"
+    en: "\"Good morning, Bundás!\" said the postman. \"Are you angry today too?\""
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: verb }
+  - id: s5
+    hu: "Már tíz éve ez volt minden reggel."
+    en: "It had been like this every morning for ten years."
+    paragraph: true
+    tokens:
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "éve", g: "for (ten) years", lemma: "év", parts: ["év", "e"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "reggel", g: "morning", lemma: "reggel", pos: noun }
+  - id: s6
+    hu: "Júliusban Feri bácsi két hétre a Balatonra ment."
+    en: "In July Uncle Feri went to Lake Balaton for two weeks."
+    paragraph: true
+    tokens:
+      - { t: "Júliusban", g: "in July", lemma: "július", parts: ["Július", "ban"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "hétre", g: "week + for", lemma: "hét", parts: ["hét", "re"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Balatonra", g: "to Lake Balaton", name: true }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+  - id: s7
+    hu: "Hétfőn kilenckor egy fiatal postás jött."
+    en: "On Monday at nine a young postman came."
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "kilenckor", g: "nine + at", lemma: "kilenc", parts: ["kilenc", "kor"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+  - id: s8
+    hu: "Bundás a kapunál ült, és nem ugatott."
+    en: "Bundás sat at the gate and didn't bark."
+    tokens:
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapunál", g: "gate + at", lemma: "kapu", parts: ["kapu", "nál"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ugatott", g: "barked", lemma: "ugat", parts: ["ugat", "ott"] }
+  - id: s9
+    hu: "– Milyen jó kutya! – mondta a fiatal postás."
+    en: "\"What a good dog!\" said the young postman."
+    paragraph: true
+    tokens:
+      - { t: "Milyen", g: "what, how", lemma: "milyen" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+  - id: s10
+    hu: "– Ez nem jó – mondta Vera néni. – Bundás mindig ugat. Talán nincs jól."
+    en: "\"This isn't good,\" said Auntie Vera. \"Bundás always barks. Maybe he isn't well.\""
+    paragraph: true
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "ugat", g: "barks", lemma: "ugat" }
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "jól", g: "well", lemma: "jól" }
+  - id: s11
+    hu: "Kedden Bundás nem evett. Szerdán nem játszott."
+    en: "On Tuesday Bundás didn't eat. On Wednesday he didn't play."
+    paragraph: true
+    tokens:
+      - { t: "Kedden", g: "Tuesday + on", lemma: "kedd", parts: ["Kedd", "en"] }
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "evett", g: "ate", lemma: "eszik", parts: ["ev", "ett"] }
+      - { t: "Szerdán", g: "Wednesday + on", lemma: "szerda", parts: ["Szerdá", "n"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "játszott", g: "played", lemma: "játszik", parts: ["játsz", "ott"] }
+  - id: s12
+    hu: "Kilenckor mindig a kapunál ült, és az utcát nézte."
+    en: "At nine he always sat at the gate and looked at the street."
+    tokens:
+      - { t: "Kilenckor", g: "nine + at", lemma: "kilenc", parts: ["Kilenc", "kor"] }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapunál", g: "gate + at", lemma: "kapu", parts: ["kapu", "nál"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utcát", g: "street (object)", lemma: "utca", parts: ["utcá", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s13
+    hu: "Pénteken jött egy képeslap. A Balaton volt rajta."
+    en: "On Friday a postcard came. It had Lake Balaton on it."
+    paragraph: true
+    tokens:
+      - { t: "Pénteken", g: "Friday + on", lemma: "péntek", parts: ["Péntek", "en"] }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képeslap", g: "postcard", lemma: "képeslap" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Balaton", g: "Lake Balaton", name: true }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+  - id: s14
+    hu: "„Kedves Bundás! Itt nagyon nagy a csend. Nem tudok aludni. Feri bácsi”"
+    en: "\"Dear Bundás! It is very quiet here. I can't sleep. Uncle Feri\""
+    tokens:
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudok", g: "I can", lemma: "tud", parts: ["tud", "ok"] }
+      - { t: "aludni", g: "to sleep", lemma: "alszik", parts: ["alud", "ni"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+  - id: s15
+    hu: "Vera néni a kapura tette a képeslapot."
+    en: "Auntie Vera put the postcard on the gate."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapura", g: "gate + onto", lemma: "kapu", parts: ["kapu", "ra"] }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képeslapot", g: "postcard (object)", lemma: "képeslap", parts: ["képeslap", "ot"] }
+  - id: s16
+    hu: "Bundás egész nap a képeslap mellett ült."
+    en: "Bundás sat beside the postcard all day."
+    tokens:
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képeslap", g: "postcard", lemma: "képeslap" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+  - id: s17
+    hu: "Eltelt két hét. Hétfő reggel kilenc óra volt."
+    en: "Two weeks passed. It was nine o'clock on Monday morning."
+    paragraph: true
+    tokens:
+      - { t: "Eltelt", g: "passed", lemma: "eltelik", parts: ["Eltel", "t"] }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s18
+    hu: "Bundás hallott valamit. Felállt."
+    en: "Bundás heard something. He stood up."
+    tokens:
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "hallott", g: "heard", lemma: "hall", parts: ["hall", "ott"] }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "Felállt", g: "stood up", lemma: "feláll", parts: ["Feláll", "t"] }
+  - id: s19
+    hu: "Vau! Vau! Vau! Az egész utca hallotta."
+    en: "Woof! Woof! Woof! The whole street heard it."
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "hallotta", g: "heard", lemma: "hall", parts: ["hall", "ott", "a"] }
+  - id: s20
+    hu: "– Jó reggelt, Bundás! – mondta Feri bácsi boldogan. – Látom, ma is mérges vagy!"
+    en: "\"Good morning, Bundás!\" said Uncle Feri happily. \"I see you're angry today too!\""
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "Látom", g: "I see (it)", lemma: "lát", parts: ["Lát", "om"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: verb }
+  - id: s21
+    hu: "Bundás ugatott és táncolt."
+    en: "Bundás barked and danced."
+    paragraph: true
+    tokens:
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "ugatott", g: "barked", lemma: "ugat", parts: ["ugat", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "táncolt", g: "danced", lemma: "táncol", parts: ["táncol", "t"] }
+  - id: s22
+    hu: "– Végre! – mondta Vera néni. – Bundás már jól van."
+    en: "\"At last!\" said Auntie Vera. \"Bundás is well again.\""
+    paragraph: true
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
+      - { t: "már", g: "now, already", lemma: "már" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s23
+    hu: "Feri bácsi is nagyon jól volt."
+    en: "Uncle Feri was very well too."
+    paragraph: true
+    tokens:
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált Bundás minden reggel, amikor Feri bácsi a kapu előtt állt?"
+      options: [ "Hangosan ugatott.", "Csendben ült.", "Aludt." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hova ment Feri bácsi júliusban?"
+      options: [ "A tengerre", "A Balatonra", "Budapestre" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem ugatott Bundás?"
+      options: [ "Mert a fiatal postást szerette.", "Mert nagyon meleg volt.", "Mert Feri bácsi nem volt ott." ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi jött pénteken?"
+      options: [ "Egy új kutya", "Egy képeslap", "Egy nagy doboz" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ma is mérges vagy?", en: "Are you angry today too?" }
+  - { n: 2, hu: "Milyen jó kutya!", en: "What a good dog!" }
+  - { n: 3, hu: "Itt nagyon nagy a csend.", en: "It is very quiet here." }
+  - { n: 4, hu: "Bundás már jól van.", en: "Bundás is well again." }

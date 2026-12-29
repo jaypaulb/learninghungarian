@@ -1,6 +1,6 @@
 id: a2-location-cases
 title: "Where? The place cases (-ban/-ben, -on/-en/-ön, -nál/-nél)"
-version: 5
+version: 6
 position: 2
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Say IN, ON, and AT with the right case endings
   - Use city-name rules (Budapesten, Londonban)
   - Answer 'Hol van?' naturally
-skills: [reading, writing, listening]
+skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a1-vowel-harmony]
 sources:
@@ -99,3 +99,15 @@ exercises:
     srs: ["grammar:city-endings"]
     lang: { prompt: en }
     payload: { front: "Debrecenben — why -ben?", back: "a handful of Hungarian towns take -ban/-ben; learn city + ending together" }
+  - id: ex8
+    type: speaking
+    srs: ["grammar:city-endings"]
+    payload:
+      promptText: "Budapesten élek, de Londonban dolgozom."
+      expected: "Budapesten élek, de Londonban dolgozom."
+      translation: "I live in Budapest, but I work in London."
+links:
+  stories: [story-kati-neni-telefonja, story-a-sajt, story-ket-fekete-taska]
+  grammar: [in-or-on, to-at-and-from]
+  drills: [drill-inessive-superessive, drill-inessive]
+  scenarios: [a1-asking-the-way]

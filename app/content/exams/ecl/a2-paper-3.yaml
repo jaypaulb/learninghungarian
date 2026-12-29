@@ -3,7 +3,7 @@ exam: ecl
 level: A2
 title: "ECL A2 mock exam 3"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, choose the heading that fits each short text (two headings are left over), then answer the questions about the article in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -132,7 +132,7 @@ sections:
             payload: { prompt: "10. szöveg: ___", options: *headings, correct: Köszönet }
       - text: |-
           OLVASÁS, 2. RÉSZ
-          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hány éves Anna? – harmincegy
 
@@ -155,7 +155,7 @@ sections:
             payload:
               prompt: "Hol ismerkedett meg Anna és Balázs? ___"
               answer: egy buszmegállóban
-              accept: [buszmegállóban, a buszmegállóban, egy buszmegállónál, a buszmegállónál, buszmegállónál, egy buszmegálló, a buszmegálló, buszmegálló, egy megállóban, a megállóban, megállóban, egy megállónál, a megállónál, megállónál, egy portugál buszmegállóban, "Portugáliában, egy buszmegállóban", egy megálló, megálló, a megálló, egy portugál megállóban, Portugáliában, Portugália]
+              accept: [buszmegállóban, a buszmegállóban, egy buszmegállónál, a buszmegállónál, buszmegállónál, egy buszmegálló, a buszmegálló, buszmegálló, egy megállóban, a megállóban, megállóban, egy megállónál, a megállónál, megállónál, egy portugál buszmegállóban, "Portugáliában, egy buszmegállóban", egy megálló, megálló, a megálló, egy portugál megállóban]
           - id: r2-2
             type: fill_blank
             points: 1.25
@@ -163,7 +163,7 @@ sections:
             payload:
               prompt: "Hogy hívták Anna első magyar barátját? ___"
               answer: Marci
-              accept: [Marcinak, "Marci, a szomszéd kisfiú", Marcinak hívták]
+              accept: [Marcinak, Marcinak hívták]
           - id: r2-3
             type: fill_blank
             points: 1.25
@@ -187,7 +187,7 @@ sections:
             payload:
               prompt: "Mit szeret Anna a legjobban a magyar nyelvben? ___"
               answer: a hosszú szavakat
-              accept: [hosszú szavakat, a hosszú szavak, hosszú szavak, a hosszú magyar szavakat, hosszú magyar szavakat, a szavakat]
+              accept: [hosszú szavakat, a hosszú szavak, hosszú szavak, a hosszú magyar szavakat, hosszú magyar szavakat]
           - id: r2-6
             type: fill_blank
             points: 1.25
@@ -387,7 +387,7 @@ sections:
               correctIndex: 2
       - text: |-
           BESZÉDÉRTÉS, 2. RÉSZ
-          Egy telefonüzenetet fog hallani kétszer. Egy család elutazik, és a szomszédjuk, Kati vigyáz a lakásra. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Egy telefonüzenetet fog hallani kétszer. Egy család elutazik, és a szomszédjuk, Kati vigyáz a lakásra. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hány órakor indul a család? – hatkor
         audioText: |-
@@ -488,7 +488,7 @@ sections:
             payload:
               prompt: "Mit kap Kati ajándékba? ___"
               answer: mézet
-              accept: [egy üveg mézet, méz, egy üveg méz, finom mézet, finom méz, egy üveg finom mézet, egy üveg finom méz, 1 üveg mézet, 1 üveg méz, üveg mézet, a mézet, a méz, üveg méz, 1 üveg finom mézet, mézet a hegyekből]
+              accept: [egy üveg mézet, méz, egy üveg méz, finom mézet, finom méz, egy üveg finom mézet, egy üveg finom méz, 1 üveg mézet, 1 üveg méz, üveg mézet, a mézet, a méz, üveg méz, 1 üveg finom mézet]
   - id: speaking
     kind: speaking
     title: Speaking

@@ -18,13 +18,14 @@
 <main class="mx-auto max-w-4xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Review coverage</h1>
   <p class="space-x-3 text-sm">
-    <a href="/admin/reviewers" class="text-action underline">Reviewers &rarr;</a>
-    <a href="/review-queue" class="text-action underline">Review queue &rarr;</a>
+    <a href="/admin/reviewers" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Reviewers &rarr;</a>
+    <a href="/review-queue" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Review queue &rarr;</a>
   </p>
   {#if form?.error}<p role="alert" class="mt-3 rounded-md border border-line bg-card p-3 font-semibold">{form.error}</p>{/if}
   <p class="mt-3 text-text-muted" data-testid="estimate">{time}</p>
 
-  <div class="mt-4 rounded-xl bg-card shadow-md">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex: Arrow keys scroll the table on narrow screens. -->
+  <div class="mt-4 overflow-x-auto rounded-xl bg-card shadow-md" role="region" aria-label="Review coverage" tabindex="0">
     <table class="w-full text-xs sm:text-sm">
       <thead>
         <tr class="border-b border-line text-left">
@@ -72,7 +73,7 @@
         <ul class="mt-2 text-sm">
           {#each f.places as p}
             <li class="break-all">
-              {#if p.href}<a href={p.href} class="text-action underline">{p.ownerId}</a>{:else}{p.ownerId}{/if}
+              {#if p.href}<a href={p.href} class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">{p.ownerId}</a>{:else}{p.ownerId}{/if}
               <span class="text-text-muted">content/{p.file} · {p.ref}</span>
             </li>
           {/each}

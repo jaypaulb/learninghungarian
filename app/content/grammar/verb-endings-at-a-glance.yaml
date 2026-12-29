@@ -4,7 +4,7 @@ title: "Every verb ending at a glance"
 summary: "Four sets for four jobs: the present, the past, would, and commands. Each has indefinite endings and definite ones, for six persons."
 level: B1
 skill: definite-vs-indefinite
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
@@ -17,26 +17,33 @@ provenance:
 lessons: [a2-definite-conjugation]
 related: [which-conjugation, present-indefinite, present-definite, past-tense, would-present, commands-and-requests]
 drill: drill-mixed-verb-forms
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Várom Önt"
 blocks:
   - type: prose
     payload:
       text: >-
         First choose the column: what happens now, what happened, what would happen, or a command.
         Then choose the row: the person, and whether the object is definite (the book, it) or
-        indefinite (a book, or no object). Me, us and you usually count as indefinite.
+        indefinite (a book, or no object). Me, us and the informal you (téged, titeket) usually
+        count as indefinite, the polite Önt as definite: Várom Önt (I am waiting for you).
   - type: prose
     payload:
       text: >-
-        Where a cell has several shapes, the vowels of the verb usually choose. The past often has
-        a vowel and -tt: olvasott, evett. After -s, -sz and -z the j of the definite endings and
-        of the commands changes: olvas, olvassa (reads it). Verbs in -t change it only in the
-        command forms, also used after some kinds of hogy (that).
+        Where a cell has several shapes, the vowels of the verb usually choose. A verb that ends in
+        two consonants or in -ít takes an extra vowel before some endings: segítesz (you help),
+        segítenek (they help). The past often has a vowel and -tt only in the indefinite he or she
+        form: olvasott, but olvastam (I read). Some verbs keep them in every person: segítettem (I
+        helped). After -s, -sz, -z the j of the definite endings and of the commands changes:
+        olvas, olvassa (reads it). Verbs in -t change it only in the command forms, also used after
+        some kinds of hogy (that).
   - type: prose
     payload:
       text: >-
-        One ending is not in the table. When the subject is I and the direct object is you (te or
-        ti), the verb takes -lak or -lek: szeretlek (I love you), láttalak (I saw you). In the
-        present, verbs in -ik often have -om, -em or -öm in the I form, also without a definite
+        One ending is not in the table. When the subject is I and the direct object is you (téged
+        or titeket), the verb takes -lak or -lek: szeretlek (I love you), láttalak (I saw you). In
+        the present, verbs in -ik often have -om, -em or -öm in the I form, also without a definite
         object: dolgozom (I work).
   - type: table
     lang: [en, hu, hu, hu, hu]

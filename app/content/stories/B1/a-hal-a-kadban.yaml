@@ -4,7 +4,7 @@ titleEn: "The fish in the bath"
 level: B1
 series: budapest
 position: 58
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["hal", "kád", "karácsony", "kés", "mák"]
@@ -44,6 +44,7 @@ sentences:
   - id: s2
     hu: "Otthon a hal a kádba kerül, a hideg vízbe. – Ez lesz a karácsonyi vacsora – mondja David büszkén."
     en: "At home the fish goes into the bath, into the cold water. \"This will be our Christmas dinner,\" says David proudly."
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "a", g: "the", lemma: "a" }
@@ -65,6 +66,7 @@ sentences:
   - id: s3
     hu: "Lili leül a kád mellé. A hal lassan úszik, és Lilire néz. – Szia! – mondja Lili. – Te leszel Béla."
     en: "Lili sits down by the bath. The fish swims slowly and looks at Lili. \"Hello!\" says Lili. \"You'll be Béla.\""
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "leül", g: "sits down", lemma: "leül" }
@@ -87,6 +89,7 @@ sentences:
   - id: s4
     hu: "– Ne adj neki nevet! – kiabálja Emma a konyhából. De már késő."
     en: "\"Don't give it a name!\" shouts Emma from the kitchen. But it is too late."
+    paragraph: true
     tokens:
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "adj", g: "give!", lemma: "ad", parts: ["ad", "j"] }
@@ -102,6 +105,7 @@ sentences:
   - id: s5
     hu: "Este senki sem tud fürdeni. Emma átmegy Kati nénihez, David pedig azt mondja, hogy ő egészen tiszta."
     en: "In the evening nobody can have a bath. Emma goes over to Auntie Kati's, and David says that he is quite clean."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "senki", g: "nobody", lemma: "senki" }
@@ -123,6 +127,7 @@ sentences:
   - id: s6
     hu: "Mielőtt lefekszik, Lili mesét olvas Bélának. – A szomorú részeket nem szereti – mondja."
     en: "Before she goes to bed, Lili reads a story to Béla. \"He doesn't like the sad parts,\" she says."
+    paragraph: true
     tokens:
       - { t: "Mielőtt", g: "before", lemma: "mielőtt" }
       - { t: "lefekszik", g: "goes to bed", lemma: "lefekszik" }
@@ -139,6 +144,7 @@ sentences:
   - id: s7
     hu: "Éjjel David kimegy vizet inni. A fürdőszobában Emma ül a kád mellett. – Csak beszélgetünk – mondja halkan."
     en: "In the night David gets up for a drink of water. Emma is sitting by the bath in the bathroom. \"We're just talking,\" she says quietly."
+    paragraph: true
     tokens:
       - { t: "Éjjel", g: "in the night", lemma: "éjjel" }
       - { t: "David", g: "David", name: true }
@@ -159,6 +165,7 @@ sentences:
   - id: s8
     hu: "Karácsonykor David a kezébe vesz egy nagy kést. Bemegy a fürdőszobába, és bezárja az ajtót."
     en: "At Christmas David picks up a big knife. He goes into the bathroom and locks the door."
+    paragraph: true
     tokens:
       - { t: "Karácsonykor", g: "at Christmas", lemma: "karácsony", parts: ["Karácsony", "kor"] }
       - { t: "David", g: "David", name: true }
@@ -194,6 +201,7 @@ sentences:
   - id: s10
     hu: "Végre kijön. A kés tiszta. – Rám nézett – mondja David."
     en: "At last he comes out. The knife is clean. \"He looked at me,\" says David."
+    paragraph: true
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "kijön", g: "comes out", lemma: "kijön" }
@@ -207,6 +215,7 @@ sentences:
   - id: s11
     hu: "Segítséget kérnek Kati nénitől. Ő már száz halat megfőzött. Bemegy a késsel, de egy perc múlva kijön. – Mi a neve? – Béla – mondja Lili. – Akkor nem – mondja Kati néni."
     en: "They ask Auntie Kati for help. She has already cooked a hundred fish. She goes in with the knife, but a minute later she comes out. \"What's his name?\" \"Béla,\" says Lili. \"Then I won't,\" says Auntie Kati."
+    paragraph: true
     tokens:
       - { t: "Segítséget", g: "help (object)", lemma: "segítség", parts: ["Segítség", "et"] }
       - { t: "kérnek", g: "they ask for", lemma: "kér", parts: ["kér", "nek"] }
@@ -239,6 +248,7 @@ sentences:
   - id: s12
     hu: "Délután az egész ház a fürdőszobában áll. László szerint Béla nagyon okos hal. Paprikát senki sem engedi be."
     en: "In the afternoon everyone in the building is standing in the bathroom. According to László, Béla is a very clever fish. Nobody lets Paprika in."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "az", g: "the", lemma: "az" }
@@ -261,6 +271,7 @@ sentences:
   - id: s13
     hu: "– Apám kertjében van egy kis tó – mondja Zsófi. – Ma este úgyis elmegyünk hozzá. Ott sok barátja lesz."
     en: "\"There's a little pond in my father's garden,\" says Zsófi. \"We're going to see him tonight anyway. Béla will have a lot of friends there.\""
+    paragraph: true
     tokens:
       - { t: "Apám", g: "my father", lemma: "apa", parts: ["Apá", "m"] }
       - { t: "kertjében", g: "in his garden", lemma: "kert", parts: ["kert", "jé", "ben"] }
@@ -282,6 +293,7 @@ sentences:
   - id: s14
     hu: "Péter hoz egy nagy vödröt. A szomszédok lassan, óvatosan viszik le Bélát a harmadik emeletről a kocsihoz."
     en: "Péter brings a big bucket. Slowly and carefully, the neighbours carry Béla down from the third floor to the car."
+    paragraph: true
     tokens:
       - { t: "Péter", g: "Péter", name: true }
       - { t: "hoz", g: "brings", lemma: "hoz" }
@@ -303,6 +315,7 @@ sentences:
   - id: s15
     hu: "– Boldog karácsonyt, Béla! – kiabálja Lili, amikor a kocsi elindul."
     en: "\"Merry Christmas, Béla!\" shouts Lili as the car sets off."
+    paragraph: true
     tokens:
       - { t: "Boldog", g: "happy", lemma: "boldog" }
       - { t: "karácsonyt", g: "Christmas (object)", lemma: "karácsony", parts: ["karácsony", "t"] }
@@ -316,6 +329,7 @@ sentences:
   - id: s16
     hu: "Este hat óra van. A kád üres, és az asztal is üres. – És mi lesz a vacsora? – kérdezi David."
     en: "It is six in the evening. The bath is empty, and the table is empty, too. \"And what's for dinner?\" asks David."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "hat", g: "six", lemma: "hat" }
@@ -339,6 +353,7 @@ sentences:
   - id: s17
     hu: "Emma kinyitja a szekrényt. – Van tészta – mondja. – És egy kis mák."
     en: "Emma opens the cupboard. \"There's pasta,\" she says. \"And some poppy seeds.\""
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
@@ -354,6 +369,7 @@ sentences:
   - id: s18
     hu: "Kati néni hoz egy üveg lekvárt. Tésztát esznek mákkal, és sokat nevetnek."
     en: "Auntie Kati brings a jar of jam. They eat pasta with poppy seeds, and they laugh a lot."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
@@ -370,6 +386,7 @@ sentences:
   - id: s19
     hu: "– Ez a legjobb karácsonyi vacsora – mondja Lili. – Van tészta, van mák, és senkit sem kellett megenni."
     en: "\"This is the best Christmas dinner,\" says Lili. \"There's pasta, there are poppy seeds, and nobody had to be eaten.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -390,6 +407,7 @@ sentences:
   - id: s20
     hu: "Másnap Zsófi küld egy képet a tóról. A vízben egy nagy hal úszik. Lili szerint mosolyog."
     en: "The next day Zsófi sends a picture of the pond. A big fish is swimming in the water. According to Lili he is smiling."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "Zsófi", g: "Zsófi", name: true }

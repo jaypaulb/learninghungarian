@@ -3,20 +3,32 @@
   import Match from '$lib/engine/components/Match.svelte';
   import { MAX_ANSWER, points, type Answer, type PublicItem } from '$lib/engine/exam-rules';
 
+  import { RUN_TEXT, type RunText } from './run-text';
+
   let {
     item,
     number,
     value,
+    lang,
+    text = RUN_TEXT.en,
     onanswer
-  }: { item: PublicItem; number: number; value: Answer | undefined; onanswer: (v: Answer) => void } = $props();
+  }: {
+    item: PublicItem;
+    number: number;
+    value: Answer | undefined;
+    /** The language of the question and its choices, where it is not the page's. */
+    lang?: 'hu';
+    text?: RunText;
+    onanswer: (v: Answer) => void;
+  } = $props();
 
   const parts = $derived(item.payload.prompt.split('___'));
-  const label = $derived(`Question ${number}`);
+  const label = $derived(text.question(number));
 </script>
 
-<fieldset class="min-w-0 rounded-lg border border-line bg-card p-4" data-item={item.id}>
-  <legend class="px-1 text-sm font-semibold text-text-muted">
-    {label} · {points(item.points)} {item.points === 1 ? 'point' : 'points'}
+<fieldset class="min-w-0 rounded-lg border border-line bg-card p-4" data-item={item.id} {lang}>
+  <legend class="px-1 text-sm font-semibold text-text-muted" lang={lang && text === RUN_TEXT.en ? 'en' : undefined}>
+    {label} · {text.points(points(item.points))}
   </legend>
   {#if item.type === 'mcq' || item.type === 'match'}
     <p>{item.payload.prompt}</p>
@@ -32,7 +44,7 @@
       {/each}
     </div>
   {:else if item.type === 'match'}
-    <Match left={item.payload.left!} right={item.payload.right!} value={value as (number | null)[] | undefined} onchange={onanswer} />
+    <Match left={item.payload.left!} right={item.payload.right!} value={value as (number | null)[] | undefined} choice={text.choice} onchange={onanswer} />
   {:else}
     <p class="leading-loose">
       {#each parts as part, i}
@@ -40,7 +52,7 @@
           {#if item.type === 'dropdown'}
             <select
               class="mx-1 min-h-11 max-w-[calc(100%-0.5rem)] rounded-md border border-slate-500 bg-card px-2"
-              aria-label="{label}: choose"
+              aria-label="{label}: {text.choose}"
               value={(value as string) ?? ''}
               onchange={(e) => onanswer(e.currentTarget.value)}
             >
@@ -50,7 +62,7 @@
           {:else}
             <input
               class="mx-1 min-h-11 w-40 max-w-full rounded-md border border-slate-500 px-3 text-center"
-              aria-label="{label}: your answer"
+              aria-label="{label}: {text.yourAnswer}"
               autocomplete="off"
               autocapitalize="off"
               spellcheck="false"
