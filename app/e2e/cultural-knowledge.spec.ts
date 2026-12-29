@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import type { Page } from '@playwright/test';
 import { parse } from 'yaml';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
@@ -152,4 +153,54 @@ test('a learner’s right answers are counted, also after a reload', async ({ pa
   await shots(page, 'E03', 'quiz', box);
   await page.reload();
   await expect(page.getByTestId('quiz-progress')).toContainText('1 of 20');
+});
+
+const MCQS = QUESTIONS.filter((q: { type: string }) => q.type === 'mcq');
+async function answerRight(page: Page, { id, payload }: { id: string; payload: { options: string[]; correctIndex: number } }) {
+  const box = page.locator(`[data-question="${id}"]`);
+  await box.getByRole('radio', { name: payload.options[payload.correctIndex], exact: true }).check();
+  const reply = page.waitForResponse((r) => r.url().endsWith('/api/attempts'));
+  await box.getByRole('button', { name: 'Check' }).click();
+  return (await reply).status();
+}
+
+test('a quiz starts again when another account signs in between two answers', async ({ page, context }) => {
+  const signIn = (who: string) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-quiz-${who}-${crypto.randomUUID()}@example.com` });
+  await signIn('first');
+  await page.goto(`${TOPIC}/quiz`);
+  expect(await answerRight(page, MCQS[0])).toBe(200);
+  await expect(page.getByTestId('quiz-progress')).toContainText('1 of 20');
+
+  await signIn('second'); // as in another tab
+  expect(await answerRight(page, MCQS[1])).toBe(409);
+  await expect(page.getByTestId('quiz-progress')).toContainText('0 of 20');
+  await expect(page.getByTestId('feedback')).toHaveCount(0);
+  await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
+  expect(await answerRight(page, MCQS[1])).toBe(200);
+  await expect(page.getByTestId('quiz-progress')).toContainText('1 of 20');
+});
+
+test('the count of right answers is each topic’s own', async ({ page, context }) => {
+  await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-quiz-topics-${crypto.randomUUID()}@example.com` });
+  const quiz = page.getByRole('link', { name: 'Practice quiz: 20 questions' });
+  const progress = page.getByTestId('quiz-progress');
+  await page.goto(TOPIC);
+  await quiz.click();
+  expect(await answerRight(page, MCQS[0])).toBe(200);
+  await expect(progress).toContainText('1 of 20');
+
+  await page.locator('main a[href="/exams/cultural-knowledge/symbols"]').click();
+  await page.locator('main a[href="/exams/cultural-knowledge"]').click();
+  await page.locator('main a[href="/exams/cultural-knowledge/history"]').click();
+  await quiz.click();
+  await expect(progress).toContainText('0 of 20');
+  const others = parse(readFileSync('content/cultural/history.yaml', 'utf8')).questions;
+  expect(await answerRight(page, others.find((q: { type: string }) => q.type === 'mcq'))).toBe(200);
+  await expect(progress).toContainText('1 of 20');
+
+  // Straight from one quiz to the other, as from the browser's list of visited pages: the page itself stays.
+  await page.evaluate(() => history.go(-4));
+  await expect(page).toHaveURL(`${TOPIC}/quiz`);
+  await expect(progress).toContainText('1 of 20');
+  await expect(page.getByTestId('feedback')).toHaveCount(0);
 });
