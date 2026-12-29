@@ -30,6 +30,15 @@ test('save, grade, reopen and sync a review without losing a typed answer', asyn
     await page.getByLabel('What you heard').fill('nyolc');
     await page.getByRole('button', { name: 'Check' }).click();
     await expect(page.getByTestId('feedback')).not.toBeEmpty();
+    // The write is not waited for by the page, and a page that is left takes an unfinished one with it.
+    await expect.poll(() => page.evaluate(() => new Promise<number>((resolve, reject) => {
+      const open = indexedDB.open('lh-offline', 1);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const asked = open.result.transaction('events').objectStore('events').count();
+        asked.onsuccess = () => { open.result.close(); resolve(asked.result); };
+      };
+    }))).toBe(2);
     await page.goto(`${url}/offline`);
     await expect(page.getByTestId('unsent')).toContainText('2 things');
     await page.goto(`${url}/review`);
