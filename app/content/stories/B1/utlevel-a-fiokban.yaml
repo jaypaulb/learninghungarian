@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 18
 examTopic: everyday-life
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["útlevél", "híd", "igazolvány", "unió", "euró"]
@@ -17,10 +17,11 @@ sources:
   - "Budapest Government Office, study guide of September 2026 (27 member states; the election of the European Parliament every five years): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
   - "Wikipedia, Mária Valéria híd (between Esztergom and Párkány in Slovakia; blown up on 26 December 1944; open again on 11 October 2001; about half a kilometre long): https://hu.wikipedia.org/wiki/M%C3%A1ria_Val%C3%A9ria_h%C3%ADd"
   - "Wikipedia, Schengeni egyezmény (no regular checks at the borders between member countries; people must still be able to show who they are): https://hu.wikipedia.org/wiki/Schengeni_egyezm%C3%A9ny"
+  - "European Union, Your Europe, Travel documents for EU nationals (a citizen of an EU country can travel with a valid identity card): https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm"
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
-  validatedOn: "2026-12-28"
+  validatedOn: "2026-12-29"
 sentences:
   - id: s1
     hu: "Dezső hetvenöt éves, és Esztergomban él, a Duna partján."
@@ -74,8 +75,8 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "útlevelét", g: "his passport (object)", lemma: "útlevél" }
   - id: s4
-    hu: "– Nagyapa, az nem kell! – mondja Kata. – Elég a személyi igazolvány."
-    en: "\"Grandpa, you don't need that!\" says Kata. \"Your identity card is enough.\""
+    hu: "– Nagyapa, az nem kell! – mondja Kata. – Magyar állampolgárok vagyunk, elég a személyi igazolvány."
+    en: "\"Grandpa, you don't need that!\" says Kata. \"We're Hungarian citizens, so an identity card is enough.\""
     tokens:
       - { t: "Nagyapa", g: "Grandpa", lemma: "nagyapa" }
       - { t: "az", g: "that", lemma: "az" }
@@ -83,7 +84,10 @@ sentences:
       - { t: "kell", g: "is needed", lemma: "kell" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Kata", g: "Kata", name: true }
-      - { t: "Elég", g: "enough", lemma: "elég" }
+      - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "állampolgárok", g: "citizens", lemma: "állampolgár", parts: ["állampolgár", "ok"] }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+      - { t: "elég", g: "enough", lemma: "elég" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "személyi", g: "personal", lemma: "személyi" }
       - { t: "igazolvány", g: "card (identity card)", lemma: "igazolvány" }
