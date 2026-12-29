@@ -1,32 +1,70 @@
-/**
- * Speech-to-text adapter. Real backend: whisper-asr-webservice on HAL
- * (faster-whisper, CPU). Mock: deterministic, for tests — returns the
- * expected text supplied via the X-Mock-Transcript convention.
- */
-export interface SttResult {
-  transcript: string;
-  provider: string;
+import { sql } from 'drizzle-orm';
+import { getDb } from '$lib/server/db';
+import { scribe, validKey } from '../../../../scripts/voices.mjs';
+import { recordingSeconds, toWav } from './audio';
+import { error } from '@sveltejs/kit';
+
+export function resolveSttProvider() {
+  const { STT_PROVIDER, STT_BASE_URL, ELEVENLABS_API_KEY, NODE_ENV } = process.env;
+  if (STT_PROVIDER === 'elevenlabs') return validKey(ELEVENLABS_API_KEY ?? '') ? 'elevenlabs' : null;
+  if (STT_PROVIDER === 'mock') return NODE_ENV === 'production' ? null : 'mock';
+  if (STT_BASE_URL) return 'whisper';
+  return NODE_ENV === 'production' ? null : 'mock';
 }
 
-export function resolveSttProvider(): 'whisper' | 'mock' {
-  if (process.env.STT_PROVIDER === 'mock') return 'mock';
-  if (process.env.STT_BASE_URL) return 'whisper';
-  // A production server without a speech backend must fail, not accept any client-supplied transcript.
-  if (process.env.NODE_ENV === 'production') throw new Error('STT_BASE_URL is not configured');
-  return 'mock';
+function limit() {
+  const seconds = Number(process.env.STT_MONTHLY_SECONDS);
+  return Number.isSafeInteger(seconds) && seconds > 0 ? seconds : 0;
 }
 
-/** Whether a recording can be checked: not on a production server without a speech backend. */
-export function speechAvailable(): boolean {
-  try {
-    return !!resolveSttProvider();
-  } catch {
-    return false;
-  }
+// The unprefixed month holds spoken characters. This row counts seconds independently.
+const month = () => 'stt:' + new Date().toISOString().slice(0, 7);
+
+export function recordingNotice() {
+  return resolveSttProvider() === 'elevenlabs' && limit()
+    ? 'We send your recording to ElevenLabs to turn it into text and do not keep it.'
+    : null;
 }
 
-export async function transcribe(audio: Blob, mockTranscript?: string): Promise<SttResult> {
+export async function speechAvailable(): Promise<boolean> {
   const provider = resolveSttProvider();
+  if (provider !== 'elevenlabs') return !!provider;
+  const max = limit();
+  if (!max) return false;
+  const { rows } = await getDb().execute(sql`SELECT characters FROM speech_months WHERE month = ${month()}`);
+  return Number(rows[0]?.characters ?? 0) < max;
+}
+
+async function recognize(wav: Blob) {
+  const seconds = recordingSeconds(wav);
+  const max = limit();
+  const reserved = await getDb().execute(sql`
+    INSERT INTO speech_months AS m (month, characters)
+    SELECT ${month()}, ${seconds}::bigint WHERE ${seconds}::bigint <= ${max}::bigint
+    ON CONFLICT (month) DO UPDATE SET characters = m.characters + excluded.characters
+      WHERE m.characters + excluded.characters <= ${max}::bigint
+    RETURNING month`);
+  if (!reserved.rows.length) throw new Error('Speech checking is unavailable');
+  // Count every send, even a timeout. Neither a transport error nor the response body is safe to log.
+  const res = await scribe(process.env.ELEVENLABS_API_KEY!, wav, 'speech.wav').catch(() => null);
+  if (!res?.ok) throw new Error('ElevenLabs transcription failed');
+  const text = (await res.json().catch(() => null))?.text;
+  if (typeof text !== 'string' || !text.trim() || text.includes('\0') || !text.isWellFormed()) {
+    throw new Error('ElevenLabs gave no usable transcript');
+  }
+  return text.trim();
+}
+
+export async function transcribe(audio: Blob, mockTranscript?: string, lesson = false) {
+  const provider = resolveSttProvider();
+  if (!provider || (provider === 'elevenlabs' && !limit())) throw new Error('Speech checking is unavailable');
+  // Keep the original lesson upload for Whisper and the test double only.
+  if (!lesson || provider === 'elevenlabs') {
+    const wav = await toWav(audio);
+    if (!wav) throw error(415, 'That is not a recording this page can read.');
+    audio = wav;
+  }
+  if (provider === 'elevenlabs') return { transcript: await recognize(audio), provider };
   if (provider === 'mock') {
     return { transcript: mockTranscript ?? 'MOCK_TRANSCRIPT', provider };
   }
