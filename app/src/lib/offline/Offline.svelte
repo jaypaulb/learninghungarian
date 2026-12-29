@@ -35,7 +35,8 @@
 
   const refresh = () => refreshPages(marker ?? NOBODY, version, env.PUBLIC_AUDIO_BASE_URL).catch(() => {}).then(() => refreshed.update((n) => n + 1));
 
-  afterNavigate(async () => {
+  afterNavigate(async ({ type }) => {
+    if (type !== 'enter') document.getElementById('saved-in')?.remove(); // it is about the page the worker showed (fallback.ts)
     notice = '';
     warned = false;
     // Asked with the switch off too: asking is what removes the pages of an account that signed out.

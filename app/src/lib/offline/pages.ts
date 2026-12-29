@@ -13,8 +13,8 @@ const AT_ONCE = 4;
 const signedInAs = (owner: string) => (readCookie(ACCOUNT_COOKIE) ?? NOBODY) === owner;
 /** The language the site shows now. Not that of the open tab, which can be from before it was changed. */
 const shownLang = () => readCookie(SHOWN_LANG_COOKIE) ?? 'en';
-/** Whether a saved page may be shown: it is the owner's, and in the language chosen now. Another one waits for `refreshPages`. */
-const usable = (p: SavedPage, owner: string) => p.owner === owner && (p.lang ?? 'en') === shownLang();
+/** One in another language is still shown, and says so, until `refreshPages` has replaced it. */
+export const inShownLang = (p: SavedPage) => (p.lang ?? 'en') === shownLang();
 const key = ({ owner, path }: Pick<SavedPage, 'owner' | 'path'>) => [owner, path];
 
 /** What one tab is saving must not look unused to another. */
@@ -22,13 +22,12 @@ const LOCK = 'lh-offline';
 
 export async function savedPages(owner: string): Promise<SavedPage[]> {
   await swept();
-  return (await all('pages')).filter((p) => usable(p, owner) && p.path !== LIST && !p.of);
+  return (await all('pages')).filter((p) => p.owner === owner && p.path !== LIST && !p.of);
 }
 
 export const isSaved = async (owner: string, path: string) => {
   await swept();
-  const page = await get('pages', [owner, path]);
-  return !!page && usable(page, owner);
+  return !!(await get('pages', [owner, path]));
 };
 
 /** For the learner to read. */
@@ -45,7 +44,7 @@ async function buildOf(html: string): Promise<string> {
   throw new NotSaved(/* i18n */ 'The site has just been updated. Load this page again, then save it.');
 }
 
-type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'version' | 'voice' | 'oneVoice'>;
+type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'titleLang' | 'version' | 'voice' | 'oneVoice'>;
 
 /** `since`: the `generation` when this began. */
 async function store(item: Item, since: string, base: string | undefined, renew: boolean, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
@@ -105,7 +104,7 @@ async function store(item: Item, since: string, base: string | undefined, renew:
 
   stale();
   changed();
-  const page = { ...item, title: button?.dataset.title ?? item.title, titleEn: button ? button.dataset.titleEn : item.titleEn, lang, build, bytes, missing, files, html };
+  const page = { ...item, title: button?.dataset.title ?? item.title, titleEn: button ? button.dataset.titleEn : item.titleEn, titleLang: button ? button.dataset.titleLang : item.titleLang, lang, build, bytes, missing, files, html };
   await putPage(page, since); // last: a page is saved whole or not at all
   return page;
 }
@@ -173,8 +172,8 @@ export async function refreshPages(owner: string, build: string, base?: string):
       if (others.includes(old) || (owner === NOBODY && old.owner !== NOBODY)) continue;
       const adopted = old.owner !== owner;
       const version = versions[old.of ?? old.path] ?? old.version;
-      if (!adopted && old.build === build && old.version === version && (old.lang ?? 'en') === shownLang()) continue;
-      const has = adopted && (await all('pages')).some((p) => usable(p, owner) && p.path === old.path);
+      if (!adopted && old.build === build && old.version === version && inShownLang(old)) continue;
+      const has = adopted && (await all('pages')).some((p) => p.owner === owner && inShownLang(p) && p.path === old.path);
       try {
         if (!has) await store({ ...old, owner, version }, since, base, old.version !== version);
         if (adopted) await remove('pages', [key(old)]);

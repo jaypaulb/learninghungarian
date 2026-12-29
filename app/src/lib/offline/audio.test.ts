@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { megabytes, placesOf, filesIn } from './audio';
-import { fallbackPage } from './fallback';
+import { fallbackPage, savedPage } from './fallback';
 import { part } from './range';
 
 describe('recordings of a page', () => {
@@ -43,8 +43,38 @@ describe('a part of a recording', () => {
 });
 
 it('the offline page writes a title as text', () => {
-  const page = fallbackPage([{ path: '/learn/x"y', title: '<img src=x>' }], ['/a.css']);
+  const page = fallbackPage([{ path: '/learn/x"y', title: '<img src=x>' }], ['/a.css'], 'en');
   expect(page).not.toContain('<img');
   expect(page).toContain('&#60;img src=x&#62;');
   expect(page).toContain('/learn/x&#34;y');
+});
+
+it('the offline page speaks the language chosen, and marks each title with its own', () => {
+  const saved = [
+    { path: '/learn/a', title: 'Zahlen', titleLang: 'de', lang: 'de' },
+    { path: '/learn/b', title: 'Numbers' },
+    { path: '/read/c', title: 'A piac', titleEn: 'The market', lang: 'de' }
+  ];
+  const german = fallbackPage(saved, [], 'de');
+  expect(german).toContain('<html lang="de">');
+  expect(german).toContain('Dafür brauchst du eine Verbindung');
+  expect(german).toContain('<span lang="en">(Machine-translated, not yet checked by a native speaker.)</span>');
+  expect(german).toContain('<span lang="de">Zahlen</span></a>');
+  expect(german).toContain('<span lang="en">Numbers</span> <span class="font-normal text-text-muted">Auf Englisch gespeichert</span>');
+  expect(german).toContain('<span lang="hu">A piac</span> <span class="font-normal text-text-muted"><span lang="en">The market</span></span>');
+  // `xx`: a cookie says what it likes.
+  for (const lang of ['en', 'xx', 'toString']) {
+    const english = fallbackPage(saved, [], lang);
+    expect(english).toContain('<html lang="en">');
+    expect(english).not.toContain('Machine-translated');
+    expect(english).toContain('<span lang="de">Zahlen</span> <span class="font-normal text-text-muted">Saved in German</span>');
+  }
+});
+
+it('a saved page in another language than the one chosen says so, in the one chosen', () => {
+  const html = '<html lang="de"><body class="a"><div>Zahlen</div></body></html>';
+  expect(savedPage({ html, lang: 'de' }, 'de')).toBe(html);
+  expect(savedPage({ html }, 'en')).toBe(html); // from before there was a choice
+  expect(savedPage({ html, lang: 'de' }, 'en')).toMatch(/<body class="a"><aside id="saved-in" lang="en"[^>]*>\s*<div[^>]*><p>This page was saved in German\. [^<]*<\/p><\/div>\s*<\/aside><div>Zahlen/);
+  expect(savedPage({ html }, 'de')).toMatch(/<aside id="saved-in" lang="de".*Diese Seite wurde auf Englisch gespeichert\..*Machine-translated/s);
 });

@@ -182,7 +182,7 @@
     {#if LANGUAGES}<p>
       Explanations and menus can also be shown in German, which a machine translated and no native speaker has checked yet. A
       cookie remembers the language you choose in this browser for a year, and your account does too if you have one. A
-      second one holds the language shown now, so that pages saved for offline come up in it and in no other.
+      second one holds the language shown now, so that without a connection the site speaks it, and a page saved in another language says so.
       “Explain this” then gets the exercise as you see it, and is asked to answer in that language.
     </p>{/if}
     <p>

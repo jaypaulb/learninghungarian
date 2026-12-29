@@ -9,7 +9,7 @@
   import { voice, type Voice } from '$lib/voice';
   import { megabytes } from './audio';
   import type { SavedPage } from './db';
-  import { NotSaved, savedPages, savePage } from './pages';
+  import { inShownLang, NotSaved, savedPages, savePage } from './pages';
   import { NEEDS_CONNECTION, offline, refreshed, savedHere } from './status';
 
   let {
@@ -17,10 +17,11 @@
     also = [],
     title,
     titleEn,
+    titleLang,
     version,
     oneVoice = false,
     bytes
-  }: { path: string; /** Pages that go with it. Their recordings and pictures must be among this page's. */ also?: string[]; title: string; titleEn?: string; version: number; /** Each line has its speaker's voice, whichever is chosen. */ oneVoice?: boolean; /** Of the recordings and pictures, where known. */ bytes: Record<Voice, number | null> } = $props();
+  }: { path: string; /** Pages that go with it. Their recordings and pictures must be among this page's. */ also?: string[]; title: string; titleEn?: string; titleLang?: string; version: number; /** Each line has its speaker's voice, whichever is chosen. */ oneVoice?: boolean; /** Of the recordings and pictures, where known. */ bytes: Record<Voice, number | null> } = $props();
 
   let possible = $state(OFFLINE); // until the browser says otherwise
   let ready = $state(false);
@@ -39,7 +40,7 @@
     await look();
     ready = true;
   });
-  const look = async () => void (saved = await savedPages(owner).then((all) => all.find((p) => p.path === path), () => undefined));
+  const look = async () => void (saved = await savedPages(owner).then((all) => all.find((p) => p.path === path && inShownLang(p)), () => undefined));
   // Saved in another language, it counts again once it has been replaced.
   $effect(() => {
     if ($refreshed && untrack(() => ready && !saved)) void look();
@@ -51,7 +52,7 @@
     if ($offline) return void (failure = NEEDS_CONNECTION);
     progress = $t('Saving…');
     try {
-      saved = await savePage({ owner, path, title, titleEn, version, voice: asked, oneVoice }, also, env.PUBLIC_AUDIO_BASE_URL, (n, of) => {
+      saved = await savePage({ owner, path, title, titleEn, titleLang, version, voice: asked, oneVoice }, also, env.PUBLIC_AUDIO_BASE_URL, (n, of) => {
         if (of) progress = $t('Saving… {n} of {of} files', { n, of });
       });
       savedHere.set(true);
@@ -68,7 +69,7 @@
 </script>
 
 {#if possible}
-  <div lang={$t.own} class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" data-testid="save-offline" data-title={title} data-title-en={titleEn}>
+  <div lang={$t.own} class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" data-testid="save-offline" data-title={title} data-title-en={titleEn} data-title-lang={titleLang}>
     <!-- Not `disabled` once pressed, which would drop the focus. -->
     <button
       type="button"

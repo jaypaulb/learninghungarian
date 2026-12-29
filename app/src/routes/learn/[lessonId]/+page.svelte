@@ -127,7 +127,7 @@
   {/if}
 
   {#key data.lesson.id}
-    <SaveOffline path="/learn/{data.lesson.id}" title={data.lesson.title} {...data.offline} />
+    <SaveOffline path="/learn/{data.lesson.id}" title={data.lesson.title} titleLang={data.lesson.titleLang} {...data.offline} />
   {/key}
 
   {#if data.grammar.length > 0}

@@ -5,7 +5,7 @@
 export const ACCOUNT_COOKIE = 'lh_account';
 /**
  * The same for the language of the explanations: what the site shows this browser now, wherever that was
- * chosen. Missing for English. What is saved for offline is only shown in this language.
+ * chosen. Missing for English. A page saved for offline in another one says so.
  */
 export const SHOWN_LANG_COOKIE = 'lh_lang';
 /** The marker of the account a page was made for, on everything it sends: this header, or a form field named as the cookie. */

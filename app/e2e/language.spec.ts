@@ -86,6 +86,10 @@ test('what is not translated yet is in English and says so', { tag: '@a11y' }, a
   await expect(note(page)).toContainText('Diese Seite ist noch nicht übersetzt.');
   await expect(page.locator('[lang="en"]').filter({ has: page.getByRole('heading', { level: 1, name: 'About, privacy and data' }) })).toHaveCount(1);
   await expectNoA11yViolations(page);
+
+  await page.goto('/help');
+  await expect(note(page)).toContainText('Diese Seite ist noch nicht übersetzt.');
+  expect(await langOf(page.getByRole('main').getByRole('heading', { name: 'Without a connection' }))).toBe('en');
 });
 
 test('a lesson prints in German, and the sheet says who translated it', async ({ page }) => {
@@ -128,6 +132,13 @@ test('every text says which language it is in', async ({ page }) => {
   const small = main.getByRole('cell', { name: 'kicsi (klein)' });
   expect(await langOf(small.getByText('kicsi'))).toBe('hu');
   expect(await langOf(small.getByText('(klein)'))).toBe('de');
+
+  // What a lesson leads to: the card is German, a story Hungarian and English, and a page that is not translated English.
+  const cards = main.getByRole('region', { name: 'So geht’s weiter' });
+  await expect(cards.getByRole('heading', { level: 3 })).toHaveText(['Lesen', 'Schlag nach', 'Üben']);
+  expect(await langOf(cards.getByText('Eine kurze Fragerunde'))).toBe('de');
+  expect(await cards.getByRole('link').first().locator('span').evaluateAll((all) => all.map((el) => el.lang))).toEqual(['hu', 'en']);
+  expect(await langOf(cards.getByRole('link').last().locator('span').first())).toBe('en');
 
   await page.goto('/assess/a1-assessment');
   const checkpoint = (n: number) => page.locator(`[data-exercise-id="a1-assessment-q${n}"]`);

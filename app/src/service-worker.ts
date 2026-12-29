@@ -7,7 +7,7 @@
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
 import { build, version } from '$service-worker';
 import { all, FILES, SHELL } from '$lib/offline/db';
-import { askPage, fallbackPage, SAVED_FOR, SAVED_IN } from '$lib/offline/fallback';
+import { askPage, fallbackPage, SAVED_FOR, SAVED_IN, savedPage } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
 
 const worker = self as unknown as ServiceWorkerGlobalScope;
@@ -45,11 +45,11 @@ const html = (body: string, status = 200) =>
 
 const stored = () => all('pages').catch(() => []);
 
-/** The owner's copy of a page in the language chosen now, or else the list of what they saved in it. */
+/** The owner's copy of a page, or else the list of what they saved. `lang`: the language chosen now. */
 async function savedFor(owner: string | null, lang: string, path: string): Promise<Response> {
-  const mine = (await stored()).filter((p) => p.owner === owner && (p.lang ?? 'en') === lang);
+  const mine = (await stored()).filter((p) => p.owner === owner);
   const copy = mine.find((p) => p.path === path);
-  return copy ? html(copy.html) : html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css'))), 503);
+  return copy ? html(savedPage(copy, lang)) : html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css')), lang), 503);
 }
 
 async function page(request: Request, path: string): Promise<Response> {

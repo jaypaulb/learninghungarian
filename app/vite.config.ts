@@ -1,8 +1,21 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
+import { parse } from 'yaml';
+import { interfaceTexts } from './scripts/i18n.mjs';
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+/** What the service worker says without a connection, by language: only the texts of that one file. */
+const fallbackMessages = Object.fromEntries(
+  readdirSync(new URL('i18n', import.meta.url)).map((lang) => {
+    const { strings } = parse(read(`i18n/${lang}/interface.yaml`));
+    return [lang, Object.fromEntries(interfaceTexts(read('src/lib/offline/fallback.ts')).flatMap((en) => (strings[en] ? [[en, strings[en]]] : [])))];
+  })
+);
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [sveltekit()],
+  define: { FALLBACK_MESSAGES: JSON.stringify(fallbackMessages) },
   build: {
     rollupOptions: {
       output: isSsrBuild

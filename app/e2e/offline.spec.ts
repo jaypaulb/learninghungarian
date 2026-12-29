@@ -560,11 +560,6 @@ test.describe('a site that changes', () => {
     await page.goto(url + LESSON);
     await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
     await expect(exercise(page, 2).getByTestId('feedback')).toBeVisible();
-    // Another language was chosen, and the page has not been saved in it.
-    await context.addCookies([{ name: 'lh_lang', value: 'de', url }]);
-    await page.goto(url + LESSON, { waitUntil: 'load' });
-    await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
-    await context.clearCookies({ name: 'lh_lang' });
     // The session has run out: there was no sign-out to notice.
     await context.clearCookies();
     for (const path of [LESSON, '/about']) {
@@ -619,42 +614,124 @@ test.describe('a site that changes', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(changed);
   });
 
-  test('a saved page is shown and listed only in the language chosen now, and is saved again in it', async ({ page, context }) => {
-    const ALPHABET = '/learn/a1-alphabet';
-    const [german, english] = ['Das ungarische Alphabet und seine Laute', 'The Hungarian alphabet & sounds'];
+  const ALPHABET = '/learn/a1-alphabet';
+  const [GERMAN, ENGLISH] = ['Das ungarische Alphabet und seine Laute', 'The Hungarian alphabet & sounds'];
+  /** What the worker says above a saved page in another language. */
+  const savedIn = (page: Page) => page.locator('#saved-in');
+  /** What a screen reader takes this text to be in. */
+  const langOf = (page: Page, text: string) => page.getByText(text, { exact: true }).evaluate((el) => el.closest('[lang]')!.getAttribute('lang'));
+
+  test('a saved page keeps its language and says so, until it is saved again in the one chosen', async ({ page, context }) => {
     const speak = (lang: string) => context.addCookies([{ name: 'lang', value: lang, url }]);
+    const saved = page.getByTestId('saved');
     await speak('de');
     await page.goto(url + ALPHABET);
     await box(page).getByRole('button', { name: 'Für offline speichern' }).click();
     await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
     await page.goto(`${url}/offline`);
-    await expect(page.getByTestId('saved')).toContainText(german);
+    await expect(saved).toContainText(GERMAN);
+    await expect(saved).not.toContainText('saved in');
+    await expect(saved.getByRole('link').locator('span')).toHaveAttribute('lang', 'de');
 
     // English from now on, and saving again does not work.
     await speak('en');
     change = (path, body) => (path === '/api/offline' ? 'no' : body);
     await page.goto(`${url}/offline`);
-    await expect(page.getByText('Nothing is saved yet.')).toBeVisible();
+    await expect(saved).toContainText(GERMAN);
+    await expect(saved).toContainText('saved in German');
+    await expect(saved.getByRole('link').locator('span')).toHaveAttribute('lang', 'de');
+    await expect(savedIn(page)).toHaveCount(0); // this page came from the site
     down = true;
-    for (const path of [ALPHABET, '/offline']) {
-      await page.goto(url + path, { waitUntil: 'load' });
-      await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
-      expect(await page.content()).not.toContain(german);
-    }
+    await page.goto(url + ALPHABET);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
+    await expect(savedIn(page)).toContainText('This page was saved in German.');
+    await expect(savedIn(page)).toHaveAttribute('lang', 'en');
+    await waitForHydration(page);
+    await expect(savedIn(page)).toHaveCount(1);
+    await page.goto(`${url}/offline`);
+    await expect(saved).toContainText('saved in German');
+    await page.goto(`${url}/about`, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('listitem')).toContainText('Saved in German');
+    expect(await langOf(page, GERMAN)).toBe('de');
 
     // It works again: the same page is there in English, title and all.
     down = false;
     change = (_, body) => body;
     await page.goto(`${url}/offline`);
-    await expect(page.getByTestId('saved')).toContainText(english, { timeout: 40_000 });
-    await expect(page.getByTestId('saved')).not.toContainText(german);
+    await expect(saved).toContainText(ENGLISH, { timeout: 40_000 });
+    await expect(saved).not.toContainText(GERMAN);
     down = true;
     await page.goto(url + ALPHABET);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(english);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ENGLISH);
+    await expect(savedIn(page)).toHaveCount(0);
+  });
+
+  test('without a connection, someone who chose German is told so in German', { tag: '@a11y' }, async ({ page, context }) => {
+    await context.addCookies([{ name: 'lang', value: 'de', url }]);
+    await page.goto(url + ALPHABET);
+    await box(page).getByRole('button', { name: 'Für offline speichern' }).click();
+    await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
+    down = true;
+    await page.goto(`${url}/about`, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dafür brauchst du eine Verbindung');
+    await expect(page).toHaveTitle('Dafür brauchst du eine Verbindung · Magyarul');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.getByRole('complementary')).toContainText(/Maschinell übersetzt.*\(Machine-translated, not yet checked by a native speaker\.\)/s);
+    expect(await langOf(page, GERMAN)).toBe('de');
+    await expect(page.getByRole('listitem')).not.toContainText('gespeichert');
+    await expect(page.getByRole('main')).not.toContainText(/connection|saved/i);
+    await shots(page, 'Z05', 'not-saved');
+    await expectNoA11yViolations(page);
+    await page.getByRole('link', { name: GERMAN }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
+    await expect(savedIn(page)).toHaveCount(0);
+  });
+
+  test('a page saved in English says so in German, until another page is opened', { tag: '@a11y' }, async ({ page, context }) => {
+    await save(page, url + ALPHABET);
+    change = (path, body) => (path === '/api/offline' ? 'no' : body);
+    await context.addCookies([{ name: 'lh_lang', value: 'de', url }]);
+    down = true;
+    await page.goto(url + ALPHABET);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ENGLISH);
+    await expect(savedIn(page)).toContainText('Diese Seite wurde auf Englisch gespeichert.');
+    await expect(savedIn(page)).toContainText('Machine-translated, not yet checked by a native speaker.');
+    await expect(savedIn(page)).toHaveAttribute('lang', 'de');
+    await waitForHydration(page);
+    await shots(page, 'Z05', 'saved-in-english');
+    await expectNoA11yViolations(page);
+    down = false;
+    await page.getByTestId('next-lesson').click();
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(ENGLISH);
+    await expect(savedIn(page)).toHaveCount(0);
+  });
+
+  test('an account that changes its language in another tab is told in that one, and only of its own pages', async ({ page, context, baseURL }) => {
+    await signUp(page);
+    await save(page, url + LESSON); // in English, and this tab stays open
+    const other = await context.newPage();
+    await other.goto(`${baseURL}/about`);
+    await other.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' }).click();
+    await expect(other.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' })).toHaveAttribute('aria-pressed', 'true');
+    down = true;
+    await page.getByTestId('next-lesson').click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dafür brauchst du eine Verbindung');
+    await expect(page.getByRole('listitem')).toContainText('Auf Englisch gespeichert');
+    expect(await langOf(page, 'Pipeline smoke test')).toBe('en');
+    await page.goto(url + LESSON);
+    await expect(exercise(page, 1)).toBeVisible();
+    await expect(savedIn(page)).toContainText('Diese Seite wurde auf Englisch gespeichert.');
+
+    await context.addCookies([{ name: 'lh_account', value: 'someone-else', url }]);
+    await page.goto(url + LESSON, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dafür brauchst du eine Verbindung');
+    await expect(page.getByRole('listitem')).toHaveCount(0);
+    expect(await page.content()).not.toContain('Pipeline smoke test');
   });
 
   test('a tab from before the language was changed saves what the site shows now', async ({ page, context }) => {
-    const ALPHABET = '/learn/a1-alphabet';
     await context.addCookies([{ name: 'lang', value: 'de', url }]);
     await page.goto(url + ALPHABET);
     const save = box(page).getByRole('button', { name: 'Für offline speichern' });
@@ -665,8 +742,8 @@ test.describe('a site that changes', () => {
     await save.click();
     await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
     await other.goto(`${url}/offline`);
-    await expect(other.getByTestId('saved')).toContainText('The Hungarian alphabet & sounds');
-    await expect(other.getByTestId('saved')).not.toContainText('Das ungarische Alphabet');
+    await expect(other.getByTestId('saved')).toContainText(ENGLISH);
+    await expect(other.getByTestId('saved')).not.toContainText(GERMAN);
   });
 
   test('a new version of the site is offered, and saved pages keep working in it', async ({ page, context }) => {

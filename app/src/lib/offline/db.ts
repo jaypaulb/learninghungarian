@@ -10,6 +10,7 @@ export type SavedPage = {
   of?: string; // the page it was saved along with, and goes with, such as a story for its dictation
   title: string;
   titleEn?: string; // when `title` is Hungarian
+  titleLang?: string; // when `title` is translated
   version: number; // of the content
   build: string; // of the app: the page's scripts are in that build's cache
   voice: 'f' | 'm';
