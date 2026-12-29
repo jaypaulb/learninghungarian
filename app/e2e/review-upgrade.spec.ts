@@ -2,6 +2,7 @@ import pg from 'pg';
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { FLIP_EXERCISE } from './helpers/review';
 import { shots } from './helpers/screens';
 
 // A word, a sentence and cards of this run's own, removed again. The sample dictionary has no certain
@@ -166,7 +167,8 @@ test('Today says that today’s reviews are done, and starts no more', async ({ 
 });
 
 test('a card by ear offers four meanings', async ({ page }) => {
-  for (const exerciseId of ['a1-smoke-test-ex1', 'a1-nouns-articles-ex7', 'a1-accusative-ex7', 'a1-alphabet-ex10'])
+  // Focus moves on the second card. Grade one flip card first, before any possible gaps.
+  for (const exerciseId of [FLIP_EXERCISE, 'a1-alphabet-ex10', 'a1-smoke-test-ex1', 'a1-nouns-articles-ex7', 'a1-accusative-ex7'])
     expect((await page.request.post('/api/attempts', { data: { exerciseId, result: 'wrong' } })).ok()).toBeTruthy();
   await withDb((db) =>
     db.query(
@@ -176,14 +178,11 @@ test('a card by ear offers four meanings', async ({ page }) => {
     )
   );
   await reload(page);
+  await page.getByRole('button', { name: 'flip review card' }).click();
+  const first = graded(page);
+  await page.getByRole('button', { name: 'Knew it' }).click();
+  await first;
   const card = page.getByTestId('review-choice');
-  // The card by ear is the last one that was made.
-  while (!(await card.isVisible())) {
-    await page.getByRole('button', { name: 'flip review card' }).click();
-    const saved = graded(page);
-    await page.getByRole('button', { name: 'Knew it' }).click();
-    await saved;
-  }
   await expect(card.getByRole('button', { name: 'eight' })).toBeVisible();
   await expect(card.locator('button[aria-pressed]')).toHaveCount(4);
   await expect(card.locator('button[aria-pressed]').first()).toBeFocused();
@@ -191,5 +190,5 @@ test('a card by ear offers four meanings', async ({ page }) => {
   const saved = graded(page);
   await card.getByRole('button', { name: 'eight' }).click();
   await saved;
-  await expect(page.getByTestId('feedback')).toContainText('Correct');
+  await expect(page.getByTestId('feedback')).toContainText('! Correct!');
 });

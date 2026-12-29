@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
@@ -9,13 +10,13 @@ test.beforeEach(async ({ context }, info) => {
 });
 
 const exported = async (page: Page) => (await page.request.get('/account/export')).json();
-/** A wrong answer makes the word due at once. */
+/** A wrong answer makes the card due at once. */
 const fail = async (page: Page, exerciseId: string) =>
   expect((await page.request.post('/api/attempts', { data: { exerciseId, result: 'wrong' } })).ok()).toBeTruthy();
 
 for (const [button, rating] of [["Didn't know", 1], ['Hard', 2], ['Knew it', 3], ['Easy', 4]] as const) {
   test(`"${button}" on the review page is rating ${rating}`, async ({ page }) => {
-    await fail(page, 'a1-smoke-test-ex1');
+    await fail(page, FLIP_EXERCISE);
     await page.goto('/review');
     await page.getByRole('button', { name: 'flip review card' }).click();
     const graded = page.waitForResponse((r) => r.url().endsWith('/api/review') && r.ok());
@@ -61,7 +62,7 @@ test('an audio card asks to type what was heard, and writes modality audio', { t
 });
 
 test('/review is accessible with the four grades showing', { tag: '@a11y' }, async ({ page }) => {
-  await fail(page, 'a1-smoke-test-ex1');
+  await fail(page, FLIP_EXERCISE);
   await page.goto('/review');
   await page.getByRole('button', { name: 'flip review card' }).click();
   await expect(page.getByRole('button', { name: 'Easy' })).toBeVisible();

@@ -787,6 +787,7 @@ export const storySchema = z
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     minutes: z.number().int().positive(),
     illustration: illustrationSchema.optional(),
+    notes: z.array(z.object({ hu: hungarian, en: z.string().trim().min(1) }).strict()).optional(),
     newWords: z.array(hungarian).max(8, 'at most 8 new words').default([]),
     newGrammar: z.array(z.union([grammarTag, z.enum(COMBINATIONS)])).default([]),
     sources: z.array(z.string()).default([]),

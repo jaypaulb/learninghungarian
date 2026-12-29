@@ -34,7 +34,7 @@
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
@@ -378,6 +378,11 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet storyNotes()}
+      <p>Some stories have notes below the last sentence. They explain in English when or why someone uses a Hungarian word or phrase. You can read them in either reading mode.</p>
+    {/snippet}
+    {@render section('story-notes', 'story-notes', 'A Hungarian word and its English explanation below the story.', storyNotes)}
 
     {#snippet dialogues()}
       <p>

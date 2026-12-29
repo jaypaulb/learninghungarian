@@ -999,7 +999,7 @@ const stories = {
       // Everything a learner sees. Skill tags and language marks stay out.
       const hash = contentHash({
         title: s.title, titleEn: s.titleEn, level: s.level, illustration: s.illustration, newWords: s.newWords,
-        newGrammar: s.newGrammar, sentences: s.sentences,
+        newGrammar: s.newGrammar, sentences: s.sentences, notes: s.notes?.length ? s.notes : undefined,
         phrases: s.phrases?.map((/** @type {{ hu: string, en: string }} */ { hu, en }) => ({ hu, en })),
         questions: questions.map((/** @type {{ skills?: string[], lang: object }} */ { skills, lang, ...q }) => q)
       });
@@ -1013,14 +1013,14 @@ const stories = {
 
       await client.query(
         `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
-                              illustration, new_words, phrases, provenance, exam_topic)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+                              illustration, new_words, phrases, provenance, exam_topic, notes)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
          ON CONFLICT (id) DO UPDATE SET title=$2, title_en=$3, level=$4, series=$5, position=$6, status=$7,
-           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13, exam_topic=$14, retired_at=NULL`,
+           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13, exam_topic=$14, notes=$15, retired_at=NULL`,
         [
           s.id, s.title, s.titleEn, s.level, s.series, s.position, s.status, s.version, s.minutes,
           s.illustration ? JSON.stringify(s.illustration) : null, JSON.stringify(s.newWords), JSON.stringify(s.phrases ?? []),
-          JSON.stringify({ ...s.provenance, contentHash: hash }), s.examTopic ?? null
+          JSON.stringify({ ...s.provenance, contentHash: hash }), s.examTopic ?? null, JSON.stringify(s.notes ?? [])
         ]
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
@@ -1095,12 +1095,14 @@ const stories = {
           }
         });
       }
-      (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
-        c.unit(() => {
-          c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
-          c.en(p.en, `phrases[${i}].en`);
-        });
-      });
+      for (const field of ['phrases', 'notes']) {
+        for (const [i, pair] of (s[field] ?? []).entries()) {
+          c.unit(() => {
+            c.hu(pair.hu, `${field}[${i}].hu`, 'teaching');
+            c.en(pair.en, `${field}[${i}].en`);
+          });
+        }
+      }
       for (const q of s.questions ?? []) exerciseStrings(c, q, `questions[${q.id}]`);
       return c.list;
     });
