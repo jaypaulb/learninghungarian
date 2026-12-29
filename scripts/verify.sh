@@ -32,7 +32,7 @@ declare -A label=(
   [a11y]='Accessibility tests'
 )
 declare -A result=() detail=()
-tmp="$(mktemp -d)"
+tmp="$(mktemp -d -t lh-verify-XXXXXXXX)"
 
 finish() {
   local code=$? s
@@ -62,6 +62,13 @@ finish() {
 trap finish EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
+
+# Count only this run's files. Other worktrees create and remove theirs at the same time.
+export TMPDIR="$tmp/work"
+export NODE_COMPILE_CACHE="$tmp/node-cache" PWTEST_CACHE_DIR="$tmp/playwright-cache" JITI_CACHE=false
+mkdir "$TMPDIR"
+entries() { find "$TMPDIR" -mindepth 1 -maxdepth 1 -printf . | wc -c; }
+before="$(entries)"
 
 run() { # run <step> <command...>
   local s="$1" start=$SECONDS
@@ -147,4 +154,11 @@ if [ "$fast" = 0 ]; then
   run stack scripts/test-stack.sh up
   run browser playwright browser --grep-invert @a11y
   run a11y playwright a11y --grep @a11y
+fi
+
+after="$(entries)"
+echo "Temporary entries in this run: $before before, $after after"
+if [ "$after" != "$before" ]; then
+  find "$TMPDIR" -mindepth 1 -maxdepth 1 >&2
+  exit 1
 fi

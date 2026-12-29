@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
@@ -71,6 +71,23 @@ test('Today leads a learner who plans for this exam to the next topic, and nobod
   } finally {
     app.kill();
   }
+});
+
+test('a word is looked up with the keyboard alone', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto('/exams/cultural-knowledge/literature-music');
+  await waitForHydration(page);
+  const word = page.getByRole('button', { name: 'költő', exact: true });
+  await expect(word).toHaveCount(0);
+  await page.getByRole('switch', { name: 'Look up words with the keyboard' }).focus();
+  await page.keyboard.press('Space');
+  // The words come next, in the order of the list. This is the second.
+  for (let i = 0; i < 2; i++) await page.keyboard.press('Tab');
+  await expect(word).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('word-popover')).toContainText('poet');
+  await expectNoA11yViolations(page);
+  await page.keyboard.press('Escape');
+  await expect(word).toBeFocused();
 });
 
 test('an unknown topic is not found, and the sitemap lists the six and their quizzes', async ({ request }) => {

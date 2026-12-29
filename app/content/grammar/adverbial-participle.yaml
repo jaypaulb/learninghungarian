@@ -1,0 +1,78 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: adverbial-participle
+title: "Singing, standing, closed: -va and -ve"
+summary: "Add -va or -ve to a verb to say how somebody does something, Énekelve jött haza, or what state a thing is in, Az ajtó zárva van."
+level: B2
+skill: passive-impersonal
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-passive-impersonal]
+related: [participles, passive-meanings, prefix-position]
+drill: drill-adverbial-participle
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Énekelve jött haza"
+  - "Az ajtó zárva van"
+  - "Az asztal le van foglalva"
+  - "Az asztal nincs lefoglalva"
+  - "Beteg lévén otthon maradt"
+  - "Hallottam Annát énekelni"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        A verb with -va or -ve usually tells how somebody does something, or what they are doing
+        at the same time: Énekelve jött haza (She came home singing). Usually the same person does
+        both.
+  - type: prose
+    payload:
+      text: >-
+        With van it describes the state after something has been done: Az ajtó zárva van (The door
+        is closed). In a plain positive sentence a prefix usually goes in front of van: Az asztal
+        le van foglalva (The table is reserved). With nincs it usually stays on the verb: Az
+        asztal nincs lefoglalva (The table is not reserved).
+  - type: prose
+    payload:
+      text: >-
+        Some of these words have a life of their own, such as kivéve (except). In older and very
+        formal texts you may also meet -ván, -vén, often for a reason: Beteg lévén otthon maradt
+        (Being ill, she stayed at home). You only need to recognise it.
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["Two actions", "With -va, -ve", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["Ül és olvas.", "Ülve olvas.", "She reads sitting down."]
+        - ["Áll és eszik.", "Állva eszik.", "She eats standing up."]
+        - ["Fekszik és zenét hallgat.", "Fekve hallgat zenét.", "She listens to music lying down."]
+        - ["Nevet és integet.", "Nevetve integet.", "She waves, laughing."]
+        - ["Siet és eszik.", "Sietve eszik.", "She eats in a hurry."]
+        - ["Énekel és főz.", "Énekelve főz.", "She sings while she cooks."]
+  - type: example
+    payload:
+      hungarian: "Énekelve jött haza."
+      english: "She came home singing."
+  - type: example
+    payload:
+      hungarian: "Nem volt szék, ezért állva ettünk."
+      english: "There were no chairs, so we ate standing up."
+  - type: example
+    payload:
+      hungarian: "Az ajtó nincs bezárva."
+      english: "The door is not locked."
+  - type: callout
+    payload:
+      text: >-
+        Not every -ing is -va or -ve. The crying child is a síró gyerek, and after hall (hear) or
+        lát (see) the -ni form is usual: Hallottam Annát énekelni (I heard Anna singing).

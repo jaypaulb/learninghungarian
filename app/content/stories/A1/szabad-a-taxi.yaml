@@ -1,0 +1,184 @@
+id: story-szabad-a-taxi
+title: "Szabad a taxi?"
+titleEn: "Is the taxi free?"
+level: A1
+series: real-life
+register: formal
+position: 8
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "taxi", "messze", "uszoda", "nyugta" ]
+newGrammar: [ "poss-1sg" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Jó napot! Szabad a taxi?"
+    en: "Good afternoon! Is the taxi free?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Szabad", g: "free (available)", lemma: "szabad" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "taxi", g: "taxi", lemma: "taxi" }
+  - id: s2
+    hu: "Jó napot! Igen, szabad. Hova megyünk?"
+    en: "Good afternoon! Yes, it's free. Where are we going?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "szabad", g: "free (available)", lemma: "szabad" }
+      - { t: "Hova", g: "where to", lemma: "hova" }
+      - { t: "megyünk", g: "we go", lemma: "megy", parts: ["megy", "ünk"] }
+  - id: s3
+    hu: "Petőfi utca tíz. Messze van?"
+    en: "Ten Petőfi Street. Is it far?"
+    speaker: a
+    tokens:
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "Messze", g: "far", lemma: "messze" }
+      - { t: "van", g: "is it", lemma: "van" }
+  - id: s4
+    hu: "Nem, csak tizenöt perc."
+    en: "No, only fifteen minutes."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "tizenöt", g: "fifteen", lemma: "tizenöt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+  - id: s5
+    hu: "Jó. Van egy nagy táskám is."
+    en: "Good. I have a big bag too."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "táskám", g: "my bag", lemma: "táska", parts: ["táská", "m"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s6
+    hu: "Semmi baj, van hely."
+    en: "No problem, there's room."
+    speaker: b
+    tokens:
+      - { t: "Semmi", g: "no", lemma: "semmi" }
+      - { t: "baj", g: "problem", lemma: "baj" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s7
+    hu: "Köszönöm. Nagyon meleg van ma!"
+    en: "Thank you. It's very hot today!"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "meleg", g: "hot", lemma: "meleg" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "ma", g: "today", lemma: "ma" }
+  - id: s8
+    hu: "Igen, nagyon. Tessék, itt vagyunk: Petőfi utca tíz."
+    en: "Yes, very. Here we are: ten Petőfi Street."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+  - id: s9
+    hu: "Köszönöm! Mennyi lesz?"
+    en: "Thank you! How much will it be?"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Mennyi", g: "how much", lemma: "mennyi" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+  - id: s10
+    hu: "Egy pillanat... Ez az uszoda!"
+    en: "One moment... This is the swimming pool!"
+    speaker: b
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanat", g: "moment", lemma: "pillanat" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "uszoda", g: "swimming pool", lemma: "uszoda" }
+  - id: s11
+    hu: "Igen, az uszoda. A táskában van a fürdőruhám!"
+    en: "Yes, the swimming pool. My swimsuit is in the bag!"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "uszoda", g: "swimming pool", lemma: "uszoda" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőruhám", g: "my swimsuit", lemma: "fürdőruha", parts: ["fürdőruhá", "m"] }
+  - id: s12
+    hu: "Nagyon jó ötlet! Nyugtát kér?"
+    en: "What a good idea! Would you like a receipt?"
+    speaker: b
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "ötlet", g: "idea", lemma: "ötlet" }
+      - { t: "Nyugtát", g: "receipt (object)", lemma: "nyugta", parts: ["Nyugtá", "t"] }
+      - { t: "kér", g: "would you like (polite)", lemma: "kér" }
+  - id: s13
+    hu: "Igen, kérek. Viszontlátásra!"
+    en: "Yes, please. Goodbye!"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "Viszontlátásra", g: "goodbye", lemma: "viszontlátásra" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How long is the journey?"
+      options: [ "Five minutes", "Ten minutes", "Fifteen minutes" ]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the weather like?"
+      options: [ "Cold", "Hot", "Rainy" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the woman going?"
+      options: [ "To the swimming pool", "To her house", "To the station" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in the big bag?"
+      options: [ "A coat", "Books", "A swimsuit" ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Szabad a taxi?", en: "Is the taxi free?" }
+  - { n: 2, hu: "Messze van?", en: "Is it far?" }
+  - { n: 3, hu: "Mennyi lesz?", en: "How much will it be?" }
+  - { n: 4, hu: "Nyugtát kér?", en: "Would you like a receipt?" }

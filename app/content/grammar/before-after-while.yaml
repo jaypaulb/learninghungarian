@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: before-after-while
+title: "Before, after, while, until: when two things happen"
+summary: "Mielőtt (before), miután (after), amíg (while, until) and mire (by the time) join two actions: Mielőtt elmegyek, felhívlak."
+level: B2
+skill: complex-sentences
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-complex-sentences]
+related: [how-long-and-how-long-ago, postpositions, pointing-words-and-clauses]
+drill: drill-before-after-while
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Mielőtt elmegyek, felhívlak."
+  - "Mielőtt elmegyek, felhívlak"
+  - "Amíg főzöl, én megterítek"
+  - "Várj, amíg vissza nem jövök!"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        These words open their own half of the sentence, which can come first or second: Mielőtt
+        elmegyek, felhívlak (Before I leave, I'll call you). For the future, Hungarian can use the
+        present in both halves.
+  - type: prose
+    payload:
+      text: >-
+        Hungarian has only one past tense, so after we had eaten and after we ate are the same:
+        miután ettünk. The word miután shows the order.
+  - type: prose
+    payload:
+      text: >-
+        Amíg means while: Amíg főzöl, én megterítek (While you cook, I'll set the table). It also
+        means until. Then it often comes with nem, and a prefix often stands before nem: Várj,
+        amíg vissza nem jövök! (Wait until I come back!)
+  - type: prose
+    payload:
+      text: >-
+        With a noun, use another word, after the noun: ebéd előtt (before lunch), ebéd után (after
+        lunch).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["Meaning", "Example", "In English"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["before", "Mielőtt elmegyek, felhívlak.", "Before I leave, I'll call you."]
+        - ["after", "Miután megvacsoráztunk, elmosogattam.", "After we had dinner, I washed up."]
+        - ["while", "Amíg főzöl, én megterítek.", "While you cook, I'll set the table."]
+        - ["until", "Várj, amíg vissza nem jövök!", "Wait until I come back!"]
+        - ["as soon as", "Amint megérkezem, írok neked.", "As soon as I arrive, I'll write to you."]
+        - ["since", "Mióta itt lakom, jobban alszom.", "Since I have lived here, I have slept better."]
+        - ["by the time", "Mire hazaértem, a gyerekek már aludtak.", "By the time I got home, the children were asleep."]
+  - type: example
+    payload:
+      hungarian: "Mosd meg a kezed, mielőtt eszel!"
+      english: "Wash your hands before you eat!"
+  - type: example
+    payload:
+      hungarian: "Miközben főztem, zenét hallgattam."
+      english: "While I was cooking, I was listening to music."
+  - type: example
+    payload:
+      hungarian: "Addig maradok, amíg meg nem jön a busz."
+      english: "I'm staying until the bus comes."
+  - type: callout
+    payload:
+      text: >-
+        In a sentence like this one, the nem after amíg does not deny anything: amíg vissza nem
+        jövök is until I come back.

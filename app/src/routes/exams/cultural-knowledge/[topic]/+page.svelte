@@ -3,6 +3,7 @@
   import { STATUS_LABELS } from '$lib/exams/labels';
   import Readers from '$lib/exams/Readers.svelte';
   import Meta from '$lib/seo/Meta.svelte';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import WordList from '$lib/word/WordList.svelte';
 
   let { data } = $props();
@@ -29,6 +30,7 @@
 
   <section aria-labelledby="words" class="mt-8" data-testid="topic-words">
     <h2 id="words" class="text-lg font-semibold text-text-strong">{data.words.length} words for this topic</h2>
+    <KeyboardSwitch />
     {#key topic.id}
       <WordList groups={[{ items: data.words }]} url="/exams/cultural-knowledge/{topic.id}/review" accountId={data.user?.id} tap />
     {/key}
