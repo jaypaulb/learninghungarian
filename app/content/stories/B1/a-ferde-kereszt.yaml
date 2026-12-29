@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 1
 examTopic: symbols
-version: 2
+version: 3
 status: reviewed
 minutes: 5
 newWords: ["ferde", "kereszt", "korona", "láda", "idegenvezető", "címer", "zászló", "jelkép"]
@@ -66,6 +66,7 @@ sentences:
   - id: s4
     hu: "– Nézzétek, ferde a kereszt a tetején! – mondja egy kisfiú, Bence. – Elesett vele valaki?"
     en: "\"Look, the cross on top is crooked!\" says a little boy called Bence. \"Did somebody fall over with it?\""
+    paragraph: true
     tokens:
       - { t: "Nézzétek", g: "look (all of you)", lemma: "néz", parts: ["Néz", "z", "étek"] }
       - { t: "ferde", g: "crooked", lemma: "ferde" }
@@ -83,6 +84,7 @@ sentences:
   - id: s5
     hu: "Az osztály nevet, de az idegenvezető nem."
     en: "The class laughs, but the guide does not."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "osztály", g: "class", lemma: "osztály" }
@@ -94,6 +96,7 @@ sentences:
   - id: s6
     hu: "– Ez nagyon jó kérdés – mondja az idegenvezető. – Régen a koronát egy ládában tartották."
     en: "\"That's a very good question,\" says the guide. \"Long ago the crown was kept in a chest.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
@@ -151,6 +154,7 @@ sentences:
   - id: s9
     hu: "– És miért nem javítják meg? – kérdezi Bence."
     en: "\"And why don't they repair it?\" asks Bence."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "miért", g: "why", lemma: "miért" }
@@ -162,6 +166,7 @@ sentences:
   - id: s10
     hu: "– Ezt én sem tudom. De nézzétek csak ezt a képet! Ez Magyarország címere."
     en: "\"I don't know that either. But just look at this picture! This is Hungary's coat of arms.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "én", g: "I", lemma: "én" }
@@ -205,6 +210,7 @@ sentences:
   - id: s13
     hu: "– Piros és ezüst csíkokat – mondja egy lány."
     en: "\"Red and silver stripes,\" says a girl."
+    paragraph: true
     tokens:
       - { t: "Piros", g: "red", lemma: "piros" }
       - { t: "és", g: "and", lemma: "és" }
@@ -216,6 +222,7 @@ sentences:
   - id: s14
     hu: "– Én három zöld dombot látok, és a középsőn egy arany koronát és egy kettős keresztet!"
     en: "\"I can see three green hills, and on the middle one a gold crown and a double cross!\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "három", g: "three", lemma: "három" }
@@ -235,6 +242,7 @@ sentences:
   - id: s15
     hu: "– Nagyon jó! És milyen színű a zászlónk?"
     en: "\"Very good! And what colour is our flag?\""
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -246,6 +254,7 @@ sentences:
   - id: s16
     hu: "– Piros, fehér és zöld! – mondja az egész osztály."
     en: "\"Red, white and green!\" says the whole class."
+    paragraph: true
     tokens:
       - { t: "Piros", g: "red", lemma: "piros" }
       - { t: "fehér", g: "white", lemma: "fehér" }
@@ -258,6 +267,7 @@ sentences:
   - id: s17
     hu: "– Igen. A zászlón a piros az erőt jelenti, a fehér a hűséget, a zöld pedig a reményt."
     en: "\"Yes. On the flag red stands for strength, white for loyalty and green for hope.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "A", g: "the", lemma: "a" }
@@ -308,6 +318,7 @@ sentences:
   - id: s20
     hu: "Bence még mindig a koronát nézi."
     en: "Bence is still looking at the crown."
+    paragraph: true
     tokens:
       - { t: "Bence", g: "Bence", name: true }
       - { t: "még", g: "still", lemma: "még" }
@@ -318,6 +329,7 @@ sentences:
   - id: s21
     hu: "– Mindig itt volt? – kérdezi."
     en: "\"Has it always been here?\" he asks."
+    paragraph: true
     tokens:
       - { t: "Mindig", g: "always", lemma: "mindig" }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -326,6 +338,7 @@ sentences:
   - id: s22
     hu: "– Nem, sokat utazott! A második világháború végén külföldre vitték, és amerikai katonákhoz került."
     en: "\"No, it travelled a lot! At the end of the Second World War it was taken abroad, and it ended up with American soldiers.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "sokat", g: "a lot", lemma: "sok" }
@@ -358,6 +371,7 @@ sentences:
   - id: s24
     hu: "– És azóta itt van? – kérdezi egy lány."
     en: "\"And has it been here since then?\" asks a girl."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "azóta", g: "since then", lemma: "azóta" }
@@ -369,6 +383,7 @@ sentences:
   - id: s25
     hu: "– Nem. Sokáig a Nemzeti Múzeumban őrizték. 2000. január elsején került az Országházba."
     en: "\"No. For a long time it was kept in the National Museum. It came to the Parliament building on the first of January 2000.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
@@ -385,6 +400,7 @@ sentences:
   - id: s26
     hu: "– Akkor a korona új lakásba költözött! – mondja Bence."
     en: "\"So the crown moved to a new flat!\" says Bence."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "a", g: "the", lemma: "a" }
@@ -397,6 +413,7 @@ sentences:
   - id: s27
     hu: "– Így is mondhatjuk. Magyarországnak ma nincs királya, de a korona fontos jelkép maradt."
     en: "\"We can put it that way. Hungary has no king today, but the crown has remained an important symbol.\""
+    paragraph: true
     tokens:
       - { t: "Így", g: "like this", lemma: "így" }
       - { t: "is", g: "also", lemma: "is" }
@@ -414,6 +431,7 @@ sentences:
   - id: s28
     hu: "A korona mellett katonák állnak. Ők vigyáznak rá."
     en: "Soldiers are standing beside the crown. They are the ones who guard it."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "korona", g: "crown", lemma: "korona" }
@@ -437,6 +455,7 @@ sentences:
   - id: s30
     hu: "– Ők is jelképek? – kérdezi Bence halkan."
     en: "\"Are they symbols too?\" asks Bence quietly."
+    paragraph: true
     tokens:
       - { t: "Ők", g: "they", lemma: "ők" }
       - { t: "is", g: "also", lemma: "is" }
@@ -447,6 +466,7 @@ sentences:
   - id: s31
     hu: "Most az idegenvezető is nevet. És az egyik katona is mosolyog egy kicsit."
     en: "Now the guide laughs too. And one of the soldiers also smiles a little."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "az", g: "the", lemma: "az" }
@@ -464,6 +484,7 @@ sentences:
   - id: s32
     hu: "Este Bence otthon egy nagy koronát rajzol. Az anyja megnézi a képet."
     en: "In the evening, at home, Bence draws a big crown. His mother looks at the picture."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "Bence", g: "Bence", name: true }
@@ -480,6 +501,7 @@ sentences:
   - id: s33
     hu: "– Nagyon szép, de egy kicsit ferde a kereszt – mondja."
     en: "\"It's very nice, but the cross is a little crooked,\" she says."
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "szép", g: "beautiful", lemma: "szép" }
@@ -493,6 +515,7 @@ sentences:
   - id: s34
     hu: "– Tudom, anya – mondja Bence. – Ennek pontosan így kell lennie!"
     en: "\"I know, Mum,\" says Bence. \"It has to be exactly like this!\""
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "anya", g: "mum", lemma: "anya" }

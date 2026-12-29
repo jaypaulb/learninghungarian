@@ -4,7 +4,7 @@ titleEn: "The debate"
 level: B2
 series: budapest
 position: 67
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -54,6 +54,7 @@ sentences:
   - id: s3
     hu: "Lilinek nagyon tetszett a téma."
     en: "Lili liked the topic very much."
+    paragraph: true
     tokens:
       - { t: "Lilinek", g: "to Lili", name: true }
       - { t: "nagyon", g: "very much", lemma: "nagyon" }
@@ -78,6 +79,7 @@ sentences:
   - id: s5
     hu: "– Én mondom el, miért jobb maradni! – kiáltotta, és olyan magasra emelte a kezét, hogy majdnem leesett a székről."
     en: "\"I'll be the one to say why it's better to stay!\" she cried, and she raised her hand so high that she nearly fell off her chair."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "mondom", g: "I tell", lemma: "mond", parts: ["mond", "om"] }
@@ -100,6 +102,7 @@ sentences:
   - id: s6
     hu: "– Ezt nem ti választjátok – mosolygott a tanárnő. – Mindenki húz egy papírt."
     en: "\"You don't get to choose,\" smiled the teacher. \"Everybody draws a piece of paper.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -115,6 +118,7 @@ sentences:
   - id: s7
     hu: "Nóra húzott először, és az ő papírján ez állt: mellette."
     en: "Nóra drew first, and hers said: for."
+    paragraph: true
     tokens:
       - { t: "Nóra", g: "Nóra", name: true }
       - { t: "húzott", g: "drew", lemma: "húz", parts: ["húz", "ott"] }
@@ -156,6 +160,7 @@ sentences:
   - id: s10
     hu: "– De hát én nem ezt gondolom! – tiltakozott Lili."
     en: "\"But that's not what I think!\" protested Lili."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "hát", g: "(emphasis)", lemma: "hát" }
@@ -168,6 +173,7 @@ sentences:
   - id: s11
     hu: "– Annál jobb – felelte a tanárnő. – Aki a másik véleményét is meg tudja védeni, az a sajátját is jobban érti."
     en: "\"All the better,\" answered the teacher. \"If you can defend the other person's opinion, you understand your own better, too.\""
+    paragraph: true
     tokens:
       - { t: "Annál", g: "all the", lemma: "az" }
       - { t: "jobb", g: "better", lemma: "jó" }
@@ -191,6 +197,7 @@ sentences:
   - id: s12
     hu: "Lili hazafelé egész úton morgott."
     en: "Lili grumbled all the way home."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "hazafelé", g: "homewards", lemma: "hazafelé" }
@@ -216,6 +223,7 @@ sentences:
   - id: s14
     hu: "A szüleinek nem beszélt a feladatról, mert attól félt, hogy félreértik."
     en: "She did not tell her parents about the task, because she was afraid that they would misunderstand."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szüleinek", g: "to her parents", lemma: "szülő" }
@@ -254,6 +262,7 @@ sentences:
   - id: s17
     hu: "Egy hétig írta a beszédét, de semmivel sem volt elégedett."
     en: "She worked on her speech for a week, but she was not satisfied with anything."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "hétig", g: "for ... week", lemma: "hét", parts: ["hét", "ig"] }
@@ -330,6 +339,7 @@ sentences:
   - id: s22
     hu: "A vita napján megtelt a terem szülőkkel; Emma és David a harmadik sorban ült."
     en: "On the day of the debate the room filled with parents; Emma and David sat in the third row."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "vita", g: "debate", lemma: "vita" }
@@ -358,6 +368,7 @@ sentences:
   - id: s24
     hu: "– Aki mindig elmegy, annak sehol sem lesz régi barátja – mondta. – A barátsághoz idő kell, nem új cím."
     en: "\"If you always leave, you won't have an old friend anywhere,\" she said. \"Friendship needs time, not a new address.\""
+    paragraph: true
     tokens:
       - { t: "Aki", g: "who", lemma: "aki" }
       - { t: "mindig", g: "always", lemma: "mindig" }
@@ -379,6 +390,7 @@ sentences:
   - id: s25
     hu: "Közben nem a szülőkre nézett, hanem Lilire."
     en: "As she spoke, she was looking not at the parents but at Lili."
+    paragraph: true
     tokens:
       - { t: "Közben", g: "meanwhile", lemma: "közben" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -390,6 +402,7 @@ sentences:
   - id: s26
     hu: "Lili nagyot nyelt, aztán felállt."
     en: "Lili swallowed hard, then stood up."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "nagyot", g: "hard", lemma: "nagy", parts: ["nagy", "ot"] }
@@ -399,6 +412,7 @@ sentences:
   - id: s27
     hu: "– Amikor idejöttem, három szót tudtam magyarul – kezdte. – Nem értettem a tanárt, a vicceket, még az ebédet sem."
     en: "\"When I came here, I knew three words of Hungarian,\" she began. \"I didn't understand the teacher, the jokes, or even the lunch.\""
+    paragraph: true
     tokens:
       - { t: "Amikor", g: "when", lemma: "amikor" }
       - { t: "idejöttem", g: "I came here", lemma: "idejön", checked: "ide (here) and jön (to come): to come here" }
@@ -430,6 +444,7 @@ sentences:
   - id: s29
     hu: "A teremben teljes csend lett."
     en: "The room went completely silent."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "teremben", g: "in the room", lemma: "terem", parts: ["terem", "ben"] }
@@ -439,6 +454,7 @@ sentences:
   - id: s30
     hu: "– De ha akkor otthon maradunk, ma nem tudnám, hogy képes vagyok új életet kezdeni."
     en: "\"But if we had stayed at home then, today I wouldn't know that I'm able to start a new life.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -487,6 +503,7 @@ sentences:
   - id: s33
     hu: "Nóra ekkor elmosolyodott, de a szeme szomorú maradt."
     en: "At this Nóra smiled, but her eyes stayed sad."
+    paragraph: true
     tokens:
       - { t: "Nóra", g: "Nóra", name: true }
       - { t: "ekkor", g: "then", lemma: "ekkor" }
@@ -499,6 +516,7 @@ sentences:
   - id: s34
     hu: "– Aki sohasem mer elindulni, az azt sem tudja meg, ki várja a másik városban."
     en: "\"If you never dare to set off, you'll never find out who is waiting for you in the other city.\""
+    paragraph: true
     tokens:
       - { t: "Aki", g: "who", lemma: "aki" }
       - { t: "sohasem", g: "never", lemma: "sohasem" }
@@ -517,6 +535,7 @@ sentences:
   - id: s35
     hu: "Egy pillanatig senki sem mozdult, aztán mindenki tapsolni kezdett."
     en: "For a moment nobody moved, and then everybody began to clap."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "pillanatig", g: "for a moment", lemma: "pillanat", parts: ["pillanat", "ig"] }
@@ -560,6 +579,7 @@ sentences:
   - id: s38
     hu: "Emma a zsebkendőjét kereste, David pedig a cipőjét nézte."
     en: "Emma was looking for her handkerchief, and David was looking at his shoes."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -573,6 +593,7 @@ sentences:
   - id: s39
     hu: "– Akkor te szívesen hazaköltöznél? – kérdezte Emma óvatosan az iskola előtt."
     en: "\"So you'd be happy to move back home?\" asked Emma carefully in front of the school."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "te", g: "you", lemma: "te" }
@@ -587,6 +608,7 @@ sentences:
   - id: s40
     hu: "Lili úgy nézett rá, mintha megőrült volna."
     en: "Lili looked at her as if she had gone mad."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "úgy", g: "so", lemma: "úgy" }
@@ -598,6 +620,7 @@ sentences:
   - id: s41
     hu: "– Dehogy! Ez csak a feladat volt. Én maradni akarok."
     en: "\"Of course not! That was just the task. I want to stay.\""
+    paragraph: true
     tokens:
       - { t: "Dehogy", g: "not at all", lemma: "dehogy" }
       - { t: "Ez", g: "this", lemma: "ez" }
@@ -611,6 +634,7 @@ sentences:
   - id: s42
     hu: "– Pedig én már majdnem elkezdtem csomagolni – mondta David. – Nagyon jól beszéltél."
     en: "\"And I nearly started packing,\" said David. \"You spoke very well.\""
+    paragraph: true
     tokens:
       - { t: "Pedig", g: "and yet", lemma: "pedig" }
       - { t: "én", g: "I", lemma: "én" }
@@ -626,6 +650,7 @@ sentences:
   - id: s43
     hu: "Lili nevetett, de aztán elhallgatott."
     en: "Lili laughed, but then she fell silent."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
@@ -635,6 +660,7 @@ sentences:
   - id: s44
     hu: "– Az a baj, hogy közben egy kicsit magamat is meggyőztem – vallotta be. – Most már mindkét oldalt értem."
     en: "\"The trouble is that I've convinced myself a bit in the process, too,\" she confessed. \"Now I understand both sides.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "a", g: "the", lemma: "a" }
@@ -656,6 +682,7 @@ sentences:
   - id: s45
     hu: "– Én is pont így vagyok ezzel – mondta halkan Emma."
     en: "\"That's exactly how it is with me, too,\" said Emma quietly."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "is", g: "also", lemma: "is" }
@@ -669,6 +696,7 @@ sentences:
   - id: s46
     hu: "Egy ideig egyikük sem mondott semmit."
     en: "For a while none of them said anything."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "ideig", g: "for a while", lemma: "idő" }
@@ -679,6 +707,7 @@ sentences:
   - id: s47
     hu: "Ekkor futott oda hozzájuk Nóra."
     en: "Just then Nóra came running up to them."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "futott", g: "came running", lemma: "fut", parts: ["fut", "ott"] }
@@ -688,6 +717,7 @@ sentences:
   - id: s48
     hu: "– Gratulálok – mondta komolyan. – De remélem, tudod, hogy nekem volt igazam."
     en: "\"Congratulations,\" she said seriously. \"But I hope you know that I was the one who was right.\""
+    paragraph: true
     tokens:
       - { t: "Gratulálok", g: "congratulations", lemma: "gratulál", parts: ["Gratulál", "ok"] }
       - { t: "mondta", g: "she said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -702,6 +732,7 @@ sentences:
   - id: s49
     hu: "– Tudom – felelte Lili, és megfogta a kezét."
     en: "\"I know,\" answered Lili, and she took her hand."
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -713,6 +744,7 @@ sentences:
   - id: s50
     hu: "– Holnap folytatjuk! – döntötte el Nóra. – A kérdés az, hogy ki hozza a csokoládét."
     en: "\"We'll continue tomorrow!\" Nóra decided. \"The question is who brings the chocolate.\""
+    paragraph: true
     tokens:
       - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
       - { t: "folytatjuk", g: "we continue", lemma: "folytat", parts: ["folytat", "juk"] }
@@ -730,6 +762,7 @@ sentences:
   - id: s51
     hu: "Erről végre mindketten ugyanazt gondolták: a másik."
     en: "They finally both thought the same about this: the other one."
+    paragraph: true
     tokens:
       - { t: "Erről", g: "about this", lemma: "ez" }
       - { t: "végre", g: "finally", lemma: "végre" }

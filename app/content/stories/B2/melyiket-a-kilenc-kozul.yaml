@@ -4,7 +4,7 @@ titleEn: "Which of the nine?"
 level: B2
 series: classics
 position: 11
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["cipész", "forint"]
@@ -69,6 +69,7 @@ sentences:
   - id: s4
     hu: "Reggel kilenc arcot kellett megmosnia, este kilenc mesét kellett elmondania, és közben mások cipőjét javította."
     en: "In the morning he had nine faces to wash, in the evening nine tales to tell, and in between he mended other people's shoes."
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "kilenc", g: "nine", lemma: "kilenc" }
@@ -105,6 +106,7 @@ sentences:
   - id: s6
     hu: "Eljött a karácsony estéje."
     en: "Christmas Eve came."
+    paragraph: true
     tokens:
       - { t: "Eljött", g: "came", lemma: "eljön", checked: "el and jön (to come): to come, to arrive" }
       - { t: "a", g: "the", lemma: "a" }
@@ -147,6 +149,7 @@ sentences:
   - id: s9
     hu: "„Kilencre nincs pénzem – gondolta –, ha pedig csak egyet veszek, nyolcan sírni fognak.”"
     en: "\"I haven't the money for nine,\" he thought, \"and if I buy only one, eight of them will cry.\""
+    paragraph: true
     tokens:
       - { t: "Kilencre", g: "for nine", lemma: "kilenc", parts: ["Kilenc", "re"] }
       - { t: "nincs", g: "there isn't", lemma: "nincs" }
@@ -180,6 +183,7 @@ sentences:
   - id: s11
     hu: "– Gyerekek, ma este nem dolgozunk, hanem ünnepelünk! – mondta. – Megtanítalak benneteket egy gyönyörű énekre."
     en: "\"Children, tonight we're not working. We're celebrating!\" he said. \"I'll teach you a beautiful song.\""
+    paragraph: true
     tokens:
       - { t: "Gyerekek", g: "children", lemma: "gyerek", parts: ["Gyerek", "ek"] }
       - { t: "ma", g: "today", lemma: "ma" }
@@ -197,6 +201,7 @@ sentences:
   - id: s12
     hu: "Magasság szerint sorba állította őket, a legkisebbet pedig a térdére ültette."
     en: "He lined them up by height, and sat the youngest on his knee."
+    paragraph: true
     tokens:
       - { t: "Magasság", g: "height", lemma: "magasság" }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -244,6 +249,7 @@ sentences:
   - id: s15
     hu: "Az emeleten egy gazdag, magányos úr lakott, akinek kilenc szobája volt, de egyikben sem várta senki."
     en: "Upstairs lived a rich, lonely gentleman who had nine rooms, but nobody was waiting for him in any of them."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "emeleten", g: "upstairs", lemma: "emelet", parts: ["emelet", "en"] }
@@ -303,6 +309,7 @@ sentences:
   - id: s18
     hu: "– Hány gyereke van magának, mester? – kérdezte az ajtóban."
     en: "\"How many children have you got, master?\" he asked in the doorway."
+    paragraph: true
     tokens:
       - { t: "Hány", g: "how many", lemma: "hány" }
       - { t: "gyereke", g: "your child", lemma: "gyerek", parts: ["gyerek", "e"] }
@@ -315,6 +322,7 @@ sentences:
   - id: s19
     hu: "– Kilenc, uram. Legalábbis reggel még annyi volt."
     en: "\"Nine, sir. At least there were nine this morning.\""
+    paragraph: true
     tokens:
       - { t: "Kilenc", g: "nine", lemma: "kilenc" }
       - { t: "uram", g: "sir", lemma: "úr" }
@@ -326,6 +334,7 @@ sentences:
   - id: s20
     hu: "– Jót akarok magának – folytatta az úr. – Adjon nekem egyet közülük!"
     en: "\"I want to do you a good turn,\" the gentleman went on. \"Give me one of them!\""
+    paragraph: true
     tokens:
       - { t: "Jót", g: "good (object)", lemma: "jó", pos: "adj" }
       - { t: "akarok", g: "I want", lemma: "akar", parts: ["akar", "ok"] }
@@ -360,6 +369,7 @@ sentences:
   - id: s22
     hu: "János mesternek elállt a szava."
     en: "Master János was speechless."
+    paragraph: true
     tokens:
       - { t: "János", g: "János", name: true }
       - { t: "mesternek", g: "to the master", lemma: "mester", parts: ["mester", "nek"] }
@@ -384,6 +394,7 @@ sentences:
   - id: s24
     hu: "– Na, válasszon gyorsan! – mondta türelmetlenül az úr. – Melyiket adja a kilenc közül?"
     en: "\"Well, choose quickly!\" said the gentleman impatiently. \"Which of the nine will you give me?\""
+    paragraph: true
     tokens:
       - { t: "Na", g: "well", lemma: "na" }
       - { t: "válasszon", g: "choose (polite request)", lemma: "választ" }
@@ -400,6 +411,7 @@ sentences:
   - id: s25
     hu: "A cipész végignézett a soron."
     en: "The shoemaker looked along the row."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "cipész", g: "shoemaker", lemma: "cipész" }
@@ -474,6 +486,7 @@ sentences:
   - id: s30
     hu: "– Nem megy – mondta végül. – Döntsetek ti, gyerekek! Ki akar gazdag lenni és szép kocsin járni?"
     en: "\"I can't do it,\" he said at last. \"You decide, children! Who wants to be rich and ride in a fine carriage?\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "megy", g: "it goes (works)", lemma: "megy" }
@@ -493,6 +506,7 @@ sentences:
   - id: s31
     hu: "A gyerekek egy szót sem szóltak, csak egyenként az apjuk háta mögé álltak, míg elöl már senki sem maradt."
     en: "The children did not say a word; one by one they simply stood behind their father, until there was nobody left in front."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
@@ -516,6 +530,7 @@ sentences:
   - id: s32
     hu: "– Bocsásson meg, uram – mondta János mester, és megtörölte a szemét. – Kérjen tőlem bármit, de közülük egyet sem adhatok."
     en: "\"Forgive me, sir,\" said Master János, wiping his eyes. \"Ask me for anything, but I can't give you a single one of them.\""
+    paragraph: true
     tokens:
       - { t: "Bocsásson", g: "forgive (polite request)", lemma: "bocsát" }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
@@ -538,6 +553,7 @@ sentences:
   - id: s33
     hu: "– Akkor legalább ne énekeljenek többé! – kérte az úr. – Itt van érte ezer forint."
     en: "\"Then at least don't sing any more!\" the gentleman asked. \"Here's a thousand forints in return.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "legalább", g: "at least", lemma: "legalább" }
@@ -555,6 +571,7 @@ sentences:
   - id: s34
     hu: "Akkoriban ez hatalmas összeg volt, János mester egész életében nem látott ennyi pénzt."
     en: "In those days this was an enormous sum; Master János had never seen so much money in his whole life."
+    paragraph: true
     tokens:
       - { t: "Akkoriban", g: "in those days", lemma: "akkoriban" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -595,6 +612,7 @@ sentences:
   - id: s36
     hu: "Kilenc gyerek mellett most először lehetett hallani, hogy ketyeg az óra."
     en: "For the first time, even with nine children in the room, you could hear the clock ticking."
+    paragraph: true
     tokens:
       - { t: "Kilenc", g: "nine", lemma: "kilenc" }
       - { t: "gyerek", g: "child", lemma: "gyerek" }
@@ -628,6 +646,7 @@ sentences:
   - id: s38
     hu: "János mester dolgozni próbált, de egyszer csak észrevette, hogy a kalapácsa az ének ritmusát veri."
     en: "Master János tried to work, but suddenly he noticed that his hammer was beating out the rhythm of the song."
+    paragraph: true
     tokens:
       - { t: "János", g: "János", name: true }
       - { t: "mester", g: "master", lemma: "mester" }
@@ -674,6 +693,7 @@ sentences:
   - id: s41
     hu: "– Uram, vegye vissza! – mondta. – Az éneket nem adom el, mert az többet ér nekünk ezer forintnál."
     en: "\"Sir, take it back!\" he said. \"I'm not selling the song, because it is worth more to us than a thousand forints.\""
+    paragraph: true
     tokens:
       - { t: "Uram", g: "sir", lemma: "úr" }
       - { t: "vegye", g: "take (polite request)", lemma: "vesz" }
@@ -694,6 +714,7 @@ sentences:
   - id: s42
     hu: "Meg sem várta a választ, letette a pénzt az asztalra, és már szaladt is vissza a gyerekeihez."
     en: "He did not even wait for the answer; he put the money on the table and was already running back to his children."
+    paragraph: true
     tokens:
       - { t: "Meg", g: "(completes the verb)", lemma: "meg" }
       - { t: "sem", g: "not even", lemma: "sem" }
@@ -737,6 +758,7 @@ sentences:
   - id: s44
     hu: "Az emeleten pedig a gazdag úr sokáig hallgatta őket, és sehogy sem értette, miért ők a boldogok."
     en: "And upstairs the rich gentleman listened to them for a long time, and he simply could not understand why they were the happy ones."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "emeleten", g: "upstairs", lemma: "emelet", parts: ["emelet", "en"] }

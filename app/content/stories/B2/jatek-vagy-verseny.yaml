@@ -4,7 +4,7 @@ titleEn: "Game or competition?"
 level: B2
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -69,6 +69,7 @@ sentences:
   - id: s5
     hu: "A pálya másik oldalán Lukács Dénes, a pirosak edzője hangosan sóhajt."
     en: "On the other side of the pitch Dénes Lukács, the coach of the reds, sighs loudly."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "pálya", g: "pitch", lemma: "pálya" }
@@ -115,6 +116,7 @@ sentences:
   - id: s8
     hu: "Ilona fiatalon maga is versenyzett, és sok érmet nyert."
     en: "When she was young, Ilona competed herself, and she won many medals."
+    paragraph: true
     tokens:
       - { t: "Ilona", g: "Ilona", name: true }
       - { t: "fiatalon", g: "when young", lemma: "fiatal", parts: ["fiatal", "on"] }
@@ -166,6 +168,7 @@ sentences:
   - id: s12
     hu: "Ezért az ő csapatában mindenki ugyanannyi ideig játszik, a gyengébbek is."
     en: "That is why everybody in her team plays for the same length of time, even the weaker ones."
+    paragraph: true
     tokens:
       - { t: "Ezért", g: "that is why", lemma: "ezért" }
       - { t: "az", g: "the", lemma: "az" }
@@ -206,6 +209,7 @@ sentences:
   - id: s15
     hu: "Dénes szerint viszont a sírás is a tanulás része."
     en: "In Dénes's view, on the other hand, crying is part of learning, too."
+    paragraph: true
     tokens:
       - { t: "Dénes", g: "Dénes", name: true }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -277,6 +281,7 @@ sentences:
   - id: s20
     hu: "Az ő csapatában is van azonban egy fontos szabály."
     en: "But in his team, too, there is one important rule."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ő", g: "his", lemma: "ő" }
@@ -335,6 +340,7 @@ sentences:
   - id: s24
     hu: "A szülők között is nagy a vita."
     en: "There is much debate among the parents, too."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szülők", g: "parents", lemma: "szülő", parts: ["szülő", "k"] }
@@ -399,6 +405,7 @@ sentences:
   - id: s28
     hu: "Megkérdeztünk egy orvost is, aki sok gyerekkel találkozik."
     en: "We also asked a doctor who meets many children."
+    paragraph: true
     tokens:
       - { t: "Megkérdeztünk", g: "we asked", lemma: "megkérdez", parts: ["Megkérdez", "t", "ünk"] }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -466,6 +473,7 @@ sentences:
   - id: s33
     hu: "A szombati meccs közben esni kezdett az eső, de senki sem akarta abbahagyni."
     en: "During Saturday's match it began to rain, but nobody wanted to stop."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szombati", g: "Saturday", lemma: "szombati" }
@@ -503,6 +511,7 @@ sentences:
   - id: s35
     hu: "„És ki nyert?” – kérdezte egy nagypapa a kerítés mögül."
     en: "\"And who won?\" asked a grandfather from behind the fence."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -516,6 +525,7 @@ sentences:
   - id: s36
     hu: "„Nem számoltuk” – felelte Ilona mosolyogva."
     en: "\"We didn't count,\" answered Ilona, smiling."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "számoltuk", g: "we counted", lemma: "számol", parts: ["számol", "t", "uk"] }
@@ -525,6 +535,7 @@ sentences:
   - id: s37
     hu: "„Hét-öt ide!” – kiáltotta azonnal az egész kék csapat."
     en: "\"Seven–five to us!\" shouted the whole blue team at once."
+    paragraph: true
     tokens:
       - { t: "Hét-öt", g: "seven–five", lemma: "hét", checked: "a score in words, seven to five" }
       - { t: "ide", g: "to us", lemma: "ide" }
@@ -537,6 +548,7 @@ sentences:
   - id: s38
     hu: "Kiderült, hogy a gyerekek végig pontosan tudták az eredményt, csak addig senki sem kérdezte őket."
     en: "It turned out that the children had known the score exactly all along, only nobody had asked them until then."
+    paragraph: true
     tokens:
       - { t: "Kiderült", g: "it turned out", lemma: "kiderül", parts: ["Kiderül", "t"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -556,6 +568,7 @@ sentences:
   - id: s39
     hu: "Ilona egy pillanatra nem tudta, mit mondjon."
     en: "For a moment Ilona did not know what to say."
+    paragraph: true
     tokens:
       - { t: "Ilona", g: "Ilona", name: true }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -620,6 +633,7 @@ sentences:
   - id: s43
     hu: "„Úgy látszik, mindketten tévedtünk” – mondta Ilona."
     en: "\"It seems we were both wrong,\" said Ilona."
+    paragraph: true
     tokens:
       - { t: "Úgy", g: "so", lemma: "úgy" }
       - { t: "látszik", g: "it seems", lemma: "látszik", parts: ["látsz", "ik"] }
@@ -630,6 +644,7 @@ sentences:
   - id: s44
     hu: "„Vagy mindkettőnknek igaza volt” – felelte Dénes."
     en: "\"Or we were both right,\" answered Dénes."
+    paragraph: true
     tokens:
       - { t: "Vagy", g: "or", lemma: "vagy" }
       - { t: "mindkettőnknek", g: "both of us (possessor)", lemma: "mindkettőnk", parts: ["mindkettőnk", "nek"] }
@@ -640,6 +655,7 @@ sentences:
   - id: s45
     hu: "A szülők eközben az esernyők alatt még mindig arról vitatkoztak, melyik csapat volt jobb."
     en: "Meanwhile the parents, under their umbrellas, were still arguing about which team had been better."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szülők", g: "parents", lemma: "szülő", parts: ["szülő", "k"] }
@@ -658,6 +674,7 @@ sentences:
   - id: s46
     hu: "A két edző ezután beült a közeli kávézóba egy-egy forró teára."
     en: "After that the two coaches went into the nearby café for a hot tea each."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "két", g: "two", lemma: "két" }
@@ -702,6 +719,7 @@ sentences:
   - id: s49
     hu: "Este hatkor zárt a kávézó, és a pincérnek kétszer kellett szólnia nekik."
     en: "The café closed at six in the evening, and the waiter had to remind them twice."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "hatkor", g: "at six", lemma: "hat", parts: ["hat", "kor"] }

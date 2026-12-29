@@ -4,7 +4,7 @@ titleEn: "I'll be right there!"
 level: B1
 series: budapest
 position: 46
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["mindjárt", "fűtés", "szerelő", "takaró", "radiátor"]
@@ -34,6 +34,7 @@ sentences:
   - id: s2
     hu: "– David, nem működik a fűtés! A radiátor olyan hideg, mint a jég."
     en: "\"David, the heating isn't working! The radiator is as cold as ice.\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -50,6 +51,7 @@ sentences:
   - id: s3
     hu: "David felhívja a szerelőt. A férfi nagyon kedves. – Mindjárt jövök! – mondja."
     en: "David calls the repairman. The man is very kind. \"I'll be right there!\" he says."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "felhívja", g: "calls", lemma: "felhív" }
@@ -65,6 +67,7 @@ sentences:
   - id: s4
     hu: "– Jó hír! – mondja David Emmának. – Öt perc múlva itt lesz."
     en: "\"Good news!\" says David to Emma. \"He'll be here in five minutes.\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "hír", g: "news", lemma: "hír" }
@@ -79,6 +82,7 @@ sentences:
   - id: s5
     hu: "Öt perc múlva senki sincs itt. Egy óra múlva sem. David a kabátjában ül az ajtó mellett."
     en: "Five minutes later nobody is here. An hour later, still nobody. David is sitting by the door in his coat."
+    paragraph: true
     tokens:
       - { t: "Öt", g: "five", lemma: "öt" }
       - { t: "perc", g: "minute", lemma: "perc" }
@@ -100,6 +104,7 @@ sentences:
   - id: s6
     hu: "Délben megint telefonál. – Mindjárt ott vagyok! – mondja a szerelő vidáman."
     en: "At noon he phones again. \"I'll be right there!\" says the repairman cheerfully."
+    paragraph: true
     tokens:
       - { t: "Délben", g: "at noon", lemma: "dél", parts: ["Dél", "ben"] }
       - { t: "megint", g: "again", lemma: "megint" }
@@ -114,6 +119,7 @@ sentences:
   - id: s7
     hu: "– Most én beszélek vele! – mondja Emma, és elveszi a telefont. – Persze, asszonyom, mindjárt jövök! – mondja a szerelő neki is."
     en: "\"Now I'll talk to him!\" says Emma, and takes the phone. \"Of course, madam, I'll be right there!\" the repairman says to her too."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "én", g: "I", lemma: "én" }
@@ -137,6 +143,7 @@ sentences:
   - id: s8
     hu: "Délután Lili hazaér az iskolából. Ő is felvesz egy kabátot, aztán még egyet."
     en: "In the afternoon Lili gets home from school. She puts on a coat as well, and then another one."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "Lili", g: "Lili", name: true }
@@ -172,6 +179,7 @@ sentences:
   - id: s10
     hu: "Este valaki kopog. – A szerelő! – kiabál David, és az ajtóhoz fut."
     en: "In the evening somebody knocks. \"The repairman!\" shouts David, and runs to the door."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "valaki", g: "somebody", lemma: "valaki" }
@@ -187,6 +195,7 @@ sentences:
   - id: s11
     hu: "De Kati néni az, négy meleg takaróval és egy nagy fazék levessel."
     en: "But it is Auntie Kati, with four warm blankets and a big pot of soup."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "Kati", g: "Kati", name: true }
@@ -203,6 +212,7 @@ sentences:
   - id: s12
     hu: "– Mi történt? Miért ültök kabátban? – kérdezi."
     en: "\"What happened? Why are you sitting in your coats?\" she asks."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
@@ -213,6 +223,7 @@ sentences:
   - id: s13
     hu: "– A szerelőre várunk – mondja David. – Azt mondta, hogy mindjárt jön."
     en: "\"We're waiting for the repairman,\" says David. \"He said he was coming right away.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szerelőre", g: "for the repairman", lemma: "szerelő", parts: ["szerelő", "re"] }
@@ -227,6 +238,7 @@ sentences:
   - id: s14
     hu: "Kati néni leteszi a fazekat, és nevetni kezd. – Mindjárt? Mikor mondta ezt?"
     en: "Auntie Kati puts down the pot and begins to laugh. \"Right away? When did he say that?\""
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
@@ -243,6 +255,7 @@ sentences:
   - id: s15
     hu: "– Reggel hétkor. És délben. És ötkor is."
     en: "\"At seven in the morning. And at noon. And at five too.\""
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "hétkor", g: "at seven", lemma: "hét", parts: ["hét", "kor"] }
@@ -254,6 +267,7 @@ sentences:
   - id: s16
     hu: "– Jaj, David! Ha egy szerelő azt mondja, hogy „most”, akkor talán ma jön."
     en: "\"Oh, David! If a repairman says 'now', then perhaps he'll come today.\""
+    paragraph: true
     tokens:
       - { t: "Jaj", g: "oh", lemma: "jaj" }
       - { t: "David", g: "David", name: true }
@@ -271,6 +285,7 @@ sentences:
   - id: s17
     hu: "– És ha azt mondja, hogy „mindjárt”? – Az azt jelenti, hogy „nem most”."
     en: "\"And if he says 'right away'?\" \"That means 'not now'.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -287,6 +302,7 @@ sentences:
   - id: s18
     hu: "– Gyertek át hozzám! Nálam működik a fűtés. Nálam meleg van."
     en: "\"Come over to my place! The heating works at my place. It's warm at my place.\""
+    paragraph: true
     tokens:
       - { t: "Gyertek", g: "come! (several people)", lemma: "jön" }
       - { t: "át", g: "over", lemma: "át" }
@@ -301,6 +317,7 @@ sentences:
   - id: s19
     hu: "Kati néni mindenkinek ad egy tányér levest és egy takarót. Paprika is kap egy kis takarót."
     en: "Auntie Kati gives everybody a bowl of soup and a blanket. Paprika gets a little blanket too."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
@@ -344,6 +361,7 @@ sentences:
   - id: s21
     hu: "Másnap este végre megérkezik a szerelő, és megjavítja a fűtést. A radiátor mögött egy zoknit is talál."
     en: "The next evening the repairman comes at last and repairs the heating. Behind the radiator he finds a sock too."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "este", g: "in the evening", lemma: "este" }
@@ -365,6 +383,7 @@ sentences:
   - id: s22
     hu: "– Kész! – mondja. – És megvan Lili zoknija is. Kérnek egy kis meleget?"
     en: "\"Done!\" he says. \"And Lili's sock has turned up too. Would you like a little warmth?\""
+    paragraph: true
     tokens:
       - { t: "Kész", g: "done", lemma: "kész", pos: "adj" }
       - { t: "mondja", g: "he says", lemma: "mond" }
@@ -380,6 +399,7 @@ sentences:
   - id: s23
     hu: "David nagyon örül. Kávét főz, és a szerelő leül a konyhában."
     en: "David is very glad. He makes coffee, and the repairman sits down in the kitchen."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
@@ -411,6 +431,7 @@ sentences:
   - id: s25
     hu: "– Persze! – mondja a férfi, és kér még egy kávét. – Mindjárt jövök!"
     en: "\"Of course!\" says the man, and asks for another coffee. \"I'll be right there!\""
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "mondja", g: "says", lemma: "mond" }
