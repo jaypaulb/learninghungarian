@@ -16,6 +16,7 @@ Retold Hungarian classics: folk tales, and short stories and poems by authors wh
 
 1. Salt: the king's youngest daughter loves him as people love salt (`B1/a-so`, folk tale).
 2. The little cockerel's diamond halfpenny (`B1/a-kiskakas-gyemant-felkrajcarja`, folk tale).
+3. The three wishes and the sausage (`B1/a-harom-kivansag`, folk tale).
 11. Which of the nine? A poor shoemaker, nine children and a rich neighbour (`B2/melyiket-a-kilenc-kozul`, Mór Jókai).
 12. The Bulgarian conductor: a night-long talk in a language the traveller does not speak (`B2/a-bolgar-kalauz`, Dezső Kosztolányi).
 13. Seven pennies: a poor mother looks for the money for soap, laughing (`B2/het-krajcar`, Zsigmond Móricz).
