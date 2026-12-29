@@ -545,7 +545,7 @@
 
   {#snippet checkpoints()}
     <p>
-      Each level has a checkpoint: a short set of questions, opened from the level’s heading under
+      Each level from A1 to B2 has a checkpoint: a short set of questions, opened from the level’s heading under
       <a href="/learn" class={link}>Learn</a>. Your first answer to each question counts, and 80% is a pass. You
       can take it as often as you like.
     </p>

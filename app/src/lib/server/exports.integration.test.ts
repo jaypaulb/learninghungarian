@@ -2,6 +2,7 @@ import { and, eq, isNull, ne } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import { COURSE_LEVELS, LEVELS } from '$lib/placement';
 import { question } from '$lib/content/question';
+import { contentTypes } from '../../../scripts/content-types.mjs';
 import { getDb } from './db';
 import { dictEntries, exercises, lessons, sentenceLemmas } from './db/schema';
 import { liveEntries } from './dict/live';
@@ -40,6 +41,9 @@ describe.skipIf(!process.env.DATABASE_URL)('text exports', () => {
         expect(rows.length).toBeGreaterThan(0);
         expect(rows.every((r) => r.length === width && r[0] && r[1])).toBe(true);
         if (course) {
+          const { lessons: all } = contentTypes.find((t) => t.name === 'course')!.discover('content', { includeDrafts: false }) as { lessons: any[] };
+          const cards = all.filter((l) => l.id.startsWith(level.toLowerCase() + '-')).flatMap((l) => l.srsItems.filter((c: any) => c.id.startsWith('vocab:')));
+          expect(rows).toHaveLength(cards.length);
           expect(lines).toContain('#tags column:3');
           expect(body).toContain('All rights reserved');
           expect(body).not.toMatch(/CC BY|smoke-test/);

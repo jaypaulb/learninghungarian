@@ -146,11 +146,13 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
   it('keeps a learner at B2, with a story, while C1 has lessons but no checkpoint', async () => {
     const db = getDb();
     const own = ['b2', 'c1-1', 'c1-2', 'c1-3', 'c1-4'];
-    const story = async () => (await composeSession(me)).find((s) => s.kind === 'story')?.href;
+    const step = async (kind: string) => (await composeSession(me)).find((s) => s.kind === kind)?.href;
+    const story = () => step('story');
     const complete = (ids: string[]) => db.insert(lessonProgress).values(ids.map((lessonId) => ({ userId: me, lessonId, status: 'completed' as const })));
     try {
       await db.insert(modules).values([{ id: 'b2', tier: 'B2', title: 'B2', position: 0 }, { id: 'c1', tier: 'C1', title: 'C1', position: 0 }]);
       await db.insert(lessons).values(own.map((id, position) => ({ id, moduleId: id.slice(0, 2), position, title: id, status: 'reviewed' as const })));
+      await db.insert(exercises).values(own.map((id) => ({ id: `${id}-ex1`, lessonId: id, position: 1, type: 'mcq', payload: {} })));
       await db.insert(assessments).values((['A1', 'B2'] as const).map((tier) => ({ id: tier, tier, title: tier })));
       await db.insert(stories).values({
         id: 'b2-story', title: 'T', titleEn: 'E', series: 'classics', level: 'B2', position: 4, minutes: 4,
@@ -159,6 +161,8 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
 
       await setSetting(me, 'placement', { level: 'B2', date: new Date().toISOString() });
       expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
+      await complete(['b2']);
+      expect(await step('lesson')).toContain('/learn/c1-1'); // after B2 comes C1
       await complete(['c1-1', 'c1-2']);
       expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
 
@@ -172,6 +176,7 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
       await db.delete(assessments);
       await db.delete(stories).where(eq(stories.id, 'b2-story'));
       await db.delete(lessonProgress).where(inArray(lessonProgress.lessonId, own));
+      await db.delete(exercises).where(inArray(exercises.lessonId, own));
       await db.delete(lessons).where(inArray(lessons.id, own));
       await db.delete(modules).where(inArray(modules.id, ['b2', 'c1']));
     }

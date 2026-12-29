@@ -19,7 +19,7 @@
       {#each questions as q}
         <li class="mt-4 break-inside-avoid">
           <p class="whitespace-pre-line">{q.prompt}</p>
-          {#if q.hint}<p class="text-sm italic">{q.hint}</p>{/if}
+          {#if q.hint}<p class="whitespace-pre-line text-sm italic">{q.hint}</p>{/if}
           {#if q.choices}<p>{q.choices.join('  ·  ')}</p>{/if}
           <div class="h-9 border-b border-current"></div>
         </li>
