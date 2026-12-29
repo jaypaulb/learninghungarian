@@ -313,10 +313,18 @@ test('manual: a hint on a sentence', async ({ page }) => {
     await expect(page.getByText('The only sounds it knows in a sentence are e/é.')).toBeVisible();
     await page.goto(url + LESSON);
     await toneMicrophone(page);
+    await page.evaluate(() => {
+      const send = window.fetch;
+      window.fetch = (to, init) => {
+        if (init?.body instanceof FormData) init.body.set('mockTranscript', 'Nyolc, kilenc, tíz.'); // for the picture
+        return send(to, init);
+      };
+    });
     await exercise(page, 10).getByTestId('record').click();
     await page.waitForTimeout(700); // record something
     await exercise(page, 10).getByTestId('stop').click();
     await expect(exercise(page, 10).getByTestId('sound-hint')).toContainText('In kilenc, the e sounded like é.');
+    await expect(exercise(page, 10)).not.toContainText('MOCK_TRANSCRIPT');
     await picture(page, 'say-sentence', exercise(page, 10), 'Z03');
   } finally {
     app.kill();
