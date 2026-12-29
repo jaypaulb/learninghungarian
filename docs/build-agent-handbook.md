@@ -194,6 +194,8 @@ A review card is one row of `user_srs_state`: a learner, an item, a skill, a mod
 
 Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first time it is reviewed, and keeps its old due date until then. Old rows all say `text`, although listening and speaking exercises wrote some of them. The two cannot be separated after the fact, so they stay as they are, and new audio answers get a row of their own. That happens only for items with audio to play: a grammar item in a listening exercise stays a `text` card.
 
+`scheduleReview` also sets a card aside (`suspended_at`) at a wrong answer from its eighth lapse on, and gives an item with audio a card by ear once its text card holds for a week. Whatever lists due cards must leave set-aside items out with `notSetAside`. A card by ear needs a recording of exactly its text (`heardAsWritten`), and the numbers Today and `/review` show come from `dueToday`.
+
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
