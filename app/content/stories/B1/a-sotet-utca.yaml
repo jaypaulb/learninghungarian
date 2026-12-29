@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 15
 examTopic: rights-duties
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["lámpa", "panasz", "polgármester", "hivatal", "aláír"]
@@ -13,10 +13,11 @@ newGrammar: []
 sources:
   - "Original story written for Magyarul; the people and the street are invented"
   - "Alaptörvény (Fundamental Law): article XXIV (the authorities must deal with everybody's business fairly, in reasonable time, and give reasons), article XXV (everybody may turn to an authority with a request, a complaint or a proposal in writing, alone or together with others), article XXVIII (a right to a legal remedy against a decision that harms one's rights, and to an independent court), article 30 (anybody may ask the commissioner for fundamental rights to act), articles 31 and 33 (local government; the mayor leads the local council): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Act XXV of 2023 on complaints (the office need not examine the same complaint from the same person again; it must give the reasons for what it did or did not do): https://njt.jog.gov.hu/jogszabaly/2023-25-00-00"
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
-  validatedOn: "2026-12-28"
+  validatedOn: "2026-12-29"
 sentences:
   - id: s1
     hu: "Az utcánkban három hete nem ég a lámpa. Este olyan sötét van, mint egy zsákban."
@@ -228,23 +229,29 @@ sentences:
       - { t: "Ákos", g: "Ákos", name: true }
       - { t: "hazafelé", g: "on the way home", lemma: "hazafelé" }
   - id: s14
-    hu: "– Akkor meg kell mondaniuk, miért. És ha nem értünk egyet, kérhetjük, hogy döntsenek újra."
-    en: "\"Then they have to say why. And if we don't agree, we can ask them to decide again.\""
+    hu: "– Akkor meg kell mondaniuk, miért. Ha nem értünk egyet, újra írhatunk, de nem biztos, hogy még egyszer megvizsgálják az ügyet."
+    en: "\"Then they have to say why. If we don't agree, we can write again, but it isn't certain that they will look into the matter once more.\""
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
       - { t: "kell", g: "must", lemma: "kell" }
       - { t: "mondaniuk", g: "say (for them to say)", lemma: "mond", parts: ["mond", "aniuk"] }
       - { t: "miért", g: "why", lemma: "miért" }
-      - { t: "És", g: "and", lemma: "és" }
-      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "nem", g: "not", lemma: "nem" }
-      - { t: "értünk", g: "we agree", lemma: "ért" }
-      - { t: "egyet", g: "in one (agree)", lemma: "egyet" }
-      - { t: "kérhetjük", g: "we can ask", lemma: "kérhet" }
-      - { t: "hogy", g: "that", lemma: "hogy" }
-      - { t: "döntsenek", g: "they should decide", lemma: "dönt", parts: ["dönt", "s", "enek"] }
+      - { t: "értünk", g: "we agree (with egyet)", lemma: "ért" }
+      - { t: "egyet", g: "(completes the expression)", lemma: "egy" }
       - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "írhatunk", g: "we can write", lemma: "írhat", parts: ["írhat", "unk"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "biztos", g: "certain", lemma: "biztos", pos: "adj" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "megvizsgálják", g: "they examine", lemma: "megvizsgál", parts: ["megvizsgál", "ják"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ügyet", g: "matter (object)", lemma: "ügy", parts: ["ügy", "et"] }
   - id: s15
     hu: "– És ha megint nemet mondanak?"
     en: "\"And if they say no again?\""
@@ -255,16 +262,12 @@ sentences:
       - { t: "nemet", g: "no (object)", lemma: "nem", parts: ["nem", "et"] }
       - { t: "mondanak", g: "they say", lemma: "mond", parts: ["mond", "anak"] }
   - id: s16
-    hu: "– Van bíróság, és van egy biztos is, aki az emberek alapvető jogaival foglalkozik. Neki bárki írhat."
-    en: "\"There are courts, and there is a commissioner too, who deals with people's basic rights. Anybody can write to him or her.\""
+    hu: "– Van egy biztos, aki az emberek alapvető jogaival foglalkozik. Neki bárki írhat. Ha pedig egy hivatal döntése sérti a jogainkat, néha a bírósághoz is fordulhatunk."
+    en: "\"There is a commissioner who deals with people's basic rights. Anybody can write to him or her. And if an office's decision violates our rights, we can sometimes turn to the courts too.\""
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
-      - { t: "bíróság", g: "court", lemma: "bíróság" }
-      - { t: "és", g: "and", lemma: "és" }
-      - { t: "van", g: "there is", lemma: "van" }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "biztos", g: "commissioner", lemma: "biztos", pos: "noun" }
-      - { t: "is", g: "also", lemma: "is" }
       - { t: "aki", g: "who", lemma: "aki" }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
@@ -274,6 +277,19 @@ sentences:
       - { t: "Neki", g: "to him or her", lemma: "ő" }
       - { t: "bárki", g: "anybody", lemma: "bárki" }
       - { t: "írhat", g: "can write", lemma: "írhat" }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "hivatal", g: "office", lemma: "hivatal" }
+      - { t: "döntése", g: "its decision", lemma: "döntés", parts: ["döntés", "e"] }
+      - { t: "sérti", g: "violates", lemma: "sért", parts: ["sért", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jogainkat", g: "our rights (object)", lemma: "jog", parts: ["jog", "aink", "at"] }
+      - { t: "néha", g: "sometimes", lemma: "néha" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bírósághoz", g: "to the court", lemma: "bíróság", parts: ["bíróság", "hoz"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fordulhatunk", g: "we can turn", lemma: "fordulhat", parts: ["fordulhat", "unk"] }
   - id: s17
     hu: "– Honnan tudja ezt, Teréz néni?"
     en: "\"How do you know this, Aunt Teréz?\""

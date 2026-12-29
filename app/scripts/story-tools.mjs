@@ -2,7 +2,7 @@
 // sets a status or touches a .pass file.
 //   npm run stories:new -- <slug> --level A1 --series bedtime --title "..." --title-en "..." [--position 1]
 //   npm run stories:tokens -- <file>            drafts the missing token lists (language service + dictionary)
-//   npm run -s stories:review-prompt -- <file>  prints the prompt for the two reviewing models
+//   npm run -s stories:review-prompt -- <file> [--decisions <file>]  prints the review prompt
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
@@ -20,7 +20,7 @@ const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
  * @param {{ slug: string, level: string, series: string, title: string, titleEn: string, position?: number }} story
  */
 export function newStory({ slug, level, series, title, titleEn, position = 0 }, contentDir = CONTENT_DIR) {
-  const shape = storySchema.innerType().shape;
+  const shape = storySchema.shape;
   const id = shape.id.parse(`story-${slug}`);
   if (!STORY_LEVELS.some((l) => l === level)) throw new Error(`--level must be one of ${STORY_LEVELS.join(', ')}`);
   if (!STORY_SERIES.some((s) => s === series)) throw new Error(`--series must be one of ${STORY_SERIES.join(', ')}`);
@@ -157,7 +157,7 @@ async function tokens(/** @type {string} */ file) {
 }
 
 /** The whole prompt, self-contained: the reviewer has no other view of the story. */
-export function reviewPrompt(/** @type {import('../src/lib/engine/story').Story} */ story) {
+export function reviewPrompt(/** @type {import('../src/lib/engine/story').Story} */ story, decisions = '') {
   const sentences = story.sentences.map((s) => {
     const words = s.tokens.map((w) => {
       const about = [w.name && 'name', w.sound && 'sound word', w.lemma && `lemma ${w.lemma}`, w.pos, w.tags && `declared form: ${w.tags.join(' + ') || 'dictionary form'}`, w.checked && `author's note: ${w.checked}`];
@@ -184,21 +184,21 @@ sentence id | severity | problem | correction
 Use "title", a question id or a phrase number where there is no sentence id. Severity is "error" (wrong), "unnatural", "level" or "suggestion".
 After the findings, say in one line how many sentences you checked and give your verdict. If you find nothing, say so; do not invent findings.
 
-BEGIN STORY
+${decisions ? `Earlier decisions — raise a rejected finding again only if you have a new reason:\n${decisions.trim()}\n\n` : ''}BEGIN STORY
 title: ${story.title} = ${story.titleEn}
 ${story.illustration ? `cover picture: ${story.illustration.alt}\n` : ''}level: ${story.level}; series: ${story.series}
 ${story.register ? `register: ${story.register} (${story.register === 'formal' ? 'ön' : 'te'}) throughout; report every line that breaks it\nspeaker a is a woman and speaker b a man\n` : ''}new words above the level (on purpose): ${story.newWords.join(', ') || 'none'}
 grammar above the level (on purpose): ${story.newGrammar.join(', ') || 'none'}
 
 ${sentences.join('\n\n')}
-${questions.length ? `\nQuestions:\n${questions.join('\n')}\n` : ''}${phrases.length ? `\nPhrases:\n${phrases.join('\n')}\n` : ''}END STORY`;
+${questions.length ? `\nQuestions:\n${questions.join('\n')}\n` : ''}${phrases.length ? `\nPhrases:\n${phrases.join('\n')}\n` : ''}${story.notes?.length ? `\nReader notes (check each explanation):\n${story.notes.map((n) => `${n.hu} = ${n.en}`).join('\n')}\n` : ''}END STORY`;
 }
 
 if (import.meta.main) {
-  const usage = 'usage: stories:new -- <slug> --level A1 --series bedtime --title "..." --title-en "..." [--position n] | stories:tokens -- <file> | stories:review-prompt -- <file>';
+  const usage = 'usage: stories:new -- <slug> --level A1 --series bedtime --title "..." --title-en "..." [--position n] | stories:tokens -- <file> | stories:review-prompt -- <file> [--decisions <file>]';
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { level: { type: 'string' }, series: { type: 'string' }, title: { type: 'string' }, 'title-en': { type: 'string' }, position: { type: 'string' } }
+    options: { decisions: { type: 'string' }, level: { type: 'string' }, series: { type: 'string' }, title: { type: 'string' }, 'title-en': { type: 'string' }, position: { type: 'string' } }
   });
   const [command, target, extra] = positionals;
   if (!target || extra) throw new Error(usage);
@@ -211,6 +211,6 @@ if (import.meta.main) {
   else if (command === 'review-prompt') {
     const story = readStory(target);
     if (story.sentences.some((s) => s.tokens.some((w) => w.g.includes('??')))) console.error('WARNING: some glosses are still drafts (??). Confirm them before the review.');
-    console.log(reviewPrompt(story));
+    console.log(reviewPrompt(story, values.decisions === undefined ? '' : readFileSync(values.decisions, 'utf8')));
   } else throw new Error(usage);
 }

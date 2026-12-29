@@ -1,0 +1,324 @@
+id: story-hol-a-torta
+title: "Hol a torta?"
+titleEn: "Where is the cake?"
+level: A2
+series: budapest
+position: 28
+version: 2
+status: reviewed
+minutes: 4
+newWords: [ "születésnapos" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Kedden volt Emma születésnapja."
+    en: "It was Emma's birthday on Tuesday."
+    tokens:
+      - { t: "Kedden", g: "Tuesday + on", lemma: "kedd", parts: ["Kedd", "en"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "születésnapja", g: "her birthday", lemma: "születésnap", parts: ["születésnap", "ja"] }
+  - id: s2
+    hu: "Új ruhát vett fel, és boldogan ment az irodába."
+    en: "She put on a new dress and happily went to the office."
+    tokens:
+      - { t: "Új", g: "new", lemma: "új" }
+      - { t: "ruhát", g: "dress (object)", lemma: "ruha", parts: ["ruhá", "t"] }
+      - { t: "vett", g: "put on (with fel)", lemma: "vesz", parts: ["ve", "tt"] }
+      - { t: "fel", g: "(part of the verb: put on)", lemma: "fel", pos: adv }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodába", g: "office + into", lemma: "iroda", parts: ["irodá", "ba"] }
+  - id: s3
+    hu: "– Talán kapok egy tortát! – gondolta."
+    en: "\"Maybe I'll get a cake!\" she thought."
+    tokens:
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "kapok", g: "I get (will get)", lemma: "kap", parts: ["kap", "ok"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+  - id: s4
+    hu: "– Boldog születésnapot, Emma! – mondta Judit reggel."
+    en: "\"Happy birthday, Emma!\" said Judit in the morning."
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "születésnapot", g: "birthday (object)", lemma: "születésnap", parts: ["születésnap", "ot"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+  - id: s5
+    hu: "– Köszönöm! – mondta Emma, és várt."
+    en: "\"Thank you!\" said Emma, and waited."
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+  - id: s6
+    hu: "Judit is várt egy kicsit. Aztán tovább dolgozott."
+    en: "Judit waited a little too. Then she went on working."
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "tovább", g: "on, further", lemma: "tovább" }
+      - { t: "dolgozott", g: "worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+  - id: s7
+    hu: "Tízkor jött Szabó úr, a főnök."
+    en: "Mr Szabó, the boss, arrived at ten."
+    tokens:
+      - { t: "Tízkor", g: "ten + at", lemma: "tíz", parts: ["Tíz", "kor"] }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+  - id: s8
+    hu: "– Boldog születésnapot! – mondta, és az asztalt nézte. Az asztal üres volt."
+    en: "\"Happy birthday!\" he said, and looked at the desk. The desk was empty."
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "születésnapot", g: "birthday (object)", lemma: "születésnap", parts: ["születésnap", "ot"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalt", g: "desk (object)", lemma: "asztal", parts: ["asztal", "t"] }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "desk", lemma: "asztal" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s9
+    hu: "Délben mindenki a konyhában állt. Volt ott sok tányér és egy nagy kés."
+    en: "At noon everybody was standing in the kitchen. There were a lot of plates and a big knife."
+    tokens:
+      - { t: "Délben", g: "at noon", lemma: "dél", parts: ["Dél", "ben"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Volt", g: "there were", lemma: "van", parts: ["Vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kés", g: "knife", lemma: "kés" }
+  - id: s10
+    hu: "– Hol a torta? – gondolta Emma."
+    en: "\"Where is the cake?\" thought Emma."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s11
+    hu: "– Hol a torta? – gondolta mindenki."
+    en: "\"Where is the cake?\" thought everybody."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+  - id: s12
+    hu: "– Emma, te nem szereted a tortát? – kérdezte végül Judit."
+    en: "\"Emma, don't you like cake?\" Judit finally asked."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szereted", g: "you like", lemma: "szeret", parts: ["szeret", "ed"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "Judit", g: "Judit", name: true }
+  - id: s13
+    hu: "– De igen, nagyon szeretem! – mondta Emma. – Hol van?"
+    en: "\"Yes, I like it a lot!\" said Emma. \"Where is it?\""
+    tokens:
+      - { t: "De", g: "yes (after a \"no\" question)", lemma: "de" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "szeretem", g: "I like", lemma: "szeret", parts: ["szeret", "em"], tags: ["1sg", "definite", "present"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s14
+    hu: "– Azt mi is kérdezzük! – mondta Judit."
+    en: "\"That's what we're asking too!\" said Judit."
+    tokens:
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "mi", g: "we", lemma: "mi", pos: pron }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kérdezzük", g: "we are asking", lemma: "kérdez", parts: ["kérdez", "zük"], tags: ["1pl", "definite", "present"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Judit", g: "Judit", name: true }
+  - id: s15
+    hu: "– Te vagy a születésnapos! – mondta Szabó úr. – Nálunk a születésnapos hozza a tortát!"
+    en: "\"You're the birthday girl!\" said Mr Szabó. \"Here, if it's your birthday, you bring the cake!\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "születésnapos", g: "birthday person", lemma: "születésnapos" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Nálunk", g: "at our place (here in the office)", lemma: "nála", pos: pron }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "születésnapos", g: "birthday person", lemma: "születésnapos" }
+      - { t: "hozza", g: "brings", lemma: "hoz", parts: ["hoz", "za"], tags: ["3sg", "definite", "present"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+  - id: s16
+    hu: "– Tényleg? – kérdezte Emma. – Nálunk a születésnapos kapja a tortát!"
+    en: "\"Really?\" asked Emma. \"Where I come from, if it's your birthday, you get the cake!\""
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Nálunk", g: "at our place (back home)", lemma: "nála", pos: pron }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "születésnapos", g: "birthday person", lemma: "születésnapos" }
+      - { t: "kapja", g: "gets", lemma: "kap", parts: ["kap", "ja"], tags: ["3sg", "definite", "present"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+  - id: s17
+    hu: "Mindenki nevetett."
+    en: "Everybody laughed."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+  - id: s18
+    hu: "– Reggel óta várok – mondta Szabó úr. – Nagyon éhes vagyok!"
+    en: "\"I've been waiting since this morning,\" said Mr Szabó. \"I'm very hungry!\""
+    tokens:
+      - { t: "Reggel", g: "morning", lemma: "reggel" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "várok", g: "I have been waiting", lemma: "vár", parts: ["vár", "ok"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s19
+    hu: "Emma felvette a kabátot, és elment a cukrászdába."
+    en: "Emma put on her coat and went to the cake shop."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "felvette", g: "put on", lemma: "felvesz", parts: ["felve", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elment", g: "went", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cukrászdába", g: "cake shop + into", lemma: "cukrászda", parts: ["cukrászdá", "ba"] }
+  - id: s20
+    hu: "Judit is elment, de ezt senki sem látta."
+    en: "Judit went out too, but nobody saw it."
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elment", g: "went", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "látta", g: "saw", lemma: "lát", parts: ["lát", "t", "a"] }
+  - id: s21
+    hu: "Fél óra múlva két torta volt az asztalon."
+    en: "Half an hour later there were two cakes on the table."
+    tokens:
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "volt", g: "there were", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+  - id: s22
+    hu: "Az egyiket Emma hozta, a másikat Judit."
+    en: "Emma had brought one, and Judit the other."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyiket", g: "one of them (object)", lemma: "egyik", parts: ["egyik", "et"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "hozta", g: "brought", lemma: "hoz", parts: ["hoz", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másikat", g: "the other (object)", lemma: "másik", parts: ["másik", "at"] }
+      - { t: "Judit", g: "Judit", name: true }
+  - id: s23
+    hu: "Szabó úr kétszer evett."
+    en: "Mr Szabó ate twice."
+    tokens:
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "kétszer", g: "twice", lemma: "kétszer" }
+      - { t: "evett", g: "ate", lemma: "eszik", parts: ["ev", "ett"] }
+  - id: s24
+    hu: "– Ez a jó megoldás! – mondta. – Mindig két torta kell!"
+    en: "\"This is the right solution!\" he said. \"We always need two cakes!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "megoldás", g: "solution", lemma: "megoldás" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt Emma boldog reggel?"
+      options: [ "Mert születésnapja volt.", "Mert kapott egy tortát.", "Mert nem dolgozott." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki hozza a tortát az irodában?"
+      options: [ "A főnök", "A születésnapos", "Mindig Judit" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mióta várt Szabó úr?"
+      options: [ "Reggel óta", "Dél óta", "Tegnap óta" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány torta volt végül az asztalon?"
+      options: [ "Egy", "Kettő", "Tizenkettő" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Boldog születésnapot!", en: "Happy birthday!" }
+  - { n: 2, hu: "Reggel óta várok.", en: "I've been waiting since this morning." }
+  - { n: 3, hu: "Hol a torta?", en: "Where is the cake?" }
+  - { n: 4, hu: "Ez a jó megoldás!", en: "This is the right solution!" }

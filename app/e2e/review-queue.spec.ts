@@ -11,6 +11,12 @@ const PAGES = ['/review-queue', '/admin/reviews', '/admin/reviewers'];
 
 test('a learner and a visitor get nothing: not the page, not the data, not a write', async ({ request }) => {
   for (const headers of [as(email()), {}]) {
+    expect((await request.get('/review-queue?kind=usual', { headers })).status()).toBe(403);
+    expect(await (await request.get('/review-queue/__data.json?kind=usual', { headers })).text()).toContain('"status":403');
+    expect((await request.post('/review-queue?/review&kind=usual', {
+      headers: { ...headers, Accept: 'text/html' },
+      form: { item: '1', verdict: 'Other order', state: '0.0' }
+    })).status()).toBe(403);
     for (const path of PAGES) {
       expect((await request.get(path, { headers })).status(), path).toBe(403);
       const data = await (await request.get(`${path}/__data.json`, { headers })).text();
@@ -65,20 +71,54 @@ test.describe('a reviewer on a phone', () => {
     await page.goto('/more');
     await page.getByRole('link', { name: /Review queue/ }).click();
     await expect(page.getByTestId('review-item')).toBeVisible();
-    await expect(page.getByTestId('today')).toContainText('0');
+    // The total survives midnight. The page counts only confirmations made today in Hungary.
+    const day = (at = new Date()) => at.toLocaleDateString('en-CA', { timeZone: 'Europe/Budapest' });
+    let seen = day();
+    const checkCount = async (total: number) => {
+      const { rows } = await db.query(
+        `SELECT created_at FROM content_reviews WHERE reviewer_id = (SELECT id FROM users WHERE email = $1)
+         AND verdict = 'ok' AND dismissed_at IS NULL`,
+        [reviewer]
+      );
+      expect(rows).toHaveLength(total);
+      const today = day();
+      if (today !== seen) {
+        await page.reload();
+        await waitForHydration(page);
+        seen = today;
+      }
+      const count = rows.filter((r) => day(r.created_at) === today).length;
+      await expect(page.getByTestId('today').locator('strong')).toHaveText(String(count));
+    };
+    await checkCount(0);
     await shots(page, 'R05', 'queue');
+
+    await page.getByRole('link', { name: 'Usual forms only' }).click();
+    await expect(page.getByRole('button', { name: 'Right order' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Both equally usual' })).toBeVisible();
+    await expectNoA11yViolations(page);
+    await shots(page, '347', 'usual-forms');
+    const pair = await page.getByTestId('hu').innerText();
+    await page.getByRole('link', { name: /skip/ }).click();
+    await expect(page.getByTestId('hu')).not.toHaveText(pair);
+    await expect(page).toHaveURL(/kind=usual/);
+    await page.getByRole('button', { name: 'Other order' }).click();
+    await expect(page.getByText(/your last answer/)).toContainText('Other order');
+    await page.getByRole('button', { name: /undo/ }).click();
+    await expect(page.getByTestId('last')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Everything' }).click();
 
     const sentence = page.getByTestId('hu');
     await expect(sentence).toHaveText(QUEUE[0]);
     const one = await sentence.innerText();
     await page.getByRole('button', { name: /^Jó/ }).click();
     await expect(sentence).not.toHaveText(one);
-    await expect(page.getByTestId('today')).toContainText('1');
+    await checkCount(1);
     await shots(page, 'R05', 'confirmed');
     const two = await sentence.innerText();
     await page.getByRole('button', { name: /^Jó/ }).click();
     await expect(sentence).not.toHaveText(two);
-    await expect(page.getByTestId('today')).toContainText('2');
+    await checkCount(2);
 
     const three = await sentence.innerText();
     await page.getByText('Javítás kell').click();
@@ -93,11 +133,13 @@ test.describe('a reviewer on a phone', () => {
 
     // Undone, the sentence is unanswered again.
     await page.getByRole('button', { name: /^Jó/ }).click();
-    await expect(page.getByTestId('today')).toContainText('3');
+    await expect(page.getByTestId('last')).not.toHaveText(three);
+    await checkCount(3);
     await expect(sentence).not.toHaveText(await page.getByTestId('last').innerText());
     await shots(page, 'R05', 'undo', page.getByRole('button', { name: /Visszavonás/ }));
     await page.getByRole('button', { name: /Visszavonás/ }).click();
-    await expect(page.getByTestId('today')).toContainText('2');
+    await expect(page.getByTestId('last')).toHaveCount(0);
+    await checkCount(2);
 
     const four = await sentence.innerText();
     await page.getByRole('link', { name: /skip/ }).click();

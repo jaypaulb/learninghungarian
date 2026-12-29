@@ -329,7 +329,7 @@
       ></textarea>
       <div class="mt-1 flex flex-wrap gap-1" role="group" aria-label="Hungarian letters">
         {#each HUNGARIAN_LETTERS as c}
-          <button type="button" class="min-h-11 min-w-9 rounded-md border border-line bg-card hover:bg-action-tint" onclick={() => letter(c)}>{c}</button>
+          <button type="button" class="min-h-11 min-w-9 rounded-md border border-line bg-card hover:bg-action-tint" lang="hu" onclick={() => letter(c)}>{c}</button>
         {/each}
       </div>
       <div class="mt-2 flex flex-wrap gap-2">

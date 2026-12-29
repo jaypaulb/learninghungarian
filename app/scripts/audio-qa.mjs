@@ -10,7 +10,7 @@ import { normalize } from '../src/lib/engine/validate.ts';
 // @ts-ignore: as above
 import { numberToWords, ordinal } from '../src/lib/engine/numbers-hu.ts';
 import { quotaCheck, textParts } from './audio-lib.mjs';
-import { VOICES } from './voices.mjs';
+import { scribe, VOICES } from './voices.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
@@ -162,13 +162,7 @@ export function judge(text, heard, audio, padding) {
 
 /** An answer without words is a fault of the check, never a verdict on the clip: it stops the run. */
 async function transcribe(/** @type {string} */ file) {
-  const form = new FormData();
-  form.append('file', new Blob([readFileSync(file)]), 'speech.mp3');
-  form.append('model_id', 'scribe_v1');
-  form.append('language_code', 'hu');
-  form.append('tag_audio_events', 'false');
-  // no redirects: fetch would take the key along to another host
-  const res = await fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': KEY ?? '' }, redirect: 'error', signal: AbortSignal.timeout(60_000), body: form });
+  const res = await scribe(KEY ?? '', new Blob([readFileSync(file)]), 'speech.mp3');
   // never the response body: it is not ours and may repeat what we sent
   if (!res.ok) throw new Error(`ElevenLabs speech-to-text answered HTTP ${res.status} for ${file}. Nothing was judged or bought for it.`);
   const text = (await res.json().catch(() => null))?.text;

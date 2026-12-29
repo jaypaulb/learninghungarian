@@ -1,0 +1,84 @@
+id: drill-ordinals-fractions-dates
+title: "Third floor, 28 December"
+skill: numbers
+level: B2
+version: 2
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: third-floor
+    ask: choice
+    hu: "A ___ emeleten lakom."
+    en: "I live on the third floor."
+    options: ["harmad", "harmadik", "három"]
+    answer: "harmadik"
+    why: "Third in a row: harmadik."
+  - id: fifth-day
+    ask: choice
+    hu: "Ez az ___ napom itt."
+    en: "This is my fifth day here."
+    options: ["öt", "ötöd", "ötödik"]
+    answer: "ötödik"
+    why: "Fifth in a row: ötödik."
+  - id: half-an-hour
+    ask: choice
+    hu: "___ óra múlva ott vagyok."
+    en: "I will be there in half an hour."
+    options: ["Felet", "Fél", "Félig"]
+    answer: "Fél"
+    why: "Half, before a noun: fél."
+  - id: train-late
+    ask: choice
+    hu: "A vonat ___ órát késett."
+    en: "The train was an hour and a half late."
+    options: ["fél", "második", "másfél"]
+    answer: "másfél"
+    why: "One and a half: másfél."
+  - id: two-thirds-girls
+    ask: choice
+    hu: "A diákok ___ lány."
+    en: "Two thirds of the students are girls."
+    options: ["két harmada", "két harmad", "két harmadik"]
+    answer: "két harmada"
+    why: "Two thirds of something: the fraction takes a his or her ending."
+  - id: on-the-28th
+    ask: choice
+    hu: "December ___ utazunk."
+    en: "We are travelling on the twenty-eighth of December."
+    options: ["huszonnyolcadika", "huszonnyolc", "huszonnyolcadikán"]
+    answer: "huszonnyolcadikán"
+    why: "On a date: -án or -én."
+  - id: today-is-the-third
+    ask: choice
+    hu: "Ma május ___ van."
+    en: "Today is the third of May."
+    options: ["harmadik", "harmadika", "harmadikán"]
+    answer: "harmadika"
+    why: "The name of a date: harmadika."
+  - id: in-2020
+    ask: choice
+    hu: "___ költöztem Budapestre."
+    en: "I moved to Budapest in 2020."
+    options: ["Kétezerhúszban", "Kétezerhúszon", "Kétezerhúszkor"]
+    answer: "Kétezerhúszban"
+    why: "In a year: -ban or -ben."
+  - id: ten-per-cent
+    ask: choice
+    hu: "Az árak tíz ___ emelkedtek."
+    en: "Prices went up by ten per cent."
+    options: ["százalékkal", "százalék", "százalékban"]
+    answer: "százalékkal"
+    why: "By how much: -val or -vel."
+  - id: first-day
+    ask: choice
+    hu: "Ez volt az ___ napom az iskolában."
+    en: "This was my first day at school."
+    options: ["első", "egyik", "egy"]
+    answer: "első"
+    why: "First: első."

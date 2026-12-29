@@ -1,0 +1,192 @@
+id: story-rossz-vizforralo
+title: "Rossz vízforraló"
+titleEn: "A faulty kettle"
+level: A2
+series: real-life
+register: formal
+position: 9
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "vízforraló", "működik", "blokk", "hibás", "konnektor" ]
+newGrammar: [ "instrumental" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! A múlt héten itt vettem ezt a vízforralót, de nem működik."
+    en: "Good afternoon! I bought this kettle here last week, but it doesn't work."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "múlt", g: "last", lemma: "múlt", pos: "adj" }
+      - { t: "héten", g: "week + on", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vettem", g: "I bought", lemma: "vesz" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vízforralót", g: "kettle (object)", lemma: "vízforraló", parts: ["vízforraló", "t"], checked: "víz (water) and forraló (boiler): the everyday word for a kettle" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "működik", g: "it works", lemma: "működik", parts: ["működ", "ik"] }
+  - id: s2
+    hu: "Jó napot! Mi a baj vele?"
+    en: "Good afternoon! What's wrong with it?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "baj", g: "problem", lemma: "baj" }
+      - { t: "vele", g: "with it", lemma: "ő" }
+  - id: s3
+    hu: "Nem lesz meleg a víz."
+    en: "The water doesn't get hot."
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "lesz", g: "becomes", lemma: "lesz" }
+      - { t: "meleg", g: "warm, hot", lemma: "meleg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+  - id: s4
+    hu: "Értem. Megvan még a blokk?"
+    en: "I see. Do you still have the receipt?"
+    speaker: b
+    tokens:
+      - { t: "Értem", g: "I see", lemma: "ért", parts: ["Ért", "em"], pos: "verb", tags: [1sg, definite, present] }
+      - { t: "Megvan", g: "do you have", lemma: "megvan" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "blokk", g: "receipt", lemma: "blokk" }
+  - id: s5
+    hu: "Igen, itt van a dobozban."
+    en: "Yes, it's here in the box."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozban", g: "box + in", lemma: "doboz", parts: ["doboz", "ban"] }
+  - id: s6
+    hu: "Köszönöm. Megnézem a vízforralót... Itt minden rendben van."
+    en: "Thank you. I'll have a look at the kettle... Everything is fine here."
+    speaker: b
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Megnézem", g: "I'll look at it", lemma: "megnéz", parts: ["Megnéz", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vízforralót", g: "kettle (object)", lemma: "vízforraló", parts: ["vízforraló", "t"], checked: "víz (water) and forraló (boiler): the everyday word for a kettle" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "minden", g: "everything", lemma: "minden" }
+      - { t: "rendben", g: "order + in", lemma: "rend", parts: ["rend", "ben"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s7
+    hu: "De otthon nem működik!"
+    en: "But it doesn't work at home!"
+    speaker: a
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "működik", g: "it works", lemma: "működik", parts: ["működ", "ik"] }
+  - id: s8
+    hu: "Várunk egy percet. Látja? Már meleg."
+    en: "We'll wait a minute. You see? It's hot already."
+    speaker: b
+    tokens:
+      - { t: "Várunk", g: "we'll wait", lemma: "vár", parts: ["Vár", "unk"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "percet", g: "minute (object)", lemma: "perc", parts: ["perc", "et"] }
+      - { t: "Látja", g: "you see (polite)", lemma: "lát", parts: ["Lát", "ja"] }
+      - { t: "Már", g: "now, already", lemma: "már" }
+      - { t: "meleg", g: "warm, hot", lemma: "meleg" }
+  - id: s9
+    hu: "Nem értem. Otthon a hűtő mellett van, és a hűtő sem működik."
+    en: "I don't understand. At home it's next to the fridge, and the fridge doesn't work either."
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "értem", g: "I understand", lemma: "ért", parts: ["ért", "em"], pos: "verb", tags: [1sg, definite, present] }
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtő", g: "fridge", lemma: "hűtő", pos: "noun" }
+      - { t: "mellett", g: "next to", lemma: "mellett" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtő", g: "fridge", lemma: "hűtő", pos: "noun" }
+      - { t: "sem", g: "not ... either", lemma: "sem" }
+      - { t: "működik", g: "it works", lemma: "működik", parts: ["működ", "ik"] }
+  - id: s10
+    hu: "A hűtő sem? Akkor szerintem nem a vízforraló a hibás, hanem a konnektor."
+    en: "The fridge doesn't work either? Then I think it's not the kettle that's faulty, but the socket."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hűtő", g: "fridge", lemma: "hűtő", pos: "noun" }
+      - { t: "sem", g: "not ... either", lemma: "sem" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "szerintem", g: "in my opinion", lemma: "szerinte" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vízforraló", g: "kettle", lemma: "vízforraló", checked: "víz (water) and forraló (boiler): the everyday word for a kettle" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hibás", g: "faulty", lemma: "hibás" }
+      - { t: "hanem", g: "but (instead)", lemma: "hanem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konnektor", g: "socket", lemma: "konnektor" }
+  - id: s11
+    hu: "Jaj! És én tegnap új hűtőt vettem!"
+    en: "Oh no! And I bought a new fridge yesterday!"
+    speaker: a
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "hűtőt", g: "fridge (object)", lemma: "hűtő", parts: ["hűtő", "t"], pos: "noun" }
+      - { t: "vettem", g: "I bought", lemma: "vesz" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor vette a nő a vízforralót?"
+      options: [ "Két hete", "A múlt héten", "Ma reggel" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol van a blokk?"
+      options: [ "A dobozban", "Otthon", "A táskában" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A férfi szerint mi a hibás?"
+      options: [ "A vízforraló", "A hűtő", "A konnektor" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit vett a nő tegnap?"
+      options: [ "Egy új hűtőt", "Egy új vízforralót", "Egy új lámpát" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Nem működik.", en: "It doesn't work." }
+  - { n: 2, hu: "Mi a baj vele?", en: "What's wrong with it?" }
+  - { n: 3, hu: "Megvan még a blokk?", en: "Do you still have the receipt?" }
+  - { n: 4, hu: "Itt minden rendben van.", en: "Everything is fine here." }

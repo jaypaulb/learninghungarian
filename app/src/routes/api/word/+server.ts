@@ -29,7 +29,11 @@ export const GET: RequestHandler = async ({ url, getClientAddress, locals, setHe
     error(400, `The context is one line of at most ${_MAX_CONTEXT} characters`);
   if (offset !== undefined && !/^\d{1,4}$/.test(offset)) error(400, '`offset` is a position in the context');
 
-  const word = await resolve(form, context, offset === undefined ? undefined : Number(offset));
+  const word = await resolve(form, context, offset === undefined ? undefined : Number(offset), () => {
+    const nlp = `${key}:nlp`;
+    if (tooMany(nlp, 30, 60_000)) error(429, 'Too many sentence analyses. Try again in a minute.');
+    record(nlp);
+  });
   if (!word.found) return json({ found: false, form });
   const ids = [...new Set([word.entryId, ...word.candidates.map((c) => c.entryId)].filter((id) => id !== null))];
   const media = await wordMedia(ids);

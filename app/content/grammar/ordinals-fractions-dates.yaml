@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: ordinals-fractions-dates
+title: "Third, one and a half, 28 December: numbers further"
+summary: "Third is harmadik, a third is harmad, and the 28th of December is december huszonnyolcadika. One ending leads to the next."
+level: B2
+skill: numbers
+version: 2
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+  - "A magyar helyesírás szabályai, 12th edition, §293"
+  - "A magyar helyesírás szabályai, 12th edition, §295"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-numbers]
+related: [numbers-and-counting, days-months-and-holidays, telling-the-time]
+drill: drill-ordinals-fractions-dates
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        First is első and second is második. The others end in -dik, usually with a vowel before
+        it, and a few change on the way: négy, negyedik (4th); öt, ötödik (5th); tíz, tizedik
+        (10th). In longer numbers only the last part changes, and there 1 and 2 are regular:
+        huszonegyedik (21st), huszonkettedik (22nd). A full stop after the figure means the same:
+        3. is harmadik.
+  - type: prose
+    payload:
+      text: >-
+        Take away -ik and you usually have a fraction: harmad (a third), ötöd (a fifth). Two
+        thirds is két harmad, but one word before a noun: kétharmad rész (a two-thirds part). Half
+        is fél, and one and a half is másfél. After them the noun stays singular: másfél óra (an
+        hour and a half).
+  - type: prose
+    payload:
+      text: >-
+        A date goes from large to small: year, month, day. The day has a his or her ending: május
+        harmadika (the third of May). For on, add -n: május harmadikán. The first of May is május
+        elseje, and on the first of May is május elsején. Years are read as one number, and in
+        takes -ban or -ben: kétezerhúszban (in 2020).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["What it is", "Example", "Meaning"]
+      handTyped: { why: "phrases of several words, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["3rd", "a harmadik emelet", "the third floor"]
+        - ["22nd", "a huszonkettedik oldal", "page twenty-two"]
+        - ["1/2", "fél óra", "half an hour"]
+        - ["1 1/2", "másfél kiló", "one and a half kilos"]
+        - ["2/3", "a diákok két harmada", "two thirds of the students"]
+        - ["20%", "húsz százalék kedvezmény", "a twenty per cent discount"]
+        - ["3 May", "május harmadika", "the third of May"]
+        - ["on 3 May", "május harmadikán", "on the third of May"]
+  - type: example
+    payload:
+      hungarian: "A harmadik emeleten lakom."
+      english: "I live on the third floor."
+  - type: example
+    payload:
+      hungarian: "A vonat másfél órát késett."
+      english: "The train was an hour and a half late."
+  - type: example
+    payload:
+      hungarian: "Kétezerhúszban költöztem Budapestre."
+      english: "I moved to Budapest in 2020."
+  - type: callout
+    payload:
+      text: >-
+        Watch the last letters. Harmadik is third in a row, harmad is one of three parts,
+        harmadika is a date, and harmadikán is on that date.

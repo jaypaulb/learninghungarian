@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
@@ -16,7 +17,7 @@ const bar = (page: Page) => page.getByTestId('session-bar');
 
 /** One review due, a finished lesson, and the alphabet lesson done up to exercise 5. */
 async function partWay(page: Page) {
-  await answer(page, 'a1-smoke-test-ex1', 'wrong');
+  await answer(page, FLIP_EXERCISE, 'wrong');
   for (let n = 1; n <= 8; n++) await answer(page, `a1-greetings-ex${n}`);
   for (let n = 1; n <= 5; n++) await answer(page, `a1-alphabet-ex${n}`);
 }
@@ -80,13 +81,15 @@ test('a session from Start to the summary', { tag: '@a11y' }, async ({ page }) =
   await expectNoA11yViolations(page);
   await shots(page, 'P16', 'summary');
 
-  const [day] = await daily(page);
-  expect(day).toMatchObject({ reviews: 1, stories: 1 });
-  expect(day.minutes).toBeLessThanOrEqual(17);
+  // The review and the story can fall on opposite sides of midnight UTC.
+  const days: { reviews: number; stories: number; activeMs: number }[] = await daily(page);
+  expect(days.reduce((n, d) => n + d.reviews, 0)).toBe(1);
+  expect(days.reduce((n, d) => n + d.stories, 0)).toBe(1);
+  expect(Math.floor(days.reduce((n, d) => n + d.activeMs, 0) / 60_000)).toBeLessThanOrEqual(17);
   // Opened again, it adds nothing, and Today offers a new session.
   await page.reload();
   await expect(summary).toContainText('17 minutes of study');
-  expect(await daily(page)).toEqual([day]);
+  expect(await daily(page)).toEqual(days);
   await page.getByRole('link', { name: 'Back to Today' }).click();
   await expect(page.getByRole('link', { name: 'Start' })).toBeVisible();
 });
@@ -173,7 +176,9 @@ test('a summary that could not be fetched can be asked for again, and the wait i
   mode = 'lose';
   await bar(page).getByRole('link', { name: 'Finish' }).click();
   await expect(page.getByRole('alert')).toContainText('Your answers are saved');
-  const [{ activeMs }] = await daily(page);
+  // Summed: a session that crosses midnight (UTC) is two day rows.
+  const stored = async () => (await daily(page)).reduce((sum: number, d: { activeMs: number }) => sum + d.activeMs, 0);
+  const activeMs = await stored();
   await page.evaluate(() => {
     const now = Date.now;
     Date.now = () => now() + 3 * 60_000; // the learner waits
@@ -182,7 +187,8 @@ test('a summary that could not be fetched can be asked for again, and the wait i
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByTestId('session-summary')).toContainText('No answers this time');
   await expect(page.getByTestId('session-summary')).toContainText('5 minutes of study');
-  expect((await daily(page))[0]).toMatchObject({ minutes: 5, activeMs });
+  expect(await stored()).toBe(activeMs);
+  expect(Math.floor(activeMs / 60_000)).toBe(5);
 });
 
 test('a step in an area that is switched off since is left out', async ({ page }) => {

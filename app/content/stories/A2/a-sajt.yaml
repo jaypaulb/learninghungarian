@@ -1,0 +1,333 @@
+id: story-a-sajt
+title: "A sajt"
+titleEn: "The cheese"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Reggel Péter kinyitotta a hűtőt. A sajt nem volt ott."
+    en: "In the morning Péter opened the fridge. The cheese wasn't there."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőt", g: "fridge (object)", lemma: "hűtő", parts: ["hűtő", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sajt", g: "cheese", lemma: "sajt" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+  - id: s2
+    hu: "– Eszter! Te etted meg a sajtot? – kérdezte."
+    en: "\"Eszter! Was it you who ate the cheese?\" he asked."
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "etted", g: "you ate (it)", lemma: "eszik", parts: ["e", "tt", "ed"] }
+      - { t: "meg", g: "(part of the verb: ate up)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s3
+    hu: "– Nem – mondta a felesége. – Én nem is szeretem a sajtot."
+    en: "\"No,\" said his wife. \"I don't even like cheese.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "felesége", g: "his wife", lemma: "feleség", parts: ["feleség", "e"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "szeretem", g: "I like", lemma: "szeret", parts: ["szeret", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+  - id: s4
+    hu: "Péter új sajtot vett. Másnap reggel az sem volt ott."
+    en: "Péter bought some more cheese. The next morning that wasn't there either."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+      - { t: "vett", g: "bought", lemma: "vesz", parts: ["ve", "tt"] }
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "az", g: "that (one)", lemma: "az", pos: pron }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+  - id: s5
+    hu: "– Akkor te voltál! – mondta Péter, és a kutyára nézett."
+    en: "\"Then it was you!\" said Péter, and looked at the dog."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "voltál", g: "you were", lemma: "van", parts: ["vol", "t", "ál"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutyára", g: "dog + at", lemma: "kutya", parts: ["kutyá", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s6
+    hu: "Bodri a sarokban ült, és nem válaszolt."
+    en: "Bodri was sitting in the corner and didn't answer."
+    tokens:
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sarokban", g: "corner + in", lemma: "sarok", parts: ["sarok", "ban"] }
+      - { t: "ült", g: "sat", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "válaszolt", g: "answered", lemma: "válaszol", parts: ["válaszol", "t"] }
+  - id: s7
+    hu: "Péter megint vett sajtot. Este egy széket tett a hűtő elé."
+    en: "Péter bought some cheese again. In the evening he put a chair in front of the fridge."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "vett", g: "bought", lemma: "vesz", parts: ["ve", "tt"] }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "széket", g: "chair (object)", lemma: "szék", parts: ["szék", "et"] }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtő", g: "fridge", lemma: "hűtő", pos: noun }
+      - { t: "elé", g: "to the front of", lemma: "elé" }
+  - id: s8
+    hu: "Reggel a szék az ablaknál állt. Sajt pedig nem volt."
+    en: "In the morning the chair was by the window. And there was no cheese."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Sajt", g: "cheese", lemma: "sajt" }
+      - { t: "pedig", g: "and, as for", lemma: "pedig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s9
+    hu: "– Nagyon okos kutya – mondta Eszter."
+    en: "\"A very clever dog,\" said Eszter."
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "okos", g: "smart, clever", lemma: "okos" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Eszter", g: "Eszter", name: true }
+  - id: s10
+    hu: "– Túl okos! – mondta Péter."
+    en: "\"Too clever!\" said Péter."
+    tokens:
+      - { t: "Túl", g: "too", lemma: "túl" }
+      - { t: "okos", g: "smart, clever", lemma: "okos" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Péter", g: "Péter", name: true }
+  - id: s11
+    hu: "Vettek még egy sajtot és egy kis kamerát."
+    en: "They bought some more cheese and a little camera."
+    tokens:
+      - { t: "Vettek", g: "bought (they)", lemma: "vesz", parts: ["Ve", "tt", "ek"] }
+      - { t: "még", g: "(one) more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "kamerát", g: "camera (object)", lemma: "kamera", parts: ["kamerá", "t"] }
+  - id: s12
+    hu: "Este a szék megint a hűtő előtt állt."
+    en: "In the evening the chair was in front of the fridge again."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtő", g: "fridge", lemma: "hűtő", pos: noun }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s13
+    hu: "Másnap reggel együtt nézték meg a videót."
+    en: "The next morning they watched the video together."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "nézték", g: "they watched", lemma: "néz", parts: ["néz", "t", "ék"] }
+      - { t: "meg", g: "(part of the verb: watched)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "videót", g: "video (object)", lemma: "videó", parts: ["videó", "t"] }
+  - id: s14
+    hu: "Éjjel két óra volt. Valaki bejött a konyhába. Kék pizsama volt rajta."
+    en: "It was two in the morning. Somebody came into the kitchen. They were in blue pyjamas."
+    tokens:
+      - { t: "Éjjel", g: "at night", lemma: "éjjel" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "bejött", g: "came in", lemma: "bejön", parts: ["bejö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhába", g: "kitchen + into", lemma: "konyha", parts: ["konyhá", "ba"] }
+      - { t: "Kék", g: "blue", lemma: "kék" }
+      - { t: "pizsama", g: "pyjamas", lemma: "pizsama" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on him/her", lemma: "rajta" }
+  - id: s15
+    hu: "– Ez nem Bodri – mondta Eszter."
+    en: "\"That isn't Bodri,\" said Eszter."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Eszter", g: "Eszter", name: true }
+  - id: s16
+    hu: "Péter volt az, és aludt!"
+    en: "It was Péter, and he was asleep!"
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "aludt", g: "was asleep", lemma: "alszik", parts: ["alud", "t"] }
+  - id: s17
+    hu: "Lassan elvitte a széket, kinyitotta a hűtőt, és megette a sajtot."
+    en: "He slowly took the chair away, opened the fridge and ate the cheese."
+    tokens:
+      - { t: "Lassan", g: "slowly", lemma: "lassan" }
+      - { t: "elvitte", g: "took away", lemma: "elvisz", parts: ["elvi", "tt", "e"], checked: "past tense of elvisz: el + vitte" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "széket", g: "chair (object)", lemma: "szék", parts: ["szék", "et"] }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőt", g: "fridge (object)", lemma: "hűtő", parts: ["hűtő", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megette", g: "ate", lemma: "megeszik", parts: ["mege", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+  - id: s18
+    hu: "Bodri mellette ült, és ő is evett egy kis sajtot."
+    en: "Bodri was sitting next to Péter and ate a little cheese too."
+    tokens:
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "mellette", g: "next to him", lemma: "mellette", parts: ["mellett", "e"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "evett", g: "ate", lemma: "eszik", parts: ["ev", "ett"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+  - id: s19
+    hu: "Péter a kutyára nézett."
+    en: "Péter looked at the dog."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutyára", g: "dog + at", lemma: "kutya", parts: ["kutyá", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s20
+    hu: "– Te ezt tudtad! – mondta. – Miért nem mondtál semmit?"
+    en: "\"You knew about this!\" he said. \"Why didn't you say anything?\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "tudtad", g: "you knew", lemma: "tud", parts: ["tud", "t", "ad"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondtál", g: "you said", lemma: "mond", parts: ["mond", "t", "ál"] }
+      - { t: "semmit", g: "nothing, anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s21
+    hu: "Bodri a hűtőt nézte."
+    en: "Bodri was looking at the fridge."
+    tokens:
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőt", g: "fridge (object)", lemma: "hűtő", parts: ["hűtő", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s22
+    hu: "Azóta egy papír van a hűtőn."
+    en: "Since then there has been a note on the fridge."
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papír", g: "piece of paper", lemma: "papír" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőn", g: "fridge + on", lemma: "hűtő", parts: ["hűtő", "n"] }
+  - id: s23
+    hu: "Ez van rajta: „Péter, te alszol! Az ágy a másik szobában van.”"
+    en: "It says: \"Péter, you're asleep! The bed is in the other room.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "alszol", g: "you are sleeping", lemma: "alszik", parts: ["alsz", "ol"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ágy", g: "bed", lemma: "ágy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "szobában", g: "room + in", lemma: "szoba", parts: ["szobá", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s24
+    hu: "Bodri nagyon szomorú."
+    en: "Bodri is very sad."
+    tokens:
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi nem volt a hűtőben?"
+      options: [ "A sajt", "A tej", "A hús" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem ette meg Eszter a sajtot?"
+      options: [ "Mert éjjel alszik.", "Mert nem szereti.", "Mert beteg volt." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit vettek a konyhába?"
+      options: [ "Egy új hűtőt", "Egy új széket", "Egy kamerát" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki evett sajtot éjjel?"
+      options: [ "Csak Bodri", "Péter és Bodri is", "Eszter" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Te ezt tudtad!", en: "You knew about this!" }
+  - { n: 2, hu: "Miért nem mondtál semmit?", en: "Why didn't you say anything?" }
+  - { n: 3, hu: "Én nem is szeretem a sajtot.", en: "I don't even like cheese." }
+  - { n: 4, hu: "Az ágy a másik szobában van.", en: "The bed is in the other room." }

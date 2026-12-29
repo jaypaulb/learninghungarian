@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: although-and-even-if
+title: "Although, even though, even if: bár, pedig, akkor is"
+summary: "Bár opens an although sentence, pedig adds even though at the end, and akkor is, ha means even if: Akkor is elmegyünk, ha esik az eső."
+level: B2
+skill: complex-sentences
+version: 2
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-complex-sentences, b2-debate-argumentation]
+related: [conjunctions, conditional-sentences, small-words-for-emphasis]
+drill: drill-although-and-even-if
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Akkor is elmegyünk, ha esik az eső."
+  - "Bár beteg volt, mégis dolgozott"
+  - "Elment dolgozni, pedig beteg volt"
+  - "Akkor is elmegyünk, ha esik az eső"
+  - "Bár itt lennél!"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Bár, habár and noha mean although. With a fact they take an ordinary verb. The other half
+        often has mégis (still, all the same), or mégsem when it is negative: Bár beteg volt,
+        mégis dolgozott (Although she was ill, she still worked).
+  - type: prose
+    payload:
+      text: >-
+        You can also say the surprising thing first and add the fact with pedig (even though):
+        Elment dolgozni, pedig beteg volt (She went to work even though she was ill).
+  - type: prose
+    payload:
+      text: >-
+        Even if is akkor is, ha: Akkor is elmegyünk, ha esik az eső (We are going even if it
+        rains). Whatever, whoever and whenever often start with bár- or akár-: bármit, bárki,
+        bármikor. With a noun, in spite of is ellenére, after the noun: az eső ellenére (in spite
+        of the rain).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["Meaning", "Example", "In English"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["although", "Bár esett az eső, elmentünk sétálni.", "Although it was raining, we went for a walk."]
+        - ["although … still", "Bár beteg volt, mégis dolgozott.", "Although she was ill, she still worked."]
+        - ["even though", "Elment dolgozni, pedig beteg volt.", "She went to work even though she was ill."]
+        - ["even if", "Akkor is elmegyünk, ha esik az eső.", "We are going even if it rains."]
+        - ["whatever", "Bármit mondasz, elmegyek.", "Whatever you say, I'm going."]
+        - ["in spite of", "Az eső ellenére elmentünk sétálni.", "We went for a walk in spite of the rain."]
+  - type: example
+    payload:
+      hungarian: "Nem vettem fel kabátot, pedig hideg volt."
+      english: "I didn't put on a coat even though it was cold."
+  - type: example
+    payload:
+      hungarian: "Bár fáradt voltam, mégsem tudtam elaludni."
+      english: "Although I was tired, I still couldn't fall asleep."
+  - type: example
+    payload:
+      hungarian: "Bár a falu csendesebb, a városban több a munkalehetőség."
+      english: "Although the village is quieter, there are more job opportunities in the city."
+  - type: callout
+    payload:
+      text: >-
+        Bár can also begin a wish. Then the sentence stands on its own and the verb is
+        conditional: Bár itt lennél! (I wish you were here!)

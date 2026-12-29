@@ -33,7 +33,7 @@ app/content/
 
 ## Adding a content type
 
-The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `stories` claims `stories` (see [story-authoring](story-authoring.md)), `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)), `drills` claims `drills` and `grammar` claims `grammar`.
+The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `stories` claims `stories` (see [story-authoring](story-authoring.md)), `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)), `cultural` claims `cultural` (below), `drills` claims `drills` and `grammar` claims `grammar`.
 
 To add a kind of content, give it its own folder and add an entry to `contentTypes` in `app/scripts/content-types.mjs`. Add it after `course` if it refers to lessons: types are imported in list order.
 
@@ -62,6 +62,7 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 - A paper has at most one writing section; it needs an `ecl` paper at A2, B1 or B2 and holds one or two tasks. A task has `id` (not shared with any item), `task` (the kind of text), `prompt` and `points` with `en` and `hu`, `words` (`[min, max]`, at most 200) and a `model` answer of that length, shown with the result. Lengths and times come from `docs/exams/ecl.md`; write our own tasks. The score is the mean of the tasks on the five criteria, as a share of the section's `points`. A learner's text is at most 3,000 characters.
 - A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; use zero for the legacy content seed. Make pictures through Codex with `uv run tools/illustrate/make.py <file> --folder exams` (omit the seed from the job file, see `docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
 - An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
+  For `fill_blank`, results show only `answer`. List a clock time once because `3.00`, `03.00`, `3:00` and `03:00` all count as the same time.
 - A pass rule has `id`, `label` (shown to the learner) and any of `minPoints`, `minEach` (share of the points in every section) and `minAverage`; all that are named must be met. `sections: [ids]` narrows a rule, for the written or oral part. Every rule is judged and shown.
 
 ```yaml
@@ -75,6 +76,15 @@ passRule:
 ```
 
 Never present our cultural exam's question types or points per question as the official format: they are not published.
+
+## Cultural knowledge topics
+
+`content/cultural/<topic>.yaml`, one file for each of the exam's six topics, named after its `id` (`symbols`, `history`, `literature-music`, `institutions`, `rights-duties`, `everyday-life`). The schema is `culturalSchema`. The app reads the files when it is built and shows a topic on `/exams/cultural-knowledge/<topic>`, with the stories whose `examTopic` it is.
+
+- `words`: 30 to 50 pairs of `hu` and `en`, from the topic's readers and `docs/exams/cultural-knowledge-exam.md`. The importer makes each one a review card (`vocab:cultural:<hu>`) with this `en` on its back, so a word may be several words long and need not be in the dictionary. No word may be in two topics.
+- `sources`: by a short key, the `title` and `url` of each page or document the questions were checked in. For the official study guide add the page, `#page=12`.
+- `questions`: 20, with the ids `<topic>-01` to `<topic>-20`; learners' answers are kept by id, so a replacement asks about the same fact where it can. An item has the shape of a mock exam's (above) and also `sources`, the keys of its own sources, and `payload.translation`, the English of the question and its choices, shown at a tap. Questions 01 to 10 are only in the quiz; 11 to 20 are also in the mocks. In both halves the first five give 2 points and the other five 3.
+- Write our own questions from the facts. Never copy or closely rephrase the official samples or the study guide. Ask nothing that changes with an election, and open every source again before a fact changes. A question whose fact no source confirms is replaced.
 
 ## Writing tasks
 
@@ -182,7 +192,7 @@ frames:
 
 - **numbers and prices:** `1500`, `1 500`, `1.500`, `1,500`, `12 ezer`; for a price also with `Ft`, `HUF`, `forint`, `,-` or `,00`;
 - **times:** `7:30`, `19:30`, `7.30`, `7h30`, `730`, `7 30`, `7 óra 30 perc`, `fél 8`; for a full hour `8` or `8 óra`; for twelve also `dél` and `éjfél`. A clip says neither morning nor evening, so both are right;
-- **words, always accepted:** what was said, with or without spaces and hyphens, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording;
+- **words, always accepted:** what was said, with or without spaces and hyphens, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording. For a time with ten or more minutes, the two numbers alone also count, as in `nyolc ötvenöt` (8:55).
 - **`két` and `kettő`:** in a listening question either will do, anywhere. In a `write` question `két` is right only before a noun (`két forint`, where `kettő` may stand too); alone it is `kettő`;
 - words without their accents, or with a wrong one, are "check your accents", as everywhere;
 - in a `write` item the digits are the question, so only words count.
@@ -736,8 +746,31 @@ Run from `app/`:
 Use a new bundle name for each batch: a push replaces that release's archive.
 Push before you merge, or nobody else can get the clips. Never make a bundle public.
 
+**Merging audio from main.** From the repository root on your content branch,
+run `git fetch origin && git merge origin/main`. If Git stops on
+`app/audio-manifest.json`, leave the file unstaged and run:
+
+```bash
+(cd app && npm run audio:merge)
+```
+
+The command reads the three versions from Git and reports text, clip and
+clash counts. It keeps each voice with its bundle and honours a removal if
+the other side left that clip alone. If both sides changed the same text
+and voice differently, it lists the clashes and exits without writing.
+Stop and resolve those differences before staging anything.
+
+Review the result, resolve any other conflicts, then finish the merge and
+check the files:
+
+```bash
+git add app/audio-manifest.json
+git commit
+cd app && npm run audio:pull && npm run audio:verify
+```
+
 **Checking the clips.** Run `audio:qa` after every generation, before you push
-the bundle. It sends each clip to ElevenLabs speech-to-text (model `scribe_v1`,
+the bundle. It sends each clip to ElevenLabs speech-to-text (model `scribe_v3`,
 language `hu`) and needs only `ELEVENLABS_API_KEY`, the key `audio:generate`
 uses, and ffmpeg. No service runs on your machine.
 
@@ -751,8 +784,8 @@ rate of the plan, which those pages do not state. Before the first clip is sent,
 `-- --dry-run` prints that and sends no audio; with a key set and a take to
 buy, it reads the allowance once, at no charge, to say whether the takes would
 fit. Each take that `--regen` buys is
-transcribed as well. ElevenLabs lists `scribe_v1` as deprecated, without a
-removal date.
+transcribed as well. Verdicts given before the move to `scribe_v3` came from
+`scribe_v1` (or, earlier still, Whisper) and were not judged again.
 
 An error from ElevenLabs (a refused key, too many requests) or an answer without
 a transcript stops the run: the clip is not judged and nothing is bought for it.

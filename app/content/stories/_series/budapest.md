@@ -43,6 +43,27 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 50: it is spring. Lili said a poem about a little cloud at school, and David called out the third line. Emma has a boss (`főnök`) at the office.
 - Episode 51: the residents did not vote for a lift, because nobody would stop at Kati néni's door any more. There is a red chair on the second floor instead. László is seventy-nine.
 - Episode 52: it is July. The family went to Lake Balaton with Kati néni. David wanted to swim across and only walked.
+- Episode 53: it is the end of August. Kati néni's old wardrobe got stuck on the stairs on its way to Ádám, who lives on the first floor. She keeps thirty jars of jam in it and gave every neighbour one.
+- Episode 54: it is September and Lili is in class five. She walks to school alone, ten minutes down the street; five neighbours and the cat followed her on the first day. She lets them wait behind the tree on the corner at four.
+- Episode 55: it is October. The train to Eger was divided on the way, and David, who had gone for a coffee, was taken to Miskolc. He never leaves his seat on a train now.
+- Episode 56: it is November. Emma told a stranger in the steam bath about her boss, and it was her boss, Mr Szabó. Since then he says thank you, has a new joke every Monday, and the whole office may sleep for twenty minutes after lunch.
+- Episode 57: it is December. Lili's notice about a lost red glove was read as a lonely-hearts advertisement: Imre (seventy) and Margit met through it. The glove was Kati néni's; Paprika sleeps on the other one.
+- Episode 58: it is Christmas. David bought a live fish, Lili called it Béla, and nobody could cook it. Béla lives in the garden pond of Zsófi's father; the family ate pasta with poppy seeds.
+- Episode 59: it is January. Kati néni was ill, and David cooked her soup from a recipe without a single number (`amennyit felvesz`, as much as it takes). Now he passes the recipe on in the same way.
+- Episode 60: Emma lost her voice for three days, and everybody at the office found her wise. Mr Szabó has tried it since. Mr Bíró is a rich client who wanted twenty rooms and needs three.
+- Episode 61: it is February. David went to a parents' evening dressed as a bee, a day too early for the school carnival, and asked why there is so much homework. The next day all the parents came as bees.
+- Episode 62: László, who is seventy-nine, skates beautifully: he learned to go backwards sixty years ago to see the face of the girl who became his wife. David can skate now but cannot stop.
+- Episodes 63 to 72 (B2) close the series. They begin in March; the family has been in Budapest for more than two and a half years, Lili is ten and in class five, and one question runs through all ten: does the family stay or go back?
+- Episode 63: Emma's company back home offers her the lead of a whole department from September. She must answer by the end of May. Lili thought that they wanted to sell Paprika and hid him at Kati néni's. Rule of the family since then: no whispering behind doors, and Paprika has a vote. David's favourite mug is broken.
+- Episode 64: David's list of reasons to stay and to go was lost and went round the building; the neighbours added to it. It hangs on the fridge, with a blue paw print on it.
+- Episode 65: David has a job: from September he organises events at the library near the flat. At the interview in April he wore Ádám's only tie and took `háttér` (background) for `hát` (back); they gave him a chair. Family news now goes on the fridge, beside the list.
+- Episode 66: David's mother visited for a week in the middle of April, and Lili interpreted between her and Kati néni. Kati néni has an older sister abroad; they have written to each other for forty years.
+- Episode 67: Class five held a debate. Lili had to argue for moving, against her own opinion, and won against Nóra. She wants to stay, but she understands both sides now.
+- Episode 68: Forty years ago Kati néni packed a suitcase to follow her sister abroad and stayed, because her cat had just had kittens; Paprika descends from them. She gave the suitcase to Emma, and Paprika sleeps in it.
+- Episode 69: A power cut on a Tuesday evening in May. Miklós, a tall man who has lived in the building for thirty years, used to sing in a theatre. Lili has fed the birds in the courtyard for two years. The kind gentleman in the second-floor window was a coat.
+- Episode 70: On the last Saturday in May Ádám married Juli, whom he had met at a chess tournament. David was to give the speech and read out the family's list of reasons instead: everybody took it for a speech about marriage.
+- Episode 71: On 31 May the three of them wrote their answers in secret, each for the sake of the others. Kati néni made them write again, for themselves: the family stays. Emma keeps her job in Budapest.
+- Episode 72: The first Saturday in September: three years after they arrived, the family put a proper nameplate on the door, with Paprika on it. Olga, Martin and their little boy Tom moved in at the end of the corridor on the third floor. Martin's first words were `Fáradt vagyok` (I'm tired), as David's were in episode 1. This is the last episode: a new story in the series must come before it, or start again with a new question.
 
 ## Order of episodes
 
@@ -76,6 +97,26 @@ Episodes 21 to 45 are kept for level A2.
 50. Lili's poem (`B1/a-harmadik-sor`).
 51. The residents' meeting about a lift (`B1/egy-szek-a-masodikon`).
 52. A day at Lake Balaton (`B1/seta-a-balatonban`).
+53. A wardrobe stuck on the stairs (`B1/a-szekreny-a-lepcson`).
+54. Lili walks to school alone (`B1/egyedul-megyek`).
+55. The train that was divided (`B1/az-elso-ket-kocsi`).
+56. A talk in the steam bath (`B1/a-gozben`).
+57. The notice about a red glove (`B1/egy-kesztyu-keresi-a-parjat`).
+58. The Christmas fish in the bath (`B1/a-hal-a-kadban`).
+59. Kati néni's soup without numbers (`B1/amennyit-felvesz`).
+60. Emma has no voice (`B1/emma-hallgat`).
+61. The bee at the parents' evening (`B1/a-mehecske`).
+62. On the ice (`B1/a-jegen`).
+63. Emma's news, half heard through the door (`B2/az-ajanlat`).
+64. The list that went round the building (`B2/mellette-es-ellene`).
+65. The job interview (`B2/az-allasinterju`).
+66. David's mother comes to visit (`B2/a-tolmacs`).
+67. The class debate (`B2/a-vita`).
+68. The suitcase in the attic (`B2/a-borond`).
+69. The evening without electricity (`B2/aramszunet`).
+70. Ádám's wedding (`B2/az-eskuvo`).
+71. The day of the answer (`B2/harom-boritek`).
+72. New neighbours, and new names on the door (`B2/uj-nevek-az-ajton`).
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
@@ -91,6 +132,13 @@ Facts:
 - Episode 24: Ádám plays the guitar. He practised at night for Kati néni's birthday.
 - Episode 25: Kati néni has a smartphone now and sends pictures of her cat at five in the morning.
 - Episode 26: David still trusts a paper map, and the map was right. The "red mark" they followed was a man in a red coat.
+- Episode 27: Lili is nine. She learned a poem for Mother's Day, and Grandma, who doesn't speak Hungarian, understood it.
+- Episode 28: At Emma's office the person with the birthday brings the cake. Her colleague there is Judit.
+- Episode 29: It is June, Grandma is visiting, and Lili has fives in every subject. In Hungary five is the best mark; where the family comes from it is one.
+- Episode 30: In July the whole building went away, and everyone left their key with Kati néni. She put all their plants in the family's flat. The family has one small plant, and now a little tree from her.
+- Episode 31: The kitchen tap was mended by Kati néni's brother, who is a teacher.
+- Episode 32: In August the house cooks goulash in the courtyard, and nobody has lit the fire.
+- Episode 33: The family has been in the flat for two years, and David dreams in Hungarian.
 
 Order:
 
@@ -100,6 +148,13 @@ Order:
 24. Music at night (`A2/zene-ejjel`).
 25. Auntie Kati's phone (`A2/kati-neni-telefonja`).
 26. The red mark (`A2/a-piros-jel`).
+27. The poem (`A2/a-vers`).
+28. Where is the cake? (`A2/hol-a-torta`).
+29. All fives (`A2/csupa-otos`).
+30. A green flat (`A2/zold-lakas`).
+31. The tap (`A2/a-csap`).
+32. Goulash in the courtyard (`A2/gulyas-az-udvaron`).
+33. I dreamed in Hungarian (`A2/magyarul-almodtam`).
 
 ## Tone
 

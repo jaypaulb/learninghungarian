@@ -5,13 +5,14 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, culturalSchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm, fillSlot } from './drill-frames.mjs';
 import { audioId } from './audio-lib.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
+import { parseUsual } from './dict/usual.mjs';
 import { IMPORTER } from './dict/import-kaikki.mjs';
 import { passFile, passProblem } from './pass.mjs';
 
@@ -31,8 +32,8 @@ import { passFile, passProblem } from './pass.mjs';
  *   what `content:qa` checks for structure: exercises, example blocks, srs items
  * @property {(docs: any) => { text: string, en: string, file: string, owner: string, level: string }[]} [clips]
  *   words whose every clip a native listener confirms before it is used; `en` is shown with it
- * @property {false} [review] leaves the type out of the native review queue (review-items.mjs)
- * @property {string} [reviewKind] the kind its sentences have in the queue; the name if not set
+ * @property {false} [review] exclude ordinary strings from sentence review (review-items.mjs)
+ * @property {string} [reviewKind] the kind its items have in the queue; the name if not set
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
@@ -555,6 +556,74 @@ const exams = {
   }
 };
 
+/** A topic's word as a review card. The id is known to the app too (src/lib/server/exams/cultural.ts). */
+const culturalCard = (/** @type {{ hu: string, en: string }} */ w) => ({ id: `vocab:cultural:${w.hu}`, payload: { front: w.hu, back: w.en } });
+
+/**
+ * The six topics of the cultural knowledge exam. The app reads the files when it is built
+ * (src/lib/server/exams/cultural.ts), questions too; only the words' review cards are imported.
+ * @type {ContentType}
+ */
+const cultural = {
+  name: 'cultural',
+  folders: ['cultural'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'cultural');
+    if (!existsSync(root)) return [];
+    const found = [];
+    const words = new Map();
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = culturalSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
+      for (const { hu } of parsed.data.words) {
+        if (words.has(hu)) throw new Error(`${file}: the word "${hu}" is in ${words.get(hu)} already`); // one card each
+        words.set(hu, file);
+      }
+      if (parsed.data.status === 'draft' && !includeDrafts) continue;
+      found.push({ ...parsed.data, file });
+    }
+    return found;
+  },
+
+  async importAll(client, topics) {
+    const cards = topics.flatMap((/** @type {any} */ t) => t.words.map(culturalCard));
+    for (const { id, payload } of cards) {
+      await client.query(
+        `INSERT INTO srs_items (id, kind, payload) VALUES ($1,'vocab',$2) ON CONFLICT (id) DO UPDATE SET payload=$2`, // the front is in the id, so the link to its dictionary word holds
+        [id, JSON.stringify(payload)]
+      );
+    }
+    return `${topics.length} cultural knowledge topics, ${cards.length} words`;
+  },
+
+  audioStrings: () => [],
+
+  hungarianStrings(topics) {
+    return topics.flatMap((/** @type {any} */ t) => {
+      const c = collector(t.file);
+      c.unit(() => {
+        c.hu(t.title.hu, 'title.hu', 'teaching');
+        c.en(t.title.en, 'title.en');
+      });
+      for (const w of t.words) srsStrings(c, culturalCard(w), `words[${w.hu}]`);
+      for (const q of t.questions) exerciseStrings(c, q, `questions[${q.id}]`);
+      return c.list;
+    });
+  },
+
+  items: (topics) =>
+    topics.flatMap((/** @type {any} */ t) => [
+      ...t.words.map((/** @type {any} */ w) => ({ file: t.file, at: `words[${w.hu}]`, type: 'srs', ...culturalCard(w) })),
+      ...t.questions.map((/** @type {any} */ q) => ({ file: t.file, at: `questions[${q.id}]`, type: q.type, payload: q.payload }))
+    ])
+};
+
 // content/placement.yaml is not imported: the app reads it when it is built. Listed here so that
 // content:qa checks it.
 /** @type {ContentType} */
@@ -727,7 +796,12 @@ const drills = {
     for (const f of readdirSync(root).sort()) {
       if (!f.endsWith('.yaml')) continue;
       const file = join(root, f);
-      const parsed = drillSchema.safeParse(loadYaml(file));
+      const parsed = drillSchema.safeParse(loadYaml(file), {
+        error: (issue) => {
+          if (issue.input === undefined) return 'Required';
+          if (issue.code === 'invalid_type' && issue.expected === 'string' && Array.isArray(issue.input)) return 'Expected string, received array';
+        }
+      });
       if (!parsed.success) {
         throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
       }
@@ -924,7 +998,7 @@ const stories = {
       // Everything a learner sees. Skill tags and language marks stay out.
       const hash = contentHash({
         title: s.title, titleEn: s.titleEn, level: s.level, illustration: s.illustration, newWords: s.newWords,
-        newGrammar: s.newGrammar, sentences: s.sentences,
+        newGrammar: s.newGrammar, sentences: s.sentences, notes: s.notes?.length ? s.notes : undefined,
         phrases: s.phrases?.map((/** @type {{ hu: string, en: string }} */ { hu, en }) => ({ hu, en })),
         questions: questions.map((/** @type {{ skills?: string[], lang: object }} */ { skills, lang, ...q }) => q)
       });
@@ -938,14 +1012,14 @@ const stories = {
 
       await client.query(
         `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
-                              illustration, new_words, phrases, provenance, exam_topic)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+                              illustration, new_words, phrases, provenance, exam_topic, notes)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
          ON CONFLICT (id) DO UPDATE SET title=$2, title_en=$3, level=$4, series=$5, position=$6, status=$7,
-           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13, exam_topic=$14, retired_at=NULL`,
+           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13, exam_topic=$14, notes=$15, retired_at=NULL`,
         [
           s.id, s.title, s.titleEn, s.level, s.series, s.position, s.status, s.version, s.minutes,
           s.illustration ? JSON.stringify(s.illustration) : null, JSON.stringify(s.newWords), JSON.stringify(s.phrases ?? []),
-          JSON.stringify({ ...s.provenance, contentHash: hash }), s.examTopic ?? null
+          JSON.stringify({ ...s.provenance, contentHash: hash }), s.examTopic ?? null, JSON.stringify(s.notes ?? [])
         ]
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
@@ -1020,12 +1094,14 @@ const stories = {
           }
         });
       }
-      (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
-        c.unit(() => {
-          c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
-          c.en(p.en, `phrases[${i}].en`);
-        });
-      });
+      for (const field of ['phrases', 'notes']) {
+        for (const [i, pair] of (s[field] ?? []).entries()) {
+          c.unit(() => {
+            c.hu(pair.hu, `${field}[${i}].hu`, 'teaching');
+            c.en(pair.en, `${field}[${i}].en`);
+          });
+        }
+      }
       for (const q of s.questions ?? []) exerciseStrings(c, q, `questions[${q.id}]`);
       return c.list;
     });
@@ -1357,11 +1433,14 @@ const wordlists = {
   name: 'wordlists',
   // Lists of single dictionary words, some of them kept off the site on purpose: not sentences.
   review: false,
+  reviewKind: 'usual',
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
+    const usual = join(contentDir, 'wordlists', 'usual-forms.tsv');
     if (existsSync(join(contentDir, 'wordlists'))) readGrammarLevels(contentDir);
     return {
+      usual: existsSync(usual) ? parseUsual(readFileSync(usual, 'utf8')) : [],
       labelled: readLabelledLists(join(contentDir, 'wordlists')),
       dir: join(contentDir, 'wordlists'),
       themes: readThemes(join(contentDir, 'wordlists', 'themes')),
@@ -1444,7 +1523,7 @@ const writing = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
+export const contentTypes = [course, cultural, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {

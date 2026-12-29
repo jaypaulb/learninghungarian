@@ -15,6 +15,7 @@
     "test:unit:watch": "vitest",
     "test:e2e": "node scripts/private-network.mjs playwright test",
     "dict:import": "node scripts/dict/import-kaikki.mjs",
+    "dict:review-export": "node scripts/dict/review-usual.mjs",
     "dict:levels": "node scripts/dict/build-levels.mjs",
     "dict:sentences": "node scripts/dict/build-sentences.mjs",
     "dict:sentences:import": "node scripts/dict/import-sentences.mjs",
@@ -31,6 +32,7 @@
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:commons": "node scripts/commons-audio.mjs",
     "audio:qa": "node scripts/audio-qa.mjs",
+    "audio:merge": "node scripts/audio-merge.mjs",
     "audio:verify": "node scripts/audio-manifest.mjs verify",
     "audio:pack": "node scripts/asset-bundles.mjs pack audio",
     "audio:push": "node scripts/asset-bundles.mjs push audio",
@@ -51,7 +53,7 @@
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
     "@types/pg": "^8.20.0",
     "autoprefixer": "^10.4.0",
-    "drizzle-kit": "^0.28.1",
+    "drizzle-kit": "^0.31.10",
     "postcss": "^8.4.0",
     "svelte": "^5.0.0",
     "svelte-check": "^4.0.0",
@@ -63,11 +65,11 @@
   "dependencies": {
     "@simplewebauthn/browser": "14.2.0",
     "@simplewebauthn/server": "14.2.1",
-    "drizzle-orm": "^0.36.4",
+    "drizzle-orm": "^0.45.2",
     "nodemailer": "^11.4.1",
     "pg": "^8.22.0",
     "ts-fsrs": "6.0.1",
     "yaml": "^2.9.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.6"
   }
 }

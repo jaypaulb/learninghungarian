@@ -4,7 +4,7 @@ titleEn: "Where is the parcel?"
 level: B1
 series: budapest
 position: 48
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["csomag", "futár", "feladó", "emelet", "továbbad"]
@@ -155,7 +155,7 @@ sentences:
       - { t: "Várj", g: "wait!", lemma: "vár", parts: ["Vár", "j"] }
       - { t: "adok", g: "I give", lemma: "ad", parts: ["ad", "ok"] }
       - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
-      - { t: "érte", g: "for it", lemma: "ér", parts: ["ér", "t", "e"] }
+      - { t: "érte", g: "for it", lemma: "ő" }
       - { t: "Ádám", g: "Ádám", name: true }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "üveg", g: "jar", lemma: "üveg" }

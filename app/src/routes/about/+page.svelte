@@ -1,6 +1,7 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import { OFFLINE } from '$lib/features';
+  let { data } = $props();
 </script>
 
 <Meta title="About, privacy and data · Magyarul" description="What Magyarul is, how its Hungarian lessons are checked, and what it stores about you." path="/about" />
@@ -45,16 +46,16 @@
       <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
       <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
-      <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons, in practice drills, about stories and in a story’s dictation, where what you typed is kept too. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
-      <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
+      <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons, in practice drills, about stories, in a story’s dictation and in the topic quizzes for the cultural knowledge exam. For a dictation and a topic quiz the answer you gave is kept too, also what you typed. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
+      <li>Your review schedule for each word, and every review of it: when, and how well you knew it, and whether a word you keep getting wrong has been set aside.</li>
       <li>The words and phrases you have added to your review, the words you have marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
       <li>Not a text you paste to read. It is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged.</li>
       <li>Each story you open: whether you have finished it, how far you got, and when you first finished it.</li>
       <li>Daily activity totals: for each day (in UTC) on which you do something here, how long you were at work (an answered exercise counts as a minute, a review as a quarter of one, a finished story as its reading time, and a session from the Today page as the time you spent in it), the lessons, stories and drill rounds you completed, and the reviews and exercises you did in sessions. From these your Today and progress pages are made, and the site’s owner sees counts over all learners, without names or addresses: how many signed up, how many came back, and how much was done. While a session is open, your browser tab holds its plan and the times you were at work, until you close the tab. A calendar reminder you download is made on request and not recorded.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
-      <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result, including the AI’s corrections and scores for a written text if it marked it. For a speaking part also what you typed or corrected and what the AI examiner and other candidate said, as text, with the AI’s comments. While an AI is switched on, a recording you make there is turned into text on this site’s own server and not kept, and the text is sent to the AI model; with no AI, a recording never leaves your device. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
+      <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result, including the AI’s corrections and scores for a written text if it marked it. For a speaking part also what you typed or corrected and what the AI examiner and other candidate said, as text, with the AI’s comments. While an AI is switched on, {#if data.recordingNotice}the text is sent to the AI model. {data.recordingNotice} With no AI, a recording never leaves your device.{:else}a recording you make there is turned into text on this site’s own server and not kept, and the text is sent to the AI model; with no AI, a recording never leaves your device.{/if} While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
-      <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
+      <li>Any preferences you set for your account (your study plan’s exam, level and date among them), the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>If you are a reviewer: that you are one, and for each sentence you judged, the sentence, your verdict, any correction and note, and when. If you delete your account, your notes are deleted with it. Your verdicts and corrected sentences stay, without your name or account, because they are about the Hungarian; so write nothing about yourself in a corrected sentence.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
@@ -77,7 +78,7 @@
       the tab, that you have been invited to create an account. We do not receive the list while you are
       signed out. When you read stories without signing in, your browser also keeps how often you have met each word, so
       that its English can step back; that list is never sent to us. Signed in or not, it remembers after how many times you want
-      a word’s English hidden. Answers to practice drills and a story’s dictation are not kept at all when you are signed out. Visits are still counted, as described below.
+      a word’s English hidden. Answers to practice drills, a story’s dictation and a topic quiz are not kept at all when you are signed out. Visits are still counted, as described below.
     </p>
     <p>
       The list is sent to us only when you create an account or sign in on this device. A new account,
@@ -138,9 +139,12 @@
       address or name. Its corrections can be wrong, and its scores are not an exam mark. The same goes for the
       writing section of a mock exam: your texts are sent only if the page told you so when you started that section. Speaking practice needs an account: without one, the
       microphone is not switched on and no recording leaves your device. Shadowing on a story needs none: its recording stays in
-      your browser and is never uploaded. Signed in, your recording is turned into
-      text by a speech model running on this site’s own server. The recording is not kept; only the
-      result is saved. In conversation practice, your lines, as you send them, and the lines before
+      your browser and is never uploaded. {#if data.recordingNotice}
+        {data.recordingNotice} In lessons we save only the result.
+      {:else}
+        Signed in, your recording is turned into text by a speech model running on this site’s own server.
+        The recording is not kept; only the result is saved.
+      {/if} In conversation practice, your lines, as you send them, and the lines before
       them are sent to the same AI provider to play the other person and to write your feedback (the same
       goes for your lines in the speaking part of a mock exam), so
       don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. When you press the speaker button beside a line, or have

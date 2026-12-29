@@ -1,0 +1,392 @@
+id: story-zold-lakas
+title: "Zöld lakás"
+titleEn: "A green flat"
+level: A2
+series: budapest
+position: 30
+version: 1
+status: reviewed
+minutes: 4
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Júliusban a család egy hétre elutazott."
+    en: "In July the family went away for a week."
+    tokens:
+      - { t: "Júliusban", g: "in July", lemma: "július", parts: ["Július", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hétre", g: "week (for a week)", lemma: "hét", parts: ["hét", "re"] }
+      - { t: "elutazott", g: "went away", lemma: "elutazik", parts: ["elutaz", "ott"], checked: "past tense of elutazik: el + utazott" }
+  - id: s2
+    hu: "David a kulcsot és Paprikát, a macskát Kati néninél hagyta."
+    en: "David left the key and Paprika, the cat, with Auntie Kati."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kulcsot", g: "key (object)", lemma: "kulcs", parts: ["kulcs", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Paprikát", g: "Paprika (object)", name: true, checked: "the cat's name" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskát", g: "cat (object)", lemma: "macska", parts: ["macská", "t"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néninél", g: "with Auntie", lemma: "néni", parts: ["néni", "nél"] }
+      - { t: "hagyta", g: "left", lemma: "hagy", parts: ["hagy", "t", "a"] }
+  - id: s3
+    hu: "– Van egy kis virág az ablakban – mondta. – Csak egy kis víz kell."
+    en: "\"There's a little plant in the window,\" he said. \"It only needs a little water.\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "virág", g: "plant (flower)", lemma: "virág" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "window + in", lemma: "ablak", parts: ["ablak", "ban"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+  - id: s4
+    hu: "– Persze! – mondta Kati néni. – Én nagyon szeretem a virágokat!"
+    en: "\"Of course!\" said Auntie Kati. \"I love plants!\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "szeretem", g: "I love", lemma: "szeret", parts: ["szeret", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virágokat", g: "plants (object)", lemma: "virág", parts: ["virág", "ok", "at"] }
+  - id: s5
+    hu: "A család egy kis házban lakott az erdőben. Sétáltak, olvastak és sokat aludtak."
+    en: "The family stayed in a little house in the forest. They went for walks, read and slept a lot."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "házban", g: "house + in", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "lakott", g: "stayed", lemma: "lakik", parts: ["lak", "ott"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdőben", g: "forest + in", lemma: "erdő", parts: ["erdő", "ben"] }
+      - { t: "Sétáltak", g: "went for walks", lemma: "sétál", parts: ["Sétál", "t", "ak"] }
+      - { t: "olvastak", g: "read", lemma: "olvas", parts: ["olvas", "t", "ak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sokat", g: "a lot", lemma: "sok", pos: adj, parts: ["sok", "at"] }
+      - { t: "aludtak", g: "slept", lemma: "alszik", parts: ["alud", "t", "ak"] }
+  - id: s6
+    hu: "– Szegény virág! – mondta Lili. – Egyedül van otthon."
+    en: "\"Poor plant!\" said Lili. \"It's at home on its own.\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "virág", g: "plant", lemma: "virág" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+  - id: s7
+    hu: "Vasárnap este végre otthon voltak. David kinyitotta az ajtót, és megállt."
+    en: "On Sunday evening they were home at last. David opened the door and stopped."
+    tokens:
+      - { t: "Vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "voltak", g: "were", lemma: "van", parts: ["vol", "t", "ak"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megállt", g: "stopped", lemma: "megáll", parts: ["megáll", "t"] }
+  - id: s8
+    hu: "– Emma... – mondta lassan. – Ez nem a mi lakásunk."
+    en: "\"Emma...\" he said slowly. \"This isn't our flat.\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mi", g: "our (we, stressed)", lemma: "mi", pos: pron }
+      - { t: "lakásunk", g: "our flat", lemma: "lakás", parts: ["lakás", "unk"] }
+  - id: s9
+    hu: "Zöld volt a konyha. Zöld volt a szoba is."
+    en: "The kitchen was green. The room was green too."
+    tokens:
+      - { t: "Zöld", g: "green", lemma: "zöld" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyha", g: "kitchen", lemma: "konyha" }
+      - { t: "Zöld", g: "green", lemma: "zöld" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szoba", g: "room", lemma: "szoba" }
+      - { t: "is", g: "too", lemma: "is" }
+  - id: s10
+    hu: "Az asztalon és a székeken is virágok voltak. A fürdőszobában egy nagy fa állt."
+    en: "There were plants on the table and on the chairs too. In the bathroom stood a big tree."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "székeken", g: "chairs + on", lemma: "szék", parts: ["szék", "ek", "en"] }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "virágok", g: "plants", lemma: "virág", parts: ["virág", "ok"] }
+      - { t: "voltak", g: "were", lemma: "van", parts: ["vol", "t", "ak"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fürdőszobában", g: "bathroom + in", lemma: "fürdőszoba", parts: ["fürdőszobá", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "állt", g: "stood", lemma: "áll", parts: ["áll", "t"] }
+  - id: s11
+    hu: "– Itt is van erdő! – mondta Lili boldogan."
+    en: "\"There's a forest here too!\" said Lili happily."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "erdő", g: "forest", lemma: "erdő" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s12
+    hu: "A kanapén egy nagy levél alatt két macska aludt. Paprika is otthon volt!"
+    en: "On the sofa two cats were asleep under a big leaf. Paprika was at home too!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kanapén", g: "sofa + on", lemma: "kanapé", parts: ["kanapé", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "levél", g: "leaf", lemma: "levél" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "aludt", g: "were asleep", lemma: "alszik", parts: ["alud", "t"] }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the cat's name" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s13
+    hu: "Akkor bejött Kati néni. – Mi ez? – kérdezte David."
+    en: "Then Auntie Kati came in. \"What's this?\" asked David."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "bejött", g: "came in", lemma: "bejön", parts: ["be", "jö", "tt"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s14
+    hu: "– Júliusban mindenki elutazott – mondta Kati néni. – Ádám is elutazott, és az első emelet is üres volt."
+    en: "\"In July everybody went away,\" said Auntie Kati. \"Ádám went away too, and the first floor was empty as well.\""
+    tokens:
+      - { t: "Júliusban", g: "in July", lemma: "július", parts: ["Július", "ban"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "elutazott", g: "went away", lemma: "elutazik", parts: ["elutaz", "ott"], checked: "past tense of elutazik: el + utazott" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "elutazott", g: "went away", lemma: "elutazik", parts: ["elutaz", "ott"], checked: "past tense of elutazik: el + utazott" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s15
+    hu: "– Öt lakás, öt kulcs, negyven virág! – mondta. – És én már nem vagyok fiatal."
+    en: "\"Five flats, five keys, forty plants!\" she said. \"And I'm not young any more.\""
+    tokens:
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "lakás", g: "flats", lemma: "lakás" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "kulcs", g: "keys", lemma: "kulcs" }
+      - { t: "negyven", g: "forty", lemma: "negyven" }
+      - { t: "virág", g: "plants", lemma: "virág" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "már", g: "any more (with not)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+  - id: s16
+    hu: "– Itt pedig egész nap süt a nap. Idehoztam a virágokat! – mondta Kati néni."
+    en: "\"And here the sun shines all day. I brought the plants here!\" said Auntie Kati."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "egész", g: "all", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "süt", g: "shines", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "Idehoztam", g: "I brought here", lemma: "idehoz", parts: ["Idehoz", "t", "am"], checked: "past tense of idehoz: ide + hoztam" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virágokat", g: "plants (object)", lemma: "virág", parts: ["virág", "ok", "at"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s17
+    hu: "David a virágokat nézte. – És hol van a mi kis virágunk?"
+    en: "David looked at the plants. \"And where's our little plant?\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virágokat", g: "plants (object)", lemma: "virág", parts: ["virág", "ok", "at"] }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mi", g: "our (we, stressed)", lemma: "mi", pos: pron }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "virágunk", g: "our plant", lemma: "virág", parts: ["virág", "unk"] }
+  - id: s18
+    hu: "Kati néni gondolkodott. Megnézte az asztalt, az ablakot és a fürdőszobát is."
+    en: "Auntie Kati thought for a moment. She looked at the table, the window and the bathroom too."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "gondolkodott", g: "thought about it", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "Megnézte", g: "looked at", lemma: "megnéz", parts: ["Megnéz", "t", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalt", g: "table (object)", lemma: "asztal", parts: ["asztal", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakot", g: "window (object)", lemma: "ablak", parts: ["ablak", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszobát", g: "bathroom (object)", lemma: "fürdőszoba", parts: ["fürdőszobá", "t"] }
+      - { t: "is", g: "too", lemma: "is" }
+  - id: s19
+    hu: "– Ó! – mondta. – A kis virág nálam van. Itt már nem volt hely!"
+    en: "\"Oh!\" she said. \"The little plant is at my place. There was no room left here!\""
+    tokens:
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "virág", g: "plant", lemma: "virág" }
+      - { t: "nálam", g: "at my place", lemma: "nála", parts: ["nál", "am"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "már", g: "already (with not: no more)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "hely", g: "room, space", lemma: "hely" }
+  - id: s20
+    hu: "Hétfőn a szomszédok elvitték a virágokat."
+    en: "On Monday the neighbours took the plants away."
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "elvitték", g: "took away", lemma: "elvisz", parts: ["elvi", "tt", "ék"], checked: "past tense of elvisz: el + vitték" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virágokat", g: "plants (object)", lemma: "virág", parts: ["virág", "ok", "at"] }
+  - id: s21
+    hu: "– Szép volt az erdő – mondta Lili szomorúan."
+    en: "\"The forest was beautiful,\" said Lili sadly."
+    tokens:
+      - { t: "Szép", g: "beautiful", lemma: "szép" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdő", g: "forest", lemma: "erdő" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+  - id: s22
+    hu: "Este valaki kopogott. Kati néni állt az ajtóban."
+    en: "In the evening somebody knocked. Auntie Kati was standing in the doorway."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "in the doorway", lemma: "ajtó", parts: ["ajtó", "ban"] }
+  - id: s23
+    hu: "Hozta a kis virágot, és hozott egy kis fát is."
+    en: "She had brought the little plant, and a little tree too."
+    tokens:
+      - { t: "Hozta", g: "brought", lemma: "hoz", parts: ["Hoz", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "virágot", g: "plant (object)", lemma: "virág", parts: ["virág", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "fát", g: "tree (object)", lemma: "fa", parts: ["fá", "t"] }
+      - { t: "is", g: "too", lemma: "is" }
+  - id: s24
+    hu: "– Ez az új erdő – mondta. – Csak egy kis víz kell!"
+    en: "\"This is the new forest,\" she said. \"It only needs a little water!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "erdő", g: "forest", lemma: "erdő" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt a család júliusban?"
+      options: [ "Az erdőben", "A tengernél", "Kati néninél" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány kulcs volt Kati néninél?"
+      options: [ "Egy", "Öt", "Negyven" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt sok virág a lakásban?"
+      options: [ "Mert David sok virágot vett.", "Mert Lili szereti az erdőt.", "Mert Kati néni odavitte a virágokat." ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt a család kis virága vasárnap este?"
+      options: [ "A fürdőszobában", "Kati néninél", "Ádámnál" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Csak egy kis víz kell.", en: "It only needs a little water." }
+  - { n: 2, hu: "Ez nem a mi lakásunk.", en: "This isn't our flat." }
+  - { n: 3, hu: "Itt már nem volt hely!", en: "There was no room left here!" }
+  - { n: 4, hu: "Mindenki elutazott.", en: "Everybody went away." }

@@ -4,7 +4,7 @@ titleEn: "The red mark"
 level: A2
 series: budapest
 position: 26
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "jel", "gomba", "térkép" ]
@@ -183,7 +183,7 @@ sentences:
     hu: "Egy idős férfi volt az. Piros kabát volt rajta."
     en: "It was an old man. He was wearing a red coat."
     tokens:
-      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "Egy", g: "an", lemma: "egy" }
       - { t: "idős", g: "old, elderly", lemma: "idős" }
       - { t: "férfi", g: "man", lemma: "férfi" }
       - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }

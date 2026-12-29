@@ -27,12 +27,13 @@
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ...(OFFLINE ? [['offline', 'Without a connection']] : []),
+    ...(data.placement ? [['placement', 'Placement test']] : []),
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
@@ -40,12 +41,13 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
+    ['changelog', 'Changelog'],
     ['credits', 'Credits']
   ]);
   const link = 'text-action underline';
@@ -57,6 +59,8 @@
   <section aria-labelledby={id} class="mt-10 border-t border-line pt-6">
     <h2 {id} class="scroll-mt-4 text-lg font-semibold text-text-strong">{contents.find(([key]) => key === id)![1]}</h2>
     <div class="mt-3 space-y-3 leading-relaxed">{@render text()}</div>
+    <!-- A section whose picture has not been taken yet shows its text alone. -->
+    {#if screens[`./screens/${picture}-390.png`]}
     <picture>
       <source media="(min-width: 768px)" srcset={screens[`./screens/${picture}-1280.png`]} width="1280" height="800" />
       <img
@@ -68,6 +72,7 @@
         class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full"
       />
     </picture>
+    {/if}
   </section>
 {/snippet}
 
@@ -106,7 +111,9 @@
       missing, the exercise says so.
     </p>
     <p>
-      Speaking exercises ask you to say a phrase into your microphone. They need an account. If something in a
+      Speaking exercises ask you to say a phrase into your microphone. They need an account.
+      {#if data.recordingNotice}{data.recordingNotice}{/if}
+      If something in a
       lesson looks wrong, sign in and use “Suggest a correction or improvement” at the end of it.
     </p>
   {/snippet}
@@ -165,6 +172,9 @@
       <p>
         Where a cell has more than one form, a line below the table says that the more usual one comes first. A form
         with an asterisk belongs to a less common word that is spelled the same.
+        Some pairs are ordered by how often each form appears in film subtitles. Native speakers can check
+        these under “Usual forms only” in the review queue. They can confirm the order, reverse it or say
+        both forms are equally usual. Corrections appear after a maintainer updates the dictionary.
       </p>
       <p>
         Every form comes from the dictionary. A dash means that it has none, not that the word cannot have one. A
@@ -236,6 +246,23 @@
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
   {/if}
 
+  {#snippet placement()}
+    <p>
+      Already know some Hungarian? The <a href="/placement" class={link}>placement test</a> suggests the level to start
+      at. It asks three questions of a level at a time and takes less than ten minutes. Your first answer counts,
+      an answer with its accents wrong counts as right, and “I don’t know” is better than a guess. “Stop the test”
+      leaves it at any point.
+    </p>
+    <p>
+      The result says which level to start at, and marks no lesson as done. If it is too hard, choose the level
+      below on the same screen. Signed in, it is saved to your account and Today starts there. It offers an earlier
+      lesson only while you are in one you opened yourself. Without an account it is kept in this browser only.
+    </p>
+  {/snippet}
+  {#if data.placement}
+    {@render section('placement', 'placement', 'The result of the placement test: the level to start at, with a button to its first lesson.', placement)}
+  {/if}
+
   {#snippet today()}
     <p>
       Signed in, <a href="/" class={link}>Today</a> plans a session for you: the reviews that are due, the next part
@@ -244,10 +271,8 @@
     </p>
     <p>
       The times are estimates. To do only one thing, use the buttons below the plan. In a new account, it starts
-      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="/placement" class={link}>placement test</a>
-      while signed in, and Today starts at your level. It offers an earlier lesson only while you are in one you
-      opened yourself. If the suggested level is too hard, choose the level below on the result screen, and
-      Today starts there.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
+      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="#placement" class={link}>placement test</a>
+      while signed in, and Today starts at your level.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
     </p>
   {/snippet}
   {@render section('today', 'today', 'Today with a session of two steps, reviews and a lesson, a Start button and three lengths to choose from.', today)}
@@ -303,7 +328,18 @@
       <li><strong>Knew it</strong>: the usual choice.</li>
       <li><strong>Easy</strong>: you knew it at once. It stays away longer.</li>
     </ul>
-    <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
+    <p>
+      Some cards are checked for you: a sentence with a word left out, where you type the word, and cards by ear,
+      where you choose the meaning or type what you hear.
+    </p>
+    <p>
+      You are asked at most 30 cards a day, a number you can change on your <a href="/account" class={link}>account page</a>.
+      When that many are done, Today says “Today’s reviews are done” and how many are waiting for another day.
+    </p>
+    <p>
+      A word you keep getting wrong is set aside and listed on the review page under “Words that keep slipping”,
+      with a button to try it again.
+    </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
 
@@ -333,6 +369,11 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet storyNotes()}
+      <p>Some stories have notes below the last sentence. They explain in English when or why someone uses a Hungarian word or phrase. You can read them in either reading mode.</p>
+    {/snippet}
+    {@render section('story-notes', 'story-notes', 'A Hungarian word and its English explanation below the story.', storyNotes)}
 
     {#snippet dialogues()}
       <p>
@@ -457,7 +498,8 @@
     {#snippet byEar()}
       <p>
         <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
-        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30.
+        You can also write just the two numbers in words, like <span lang="hu">nyolc ötvenöt</span> (8:55). For a date, pick one of
         the four. Other questions go the other way: you see the digits and write the Hungarian words.
       </p>
     {/snippet}
@@ -506,11 +548,54 @@
       A text also gets a spelling check when the spelling service is running. When AI feedback is on, mistakes are marked in your text: tap one to see
       the correction and the reason. Exam-style tasks also get an estimate on the five criteria the ECL exam
       marks. It is not an official mark, and the AI can be wrong. When AI feedback is off, you get a checklist and
-      a model answer instead, as in the picture.
+      a model answer instead.
     </p>
   {/snippet}
   {#if !isSwitchedOff('/write')}
-    {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+    {@render section('write', 'write', 'A marked text: a mistake picked out, with its correction and the reason.', write)}
+  {/if}
+
+  {#snippet examGuide()}
+    <p>
+      The <a href="/exams/about/which-exam" class={link}>exam pages</a> explain, in English, which exam each situation
+      leads to, and the cultural knowledge exam, ECL, Origó and the citizenship exam. Each links the official pages and
+      says when it was last checked. They are a study aid, not legal advice. You do not need an account to read them.
+    </p>
+  {/snippet}
+  {#snippet culturalKnowledge()}
+    <p>
+      <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
+      Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
+      in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
+      account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      plan is for this exam, the Today page leads you to the next topic.
+    </p>
+  {/snippet}
+  {#snippet examPlan()}
+    <p>
+      Signed in, open the <a href="/exams/plan" class={link}>study plan</a>, choose an exam, the course level you want to
+      reach and your exam date, and save. The lessons, stories, grammar pages and mock exams that are left are spread
+      over the weeks until then, with the last two weeks kept for mocks while any is left (the date can be at most 1,095
+      days ahead), and the page says about how many minutes a day
+      that takes. After a placement test, only the lessons from your starting level on are counted. You can change or remove
+      the plan at any time.
+    </p>
+  {/snippet}
+  {#snippet examPace()}
+    <p>
+      While you have a plan, the Today page shows one line under the greeting, for example “On pace for 12 June”. It is
+      worked out once a week. If a placement test changes your starting level, the comparison starts again from that day.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
+    {@render section('cultural-knowledge', 'cultural-topic', 'A topic of the cultural knowledge exam: its stories and its word list.', culturalKnowledge)}
+    {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
+    <div class="mt-3 leading-relaxed">{@render examPace()}</div>
+    <picture>
+      <source media="(min-width: 768px)" srcset={screens['./screens/pace-line-1280.png']} width="1280" height="800" />
+      <img src={screens['./screens/pace-line-390.png']} alt="The Today page with a line under the greeting saying how the study plan is going." width="390" height="844" loading="lazy" class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full" />
+    </picture>
   {/if}
 
   {#snippet exams()}
@@ -548,12 +633,13 @@
 
   {#snippet tutor()}
     <p>
-      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. When it is
-      switched off, its page says so, as in the picture. Everything else works without it. It is told your
-      level, from your placement result and the lessons you have finished, and the skills you find hardest.
+      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. It is told your
+      level, from your placement result and the lessons you have finished, and the skills you find hardest. It
+      can be wrong. When it is switched off, or the site’s budget for the month is used up, its page says so.
+      Everything else works without it.
     </p>
   {/snippet}
-  {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}
+  {@render section('tutor', 'tutor', 'The tutor’s answer to a question about Hungarian.', tutor)}
 
   {#snippet explain()}
     <p>
@@ -618,6 +704,14 @@
     </p>
   {/snippet}
   {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}
+
+  {#snippet changelog()}
+    <p>
+      Open the <a href="/changelog" class={link}>Changelog</a> at the bottom of any page to see what’s new.
+      For a week after a release, “What’s new” on Today takes you straight to the latest entry.
+    </p>
+  {/snippet}
+  {@render section('changelog', 'changelog', 'The changelog with dated updates, newest first.', changelog)}
 
   {#snippet credits()}
     <p>

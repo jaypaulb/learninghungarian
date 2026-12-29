@@ -26,6 +26,8 @@ export const STATE_CHANGING = [
   '/session',
   '/?/minutes',
   '/account?/delete',
+  '/account?/reviewCap',
+  '/review?/retry',
   '/account?/goal',
   '/account?/confirm',
   '/account?/recoveryCodes',
@@ -52,6 +54,7 @@ export const STATE_CHANGING = [
   '/exams/[examId]/results/[attemptId]/mark',
   '/read/[storyId]/progress',
   '/read/[storyId]/review',
+  '/exams/cultural-knowledge/[topic]/review',
   '/api/read/analyze',
   '/admin/resets?/reset',
   '/admin/resets?/dismiss',
@@ -60,5 +63,7 @@ export const STATE_CHANGING = [
   '/admin/reviewers?/remove',
   '/admin/reviews?/again',
   '/admin/reviews?/settle',
-  '/review-queue?/undo'
+  '/review-queue?/undo',
+  '/exams/plan?/save',
+  '/exams/plan?/remove'
 ];

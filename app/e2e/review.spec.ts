@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
@@ -9,13 +10,13 @@ test.beforeEach(async ({ context }, info) => {
 });
 
 const exported = async (page: Page) => (await page.request.get('/account/export')).json();
-/** A wrong answer makes the word due at once. */
+/** A wrong answer makes the card due at once. */
 const fail = async (page: Page, exerciseId: string) =>
   expect((await page.request.post('/api/attempts', { data: { exerciseId, result: 'wrong' } })).ok()).toBeTruthy();
 
 for (const [button, rating] of [["Didn't know", 1], ['Hard', 2], ['Knew it', 3], ['Easy', 4]] as const) {
   test(`"${button}" on the review page is rating ${rating}`, async ({ page }) => {
-    await fail(page, 'a1-smoke-test-ex1');
+    await fail(page, FLIP_EXERCISE);
     await page.goto('/review');
     await page.getByRole('button', { name: 'flip review card' }).click();
     const graded = page.waitForResponse((r) => r.url().endsWith('/api/review') && r.ok());
@@ -39,27 +40,29 @@ test('a flashcard in a lesson offers the four grades too', async ({ page }) => {
   expect(attemptLog).toEqual([expect.objectContaining({ result: 'correct', eventId: reviewLog[0].eventId })]);
 });
 
-test('an audio card asks by ear and shows the word after the flip', { tag: '@a11y' }, async ({ page }) => {
+test('an audio card asks to type what was heard, and writes modality audio', { tag: '@a11y' }, async ({ page }) => {
   await fail(page, 'a1-alphabet-ex10'); // a speaking exercise, for nyolc
   await page.goto('/review');
-  const card = page.getByRole('button', { name: 'flip review card' });
+  const card = page.getByTestId('review-dictation');
   await expect(card).toContainText('Listen');
   await expect(card).not.toContainText('nyolc');
   await expect(page.getByRole('button', { name: 'Hear the word' })).toBeVisible();
-  await shots(page, 'P01', 'review-audio');
-  await card.click();
-  await expect(card).toContainText('nyolc');
-  await expectNoA11yViolations(page);
+  await shots(page, 'P09', 'review-audio');
 
   const graded = page.waitForResponse((r) => r.url().endsWith('/api/review') && r.ok());
-  await page.getByRole('button', { name: 'Knew it' }).click();
+  await page.getByLabel('What you heard').fill('nyolc');
+  await page.getByRole('button', { name: 'Check' }).click();
   await graded;
+  await expect(card).toContainText('nyolc');
+  await expectNoA11yViolations(page);
   const { srs } = await exported(page);
   expect(srs).toEqual([expect.objectContaining({ modality: 'audio', reps: 1, lapses: 1 })]);
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByTestId('review-done')).toBeVisible();
 });
 
 test('/review is accessible with the four grades showing', { tag: '@a11y' }, async ({ page }) => {
-  await fail(page, 'a1-smoke-test-ex1');
+  await fail(page, FLIP_EXERCISE);
   await page.goto('/review');
   await page.getByRole('button', { name: 'flip review card' }).click();
   await expect(page.getByRole('button', { name: 'Easy' })).toBeVisible();

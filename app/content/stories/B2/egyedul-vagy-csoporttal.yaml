@@ -1,0 +1,748 @@
+id: "story-egyedul-vagy-csoporttal"
+title: "Egyedül vagy csoporttal?"
+titleEn: "Alone or with a group?"
+level: B2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 6
+newWords: []
+newGrammar: []
+sources: ["Original article written for Magyarul; the people in it are invented"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Fodor Anna és Szűcs Gábor ugyanazon a héten járt ugyanabban az olasz városban."
+    en: "Anna Fodor and Gábor Szűcs were in the same Italian town in the same week."
+    tokens:
+      - { t: "Fodor", g: "Fodor", name: true }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Szűcs", g: "Szűcs", name: true }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "ugyanazon", g: "the same", lemma: "ugyanaz", parts: ["ugyanaz", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "héten", g: "in the week", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "járt", g: "was", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "ugyanabban", g: "in the same", lemma: "ugyanaz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "olasz", g: "Italian", lemma: "olasz" }
+      - { t: "városban", g: "in the city", lemma: "város", parts: ["város", "ban"] }
+  - id: s2
+    hu: "Ugyanazt a templomot nézték meg, és ugyanazon a téren ittak kávét, mégis két egészen különböző utazásról mesélnek."
+    en: "They looked at the same church and drank coffee on the same square, and yet they tell of two quite different journeys."
+    tokens:
+      - { t: "Ugyanazt", g: "the same", lemma: "ugyanaz", parts: ["Ugyanaz", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "templomot", g: "church (object)", lemma: "templom", parts: ["templom", "ot"] }
+      - { t: "nézték", g: "they looked at", lemma: "néz", parts: ["néz", "t", "ék"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ugyanazon", g: "on the same", lemma: "ugyanaz", parts: ["ugyanaz", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "téren", g: "on the square", lemma: "tér", parts: ["tér", "en"] }
+      - { t: "ittak", g: "they drank", lemma: "iszik" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "mégis", g: "still", lemma: "mégis" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "egészen", g: "completely", lemma: "egészen" }
+      - { t: "különböző", g: "different", lemma: "különböző" }
+      - { t: "utazásról", g: "about ... journeys", lemma: "utazás", parts: ["utazás", "ról"] }
+      - { t: "mesélnek", g: "they tell", lemma: "mesél", parts: ["mesél", "nek"] }
+  - id: s3
+    hu: "Anna egyedül utazott, egyetlen táskával és terv nélkül."
+    en: "Anna travelled alone, with a single bag and without a plan."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "utazott", g: "travelled", lemma: "utazik", parts: ["utaz", "ott"] }
+      - { t: "egyetlen", g: "a single", lemma: "egyetlen" }
+      - { t: "táskával", g: "with a bag", lemma: "táska", parts: ["táská", "val"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "terv", g: "plan", lemma: "terv" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+  - id: s4
+    hu: "Gábor harminc emberrel ment, és mindig pontosan tudta, mikor és hol lesz az ebéd."
+    en: "Gábor went with thirty people, and he always knew exactly when and where lunch would be."
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+      - { t: "emberrel", g: "with people", lemma: "ember", parts: ["ember", "rel"] }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "pontosan", g: "exactly", lemma: "pontosan" }
+      - { t: "tudta", g: "he knew", lemma: "tud", pos: "verb", parts: ["tud", "t", "a"] }
+      - { t: "mikor", g: "when", lemma: "mikor" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ebéd", g: "lunch", lemma: "ebéd" }
+  - id: s5
+    hu: "„Ha egyedül vagyok, senkitől sem kell megkérdeznem, hogy éhes-e” – kezdi Anna."
+    en: "\"If I'm alone, I don't have to ask anybody whether they're hungry,\" begins Anna."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "senkitől", g: "from nobody", lemma: "senki", parts: ["senki", "től"] }
+      - { t: "sem", g: "not", lemma: "sem" }
+      - { t: "kell", g: "I have to", lemma: "kell" }
+      - { t: "megkérdeznem", g: "to ask", lemma: "megkérdez", parts: ["megkérdez", "nem"] }
+      - { t: "hogy", g: "(introduces a question)", lemma: "hogy", pos: "conj" }
+      - { t: "éhes-e", g: "hungry or not", lemma: "éhes", pos: "adj", checked: "éhes with the question ending -e" }
+      - { t: "kezdi", g: "begins", lemma: "kezd", parts: ["kezd", "i"] }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s6
+    hu: "„Akkor kelek fel, amikor akarok, és ott maradok, ahol jól érzem magam.”"
+    en: "\"I get up when I want, and I stay where I feel good.\""
+    tokens:
+      - { t: "Akkor", g: "at that time", lemma: "akkor" }
+      - { t: "kelek", g: "I get", lemma: "kel", parts: ["kel", "ek"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "akarok", g: "I want", lemma: "akar", parts: ["akar", "ok"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "maradok", g: "I stay", lemma: "marad", parts: ["marad", "ok"] }
+      - { t: "ahol", g: "where", lemma: "ahol" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "érzem", g: "I feel", lemma: "érez" }
+      - { t: "magam", g: "myself (object)", lemma: "maga" }
+  - id: s7
+    hu: "„Ha valahol szép a fény, két órát is ott ülök, és senki sem nézi közben az óráját.”"
+    en: "\"If the light is beautiful somewhere, I sit there for as long as two hours, and nobody looks at their watch meanwhile.\""
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "valahol", g: "somewhere", lemma: "valahol" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fény", g: "light", lemma: "fény" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "órát", g: "for ... hours", lemma: "óra", parts: ["órá", "t"] }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ülök", g: "I sit", lemma: "ül", parts: ["ül", "ök"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not", lemma: "sem" }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "közben", g: "meanwhile", lemma: "közben" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "óráját", g: "his or her watch (object)", lemma: "óra", parts: ["órá", "já", "t"] }
+  - id: s8
+    hu: "A harmadik napon például egész délután a parton ült, és egy öreg halászt nézett, aki a hajóját festette."
+    en: "On the third day, for example, she sat on the shore all afternoon, watching an old fisherman who was painting his boat."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "napon", g: "on the day", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "például", g: "for example", lemma: "például" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "délután", g: "afternoon", lemma: "délután" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parton", g: "on the shore", lemma: "part", parts: ["part", "on"] }
+      - { t: "ült", g: "sat", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "halászt", g: "fisherman (object)", lemma: "halász", parts: ["halász", "t"] }
+      - { t: "nézett", g: "was watching", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hajóját", g: "his boat (object)", lemma: "hajó", parts: ["hajó", "já", "t"] }
+      - { t: "festette", g: "was painting", lemma: "fest" }
+  - id: s9
+    hu: "„Végül odahívott magához, és nekem is adott festéket” – meséli."
+    en: "\"In the end he called me over and gave me some paint, too,\" she says."
+    tokens:
+      - { t: "Végül", g: "finally", lemma: "végül" }
+      - { t: "odahívott", g: "he called me over", lemma: "odahív", checked: "oda (there) and hív (to call): to call over" }
+      - { t: "magához", g: "to himself", lemma: "maga", parts: ["magá", "hoz"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nekem", g: "to me", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "adott", g: "gave", lemma: "ad", pos: "verb", tags: ["3sg", "indefinite", "past"] }
+      - { t: "festéket", g: "paint (object)", lemma: "festék", parts: ["festék", "et"] }
+      - { t: "meséli", g: "she tells", lemma: "mesél", parts: ["mesél", "i"] }
+  - id: s10
+    hu: "„Este már a családjánál vacsoráztam, pedig tíz olasz szót sem tudok.”"
+    en: "\"In the evening I was already having dinner with his family, though I don't even know ten words of Italian.\""
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "családjánál", g: "at his family's", lemma: "család", parts: ["család", "já", "nál"] }
+      - { t: "vacsoráztam", g: "I was having dinner", lemma: "vacsorázik", parts: ["vacsoráz", "t", "am"] }
+      - { t: "pedig", g: "though", lemma: "pedig" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "olasz", g: "Italian", lemma: "olasz" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "tudok", g: "I know", lemma: "tud", parts: ["tud", "ok"] }
+  - id: s11
+    hu: "Szerinte ez egy csoporttal sohasem történt volna meg."
+    en: "In her view this would never have happened with a group."
+    tokens:
+      - { t: "Szerinte", g: "in her opinion", lemma: "szerinte" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csoporttal", g: "with a group", lemma: "csoport", parts: ["csoport", "tal"] }
+      - { t: "sohasem", g: "never", lemma: "sohasem" }
+      - { t: "történt", g: "would have happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "volna", g: "(past conditional)", lemma: "volna" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+  - id: s12
+    hu: "„Harminc embert senki sem hív meg vacsorára” – mondja."
+    en: "\"Nobody invites thirty people to dinner,\" she says."
+    tokens:
+      - { t: "Harminc", g: "thirty", lemma: "harminc" }
+      - { t: "embert", g: "person (object)", lemma: "ember", parts: ["ember", "t"] }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not", lemma: "sem" }
+      - { t: "hív", g: "invites", lemma: "hív", pos: "verb" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "vacsorára", g: "to dinner", lemma: "vacsora", parts: ["vacsorá", "ra"] }
+      - { t: "mondja", g: "she says", lemma: "mond" }
+  - id: s13
+    hu: "Gábor nevet, amikor ezt meghallja."
+    en: "Gábor laughs when he hears this."
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "meghallja", g: "he hears", lemma: "meghall", checked: "meg and hall (to hear): to hear, to catch" }
+  - id: s14
+    hu: "„A feleségem születésnapját is abban a városban ünnepeltük” – mondja."
+    en: "\"We celebrated my wife's birthday in that town, too,\" he says."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "feleségem", g: "my wife", lemma: "feleség", parts: ["feleség", "em"] }
+      - { t: "születésnapját", g: "her birthday (object)", lemma: "születésnap", parts: ["születésnap", "já", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "abban", g: "in that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "városban", g: "in ... town", lemma: "város", parts: ["város", "ban"] }
+      - { t: "ünnepeltük", g: "we celebrated", lemma: "ünnepel", parts: ["ünnepel", "t", "ük"] }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+  - id: s15
+    hu: "„Az étteremben harmincan énekeltünk neki, és a végén az egész tér velünk énekelt.”"
+    en: "\"Thirty of us sang to her in the restaurant, and in the end the whole square was singing with us.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "étteremben", g: "in the restaurant", lemma: "étterem", parts: ["étterem", "ben"] }
+      - { t: "harmincan", g: "thirty of us", lemma: "harminc", checked: "harminc (thirty) with -an: thirty people together" }
+      - { t: "énekeltünk", g: "we sang", lemma: "énekel", parts: ["énekel", "t", "ünk"] }
+      - { t: "neki", g: "to her", lemma: "ő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "végén", g: "at the end", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "tér", g: "square", lemma: "tér" }
+      - { t: "velünk", g: "with us", lemma: "vele" }
+      - { t: "énekelt", g: "sang", lemma: "énekel", parts: ["énekel", "t"] }
+  - id: s16
+    hu: "„Ketten ezt biztosan nem mertük volna elkezdeni.”"
+    en: "\"The two of us would certainly not have dared to start that.\""
+    tokens:
+      - { t: "Ketten", g: "the two of us", lemma: "ketten" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mertük", g: "we dared", lemma: "mer", parts: ["mer", "t", "ük"] }
+      - { t: "volna", g: "(past conditional)", lemma: "volna" }
+      - { t: "elkezdeni", g: "to begin", lemma: "elkezd", parts: ["elkezd", "eni"] }
+  - id: s17
+    hu: "Hazafelé a buszon még a sofőr is ugyanazt a dalt énekelte."
+    en: "On the way home even the bus driver was singing the same song."
+    tokens:
+      - { t: "Hazafelé", g: "on the way home", lemma: "hazafelé" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "buszon", g: "on the bus", lemma: "busz", parts: ["busz", "on"] }
+      - { t: "még", g: "even", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sofőr", g: "driver", lemma: "sofőr" }
+      - { t: "is", g: "(with még: even)", lemma: "is" }
+      - { t: "ugyanazt", g: "the same", lemma: "ugyanaz", parts: ["ugyanaz", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+      - { t: "énekelte", g: "was singing", lemma: "énekel", parts: ["énekel", "t", "e"] }
+  - id: s18
+    hu: "Gábor hetvenéves, és fiatalon ő is sokat utazott egyedül."
+    en: "Gábor is seventy, and when he was young, he travelled alone a lot, too."
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "hetvenéves", g: "seventy years old", lemma: "hetvenéves", checked: "hetven (seventy) and éves (years old), one word" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "fiatalon", g: "when young", lemma: "fiatal", parts: ["fiatal", "on"] }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "utazott", g: "travelled", lemma: "utazik", parts: ["utaz", "ott"] }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+  - id: s19
+    hu: "Aludt már sátorban, vonaton, sőt egyszer egy pékségben is."
+    en: "He has slept in a tent, on a train, and once even in a bakery."
+    tokens:
+      - { t: "Aludt", g: "he slept", lemma: "alszik", pos: "verb", tags: ["3sg", "indefinite", "past"] }
+      - { t: "már", g: "before", lemma: "már" }
+      - { t: "sátorban", g: "in a tent", lemma: "sátor", parts: ["sátor", "ban"] }
+      - { t: "vonaton", g: "on a train", lemma: "vonat", parts: ["vonat", "on"] }
+      - { t: "sőt", g: "what is more", lemma: "sőt" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "pékségben", g: "in a bakery", lemma: "pékség", parts: ["pékség", "ben"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s20
+    hu: "Ma már azonban nem akar térképet nézni, jegyet venni és szállást keresni."
+    en: "Now, however, he does not want to look at maps, buy tickets and look for places to stay."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "már", g: "any longer", lemma: "már" }
+      - { t: "azonban", g: "however", lemma: "azonban" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "akar", g: "he wants", lemma: "akar" }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+      - { t: "nézni", g: "to look at", lemma: "néz", parts: ["néz", "ni"] }
+      - { t: "jegyet", g: "ticket (object)", lemma: "jegy", parts: ["jegy", "et"] }
+      - { t: "venni", g: "to buy", lemma: "vesz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "szállást", g: "accommodation (object)", lemma: "szállás", parts: ["szállás", "t"] }
+      - { t: "keresni", g: "to look for", lemma: "keres", parts: ["keres", "ni"] }
+  - id: s21
+    hu: "„Ezt valaki más megcsinálja helyettem, én pedig a várost nézem, nem a telefonomat.”"
+    en: "\"Somebody else does that for me, and I look at the town, not at my phone.\""
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "más", g: "else", lemma: "más" }
+      - { t: "megcsinálja", g: "does", lemma: "megcsinál" }
+      - { t: "helyettem", g: "instead of me", lemma: "helyette" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "várost", g: "city (object)", lemma: "város", parts: ["város", "t"] }
+      - { t: "nézem", g: "I look at", lemma: "néz", parts: ["néz", "em"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonomat", g: "my telephone (object)", lemma: "telefon", parts: ["telefon", "om", "at"] }
+  - id: s22
+    hu: "„Ráadásul mindig van, aki tud valami érdekeset.”"
+    en: "\"Besides, there is always somebody who knows something interesting.\""
+    tokens:
+      - { t: "Ráadásul", g: "what is more", lemma: "ráadásul", pos: "adv" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "tud", g: "knows", lemma: "tud" }
+      - { t: "valami", g: "something (object)", lemma: "valami" }
+      - { t: "érdekeset", g: "interesting (object)", lemma: "érdekes", parts: ["érdekes", "et"] }
+  - id: s23
+    hu: "„Az idén egy nyugdíjas építész mesélt nekünk a régi házakról, és utána egészen másképp láttam a várost.”"
+    en: "\"This year a retired architect told us about the old houses, and afterwards I saw the town quite differently.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "idén", g: "this year", lemma: "idén" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nyugdíjas", g: "retired", lemma: "nyugdíjas" }
+      - { t: "építész", g: "architect", lemma: "építész" }
+      - { t: "mesélt", g: "told", lemma: "mesél", parts: ["mesél", "t"] }
+      - { t: "nekünk", g: "to us", lemma: "neki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "házakról", g: "about houses", lemma: "ház", parts: ["ház", "ak", "ról"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "utána", g: "after that", lemma: "utána" }
+      - { t: "egészen", g: "completely", lemma: "egészen" }
+      - { t: "másképp", g: "differently", lemma: "másképp" }
+      - { t: "láttam", g: "I saw", lemma: "lát", parts: ["lát", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "várost", g: "city (object)", lemma: "város", parts: ["város", "t"] }
+  - id: s24
+    hu: "Eleinte persze neki is nehéz volt a sok ember között."
+    en: "At first, of course, it was hard for him, too, among so many people."
+    tokens:
+      - { t: "Eleinte", g: "at first", lemma: "eleinte" }
+      - { t: "persze", g: "of course", lemma: "persze" }
+      - { t: "neki", g: "for him", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nehéz", g: "difficult", lemma: "nehéz" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "között", g: "among", lemma: "között" }
+  - id: s25
+    hu: "Volt köztük egy férfi, aki mindig elkésett, és egy asszony, aki minden templomban ugyanazt a viccet mondta el."
+    en: "Among them there was a man who was always late, and a woman who told the same joke in every church."
+    tokens:
+      - { t: "Volt", g: "there was", lemma: "van" }
+      - { t: "köztük", g: "among them", lemma: "közte" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "elkésett", g: "was late", lemma: "elkésik", parts: ["elkés", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "templomban", g: "in church", lemma: "templom", parts: ["templom", "ban"] }
+      - { t: "ugyanazt", g: "the same", lemma: "ugyanaz", parts: ["ugyanaz", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "viccet", g: "joke (object)", lemma: "vicc", parts: ["vicc", "et"] }
+      - { t: "mondta", g: "told", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+  - id: s26
+    hu: "„A hét végén már hiányzott volna, ha nem mondja el” – vallja be Gábor."
+    en: "\"By the end of the week I would have missed it if she hadn't told it,\" confesses Gábor."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "végén", g: "at its end", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "hiányzott", g: "I missed it", lemma: "hiányzik", parts: ["hiányz", "ott"] }
+      - { t: "volna", g: "(past conditional)", lemma: "volna" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondja", g: "she tells", lemma: "mond" }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "vallja", g: "admits", lemma: "vall" }
+      - { t: "be", g: "(completes the verb)", lemma: "be" }
+      - { t: "Gábor", g: "Gábor", name: true }
+  - id: s27
+    hu: "„Azóta minden hónapban találkozunk, és még mindig ugyanazon nevetünk.”"
+    en: "\"Since then we've been meeting every month, and we still laugh at the same thing.\""
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "hónapban", g: "in ... month", lemma: "hónap", parts: ["hónap", "ban"] }
+      - { t: "találkozunk", g: "we meet", lemma: "találkozik", parts: ["találkoz", "unk"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "ugyanazon", g: "at the same thing", lemma: "ugyanazon" }
+      - { t: "nevetünk", g: "we laugh", lemma: "nevet", parts: ["nevet", "ünk"] }
+  - id: s28
+    hu: "Ha az ember egyedül utazik, a szabadságnak is megvan az ára."
+    en: "When you travel alone, freedom has its price, too."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "utazik", g: "travels", lemma: "utazik", parts: ["utaz", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szabadságnak", g: "freedom (possessor)", lemma: "szabadság", parts: ["szabadság", "nak"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megvan", g: "there is", lemma: "megvan" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ára", g: "its price", lemma: "ár", parts: ["ár", "a"] }
+  - id: s29
+    hu: "Anna az ötödik napon lázas lett, és két napig feküdt egy szűk szállodai szobában."
+    en: "On the fifth day Anna came down with a fever, and she lay in a cramped hotel room for two days."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ötödik", g: "fifth", lemma: "ötödik" }
+      - { t: "napon", g: "on the day", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "lázas", g: "feverish", lemma: "lázas", checked: "láz (fever) with -as: feverish" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }
+      - { t: "feküdt", g: "was lying", lemma: "fekszik" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szűk", g: "cramped", lemma: "szűk" }
+      - { t: "szállodai", g: "hotel", lemma: "szállodai" }
+      - { t: "szobában", g: "in a room", lemma: "szoba", parts: ["szobá", "ban"] }
+  - id: s30
+    hu: "„Akkor bármit megadtam volna egy hangos csoportért” – ismeri el."
+    en: "\"Then I would have given anything for a noisy group,\" she admits."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "bármit", g: "anything (object)", lemma: "bármi", parts: ["bármi", "t"] }
+      - { t: "megadtam", g: "I would have given", lemma: "megad", parts: ["megad", "t", "am"] }
+      - { t: "volna", g: "(past conditional)", lemma: "volna" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hangos", g: "noisy", lemma: "hangos" }
+      - { t: "csoportért", g: "for a group", lemma: "csoport", parts: ["csoport", "ért"] }
+      - { t: "ismeri", g: "admits", lemma: "ismer", parts: ["ismer", "i"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+  - id: s31
+    hu: "„Senki sem kérdezte meg, hogy vagyok, csak a portás, ő viszont óránként.”"
+    en: "\"Nobody asked how I was, only the receptionist, but they asked every hour.\""
+    tokens:
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not", lemma: "sem" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "hogy", g: "how", lemma: "hogy", pos: "adv" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "portás", g: "receptionist", lemma: "portás" }
+      - { t: "ő", g: "he or she", lemma: "ő" }
+      - { t: "viszont", g: "on the other hand", lemma: "viszont" }
+      - { t: "óránként", g: "every hour", lemma: "óránként" }
+  - id: s32
+    hu: "A szép pillanatokkal is így van ez."
+    en: "It is the same with the beautiful moments, too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "pillanatokkal", g: "with moments", lemma: "pillanat", parts: ["pillanat", "ok", "kal"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "így", g: "this way", lemma: "így" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "ez", g: "this", lemma: "ez" }
+  - id: s33
+    hu: "Ha nincs kivel megosztani őket, egy kicsit kevesebbet érnek."
+    en: "If there is nobody to share them with, they are worth a little less."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "kivel", g: "with whom", lemma: "ki", parts: ["ki", "vel"] }
+      - { t: "megosztani", g: "to share", lemma: "megoszt", parts: ["megoszt", "ani"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "kevesebbet", g: "less (object)", lemma: "kevesebb" }
+      - { t: "érnek", g: "they are worth", lemma: "ér", parts: ["ér", "nek"] }
+  - id: s34
+    hu: "Egyik este olyan piros volt a tenger, hogy Anna megfordult: meg akarta mutatni valakinek."
+    en: "One evening the sea was so red that Anna turned round: she wanted to show it to somebody."
+    tokens:
+      - { t: "Egyik", g: "one", lemma: "egyik" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tenger", g: "sea", lemma: "tenger" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "megfordult", g: "turned round", lemma: "megfordul", parts: ["megfordul", "t"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "akarta", g: "she wanted", lemma: "akar", parts: ["akar", "t", "a"] }
+      - { t: "mutatni", g: "to show", lemma: "mutat", parts: ["mutat", "ni"] }
+      - { t: "valakinek", g: "to somebody", lemma: "valaki", parts: ["valaki", "nek"] }
+  - id: s35
+    hu: "„Nem volt ott senki, ezért leírtam egy füzetbe” – mondja. „Ma az a füzet a legkedvesebb emlékem.”"
+    en: "\"Nobody was there, so I wrote it down in a notebook,\" she says. \"Today that notebook is my dearest souvenir.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "ezért", g: "therefore", lemma: "ezért" }
+      - { t: "leírtam", g: "I wrote it down", lemma: "leír", parts: ["leír", "t", "am"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "füzetbe", g: "into a notebook", lemma: "füzet", parts: ["füzet", "be"] }
+      - { t: "mondja", g: "she says", lemma: "mond" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzet", g: "notebook", lemma: "füzet" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legkedvesebb", g: "dearest", lemma: "kedves", parts: ["leg", "kedves", "ebb"] }
+      - { t: "emlékem", g: "my keepsake", lemma: "emlék", parts: ["emlék", "em"] }
+  - id: s36
+    hu: "Egy utazási iroda vezetője szerint a legtöbben rosszul teszik fel a kérdést."
+    en: "According to the head of a travel agency, most people ask the question the wrong way."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "utazási", g: "travel", lemma: "utazási" }
+      - { t: "iroda", g: "agency", lemma: "iroda" }
+      - { t: "vezetője", g: "its manager", lemma: "vezető", parts: ["vezető", "je"] }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legtöbben", g: "most people", lemma: "legtöbb" }
+      - { t: "rosszul", g: "badly", lemma: "rossz", parts: ["rossz", "ul"] }
+      - { t: "teszik", g: "put", lemma: "tesz", parts: ["tesz", "ik"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kérdést", g: "question (object)", lemma: "kérdés", parts: ["kérdés", "t"] }
+  - id: s37
+    hu: "„Nem az a fontos, hogy hányan megyünk, hanem az, hogy mit keresünk” – magyarázza."
+    en: "\"What matters is not how many of us go, but what we are looking for,\" the head of the agency explains."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "hányan", g: "how many of us", lemma: "hányan" }
+      - { t: "megyünk", g: "we go", lemma: "megy", parts: ["megy", "ünk"] }
+      - { t: "hanem", g: "but", lemma: "hanem" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "keresünk", g: "we look for", lemma: "keres", parts: ["keres", "ünk"] }
+      - { t: "magyarázza", g: "explains", lemma: "magyaráz" }
+  - id: s38
+    hu: "„Aki pihenni akar, annak ne kelljen semmiről sem döntenie.”"
+    en: "\"If you want to rest, you shouldn't have to decide about anything.\""
+    tokens:
+      - { t: "Aki", g: "who", lemma: "aki" }
+      - { t: "pihenni", g: "to rest", lemma: "pihen", parts: ["pihen", "ni"] }
+      - { t: "akar", g: "wants", lemma: "akar" }
+      - { t: "annak", g: "for that one", lemma: "az" }
+      - { t: "ne", g: "not", lemma: "ne" }
+      - { t: "kelljen", g: "should be necessary", lemma: "kell", parts: ["kell", "j", "en"] }
+      - { t: "semmiről", g: "about nothing", lemma: "semmi", parts: ["semmi", "ről"] }
+      - { t: "sem", g: "not", lemma: "sem" }
+      - { t: "döntenie", g: "to decide", lemma: "dönt", parts: ["dönt", "enie"] }
+  - id: s39
+    hu: "„Aki viszont saját magát keresi, az ne vigyen magával harminc embert.”"
+    en: "\"But if you are looking for yourself, don't take thirty people with you.\""
+    tokens:
+      - { t: "Aki", g: "who", lemma: "aki" }
+      - { t: "viszont", g: "on the other hand", lemma: "viszont" }
+      - { t: "saját", g: "own", lemma: "saját" }
+      - { t: "magát", g: "himself or herself (object)", lemma: "maga", parts: ["magá", "t"] }
+      - { t: "keresi", g: "looks for", lemma: "keres", parts: ["keres", "i"] }
+      - { t: "az", g: "that one", lemma: "az" }
+      - { t: "ne", g: "not", lemma: "ne" }
+      - { t: "vigyen", g: "should take", lemma: "visz" }
+      - { t: "magával", g: "with himself or herself", lemma: "maga", parts: ["magá", "val"] }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+      - { t: "embert", g: "person (object)", lemma: "ember", parts: ["ember", "t"] }
+  - id: s40
+    hu: "Megkérdeztük őket, hogy egyszer cserélnének-e."
+    en: "We asked them whether they would change places for once."
+    tokens:
+      - { t: "Megkérdeztük", g: "we asked", lemma: "megkérdez", parts: ["Megkérdez", "t", "ük"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "hogy", g: "(introduces a question)", lemma: "hogy", pos: "conj" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "cserélnének-e", g: "whether they would change places", lemma: "cserél", pos: "verb", checked: "cserélnének with the question ending -e" }
+  - id: s41
+    hu: "Először mindketten hevesen tiltakoztak."
+    en: "At first both of them protested strongly."
+    tokens:
+      - { t: "Először", g: "first", lemma: "először" }
+      - { t: "mindketten", g: "both of them", lemma: "mindketten" }
+      - { t: "hevesen", g: "fiercely", lemma: "heves", parts: ["heves", "en"] }
+      - { t: "tiltakoztak", g: "protested", lemma: "tiltakozik", parts: ["tiltakoz", "t", "ak"] }
+  - id: s42
+    hu: "Gábor sokáig gondolkodott, aztán azt mondta, hogy egy délutánra szívesen eltévedne egy idegen városban."
+    en: "Gábor thought for a long time, then said that he would gladly get lost in a strange town for an afternoon."
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "délutánra", g: "for an afternoon", lemma: "délután", parts: ["délután", "ra"] }
+      - { t: "szívesen", g: "gladly", lemma: "szívesen" }
+      - { t: "eltévedne", g: "he would get lost", lemma: "eltéved", parts: ["eltéved", "ne"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "idegen", g: "strange", lemma: "idegen" }
+      - { t: "városban", g: "in a city", lemma: "város", parts: ["város", "ban"] }
+  - id: s43
+    hu: "„De vacsorára találjanak meg!” – tette hozzá."
+    en: "\"But they should find me by dinner!\" he added."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "vacsorára", g: "by dinner", lemma: "vacsora", parts: ["vacsorá", "ra"] }
+      - { t: "találjanak", g: "they should find me", lemma: "talál", parts: ["talál", "j", "anak"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "tette", g: "he added", lemma: "tesz" }
+      - { t: "hozzá", g: "(completes the verb)", lemma: "hozzá" }
+  - id: s44
+    hu: "Anna pedig bevallotta, hogy éppen most jelentkezett egy csoportos útra."
+    en: "And Anna confessed that she had just signed up for a group trip."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "bevallotta", g: "admitted", lemma: "bevall", parts: ["bevall", "ott", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "éppen", g: "just", lemma: "éppen" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "jelentkezett", g: "she signed up", lemma: "jelentkezik", parts: ["jelentkez", "ett"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csoportos", g: "group", lemma: "csoportos" }
+      - { t: "útra", g: "for a trip", lemma: "út", parts: ["út", "ra"] }
+  - id: s45
+    hu: "„Csak három nap, és csak tizenkét ember” – magyarázta gyorsan."
+    en: "\"Only three days, and only twelve people,\" she explained quickly."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "tizenkét", g: "twelve", lemma: "tizenkét" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "magyarázta", g: "she explained", lemma: "magyaráz", parts: ["magyaráz", "t", "a"] }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+  - id: s46
+    hu: "Aztán megmutatta a programot és a többi utas nevét, és Gábor mosolyogni kezdett."
+    en: "Then she showed the programme and the names of the other travellers, and Gábor began to smile."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "megmutatta", g: "she showed", lemma: "megmutat", parts: ["megmutat", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "programot", g: "programme (object)", lemma: "program", parts: ["program", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többi", g: "other", lemma: "többi" }
+      - { t: "utas", g: "traveller", lemma: "utas" }
+      - { t: "nevét", g: "their names (object)", lemma: "név" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "mosolyogni", g: "to smile", lemma: "mosolyog", parts: ["mosolyog", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+  - id: s47
+    hu: "Az ő neve is ott volt a listán."
+    en: "His name was on the list, too."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ő", g: "his", lemma: "ő" }
+      - { t: "neve", g: "his name", lemma: "név" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "listán", g: "on the list", lemma: "lista", parts: ["listá", "n"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért szeret Anna egyedül utazni?"
+      options: ["Mert olcsóbb, mint csoporttal", "Mert szabadon dönt, és könnyebben ismerkedik", "Mert jól beszél olaszul"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért választja Gábor a csoportot?"
+      options: ["Mert más szervezi meg neki az utat", "Mert sohasem utazott még egyedül", "Mert a felesége nem szeret énekelni"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor hiányzott Annának a társaság?"
+      options: ["Amikor a halásznál vacsorázott", "Amikor eltévedt a városban", "Amikor beteg volt, és amikor valami szépet látott"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi derült ki a cikk végén?"
+      options: ["Hogy Anna és Gábor együtt fog utazni", "Hogy Gábor egyedül megy vissza a városba", "Hogy Anna lemondta az utat"]
+      correctIndex: 0

@@ -9,7 +9,7 @@ import { startApp } from './helpers/app';
 import { rightAnswer } from './helpers/drill';
 
 // A new address on every run: the database keeps what earlier runs did.
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-word-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-word-${crypto.randomUUID()}@example.com` } });
 
 const popover = (page: Page) => page.getByTestId('word-popover');
 /** A tappable word, by its exact spelling. */
@@ -31,6 +31,8 @@ async function tabStops(page: Page) {
     stops.push(stop.trim());
   }
 }
+// The button that saves a page is no tab stop until the browser's store has answered: count after that.
+const saveReady = (page: Page) => expect(page.getByTestId('save-offline').getByRole('button').first()).toBeEnabled();
 const lookups = (page: Page) => {
   const sent: string[] = [];
   page.on('request', (r) => void (new URL(r.url()).pathname === '/api/word' && sent.push(r.url())));
@@ -95,8 +97,8 @@ test('one popover at a time, one request a tap, and the same word is not asked t
   await expect(popover(page)).toContainText('house');
   expect(sent).toHaveLength(2);
 
-  // A tap on the page closes it and gives the word the focus back.
-  await page.getByRole('heading', { level: 1 }).click();
+  // Click beside the word. Scrolling to the heading can dismiss it before the click.
+  await page.locator('p[lang="hu"]').filter({ has: word(page, 'házban') }).click();
   await expect(popover(page)).toHaveCount(0);
   await expect(word(page, 'házban')).toBeFocused();
 });
@@ -482,6 +484,7 @@ test.describe('with an empty dictionary, as the live site has', () => {
     site = await startApp({ DATABASE_URL });
   });
   test.afterAll(async () => {
+    test.setTimeout(120_000);
     // Wait for it to stop: dropping a database under a running app crashes it, noisily.
     if (site) await new Promise((stopped) => (site.app.once('exit', stopped), site.app.kill()));
     await admin(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
@@ -519,10 +522,12 @@ test.describe('with an empty dictionary, as the live site has', () => {
   test('with the switch off, a lesson tabs and reads as plain text, but for the switch', { tag: '@a11y' }, async ({ page }) => {
     for (const lesson of ['a1-greetings', 'a1-pronouns-questions']) {
       await page.goto(`${site.url}/learn/${lesson}`);
+      await saveReady(page);
       const stops = await tabStops(page);
       const read = await page.locator('main').ariaSnapshot();
       await page.goto(`/learn/${lesson}`);
       await expect(page.locator('[data-at]').first()).toBeVisible();
+      await saveReady(page);
       expect(await page.locator('main').ariaSnapshot()).toContain('Look up words with the keyboard');
       expect((await page.locator('main').ariaSnapshot()).replace(/^.*(switch|Look up words with the keyboard).*\n/gm, '')).toBe(read);
       const withWords = await tabStops(page);

@@ -172,7 +172,7 @@ export function scoreItem(item: Item, value: Answer | undefined): ItemScore {
   if (item.type === 'fill_blank') {
     const given = (value as string) ?? '';
     const right = [p.answer!, ...(p.accept ?? [])];
-    return single(classifyAny(given, right), given, right.join(' / '));
+    return single(classifyAny(given, right), given, p.answer!);
   }
   const chosen = (value as (number | null)[] | undefined) ?? [];
   const rightOf = new Map(p.pairs);
@@ -270,7 +270,7 @@ export function publicSection(s: Section) {
   };
 }
 export type PublicTask = ReturnType<typeof publicSection>['tasks'][number];
-export type PublicItem = ReturnType<typeof publicSection>['parts'][number]['items'][number];
+export type PublicItem = Pick<Item, 'id' | 'type' | 'points'> & { payload: Pick<Item['payload'], 'prompt' | 'options' | 'left' | 'right'> };
 
 /** For the pages before the exam: the sections without their content. */
 export const outline = (paper: Paper) =>

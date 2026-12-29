@@ -27,7 +27,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Curriculum</h1>
-  <p class="mt-1 text-text-muted">Zero to B2, one tier at a time. Kezdjük! (Let's begin!)</p>
+  <p class="mt-1 text-text-muted">Zero to B2, one tier at a time. <span lang="hu">Kezdjük!</span> (Let's begin!)</p>
   <p class="mt-2 text-sm text-text-muted">
     Lessons are AI-drafted and cross-checked by a second model. Only lessons that differ from that,
     for example because a native speaker has verified them, are flagged below.
@@ -69,8 +69,8 @@
               <li class="flex items-center justify-between gap-3 py-3">
                 <span>
                   <a href="/learn/{lesson.id}" class="text-action hover:underline">{lesson.title}</a>
-                  {#if lesson.progress === 'completed'}<span class="ml-1 text-success-mark" title="completed">✓<span class="sr-only">completed</span></span>
-                  {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-warning-mark" title="in progress">…<span class="sr-only">in progress</span></span>{/if}
+                  {#if lesson.progress === 'completed'}<span class="ml-1 text-success" title="completed">✓<span class="sr-only">completed</span></span>
+                  {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-warning-strong" title="in progress">…<span class="sr-only">in progress</span></span>{/if}
                 </span>
                 <span class="flex shrink-0 items-center gap-2 text-xs text-text-muted">
                   {#if lesson.status !== 'reviewed'}

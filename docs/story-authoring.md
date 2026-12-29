@@ -2,11 +2,11 @@
 
 How to write a graded story: the procedure, the tools, the story file, the level check and the illustrations. You can follow this page without having seen the repository before.
 
-> **A passing level check does not mean that the story is good or even right.** It proves words and word endings. It proves nothing about word order, idiom or naturalness, it believes your English glosses, and it believes the form you declare for a word if the dictionary has that form at all. **No story becomes `status: reviewed` without a language review by two other models** (step 9), with every finding judged by you.
+> **A passing level check does not mean that the story is good or even right.** It proves words and word endings. It proves nothing about word order, idiom or naturalness, it believes your English glosses, and it believes the form you declare for a word if the dictionary has that form at all. **No story becomes `status: reviewed` without a language review by Codex** (step 9), with every finding judged by you.
 
 ## Writing a story
 
-A story is one YAML file under `app/content/stories/<level>/`. You write the Hungarian and the English; the tools help with the rest. **The tools call no hosted model and need no key** (they use the local language service; audio, step 11, needs a key): you, the author, are a build agent (the story packages name the model), and the two reviewers are run by hand in step 9.
+A story is one YAML file under `app/content/stories/<level>/`. You write the Hungarian and the English; the tools help with the rest. **The tools call no hosted model and need no key** (they use the local language service; audio, step 11, needs a key): you, the author, are a build agent (the story packages name the model), and you run Codex by hand in step 9.
 
 Before the first story, make your branch and worktree as the [handbook](build-agent-handbook.md) says, read this page and the series bible, then set up once from the repository root:
 
@@ -20,6 +20,8 @@ One language service is enough: do not start a second, and stop yours when you a
 ```bash
 source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp down
 ```
+
+Plan about ten stories per batch, with at most eight in one pull request. Before writing, plan the plot around the grammar the level allows. Six of the eight new pilot stories passed the level check on the first try that way. Choose names the speech check transcribes consistently or expect to find them on the listening list. It wrote the name `Lili` as “Lily”.
 
 1. **Start the file.**
 
@@ -53,7 +55,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
    npm run stories:check -- content/stories/A1/hol-a-hold.yaml
    ```
 
-   When it asks a question, answer as in [When it asks you something](#when-it-asks-you-something). For a word above the level, use an easier one; declare it in `newWords` only if the story is meant to teach it (then use it at least three times). Read the lists at the end of the report: they are what nobody has proved. Where a verb form has two readings and one is above the level, the check offers both as `tags: [...]` lines: copy the one you mean. `olvassa` is "reads it" or "let him or her read it".
+   When it asks a question, answer as in [When it asks you something](#when-it-asks-you-something). For a word above the level, use an easier one; declare it in `newWords` only if the story is meant to teach it (aim for three uses where the story allows). Read the lists at the end of the report: they are what nobody has proved. Where a verb form has two readings and one is above the level, the check offers both as `tags: [...]` lines: copy the one you mean. `olvassa` is "reads it" or "let him or her read it".
 
 7. **Run the content checks.**
 
@@ -61,32 +63,24 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
    npm run content:qa
    ```
 
+   Entries in `app/content/qa-names.txt` match their capitalisation. A sound word at the start of a sentence needs its own capitalised entry.
+
    It must end with 0 errors with the language service and the full dictionary; `PARTIAL` is not a pass ([content checks](content-authoring.md#content-checks-contentqa)).
 
 8. **Read the story yourself**, aloud in your head, against [What makes a good graded story](#what-makes-a-good-graded-story) and the series bible.
 
-9. **Have two other models review it.** Both, every time.
+9. **Have Codex review the story.** The owner's instruction of 2026-12-28 is to use one model reviewer, Codex. Until a native speaker reads the story, no other check is independent of the author.
 
    ```bash
    f=content/stories/A1/hol-a-hold.yaml
-   npm run -s stories:review-prompt -- $f | codex exec - -s read-only > /tmp/review-codex.md
-   npm run -s stories:review-prompt -- $f | gemini -p "Do the review described above." > /tmp/review-gemini.md
+   npm run -s stories:review-prompt -- "$f" | codex exec - -s read-only > /tmp/review-codex.md
    ```
 
-   The prompt holds the whole story, its glosses, questions and phrases, so the reviewer needs none of your files. If the `gemini` command is not signed in (on the owner's workstation it is not: do not give it an API key), use `agy`, from an empty folder:
+   For a later round, add `--decisions decisions.txt` after the story file. Use a UTF-8 text file with one line per finding in the form `finding | accepted or rejected | reason`. The prompt includes the file as written and asks the reviewer to reopen a rejected finding only for a new reason.
 
-   ```bash
-   npm run -s stories:review-prompt -- $f > /tmp/review-prompt.txt
-   mkdir -p /tmp/story-review && cd /tmp/story-review
-   agy --sandbox --model gemini-4-carbon-high -p "$(cat /tmp/review-prompt.txt)" < /dev/null > /tmp/review-gemini.md
-   cd -
-   ```
+   Findings come as `sentence id | severity | problem | correction`. Judge every finding and record your decision and reason for the pull request. If unsure, check the dictionary or simplify the sentence. If Codex is rate-limited, keep the story at `status: draft`, complete steps 10 to 12, skip step 13 and say which review is missing in the pull request. A native speaker can review the text later in the review queue. Never set `community_verified` yourself.
 
-   Findings come as `sentence id | severity | problem | correction`. **Judge each one; never accept one blindly**, and never skip one silently: reviewers invent errors too. Where you are unsure, check the dictionary, or rewrite the sentence more simply. Keep a list of each finding and your decision for the pull request. If a reviewer is rate-limited, do not wait and do not pretend: run the other and go on with steps 10 to 12 (a draft needs its audio too, or it does not import), but **skip step 13**: the story stays `status: draft`, and the pull request says which story still lacks which review.
-
-   > **Native-speaker review** (not built yet; issue #129 adds the review queue and reviewer role). It comes after the model reviews. Until then nothing is marked as confirmed by a person, and you never set `community_verified`.
-
-10. **Fix, then check again.** Apply what you accepted, raise `version` if this version has been imported anywhere real, and repeat steps 6 and 7. A changed sentence needs its glosses confirmed again, and a large change needs a new review.
+10. **Fix, then check again.** Apply accepted fixes, raise `version` if this version has been imported anywhere real, and confirm the glosses of changed sentences again. Repeat steps 6 and 7 and **always run another review round after fixes**. The story is ready for audio and reviewed status when a round leaves no accepted `error`.
 
 11. **Make the audio.** Only now, when the Hungarian is final: audio costs money from one budget for the whole project, and every changed sentence is bought again. Story sentences get **both voices**, so a story costs about twice the characters of its Hungarian (a `real-life` dialogue only once: [one voice for each speaker](#the-story-file)).
 
@@ -110,7 +104,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
     ```yaml
     provenance:
       authoredBy: "<model>"
-      validatedBy: "codex, gemini"
+      validatedBy: "codex"
       validatedOn: "YYYY-MM-DD"
     ```
 
@@ -126,7 +120,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
 - **Short sentences**, one idea each. Stay under the check's warning: 8, 12, 18 and 25 words at A1, A2, B1 and B2.
 - **Dialogue**, so that the learner meets questions and answers.
 - **Some humour** or a small surprise. A story nobody wants to finish teaches nothing.
-- **Each new word at least three times**, in different sentences.
+- **Aim for three uses of each new word** in different sentences where the story allows. Fewer uses trigger a warning.
 - **Nothing that needs cultural knowledge the learner lacks.** If the point depends on a custom, the story shows the custom.
 - English that says what the Hungarian says, naturally. The word-for-word help is the gloss's job.
 
@@ -147,8 +141,10 @@ Nothing enforces these; the check's report gives the word count.
 
 - [bedtime](../app/content/stories/_series/bedtime.md): an adult reading aloud to a small child.
 - [budapest](../app/content/stories/_series/budapest.md): a family newly arrived in Budapest.
+- [classics](../app/content/stories/_series/classics.md): retold folk tales and works by authors who died before 1956, each on its own.
 - [hungary](../app/content/stories/_series/hungary.md): readers about the country, for the cultural knowledge exam at B1.
-- `real-life` and `classics` have no bible yet: the first package that writes one adds it. `single` needs none.
+- [real-life](../app/content/stories/_series/real-life.md): two people in an everyday situation, always in two voices.
+- `single` needs no bible.
 
 ## Rules
 
@@ -174,12 +170,20 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `status` | `draft` (never shipped), `reviewed` or `community_verified`, as for lessons. |
 | `minutes` | Reading time. |
 | `illustration` | Optional, [as below](#in-story-yaml). It must be in the image manifest. |
-| `newWords` | Up to 8 dictionary forms above the level that the story introduces. Each must be the `lemma` of a token. |
+| `newWords` | Up to 8 dictionary forms the story introduces, either above the level or rare words on a theme list. Each must be the `lemma` of a token. |
 | `newGrammar` | Tags above the level that the story uses on purpose. The check warns about each one. |
 | `sources`, `provenance` | As for lessons. |
 | `sentences` | See below. |
 | `questions` | None, or 3 to 5: `id`, `type` (`mcq`, `dropdown` or `fill_blank`), `lang`, `payload` as in a lesson, optional `skills`. |
 | `phrases` | None, or 3 to 5 useful phrases, each `n`, `hu` and `en`. `n` is the number of the phrase's review card: [see below](#the-number-of-a-phrase). |
+
+For a word or phrase that needs more context than its gloss gives, add an optional `notes` list. Each note pairs Hungarian `hu` with a short English explanation `en`. The reader shows the notes below the text in both modes. The pair goes to native review together. Notes need no recording.
+
+```yaml
+notes:
+  - hu: néni
+    en: a polite word for an older woman
+```
 
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator), optionally an `image` ([a picture above it](#in-story-yaml)) and `tokens`: one per word, in order, without punctuation. A token has:
 
@@ -275,7 +279,7 @@ For a story that passes:
 
 ### What it cannot prove
 
-**A pass does not mean that the story is easy enough. A person or a second model must still read it for the things below.**
+**A pass does not mean that the story is easy enough. A person or Codex must still read it for the things below.**
 
 - **Grammar that is not an ending.** Word order, subordinate clauses, `fog` (will) with an infinitive, postpositions, and idioms made of easy words pass unseen. Sentence length is only a warning.
 - **A verb and its separated prefix** are two words to it: `keressük meg` (let's find it) is looked up as "look for" and a prefix, not as "find".
@@ -285,7 +289,7 @@ For a story that passes:
 - **What the author states** in `pos`, `tags`, `checked`, `name`, `sound` and `newWords`. The report lists `checked` and `tags` answers, names and sound words. Read those lists.
 - **What the language service chose**: `volt` (was) as past tense and not as a participle, and the endings of a word that the dictionary lacks. The report lists these under "Forms not proved". It never decides between the plain present and the command form: it takes `olvassa` for plain present even in `azt akarom, hogy olvassa` (I want him or her to read it).
 - **Two-ending words** such as `könyvemet` (my book, as an object) are mostly not in the dictionary itself. Where the look-up works one out (`composed`), the check accepts the word, judges its endings (a possessive with a case ending is B1) and lists it as not proved. Where it does not, the word needs `checked` and the language service reads its endings.
-- **The title, questions and phrases.** They have no tokens, so neither their words nor their grammar are checked.
+- **The title, notes, questions and phrases.** They have no tokens, so neither their words nor their grammar are checked.
 - **Whether the Hungarian is right, natural or suitable.** That is the review.
 - **The levels themselves.** They are this project's own estimate ([word lists](word-engine/README.md#level-word-lists)). The grammar levels follow the course: a form has the level of the lesson that brings it in.
 

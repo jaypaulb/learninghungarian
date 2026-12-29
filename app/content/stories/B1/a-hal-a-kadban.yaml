@@ -1,0 +1,442 @@
+id: story-a-hal-a-kadban
+title: "A hal a kádban"
+titleEn: "The fish in the bath"
+level: B1
+series: budapest
+position: 58
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["hal", "kád", "karácsony", "kés", "mák"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Két nap múlva karácsony. David a piacon egy élő halat vesz, mert Kati néni szerint a karácsonyi hal csak frissen jó."
+    en: "It is Christmas in two days. David buys a live fish at the market, because Auntie Kati says that Christmas fish is only good if it is fresh."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "nap", g: "days", lemma: "nap" }
+      - { t: "múlva", g: "from now (later)", lemma: "múlva" }
+      - { t: "karácsony", g: "Christmas", lemma: "karácsony" }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piacon", g: "at the market", lemma: "piac", parts: ["piac", "on"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "élő", g: "live", lemma: "élő", pos: "adj" }
+      - { t: "halat", g: "fish (object)", lemma: "hal", parts: ["hal", "at"] }
+      - { t: "vesz", g: "buys", lemma: "vesz" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "karácsonyi", g: "Christmas (adjective)", lemma: "karácsonyi" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "frissen", g: "fresh", lemma: "friss", parts: ["friss", "en"] }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s2
+    hu: "Otthon a hal a kádba kerül, a hideg vízbe. – Ez lesz a karácsonyi vacsora – mondja David büszkén."
+    en: "At home the fish goes into the bath, into the cold water. \"This will be our Christmas dinner,\" says David proudly."
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kádba", g: "into the bathtub (vat)", lemma: "kád", parts: ["kád", "ba"], pos: "noun" }
+      - { t: "kerül", g: "goes (ends up)", lemma: "kerül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "vízbe", g: "into the water", lemma: "víz", parts: ["víz", "be"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "karácsonyi", g: "Christmas (adjective)", lemma: "karácsonyi" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "büszkén", g: "proudly", lemma: "büszke", parts: ["büszké", "n"] }
+  - id: s3
+    hu: "Lili leül a kád mellé. A hal lassan úszik, és Lilire néz. – Szia! – mondja Lili. – Te leszel Béla."
+    en: "Lili sits down by the bath. The fish swims slowly and looks at Lili. \"Hello!\" says Lili. \"You'll be Béla.\""
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kád", g: "bathtub (vat)", lemma: "kád", pos: "noun" }
+      - { t: "mellé", g: "beside", lemma: "mellé" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "úszik", g: "swims", lemma: "úszik", parts: ["úsz", "ik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lilire", g: "at Lili", name: true }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "leszel", g: "you will be", lemma: "lesz", parts: ["lesz", "el"] }
+      - { t: "Béla", g: "Béla", name: true }
+  - id: s4
+    hu: "– Ne adj neki nevet! – kiabálja Emma a konyhából. De már késő."
+    en: "\"Don't give it a name!\" shouts Emma from the kitchen. But it is too late."
+    tokens:
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "adj", g: "give!", lemma: "ad", parts: ["ad", "j"] }
+      - { t: "neki", g: "to it", lemma: "ő" }
+      - { t: "nevet", g: "name (object)", lemma: "név", parts: ["nev", "et"], pos: "noun" }
+      - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhából", g: "from the kitchen", lemma: "konyha", parts: ["konyhá", "ból"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "késő", g: "late", lemma: "késő" }
+  - id: s5
+    hu: "Este senki sem tud fürdeni. Emma átmegy Kati nénihez, David pedig azt mondja, hogy ő egészen tiszta."
+    en: "In the evening nobody can have a bath. Emma goes over to Auntie Kati's, and David says that he is quite clean."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "tud", g: "can", lemma: "tud" }
+      - { t: "fürdeni", g: "to have a bath", lemma: "fürdik", parts: ["fürd", "eni"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "átmegy", g: "goes over", lemma: "átmegy" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "nénihez", g: "to Auntie (Kati)", lemma: "néni", parts: ["néni", "hez"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "egészen", g: "quite", lemma: "egészen" }
+      - { t: "tiszta", g: "clean", lemma: "tiszta" }
+  - id: s6
+    hu: "Mielőtt lefekszik, Lili mesét olvas Bélának. – A szomorú részeket nem szereti – mondja."
+    en: "Before she goes to bed, Lili reads a story to Béla. \"He doesn't like the sad parts,\" she says."
+    tokens:
+      - { t: "Mielőtt", g: "before", lemma: "mielőtt" }
+      - { t: "lefekszik", g: "goes to bed", lemma: "lefekszik" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "Bélának", g: "to Béla", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "részeket", g: "parts (object)", lemma: "rész", parts: ["rész", "ek", "et"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szereti", g: "likes", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+  - id: s7
+    hu: "Éjjel David kimegy vizet inni. A fürdőszobában Emma ül a kád mellett. – Csak beszélgetünk – mondja halkan."
+    en: "In the night David gets up for a drink of water. Emma is sitting by the bath in the bathroom. \"We're just talking,\" she says quietly."
+    tokens:
+      - { t: "Éjjel", g: "in the night", lemma: "éjjel" }
+      - { t: "David", g: "David", name: true }
+      - { t: "kimegy", g: "goes out", lemma: "kimegy" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "inni", g: "to drink", lemma: "iszik" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fürdőszobában", g: "in the bathroom", lemma: "fürdőszoba", parts: ["fürdőszobá", "ban"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "ül", g: "is sitting", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kád", g: "bathtub (vat)", lemma: "kád", pos: "noun" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "Csak", g: "just", lemma: "csak" }
+      - { t: "beszélgetünk", g: "we're talking", lemma: "beszélget", parts: ["beszélget", "ünk"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s8
+    hu: "Karácsonykor David a kezébe vesz egy nagy kést. Bemegy a fürdőszobába, és bezárja az ajtót."
+    en: "At Christmas David picks up a big knife. He goes into the bathroom and locks the door."
+    tokens:
+      - { t: "Karácsonykor", g: "at Christmas", lemma: "karácsony", parts: ["Karácsony", "kor"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezébe", g: "into his hand", lemma: "kéz" }
+      - { t: "vesz", g: "takes", lemma: "vesz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kést", g: "knife (object)", lemma: "kés", parts: ["kés", "t"] }
+      - { t: "Bemegy", g: "goes into", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszobába", g: "into the bathroom", lemma: "fürdőszoba", parts: ["fürdőszobá", "ba"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "bezárja", g: "locks (closes)", lemma: "bezár", parts: ["bezár", "ja"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s9
+    hu: "Emma és Lili a konyhában vár. Öt perc, tíz perc, negyed óra."
+    en: "Emma and Lili wait in the kitchen. Five minutes, ten minutes, a quarter of an hour."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "vár", g: "wait", lemma: "vár" }
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minutes", lemma: "perc" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minutes", lemma: "perc" }
+      - { t: "negyed", g: "quarter", lemma: "negyed" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+  - id: s10
+    hu: "Végre kijön. A kés tiszta. – Rám nézett – mondja David."
+    en: "At last he comes out. The knife is clean. \"He looked at me,\" says David."
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "kijön", g: "comes out", lemma: "kijön" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kés", g: "knife", lemma: "kés" }
+      - { t: "tiszta", g: "clean", lemma: "tiszta" }
+      - { t: "Rám", g: "at me", lemma: "rá" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+  - id: s11
+    hu: "Segítséget kérnek Kati nénitől. Ő már száz halat megfőzött. Bemegy a késsel, de egy perc múlva kijön. – Mi a neve? – Béla – mondja Lili. – Akkor nem – mondja Kati néni."
+    en: "They ask Auntie Kati for help. She has already cooked a hundred fish. She goes in with the knife, but a minute later she comes out. \"What's his name?\" \"Béla,\" says Lili. \"Then I won't,\" says Auntie Kati."
+    tokens:
+      - { t: "Segítséget", g: "help (object)", lemma: "segítség", parts: ["Segítség", "et"] }
+      - { t: "kérnek", g: "they ask for", lemma: "kér", parts: ["kér", "nek"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "nénitől", g: "(from) Auntie (Kati)", lemma: "néni", parts: ["néni", "től"] }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "száz", g: "hundred", lemma: "száz" }
+      - { t: "halat", g: "fish (object)", lemma: "hal", parts: ["hal", "at"] }
+      - { t: "megfőzött", g: "has cooked", lemma: "megfőz", parts: ["megfőz", "ött"], checked: "meg and főz (to cook), third person singular past" }
+      - { t: "Bemegy", g: "goes in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "késsel", g: "with the knife", lemma: "kés", parts: ["kés", "sel"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "kijön", g: "comes out", lemma: "kijön" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "neve", g: "his name", lemma: "név" }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "nem", g: "no", lemma: "nem" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+  - id: s12
+    hu: "Délután az egész ház a fürdőszobában áll. László szerint Béla nagyon okos hal. Paprikát senki sem engedi be."
+    en: "In the afternoon everyone in the building is standing in the bathroom. According to László, Béla is a very clever fish. Nobody lets Paprika in."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszobában", g: "in the bathroom", lemma: "fürdőszoba", parts: ["fürdőszobá", "ban"] }
+      - { t: "áll", g: "is standing", lemma: "áll" }
+      - { t: "László", g: "László", name: true }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "okos", g: "clever", lemma: "okos" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "Paprikát", g: "Paprika (object)", name: true, checked: "the name of the cat" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "engedi", g: "lets (in)", lemma: "enged", parts: ["enged", "i"] }
+      - { t: "be", g: "in", lemma: "be" }
+  - id: s13
+    hu: "– Apám kertjében van egy kis tó – mondja Zsófi. – Ma este úgyis elmegyünk hozzá. Ott sok barátja lesz."
+    en: "\"There's a little pond in my father's garden,\" says Zsófi. \"We're going to see him tonight anyway. Béla will have a lot of friends there.\""
+    tokens:
+      - { t: "Apám", g: "my father", lemma: "apa", parts: ["Apá", "m"] }
+      - { t: "kertjében", g: "in his garden", lemma: "kert", parts: ["kert", "jé", "ben"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "tó", g: "pond (lake)", lemma: "tó" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+      - { t: "Ma", g: "this (today)", lemma: "ma" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "úgyis", g: "anyway", lemma: "úgyis" }
+      - { t: "elmegyünk", g: "we're going", lemma: "elmegy", parts: ["elmegy", "ünk"] }
+      - { t: "hozzá", g: "to him", lemma: "hozzá" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "barátja", g: "friends (his)", lemma: "barát", parts: ["barát", "ja"] }
+      - { t: "lesz", g: "he will have", lemma: "lesz" }
+  - id: s14
+    hu: "Péter hoz egy nagy vödröt. A szomszédok lassan, óvatosan viszik le Bélát a harmadik emeletről a kocsihoz."
+    en: "Péter brings a big bucket. Slowly and carefully, the neighbours carry Béla down from the third floor to the car."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "vödröt", g: "bucket (object)", lemma: "vödör", parts: ["vödr", "öt"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "óvatosan", g: "carefully", lemma: "óvatosan" }
+      - { t: "viszik", g: "they carry", lemma: "visz", parts: ["visz", "ik"] }
+      - { t: "le", g: "down", lemma: "le" }
+      - { t: "Bélát", g: "Béla (object)", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "emeletről", g: "from the floor", lemma: "emelet", parts: ["emelet", "ről"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kocsihoz", g: "to the car", lemma: "kocsi", parts: ["kocsi", "hoz"] }
+  - id: s15
+    hu: "– Boldog karácsonyt, Béla! – kiabálja Lili, amikor a kocsi elindul."
+    en: "\"Merry Christmas, Béla!\" shouts Lili as the car sets off."
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "karácsonyt", g: "Christmas (object)", lemma: "karácsony", parts: ["karácsony", "t"] }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kocsi", g: "car", lemma: "kocsi" }
+      - { t: "elindul", g: "sets off", lemma: "elindul" }
+  - id: s16
+    hu: "Este hat óra van. A kád üres, és az asztal is üres. – És mi lesz a vacsora? – kérdezi David."
+    en: "It is six in the evening. The bath is empty, and the table is empty, too. \"And what's for dinner?\" asks David."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kád", g: "bathtub (vat)", lemma: "kád", pos: "noun" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+  - id: s17
+    hu: "Emma kinyitja a szekrényt. – Van tészta – mondja. – És egy kis mák."
+    en: "Emma opens the cupboard. \"There's pasta,\" she says. \"And some poppy seeds.\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szekrényt", g: "cupboard (object)", lemma: "szekrény", parts: ["szekrény", "t"] }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "(a) little", lemma: "kis" }
+      - { t: "mák", g: "poppy seeds", lemma: "mák" }
+  - id: s18
+    hu: "Kati néni hoz egy üveg lekvárt. Tésztát esznek mákkal, és sokat nevetnek."
+    en: "Auntie Kati brings a jar of jam. They eat pasta with poppy seeds, and they laugh a lot."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "üveg", g: "jar", lemma: "üveg" }
+      - { t: "lekvárt", g: "jam (object)", lemma: "lekvár", parts: ["lekvár", "t"] }
+      - { t: "Tésztát", g: "pasta (object)", lemma: "tészta", parts: ["Tésztá", "t"] }
+      - { t: "esznek", g: "they eat", lemma: "eszik", parts: ["esz", "nek"] }
+      - { t: "mákkal", g: "with poppy seeds", lemma: "mák", parts: ["mák", "kal"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "nevetnek", g: "laugh", lemma: "nevet", parts: ["nevet", "nek"] }
+  - id: s19
+    hu: "– Ez a legjobb karácsonyi vacsora – mondja Lili. – Van tészta, van mák, és senkit sem kellett megenni."
+    en: "\"This is the best Christmas dinner,\" says Lili. \"There's pasta, there are poppy seeds, and nobody had to be eaten.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legjobb", g: "best", lemma: "jó" }
+      - { t: "karácsonyi", g: "Christmas (adjective)", lemma: "karácsonyi" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "mák", g: "poppy seeds", lemma: "mák" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "senkit", g: "nobody (object)", lemma: "senki", parts: ["senki", "t"] }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "kellett", g: "it was necessary", lemma: "kell", parts: ["kell", "ett"] }
+      - { t: "megenni", g: "to eat (up)", lemma: "megeszik", parts: ["mege", "nni"] }
+  - id: s20
+    hu: "Másnap Zsófi küld egy képet a tóról. A vízben egy nagy hal úszik. Lili szerint mosolyog."
+    en: "The next day Zsófi sends a picture of the pond. A big fish is swimming in the water. According to Lili he is smiling."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+      - { t: "küld", g: "sends", lemma: "küld" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tóról", g: "of the pond", lemma: "tó", parts: ["tó", "ról"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vízben", g: "in the water", lemma: "víz", parts: ["víz", "ben"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "úszik", g: "swims", lemma: "úszik", parts: ["úsz", "ik"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért vesz David élő halat?"
+      options: ["Mert karácsonyra friss halat szeretne.", "Mert Lili halat kért ajándékba.", "Mert a piacon nem volt más."]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Lili a halnak ___ olvas."
+      options: ["újságot", "mesét", "levelet"]
+      correct: "mesét"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért nem főzi meg Kati néni a halat?"
+      options: ["Mert nem tud halat főzni.", "Mert túl kicsi a hal.", "Mert a halnak neve van."]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Hova kerül végül Béla?"
+      options: ["A Dunába", "Zsófi apjának a tavába", "Kati néni konyhájába"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Boldog karácsonyt!", en: "Merry Christmas!" }
+  - { n: 2, hu: "Mi lesz a vacsora?", en: "What's for dinner?" }
+  - { n: 3, hu: "Csak beszélgetünk.", en: "We're just talking." }

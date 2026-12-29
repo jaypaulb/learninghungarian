@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 7
 examTopic: literature-music
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["költő", "vers", "szobor", "barátság"]
@@ -18,7 +18,7 @@ sources:
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
-  validatedOn: "2026-12-28"
+  validatedOn: "2026-12-29"
 sentences:
   - id: s1
     hu: "1847 februárjában Arany János levelet kapott."
@@ -46,19 +46,16 @@ sentences:
       - { t: "két", g: "two", lemma: "két" }
       - { t: "gyermekével", g: "with his child", lemma: "gyermek", parts: ["gyermek", "é", "vel"] }
   - id: s3
-    hu: "Nappal a város hivatalában dolgozott, este pedig olvasott és verseket írt."
-    en: "By day he worked in the town office, and in the evening he read and wrote poems."
+    hu: "A város hivatalában dolgozott, és verseket is írt."
+    en: "He worked in the town office, and he also wrote poems."
     tokens:
-      - { t: "Nappal", g: "by day", lemma: "nappal" }
-      - { t: "a", g: "the", lemma: "a" }
+      - { t: "A", g: "the", lemma: "a" }
       - { t: "város", g: "town", lemma: "város" }
       - { t: "hivatalában", g: "in its office", lemma: "hivatal", parts: ["hivatal", "á", "ban"] }
       - { t: "dolgozott", g: "worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
-      - { t: "este", g: "in the evening", lemma: "este" }
-      - { t: "pedig", g: "and", lemma: "pedig" }
-      - { t: "olvasott", g: "read", lemma: "olvas", parts: ["olvas", "ott"] }
       - { t: "és", g: "and", lemma: "és" }
       - { t: "verseket", g: "poems (object)", lemma: "vers", parts: ["vers", "ek", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
       - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
   - id: s4
     hu: "Egy évvel korábban írt egy hosszú verset egy nagyon erős fiatalemberről. A vers címe Toldi."
@@ -437,8 +434,8 @@ sentences:
       - { t: "Lehet", g: "it is possible", lemma: "lehet" }
       - { t: "hogy", g: "that", lemma: "hogy" }
       - { t: "éjszaka", g: "at night", lemma: "éjszaka" }
-      - { t: "még", g: "(even)", lemma: "még" }
-      - { t: "mindig", g: "still", lemma: "mindig" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig" }
       - { t: "leveleket", g: "letters (object)", lemma: "levél" }
       - { t: "írnak", g: "they write", lemma: "ír", parts: ["ír", "nak"] }
       - { t: "egymásnak", g: "to each other", lemma: "egymás", parts: ["egymás", "nak"] }

@@ -346,12 +346,12 @@ test.describe('signed in', () => {
   });
 });
 
-test('no copy of a page of a signed-in learner is kept; a visitor’s page is left as it was', async ({ request }) => {
+test('only shared visitor pages may be cached', async ({ request, context }) => {
   const headers = { 'X-Forwarded-User': `e2e-reader-${crypto.randomUUID()}@example.com` };
-  const cache = async (path: string, signedIn: boolean) => (await request.get(path, signedIn ? { headers } : {})).headers()['cache-control'];
+  const cache = async (path: string, signedIn: boolean) => (await (signedIn ? request.get(path, { headers }) : context.request.get(path))).headers()['cache-control'];
   for (const path of ['/', '/read', STORY]) {
     expect(await cache(path, true), path).toBe('private, no-store');
-    expect(await cache(path, false), path).toBeUndefined();
+    expect(await cache(path, false), path).toBe(path === '/' ? undefined : 'public, max-age=300, s-maxage=3600');
   }
   expect(await cache('/api/word?form=k%C3%A1v%C3%A9', true)).toBe('private, no-store');
   expect(await cache('/api/word?form=k%C3%A1v%C3%A9', false)).toBeUndefined();

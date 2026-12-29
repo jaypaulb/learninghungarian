@@ -1,5 +1,6 @@
 <script lang="ts">
-  // What every exam page says (docs/exams/claims.md). Change the date only after checking the sources again.
+  import { CHECKED_NAME } from './labels';
+  // What every mock exam page says (docs/exams/claims.md).
   const OFFICIAL = {
     cultural: [['Official page: the cultural knowledge exam', 'https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam']],
     ecl: [
@@ -13,11 +14,11 @@
 <aside class="mt-8 rounded-lg border border-line bg-card p-4 text-sm text-text-muted" data-testid="exam-notice">
   <p>
     This page is a study aid, not legal advice. These mocks are not the official exam, and a result here is not proof of a
-    level. Rules change, so check the official pages. Facts last checked on 28 December 2026.
+    level. Rules change, so check the official pages. Facts last checked on {CHECKED_NAME}.
   </p>
   <ul class="mt-2 space-y-1">
     {#each kinds.flatMap((k) => OFFICIAL[k]) as [label, url]}
-      <li><a href={url} rel="external" class="text-action underline">{label}</a></li>
+      <li><a href={url} rel="external" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">{label}</a></li>
     {/each}
   </ul>
 </aside>

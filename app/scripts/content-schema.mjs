@@ -133,13 +133,13 @@ export const illustrationSchema = z
 
 export const contentBlockSchema = z.object({
   type: z.enum(['prose', 'table', 'example', 'callout']),
-  payload: z.record(z.unknown()),
+  payload: z.record(z.string(), z.unknown()),
   lang: z.array(language).optional() // one per table column
 });
 
 export const srsItemSchema = z.object({
   id: z.string().regex(/^(vocab|grammar):[a-z0-9-]+$/),
-  payload: z.record(z.unknown()),
+  payload: z.record(z.string(), z.unknown()),
   lang: marks
 });
 
@@ -155,7 +155,7 @@ export const lessonSchema = z.object({
   minutes: z.number().int().positive().optional(),
   defaultSkills: skillTags,
   sources: z.array(z.string()).default([]),
-  provenance: z.record(z.string()).default({}),
+  provenance: z.record(z.string(), z.string()).default({}),
   blocks: z.array(contentBlockSchema).default([]),
   hungarianInEnglish: z.array(z.string().min(1)).default([]),
   srsItems: z.array(srsItemSchema).default([]),
@@ -200,7 +200,7 @@ export const scenarioSchema = z
     version: z.number().int().positive(),
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     sources: z.array(z.string().min(1)).min(1),
-    provenance: z.record(z.string()).optional()
+    provenance: z.record(z.string(), z.string()).optional()
   })
   .strict();
 
@@ -368,7 +368,7 @@ export const examSchema = z
     version: z.number().int().positive(),
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     sources: z.array(z.string()).default([]),
-    provenance: z.record(z.string()).default({}),
+    provenance: z.record(z.string(), z.string()).default({}),
     passRule: z.array(passRule).min(1),
     sections: z.array(sectionSchema).min(1)
   })
@@ -411,7 +411,7 @@ export const writingSchema = z
     status: z.enum(['draft', 'reviewed', 'community_verified']),
     version: z.number().int().min(1),
     sources: z.array(z.string()).min(1),
-    provenance: z.record(z.unknown()).optional(),
+    provenance: z.record(z.string(), z.unknown()).optional(),
     prompts: z
       .array(
         z
@@ -544,7 +544,7 @@ export const drillSchema = z
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     srs: z.array(z.string()).default([]), // review cards that every answer counts for
     sources: z.array(z.string()).default([]),
-    provenance: z.record(z.string()).default({}),
+    provenance: z.record(z.string(), z.string()).default({}),
     frames: z.array(drillFrameSchema).min(1)
   })
   .strict()
@@ -638,7 +638,7 @@ export const grammarSchema = z
     version: z.number().int().positive(),
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     sources: z.array(z.string()).default([]),
-    provenance: z.record(z.string()).default({}),
+    provenance: z.record(z.string(), z.string()).default({}),
     lessons: z.array(kebab).default([]).refine(unique, 'the same lesson twice'),
     related: z.array(kebab).default([]).refine(unique, 'the same topic twice'),
     drill: kebab,
@@ -781,10 +781,11 @@ export const storySchema = z
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     minutes: z.number().int().positive(),
     illustration: illustrationSchema.optional(),
+    notes: z.array(z.object({ hu: hungarian, en: z.string().trim().min(1) }).strict()).optional(),
     newWords: z.array(hungarian).max(8, 'at most 8 new words').default([]),
     newGrammar: z.array(z.union([grammarTag, z.enum(COMBINATIONS)])).default([]),
     sources: z.array(z.string()).default([]),
-    provenance: z.record(z.string()).default({}),
+    provenance: z.record(z.string(), z.string()).default({}),
     sentences: z.array(storySentence).min(1),
     questions: z.array(storyQuestion).min(3).max(5).optional(),
     // `n` is the number of the phrase's review card, which learners hold: it stays with the phrase.
@@ -813,6 +814,7 @@ export const storySchema = z
 export const grammarLevelsSchema = z
   .object({
     tags: z.record(
+      z.string(),
       z
         .object({
           level: z.enum(STORY_LEVELS).nullable(), // null: the course does not teach it
@@ -832,4 +834,35 @@ export const grammarLevelsSchema = z
     const extra = Object.keys(g.tags).filter((t) => !known.includes(t));
     if (missing.length || extra.length)
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing: ${missing.join(', ') || 'none'}; not a tag: ${extra.join(', ') || 'none'}` });
+  });
+
+const bankItem = examItem.and(z.object({ sources: z.array(z.string()).min(1) }));
+
+/** content/cultural/<topic>.yaml: one topic of the cultural knowledge exam (docs/content-authoring.md). */
+export const culturalSchema = z
+  .object({
+    id: z.enum(EXAM_TOPICS),
+    title: taskText,
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']),
+    provenance: z.record(z.string(), z.string()).default({}),
+    words: z
+      .array(z.object({ hu: hungarian, en: z.string().min(1) }).strict())
+      .min(30)
+      .max(50),
+    // By key: where the facts of the questions were checked. A question names its own.
+    sources: z.record(z.string(), z.object({ title: z.string().min(1), url: z.string().url().startsWith('https://') }).strict()),
+    questions: z.array(bankItem).length(20)
+  })
+  .strict()
+  .superRefine((t, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    t.questions.forEach((q, i) => {
+      // Learners' answers are kept by this id, and the mocks name it.
+      const id = `${t.id}-${String(i + 1).padStart(2, '0')}`;
+      if (q.id !== id) fail(`question ${i + 1} must have the id ${id}, not ${q.id}`);
+      if (!(/** @type {{ translation?: string }} */ (q.payload).translation)) fail(`${q.id}: no translation`);
+      for (const key of q.sources) if (!t.sources[key]) fail(`${q.id}: no source ${key}`);
+    });
+    for (const key of Object.keys(t.sources)) if (!t.questions.some((q) => q.sources.includes(key))) fail(`source ${key} is not used`);
   });

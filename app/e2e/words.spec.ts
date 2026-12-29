@@ -1,5 +1,6 @@
 import type { Page, Request } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { houseExampleIsCertain } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
@@ -50,13 +51,21 @@ test('a word added from a lesson is on the review page, and a marked word stays 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/review');
-  const card = page.getByRole('button', { name: 'flip review card' });
-  await expect(card).toContainText('ház');
   await expect(page.getByRole('button', { name: 'Hear the word' })).toHaveCount(0);
-  await card.click();
-  await expect(card).toContainText('house');
   const graded = saved(page, '/api/review');
-  await page.getByRole('button', { name: 'Knew it' }).click();
+  if (await houseExampleIsCertain()) {
+    await page.getByLabel('The missing word').fill('házatok');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.getByTestId('feedback')).toContainText('Correct');
+    await expect(page.getByText('ház = house', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: 'Next' }).click();
+  } else {
+    const card = page.getByRole('button', { name: 'flip review card' });
+    await expect(card).toContainText('ház');
+    await card.click();
+    await expect(card).toContainText('house');
+    await page.getByRole('button', { name: 'Knew it' }).click();
+  }
   await graded;
   await expect(page.getByTestId('review-done')).toBeVisible();
   expect(errors).toEqual([]);
