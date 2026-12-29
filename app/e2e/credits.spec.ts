@@ -31,3 +31,11 @@ test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await shots(page, 'R07', 'credits');
 });
+
+test('the licence text of the Inter font can be read from the credits', async ({ page }) => {
+  await page.goto('/credits');
+  const link = page.getByRole('row', { name: 'Inter typeface' }).getByRole('link', { name: 'SIL Open Font Licence 1.1' });
+  const answer = await page.request.get((await link.getAttribute('href'))!);
+  expect(answer.status()).toBe(200);
+  expect(await answer.text()).toContain('SIL OPEN FONT LICENSE Version 1.1');
+});

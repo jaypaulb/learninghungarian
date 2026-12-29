@@ -132,6 +132,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
   - `npx playwright test` skips all this. Use `npm run test:e2e -- <options>`.
 
   If the script prints that the machine does not allow a private network, the tests still run, but a container can fail them. Nothing is retried: a failed or flaky test is a failure.
+- **Arial or Roboto must be installed** (`sudo apt-get install -y fontconfig fonts-roboto`). `fonts.spec.ts` measures the fonts that show until Inter has loaded, which come from the machine. `dev-setup.sh` checks for one of them.
 - **Firefox** runs only `story-audio.spec.ts` and `offline-audio.spec.ts`; everything else runs in Chromium (`projects` in `app/playwright.config.ts`). For one browser: `npm run test:e2e -- --project=firefox`.
 - **Six unit test workers** (`app/vite.config.ts`), for the same reason as the four browser workers below. If a unit test times out, look for a wait or for too much work; do not raise its limit.
 - **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`. For the same reason a test may take 60 seconds, and one `expect` 15.

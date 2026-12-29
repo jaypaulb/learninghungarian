@@ -31,32 +31,40 @@ test('a Hungarian heading is drawn in Inter from this site, with no request to a
   expect(urls.filter((url) => /^https?:/.test(url) && !url.startsWith(baseURL!))).toEqual([]);
 });
 
-test('until Inter has loaded, text is as wide as Inter, so that the page does not move', async ({ playwright, baseURL }) => {
+test('until Inter has loaded, text is as wide as Inter, so that the page hardly moves', async ({ playwright, baseURL }) => {
   // The whole browser: the headless shell of the other tests rounds the width of each letter.
   const browser = await playwright.chromium.launch({ channel: 'chromium', args: ['--mute-audio', '--disable-audio-output'] });
   try {
     const page = await browser.newPage({ baseURL, deviceScaleFactor: 2 });
     await page.goto('/about');
-    const ratios = await page.evaluate(async () => {
-      const [inter, ...rest] = getComputedStyle(document.documentElement).fontFamily.split(',');
-      // Only the scaled ones: a desktop's own font can be right by chance. Without them, serif fails the test.
-      const fallback = [...rest.filter((f) => f.includes('Inter')), 'serif'].join();
+    const measured = await page.evaluate(async () => {
       const line = document.createElement('span');
       line.style.cssText = 'position:absolute;white-space:nowrap';
       line.textContent = document.querySelector('main')!.textContent!.replace(/\s+/g, ' ').slice(0, 2000);
       document.body.append(line);
+      /** Null if the font did not load: it is not declared, or not installed on this machine. */
       const width = async (family: string, weight: number) => {
-        line.style.fontFamily = family;
-        line.style.fontWeight = String(weight);
-        await Promise.allSettled(family.split(',').map((f) => document.fonts.load(`${weight} 16px ${f}`)));
+        const faces = await document.fonts.load(`${weight} 16px "${family}"`, line.textContent!).catch(() => []);
+        if (!faces.length || faces.some((f) => f.status !== 'loaded')) return null;
+        line.style.font = `${weight} 16px "${family}"`;
         return line.getBoundingClientRect().width;
       };
       const found = [];
-      for (const weight of [400, 600, 700]) found.push((await width(fallback, weight)) / (await width(inter, weight)));
+      for (const weight of [400, 600, 700]) {
+        const inter = await width('Inter', weight);
+        for (const family of ['Inter Arial', 'Inter Roboto']) found.push({ weight, family, inter, width: await width(family, weight) });
+      }
       return found;
     });
-    // Unscaled, Arial and Roboto are 2 to 8% off. Needs Arial or Roboto (fonts-roboto) on the machine.
-    for (const ratio of ratios) expect(Math.abs(ratio - 1), `fallback / Inter: ${ratios}`).toBeLessThan(0.03);
+    for (const weight of [400, 600, 700]) {
+      const loaded = measured.filter((m) => m.weight === weight && m.inter && m.width);
+      expect(
+        loaded.length,
+        `Neither "Inter Arial" nor "Inter Roboto" loaded at weight ${weight}. This test needs Arial or Roboto on the machine: sudo apt-get install -y fontconfig fonts-roboto. If one is installed, look at the @font-face rules in src/app.css.`
+      ).toBeGreaterThan(0);
+      // Unscaled, Arial and Roboto are 2 to 8% off.
+      for (const m of loaded) expect(Math.abs(m.width! / m.inter! - 1), `${m.family} at ${weight}, off from Inter by`).toBeLessThan(0.03);
+    }
   } finally {
     await browser.close();
   }
