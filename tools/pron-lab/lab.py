@@ -1,0 +1,314 @@
+"""Can a computer hear whether a Hungarian sound was said right? See README.md.
+
+    python lab.py choose     pick the recordings, by their text only
+    python lab.py listen     run both models over them (the slow part)
+    python lab.py score      judge every sound of interest
+    python lab.py report     the tables of docs/pron-lab/
+    python lab.py time       seconds per clip, one clip at a time
+
+Data is in $PRON_LAB (default ~/.cache/magyarul/z02), never in the repository.
+"""
+
+import collections
+import glob
+import hashlib
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+os.environ["CUDA_VISIBLE_DEVICES"] = ""  # before torch: the workstation's graphics card is not for this project
+import numpy as np
+import torch
+
+import core
+
+HERE = Path(__file__).parent
+APP = HERE.parent.parent / "app"
+LAB = Path(os.environ.get("PRON_LAB", Path.home() / ".cache/magyarul/z02"))
+DATA, OUT = LAB / "data", LAB / "results"
+MODELS = ["letters", "phones"]
+WORKERS = 4
+RARE = ["ty", "gy", "ny", "s", "sz", *sorted(core.VOWELS)]
+NATIVE_ACCENTS = {"", "budapesti", "Normál", "Nincs", "Nincs akcentusom"}  # of what the speakers wrote about themselves
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text())
+
+
+def write_lines(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+def read_lines(path):
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def audio_id(text):
+    return hashlib.sha1(text.strip().encode()).hexdigest()[:20]
+
+
+# --- which recordings ---------------------------------------------------------------------------------------------
+
+
+def names(text):
+    """Words with a capital inside a sentence: names, often foreign, not read by the rules of spelling."""
+    words = re.sub(r"[^\w\s]|_", " ", text).split()
+    return [k for k, w in enumerate(words) if w[0].isupper() and k > 0 or w[1:] != w[1:].lower()]
+
+
+def cover(rows, target, fill, per_speaker):
+    """Rows, in their (shuffled) order, until every rare sound has `target` places to judge; then on to `fill` rows."""
+    have, by, out, later = collections.Counter(), collections.Counter(), [], []
+    for r in rows:
+        words = core.sounds(r["text"])
+        if not words:
+            continue
+        found = collections.Counter(words[w][i][0] for w, i in core.scorable(words) if w not in r["names"])
+        useful = any(have[s] < target and found[s] for s in RARE)
+        if by[r["speaker"]] >= per_speaker or not useful:
+            later.append(r)
+            continue
+        out.append(r)
+        have += found
+        by[r["speaker"]] += 1
+    for r in later:
+        if len(out) >= fill:
+            break
+        if by[r["speaker"]] < per_speaker:
+            out.append(r)
+            by[r["speaker"]] += 1
+    print(r["set"], len(out), "clips,", len(by), "speakers;", dict(sorted(have.items())))
+    return out
+
+
+def pairs():
+    listed = read_json(HERE / "pairs.json")
+    for name in listed["drills"]:
+        text = (APP / f"content/drills/{name}.yaml").read_text()
+        for a, b in re.findall(r"\[\{ hu: (\w+),.*?\{ hu: (\w+),", text):
+            yield a, b
+    yield from map(tuple, listed["buy"])
+
+
+def choose():
+    import pyarrow.parquet as parquet
+
+    shuffle = random.Random(188).shuffle
+    clips = []
+
+    # FLEURS, test and train splits: neither model has seen it. It names no speakers, so each clip counts as its own.
+    rows = []
+    for line in [x for split in ("test", "train") for x in (DATA / f"fleurs-{split}.tsv").read_text().splitlines()]:
+        _, file, raw, *_ = line.split("\t")
+        rows.append({"set": "fleurs", "file": f"fleurs/{file}", "speaker": file, "text": raw, "names": names(raw)})
+    shuffle(rows)
+    clips += cover(rows, 150, 300, 1)
+
+    # Common Voice 17, test and train splits. Clips numbered above 26 million are newer than Common Voice 6.1
+    # (December 2020), which trained the letter model.
+    rows, files = [], sorted(glob.glob(str(DATA / "cv17/*.parquet")))
+    for file in files:
+        for r in parquet.read_table(file, columns=["client_id", "path", "sentence", "up_votes", "down_votes", "accent"]).to_pylist():
+            name = Path(r["path"]).name
+            if int(re.search(r"\d+", name)[0]) < 26_000_000 or r["down_votes"] or r["up_votes"] < 2 or (r["accent"] or "") not in NATIVE_ACCENTS:
+                continue
+            speaker = hashlib.sha1(r["client_id"].encode()).hexdigest()[:8]
+            rows.append({"set": "cv", "file": f"cv/{name}", "speaker": speaker, "text": r["sentence"], "names": names(r["sentence"])})
+    shuffle(rows)
+    chosen = cover(rows, 150, 400, 4)
+    clips += chosen
+    wanted = {Path(r["file"]).name for r in chosen}
+    (DATA / "cv").mkdir(exist_ok=True)
+    for file in files:
+        for r in parquet.read_table(file, columns=["path", "audio"]).to_pylist():
+            if (name := Path(r["path"]).name) in wanted:
+                (DATA / "cv" / name).write_bytes(r["audio"]["bytes"])
+
+    manifest = read_json(APP / "audio-manifest.json")
+    voices = {(entry["text"], f["voice"]): f for entry in manifest.values() for f in entry["files"]}
+    # Wikimedia Commons: single words. One person recorded nearly all of them; the others are too few to count.
+    rows = [{"set": "commons", "file": f"clips/commons/{audio_id(text)}.mp3", "speaker": f["author"], "text": text, "names": []}
+            for (text, voice), f in sorted(voices.items()) if voice == "commons" and f["author"] == "Panda10" and " " not in text]
+    rows = [r for r in rows if (DATA / r["file"]).exists()]
+    shuffle(rows)
+    in_pairs = {w for pair in pairs() for w in pair}
+    word_clips = cover(rows, 150, 0, 10**9)
+    have = {r["file"] for r in word_clips}
+    clips += word_clips + [r for r in rows if r["text"] in in_pairs and r["file"] not in have]
+
+    # ElevenLabs: the words of the pairs, in six voices. "listen": the course's own check doubts the clip.
+    for word in sorted(in_pairs | {slip for _, slip in read_json(HERE / "pairs.json")["slips"]}):
+        for voice in ["f", "m", "f2", "m2", "f3", "m3"]:
+            for file in (f"bought/{voice}/{audio_id(word)}.mp3", f"clips/{voice}/{audio_id(word)}.mp3"):
+                if (DATA / file).exists():
+                    if file.startswith("clips") and voices[(word, voice)].get("qa") != "pass":
+                        break
+                    clips.append({"set": "tts", "file": file, "speaker": voice, "text": word, "names": []})
+                    break
+    print(collections.Counter(c["set"] for c in clips))
+    write_lines(OUT / "clips.jsonl", clips)
+
+
+# --- the models ----------------------------------------------------------------------------------------------------
+
+
+def load_audio(file):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(file), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32)
+
+
+def load_model(name):
+    from transformers import Wav2Vec2ForCTC
+
+    return Wav2Vec2ForCTC.from_pretrained(LAB / "hf" / name).eval()
+
+
+def hear(model, audio):
+    x = torch.from_numpy((audio - audio.mean()) / np.sqrt(audio.var() + 1e-7))[None]
+    with torch.inference_mode():
+        return torch.log_softmax(model(x).logits[0], -1).numpy()
+
+
+def heard_path(name, clip):
+    return OUT / name / (clip["file"].replace("/", "_") + ".npy")
+
+
+def listen_part(job):
+    name, clips = job
+    torch.set_num_threads(1)
+    model = load_model(name)
+    for clip in clips:
+        path = heard_path(name, clip)
+        if not path.exists():
+            part = path.with_suffix(".part.npy")  # renamed when whole, so a stopped run can be carried on
+            np.save(part, hear(model, load_audio(DATA / clip["file"])).astype(np.float16))
+            part.replace(path)
+
+
+def listen(names=MODELS):
+    clips = read_lines(OUT / "clips.jsonl")
+    for name in names:
+        (OUT / name).mkdir(parents=True, exist_ok=True)
+        start = time.time()
+        with ProcessPoolExecutor(WORKERS) as pool:
+            list(pool.map(listen_part, [(name, clips[k::WORKERS]) for k in range(WORKERS)]))
+        print(name, len(clips), "clips", round(time.time() - start), "s", flush=True)
+
+
+# --- judging -------------------------------------------------------------------------------------------------------
+
+
+def judge(clip, expected, places, heard, vocab, loud):
+    """What the models make of each (word, position) in `places` when `expected` should have been said."""
+    rows = [{"sound": expected[w][i][0], "word": "".join(s for s, _ in expected[w])} for w, i in places]
+    targets, where = [], []
+    for k, (w, i) in enumerate(places):
+        for c in core.candidates(expected[w][i][0]):
+            targets.append(core.tokens(core.swap(expected, w, i, c), vocab["letters"], "letters"))
+            where.append((k, c))
+    for (k, c), score in zip(where, core.ctc_scores(heard["letters"], targets) if targets else []):
+        rows[k].setdefault("letters", {})[c] = round(float(score), 3)
+    for name in MODELS:
+        lengths = core.durations(heard[name], expected, vocab[name], name, loud)
+        flat = np.concatenate(lengths)
+        for row, (w, i) in zip(rows, places):
+            own = lengths[w][i]
+            row[f"length_{name}"] = round(float(np.log(own / ((flat.sum() - own) / max(1, len(flat) - 1)))), 3)
+    logp = heard["phones"]
+    frames = core.confidence_frames(logp, core.tokens(expected, vocab["phones"], "phones"))
+    start = np.cumsum([0, *map(len, expected)])
+    for row, (w, i) in zip(rows, places):
+        mean = logp[frames[start[w] + i]].mean(0)
+        row["confidence"] = {c: round(float(mean[vocab["phones"][core.PHONES[c]]]), 3) for c in core.candidates(row["sound"])}
+    return rows
+
+
+def score_part(clips):
+    torch.set_num_threads(1)
+    vocab = {name: read_json(LAB / "hf" / name / "vocab.json") for name in MODELS}
+    partners = collections.defaultdict(set)
+    for a, b in pairs():
+        partners[a].add(b)
+        partners[b].add(a)
+    slips = collections.defaultdict(set)
+    for word, slip in read_json(HERE / "pairs.json")["slips"]:
+        slips[slip].add(word)
+    partners, slips = dict(partners), dict(slips)  # so that looking a word up does not add it
+    out = []
+    for clip in clips:
+        heard = {name: np.load(heard_path(name, clip)).astype(np.float64) for name in MODELS}
+        loud = core.loud_frames(load_audio(DATA / clip["file"]), len(heard["letters"]))
+        said = core.sounds(clip["text"])
+        if sum(map(len, said)) == 1:
+            continue  # the name of a letter: nothing to compare its length with, and `s` is called "es"
+        places = [p for p in core.scorable(said) if p[0] not in clip["names"]]
+        plain = [p for p in places if said[p[0]][p[1]][0] in "gdtn"]
+        places = [p for p in places if p not in plain] + random.Random(clip["file"]).sample(plain, min(2, len(plain)))
+        base = {"set": clip["set"], "file": clip["file"], "speaker": clip["speaker"], "said": clip["text"]}
+        for row, (w, i) in zip(judge(clip, said, places, heard, vocab, loud), places):
+            if clip["text"] not in slips:
+                out.append({**base, "kind": "right", "actual": said[w][i][0], **row})
+        if clip["set"] in ("tts", "commons"):
+            for other in sorted(partners.get(clip["text"], set()) | slips.get(clip["text"], set())):
+                [expected] = core.sounds(other)
+                differ = [i for i, (x, y) in enumerate(zip(expected, said[0])) if x != y]
+                if len(expected) != len(said[0]) or len(differ) != 1:
+                    continue
+                [row] = judge(clip, [expected], [(0, differ[0])], heard, vocab, loud)
+                out.append({**base, "kind": "slip" if other in slips.get(clip["text"], ()) else "wrong", "actual": said[0][differ[0]][0], **row})
+    return out
+
+
+def score():
+    clips = read_lines(OUT / "clips.jsonl")
+    with ProcessPoolExecutor(WORKERS) as pool:
+        parts = pool.map(score_part, [clips[k :: WORKERS * 4] for k in range(WORKERS * 4)])
+        rows = [r for part in parts for r in part]
+    judged = {r["file"] for r in rows if r["kind"] == "right"}
+    slips = {slip for _, slip in read_json(HERE / "pairs.json")["slips"]}
+    lost = [c["file"] for c in clips if c["set"] == "tts" and c["text"] not in slips and c["file"] not in judged]
+    assert not lost, f"correct clips that were not judged: {lost[:5]}"
+    write_lines(OUT / "scores.jsonl", rows)
+    print(len(rows), collections.Counter((r["set"], r["kind"]) for r in rows))
+
+
+def seconds():
+    clips = read_lines(OUT / "clips.jsonl")
+    vocab = {name: read_json(LAB / "hf" / name / "vocab.json") for name in MODELS}
+    for threads in (1, 4):
+        torch.set_num_threads(threads)
+        for name in MODELS:
+            model = load_model(name)
+            for kind in ("commons", "tts", "cv", "fleurs"):
+                took, lengths = [], []
+                for clip in [c for c in clips if c["set"] == kind][:11]:
+                    start = time.perf_counter()
+                    audio = load_audio(DATA / clip["file"])
+                    logp = hear(model, audio)
+                    said = core.sounds(clip["text"])
+                    w, i = next(core.scorable(said))
+                    core.ctc_scores(logp, [core.tokens(core.swap(said, w, i, c), vocab[name], name) for c in core.candidates(said[w][i][0])])
+                    core.durations(logp, said, vocab[name], name, core.loud_frames(audio, len(logp)))
+                    took.append(time.perf_counter() - start)
+                    lengths.append(len(audio) / 16000)
+                print(f"{name}, {threads} thread(s), {kind}: median {np.median(took[1:]):.2f} s for clips of {np.median(lengths[1:]):.1f} s", flush=True)
+
+
+if __name__ == "__main__":
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    if command == "report":
+        import report
+
+        report.main(read_lines(OUT / "clips.jsonl"), read_lines(OUT / "scores.jsonl"))
+    elif command in ("choose", "listen", "score", "time"):
+        {"choose": choose, "listen": listen, "score": score, "time": seconds}[command]()
+    else:
+        sys.exit(__doc__)

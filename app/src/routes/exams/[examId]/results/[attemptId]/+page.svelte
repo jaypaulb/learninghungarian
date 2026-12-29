@@ -96,7 +96,7 @@
     </div>
   {/if}
   {#if notScored.length}
-    <p class="mt-4" data-testid="left-out">{notScored.join(', ')} was not scored, so the pass rules are applied to the scored sections only.</p>
+    <p class="mt-4" data-testid="left-out">{notScored.join(' and ')} {notScored.length > 1 ? 'were' : 'was'} not scored, so the pass rules are applied to the scored sections only.</p>
   {/if}
 
   <ul class="mt-4 space-y-3" data-testid="verdicts">
