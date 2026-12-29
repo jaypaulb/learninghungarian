@@ -154,6 +154,21 @@ No test may call a real service or need a key.
 
 Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.
 
+## Merging a content branch
+
+From the repository root, run `git fetch origin && git merge origin/main`.
+If Git stops on `app/audio-manifest.json`, run `(cd app && npm run audio:merge)`
+before staging the file. Check the counts. A clash leaves the file untouched.
+Resolve any clashes and other conflicts first (see [Audio](content-authoring.md#audio)).
+
+After reviewing the merge, run:
+
+```bash
+git add app/audio-manifest.json
+git commit
+cd app && npm run audio:pull && npm run audio:verify
+```
+
 ## Adding a content type
 
 New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
