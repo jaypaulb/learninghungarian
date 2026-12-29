@@ -25,7 +25,7 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 
 The pinned file gives `v10 sha256:d451d0aca42075ce` with importer revision 10.
 See the [revision 10 comparison and content inventory](importer-revision-10-differences.md).
-The [coverage report](coverage.md) and the published sentence corpus still describe revision 9.
+The [coverage report](coverage.md) and the published sentence corpus belong to it.
 
 | | |
 |---|---|
@@ -249,7 +249,7 @@ npm run dict:sentences -- --sample                                  # the corpus
 ```
 
 The corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
-assets repository (`data-tatoeba-hu-en-2026-12-28-r9`); `--sample` rewrites the committed
+assets repository (`data-tatoeba-hu-en-2026-12-28-r10`); `--sample` rewrites the committed
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
@@ -269,9 +269,9 @@ clip from the course is not made again.
 ```bash
 source scripts/dev-env.sh && cd app
 npm run dict:audio -- --dry-run                                  # what is missing, characters, allowance
-ELEVENLABS_API_KEY=... npm run dict:audio -- --bundle dict-2     # --limit <n> clips, --words-only
+ELEVENLABS_API_KEY=... npm run dict:audio -- --bundle dict-4     # a new name each time; --limit <n> clips, --words-only
 npm run audio:qa                                                 # ElevenLabs speech-to-text: needs ELEVENLABS_API_KEY, billed
-npm run audio:push -- dict-2                                     # then commit audio-manifest.json
+npm run audio:push -- dict-4                                     # then commit audio-manifest.json
 npm run dict:coverage                                            # writes docs/word-engine/coverage.md
 ```
 
