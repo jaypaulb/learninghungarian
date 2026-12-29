@@ -604,4 +604,26 @@ test.describe('read-along: the word that is being said', () => {
       files.close();
     }
   });
+
+  test.describe('in a saved copy of the story', () => {
+    test.use({ serviceWorkers: 'allow' });
+
+    test('is marked when the site cannot be reached', async ({ page }) => {
+      const { url, app } = await startApp({}); // its own, to be stopped
+      try {
+        await page.goto(`${url}${STORY}`);
+        await page.getByRole('button', { name: 'Save for offline' }).click();
+        await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
+        // Really gone, because Playwright's offline mode does not reach Firefox's service worker.
+        app.kill();
+        await expect.poll(() => fetch(`${url}/health`).then(() => 'reached', () => 'gone')).toBe('gone');
+        await page.reload();
+        await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible();
+        await one(page, 1).click();
+        await expect(marked(page)).toHaveCount(1);
+      } finally {
+        app.kill();
+      }
+    });
+  });
 });
