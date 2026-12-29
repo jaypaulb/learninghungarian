@@ -693,7 +693,7 @@ test.describe('a site that changes', () => {
         await page.goto(url + '/review');
         expect(await savedAnswer()).toBe('copy');
         await page.getByRole('button', { name: 'flip review card' }).click();
-        await page.getByRole('button', { name: knewIt }).click();
+        await page.getByRole('button', { name: knewIt, exact: true }).click();
         await expect.poll(async () => (await held(page)).events).toBe(1);
 
         // Session replaced in another tab without an explicit sign-out or a storage wipe.
@@ -733,9 +733,15 @@ test.describe('a site that changes', () => {
       await expect(title).toBeVisible();
       for (const event of ['focus', 'pageshow', 'visibilitychange'])
         for (const [value, titles] of [['someone-else', 0], [mine, 1]] as const) {
-          await context.addCookies([{ name: 'lh_account', value, url }]);
-          // A moment later: the page loads itself again, which must not cut off this call.
-          await page.evaluate((name) => void setTimeout(() => (name === 'visibilitychange' ? document : window).dispatchEvent(new Event(name))), event);
+          // Both at once, a moment later: an event of the browser's own also makes the page load itself again, which must not cut off this call.
+          await page.evaluate(
+            ([name, value]) =>
+              void setTimeout(() => {
+                document.cookie = `lh_account=${value}; path=/`;
+                (name === 'visibilitychange' ? document : window).dispatchEvent(new Event(name));
+              }),
+            [event, value]
+          );
           await expect(title).toHaveCount(titles);
           await expect(page.getByRole('heading', { name: heading })).toBeVisible();
         }
