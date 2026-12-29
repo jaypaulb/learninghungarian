@@ -1,0 +1,298 @@
+id: story-csupa-otos
+title: "Csupa ötös"
+titleEn: "All fives"
+level: A2
+series: budapest
+position: 29
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "ötös", "bizonyítvány", "csupa", "egyes" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Június volt. Ez volt az iskola utolsó napja."
+    en: "It was June. It was the last day of school."
+    tokens:
+      - { t: "Június", g: "June", lemma: "június" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "napja", g: "day (of)", lemma: "nap", parts: ["nap", "ja"] }
+  - id: s2
+    hu: "Lili nagymamája Budapesten volt."
+    en: "Lili's grandma was in Budapest."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nagymamája", g: "her grandma", lemma: "nagymama", parts: ["nagymamá", "ja"] }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s3
+    hu: "Lili gyorsan hazajött. Egy nagy papír volt nála."
+    en: "Lili came home quickly. She had a big sheet of paper with her."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "hazajött", g: "came home", lemma: "hazajön", parts: ["haza", "jött"], checked: "past tense of hazajön: haza + jött" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with her", lemma: "nála" }
+  - id: s4
+    hu: "– Nagymama, itt a bizonyítvány! – mondta."
+    en: "\"Grandma, here's my school report!\" she said."
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bizonyítvány", g: "school report", lemma: "bizonyítvány" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s5
+    hu: "A nagymama megnézte. Magyar: ötös. Matek: ötös. Rajz: ötös."
+    en: "Grandma looked at it. Hungarian: five. Maths: five. Art: five."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "megnézte", g: "looked at", lemma: "megnéz", parts: ["megnéz", "t", "e"] }
+      - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+      - { t: "Matek", g: "maths", lemma: "matek" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+      - { t: "Rajz", g: "art, drawing", lemma: "rajz" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+  - id: s6
+    hu: "Az arca most nagyon komoly volt."
+    en: "Her face was very serious now."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "arca", g: "her face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s7
+    hu: "– Csupa ötös... – mondta. – Semmi baj, Lili. Nem a jegy a fontos."
+    en: "\"All fives...\" she said. \"Never mind, Lili. Marks aren't what matters.\""
+    tokens:
+      - { t: "Csupa", g: "all, nothing but", lemma: "csupa" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Semmi", g: "no", lemma: "semmi" }
+      - { t: "baj", g: "problem", lemma: "baj" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jegy", g: "mark", lemma: "jegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+  - id: s8
+    hu: "– Nem? – kérdezte Lili."
+    en: "\"They aren't?\" asked Lili."
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s9
+    hu: "– Nem. A magyar nagyon nehéz nyelv. Én egy szót sem értek!"
+    en: "\"No. Hungarian is a very difficult language. I don't understand a word!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nehéz", g: "hard", lemma: "nehéz", pos: adj }
+      - { t: "nyelv", g: "language", lemma: "nyelv" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "értek", g: "I understand", lemma: "ért", parts: ["ért", "ek"] }
+  - id: s10
+    hu: "– De nagymama, ez csupa ötös!"
+    en: "\"But Grandma, it's all fives!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "csupa", g: "all, nothing but", lemma: "csupa" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+  - id: s11
+    hu: "– Tudom, tudom. Nyáron majd együtt tanulunk. Mindennap!"
+    en: "\"I know, I know. In the summer we'll study together. Every day!\""
+    tokens:
+      - { t: "Tudom", g: "I know it", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "Nyáron", g: "in summer", lemma: "nyár", parts: ["Nyár", "on"] }
+      - { t: "majd", g: "then, later", lemma: "majd" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "tanulunk", g: "we'll study", lemma: "tanul", parts: ["tanul", "unk"] }
+      - { t: "Mindennap", g: "every day", lemma: "mindennap" }
+  - id: s12
+    hu: "– Mindennap?! – kérdezte Lili, és majdnem sírt."
+    en: "\"Every day?!\" Lili asked, nearly in tears."
+    tokens:
+      - { t: "Mindennap", g: "every day", lemma: "mindennap" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+  - id: s13
+    hu: "Este Kati néni kopogott. Egy nagy torta volt nála."
+    en: "In the evening Auntie Kati knocked. She had a big cake with her."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with her", lemma: "nála" }
+  - id: s14
+    hu: "– Lili, csupa ötös! – mondta boldogan. – Az egész ház tudja már!"
+    en: "\"Lili, all fives!\" she said happily. \"Everyone in the building already knows!\""
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "csupa", g: "all, nothing but", lemma: "csupa" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "tudja", g: "knows", lemma: "tud", parts: ["tud", "ja"], tags: ["3sg", "definite", "present"] }
+      - { t: "már", g: "already", lemma: "már" }
+  - id: s15
+    hu: "A nagymama nem értette a dolgot."
+    en: "Grandma didn't understand this."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értette", g: "understood", lemma: "ért", parts: ["ért", "ett", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dolgot", g: "matter (object)", lemma: "dolog", parts: ["dolg", "ot"] }
+  - id: s16
+    hu: "– Torta? – kérdezte. – De miért?"
+    en: "\"A cake?\" she asked. \"But why?\""
+    tokens:
+      - { t: "Torta", g: "cake", lemma: "torta" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "miért", g: "why", lemma: "miért" }
+  - id: s17
+    hu: "– Mert az ötös nagyon jó jegy, anya! – mondta David. – Az egyes a rossz!"
+    en: "\"Because a five is a very good mark, Mum!\" said David. \"A one is the bad mark!\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "jegy", g: "mark", lemma: "jegy" }
+      - { t: "anya", g: "mum", lemma: "anya" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyes", g: "one (the mark)", lemma: "egyes" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+  - id: s18
+    hu: "A nagymama még egyszer megnézte a bizonyítványt."
+    en: "Grandma looked at the report once more."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "még", g: "more (once more)", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "megnézte", g: "looked at", lemma: "megnéz", parts: ["megnéz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bizonyítványt", g: "school report (object)", lemma: "bizonyítvány", parts: ["bizonyítvány", "t"] }
+  - id: s19
+    hu: "– Nálunk az egyes a jó – mondta. – Az ötös pedig nagyon rossz."
+    en: "\"Where we come from, a one is good,\" she said. \"And a five is very bad.\""
+    tokens:
+      - { t: "Nálunk", g: "at our place (where we come from)", lemma: "nála", pos: pron }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyes", g: "one (the mark)", lemma: "egyes" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+      - { t: "pedig", g: "and, as for", lemma: "pedig" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+  - id: s20
+    hu: "– És milyen volt apa bizonyítványa? – kérdezte Lili."
+    en: "\"And what was Dad's report like?\" asked Lili."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "milyen", g: "what ... like", lemma: "milyen" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "apa", g: "dad", lemma: "apa" }
+      - { t: "bizonyítványa", g: "his school report", lemma: "bizonyítvány", parts: ["bizonyítvány", "a"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s21
+    hu: "David az ablakot nézte."
+    en: "David looked at the window."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakot", g: "window (object)", lemma: "ablak", parts: ["ablak", "ot"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s22
+    hu: "– Csupa ötös – mondta a nagymama."
+    en: "\"All fives,\" said Grandma."
+    tokens:
+      - { t: "Csupa", g: "all, nothing but", lemma: "csupa" }
+      - { t: "ötös", g: "five (the mark)", lemma: "ötös" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen volt Lili bizonyítványa?"
+      options: [ "Nagyon jó", "Nagyon rossz", "Nem volt kész" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt komoly a nagymama arca?"
+      options: [ "Mert fáradt volt.", "Mert Lili nem volt otthon.", "Mert nem értette a magyar jegyeket." ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik jegy rossz a magyar iskolában?"
+      options: [ "Az egyes", "A négyes", "Az ötös" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit hozott Kati néni?"
+      options: [ "Egy könyvet", "Virágot", "Egy tortát" ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Semmi baj.", en: "Never mind." }
+  - { n: 2, hu: "Én egy szót sem értek!", en: "I don't understand a word!" }
+  - { n: 3, hu: "Nyáron majd együtt tanulunk.", en: "In the summer we'll study together." }
+  - { n: 4, hu: "Az egész ház tudja már!", en: "Everyone in the building already knows!" }

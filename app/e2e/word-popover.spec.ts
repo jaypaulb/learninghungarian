@@ -31,6 +31,8 @@ async function tabStops(page: Page) {
     stops.push(stop.trim());
   }
 }
+// The button that saves a page is no tab stop until the browser's store has answered: count after that.
+const saveReady = (page: Page) => expect(page.getByTestId('save-offline').getByRole('button').first()).toBeEnabled();
 const lookups = (page: Page) => {
   const sent: string[] = [];
   page.on('request', (r) => void (new URL(r.url()).pathname === '/api/word' && sent.push(r.url())));
@@ -520,10 +522,12 @@ test.describe('with an empty dictionary, as the live site has', () => {
   test('with the switch off, a lesson tabs and reads as plain text, but for the switch', { tag: '@a11y' }, async ({ page }) => {
     for (const lesson of ['a1-greetings', 'a1-pronouns-questions']) {
       await page.goto(`${site.url}/learn/${lesson}`);
+      await saveReady(page);
       const stops = await tabStops(page);
       const read = await page.locator('main').ariaSnapshot();
       await page.goto(`/learn/${lesson}`);
       await expect(page.locator('[data-at]').first()).toBeVisible();
+      await saveReady(page);
       expect(await page.locator('main').ariaSnapshot()).toContain('Look up words with the keyboard');
       expect((await page.locator('main').ariaSnapshot()).replace(/^.*(switch|Look up words with the keyboard).*\n/gm, '')).toBe(read);
       const withWords = await tabStops(page);
