@@ -625,6 +625,9 @@ test('/help is linked from the footer, shows every picture and is within the bud
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Help' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Help' })).toBeVisible();
+  const downloads = page.getByRole('region', { name: 'Printing and downloads' });
+  await expect(downloads.getByRole('link', { name: 'Downloads' })).toHaveAttribute('href', '/data');
+  await expect(downloads.getByRole('link', { name: 'Anki decks' })).toHaveAttribute('href', '/data/anki');
   await expectWithinBudget(page);
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 });

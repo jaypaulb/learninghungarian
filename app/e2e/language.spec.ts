@@ -72,6 +72,17 @@ test('what is not translated yet is in English and says so', { tag: '@a11y' }, a
   await expectNoA11yViolations(page);
 });
 
+test('a lesson prints in German, and the sheet says who translated it', async ({ page }) => {
+  await page.goto(LESSON);
+  await choose(page, 'Deutsch');
+  await expect(page.getByRole('button', { name: 'Drucken' })).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lösungen' })).toBeVisible();
+  await expect(note(page)).toBeVisible();
+  await expect(page.locator('nav:visible, button:visible, input:visible, select:visible')).toHaveCount(0);
+});
+
 test('the start page and the pages for signing in are in German', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Deutsch' }).first().click();
