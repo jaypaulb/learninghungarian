@@ -356,7 +356,6 @@ sentences:
   - id: s16
     hu: "– Paprika is itt van – teszi hozzá Lili. – De ő legalább nem bújt el. A macska az út mellett ül, és ásít."
     en: "\"Paprika is here, too,\" adds Lili. \"But at least he didn't hide.\" The cat is sitting by the road, yawning."
-    paragraph: true
     tokens:
       - { t: "Paprika", g: "Paprika", name: true, checked: "the name of the cat" }
       - { t: "is", g: "also", lemma: "is" }

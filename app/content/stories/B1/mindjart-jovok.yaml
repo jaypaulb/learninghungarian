@@ -312,7 +312,6 @@ sentences:
   - id: s18
     hu: "– Gyertek át hozzám! Nálam működik a fűtés. Nálam meleg van."
     en: "\"Come over to my place! The heating works at my place. It's warm at my place.\""
-    paragraph: true
     tokens:
       - { t: "Gyertek", g: "come! (several people)", lemma: "jön" }
       - { t: "át", g: "over", lemma: "át" }

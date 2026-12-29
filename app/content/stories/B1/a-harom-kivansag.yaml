@@ -132,7 +132,6 @@ sentences:
   - id: s5
     hu: "– Akkor azt mondta, hogy három kívánságunk lehet. Csak ki kell mondanunk, mit kívánunk, és megkapjuk. De csak hármat!"
     en: "\"Then she said that we could have three wishes. We only have to say what we wish for, and we'll get it. But only three!\""
-    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }

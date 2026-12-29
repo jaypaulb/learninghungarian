@@ -214,7 +214,6 @@ sentences:
   - id: s12
     hu: "– Mit írt a futár a papírra? – kérdezi Péter. – Nem tudom elolvasni."
     en: "\"What did the courier write on the paper?\" asks Péter. \"I can't read it.\""
-    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
@@ -245,7 +244,6 @@ sentences:
   - id: s13
     hu: "– Kinek adta oda?"
     en: "\"Who did she give it to?\""
-    paragraph: true
     tokens:
       - { t: "Kinek", g: "to whom", lemma: "ki", parts: ["Ki", "nek"] }
       - { t: "adta", g: "she gave", lemma: "ad", parts: ["ad", "t", "a"] }
