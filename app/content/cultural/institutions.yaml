@@ -1,6 +1,6 @@
 id: institutions
 title: { en: "Parliament, the President and the Government", hu: "Az Alaptörvény alapvető intézményei" }
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -82,7 +82,7 @@ questions:
     type: dropdown
     points: 2
     sources: [guide-p38]
-    explanation: "The prime minister ('miniszterelnök') leads the Government."
+    explanation: "The prime minister ('`miniszterelnök`') leads the Government."
     payload:
       prompt: "A Kormány vezetője ___."
       translation: "The head of the Government is ___. (the prime minister / the speaker of Parliament / the president of the republic)"
@@ -148,7 +148,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p36]
-    explanation: "The 'Alaptörvény' (Fundamental Law) stands above all other laws."
+    explanation: "The '`Alaptörvény`' (Fundamental Law) stands above all other laws."
     payload:
       prompt: "Magyarország alkotmányának a neve: ___."
       translation: "The name of the constitution of Hungary is ___."
@@ -213,7 +213,7 @@ questions:
     type: mcq
     points: 2
     sources: [fundamental-law, guide-p37]
-    explanation: "Parliament adopts the budget ('költségvetés')."
+    explanation: "Parliament adopts the budget ('`költségvetés`')."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Ki fogadja el Magyarország központi költségvetését?"
@@ -246,7 +246,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "Two thirds ('kétharmad') of all members of Parliament must vote for the amendment."
+    explanation: "Two thirds ('`kétharmad`') of all members of Parliament must vote for the amendment."
     payload:
       prompt: "Az Alaptörvényt csak akkor lehet módosítani, ha az összes képviselőnek legalább a ___ igennel szavaz."
       translation: "The Fundamental Law can only be amended if at least ___ of all members of Parliament vote yes."
@@ -268,7 +268,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "The highest court is called the 'Kúria'."
+    explanation: "The highest court is called the '`Kúria`'."
     payload:
       prompt: "Magyarország legfőbb bírósági szerve a ___."
       translation: "The highest court of Hungary is the ___."

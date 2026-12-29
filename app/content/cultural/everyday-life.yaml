@@ -1,6 +1,6 @@
 id: everyday-life
 title: { en: "Europe and Hungary in everyday life", hu: "Európa és Magyarország a mindennapokban" }
-version: 3
+version: 4
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -131,7 +131,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p48]
-    explanation: "Onions from Makó, ground paprika from Kalocsa and Szeged, and Tokaji aszú wine are all 'hungarikumok'."
+    explanation: "Onions from Makó, ground paprika from Kalocsa and Szeged, and Tokaji aszú wine are all '`hungarikumok`'."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik város melyik termékről híres? Párosítsa össze!"
@@ -208,7 +208,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p48]
-    explanation: "A 'hungarikum' is something regarded as uniquely Hungarian. Goulash soup is one."
+    explanation: "A '`hungarikum`' is something regarded as uniquely Hungarian. Goulash soup is one."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Az alábbi ételek közül melyik hungarikum?"
@@ -240,7 +240,7 @@ questions:
     type: match
     points: 3
     sources: [eu-austria, eu-slovakia, eu-romania]
-    explanation: "Vienna is 'Bécs' in Hungarian and Bratislava is 'Pozsony'."
+    explanation: "Vienna is '`Bécs`' in Hungarian and Bratislava is '`Pozsony`'."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik szomszédos országnak mi a fővárosa? Párosítsa össze!"
@@ -252,7 +252,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [eu-hungary, guide-p50]
-    explanation: "The Schengen area ('schengeni övezet') makes it possible to cross the borders between its members freely."
+    explanation: "The Schengen area ('`schengeni övezet`') makes it possible to cross the borders between its members freely."
     payload:
       prompt: "Magyarország 2007 óta a ___ övezet tagja. A tagországok közös határain általában nincs útlevél-ellenőrzés."
       translation: "Hungary has been a member of the ___ area since 2007. There is usually no passport check at the borders between its members."
@@ -261,7 +261,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p48, unesco-buso, hungarikum-lace]
-    explanation: "All three are 'hungarikumok': the 'busójárás' is a carnival custom in Mohács, the puli is a Hungarian sheepdog, and Halas lace is made entirely by hand."
+    explanation: "All three are '`hungarikumok`': the '`busójárás`' is a carnival custom in Mohács, the puli is a Hungarian sheepdog, and Halas lace is made entirely by hand."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Mi ez? Párosítsa össze!"
@@ -273,7 +273,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p46, eu-hungary]
-    explanation: "There are nineteen counties. The capital, Budapest, is not one of them. The study guide still uses their earlier name, 'vármegye'."
+    explanation: "There are nineteen counties. The capital, Budapest, is not one of them. The study guide still uses their earlier name, '`vármegye`'."
     payload:
       prompt: "Magyarországon ___ megye van."
       translation: "There are ___ counties in Hungary."
