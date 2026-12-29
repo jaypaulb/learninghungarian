@@ -1,0 +1,389 @@
+id: story-a-mehecske
+title: "A méhecske"
+titleEn: "The little bee"
+level: B1
+series: budapest
+position: 61
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["farsang", "jelmez", "méhecske", "szárny", "szülő"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Februárban farsang van az iskolában. – A szülők is jöhetnek jelmezben – mondja Lili. – Apa, te leszel a méhecske!"
+    en: "In February there is a carnival at the school. \"Parents can come in costume, too,\" says Lili. \"Dad, you'll be the bee!\""
+    tokens:
+      - { t: "Februárban", g: "in February", lemma: "február", parts: ["Február", "ban"] }
+      - { t: "farsang", g: "carnival", lemma: "farsang" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "at school", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szülők", g: "parents", lemma: "szülő", parts: ["szülő", "k"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jöhetnek", g: "can come", lemma: "jön", parts: ["jö", "het", "nek"] }
+      - { t: "jelmezben", g: "in costume", lemma: "jelmez", parts: ["jelmez", "ben"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "leszel", g: "you'll be", lemma: "lesz", parts: ["lesz", "el"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "méhecske", g: "(little) bee", lemma: "méhecske" }
+  - id: s2
+    hu: "– Miért éppen a méhecske? – kérdezi David. – Mert ez az egyetlen jelmez, ami jó rád."
+    en: "\"Why the bee?\" asks David. \"Because it's the only costume that fits you.\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "éppen", g: "of all things (just)", lemma: "éppen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "méhecske", g: "(little) bee", lemma: "méhecske" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyetlen", g: "only", lemma: "egyetlen" }
+      - { t: "jelmez", g: "costume", lemma: "jelmez" }
+      - { t: "ami", g: "that (which)", lemma: "ami" }
+      - { t: "jó", g: "good (jó rád: fits you)", lemma: "jó" }
+      - { t: "rád", g: "on you", lemma: "rá" }
+  - id: s3
+    hu: "Csütörtökön David üzenetet kap Emmától: „Hatkor az iskolában! Én az irodából jövök. Ne késs el!”"
+    en: "On Thursday David gets a message from Emma: \"Six o'clock at the school! I'm coming from the office. Don't be late!\""
+    tokens:
+      - { t: "Csütörtökön", g: "on Thursday", lemma: "csütörtök", parts: ["Csütörtök", "ön"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "üzenetet", g: "message (object)", lemma: "üzenet", parts: ["üzenet", "et"] }
+      - { t: "kap", g: "gets", lemma: "kap" }
+      - { t: "Emmától", g: "from Emma", name: true }
+      - { t: "Hatkor", g: "at six", lemma: "hat", parts: ["Hat", "kor"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "at school", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodából", g: "from the office", lemma: "iroda", parts: ["irodá", "ból"] }
+      - { t: "jövök", g: "I come", lemma: "jön", parts: ["jöv", "ök"], pos: "verb" }
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "késs", g: "be late! (with ne: don't)", lemma: "késik", parts: ["kés", "s"], pos: "verb" }
+      - { t: "el", g: "(part of the verb: be late)", lemma: "el" }
+  - id: s4
+    hu: "Már fél hat van! David gyorsan felveszi a sárga-fekete jelmezt és a két nagy szárnyat."
+    en: "It is already half past five! David quickly puts on the yellow and black costume and the two big wings."
+    tokens:
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "fél", g: "half (to)", lemma: "fél" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "David", g: "David", name: true }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "felveszi", g: "puts on", lemma: "felvesz", parts: ["felvesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sárga-fekete", g: "yellow and black", lemma: "sárga-fekete", checked: "sárga (yellow) and fekete (black), written with a hyphen for two colours together" }
+      - { t: "jelmezt", g: "costume (object)", lemma: "jelmez", parts: ["jelmez", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "szárnyat", g: "wings (object)", lemma: "szárny", parts: ["szárny", "at"] }
+  - id: s5
+    hu: "Az utcán egy kisfiú megáll. – Anya, egy méh! – Nem lehet – mondja az anyja. – A méhek télen alszanak."
+    en: "In the street a little boy stops. \"Mum, a bee!\" \"It can't be,\" says his mother. \"Bees sleep in winter.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "in the street", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "méh", g: "bee", lemma: "méh" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "it can be", lemma: "lehet" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+      - { t: "télen", g: "in winter", lemma: "tél", parts: ["tél", "en"] }
+      - { t: "alszanak", g: "sleep", lemma: "alszik", parts: ["alsz", "anak"] }
+  - id: s6
+    hu: "Az iskola nagyon csendes. David kinyitja az osztály ajtaját. – Zümm! – kiáltja vidáman."
+    en: "The school is very quiet. David opens the door of the classroom. \"Buzz!\" he shouts cheerfully."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "csendes", g: "quiet", lemma: "csendes" }
+      - { t: "David", g: "David", name: true }
+      - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "osztály", g: "classroom (class)", lemma: "osztály" }
+      - { t: "ajtaját", g: "its door (object)", lemma: "ajtó", parts: ["ajta", "já", "t"] }
+      - { t: "Zümm", g: "buzz (the sound of a bee)", sound: true }
+      - { t: "kiáltja", g: "shouts", lemma: "kiált", parts: ["kiált", "ja"] }
+      - { t: "vidáman", g: "cheerfully", lemma: "vidáman" }
+  - id: s7
+    hu: "Húsz szülő néz rá. Mindenki kabátban ül, és senki sem mosolyog."
+    en: "Twenty parents look at him. Everybody is sitting there in a coat, and nobody is smiling."
+    tokens:
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "szülő", g: "parents", lemma: "szülő" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "rá", g: "at him", lemma: "ő" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "kabátban", g: "in a coat", lemma: "kabát", parts: ["kabát", "ban"] }
+      - { t: "ül", g: "is sitting", lemma: "ül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+  - id: s8
+    hu: "– Jó estét! – mondja a tanárnő lassan. – A farsang holnap lesz. Ma csak beszélgetünk a gyerekekről. – Tudom – mondja David. – Csak próbálom a jelmezt."
+    en: "\"Good evening,\" says the teacher slowly. \"The carnival is tomorrow. Today we're only talking about the children.\" \"I know,\" says David. \"I'm just trying on the costume.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "farsang", g: "carnival", lemma: "farsang" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "beszélgetünk", g: "we're talking", lemma: "beszélget", parts: ["beszélget", "ünk"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekekről", g: "about the children", lemma: "gyerek", parts: ["gyerek", "ek", "ről"] }
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "próbálom", g: "I'm trying on", lemma: "próbál", parts: ["próbál", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jelmezt", g: "costume (object)", lemma: "jelmez", parts: ["jelmez", "t"] }
+  - id: s9
+    hu: "Leül Emma mellé, de a szárnyai miatt alig fér el a kis széken. Emma kinéz az ablakon."
+    en: "He sits down next to Emma, but because of his wings he hardly fits on the little chair. Emma looks out of the window."
+    tokens:
+      - { t: "Leül", g: "he sits down", lemma: "leül" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "mellé", g: "beside", lemma: "mellé" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szárnyai", g: "his wings", lemma: "szárny", parts: ["szárny", "ai"] }
+      - { t: "miatt", g: "because of", lemma: "miatt" }
+      - { t: "alig", g: "hardly", lemma: "alig" }
+      - { t: "fér", g: "fits", lemma: "fér" }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "széken", g: "on the (little) chair", lemma: "szék", parts: ["szék", "en"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "kinéz", g: "looks out", lemma: "kinéz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakon", g: "through the window", lemma: "ablak", parts: ["ablak", "on"] }
+  - id: s10
+    hu: "– Ismeri ezt az urat? – kérdezi tőle egy anyuka. – Nem – mondja Emma."
+    en: "\"Do you know this gentleman?\" a mum asks her. \"No,\" says Emma."
+    tokens:
+      - { t: "Ismeri", g: "do you know (formal)", lemma: "ismer", parts: ["Ismer", "i"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "urat", g: "gentleman (object)", lemma: "úr", parts: ["ur", "at"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "tőle", g: "her (from her)", lemma: "tőle" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "anyuka", g: "mum", lemma: "anyuka" }
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s11
+    hu: "A tanárnő a matematikáról beszél, de senki sem figyel. Mindenki a méhecskét nézi."
+    en: "The teacher is talking about maths, but nobody is paying attention. Everybody is looking at the bee."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "matematikáról", g: "about maths", lemma: "matematika", parts: ["matematiká", "ról"] }
+      - { t: "beszél", g: "is talking", lemma: "beszél" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "figyel", g: "is paying attention", lemma: "figyel" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "méhecskét", g: "(little) bee (object)", lemma: "méhecske", parts: ["méhecské", "t"] }
+      - { t: "nézi", g: "is looking at", lemma: "néz", parts: ["néz", "i"] }
+  - id: s12
+    hu: "– Van kérdés? – kérdezi végül a tanárnő. Csend lesz. Aztán David felemeli a kezét, és a szárnya is felemelkedik."
+    en: "\"Are there any questions?\" the teacher asks at last. It goes quiet. Then David raises his hand, and his wing rises, too."
+    tokens:
+      - { t: "Van", g: "are there", lemma: "van" }
+      - { t: "kérdés", g: "question(s)", lemma: "kérdés" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "Csend", g: "silence", lemma: "csend" }
+      - { t: "lesz", g: "it becomes (there is)", lemma: "lesz" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "David", g: "David", name: true }
+      - { t: "felemeli", g: "raises", lemma: "felemel", parts: ["felemel", "i"], checked: "fel (up) and emel (to lift), third person singular, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezét", g: "his hand (object)", lemma: "kéz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szárnya", g: "his wing", lemma: "szárny", parts: ["szárny", "a"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "felemelkedik", g: "rises", lemma: "felemelkedik", checked: "fel (up) and emelkedik (to rise), third person singular" }
+  - id: s13
+    hu: "– Miért kapnak a gyerekek ilyen sok házi feladatot? – kérdezi. – Lili este tízkor még tanul."
+    en: "\"Why do the children get so much homework?\" he asks. \"At ten in the evening Lili is still studying.\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "kapnak", g: "get", lemma: "kap", parts: ["kap", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "sok", g: "much", lemma: "sok" }
+      - { t: "házi", g: "home (of the house)", lemma: "házi" }
+      - { t: "feladatot", g: "(home)work (task, object)", lemma: "feladat", parts: ["feladat", "ot"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "tízkor", g: "at ten", lemma: "tíz", parts: ["tíz", "kor"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "tanul", g: "is studying", lemma: "tanul" }
+  - id: s14
+    hu: "– Ezt én is meg akartam kérdezni! – mondja egy apuka. – De nem mertem. – Én sem! – mondja egy másik."
+    en: "\"I wanted to ask that, too!\" says a dad. \"But I didn't dare.\" \"Neither did I!\" says another one."
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "meg", g: "(part of the verb: ask)", lemma: "meg" }
+      - { t: "akartam", g: "I wanted", lemma: "akar", parts: ["akar", "t", "am"] }
+      - { t: "kérdezni", g: "ask", lemma: "kérdez", parts: ["kérdez", "ni"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "apuka", g: "dad", lemma: "apuka", checked: "apu (dad) with -ka, like anyuka (mum)" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mertem", g: "I dared", lemma: "mer", parts: ["mer", "t", "em"], pos: "verb" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "sem", g: "(n)either", lemma: "sem" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+  - id: s15
+    hu: "Most már mindenki egyszerre beszél, és egy óra múlva már nevetnek is. A tanárnő kevesebb házi feladatot ígér."
+    en: "Now everybody is talking at once, and an hour later they are laughing, too. The teacher promises less homework."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "egyszerre", g: "at the same time", lemma: "egyszerre" }
+      - { t: "beszél", g: "is talking", lemma: "beszél" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nevetnek", g: "laugh", lemma: "nevet", parts: ["nevet", "nek"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "kevesebb", g: "less", lemma: "kevesebb" }
+      - { t: "házi", g: "home (adj)", lemma: "házi" }
+      - { t: "feladatot", g: "(home)work (task, object)", lemma: "feladat", parts: ["feladat", "ot"] }
+      - { t: "ígér", g: "promises", lemma: "ígér" }
+  - id: s16
+    hu: "Másnap este David szép szürke öltönyben megy a farsangra. – Egyszer elég volt – mondja."
+    en: "The next evening David goes to the carnival in a nice grey suit. \"Once was enough,\" he says."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "David", g: "David", name: true }
+      - { t: "szép", g: "nice (beautiful)", lemma: "szép" }
+      - { t: "szürke", g: "grey", lemma: "szürke" }
+      - { t: "öltönyben", g: "in a suit", lemma: "öltöny", parts: ["öltöny", "ben"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "farsangra", g: "to the carnival", lemma: "farsang", parts: ["farsang", "ra"] }
+      - { t: "Egyszer", g: "once", lemma: "egyszer" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+  - id: s17
+    hu: "Lili a kapuban várja. – Apa! Hol a jelmezed? – kérdezi szomorúan. – Nézd meg az udvart!"
+    en: "Lili is waiting for him at the gate. \"Dad! Where's your costume?\" she asks sadly. \"Look at the yard!\""
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapuban", g: "in the gateway", lemma: "kapu", parts: ["kapu", "ban"] }
+      - { t: "várja", g: "is waiting for him", lemma: "vár" }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jelmezed", g: "your costume", lemma: "jelmez", parts: ["jelmez", "ed"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "Nézd", g: "look (at)", lemma: "néz", parts: ["Néz", "d"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvart", g: "yard (object)", lemma: "udvar", parts: ["udvar", "t"] }
+  - id: s18
+    hu: "David megnézi. Húsz szülő áll ott. Mindenki méhecske."
+    en: "David looks. Twenty parents are standing there. Every one of them is a bee."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "szülő", g: "parent", lemma: "szülő" }
+      - { t: "áll", g: "are standing", lemma: "áll" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "méhecske", g: "(little) bee", lemma: "méhecske" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért megy David csütörtökön jelmezben az iskolába?"
+      options: ["Azt hiszi, hogy aznap van a farsang.", "Emma megkéri rá.", "A tanárnő így akarja."]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "David megkérdezi, miért kapnak a gyerekek sok ___."
+      options: ["jelmezt", "házi feladatot", "csokoládét"]
+      correct: "házi feladatot"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit mond Emma, amikor egy anyuka Davidről kérdezi?"
+      options: ["Azt, hogy ő a férje.", "Azt, hogy ő tanár.", "Azt, hogy nem ismeri."]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Milyen jelmezben van a húsz szülő az udvaron?"
+      options: ["Mindenki méhecske.", "Mindenki macska.", "Mindenki katona."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ne késs el!", en: "Don't be late!" }
+  - { n: 2, hu: "Van kérdés?", en: "Are there any questions?" }
+  - { n: 3, hu: "Nem mertem.", en: "I didn't dare." }

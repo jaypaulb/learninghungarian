@@ -333,6 +333,25 @@ compose up -d nyolc-nlp
 Set `NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in the stack's `.env` and recreate the site
 (`compose up -d --pull never nyolc`).
 
+## Speech to text
+
+Use the stack's `.env` for the following switches. After each change, run the configuration check
+above and recreate the site with `compose up -d --pull never nyolc`.
+
+- For ElevenLabs, put the server's `ELEVENLABS_API_KEY` in `secrets/nyolc.env` with speech-to-text
+  access. Set `NYOLC_STT_PROVIDER` to `elevenlabs` and `NYOLC_STT_MONTHLY_SECONDS` to the approved
+  positive number of seconds. These supply `STT_PROVIDER` and `STT_MONTHLY_SECONDS`. A Whisper URL
+  can stay in place for rollback. Check the recording notice on `/help#lessons`.
+- Set `NYOLC_STT_DAILY_SECONDS_PER_LEARNER` (`STT_DAILY_SECONDS_PER_LEARNER`) to a positive
+  whole number to change the default of 600 seconds per learner per UTC day. The deployment
+  check rejects zero. Restarting the single server clears daily usage but preserves the monthly count.
+- To return to Whisper, check that the service in `whisper.yml` is running, set `NYOLC_STT_BASE_URL`
+  (`STT_BASE_URL`) to its internal address and clear `NYOLC_STT_PROVIDER`. Leave the key in place
+  if spoken replies need it. To switch back, select ElevenLabs again.
+- To stop paid transcription, set the seconds limit to zero. There is no automatic fallback.
+  To disable all checking, clear both provider and URL. After restoring an older database, keep
+  paid transcription off until the [monthly count](../ai-routing.md#speech-to-text) is reconciled.
+
 ## Spoken replies
 
 ElevenLabs speaks the replies of the conversation partner and the examiner. Off until step 2 is done; what
