@@ -1,7 +1,8 @@
 import { TOPICS } from '$lib/server/exams/cultural';
 import { registerSitemapSource } from '../sitemap';
 
-const pages = TOPICS.filter((t) => t.status !== 'draft').map((t) => ({ path: `/exams/cultural-knowledge/${t.id}` }));
+const topics = TOPICS.filter((t) => t.status !== 'draft').map((t) => ({ path: `/exams/cultural-knowledge/${t.id}` }));
+const pages = [{ path: '/exams/cultural-knowledge' }, ...topics];
 
 registerSitemapSource('cultural', {
   under: '/exams',

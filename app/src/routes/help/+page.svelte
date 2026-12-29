@@ -39,7 +39,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -514,6 +514,14 @@
       says when it was last checked. They are a study aid, not legal advice. You do not need an account to read them.
     </p>
   {/snippet}
+  {#snippet culturalKnowledge()}
+    <p>
+      <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
+      Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. You do not need an account to
+      read them. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      plan is for this exam, the Today page leads you to the next topic.
+    </p>
+  {/snippet}
   {#snippet examPlan()}
     <p>
       Signed in, open the <a href="/exams/plan" class={link}>study plan</a>, choose an exam, the course level you want to
@@ -532,6 +540,7 @@
   {/snippet}
   {#if !isSwitchedOff('/exams')}
     {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
+    {@render section('cultural-knowledge', 'cultural-topic', 'A topic of the cultural knowledge exam: its stories and its word list.', culturalKnowledge)}
     {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
     <div class="mt-3 leading-relaxed">{@render examPace()}</div>
     <picture>

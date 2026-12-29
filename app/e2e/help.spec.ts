@@ -282,6 +282,20 @@ test('manual: the exam pages and the study plan', async ({ page }) => {
   }
 });
 
+test('manual: the cultural knowledge exam', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams,read' });
+  try {
+    await page.goto(`${url}/exams/cultural-knowledge/symbols`);
+    await picture(page, 'cultural-topic', undefined, 'E03');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam' })).toBeVisible();
+    await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
+    await expect(page.locator('[data-topic]')).toHaveCount(6);
+  } finally {
+    app.kill();
+  }
+});
+
 // Drafts on: until the first story is published there is only the fixture to show.
 test('manual: reading a story', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });

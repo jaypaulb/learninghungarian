@@ -1,5 +1,6 @@
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
 
@@ -15,6 +16,58 @@ test('a visitor reads a topic: its readers, its words and the notice', { tag: '@
   await expect(page.getByTestId('exam-notice')).toContainText('study aid, not legal advice');
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);
+});
+
+test('the exam page: what it is, the notice, and the six topics with three readers each', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto('/exams');
+  await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
+  await expect(page.getByTestId('checked')).toHaveText(
+    /^Last checked \d+ \w+ 20\d\d\. This page is a study aid, not legal advice\. Check the official page before you apply\.$/
+  );
+  await expect(page.locator('main')).toContainText('You need 16 of 30 points.');
+  await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
+  const topics = page.locator('[data-topic]');
+  await expect(topics).toHaveCount(6);
+  for (const topic of await topics.all()) await expect(topic.locator('a[href^="/read/"]')).toHaveCount(3);
+  await expectNoA11yViolations(page);
+  await expectWithinBudget(page);
+  await shots(page, 'E03', 'track');
+  await topics.first().getByRole('link', { name: /words/ }).click();
+  await expect(page).toHaveURL(TOPIC);
+});
+
+test('Today leads a learner who plans for this exam to the next topic, and nobody else, while exams are on', async ({ page, context, request }) => {
+  const headers = { 'X-Forwarded-User': `e2e-cultural-plan-${crypto.randomUUID()}@example.com` };
+  await context.setExtraHTTPHeaders(headers);
+  const card = page.getByRole('link', { name: /Topic: / });
+  const plan = async (exam: string) => {
+    await page.goto('/exams/plan');
+    await page.getByLabel('Exam', { exact: true }).selectOption(exam);
+    await page.getByLabel('Any date').fill(new Date(Date.now() + 200 * 864e5).toISOString().slice(0, 10));
+    await page.getByRole('button', { name: 'Save the plan' }).click();
+    await expect(page.getByTestId('plan')).toBeVisible();
+    await page.goto('/');
+  };
+  await plan('ecl');
+  await expect(page.getByTestId('pace')).toBeVisible();
+  await expect(card).toHaveCount(0);
+  await plan('cultural');
+  await expect(page.getByText('Your cultural knowledge exam')).toBeVisible();
+  await shots(page, 'E03', 'today', card);
+  await card.click();
+  await expect(page).toHaveURL(TOPIC);
+
+  const { url, app } = await startApp({ PUBLIC_FEATURES: 'read' });
+  try {
+    for (const path of ['/exams/cultural-knowledge', TOPIC]) expect((await request.get(url + path)).status(), path).toBe(404);
+    expect((await request.post(`${url}${TOPIC}/review`, { headers: { ...headers, Origin: url }, data: {} })).status()).toBe(404);
+    expect(await (await request.get(`${url}/sitemap.xml`)).text()).not.toContain('cultural-knowledge');
+    await page.goto(url);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('a[href*="/exams"]')).toHaveCount(0);
+  } finally {
+    app.kill();
+  }
 });
 
 test('an unknown topic is not found, and the sitemap lists the six', async ({ request }) => {
