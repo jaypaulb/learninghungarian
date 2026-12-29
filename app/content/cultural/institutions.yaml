@@ -1,0 +1,50 @@
+id: institutions
+title: { en: "Parliament, the President and the Government", hu: "Az Alaptörvény alapvető intézményei" }
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+words:
+  - { hu: "Alaptörvény", en: "the Fundamental Law (Hungary's constitution)" }
+  - { hu: "alkotmány", en: "constitution" }
+  - { hu: "államforma", en: "form of government (republic or monarchy)" }
+  - { hu: "hatalom", en: "power" }
+  - { hu: "végrehajtó hatalom", en: "executive power" }
+  - { hu: "Országgyűlés", en: "the National Assembly (Hungary's Parliament)" }
+  - { hu: "képviselő", en: "member of parliament, representative" }
+  - { hu: "képvisel", en: "to represent" }
+  - { hu: "választás", en: "election; choice" }
+  - { hu: "választ", en: "to elect, to choose" }
+  - { hu: "választó", en: "voter" }
+  - { hu: "szavaz", en: "to vote" }
+  - { hu: "szavazat", en: "vote" }
+  - { hu: "titkos", en: "secret" }
+  - { hu: "többség", en: "majority" }
+  - { hu: "kétharmad", en: "two thirds" }
+  - { hu: "törvény", en: "law, act" }
+  - { hu: "elfogad", en: "to accept, to adopt (a law)" }
+  - { hu: "módosít", en: "to modify, to amend" }
+  - { hu: "költségvetés", en: "budget" }
+  - { hu: "kormány", en: "government" }
+  - { hu: "miniszterelnök", en: "prime minister" }
+  - { hu: "miniszter", en: "minister" }
+  - { hu: "minisztérium", en: "ministry" }
+  - { hu: "köztársasági elnök", en: "president of the republic" }
+  - { hu: "államfő", en: "head of state" }
+  - { hu: "aláír", en: "to sign" }
+  - { hu: "kinevez", en: "to appoint" }
+  - { hu: "feloszlat", en: "to dissolve (a parliament)" }
+  - { hu: "összehív", en: "to convene, to call together" }
+  - { hu: "megbízatás", en: "mandate, term of office" }
+  - { hu: "főparancsnok", en: "commander-in-chief" }
+  - { hu: "honvédség", en: "the Hungarian armed forces" }
+  - { hu: "bíróság", en: "court" }
+  - { hu: "bíró", en: "judge" }
+  - { hu: "független", en: "independent" }
+  - { hu: "Alkotmánybíróság", en: "the Constitutional Court" }
+  - { hu: "önkormányzat", en: "local government" }
+  - { hu: "polgármester", en: "mayor" }
+  - { hu: "hatályba lép", en: "to come into force" }

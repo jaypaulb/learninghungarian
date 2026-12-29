@@ -11,16 +11,16 @@ means that sentence has a clip. The popover shows certain examples only.
 | table | 4430 | 814 | 84.5% |  |
 | example | 4061 | 1183 | 77.4% |  |
 | certain example | 3168 | 2076 | 60.4% |  |
-| headword audio | 3871 | 1373 | 73.8% | **below 95%** |
+| headword audio | 5240 | 4 | 99.9% | met (95%) |
 | example audio | 4061 | 1183 | 77.4% | **below 85%** |
 
 ## Headword audio by kind
 
 | Heard for the word | Words |
 |---|---|
-| human recording | 510 |
-| generated voice | 3361 |
-| recording still to download | 1369 |
+| human recording | 2010 |
+| generated voice | 3230 |
+| recording still to download | 0 |
 | nothing | 4 |
 
 A recording still to download is a Wikimedia Commons file the dictionary links and the manifest lacks:
@@ -41,9 +41,9 @@ volna (particle, A1), ó (verb, A1), isten (noun, A1), megöl (verb, A1), öl (v
 
 a (article, A1), nem (adv, A1), az (article, A1), hogy (conj, A1), ez (pron, A1), egy (article, A1), mi (pron, A1), az (pron, A1), de (conj, A1), meg (conj, A1), lesz (verb, A1), ha (conj, A1), ő (pron, A1), vagy (conj, A1), jó (adj, A1), el (adv, A1), ki (adv, A1), vele (pron, A1), miért (adv, A1), mint (conj, A1), nagyon (adv, A1), mert (conj, A1), lehet (verb, A1), minden (det, A1), így (adv, A1), be (adv, A1), volna (particle, A1), oké (intj, A1), le (adv, A1), neki (pron, A1), fel (adv, A1), valami (adv, A1), mindig (adv, A1), ad (verb, A1), nagy (adj, A1), hol (adv, A1), szóval (adv, A1), rá (pron, A1), hé (noun, A1), más (pron, A1), elég (adj, A1), igaz (adj, A1), ó (verb, A1), isten (noun, A1), ide (adv, A1), vissza (adv, A1), ma (adv, A1), egész (adj, A1), szerinte (pron, A1), több (noun, A1)
 
-### Without headword audio (first 50, most frequent first)
+### Without headword audio (first 4, most frequent first)
 
-érdekes (adj, A1), hamarosan (adv, A1), fut (verb, A1), többi (noun, A1), többi (adj, A1), alig (adv, A1), elő (noun, A1), második (num, A1), tűz (noun, A1), test (noun, A1), erő (noun, A1), vagyis (conj, A1), gép (noun, A1), sokáig (adv, A1), biztonság (noun, A1), alkalom (noun, A1), édes (adj, A1), benne (pron, A2), fehér (adj, A1), mellett (postp, A2), hatalmas (adj, A2), baba (noun, A1), csodálatos (adj, A2), gyilkosság (noun, A2), ennyire (adv, A2), látszik (verb, A2), előtte (pron, A2), fekete (adj, A1), hang (noun, A2), meleg (noun, A1), darab (noun, A2), ország (noun, A2), veszélyes (adj, A2), figyelem (noun, A2), régen (adv, A2), gondolkodik (verb, A2), keresztül (postp, A2), magas (adj, A2), lehetséges (adj, A2), felé (postp, A2), belül (postp, A2), gyilkos (adj, A2), alá (postp, A2), üt (verb, A2), előre (adv, A2), éjszaka (noun, A1), mindegy (adj, A2), utca (noun, A1), értelem (noun, A2), mely (pron, A2)
+i/languages A to L (character, A2), l (character, A2), m (noun, A2), n (character, B1)
 
 ### Without example audio (first 50, most frequent first)
 

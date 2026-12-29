@@ -1,3 +1,5 @@
+import { today } from '$lib/exams/plan';
+import { changelog, whatsNew } from '$lib/server/changelog';
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
@@ -12,7 +14,7 @@ import { LENGTHS } from '$lib/session/session';
 import { eq, and, sql } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  if (!locals.user) return { today: null, pace: null, habit: null };
+  if (!locals.user) return { today: null, latestRelease: null, pace: null, habit: null };
   const db = getDb();
 
   const [{ completed }] = await db
@@ -29,6 +31,7 @@ export const load: PageServerLoad = async ({ locals }) => {
   const doneFrom = cards.some((card) => card.id === 'lesson') ? undefined : (await getPlacement(locals.user.id))?.level;
   return {
     pace: await todayPace(locals.user.id),
+    latestRelease: whatsNew(changelog, today()),
     habit,
     today: { cards, steps, minutes, completed: Number(completed), total: Number(total), doneFrom }
   };

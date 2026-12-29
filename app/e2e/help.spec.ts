@@ -92,6 +92,10 @@ test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page
   await page.goto(`${site.url}/credits`);
   await expect(page.getByRole('row', { name: /Wiktionary/ })).toBeVisible();
   await picture(page, 'credits');
+
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Changelog' }).click();
+  await expect(page.getByRole('heading', { name: 'Changelog' })).toBeVisible();
+  await picture(page, 'changelog', undefined, 'X08');
 });
 
 test('manual: a visitor’s answers and the account', async ({ page }) => {
@@ -277,6 +281,20 @@ test('manual: the exam pages and the study plan', async ({ page }) => {
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Study plan' })).toBeVisible();
     await expectNoA11yViolations(page);
+  } finally {
+    app.kill();
+  }
+});
+
+test('manual: the cultural knowledge exam', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams,read' });
+  try {
+    await page.goto(`${url}/exams/cultural-knowledge/symbols`);
+    await picture(page, 'cultural-topic', undefined, 'E03');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam' })).toBeVisible();
+    await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
+    await expect(page.locator('[data-topic]')).toHaveCount(6);
   } finally {
     app.kill();
   }
