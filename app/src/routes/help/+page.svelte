@@ -145,7 +145,7 @@
     </p>
     <p>
       Open <a href="/data" class={link}>Downloads</a> for word lists, example sentences and course guides.
-      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
+      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2, and for the C1 lessons.
     </p>
   {/snippet}
   {@render section('downloads', '', '', downloads)}

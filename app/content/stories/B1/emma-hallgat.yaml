@@ -4,7 +4,7 @@ titleEn: "Emma says nothing"
 level: B1
 series: budapest
 position: 60
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["hang", "hallgat", "megbeszélés", "titok", "bólint"]
@@ -264,8 +264,8 @@ sentences:
       - { t: "nemet", g: "no (object)", lemma: "nem", parts: ["nem", "et"] }
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
   - id: s13
-    hu: "David viszont szomorú. – Haragszol rám? – kérdezi. Emma ezt írja egy papírra: „NEM!” – Ilyen nagy betűkkel? Tehát haragszol!"
-    en: "David, however, is sad. \"Are you angry with me?\" he asks. Emma writes on a piece of paper: \"NO!\" \"In such big letters? So you are angry!\""
+    hu: "David viszont szomorú. – Haragszol rám? – kérdezi."
+    en: "David, however, is sad. \"Are you angry with me?\" he asks."
     paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
@@ -274,12 +274,22 @@ sentences:
       - { t: "Haragszol", g: "you are angry", lemma: "haragszik", parts: ["Haragsz", "ol"] }
       - { t: "rám", g: "with me", lemma: "rá" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s20
+    hu: "Emma ezt írja egy papírra: „NEM!”"
+    en: "Emma writes on a piece of paper: \"NO!\""
+    paragraph: true
+    tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
       - { t: "írja", g: "writes", lemma: "ír" }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "papírra", g: "on a piece of paper", lemma: "papír", parts: ["papír", "ra"] }
       - { t: "NEM", g: "no", lemma: "nem", checked: "nem (no), written in capitals on the paper" }
+  - id: s21
+    hu: "– Ilyen nagy betűkkel? Tehát haragszol!"
+    en: "\"In such big letters? So you are angry!\""
+    paragraph: true
+    tokens:
       - { t: "Ilyen", g: "so", lemma: "ilyen" }
       - { t: "nagy", g: "big", lemma: "nagy" }
       - { t: "betűkkel", g: "with ... letters", lemma: "betű", parts: ["betű", "k", "kel"] }

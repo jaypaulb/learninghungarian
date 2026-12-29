@@ -2,7 +2,7 @@ import { glob, readFile } from 'node:fs/promises';
 import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
 import { parse } from 'yaml';
 import { COURSE_NOTICE } from '$lib/content/notice';
-import { LEVELS, type Level } from '$lib/placement';
+import { COURSE_LEVELS, LEVELS, type CourseLevel, type Level } from '$lib/placement';
 import { getDb } from '$lib/server/db';
 import { dictEntries, lessons, modules, sentenceLemmas, sentences } from '$lib/server/db/schema';
 import { liveEntries } from '$lib/server/dict/live';
@@ -32,7 +32,7 @@ async function exampleFile() {
   return [examples, row('Hungarian', 'English', 'Credit'), ...pairs.map((s) => row(s.hu, s.en, credit(s)))].join('\n') + '\n';
 }
 
-function headers(level: Level, kind: string, ...columns: string[]) {
+function headers(level: CourseLevel, kind: string, ...columns: string[]) {
   // Anki matches field names. Language labels leave Back empty and can turn English into tags.
   return ['#separator:Tab', '#html:false', '#notetype:Basic', `#deck:Magyarul::${kind}::${level}`, `#tags:Magyarul ${level}`,
     '#columns:' + row('Front', 'Back', ...columns)];
@@ -62,7 +62,7 @@ async function dictionaryDeck(level: Level) {
 
 type Card = { id: string; payload: { front: string; back: string } };
 
-async function courseDeck(level: Level) {
+async function courseDeck(level: CourseLevel) {
   const published = await getDb().select({ id: lessons.id, version: lessons.contentVersion }).from(lessons)
     .innerJoin(modules, eq(modules.id, lessons.moduleId))
     .where(and(eq(modules.tier, level), ne(lessons.status, 'draft')))
@@ -89,10 +89,8 @@ const files = new Map<string, () => Promise<string>>([
   ['grammar-levels.yaml', async () => '# ' + COURSE_NOTICE + '\n' + grammar],
   ['examples.tsv', exampleFile]
 ]);
-for (const level of LEVELS) {
-  files.set(`anki/${level}.txt`, () => dictionaryDeck(level));
-  files.set(`anki/course-${level}.txt`, () => courseDeck(level));
-}
+for (const level of LEVELS) files.set(`anki/${level}.txt`, () => dictionaryDeck(level));
+for (const level of COURSE_LEVELS) files.set(`anki/course-${level}.txt`, () => courseDeck(level));
 
 // One build per file per app instance, including concurrent requests. Retry failed builds.
 const cache = new Map<string, Promise<string>>();

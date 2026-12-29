@@ -1,6 +1,6 @@
 import { and, eq, isNull, ne } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { LEVELS } from '$lib/placement';
+import { COURSE_LEVELS, LEVELS } from '$lib/placement';
 import { question } from '$lib/content/question';
 import { getDb } from './db';
 import { dictEntries, exercises, lessons, sentenceLemmas } from './db/schema';
@@ -21,8 +21,8 @@ describe.skipIf(!process.env.DATABASE_URL)('text exports', () => {
     }
   });
 
-  for (const level of LEVELS) {
-    for (const course of [true, false]) {
+  for (const course of [true, false]) {
+    for (const level of course ? COURSE_LEVELS : LEVELS) {
       const file = `anki/${course ? 'course-' : ''}${level}.txt`;
       it(`builds ${file} once with intact rows and credits`, async () => {
         const first = download(file);
@@ -37,7 +37,8 @@ describe.skipIf(!process.env.DATABASE_URL)('text exports', () => {
         expect(lines).toContain(course ? '#columns:Front\tBack\tLesson' :
           '#columns:Front\tBack\tPart of speech\tExample sentence\tExample translation\tCredit');
         const rows = lines.filter((l) => !l.startsWith('#')).map((l) => l.split('\t'));
-        expect(rows.length).toBeGreaterThan(0);
+        // The C1 lessons are not in the course yet.
+        if (level !== 'C1') expect(rows.length).toBeGreaterThan(0);
         expect(rows.every((r) => r.length === width && r[0] && r[1])).toBe(true);
         if (course) {
           expect(lines).toContain('#tags column:3');
