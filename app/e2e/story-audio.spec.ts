@@ -494,10 +494,10 @@ test.describe('read-along: the word that is being said', () => {
     {},
     ...readdirSync(new URL('../audio-timings/', import.meta.url)).map((name) => JSON.parse(readFileSync(new URL(`../audio-timings/${name}`, import.meta.url), 'utf8')))
   );
-  /** The middle of each word of a clip, in seconds. */
-  const middles = (url: string) => {
+  /** A moment of each word of a clip, in seconds: just before its time, where the reader has already marked it. */
+  const moments = (url: string) => {
     const { ms } = TIMINGS[url.replace(/^\/audio\/|\.mp3$/g, '')];
-    return ms.flatMap((start, i) => (i % 2 ? [] : [(start + ms[i + 1]) / 2000]));
+    return ms.flatMap((start, i) => (i % 2 ? [] : [start / 1000 - 0.05]));
   };
   const marked = (page: Page) => page.locator('[data-speaking]');
   const seek = (page: Page, seconds: number) => page.locator('audio').evaluate((a, s) => void ((a as HTMLAudioElement).currentTime = s), seconds);
@@ -512,7 +512,7 @@ test.describe('read-along: the word that is being said', () => {
       await play(page).click();
       await hold(page);
       await pause(page).click();
-      const times = middles(url);
+      const times = moments(url);
       expect(times).toHaveLength(await words(page).count());
       for (const [i, time] of times.entries()) {
         const where = () => words(page).nth(i).boundingBox();
@@ -546,7 +546,7 @@ test.describe('read-along: the word that is being said', () => {
       const seen = await page.evaluate(() => (window as never as { marks: number[] }).marks);
       // A busy machine may miss a short word between two frames, but never the order.
       expect(seen).toEqual([...new Set(seen)].sort((a, b) => a - b));
-      expect(seen.length).toBeGreaterThan(middles(S1).length / 2);
+      expect(seen.length).toBeGreaterThan(moments(S1).length / 2);
     });
 
   test('a clip without times highlights its sentence only', async ({ page }) => {
@@ -563,7 +563,7 @@ test.describe('read-along: the word that is being said', () => {
     await hold(page);
     await pause(page).click();
     const url = await element(page, (a) => new URL(a.src).pathname);
-    await seek(page, middles(url)[1]);
+    await seek(page, moments(url)[1]);
     await expect(marked(page)).toHaveCount(1);
     await expect(sentence(page, 1).locator('[data-at]').nth(1)).toHaveAttribute('data-speaking');
 
@@ -573,7 +573,7 @@ test.describe('read-along: the word that is being said', () => {
     await dialog.getByRole('button', { name: 'Play this sentence' }).click();
     await hold(page);
     await dialog.getByRole('button', { name: 'Pause' }).click();
-    await seek(page, middles(await element(page, (a) => new URL(a.src).pathname))[1]);
+    await seek(page, moments(await element(page, (a) => new URL(a.src).pathname))[1]);
     await expect(dialog.locator('[data-speaking]')).toHaveCount(1);
   });
 });
