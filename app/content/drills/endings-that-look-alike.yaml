@@ -1,0 +1,85 @@
+id: drill-endings-that-look-alike
+title: "Castle or waiting?"
+skill: wordplay
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: castle-gate
+    ask: choice
+    hu: "A ___ nagy kapuja van."
+    en: "The castle has a big gate."
+    options: ["várnak", "vár", "várat"]
+    answer: "várnak"
+    why: "The owner takes -nak or -nek here: a várnak."
+  - id: wait-for-the-bus
+    ask: choice
+    hu: "A gyerekek a buszra ___."
+    en: "The children are waiting for the bus."
+    options: ["vár", "várnak", "várunk"]
+    answer: "várnak"
+    why: "They wait: -nak or -nek on the verb."
+  - id: we-wait-here
+    ask: choice
+    hu: "Mi itt ___."
+    en: "We are waiting here."
+    options: ["várunk", "várnak", "várnunk"]
+    answer: "várunk"
+    why: "We wait: -unk or -ünk on the verb."
+  - id: our-castle
+    ask: choice
+    hu: "A mi ___ nagyon régi."
+    en: "Our castle is very old."
+    options: ["várunk", "várak", "váratok"]
+    answer: "várunk"
+    why: "Our castle: -unk or -ünk on the noun."
+  - id: saw-a-castle
+    ask: choice
+    hu: "Láttunk egy régi ___."
+    en: "We saw an old castle."
+    options: ["vár", "várat", "várt"]
+    answer: "várat"
+    why: "The castle is the object: várat."
+  - id: kept-waiting
+    ask: choice
+    hu: "Az orvos egy órát ___ minket."
+    en: "The doctor kept us waiting for an hour."
+    options: ["váratott", "várt", "várat"]
+    answer: "váratott"
+    why: "Keep somebody waiting is várat, in the past váratott."
+  - id: cry-at-films
+    ask: choice
+    hu: "Szomorú filmeken mindig ___."
+    en: "I always cry at sad films."
+    options: ["sírok", "sírunk", "sír"]
+    answer: "sírok"
+    why: "I cry: sírok."
+  - id: old-graves
+    ask: choice
+    hu: "A temetőben régi ___ vannak."
+    en: "There are old graves in the cemetery."
+    options: ["sírnak", "sír", "sírok"]
+    answer: "sírok"
+    why: "More than one sír (grave): sírok."
+  - id: rabbit-reaches
+    ask: choice
+    hu: "A nyúl a répáért ___."
+    en: "The rabbit reaches for the carrot."
+    options: ["nyúl", "nyulak", "nyulat"]
+    answer: "nyúl"
+    why: "Nyúl is a rabbit, and also reaches."
+  - id: afraid-of-dog
+    ask: choice
+    hu: "Én nem ___ a kutyától."
+    en: "I am not afraid of the dog."
+    options: ["felek", "félek", "fél"]
+    answer: "félek"
+    why: "I am afraid: félek. Without an ending, fél is he or she is afraid, or half."

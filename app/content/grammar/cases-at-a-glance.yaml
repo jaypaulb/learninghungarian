@@ -1,0 +1,88 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: cases-at-a-glance
+title: "The 18 cases at a glance"
+summary: "Hungarian puts endings on the noun where English mostly uses words such as in, to and with. Here are all 18 side by side."
+level: B1
+skill: place-cases
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-other-cases]
+related: [in-or-on, into-and-onto, out-of-and-off, to-at-and-from, to-and-for-someone, with-and-by, for-and-to-fetch, until-and-as-far-as, as-a-teacher, turning-into, vowel-harmony-at-a-glance]
+drill: drill-cases-at-a-glance
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Félek a kutyától"
+  - "Várok a buszra"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        A case shows what the noun does in the sentence, nearly always by an ending. You do not
+        need the grammar names. They are here because books and dictionaries use them.
+  - type: prose
+    payload:
+      text: >-
+        Nine of the endings make a square. Inside: -ban (where), -ba (where to), -ból (where
+        from). On a surface: -on, -ra, -ról. Near something or with a person: -nál, -hoz, -tól.
+  - type: prose
+    payload:
+      text: >-
+        Most endings have two or three shapes, and the vowels of the word usually choose one. The
+        v of -val and -vá becomes the same as the consonant before it: házzal, házzá. A final -a
+        or -e becomes long before most of them: szoba, szobában, but szobaként.
+  - type: prose
+    payload:
+      text: >-
+        Grammars do not agree on the number: some also count -kor (at), and some leave out -ul,
+        -ül.
+  - type: table
+    lang: [hu, hu, en, en]
+    payload:
+      headers: ["Ending", "Example", "Meaning", "Grammar name"]
+      handTyped: { why: "phrases, and endings on their own, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["—", "a ház", "the house", "nominative"]
+        - ["-t", "a házat", "the house, as the object", "accusative"]
+        - ["-nak, -nek", "a háznak", "to the house, for the house", "dative"]
+        - ["-val, -vel", "a házzal", "with the house", "instrumental"]
+        - ["-ért", "a házért", "for the house", "causal-final"]
+        - ["-vá, -vé", "házzá alakul", "turns into a house", "translative"]
+        - ["-ig", "a házig", "as far as the house", "terminative"]
+        - ["-ként", "tanárként dolgozik", "works as a teacher", "essive-formal"]
+        - ["-ul, -ül", "magyarul beszél", "speaks Hungarian", "essive-modal"]
+        - ["-ban, -ben", "a házban", "in the house", "inessive"]
+        - ["-ba, -be", "a házba", "into the house", "illative"]
+        - ["-ból, -ből", "a házból", "out of the house", "elative"]
+        - ["-n, -on, -en, -ön", "a házon", "on the house", "superessive"]
+        - ["-ra, -re", "a házra", "onto the house", "sublative"]
+        - ["-ról, -ről", "a házról", "off the house, about the house", "delative"]
+        - ["-nál, -nél", "a háznál", "at the house, by the house", "adessive"]
+        - ["-hoz, -hez, -höz", "a házhoz", "to the house, up to it", "allative"]
+        - ["-tól, -től", "a háztól", "from the house, away from it", "ablative"]
+  - type: example
+    payload:
+      hungarian: "A tejet a boltból hozom, és a hűtőbe teszem."
+      english: "I bring the milk from the shop and put it in the fridge."
+  - type: example
+    payload:
+      hungarian: "Holnap Péterrel a tóhoz megyünk."
+      english: "Tomorrow Péter and I are going to the lake."
+  - type: example
+    payload:
+      hungarian: "Annától kaptam egy könyvet a magyar konyháról."
+      english: "I got a book about Hungarian cooking from Anna."
+  - type: callout
+    payload:
+      text: >-
+        A verb often decides the ending, and not the English word: Félek a kutyától (I am afraid
+        of the dog), Várok a buszra (I am waiting for the bus). Learn each verb together with the
+        ending it asks for.
