@@ -1,5 +1,5 @@
 // The cards of the review page: which are served today, what each asks, and the set-aside words.
-import { and, eq, isNotNull } from 'drizzle-orm';
+import { and, eq, isNotNull, sql } from 'drizzle-orm';
 import { cutGap, meaningOptions } from '$lib/engine/review-cards';
 import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, srsItems, userSrsState } from '$lib/server/db/schema';
@@ -69,13 +69,13 @@ export async function setAsideWords(userId: string) {
 }
 
 /**
- * Put a set-aside item back into review. Its due date stays where the last wrong answer left it, so
- * it is due at once; one more wrong answer sets it aside again. False if it was not set aside.
+ * Put a set-aside item back into review, due at once: a row that the migration set aside may have been
+ * due weeks ahead. One more wrong answer sets it aside again. False if it was not set aside.
  */
 export async function bringBack(userId: string, srsItemId: string): Promise<boolean> {
   const rows = await getDb()
     .update(userSrsState)
-    .set({ suspendedAt: null })
+    .set({ suspendedAt: null, dueAt: sql`least(${userSrsState.dueAt}, now())` })
     .where(and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, srsItemId), isNotNull(userSrsState.suspendedAt)))
     .returning({ id: userSrsState.srsItemId });
   return rows.length > 0;

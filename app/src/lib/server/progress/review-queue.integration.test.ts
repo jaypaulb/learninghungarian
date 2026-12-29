@@ -180,6 +180,14 @@ describe.skipIf(!process.env.DATABASE_URL)('the review queue', () => {
     expect((await reviewQueue(userId)).cards.map((c) => c.modality)).toEqual(['text']);
   });
 
+  it('brings a set-aside word back due at once, whatever its due date was', async () => {
+    const userId = await newUser();
+    // As the migration leaves a card that had recovered: set aside, and due next month.
+    await give(userId, 'a', { lapses: 8, suspendedAt: new Date(0), dueAt: new Date(Date.now() + 30 * 864e5) });
+    expect(await bringBack(userId, id('a'))).toBe(true);
+    expect((await dueSrsItems(userId)).rows.map((r) => r.srs_item_id)).toEqual([id('a')]);
+  });
+
   it('keeps an answer for a set-aside word without moving its card, and says so', async () => {
     const userId = await newUser();
     await give(userId, 'a', { lapses: 8, suspendedAt: new Date(0), dueAt: new Date(0), intervalDays: 3 });
