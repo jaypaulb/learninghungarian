@@ -20,7 +20,7 @@ async function choose(page: Page, language: string) {
 const hungarian = (page: Page) => page.locator('main [lang="hu"], main [data-at]').allTextContents();
 
 test('a visitor reads an A1 lesson in German, with its Hungarian unchanged', { tag: '@a11y' }, async ({ page }) => {
-  await page.goto(LESSON);
+  await page.goto('/learn/a1-greetings'); // examples and a table of phrases, all with recordings
   await expect(note(page)).toHaveCount(0);
   const before = await hungarian(page);
   expect(before.length).toBeGreaterThan(5);
@@ -28,14 +28,16 @@ test('a visitor reads an A1 lesson in German, with its Hungarian unchanged', { t
   const recording = await sound.getAttribute('src');
 
   await choose(page, 'Deutsch');
-  await expect(page).toHaveURL(new RegExp(`${LESSON}$`));
+  await expect(page).toHaveURL(/\/learn\/a1-greetings$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Begrüßungen und Höflichkeitsformeln');
+  expect(await hungarian(page)).toEqual(before);
+  await expect(sound).toHaveAttribute('src', recording!);
+
+  await page.goto(LESSON);
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(note(page)).toContainText('Maschinell übersetzt, noch nicht muttersprachlich geprüft.');
   await expect(note(page)).toContainText('Machine-translated, not yet checked by a native speaker.');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Das ungarische Alphabet und seine Laute');
-  expect(await hungarian(page)).toEqual(before);
-  await expect(sound).toHaveAttribute('src', recording!);
-
   await expect(exercise(page, 1)).toContainText('Wie wird das „s“ in „Budapest“ tatsächlich ausgesprochen?');
   await exercise(page, 1).getByRole('button', { name: 'wie deutsches „sch“' }).click();
   await expect(exercise(page, 1).getByTestId('feedback')).toContainText('Richtig!');
