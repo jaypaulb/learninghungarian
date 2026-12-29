@@ -10,7 +10,7 @@ import core
 BAR_FALSE, BAR_CAUGHT = 0.05, 0.80
 AIM = 0.04  # correct human speech flagged, at most, among the speakers that set the threshold
 LONG = {b for _, b in core.VOWEL_PAIRS}
-RECOMMENDED = ["a", "á", "e", "é", "gy", "ny", "s", "sz"]  # the findings document says why
+RECOMMENDED = ["a", "á", "e", "é", "gy", "ny", "s", "sz"]  # first considered; what became of each is in the findings
 METHODS = {
     "letters": "Confidence per sound, Hungarian letter model",
     "confidence": "Confidence per sound, multilingual phoneme model",
@@ -136,11 +136,26 @@ def main(clips, rows):
                 print(f"{sound}: {sum(value(r, 'confidence') >= 0 for r in missed)} of {len(missed)}:", ", ".join(sorted({r["said"] for r in missed})))
     print("Pairs tested:", {s: len({(r["word"], r["said"]) for r in groups(rows, s)["wrong"]}) for c in core.CONTRASTS for s in c})
 
+    print("\nWrong clips caught, by what was said instead, with the threshold of each half (letter model)")
+    for sound in ("gy", "ty", "ny"):
+        limits = results["letters", sound]["limits"]
+        wrong = groups(rows, sound)["wrong"]
+        for name, some in (("another palatal sound or its like", [r for r in wrong if r["actual"] in ("gy", "ty", "ny", "j", "ly")]), ("a plain g, d, t or n", [r for r in wrong if r["actual"] in ("g", "d", "t", "n")])):
+            print(f"{sound}, {name}:", ", ".join(f"{sum(value(r, 'letters') < t for r in some)} of {len(some)} at {t:.1f}" for t in limits))
+
+    print("\nCorrect human speech flagged without tuning (a wrong version fits better)")
+    for sound in RECOMMENDED:
+        method = "confidence" if sound in ("s", "sz") else "letters"
+        g = groups(rows, sound)
+        print(f"{sound}:", show((sum(value(r, method) < 0 for r in g["sentences"] + g["words"]), len(g["sentences"] + g["words"]))))
+
     # What a learner would see: one wrong flag anywhere spoils the feedback on a whole recording
-    flagged = collections.defaultdict(list)
-    for r in rows:
-        if r["kind"] == "right" and r["set"] != "tts" and r["sound"] in RECOMMENDED:
-            flagged[r["set"] == "commons", r["file"]].append(value(r, "letters") < results["letters", r["sound"]]["limits"][half(r)])
-    for words in (False, True):
-        some = [any(v) for (w, _), v in flagged.items() if w == words]
-        print("Correct human", "words" if words else "sentences", "with at least one wrong flag, recommended sounds only:", show((sum(some), len(some))))
+    for title, phonemes in (("the letter model for every sound", ()), ("the phoneme model for s and sz", ("s", "sz"))):
+        flagged = collections.defaultdict(list)
+        for r in rows:
+            if r["kind"] == "right" and r["set"] != "tts" and r["sound"] in RECOMMENDED:
+                method = "confidence" if r["sound"] in phonemes else "letters"
+                flagged[r["set"] == "commons", r["file"]].append(value(r, method) < results[method, r["sound"]]["limits"][half(r)])
+        for words in (False, True):
+            some = [any(v) for (w, _), v in flagged.items() if w == words]
+            print(f"With {title}, correct human", "words" if words else "sentences", "with at least one wrong flag, recommended sounds only:", sum(some), "=", show((sum(some), len(some))))
