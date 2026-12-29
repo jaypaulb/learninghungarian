@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { EXAM_TOPICS } from '../../../../scripts/content-schema.mjs';
+import { CITIZENSHIP_TOPICS, EXAM_TOPICS } from '../../../../scripts/content-schema.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 import { destinationsFor, isSwitchedOff } from '$lib/features';
 
@@ -31,17 +31,19 @@ const topic = (change: { id?: string } & Record<string, unknown> = {}) => ({
   ...change
 });
 /** What the type makes of these files (JSON is YAML too). */
-function discover(files: Record<string, object>, includeDrafts = true) {
+function discover(files: Record<string, object>, includeDrafts = true, citizenship: Record<string, object> = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'cultural-'));
-  mkdirSync(join(dir, 'cultural'));
-  for (const [name, doc] of Object.entries(files)) writeFileSync(join(dir, 'cultural', `${name}.yaml`), JSON.stringify(doc));
+  for (const [exam, docs] of Object.entries({ cultural: files, citizenship })) {
+    mkdirSync(join(dir, exam));
+    for (const [name, doc] of Object.entries(docs)) writeFileSync(join(dir, exam, `${name}.yaml`), JSON.stringify(doc));
+  }
   return type.discover(dir, { includeDrafts });
 }
 
 describe('the topics of the cultural knowledge exam', () => {
   it('are all six there, checked', () => {
-    const topics = type.discover('content', { includeDrafts: false });
-    expect(topics.map((t: { id: string }) => t.id).sort()).toEqual([...EXAM_TOPICS].sort());
+    const ids = type.discover('content', { includeDrafts: false }).map((t: { id: string }) => t.id);
+    expect(ids.filter((id: string) => !(CITIZENSHIP_TOPICS as readonly string[]).includes(id)).sort()).toEqual([...EXAM_TOPICS].sort());
   });
 
   it.each([
@@ -56,6 +58,21 @@ describe('the topics of the cultural knowledge exam', () => {
     ['a question without its English', { symbols: topic({ questions: questions('symbols', { payload: { prompt: 'Ez ___.', answer: 'az' } }) }) }, /symbols-01: no translation/],
     ['an unknown topic', { sport: topic({ id: 'sport' }) }, /id/]
   ])('are refused with %s', (_, files, message) => expect(() => discover(files)).toThrow(message));
+
+  it('of the two exams share a word if it means the same, and keep to their own folder', () => {
+    const europe = (words = topic().words) => ({ europe: topic({ id: 'europe', words, readers: ['story-x'] }) });
+    expect(discover({ symbols: topic() }, true, europe())).toHaveLength(2);
+    expect(() => discover({ symbols: topic() }, true, europe([{ hu: 'szó0', en: 'other' }, ...topic().words.slice(1)]))).toThrow(/"szó0" is "word 0" in/);
+    expect(() => discover(europe())).toThrow(/europe is not a topic of this exam/);
+    expect(() => discover({}, true, { symbols: topic() })).toThrow(/symbols is not a topic of this exam/);
+  });
+
+  it('import a word of both exams as one card', async () => {
+    const ids: unknown[] = [];
+    const topics = discover({ symbols: topic() }, true, { europe: topic({ id: 'europe' }) });
+    await type.importAll({ query: async (_: string, [id]: unknown[]) => void ids.push(id) } as never, topics);
+    expect(ids).toHaveLength(30);
+  });
 
   it('leave drafts out of a production import', () => {
     const files = { symbols: topic({ status: 'draft' }) };

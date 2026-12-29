@@ -7,11 +7,13 @@
   import { EXAM_NOTES } from '$lib/exams/labels';
   import ExamSection from '$lib/exams/ExamSection.svelte';
   import SectionList from '$lib/exams/SectionList.svelte';
+  import { TRACKS, trackOf } from '$lib/exams/tracks';
   import SpeakingSection from '$lib/exams/SpeakingSection.svelte';
 
   let { data } = $props();
-  // The cultural knowledge exam is only in Hungarian, so its mocks are too while they are sat.
-  const hungarian = $derived(data.paper.exam === 'cultural' && !!data.attempt?.running);
+  // The exams with a track are only in Hungarian, so their mocks are too while they are sat.
+  const track = $derived(trackOf(data.paper.exam));
+  const hungarian = $derived(!!track && !!data.attempt?.running);
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
   const hasWriting = $derived(data.sections.some((s) => s.kind === 'writing'));
 </script>
@@ -20,7 +22,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline" lang={hungarian ? 'hu' : undefined}>&larr; {hungarian ? 'A vizsgáról' : 'About this exam'}</a>
-  <h1 class="mt-2 text-2xl font-bold text-action" lang={hungarian ? 'hu' : undefined}>{hungarian ? 'Kulturális ismereti próbavizsga' : data.paper.title}</h1>
+  <h1 class="mt-2 text-2xl font-bold text-action" lang={hungarian ? 'hu' : undefined}>{track && hungarian ? TRACKS[track].mockHu : data.paper.title}</h1>
 
   <LateNotice />
 

@@ -41,6 +41,13 @@ test('the exam page: what it is, the notice, and the six topics with three reade
   await expect(page).toHaveURL(TOPIC);
 });
 
+test('the citizenship exam has no pages and no links while it has no topics', async ({ page, request }) => {
+  for (const path of ['', '/citizenship', '/citizenship/quiz']) expect((await request.get(`/exams/citizenship${path}`)).status(), path).toBe(404);
+  await page.goto('/exams');
+  await expect(page.getByRole('link', { name: 'Study for the cultural knowledge exam' })).toBeVisible();
+  await expect(page.locator('a[href="/exams/citizenship"]')).toHaveCount(0);
+});
+
 test('Today leads a learner who plans for this exam to the next topic, and nobody else, while exams are on', async ({ page, context, request }) => {
   const headers = { 'X-Forwarded-User': `e2e-cultural-plan-${crypto.randomUUID()}@example.com` };
   await context.setExtraHTTPHeaders(headers);

@@ -1,6 +1,6 @@
 # Every source, with the date it was read
 
-Last checked: 2026-12-28
+Last checked: 2026-12-28 (Z1 to Z4: 2026-12-29)
 
 One list for the whole folder. Package L5 opens every address here again before the exam pages are released.
 
@@ -39,10 +39,10 @@ One list for the whole folder. Package L5 opens every address here again before 
 | O4 | Origó calendar 2027 | https://www.onyc.hu/wp-content/uploads/2026/12/Vizsganaptar-2027_vegleges-honlapra.pdf | 2026-12-27 | Page | [2026-12-27](https://web.archive.org/web/20261227230345/https://www.onyc.hu/wp-content/uploads/2026/12/Vizsganaptar-2027_vegleges-honlapra.pdf) |
 | O5 | Origó fees from 20 November 2026 | https://www.onyc.hu/wp-content/uploads/2026/11/vizsga-es-eljarasi-dijaink_20261120tol.pdf | 2026-12-27 | Page | [2026-12-27](https://web.archive.org/web/20261227230727/https://www.onyc.hu/wp-content/uploads/2026/11/vizsga-es-eljarasi-dijaink_20261120tol.pdf) |
 | O6 | Origó sample papers | https://www.onyc.hu/minta-es-gyakorlofeladatok/ | 2026-12-28 | Page | [2026-11-07](https://web.archive.org/web/20261107172212/https://www.onyc.hu/minta-es-gyakorlofeladatok/) |
-| Z1 | Act LV of 1993 on citizenship | https://njt.jog.gov.hu/jogszabaly/1993-55-00-00 | 2026-12-27 | Page | [2026-12-18](https://web.archive.org/web/20261218021037/https://njt.jog.gov.hu/jogszabaly/1993-55-00-00) |
-| Z2 | Government Decree 125/1993 (IX. 22.) | https://njt.jog.gov.hu/jogszabaly/1993-125-20-22 | 2026-12-27 | Page | [2026-11-18](https://web.archive.org/web/20261118201819/https://njt.jog.gov.hu/jogszabaly/1993-125-20-22) |
-| Z3 | Government Office notice on the constitutional basics exam, 2026 | https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tajekoztato-2026.pdf | 2026-12-27 | Page | [2026-12-27](https://web.archive.org/web/20261227230415/https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tajekoztato-2026.pdf) |
-| Z4 | Published questions of the constitutional basics exam | https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf | 2026-12-27 | Page | [2026-12-27](https://web.archive.org/web/20261227230701/https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf) |
+| Z1 | Act LV of 1993 on citizenship | https://njt.jog.gov.hu/jogszabaly/1993-55-00-00 | 2026-12-29 | Page | [2026-12-18](https://web.archive.org/web/20261218021037/https://njt.jog.gov.hu/jogszabaly/1993-55-00-00) |
+| Z2 | Government Decree 125/1993 (IX. 22.) | https://njt.jog.gov.hu/jogszabaly/1993-125-20-22 | 2026-12-29 | Page | [2026-11-18](https://web.archive.org/web/20261118201819/https://njt.jog.gov.hu/jogszabaly/1993-125-20-22) |
+| Z3 | Government Office notice on the constitutional basics exam, 2026 | https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tajekoztato-2026.pdf | 2026-12-29 | Page | [2026-12-27](https://web.archive.org/web/20261227230415/https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tajekoztato-2026.pdf) |
+| Z4 | Published questions of the constitutional basics exam | https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf | 2026-12-29 | Page | [2026-12-27](https://web.archive.org/web/20261227230701/https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf) |
 
 ## Papers opened from the sample lists
 

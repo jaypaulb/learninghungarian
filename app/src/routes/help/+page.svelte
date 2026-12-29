@@ -561,6 +561,11 @@
       account for any of this. The mock exams at the end of the page are sat signed in, against the clock and in Hungarian only. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
       plan is for this exam, the Today page leads you to the next topic.
     </p>
+    {#if data.citizenship}
+      <p>
+        <a href="/exams/citizenship" class={link}>Study for the citizenship exam</a> works in the same way, with that exam’s nine topics.
+      </p>
+    {/if}
   {/snippet}
   {#snippet examPlan()}
     <p>

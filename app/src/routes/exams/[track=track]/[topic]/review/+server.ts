@@ -6,7 +6,7 @@ import { bounded, jsonBody } from '$lib/server/words/request';
 /** `{ cardId }` adds that word of the topic to the learner's review; `{}` adds them all. */
 export const POST: RequestHandler = async ({ locals, params, request }) => {
   if (!locals.user) error(401, 'Sign in to keep your words');
-  const topic = findTopic(params.topic);
+  const topic = findTopic(params.track, params.topic);
   if (!topic) error(404, 'No such topic');
   const body = await jsonBody(request);
   if (!body || typeof body !== 'object' || (body.cardId !== undefined && typeof body.cardId !== 'string'))
