@@ -4,7 +4,7 @@ titleEn: "The clever girl"
 level: B1
 series: classics
 position: 5
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["király", "korsó", "szita", "galamb", "szamár", "feladat"]
@@ -178,7 +178,7 @@ sentences:
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "feladatot", g: "task (object)", lemma: "feladat", parts: ["feladat", "ot"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "legnehezebbet", g: "hardest one (object)", lemma: "legnehezebb", parts: ["legnehezebb", "et"] }
+      - { t: "legnehezebbet", g: "hardest one (object)", lemma: "legnehezebb", parts: ["leg", "nehez", "ebb", "et"] }
   - id: s8
     hu: "„Jöjjön is, meg ne is! Köszönjön is, meg ne is! Hozzon is ajándékot, meg ne is!”"
     en: "\"Let her come and not come! Let her greet me and yet not greet me! Let her bring a present and not bring one!\""
@@ -212,7 +212,7 @@ sentences:
       - { t: "király", g: "king", lemma: "király" }
       - { t: "mérges", g: "angry", lemma: "mérges" }
       - { t: "lesz", g: "will be", lemma: "lesz" }
-      - { t: "ránk", g: "with us (angry with us)", lemma: "mi" }
+      - { t: "ránk", g: "upon us (angry with us)", lemma: "mi" }
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "félj", g: "be afraid (with ne: don't)", lemma: "fél", parts: ["fél", "j"] }
       - { t: "apám", g: "father (my)", lemma: "apa", parts: ["apá", "m"] }

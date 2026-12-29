@@ -4,7 +4,7 @@ titleEn: "At the cinema or at home?"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -127,7 +127,7 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "pizsamában", g: "in pyjamas", lemma: "pizsama", parts: ["pizsamá", "ban"] }
       - { t: "is", g: "also", lemma: "is" }
-      - { t: "nézhetem", g: "I can watch it", lemma: "nézhet" }
+      - { t: "nézhetem", g: "I can watch it", lemma: "néz", parts: ["néz", "het", "em"] }
   - id: s8
     hu: "„Ráadásul a kanapém előtt sohasem ül egy kétméteres ember.”"
     en: "\"What's more, a two-metre man never sits in front of my sofa.\""
@@ -497,7 +497,7 @@ sentences:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
       - { t: "este", g: "evening", lemma: "este" }
-      - { t: "öten", g: "five of them", lemma: "öten" }
+      - { t: "öten", g: "five of them", lemma: "öten", parts: ["öt", "en"] }
       - { t: "jöttek", g: "came", lemma: "jön" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "másodikon", g: "on the second", lemma: "második", parts: ["második", "on"] }
@@ -558,7 +558,7 @@ sentences:
       - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
       - { t: "és", g: "and", lemma: "és" }
       - { t: "egyszerre", g: "at the same time", lemma: "egyszerre" }
-      - { t: "húszan", g: "twenty of us", lemma: "húszan" }
+      - { t: "húszan", g: "twenty of us", lemma: "húszan", parts: ["húsz", "an"] }
       - { t: "nevettünk", g: "we laughed", lemma: "nevet", parts: ["nevet", "t", "ünk"] }
       - { t: "vele", g: "with her", lemma: "vele" }
       - { t: "meséli", g: "he tells", lemma: "mesél", parts: ["mesél", "i"] }

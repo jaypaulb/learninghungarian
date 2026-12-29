@@ -24132,6 +24132,23 @@
    }
   ]
  },
+ "1bede2e986c2e9ee523f": {
+  "text": "László kijön a lakásából, és leül a piros székre. – Fel kell emelni – mondja. – Az én ágyam is így akadt meg.",
+  "chars": 109,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "de47bce506306c1f0cf68bf3521efe2c4b4b3aa170616c836ff2690f233fb765",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e2c187094b200fa22de734b209a2186c1cb70c294818a33138d80fc8ae24f37d",
+    "qa": "pass"
+   }
+  ]
+ },
  "1bef7b702401a77b35db": {
   "text": "Emma az ágya mellé tette, és egész este nem tudott másra figyelni.",
   "chars": 66,
@@ -67029,6 +67046,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-k%C3%B6vet.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4ae1e35157c7f5c3f353": {
+  "text": "A bírák egymásra néztek, és egyikük sem tudott megszólalni.",
+  "chars": 59,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1374b506b8207d27e2c20f2b773e0220e8bb094f84d3d334c8351689e52ed9eb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "48e5fbd42974481ba9f6cbe7cd605b26e8bec451ff1e2311ebf75291c5299e9d",
     "qa": "pass"
    }
   ]
@@ -123387,6 +123421,23 @@
    }
   ]
  },
+ "8a1ccda29904fbf076d4": {
+  "text": "– Ma éjfélig válaszolnom kell – mondta. – Ma este tehát döntünk.",
+  "chars": 64,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "44b53373725c6172d083265f752d9ab923eff9dcb188945df98731f4e217d695",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "826aef0399123a88fdda8c7d3de2bfa54e2655accf3ee015e95a058b489d6a51",
+    "qa": "pass"
+   }
+  ]
+ },
  "8a1f12f445e9b158991e": {
   "text": "Elegem van ebből.",
   "chars": 17,
@@ -132784,6 +132835,23 @@
     "sha256": "a5862fb798686d8cb9f9506a21be12263a50d222475d5d4922e4964e06a42cd4",
     "qa": "pass",
     "tries": 1
+   }
+  ]
+ },
+ "9479c1e95bc3017009f1": {
+  "text": "Kedd este tízkor egyszerre sötét lett az egész házban.",
+  "chars": 54,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "727513775f2cdaf51a3ad57bbbc587f3a1595630bf055454d600da28507329f2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "adba3c3767b3cab4fcd6da916b7fa301d32a5499746e62ba7a431723a981f401",
+    "qa": "pass"
    }
   ]
  },
@@ -182059,6 +182127,18 @@
    {
     "voice": "m",
     "sha256": "56f5dbaa625bdc92b276fcb3fe5ae2a436509eae1c94e37713be073c0c05bdba",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ce24aa5792c895e1e7ae": {
+  "text": "Jó napot! Szeretném meghosszabbítani a tartózkodási engedélyemet. A papírokat már elküldtem az interneten.",
+  "chars": 106,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "m",
+    "sha256": "10fb2b5e7ac78683007839d4b3493cec7fab85f973cb879f3c13c9bd136a650c",
     "qa": "pass"
    }
   ]

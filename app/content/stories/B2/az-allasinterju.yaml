@@ -4,7 +4,7 @@ titleEn: "The job interview"
 level: B2
 series: budapest
 position: 65
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -410,7 +410,7 @@ sentences:
     hu: "– Jobb székkel – felelte David."
     en: "\"With a better chair,\" answered David."
     tokens:
-      - { t: "Jobb", g: "better", lemma: "jobb" }
+      - { t: "Jobb", g: "better", lemma: "jó" }
       - { t: "székkel", g: "with a chair", lemma: "szék", parts: ["szék", "kel"] }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
       - { t: "David", g: "David", name: true }

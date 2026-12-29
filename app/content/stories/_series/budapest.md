@@ -15,7 +15,7 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - They rent a flat on the third floor of an old building with a courtyard, in Pest. There is no lift.
 - Kati néni lives next door and has a cat.
 - David works from home. Emma goes out to work. Lili goes to the school down the street.
-- Time only moves forward, except that episodes 46 to 53 share a year with 27 to 33 (see [Calendar](#calendar)). What an episode establishes (a lost key, a new friend) stays true; add it to this list in the same pull request.
+- Within a level, time only moves forward; A2 and B1 overlap (see [Calendar](#calendar)). What an episode establishes (a lost key, a new friend) stays true; add it to this list in the same pull request.
 - Episode 1: David said `Fáradt vagyok` (I'm tired) when he met Kati néni, and she took "Tired" for his name.
 - Episode 2: David asked for two loaves and got seven, because `két` (two) and `hét` (seven) sound alike. Kati néni taught him `kettő` (two). Every flat in the building got a loaf.
 - Episode 3: Emma knows that a `kakaós csiga` (cocoa roll, literally "cocoa snail") is not an animal. She has a job in an office and takes six rolls there.

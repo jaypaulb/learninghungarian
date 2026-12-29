@@ -4,7 +4,7 @@ titleEn: "For and against"
 level: B2
 series: budapest
 position: 64
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["érv"]
@@ -569,7 +569,7 @@ sentences:
       - { t: "nagyszülők", g: "grandparents", lemma: "nagyszülő", parts: ["nagyszülő", "k"] }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "lesznek", g: "will be", lemma: "lesz", parts: ["lesz", "nek"] }
-      - { t: "fiatalabbak", g: "younger", lemma: "fiatalabb", parts: ["fiatalabb", "ak"] }
+      - { t: "fiatalabbak", g: "younger", lemma: "fiatalabb", parts: ["fiatal", "abb", "ak"] }
       - { t: "Gondoljanak", g: "think (polite request)", lemma: "gondol", parts: ["Gondol", "j", "anak"] }
       - { t: "erre", g: "of this", lemma: "ez" }
       - { t: "is", g: "also", lemma: "is" }

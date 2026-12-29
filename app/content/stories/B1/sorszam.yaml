@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: formal
 position: 3
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "meghosszabbít", "tartózkodási", "engedély", "visszaigazolás", "másolat", "aláírás", "sorszám", "értesít" ]
@@ -28,8 +28,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "következőt", g: "next one (object)", lemma: "következő", parts: ["következő", "t"] }
   - id: s2
-    hu: "Jó napot! Szeretném meghosszabbítani a tartózkodási engedélyemet."
-    en: "Good morning! I'd like to extend my residence permit."
+    hu: "Jó napot! Szeretném meghosszabbítani a tartózkodási engedélyemet. A papírokat már elküldtem az interneten."
+    en: "Good morning! I'd like to extend my residence permit. I have already sent in the papers online."
     speaker: b
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
@@ -39,6 +39,12 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "tartózkodási", g: "residence", lemma: "tartózkodási", pos: "adj" }
       - { t: "engedélyemet", g: "my permit (object)", lemma: "engedély", parts: ["engedély", "em", "et"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "papírokat", g: "papers (object)", lemma: "papír", parts: ["papír", "ok", "at"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "elküldtem", g: "I sent", lemma: "elküld", parts: ["elküld", "t", "em"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "interneten", g: "on the internet", lemma: "internet", parts: ["internet", "en"] }
   - id: s3
     hu: "Időpontra jött?"
     en: "Do you have an appointment?"
