@@ -7,7 +7,9 @@ strings:
     "Ein vollständiger Kurs, den du abends schaffen kannst: kurze Lektionen, Ton in jeder Zeile,
     Wiederholungen, die dir ein Wort genau dann zeigen, wenn du es sonst vergessen würdest, und ein Tutor für
     die Fragen, die in den Lektionen offen bleiben."
+  A conversation to act out: Ein Gespräch zum Nachspielen
   A new version is ready.: Eine neue Version ist da.
+  A short round of questions: Eine kurze Fragerunde
   A story for you: Eine Geschichte für dich
   AI-drafted, provisional: von einer KI entworfen, vorläufig
   About this translation: Über diese Übersetzung
@@ -76,8 +78,8 @@ strings:
   Every published lesson completed.: Alle veröffentlichten Lektionen abgeschlossen.
   Exams: Prüfungen
   Explain this: Erklär mir das
-  Female: Weiblich
-  Female voice: "Stimme: Weiblich"
+  Female: Frau
+  Female voice: "Stimme: Frau"
   Finish: Beenden
   "Flashcard: do you know what this means? Recall it, then tap the card to check.": "Lernkarte: Weißt du, was das bedeutet? Überleg kurz und tipp dann zum Prüfen auf die Karte."
   "For this week:": "Für diese Woche:"
@@ -107,6 +109,7 @@ strings:
   It’s on our side. Try again in a moment; your progress is saved as you go.: Der Fehler liegt bei uns. Versuch es gleich noch einmal; dein Fortschritt wird laufend gespeichert.
   "Keep this page open: we keep trying to send it.": "Lass diese Seite offen: Wir versuchen weiter, sie zu senden."
   "Keep this page open: we keep trying to send them.": "Lass diese Seite offen: Wir versuchen weiter, sie zu senden."
+  Keep going: Mach weiter
   Kezdjük! (Let’s begin!): Kezdjük! (Fangen wir an!)
   Knew it: Gewusst
   Language of the explanations: Sprache der Erklärungen
@@ -126,12 +129,13 @@ strings:
   Listen, then {task}.: "Hör zu, dann: {task}."
   "Listen: {task}": "Hör zu: {task}"
   Load the page again: Seite neu laden
+  Look it up: Schlag nach
   Look up words with the keyboard: Wörter mit der Tastatur nachschlagen
   Machine-translated, not yet checked by a native speaker.: Maschinell übersetzt, noch nicht muttersprachlich geprüft.
   "Magyarul: learn Hungarian, free, zero to B2": "Magyarul: Ungarisch lernen, kostenlos, von null bis B2"
   Main: Hauptnavigation
-  Male: Männlich
-  Male voice: "Stimme: Männlich"
+  Male: Mann
+  Male voice: "Stimme: Mann"
   Microphone permission was blocked. Allow it in the address bar and try again.: Der Zugriff auf das Mikrofon ist gesperrt. Erlaube ihn in der Adressleiste und versuch es noch einmal.
   Minutes: Minuten
   More: Mehr
@@ -159,6 +163,7 @@ strings:
   Play the second word: Zweites Wort abspielen
   Practice: Üben
   "Practise: {drill}": "Üben: {drill}"
+  Practise: Üben
   Progress on this device: Fortschritt auf diesem Gerät
   Read: Lesen
   "Read: {story}": "Lies: {story}"
@@ -222,6 +227,7 @@ strings:
     einen Doppelpunkt, ein Semikolon oder einen Backslash.
   The path runs from the alphabet to B2, one of the levels of the ECL language exam.: Der Weg führt vom Alphabet bis B2, einer der Stufen der ECL-Sprachprüfung.
   The recording is too large.: Die Aufnahme ist zu groß.
+  "The rule on one page, with examples": Die Regel auf einer Seite, mit Beispielen
   The site has just been updated. Load this page again, then save it.: Die Website wurde gerade aktualisiert. Lade diese Seite neu und speichere sie dann.
   The tutor is unavailable right now.: Der Tutor ist gerade nicht verfügbar.
   The {level} level has stuck.: Die Stufe {level} sitzt.
@@ -257,6 +263,7 @@ strings:
   We can’t find that page: Wir finden diese Seite nicht
   Welcome back.: Willkommen zurück.
   What is on this page stays here until you are online again.: Was auf dieser Seite steht, bleibt hier, bis du wieder online bist.
+  "What this lesson taught, in a story": "Was du in dieser Lektion gelernt hast, in einer Geschichte"
   What this means: Was das bedeutet
   What's new: Neuigkeiten
   What's wrong, or what could be better?: Was stimmt nicht, oder was könnte besser sein?

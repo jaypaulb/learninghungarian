@@ -10,6 +10,7 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 - `app/content/drills/*.yaml`: the drills of `/practice`, sentence frames with fillers whose forms come from the dictionary (`docs/content-authoring.md`, "Drills").
 - `app/content/grammar/*.yaml`: the pages of `/grammar`; table forms are checked against the dictionary on import, and a `reviewed` page needs the pass `npm run grammar:check` records (`docs/content-authoring.md`, "Grammar guide pages").
 - `app/i18n/<language>/*.yaml`: explanations and interface text in other languages than English (German for A1), behind `languages` in `PUBLIC_FEATURES`. New interface text goes through `$t('…')` (`docs/build-agent-handbook.md`, "Text in another language"; `docs/content-authoring.md`, "Other languages").
+- `android/`: the Android app, a Trusted Web Activity of the live site; how to build and test it is in `android/README.md`.
 - `docs/build-agent-handbook.md`: setup, the test stack, migrations and the pull request rules. Read it before changing code.
 - `app/src/lib/offline/`, `app/src/service-worker.ts`: the installable app, saved pages and answers kept until they are sent (`docs/build-agent-handbook.md`, "Without a connection").
 - `docs/ai-routing.md`: which model each AI job may use and the monthly money cap. Every paid call to a language model goes through `chat()` with a `job`; spoken replies (ElevenLabs) have a monthly character limit of their own.
