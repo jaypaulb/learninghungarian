@@ -21,7 +21,7 @@
   async function show(value: boolean) {
     open = value;
     await tick();
-    document.getElementById(value ? `${id}-message` : id)?.focus();
+    section.querySelector<HTMLElement>(value ? 'textarea' : 'button')?.focus();
   }
 
   let open = $state(false);
@@ -45,7 +45,7 @@
       }
       status = 'sent';
       await tick();
-      document.getElementById(id)?.focus();
+      section.querySelector('p')?.focus();
     } catch {
       errorText = $offline ? NEEDS_CONNECTION : 'network error';
       status = 'error';
@@ -59,11 +59,11 @@
 
 <section bind:this={section} class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
   {#if !open}
-    <button id={id} onclick={() => show(true)} class="{small ? 'min-h-11' : ''} text-sm text-action hover:underline">
+    <button onclick={() => show(true)} class="{small ? 'min-h-11' : ''} text-sm text-action hover:underline">
       {label}
     </button>
   {:else if status === 'sent'}
-    <p class="text-sm text-success" id={id} tabindex="-1" data-testid="feedback-sent">
+    <p class="text-sm text-success" tabindex="-1" data-testid="feedback-sent">
       <span lang="hu">Köszönjük!</span> Your suggestion is queued for review. Every correction makes the course better.
     </p>
   {:else}
