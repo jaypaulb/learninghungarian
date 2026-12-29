@@ -165,7 +165,7 @@ questions:
     type: mcq
     points: 2
     sources: [procedure-act]
-    explanation: "The general limit is sixty days in a full procedure and eight days in a simplified ('sommás') one. Other laws can set other limits."
+    explanation: "The general limit is sixty days in a full procedure and eight days in a simplified ('`sommás`') one. Other laws can set other limits."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Általában legfeljebb hány napja van a hatóságnak dönteni a teljes eljárásban?"
@@ -187,7 +187,7 @@ questions:
     type: dropdown
     points: 2
     sources: [procedure-act]
-    explanation: "'Ügyfél' is the client. The 'ügyintéző' is the official who deals with the case."
+    explanation: "'`Ügyfél`' is the client. The '`ügyintéző`' is the official who deals with the case."
     payload:
       prompt: "Hogy hívják azt, akinek a jogáról vagy kötelezettségéről a hatóság dönt? Ő az ___."
       translation: "What do we call the person whose right or obligation the authority decides on? They are the ___. (client / case officer / prosecutor)"
@@ -250,7 +250,7 @@ questions:
     type: match
     points: 3
     sources: [local-government-act, fundamental-law]
-    explanation: "Budapest, the counties and the cities with county rights have a 'közgyűlés' (general assembly). A village has a 'képviselő-testület' (council)."
+    explanation: "Budapest, the counties and the cities with county rights have a '`közgyűlés`' (general assembly). A village has a '`képviselő-testület`' (council)."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Milyen néven működik az önkormányzat választott testülete? Párosítsa össze!"

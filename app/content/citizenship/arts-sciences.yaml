@@ -163,7 +163,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [academy-of-music]
-    explanation: "The full name is Liszt Ferenc Zeneművészeti Egyetem (Liszt Ferenc University of Music)."
+    explanation: "The full name is `Liszt Ferenc Zeneművészeti Egyetem` (Liszt Ferenc University of Music)."
     payload:
       prompt: "A budapesti Zeneakadémia ___ Ferenc nevét viseli."
       translation: "The Academy of Music in Budapest bears the name of Ferenc ___."
@@ -260,7 +260,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p8, guide-p30]
-    explanation: "Ferenc Erkel set Ferenc Kölcsey's poem, the Himnusz, to music."
+    explanation: "Ferenc Erkel set Ferenc Kölcsey's poem, the `Himnusz`, to music."
     payload:
       prompt: "A magyar himnusz zeneszerzője írta a Bánk bán című operát is. A neve: ___."
       translation: "The composer of the Hungarian anthem also wrote the opera Bánk bán. His name is ___."

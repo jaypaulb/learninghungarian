@@ -4,7 +4,7 @@ titleEn: "Alone or with a group?"
 level: B2
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -56,6 +56,7 @@ sentences:
   - id: s3
     hu: "Anna egyedül utazott, egyetlen táskával és terv nélkül."
     en: "Anna travelled alone, with a single bag and without a plan."
+    paragraph: true
     tokens:
       - { t: "Anna", g: "Anna", name: true }
       - { t: "egyedül", g: "alone", lemma: "egyedül" }
@@ -86,6 +87,7 @@ sentences:
   - id: s5
     hu: "„Ha egyedül vagyok, senkitől sem kell megkérdeznem, hogy éhes-e” – kezdi Anna."
     en: "\"If I'm alone, I don't have to ask anybody whether they're hungry,\" begins Anna."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "egyedül", g: "alone", lemma: "egyedül" }
@@ -138,6 +140,7 @@ sentences:
   - id: s8
     hu: "A harmadik napon például egész délután a parton ült, és egy öreg halászt nézett, aki a hajóját festette."
     en: "On the third day, for example, she sat on the shore all afternoon, watching an old fisherman who was painting his boat."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "harmadik", g: "third", lemma: "harmadik" }
@@ -188,6 +191,7 @@ sentences:
   - id: s11
     hu: "Szerinte ez egy csoporttal sohasem történt volna meg."
     en: "In her view this would never have happened with a group."
+    paragraph: true
     tokens:
       - { t: "Szerinte", g: "in her opinion", lemma: "szerinte" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -212,6 +216,7 @@ sentences:
   - id: s13
     hu: "Gábor nevet, amikor ezt meghallja."
     en: "Gábor laughs when he hears this."
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
@@ -277,6 +282,7 @@ sentences:
   - id: s18
     hu: "Gábor hetvenéves, és fiatalon ő is sokat utazott egyedül."
     en: "Gábor is seventy, and when he was young, he travelled alone a lot, too."
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "hetvenéves", g: "seventy years old", lemma: "hetvenéves", checked: "hetven (seventy) and éves (years old), one word" }
@@ -303,6 +309,7 @@ sentences:
   - id: s20
     hu: "Ma már azonban nem akar térképet nézni, jegyet venni és szállást keresni."
     en: "Now, however, he does not want to look at maps, buy tickets and look for places to stay."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "már", g: "any longer", lemma: "már" }
@@ -368,6 +375,7 @@ sentences:
   - id: s24
     hu: "Eleinte persze neki is nehéz volt a sok ember között."
     en: "At first, of course, it was hard for him, too, among so many people."
+    paragraph: true
     tokens:
       - { t: "Eleinte", g: "at first", lemma: "eleinte" }
       - { t: "persze", g: "of course", lemma: "persze" }
@@ -434,6 +442,7 @@ sentences:
   - id: s28
     hu: "Ha az ember egyedül utazik, a szabadságnak is megvan az ára."
     en: "When you travel alone, freedom has its price, too."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "az", g: "the", lemma: "az" }
@@ -496,6 +505,7 @@ sentences:
   - id: s32
     hu: "A szép pillanatokkal is így van ez."
     en: "It is the same with the beautiful moments, too."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szép", g: "beautiful", lemma: "szép" }
@@ -558,6 +568,7 @@ sentences:
   - id: s36
     hu: "Egy utazási iroda vezetője szerint a legtöbben rosszul teszik fel a kérdést."
     en: "According to the head of a travel agency, most people ask the question the wrong way."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "utazási", g: "travel", lemma: "utazási" }
@@ -619,6 +630,7 @@ sentences:
   - id: s40
     hu: "Megkérdeztük őket, hogy egyszer cserélnének-e."
     en: "We asked them whether they would change places for once."
+    paragraph: true
     tokens:
       - { t: "Megkérdeztük", g: "we asked", lemma: "megkérdez", parts: ["Megkérdez", "t", "ük"] }
       - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
@@ -636,6 +648,7 @@ sentences:
   - id: s42
     hu: "Gábor sokáig gondolkodott, aztán azt mondta, hogy egy délutánra szívesen eltévedne egy idegen városban."
     en: "Gábor thought for a long time, then said that he would gladly get lost in a strange town for an afternoon."
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
@@ -664,6 +677,7 @@ sentences:
   - id: s44
     hu: "Anna pedig bevallotta, hogy éppen most jelentkezett egy csoportos útra."
     en: "And Anna confessed that she had just signed up for a group trip."
+    paragraph: true
     tokens:
       - { t: "Anna", g: "Anna", name: true }
       - { t: "pedig", g: "and", lemma: "pedig" }

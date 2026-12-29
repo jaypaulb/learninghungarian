@@ -89,6 +89,8 @@ describe('the topics of the exams with a study track', () => {
     ['a question with a source that is not listed', { symbols: topic({ questions: questions('symbols', { sources: ['blog'] }) }) }, /symbols-01: no source blog/],
     ['a source no question uses', { symbols: topic({ sources: { law, blog: law } }) }, /source blog is not used/],
     ['a question without its English', { symbols: topic({ questions: questions('symbols', { payload: { prompt: 'Ez ___.', answer: 'az' } }) }) }, /symbols-01: no translation/],
+    ['an unbalanced Hungarian mark', { symbols: topic({ questions: questions('symbols', { explanation: 'It is the `Himnusz.' }) }) }, /unbalanced/],
+    ['an empty Hungarian mark', { symbols: topic({ questions: questions('symbols', { explanation: 'It is ``.' }) }) }, /marks nothing/],
     ['an unknown topic', { sport: topic({ id: 'sport' }) }, /id/]
   ])('are refused with %s', (_, files, message) => expect(() => discover(files)).toThrow(message));
 

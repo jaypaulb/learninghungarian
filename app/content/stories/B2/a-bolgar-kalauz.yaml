@@ -4,7 +4,7 @@ titleEn: "The Bulgarian conductor"
 level: B2
 series: classics
 position: 12
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["kalauz"]
@@ -39,6 +39,7 @@ sentences:
   - id: s2
     hu: "Törökországba utazott, és a vonat éjszaka haladt át Bulgárián."
     en: "He was travelling to Turkey, and the train crossed Bulgaria at night."
+    paragraph: true
     tokens:
       - { t: "Törökországba", g: "to Turkey", name: true }
       - { t: "utazott", g: "he travelled", lemma: "utazik", parts: ["utaz", "ott"] }
@@ -84,6 +85,7 @@ sentences:
   - id: s5
     hu: "Ekkor lámpával a kezében megjelent a kalauz, egy kövér bolgár férfi."
     en: "Then the conductor appeared with a lamp in his hand, a fat Bulgarian man."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "lámpával", g: "with a lamp", lemma: "lámpa", parts: ["lámpá", "val"] }
@@ -115,6 +117,7 @@ sentences:
   - id: s7
     hu: "Kornél elhatározta, hogy sokáig fog beszélgetni vele, méghozzá bolgárul."
     en: "Kornél decided that he would have a long talk with him, and in Bulgarian at that."
+    paragraph: true
     tokens:
       - { t: "Kornél", g: "Kornél", name: true }
       - { t: "elhatározta", g: "decided", lemma: "elhatároz", parts: ["elhatároz", "t", "a"] }
@@ -183,6 +186,7 @@ sentences:
   - id: s11
     hu: "Esti jól tudta, hogy az idegeneket éppen arról lehet felismerni, hogy túl sokat akarnak beszélni."
     en: "Esti knew well that you can recognise foreigners precisely by the fact that they want to talk too much."
+    paragraph: true
     tokens:
       - { t: "Esti", g: "Esti", name: true, checked: "The surname of the main character, as in the title of the book" }
       - { t: "jól", g: "well", lemma: "jól" }
@@ -235,12 +239,14 @@ sentences:
   - id: s14
     hu: "– Na? – kérdezte."
     en: "\"Well?\" he asked."
+    paragraph: true
     tokens:
       - { t: "Na", g: "well", lemma: "na" }
       - { t: "kérdezte", g: "he asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
   - id: s15
     hu: "A kalauz elmosolyodott, mondott négy-öt mondatot, aztán várt."
     en: "The conductor smiled, said four or five sentences, then waited."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kalauz", g: "conductor", lemma: "kalauz" }
@@ -253,6 +259,7 @@ sentences:
   - id: s16
     hu: "– Igen – felelte Kornél rövid gondolkodás után."
     en: "\"Yes,\" answered Kornél after a moment's thought."
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -263,6 +270,7 @@ sentences:
   - id: s17
     hu: "Tapasztalatból tudta, hogy ezzel a szóval ritkán lehet nagy bajt csinálni."
     en: "He knew from experience that you can rarely do much harm with this word."
+    paragraph: true
     tokens:
       - { t: "Tapasztalatból", g: "from experience", lemma: "tapasztalat", parts: ["Tapasztalat", "ból"] }
       - { t: "tudta", g: "he knew", lemma: "tud", pos: "verb", parts: ["tud", "t", "a"] }
@@ -278,6 +286,7 @@ sentences:
   - id: s18
     hu: "A hatás még őt is meglepte."
     en: "The effect surprised even him."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "hatás", g: "effect", lemma: "hatás" }
@@ -352,6 +361,7 @@ sentences:
   - id: s23
     hu: "A történet vidám lehetett, mert a kalauz gyakran nevetett."
     en: "The story must have been a cheerful one, because the conductor often laughed."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "történet", g: "story", lemma: "történet" }
@@ -378,6 +388,7 @@ sentences:
   - id: s25
     hu: "Hajnali háromkor a vonat megállt egy kis állomáson, és a kalauznak néhány percre le kellett szállnia."
     en: "At three in the morning the train stopped at a small station, and the conductor had to get off for a few minutes."
+    paragraph: true
     tokens:
       - { t: "Hajnali", g: "in the early morning", lemma: "hajnali" }
       - { t: "háromkor", g: "at three o'clock", lemma: "három", parts: ["három", "kor"] }
@@ -439,6 +450,7 @@ sentences:
   - id: s29
     hu: "– Igen, igen – morogta, mintha azt mondaná, hogy ilyen az élet."
     en: "\"Yes, yes,\" he muttered, as if to say that such is life."
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "igen", g: "yes", lemma: "igen" }
@@ -453,6 +465,7 @@ sentences:
   - id: s30
     hu: "Ezután egy kutya fényképe következett."
     en: "Next came a photograph of a dog."
+    paragraph: true
     tokens:
       - { t: "Ezután", g: "after this", lemma: "ezután" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -484,6 +497,7 @@ sentences:
   - id: s32
     hu: "Végül a kalauz két nagy zöld gombot vett elő a zsebéből."
     en: "Finally the conductor took two big green buttons out of his pocket."
+    paragraph: true
     tokens:
       - { t: "Végül", g: "finally", lemma: "végül" }
       - { t: "a", g: "the", lemma: "a" }
@@ -528,6 +542,7 @@ sentences:
   - id: s35
     hu: "Mi köze lehetett egymáshoz a levélnek, a kutyának, a gomboknak és a könnyeknek?"
     en: "What could the letter, the dog, the buttons and the tears have to do with one another?"
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "köze", g: "connection", lemma: "köz", parts: ["köz", "e"] }
@@ -556,6 +571,7 @@ sentences:
   - id: s37
     hu: "– Nem, nem, nem! – kiáltotta bolgárul."
     en: "\"No, no, no!\" he shouted in Bulgarian."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "nem", g: "no", lemma: "nem" }
@@ -565,6 +581,7 @@ sentences:
   - id: s38
     hu: "A kalauz megtörölte a szemét, de megváltozott a hangja, és rövid, éles kérdéseket tett fel."
     en: "The conductor wiped his eyes, but his voice changed, and he asked short, sharp questions."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kalauz", g: "conductor", lemma: "kalauz" }
@@ -619,6 +636,7 @@ sentences:
   - id: s41
     hu: "Délben a kalauz ébresztette fel, mert Kornélnak a következő állomáson le kellett szállnia."
     en: "At noon it was the conductor who woke him, because Kornél had to get off at the next station."
+    paragraph: true
     tokens:
       - { t: "Délben", g: "at noon", lemma: "dél", parts: ["Dél", "ben"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -657,6 +675,7 @@ sentences:
   - id: s44
     hu: "A lépcsőről még egyszer visszanézett rá, és csak ennyit kiáltott: – Igen!"
     en: "From the steps he looked back at him once more and shouted just this: \"Yes!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lépcsőről", g: "from the step", lemma: "lépcső", parts: ["lépcső", "ről"] }
@@ -672,6 +691,7 @@ sentences:
   - id: s45
     hu: "A kalauz arca egyszerre megváltozott. Boldogan integetett az ablakból, amíg a vonat el nem tűnt."
     en: "The conductor's face changed all at once. He waved happily from the window until the train disappeared."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kalauz", g: "conductor", lemma: "kalauz" }
@@ -691,6 +711,7 @@ sentences:
   - id: s46
     hu: "Hogy miről beszélgettek egész éjjel, azt Esti Kornél sohasem tudta meg."
     en: "What they had talked about all night, Kornél Esti never found out."
+    paragraph: true
     tokens:
       - { t: "Hogy", g: "(introduces a question)", lemma: "hogy", pos: "conj" }
       - { t: "miről", g: "about what", lemma: "mi" }

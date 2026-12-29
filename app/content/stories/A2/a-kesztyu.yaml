@@ -3,7 +3,7 @@ title: "A kesztyű"
 titleEn: "The glove"
 level: A2
 series: single
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: []
@@ -42,6 +42,7 @@ sentences:
   - id: s3
     hu: "– Szegény! – mondta Ildikó. – Hol a másik?"
     en: "\"Poor thing!\" said Ildikó. \"Where's the other one?\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -52,6 +53,7 @@ sentences:
   - id: s4
     hu: "A kerítésre tette a kesztyűt, és elment dolgozni."
     en: "She put the glove on the fence and went to work."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kerítésre", g: "fence + onto", lemma: "kerítés", parts: ["kerítés", "re"] }
@@ -64,6 +66,7 @@ sentences:
   - id: s5
     hu: "Este a kesztyű még ott volt. Mellette volt egy kis papír."
     en: "In the evening the glove was still there. There was a little note beside it."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "a", g: "the", lemma: "a" }
@@ -91,6 +94,7 @@ sentences:
   - id: s7
     hu: "Ildikó mosolygott, és ő is írt egy üzenetet."
     en: "Ildikó smiled and wrote a note too."
+    paragraph: true
     tokens:
       - { t: "Ildikó", g: "Ildikó", name: true }
       - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
@@ -114,6 +118,7 @@ sentences:
   - id: s9
     hu: "Kedden már két kesztyű volt a kerítésen: egy piros és egy kék."
     en: "On Tuesday there were already two gloves on the fence: a red one and a blue one."
+    paragraph: true
     tokens:
       - { t: "Kedden", g: "Tuesday + on", lemma: "kedd", parts: ["Kedd", "en"] }
       - { t: "már", g: "already", lemma: "már" }
@@ -144,6 +149,7 @@ sentences:
   - id: s11
     hu: "Szerdán hat kesztyű volt ott, és egy zöld zokni."
     en: "On Wednesday there were six gloves there, and a green sock."
+    paragraph: true
     tokens:
       - { t: "Szerdán", g: "Wednesday + on", lemma: "szerda", parts: ["Szerdá", "n"] }
       - { t: "hat", g: "six", lemma: "hat" }
@@ -178,6 +184,7 @@ sentences:
   - id: s14
     hu: "Pénteken az egész park a kerítést nézte."
     en: "On Friday the whole park was looking at the fence."
+    paragraph: true
     tokens:
       - { t: "Pénteken", g: "Friday + on", lemma: "péntek", parts: ["Péntek", "en"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -189,6 +196,7 @@ sentences:
   - id: s15
     hu: "Szombaton egy magas férfi állt a kerítésnél."
     en: "On Saturday a tall man was standing at the fence."
+    paragraph: true
     tokens:
       - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -210,6 +218,7 @@ sentences:
   - id: s17
     hu: "– Ez az ön kesztyűje? – kérdezte Ildikó."
     en: "\"Is this your glove?\" asked Ildikó."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }
@@ -220,6 +229,7 @@ sentences:
   - id: s18
     hu: "– Igen! – mondta a férfi. – Egész héten kerestem."
     en: "\"Yes!\" said the man. \"I've been looking for it all week.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -231,6 +241,7 @@ sentences:
   - id: s19
     hu: "– Ő is kereste önt – mondta Ildikó."
     en: "\"It was looking for you too,\" said Ildikó."
+    paragraph: true
     tokens:
       - { t: "Ő", g: "it (he, she)", lemma: "ő" }
       - { t: "is", g: "also", lemma: "is" }
@@ -241,6 +252,7 @@ sentences:
   - id: s20
     hu: "A férfi megnézte a papírokat, és sokáig nevetett."
     en: "The man looked at the notes and laughed for a long time."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "férfi", g: "man", lemma: "férfi" }
@@ -271,6 +283,7 @@ sentences:
   - id: s22
     hu: "A kerítésre tette, és Ildikóra nézett."
     en: "He put it on the fence and looked at Ildikó."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kerítésre", g: "fence + onto", lemma: "kerítés", parts: ["kerítés", "re"] }

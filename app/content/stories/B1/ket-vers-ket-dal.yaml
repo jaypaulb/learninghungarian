@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 2
 examTopic: symbols
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["himnusz", "vers", "stadion", "harang", "költő"]
@@ -52,6 +52,7 @@ sentences:
   - id: s3
     hu: "A meccs előtt az egész stadion feláll, és énekelni kezd."
     en: "Before the match the whole stadium stands up and starts to sing."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "meccs", g: "match", lemma: "meccs" }
@@ -81,6 +82,7 @@ sentences:
   - id: s5
     hu: "– Miért ilyen szomorú ez a dal? – kérdezi Mark halkan."
     en: "\"Why is this song so sad?\" asks Mark quietly."
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "ilyen", g: "so", lemma: "ilyen" }
@@ -94,6 +96,7 @@ sentences:
   - id: s6
     hu: "– Most nem beszélünk! Ez a magyar himnusz! – mondja Dóra."
     en: "\"No talking now! This is the Hungarian national anthem!\" says Dóra."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -107,6 +110,7 @@ sentences:
   - id: s7
     hu: "A meccs végén kettő-kettő az eredmény, így mindketten örülnek. A stadionból a Duna partján sétálnak haza."
     en: "At the end of the match the score is two all, so they are both pleased. They walk home from the stadium along the bank of the Danube."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "meccs", g: "match", lemma: "meccs" }
@@ -127,6 +131,7 @@ sentences:
   - id: s8
     hu: "– Most már elmondom – folytatja Dóra. – A Himnusz először nem dal volt, hanem vers."
     en: "\"Now I'll tell you,\" Dóra goes on. \"At first the Himnusz was not a song but a poem.\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "already", lemma: "már" }
@@ -174,6 +179,7 @@ sentences:
   - id: s11
     hu: "– A Himnusznak saját napja is van? – kérdezi Mark."
     en: "\"Does the Himnusz have a day of its own too?\" asks Mark."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "Himnusznak", g: "Himnusz (has)", name: true }
@@ -186,6 +192,7 @@ sentences:
   - id: s12
     hu: "– Igen! Január 22. a magyar kultúra napja, mert a Himnusz kéziratán ez a dátum áll."
     en: "\"Yes! 22 January is the Day of Hungarian Culture, because this is the date on the manuscript of the Himnusz.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Január", g: "January", lemma: "január" }
@@ -205,6 +212,7 @@ sentences:
   - id: s13
     hu: "– És ki írta a zenéjét?"
     en: "\"And who wrote its music?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -214,6 +222,7 @@ sentences:
   - id: s14
     hu: "– Erkel Ferenc, huszonegy évvel később. A Nemzeti Színház igazgatója húsz aranyat ígért a legjobb zenéért."
     en: "\"Ferenc Erkel, twenty-one years later. The director of the National Theatre promised twenty gold coins for the best music.\""
+    paragraph: true
     tokens:
       - { t: "Erkel", g: "Erkel", name: true }
       - { t: "Ferenc", g: "Ferenc", name: true }
@@ -233,6 +242,7 @@ sentences:
   - id: s15
     hu: "– És mi történt? – kérdezi Mark."
     en: "\"And what happened?\" asks Mark."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -242,6 +252,7 @@ sentences:
   - id: s16
     hu: "– Van egy régi történet. Erkel csendben ült és gondolkodott, de semmi sem jutott eszébe."
     en: "\"There is an old story. Erkel sat in silence and thought, but nothing came to mind.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -284,6 +295,7 @@ sentences:
   - id: s18
     hu: "Dóra vár egy kicsit. – Erkel a csendben szinte hallotta a harangokat, és egy órán belül kész volt a zene."
     en: "Dóra waits a moment. \"In the silence Erkel could almost hear the bells, and within an hour the music was ready.\""
+    paragraph: true
     tokens:
       - { t: "Dóra", g: "Dóra", name: true }
       - { t: "vár", g: "waits", lemma: "vár" }
@@ -307,6 +319,7 @@ sentences:
   - id: s19
     hu: "– Most, hogy mondod, én is hallottam a harangokat a dalban! – mondja Mark. – De egy óra? Nekem egy e-mail is tovább tart!"
     en: "\"Now that you mention it, I heard the bells in the song too!\" says Mark. \"But an hour? Even an e-mail takes me longer!\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "hogy", g: "that", lemma: "hogy" }
@@ -332,6 +345,7 @@ sentences:
   - id: s20
     hu: "– Talán ez csak egy szép történet. De a húsz aranyat tényleg ő kapta meg."
     en: "\"Perhaps it's just a nice story. But he really was the one who got the twenty gold coins.\""
+    paragraph: true
     tokens:
       - { t: "Talán", g: "perhaps", lemma: "talán" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -362,6 +376,7 @@ sentences:
   - id: s22
     hu: "Néhány percig csendben sétálnak."
     en: "For a few minutes they walk in silence."
+    paragraph: true
     tokens:
       - { t: "Néhány", g: "a few", lemma: "néhány" }
       - { t: "percig", g: "for minutes", lemma: "perc", parts: ["perc", "ig"] }
@@ -370,6 +385,7 @@ sentences:
   - id: s23
     hu: "– Van egy másik fontos dalunk is, a Szózat – mondja Dóra. – Az is vers volt először."
     en: "\"We have another important song too, the Szózat (Appeal),\" says Dóra. \"That was a poem at first too.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -406,6 +422,7 @@ sentences:
   - id: s25
     hu: "– Ő is húsz aranyat kapott?"
     en: "\"Did he get twenty gold coins too?\""
+    paragraph: true
     tokens:
       - { t: "Ő", g: "he", lemma: "ő" }
       - { t: "is", g: "also", lemma: "is" }
@@ -415,6 +432,7 @@ sentences:
   - id: s26
     hu: "– Igen! Egy évvel később a Himnuszhoz is írt zenét, de akkor Erkel győzött."
     en: "\"Yes! A year later he wrote music for the Himnusz too, but that time Erkel won.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Egy", g: "one", lemma: "egy" }
@@ -432,12 +450,14 @@ sentences:
   - id: s27
     hu: "– Szegény Egressy!"
     en: "\"Poor Egressy!\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "Egressy", g: "Egressy", name: true }
   - id: s28
     hu: "– Miért szegény? Ma a nemzeti ünnepeken gyakran mind a két dalt énekeljük."
     en: "\"Why 'poor'? Today we often sing both songs on national holidays.\""
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "szegény", g: "poor", lemma: "szegény" }
@@ -454,6 +474,7 @@ sentences:
   - id: s29
     hu: "– És nincs egy vidám dalotok?"
     en: "\"And don't you have a cheerful song?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "nincs", g: "there is no", lemma: "nincs" }
@@ -463,6 +484,7 @@ sentences:
   - id: s30
     hu: "– De igen, sok van! Csak azokat nem a meccs előtt énekeljük."
     en: "\"Yes, we do, lots! We just don't sing those before the match.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "(contradicting)", lemma: "de" }
       - { t: "igen", g: "yes", lemma: "igen" }
@@ -478,6 +500,7 @@ sentences:
   - id: s31
     hu: "Másnap reggel Mark a konyhában áll, és hangosan énekli a Himnuszt. Az első sorokat már tudja magyarul."
     en: "The next morning Mark is standing in the kitchen, singing the Himnusz loudly. He already knows the first lines in Hungarian."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -511,6 +534,7 @@ sentences:
   - id: s33
     hu: "– Elnézést! Túl hangos voltam? – kérdezi Mark."
     en: "\"Excuse me! Was I too loud?\" asks Mark."
+    paragraph: true
     tokens:
       - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
       - { t: "Túl", g: "too", lemma: "túl" }
@@ -521,6 +545,7 @@ sentences:
   - id: s34
     hu: "– Nem, nagyon szép volt! De kérem, holnap ne reggel énekelje!"
     en: "\"No, it was very beautiful! But please don't sing it in the morning tomorrow!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "nagyon", g: "very", lemma: "nagyon" }

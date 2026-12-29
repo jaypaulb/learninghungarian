@@ -1,11 +1,16 @@
 import type { PageServerLoad } from './$types';
 import { matches, readFilters, startHere } from '$lib/read/library';
 import { pasteAvailable } from '$lib/server/read/paste';
+import { verifiedOwners } from '$lib/server/reviews/status';
 import { knownShares, listStories } from '$lib/server/stories/stories';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
   const userId = locals.user?.id ?? null;
-  const [all, shares] = await Promise.all([listStories(userId), userId ? knownShares(userId) : new Map<string, number>()]);
+  const [all, shares, verified] = await Promise.all([
+    listStories(userId),
+    userId ? knownShares(userId) : new Map<string, number>(),
+    verifiedOwners('story')
+  ]);
   const filters = readFilters(url.searchParams);
   const card = ({ id, title, titleEn, level, series, status, minutes, progress }: (typeof all)[number]) => ({
     id,
@@ -13,7 +18,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
     titleEn,
     level,
     series,
-    status,
+    status: verified.has(id) && status !== 'draft' ? ('native_verified' as const) : status,
     minutes,
     state: userId ? (progress ?? ('new' as const)) : null,
     known: shares.get(id) ?? null

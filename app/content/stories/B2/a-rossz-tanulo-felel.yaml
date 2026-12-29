@@ -4,7 +4,7 @@ titleEn: "The bad pupil is called on"
 level: B2
 series: classics
 position: 20
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["egyenlet"]
@@ -46,6 +46,7 @@ sentences:
   - id: s3
     hu: "Ekkor elhangzott egy név, és a rossz tanuló először azt hitte, hogy álmodik."
     en: "Then a name was said, and at first the bad pupil thought that he was dreaming."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "elhangzott", g: "was said", lemma: "elhangzik", parts: ["elhangz", "ott"] }
@@ -83,6 +84,7 @@ sentences:
   - id: s6
     hu: "Felállt, összeszedte a füzeteit, és elindult a padok között."
     en: "He stood up, gathered his exercise books and set off between the desks."
+    paragraph: true
     tokens:
       - { t: "Felállt", g: "he stood up", lemma: "feláll", parts: ["Feláll", "t"] }
       - { t: "összeszedte", g: "he gathered", lemma: "összeszed", parts: ["összeszed", "t", "e"] }
@@ -121,6 +123,7 @@ sentences:
   - id: s9
     hu: "Félúton leejtette az összes füzetét."
     en: "Halfway there he dropped all his exercise books."
+    paragraph: true
     tokens:
       - { t: "Félúton", g: "halfway", lemma: "félút", pos: "noun", checked: "fél (half) and út (way), one word: halfway" }
       - { t: "leejtette", g: "he dropped", lemma: "leejt", checked: "le (down) and ejt (to drop): to drop something" }
@@ -148,6 +151,7 @@ sentences:
   - id: s11
     hu: "– Készült? – kérdezte a tanár."
     en: "\"Have you prepared?\" asked the teacher."
+    paragraph: true
     tokens:
       - { t: "Készült", g: "you prepared (formal)", lemma: "készül", parts: ["Készül", "t"] }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
@@ -156,6 +160,7 @@ sentences:
   - id: s12
     hu: "– Készültem – felelte ő olyan hangon, mint akit a halálba visznek."
     en: "\"I have prepared,\" he answered in the voice of somebody being led to his death."
+    paragraph: true
     tokens:
       - { t: "Készültem", g: "I prepared", lemma: "készül", parts: ["Készül", "t", "em"] }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -170,12 +175,14 @@ sentences:
   - id: s13
     hu: "– Akkor írja!"
     en: "\"Then write!\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "írja", g: "write it (formal)", lemma: "ír" }
   - id: s14
     hu: "A tanár mondani kezdte a számokat, ő pedig írta őket a táblára."
     en: "The teacher began to say the numbers, and the pupil wrote them on the board."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tanár", g: "teacher", lemma: "tanár" }
@@ -222,6 +229,7 @@ sentences:
   - id: s17
     hu: "Ezért nagyon szépen írt."
     en: "That is why he wrote very beautifully."
+    paragraph: true
     tokens:
       - { t: "Ezért", g: "that is why", lemma: "ezért" }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
@@ -264,6 +272,7 @@ sentences:
   - id: s20
     hu: "„Talán csöngetnek” – gondolta. „Talán tűz lesz. Valami csak történik!”"
     en: "\"Perhaps the bell will ring,\" he thought. \"Perhaps there'll be a fire. Something must happen!\""
+    paragraph: true
     tokens:
       - { t: "Talán", g: "perhaps", lemma: "talán" }
       - { t: "csöngetnek", g: "they ring the bell", lemma: "csönget", parts: ["csönget", "nek"] }
@@ -277,6 +286,7 @@ sentences:
   - id: s21
     hu: "Aki nem ért hozzá, azt hitte volna, hogy egy jó tanuló dolgozik ott."
     en: "Anyone who knew nothing about it would have thought that a good pupil was working there."
+    paragraph: true
     tokens:
       - { t: "Aki", g: "who", lemma: "aki" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -315,6 +325,7 @@ sentences:
   - id: s23
     hu: "Végül nem maradt több szám, és beszélni kellett."
     en: "In the end there were no more numbers left, and he had to speak."
+    paragraph: true
     tokens:
       - { t: "Végül", g: "finally", lemma: "végül" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -327,6 +338,7 @@ sentences:
   - id: s24
     hu: "– Ez az egyenlet… – kezdte a rossz tanuló, és okos arccal nézte a táblát."
     en: "\"This equation…\" began the bad pupil, and he looked at the board, trying to look clever."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }
@@ -344,6 +356,7 @@ sentences:
   - id: s25
     hu: "– Ez az egyenlet… – mondta még egyszer, mintha száz jó mondat között keresné a legjobbat."
     en: "\"This equation…\" he said once more, as if he were looking for the best of a hundred good sentences."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }
@@ -362,6 +375,7 @@ sentences:
   - id: s26
     hu: "– Készült maga? – kérdezte a tanár megint, most már hidegebben."
     en: "\"Have you really prepared?\" the teacher asked again, more coldly now."
+    paragraph: true
     tokens:
       - { t: "Készült", g: "prepared", lemma: "készül", parts: ["Készül", "t"] }
       - { t: "maga", g: "you (formal)", lemma: "maga" }
@@ -375,6 +389,7 @@ sentences:
   - id: s27
     hu: "– Tanár úr, én készültem!"
     en: "\"Sir, I have prepared!\""
+    paragraph: true
     tokens:
       - { t: "Tanár", g: "teacher", lemma: "tanár" }
       - { t: "úr", g: "sir", lemma: "úr" }
@@ -383,6 +398,7 @@ sentences:
   - id: s28
     hu: "Ezt az egy mondatot gyorsan és hibátlanul mondta."
     en: "This one sentence he said quickly and without a mistake."
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -395,12 +411,14 @@ sentences:
   - id: s29
     hu: "– Akkor halljuk!"
     en: "\"Then let's hear it!\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "halljuk", g: "let's hear it", lemma: "hall" }
   - id: s30
     hu: "A fiú nagy levegőt vett, és beszélni kezdett."
     en: "The boy took a deep breath and began to speak."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "fiú", g: "boy", lemma: "fiú" }
@@ -462,6 +480,7 @@ sentences:
   - id: s34
     hu: "A tanár ekkor megint kinyitotta a füzetét, és egy másik nevet mondott."
     en: "At this the teacher opened his notebook again and said another name."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tanár", g: "teacher", lemma: "tanár" }
@@ -497,6 +516,7 @@ sentences:
   - id: s36
     hu: "A rossz tanuló várt."
     en: "The bad pupil waited."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "rossz", g: "bad", lemma: "rossz" }
@@ -537,6 +557,7 @@ sentences:
   - id: s39
     hu: "A másik fiú könnyen és vidáman beszélt olyan vonalakról, amelyek sohasem érnek össze."
     en: "The other boy spoke easily and cheerfully about lines that never meet."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "másik", g: "other", lemma: "másik" }
@@ -613,6 +634,7 @@ sentences:
   - id: s44
     hu: "– Ezek a vonalak csak a végtelenben találkoznak – mondta a szőke fiú."
     en: "\"These lines meet only at infinity,\" said the fair-haired boy."
+    paragraph: true
     tokens:
       - { t: "Ezek", g: "these", lemma: "ez", parts: ["Ez", "ek"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -628,6 +650,7 @@ sentences:
   - id: s45
     hu: "A rossz tanuló hirtelen tisztán látta maga előtt azt a helyet."
     en: "Suddenly the bad pupil saw that place clearly before him."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "rossz", g: "bad", lemma: "rossz" }
@@ -689,6 +712,7 @@ sentences:
   - id: s49
     hu: "A rossz tanuló tudta, hogy őt abba az osztályba sohasem engedik be."
     en: "The bad pupil knew that they would never let him into that class."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "rossz", g: "bad", lemma: "rossz" }

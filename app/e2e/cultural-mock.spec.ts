@@ -13,6 +13,8 @@ const questionsOf = (exam: string) =>
     read(`${exam}/${id.slice(0, -3)}`).questions.find((q: { id: string }) => q.id === id)
   );
 const QUESTIONS = questionsOf('cultural');
+/** An explanation as the page shows it, without the marks of its Hungarian. */
+const shown = (text: string) => text.replaceAll('`', '');
 const worth = (points: number, questions = QUESTIONS) => questions.filter((q: { points: number }) => q.points === points);
 
 test.beforeEach(({ context }) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-mock-${crypto.randomUUID()}@example.com` }));
@@ -57,7 +59,7 @@ test('a mock is sat in Hungarian without feedback, and 16 of 30 points pass', { 
   await expect(page).toHaveTitle('Kulturális ismereti próbavizsga · Magyarul');
   await expectOnlyHungarian(page);
   const sent = await page.content();
-  for (const q of QUESTIONS) for (const text of [q.payload.translation, q.explanation]) expect(sent).not.toContain(text);
+  for (const q of QUESTIONS) for (const text of [q.payload.translation, q.explanation, shown(q.explanation)]) expect(sent).not.toContain(text);
   await expectNoA11yViolations(page);
   await shots(page, 'E03', 'mock');
 
@@ -69,7 +71,12 @@ test('a mock is sat in Hungarian without feedback, and 16 of 30 points pass', { 
   await finish(page);
   await expect(page.locator('[data-section="questions"]')).toContainText('16 of 30 points');
   await expect(page.locator('[data-verdict="pass"]')).toContainText('Passed');
-  await expect(page.locator('main')).toContainText(QUESTIONS[0].explanation);
+  await expect(page.locator('main')).toContainText(shown(QUESTIONS[0].explanation));
+  // Quoted Hungarian in an explanation is marked as such, and the marks are not shown.
+  const quoted = QUESTIONS.find((q) => q.explanation.includes('`'))!;
+  const review = page.locator(`[data-review="${quoted.id}"]`);
+  await expect(review.locator('p span[lang="hu"]')).toHaveText(quoted.explanation.split('`').filter((_, i) => i % 2));
+  await expect(review).not.toContainText('`');
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);
   await shots(page, 'E03', 'mock-result');

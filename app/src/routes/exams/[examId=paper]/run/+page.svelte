@@ -16,17 +16,24 @@
   const track = $derived(trackOf(data.paper.exam));
   const hungarian = $derived(!!track && !!data.attempt?.running);
   const title = $derived(track && hungarian ? TRACKS[track].mockHu : data.paper.title);
+  // Svelte writes document.title and forbids attributes on <title>.
+  $effect(() => {
+    if (!hungarian) return;
+    const element = document.querySelector('title');
+    element?.setAttribute('lang', 'hu');
+    return () => element?.removeAttribute('lang');
+  });
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
   const hasWriting = $derived(data.sections.some((s) => s.kind === 'writing'));
 </script>
 
 <Meta title="{hungarian ? title : `${title}: exam`} · Magyarul" description={hungarian ? 'Próbavizsga időkorláttal.' : 'A timed mock exam.'} path="/exams/{data.paper.id}/run" noindex />
 
-<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline" lang={hungarian ? 'hu' : undefined}>&larr; {hungarian ? 'A vizsgáról' : 'About this exam'}</a>
-  <h1 class="mt-2 text-2xl font-bold text-action" lang={hungarian ? 'hu' : undefined}>{title}</h1>
+<main lang={hungarian ? 'hu' : undefined} class="mx-auto max-w-3xl px-4 py-8 md:px-8">
+  <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline">&larr; {hungarian ? 'A vizsgáról' : 'About this exam'}</a>
+  <h1 class="mt-2 text-2xl font-bold text-action">{title}</h1>
 
-  <div lang={hungarian ? 'hu' : undefined}><LateNotice text={RUN_TEXT[hungarian ? 'hu' : 'en']} /></div>
+  <LateNotice text={RUN_TEXT[hungarian ? 'hu' : 'en']} />
 
   {#if data.attempt?.running}
     {#if next?.kind === 'writing'}
@@ -36,7 +43,7 @@
           : 'Your texts are not sent to an AI. You get a self-check list and a model answer for each.'}
       </p>
     {/if}
-    <div class="mt-4" lang={hungarian ? 'hu' : undefined}>
+    <div class="mt-4">
       {#key data.attempt.sectionId}
         {@const running = data.attempt.running}
         {#if running.talk}
@@ -75,7 +82,7 @@
     </form>
   {/if}
   {#if hungarian}
-    <p lang="hu" class="mt-8 text-sm text-text-muted">Ez gyakorlás, nem a hivatalos vizsga.</p>
+    <p class="mt-8 text-sm text-text-muted">Ez gyakorlás, nem a hivatalos vizsga.</p>
   {:else}
     <ExamNotice kinds={[data.paper.exam]} />
   {/if}

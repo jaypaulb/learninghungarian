@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: formal
 position: 1
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "ügyfélszolgálat", "ügyfélszám", "villanyszámla", "mérőóra", "kijavít", "szerepel", "gyertyafény", "írás" ]
@@ -31,6 +31,7 @@ sentences:
     hu: "Jó napot! Három napja kaptam meg a villanyszámlámat, és háromszor annyi, mint tavaly."
     en: "Good afternoon! I received my electricity bill three days ago, and it's three times as much as last year."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -49,6 +50,7 @@ sentences:
     hu: "Értem. Megmondaná az ügyfélszámát?"
     en: "I see. Could you tell me your customer number?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Értem", g: "I see", lemma: "ért", parts: ["Ért", "em"], pos: "verb", tags: [1sg, definite, present] }
       - { t: "Megmondaná", g: "would you tell me (polite)", lemma: "megmond", parts: ["Megmond", "aná"] }
@@ -58,6 +60,7 @@ sentences:
     hu: "Persze. Itt van a számla tetején: öt, hét, három, egy."
     en: "Of course. It's here at the top of the bill: five, seven, three, one."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "Itt", g: "here", lemma: "itt" }
@@ -73,6 +76,7 @@ sentences:
     hu: "Köszönöm, megtaláltam. Változott valami az elmúlt évben? Van új gép otthon?"
     en: "Thank you, I've found it. Has anything changed in the past year? Is there a new appliance at home?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "megtaláltam", g: "I found it", lemma: "megtalál", parts: ["megtalál", "t", "am"] }
@@ -89,6 +93,7 @@ sentences:
     hu: "Nem, minden ugyanaz. Egyedül élek, és egész nap dolgozom."
     en: "No, everything is the same. I live alone, and I work all day."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "minden", g: "everything", lemma: "minden" }
@@ -103,6 +108,7 @@ sentences:
     hu: "Akkor lehet, hogy rossz számot írtak fel. Meg tudná nézni most a mérőórát?"
     en: "Then the wrong number may have been written down. Could you look at the meter now?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "lehet", g: "it is possible", lemma: "lehet", pos: "verb" }
@@ -121,6 +127,7 @@ sentences:
     hu: "Igen, itt vagyok mellette. Négyezer-kétszáztizenöt."
     en: "Yes, I'm right next to it. Four thousand two hundred and fifteen."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -131,6 +138,7 @@ sentences:
     hu: "Nálunk hétezer-kétszáztizenöt szerepel. Valaki négyes helyett hetest írt."
     en: "We have seven thousand two hundred and fifteen here. Somebody wrote a seven instead of a four."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Nálunk", g: "at our place (in our records)", lemma: "mi" }
       - { t: "hétezer-kétszáztizenöt", g: "seven thousand two hundred and fifteen", lemma: "hétezer-kétszáztizenöt" }
@@ -144,6 +152,7 @@ sentences:
     hu: "Tehát nem kell kifizetnem ezt a számlát?"
     en: "So I don't have to pay this bill?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Tehát", g: "so", lemma: "tehát" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -156,6 +165,7 @@ sentences:
     hu: "Ezt nem. Kijavítjuk a hibát, és küldünk egy újat."
     en: "Not this one. We'll correct the mistake and send you a new one."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -170,6 +180,7 @@ sentences:
     hu: "Köszönöm. Írásban is megkapom, amit most megbeszéltünk?"
     en: "Thank you. Will I also get written confirmation of what we've just discussed?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "Írásban", g: "writing + in", lemma: "írás", parts: ["Írás", "ban"] }
@@ -182,6 +193,7 @@ sentences:
     hu: "Természetesen, még ma elküldjük."
     en: "Of course, we'll send it today."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Természetesen", g: "of course", lemma: "természetes", parts: ["Természetes", "en"] }
       - { t: "még", g: "(with ma: this very day)", lemma: "még" }
@@ -191,6 +203,7 @@ sentences:
     hu: "Nagyon megnyugodtam. Már három napja gyertyafénynél vacsorázom!"
     en: "That's a great relief. I've been having dinner by candlelight for three days!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "megnyugodtam", g: "I have calmed down", lemma: "megnyugszik" }

@@ -28,7 +28,7 @@ export async function answerByEar(page: Page) {
     return;
   }
   const src = (await exercise.locator('audio').getAttribute('src'))!;
-  const item = ITEMS.find((i) => src.endsWith(`${clipId(i.hu)}.mp3`))!;
+  const item = ITEMS.find((i) => src.split('?')[0].endsWith(`${clipId(i.hu)}.mp3`))!;
   if (item.answer) return exercise.getByRole('button', { name: item.answer, exact: true }).click();
   await page.getByLabel('what you heard').fill(item.en);
   await page.keyboard.press('Enter');

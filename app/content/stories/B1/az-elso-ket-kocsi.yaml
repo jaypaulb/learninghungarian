@@ -4,7 +4,7 @@ titleEn: "The first two carriages"
 level: B1
 series: budapest
 position: 55
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["kocsi", "kalauz", "étkezőkocsi", "hangszóró"]
@@ -39,6 +39,7 @@ sentences:
   - id: s2
     hu: "– Veszek egy kávét – mondja David. – Öt perc múlva itt vagyok."
     en: "\"I'm going to buy a coffee,\" says David. \"I'll be back in five minutes.\""
+    paragraph: true
     tokens:
       - { t: "Veszek", g: "I'll buy", lemma: "vesz", parts: ["Vesz", "ek"] }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -53,6 +54,7 @@ sentences:
   - id: s3
     hu: "Az étkezőkocsi a vonat végén van. David átmegy hat kocsin, és ott végre kap egy jó forró kávét."
     en: "The dining car is at the end of the train. David walks through six carriages, and there he finally gets a nice hot coffee."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "étkezőkocsi", g: "dining car", lemma: "étkezőkocsi" }
@@ -97,6 +99,7 @@ sentences:
   - id: s5
     hu: "– Köszönöm! – mondja David udvariasan a hangszórónak. A vonat megáll egy állomáson, aztán továbbmegy."
     en: "\"Thank you!\" says David politely to the loudspeaker. The train stops at a station, then goes on."
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -114,6 +117,7 @@ sentences:
   - id: s6
     hu: "David elindul visszafelé a kávéval. Egy kocsi, két kocsi, három, négy. Aztán nincs több."
     en: "David starts walking back with the coffee. One carriage, two carriages, three, four. Then there are no more."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "elindul", g: "sets off", lemma: "elindul" }
@@ -144,8 +148,9 @@ sentences:
       - { t: "eleje", g: "its front", lemma: "eleje" }
       - { t: "eltűnt", g: "disappeared", lemma: "eltűnik", parts: ["eltűn", "t"] }
   - id: s8
-    hu: "– Elnézést – mondja egy idős férfinak. – Nem tudja, hol van az első két kocsi? – De, tudom. Úton van Egerbe."
-    en: "\"Excuse me,\" he says to an elderly man. \"Do you happen to know where the first two carriages are?\" \"Yes, I do. They're on their way to Eger.\""
+    hu: "– Elnézést – mondja egy idős férfinak. – Nem tudja, hol van az első két kocsi?"
+    en: "\"Excuse me,\" he says to an elderly man. \"Do you happen to know where the first two carriages are?\""
+    paragraph: true
     tokens:
       - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -160,19 +165,30 @@ sentences:
       - { t: "első", g: "first", lemma: "első" }
       - { t: "két", g: "two", lemma: "két" }
       - { t: "kocsi", g: "carriage", lemma: "kocsi" }
+  - id: s22
+    hu: "– De, tudom. Úton van Egerbe."
+    en: "\"Yes, I do. They're on their way to Eger.\""
+    paragraph: true
+    tokens:
       - { t: "De", g: "yes (I do)", lemma: "de" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
       - { t: "Úton", g: "on its way", lemma: "út", parts: ["Út", "on"] }
       - { t: "van", g: "is", lemma: "van" }
       - { t: "Egerbe", g: "to Eger", name: true }
   - id: s9
-    hu: "– És mi hova megyünk? – Mi Miskolcra – mondja a férfi nyugodtan. – Az előbb mondták be. Nem hallotta?"
-    en: "\"And where are we going?\" \"We're going to Miskolc,\" says the man calmly. \"They've just announced it. Didn't you hear?\""
+    hu: "– És mi hova megyünk?"
+    en: "\"And where are we going?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "we", lemma: "mi", pos: "pron" }
       - { t: "hova", g: "where to", lemma: "hova" }
       - { t: "megyünk", g: "we go", lemma: "megy", parts: ["megy", "ünk"] }
+  - id: s23
+    hu: "– Mi Miskolcra – mondja a férfi nyugodtan. – Az előbb mondták be. Nem hallotta?"
+    en: "\"We're going to Miskolc,\" says the man calmly. \"They've just announced it. Didn't you hear?\""
+    paragraph: true
+    tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "Miskolcra", g: "to Miskolc", name: true }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -186,8 +202,9 @@ sentences:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "hallotta", g: "did you hear (formal)", lemma: "hall", parts: ["hall", "ott", "a"] }
   - id: s10
-    hu: "Megszólal David telefonja. – David, hol vagy? – kérdezi Emma. – A vonaton. – Mi is a vonaton vagyunk! – Igen – mondja David. – De nem ugyanazon."
-    en: "David's phone rings. \"David, where are you?\" asks Emma. \"On the train.\" \"We're on the train, too!\" \"Yes,\" says David. \"But not on the same one.\""
+    hu: "Megszólal David telefonja. – David, hol vagy? – kérdezi Emma."
+    en: "David's phone rings. \"David, where are you?\" asks Emma."
+    paragraph: true
     tokens:
       - { t: "Megszólal", g: "rings", lemma: "megszólal" }
       - { t: "David", g: "David", name: true }
@@ -197,13 +214,28 @@ sentences:
       - { t: "vagy", g: "are you", lemma: "van", pos: "verb" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "Emma", g: "Emma", name: true }
+  - id: s24
+    hu: "– A vonaton."
+    en: "\"On the train.\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "vonaton", g: "on the train", lemma: "vonat", parts: ["vonat", "on"] }
+  - id: s25
+    hu: "– Mi is a vonaton vagyunk!"
+    en: "\"We're on the train, too!\""
+    paragraph: true
+    tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "vonaton", g: "on the train", lemma: "vonat", parts: ["vonat", "on"] }
       - { t: "vagyunk", g: "we are", lemma: "van" }
+  - id: s26
+    hu: "– Igen – mondja David. – De nem ugyanazon."
+    en: "\"Yes,\" says David. \"But not on the same one.\""
+    paragraph: true
+    tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "David", g: "David", name: true }
@@ -211,8 +243,9 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "ugyanazon", g: "on the same one", lemma: "ugyanaz", parts: ["ugyanaz", "on"] }
   - id: s11
-    hu: "– Apa! – nevet Lili. – A jegyed nálunk van, a pénzed is. Mi van nálad? – Egy kávé – mondja David szomorúan."
-    en: "\"Dad!\" laughs Lili. \"We've got your ticket, and your money, too. What have you got?\" \"A coffee,\" says David sadly."
+    hu: "– Apa! – nevet Lili. – A jegyed nálunk van, a pénzed is. Mi van nálad?"
+    en: "\"Dad!\" laughs Lili. \"We've got your ticket, and your money, too. What have you got?\""
+    paragraph: true
     tokens:
       - { t: "Apa", g: "dad", lemma: "apa" }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
@@ -227,6 +260,11 @@ sentences:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "van", g: "is", lemma: "van" }
       - { t: "nálad", g: "with you", lemma: "te" }
+  - id: s27
+    hu: "– Egy kávé – mondja David szomorúan."
+    en: "\"A coffee,\" says David sadly."
+    paragraph: true
+    tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "kávé", g: "coffee", lemma: "kávé" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -235,6 +273,7 @@ sentences:
   - id: s12
     hu: "Ekkor megérkezik a kalauz. David elmeséli neki az egész történetet."
     en: "At that moment the conductor arrives. David tells him the whole story."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
@@ -249,6 +288,7 @@ sentences:
   - id: s13
     hu: "– Uram – mondja a kalauz –, ma ön a harmadik. A másik kettő ott ül."
     en: "\"Sir,\" says the conductor, \"you're the third one today. The other two are sitting over there.\""
+    paragraph: true
     tokens:
       - { t: "Uram", g: "sir", lemma: "úr" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -266,6 +306,7 @@ sentences:
   - id: s14
     hu: "Az ablaknál két férfi ül, egy-egy kávéval a kezében. Ők is nagyon szomorúak."
     en: "Two men are sitting by the window, each with a coffee in his hand. They are very sad, too."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ablaknál", g: "at the window", lemma: "ablak", parts: ["ablak", "nál"] }
@@ -283,6 +324,7 @@ sentences:
   - id: s15
     hu: "A következő állomáson mindhárman leszállnak. Visszafelé csak egy óra múlva megy vonat."
     en: "At the next station all three of them get off. The next train back does not leave for another hour."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "következő", g: "next", lemma: "következő" }
@@ -327,6 +369,7 @@ sentences:
   - id: s17
     hu: "David délután háromkor végre megérkezik Egerbe. Emma és Lili az állomáson várja."
     en: "At three in the afternoon David finally arrives in Eger. Emma and Lili are waiting for him at the station."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "délután", g: "in the afternoon", lemma: "délután" }
@@ -341,8 +384,9 @@ sentences:
       - { t: "állomáson", g: "at the station", lemma: "állomás", parts: ["állomás", "on"] }
       - { t: "várja", g: "are waiting for him", lemma: "vár" }
   - id: s18
-    hu: "– Szegény David! – mondja Emma. – Nagyon rossz volt? – Nem! – mondja David. – Van két új barátom, és nyertem egy fél kolbászt."
-    en: "\"Poor David!\" says Emma. \"Was it very bad?\" \"No!\" says David. \"I have two new friends, and I won half a sausage.\""
+    hu: "– Szegény David! – mondja Emma. – Nagyon rossz volt?"
+    en: "\"Poor David!\" says Emma. \"Was it very bad?\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "David", g: "David", name: true }
@@ -351,6 +395,11 @@ sentences:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "rossz", g: "bad", lemma: "rossz" }
       - { t: "volt", g: "was", lemma: "van" }
+  - id: s28
+    hu: "– Nem! – mondja David. – Van két új barátom, és nyertem egy fél kolbászt."
+    en: "\"No!\" says David. \"I have two new friends, and I won half a sausage.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "David", g: "David", name: true }
@@ -366,6 +415,7 @@ sentences:
   - id: s19
     hu: "Este David megáll a budapesti vonat ajtajában. – Ez a vonat egyben marad? – kérdezi a kalauztól."
     en: "In the evening David stops in the doorway of the train to Budapest. \"Does this train stay in one piece?\" he asks the conductor."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "David", g: "David", name: true }
@@ -383,8 +433,9 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kalauztól", g: "(from) the conductor", lemma: "kalauz", parts: ["kalauz", "tól"] }
   - id: s20
-    hu: "– Igen, uram. De étkezőkocsi nincs rajta. – Nagyon jó – mondja David."
-    en: "\"Yes, sir. But it has no dining car.\" \"Very good,\" says David."
+    hu: "– Igen, uram. De étkezőkocsi nincs rajta."
+    en: "\"Yes, sir. But it has no dining car.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "uram", g: "sir", lemma: "úr" }
@@ -392,6 +443,11 @@ sentences:
       - { t: "étkezőkocsi", g: "dining car", lemma: "étkezőkocsi" }
       - { t: "nincs", g: "there is no", lemma: "nincs" }
       - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+  - id: s29
+    hu: "– Nagyon jó – mondja David."
+    en: "\"Very good,\" says David."
+    paragraph: true
+    tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "jó", g: "good", lemma: "jó" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -399,6 +455,7 @@ sentences:
   - id: s21
     hu: "Leül Emma és Lili közé, és Budapestig fel sem áll."
     en: "He sits down between Emma and Lili, and he does not get up at all until Budapest."
+    paragraph: true
     tokens:
       - { t: "Leül", g: "sits down", lemma: "leül" }
       - { t: "Emma", g: "Emma", name: true }

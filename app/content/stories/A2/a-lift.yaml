@@ -4,7 +4,7 @@ titleEn: "The lift"
 level: A2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "lift", "kártyázik" ]
@@ -46,6 +46,7 @@ sentences:
   - id: s3
     hu: "Hétfő reggel együtt álltak a liftben."
     en: "On Monday morning they were standing in the lift together."
+    paragraph: true
     tokens:
       - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
       - { t: "reggel", g: "morning", lemma: "reggel" }
@@ -89,6 +90,7 @@ sentences:
   - id: s7
     hu: "– Nem megy – mondta."
     en: "\"It isn't moving,\" he said."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "megy", g: "is moving", lemma: "megy" }
@@ -96,6 +98,7 @@ sentences:
   - id: s8
     hu: "– Nem – mondta Tóth úr."
     en: "\"No,\" said Mr Tóth."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -104,6 +107,7 @@ sentences:
   - id: s9
     hu: "Kiss úr telefonált."
     en: "Mr Kiss made a phone call."
+    paragraph: true
     tokens:
       - { t: "Kiss", g: "Kiss", name: true }
       - { t: "úr", g: "Mr", lemma: "úr" }
@@ -111,6 +115,7 @@ sentences:
   - id: s10
     hu: "– Két óra múlva ott vagyunk – mondta egy hang."
     en: "\"We'll be there in two hours,\" said a voice."
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "óra", g: "hours", lemma: "óra" }
@@ -123,6 +128,7 @@ sentences:
   - id: s11
     hu: "– Két óra! – mondta Tóth úr, és leült a padlóra. Kiss úr is leült."
     en: "\"Two hours!\" said Mr Tóth, and sat down on the floor. Mr Kiss sat down too."
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "óra", g: "hours", lemma: "óra" }
@@ -140,6 +146,7 @@ sentences:
   - id: s12
     hu: "– Kér egy almát? – kérdezte Tóth úr."
     en: "\"Would you like an apple?\" asked Mr Tóth."
+    paragraph: true
     tokens:
       - { t: "Kér", g: "would you like (polite)", lemma: "kér" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -150,6 +157,7 @@ sentences:
   - id: s13
     hu: "– Köszönöm – mondta Kiss úr. – Nálam pedig van egy kis sajt."
     en: "\"Thank you,\" said Mr Kiss. \"And I have a little cheese with me.\""
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -164,6 +172,7 @@ sentences:
   - id: s14
     hu: "– Maga énekel este a fürdőszobában? – kérdezte."
     en: "\"Are you the one who sings in the bathroom in the evening?\" he asked."
+    paragraph: true
     tokens:
       - { t: "Maga", g: "you (formal)", lemma: "maga" }
       - { t: "énekel", g: "sings", lemma: "énekel" }
@@ -174,6 +183,7 @@ sentences:
   - id: s15
     hu: "– Igen – mondta Tóth úr. – Hallja?"
     en: "\"Yes,\" said Mr Tóth. \"Can you hear it?\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -183,6 +193,7 @@ sentences:
   - id: s16
     hu: "– Hallom. Nagyon szép!"
     en: "\"I can. It's very beautiful!\""
+    paragraph: true
     tokens:
       - { t: "Hallom", g: "I can hear it", lemma: "hall", parts: ["Hall", "om"] }
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
@@ -190,6 +201,7 @@ sentences:
   - id: s17
     hu: "Tóth úr mosolygott."
     en: "Mr Tóth smiled."
+    paragraph: true
     tokens:
       - { t: "Tóth", g: "Tóth", name: true }
       - { t: "úr", g: "Mr", lemma: "úr" }
@@ -197,6 +209,7 @@ sentences:
   - id: s18
     hu: "– Szeret kártyázni? – kérdezte. – Van nálam kártya!"
     en: "\"Do you like playing cards?\" he asked. \"I have some cards with me!\""
+    paragraph: true
     tokens:
       - { t: "Szeret", g: "do you like (polite)", lemma: "szeret" }
       - { t: "kártyázni", g: "to play cards", lemma: "kártyázik", parts: ["kártyáz", "ni"] }
@@ -207,6 +220,7 @@ sentences:
   - id: s19
     hu: "Kártyáztak, beszélgettek és nevettek."
     en: "They played cards, talked and laughed."
+    paragraph: true
     tokens:
       - { t: "Kártyáztak", g: "they played cards", lemma: "kártyázik", parts: ["Kártyáz", "t", "ak"] }
       - { t: "beszélgettek", g: "were chatting", lemma: "beszélget", parts: ["beszélget", "t", "ek"] }
@@ -227,6 +241,7 @@ sentences:
   - id: s21
     hu: "– Jó napot! Kész a lift! – mondta."
     en: "\"Hello! The lift is fixed!\" he said."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (part of the greeting)", lemma: "nap", parts: ["nap", "ot"] }
@@ -237,6 +252,7 @@ sentences:
   - id: s22
     hu: "– Még öt perc! – mondta Kiss úr. – Most én nyerek!"
     en: "\"Five more minutes!\" said Mr Kiss. \"Now I'm the one who's winning!\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "more", lemma: "még" }
       - { t: "öt", g: "five", lemma: "öt" }
@@ -250,6 +266,7 @@ sentences:
   - id: s23
     hu: "– És az ajtót, kérem! – mondta Tóth úr."
     en: "\"And the door, please!\" said Mr Tóth."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "az", g: "the", lemma: "az" }
@@ -261,6 +278,7 @@ sentences:
   - id: s24
     hu: "Azóta minden hétfőn a liftben kártyáznak."
     en: "Since then they have played cards in the lift every Monday."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "minden", g: "every", lemma: "minden" }
