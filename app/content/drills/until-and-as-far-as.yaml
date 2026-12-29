@@ -2,7 +2,7 @@ id: drill-until-and-as-far-as
 title: "Until Friday, as far as the corner"
 skill: place-cases
 level: B1
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
@@ -47,7 +47,7 @@ frames:
   - id: only-one
     ask: form
     hu: "Csak egy ___ maradok."
-    en: "I'm only staying for one ___."
+    en: "I'm only staying for one ___. (with -ig)"
     pos: noun
     tags: [terminative, sg]
     why: "How long you are staying: here -ig."

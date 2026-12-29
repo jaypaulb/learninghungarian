@@ -1,13 +1,14 @@
 import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { dictEntries, srsItems, users, userSrsState } from '$lib/server/db/schema';
+import { attemptLog, dictEntries, srsItems, users, userSrsState } from '$lib/server/db/schema';
 import { addCard, addToDeck, deckItem } from '$lib/server/words/state';
+import { POST as ATTEMPT } from '../../../routes/api/attempts/+server';
 import { POST } from '../../../routes/exams/cultural-knowledge/[topic]/review/+server';
-import { findTopic, topicWords } from './cultural';
+import { findTopic, rightAnswers, topicWords } from './cultural';
 
 describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge topic', { timeout: 60_000 }, () => {
   useOwnDatabase('cultural');
@@ -76,7 +77,11 @@ describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge to
     await getDb().transaction(async (tx) => {
       await tx.select().from(users).where(eq(users.id, id)).for('no key update');
       adding = add(id); // sees no card yet, then waits for the lock
-      await new Promise((r) => setTimeout(r, 500));
+      const { rows } = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`);
+      // Asked from another connection: this one would keep seeing its first answer.
+      const waiting = async () =>
+        (await getDb().execute(sql`select 1 from pg_stat_activity where ${rows[0].pid} = any(pg_blocking_pids(pid))`)).rows.length;
+      await expect.poll(waiting, { timeout: 20_000 }).toBe(1);
       await addCard(tx, id, await deckItem(entry, tx));
     });
     expect((await adding!).status).toBe(200);
@@ -90,5 +95,30 @@ describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge to
     await expect(add(id, { cardId: 'vocab:cultural:x' })).rejects.toMatchObject({ status: 404 });
     await expect(add(id, { cardId: 1 })).rejects.toMatchObject({ status: 400 });
     expect(await cards(id)).toEqual([]);
+  });
+
+  it('records a quiz answer once, for the learner who gave it, and counts what was right', async () => {
+    const { id } = await learner();
+    const answer = (change: object = {}) =>
+      (ATTEMPT as unknown as (e: unknown) => Promise<Response>)({
+        locals: { user: { id } },
+        request: new Request('http://x', {
+          method: 'POST',
+          body: JSON.stringify({ ref: 'cultural:symbols-01', result: 'correct', answer: 'x', eventId: randomUUID(), accountId: id, ...change })
+        })
+      });
+    const eventId = randomUUID();
+    await answer({ eventId });
+    await answer({ eventId }); // sent again after a lost connection
+    await answer({ ref: 'cultural:symbols-02', result: 'wrong' });
+    const rows = await getDb().select().from(attemptLog).where(eq(attemptLog.userId, id));
+    expect(rows.map((r) => [r.source, r.ref, r.result]).sort()).toEqual([
+      ['exam', 'cultural:symbols-01', 'correct'],
+      ['exam', 'cultural:symbols-02', 'wrong']
+    ]);
+    expect(await rightAnswers(id)).toEqual(new Set(['symbols-01']));
+
+    await expect(answer({ ref: 'cultural:symbols-21' })).rejects.toMatchObject({ status: 404 });
+    await expect(answer({ eventId: undefined })).rejects.toMatchObject({ status: 400 });
   });
 });
