@@ -238,7 +238,7 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
       const [heard, written] = items;
       expect(heard).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:1:00', sentence: 'egy óra', translation: '1:00' });
       expect(heard.exercise).toMatchObject({ type: 'listening', payload: { mode: 'transcribe', quantity: { of: 'time', value: '1:00' } } });
-      expect((heard.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/n\/\w+\.mp3$/);
+      expect((heard.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/n\/\w+\.mp3\?v=[a-f0-9]{12}$/);
       expect(written).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:write-1:00', exercise: { type: 'fill_blank' } });
       // The second voice has an address of its own, which the voice switch leaves alone.
       expect((items[2].exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/m\//);
