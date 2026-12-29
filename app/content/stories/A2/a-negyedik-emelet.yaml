@@ -4,11 +4,11 @@ titleEn: "The fourth floor"
 level: A2
 series: budapest
 position: 41
-version: 2
+version: 3
 status: reviewed
 minutes: 4
 newWords: [ "leül" ]
-newGrammar: []
+newGrammar: [ "allative" ]
 sources: [ "Original story written for Magyarul" ]
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -114,14 +114,14 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
   - id: s9
-    hu: "David leült az asztalnál."
+    hu: "David leült az asztalhoz."
     en: "David sat down at the table."
     paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
       - { t: "az", g: "the", lemma: "az" }
-      - { t: "asztalnál", g: "table + at", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "asztalhoz", g: "to the table", lemma: "asztal", parts: ["asztal", "hoz"] }
   - id: s10
     hu: "– Ez egy új asztal? – gondolta. – És a kanapé kék!"
     en: "\"Is this a new table?\" he thought. \"And the sofa is blue!\""
