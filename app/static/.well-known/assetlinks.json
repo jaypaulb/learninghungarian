@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cc.nyolc.magyarul",
+      "sha256_cert_fingerprints": [
+        "A9:41:C4:D6:64:57:30:EE:CD:B3:FC:9C:1A:DF:7A:E5:B3:E7:AD:85:06:43:ED:AD:50:44:7F:99:BA:FA:DF:6B"
+      ]
+    }
+  }
+]

@@ -28,6 +28,5 @@ export const TRACKS = {
 
 export type TrackSlug = keyof typeof TRACKS;
 export type TrackExam = (typeof TRACKS)[TrackSlug]['exam'];
-export const isTrack = (slug: string): slug is TrackSlug => Object.hasOwn(TRACKS, slug);
 /** The track that prepares for this exam, if there is one. */
 export const trackOf = (exam: string) => (Object.keys(TRACKS) as TrackSlug[]).find((slug) => TRACKS[slug].exam === exam);
