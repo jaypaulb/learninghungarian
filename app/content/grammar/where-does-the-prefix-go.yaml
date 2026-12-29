@@ -1,0 +1,81 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: where-does-the-prefix-go
+title: "Where does the prefix go?"
+summary: "Joined to the verb, behind it, or in front of a helper: one sentence about a ticket, put through the main places where a prefix can stand."
+level: B2
+skill: verbal-prefix-position
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-verbal-prefixes]
+related: [prefix-position, focus, prefixes-and-aspect, commands-and-requests, adverbial-participle]
+drill: drill-where-does-the-prefix-go
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Meg is vettem a jegyet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Ask what stands directly before the verb. If it is nothing special, the prefix usually
+        stays joined to the verb. If it is nem, ne, a question word or something you single out,
+        the prefix usually goes behind.
+  - type: prose
+    payload:
+      text: >-
+        Then look for a helper, such as akar (want), tud (can), fog (will) or kell (must). The
+        prefix usually goes in front of it, as a separate word. If nem or a question word is
+        already there, the prefix usually stays on the -ni form.
+  - type: prose
+    payload:
+      text: >-
+        A positive command usually sends the prefix behind the verb, even at the start of the
+        sentence.
+  - type: prose
+    payload:
+      text: >-
+        Write the prefix and the verb as one word only when the prefix stands directly before its
+        own verb: megveszem, but meg akarom venni.
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["What is in the sentence", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["a plain statement", "Megveszem a jegyet.", "I'll buy the ticket."]
+        - ["a yes or no question", "Megveszed a jegyet?", "Will you buy the ticket?"]
+        - ["már (already)", "Már megvettem a jegyet.", "I have already bought the ticket."]
+        - ["nem", "Nem veszem meg a jegyet.", "I won't buy the ticket."]
+        - ["a question word", "Hol veszed meg a jegyet?", "Where will you buy the ticket?"]
+        - ["something singled out", "Péter veszi meg a jegyet.", "It is Péter who will buy the ticket."]
+        - ["a command", "Vedd meg a jegyet!", "Buy the ticket!"]
+        - ["a command with ne", "Ne vedd meg a jegyet!", "Don't buy the ticket!"]
+        - ["a helper", "Meg akarom venni a jegyet.", "I want to buy the ticket."]
+        - ["a helper and nem", "Nem akarom megvenni a jegyet.", "I don't want to buy the ticket."]
+  - type: example
+    payload:
+      hungarian: "Meg kell venni a jegyet, mielőtt felszállunk."
+      english: "We have to buy the ticket before we get on."
+  - type: example
+    payload:
+      hungarian: "Mindenki megvette a jegyet."
+      english: "Everybody has bought the ticket."
+  - type: example
+    payload:
+      hungarian: "Meg is vettem a jegyet."
+      english: "I have actually bought the ticket."
+  - type: callout
+    payload:
+      text: >-
+        Small words such as is can stand between a prefix and its verb. Meg is vettem a jegyet
+        says that I really did buy it. The prefix then keeps its place in front, but it is written
+        separately.
