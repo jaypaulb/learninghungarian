@@ -149,7 +149,7 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     const story = async () => (await composeSession(me)).find((s) => s.kind === 'story')?.href;
     const complete = (ids: string[]) => db.insert(lessonProgress).values(ids.map((lessonId) => ({ userId: me, lessonId, status: 'completed' as const })));
     try {
-      await db.insert(modules).values([{ id: 'b2', tier: 'B2', title: 'B2' }, { id: 'c1', tier: 'C1', title: 'C1' }]);
+      await db.insert(modules).values([{ id: 'b2', tier: 'B2', title: 'B2', position: 0 }, { id: 'c1', tier: 'C1', title: 'C1', position: 0 }]);
       await db.insert(lessons).values(own.map((id, position) => ({ id, moduleId: id.slice(0, 2), position, title: id, status: 'reviewed' as const })));
       await db.insert(assessments).values((['A1', 'B2'] as const).map((tier) => ({ id: tier, tier, title: tier })));
       await db.insert(stories).values({
