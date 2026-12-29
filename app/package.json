@@ -52,7 +52,7 @@
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
     "@types/pg": "^8.20.0",
     "autoprefixer": "^10.4.0",
-    "drizzle-kit": "^0.28.1",
+    "drizzle-kit": "^0.31.10",
     "postcss": "^8.4.0",
     "svelte": "^5.0.0",
     "svelte-check": "^4.0.0",
@@ -64,7 +64,7 @@
   "dependencies": {
     "@simplewebauthn/browser": "14.2.0",
     "@simplewebauthn/server": "14.2.1",
-    "drizzle-orm": "^0.36.4",
+    "drizzle-orm": "^0.45.2",
     "nodemailer": "^11.4.1",
     "pg": "^8.22.0",
     "ts-fsrs": "6.0.1",
