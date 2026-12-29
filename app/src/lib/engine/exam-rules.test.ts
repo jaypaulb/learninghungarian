@@ -69,9 +69,9 @@ describe('scoring', () => {
   it('accepts the listed alternatives, and no point for missing accents', () => {
     const blank = item('fill_blank', { prompt: '___', answer: 'sört', accept: ['vizet'] });
     expect(scoreItem(blank, 'Sört.').got).toBe(1);
-    expect(scoreItem(blank, 'vizet').got).toBe(1);
+    expect(scoreItem(blank, 'vizet')).toMatchObject({ got: 1, given: 'vizet', right: 'sört' });
     expect(scoreItem(blank, 'sort')).toMatchObject({ got: 0, result: 'accent' });
-    expect(scoreItem(blank, 'bort')).toMatchObject({ got: 0, result: 'wrong' });
+    expect(scoreItem(blank, 'bort')).toMatchObject({ got: 0, result: 'wrong', right: 'sört' });
   });
   it('refuses what is not an answer to the item', () => {
     expect(cleanAnswer(match, [2, 0])).toBeNull();

@@ -18,7 +18,7 @@
   </p>
   <ul class="mt-2 space-y-1">
     {#each kinds.flatMap((k) => OFFICIAL[k]) as [label, url]}
-      <li><a href={url} rel="external" class="text-action underline">{label}</a></li>
+      <li><a href={url} rel="external" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">{label}</a></li>
     {/each}
   </ul>
 </aside>

@@ -1,0 +1,192 @@
+id: story-uj-telefonszam
+title: "Új telefonszám"
+titleEn: "A new phone number"
+level: A2
+series: real-life
+register: formal
+position: 12
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "SIM-kártya", "csomag", "külföldön", "működik", "csörög", "próba", "internet", "megmarad" ]
+newGrammar: [ "conditional" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Egy új SIM-kártyát kérek."
+    en: "Good afternoon! I'd like a new SIM card."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "SIM-kártyát", g: "SIM card (object)", lemma: "SIM-kártya", parts: ["SIM-kártyá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s2
+    hu: "Jó napot! Sokat telefonál?"
+    en: "Good afternoon! Do you make a lot of calls?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Sokat", g: "much, a lot", lemma: "sok", parts: ["Sok", "at"] }
+      - { t: "telefonál", g: "you phone (polite)", lemma: "telefonál" }
+  - id: s3
+    hu: "Nem, inkább internet kell."
+    en: "No, I mainly need internet."
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "inkább", g: "rather", lemma: "inkább" }
+      - { t: "internet", g: "internet", lemma: "internet" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+  - id: s4
+    hu: "Akkor ezt a csomagot ajánlom. Ebben sok internet van."
+    en: "Then I recommend this plan. It comes with plenty of data."
+    speaker: b
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csomagot", g: "plan, package (object)", lemma: "csomag", parts: ["csomag", "ot"] }
+      - { t: "ajánlom", g: "I recommend it", lemma: "ajánl", parts: ["ajánl", "om"] }
+      - { t: "Ebben", g: "this + in", lemma: "ez", parts: ["Eb", "ben"] }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "internet", g: "internet", lemma: "internet" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s5
+    hu: "Ez külföldön is működik?"
+    en: "Does it work abroad too?"
+    speaker: a
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "külföldön", g: "abroad", lemma: "külföldön" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "működik", g: "it works", lemma: "működik", parts: ["működ", "ik"] }
+  - id: s6
+    hu: "Igen, az Európai Unióban működik."
+    en: "Yes, it works in the European Union."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Európai", g: "European", lemma: "európai", pos: "adj" }
+      - { t: "Unióban", g: "Union + in", lemma: "unió", parts: ["Unió", "ban"] }
+      - { t: "működik", g: "it works", lemma: "működik", parts: ["működ", "ik"] }
+  - id: s7
+    hu: "Jó, ezt kérem. Megmarad a régi számom?"
+    en: "Good, I'll take it. Will my old number stay the same?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "kérem", g: "I ask for it (I'll take it)", lemma: "kér", parts: ["kér", "em"] }
+      - { t: "Megmarad", g: "does it stay", lemma: "megmarad" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "számom", g: "my number", lemma: "szám", parts: ["szám", "om"] }
+  - id: s8
+    hu: "Igen, ha szeretné."
+    en: "Yes, if you'd like that."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "szeretné", g: "you would like it (polite)", lemma: "szeret", parts: ["szeret", "né"] }
+  - id: s9
+    hu: "Nem, köszönöm. Új számot kérek."
+    en: "No, thank you. I'd like a new number."
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+      - { t: "Új", g: "new", lemma: "új" }
+      - { t: "számot", g: "number (object)", lemma: "szám", parts: ["szám", "ot"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s10
+    hu: "Jó. Az új kártya már a telefonban van. Most már minden működik."
+    en: "All right. The new card is already in the phone. Everything works now."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "kártya", g: "card", lemma: "kártya" }
+      - { t: "már", g: "already, now", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonban", g: "phone + in", lemma: "telefon", parts: ["telefon", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already, now", lemma: "már" }
+      - { t: "minden", g: "everything", lemma: "minden" }
+      - { t: "működik", g: "it works", lemma: "működik", parts: ["működ", "ik"] }
+  - id: s11
+    hu: "Jaj, már csörög! Ki az? Senki nem tudja ezt a számot!"
+    en: "Oh no, it's ringing already! Who is it? Nobody knows this number!"
+    speaker: a
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "csörög", g: "rings", lemma: "csörög" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudja", g: "knows it", lemma: "tud", parts: ["tud", "ja"], tags: [3sg, definite, present] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "számot", g: "number (object)", lemma: "szám", parts: ["szám", "ot"] }
+  - id: s12
+    hu: "Bocsánat, én vagyok az. Ez csak egy próba volt!"
+    en: "Sorry, it's me. It was only a test!"
+    speaker: b
+    tokens:
+      - { t: "Bocsánat", g: "sorry", lemma: "bocsánat" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "próba", g: "test", lemma: "próba" }
+      - { t: "volt", g: "was", lemma: "van" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi kell a nőnek?"
+      options: [ "Internet", "Egy új telefon", "Egy régi kártya" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol működik a csomag?"
+      options: [ "Csak Magyarországon", "Az Európai Unióban", "Csak a boltban" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen számot kér a nő?"
+      options: [ "A régi számot", "Két számot", "Új számot" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki telefonál a végén?"
+      options: [ "Az eladó", "A nő anyja", "A nő barátja" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Egy új SIM-kártyát kérek.", en: "I'd like a new SIM card." }
+  - { n: 2, hu: "Ez külföldön is működik?", en: "Does it work abroad too?" }
+  - { n: 3, hu: "Megmarad a régi számom?", en: "Will my old number stay the same?" }
+  - { n: 4, hu: "Új számot kérek.", en: "I'd like a new number." }

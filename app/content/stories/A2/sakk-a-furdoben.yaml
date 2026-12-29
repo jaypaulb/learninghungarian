@@ -1,0 +1,361 @@
+id: story-sakk-a-furdoben
+title: "Sakk a fürdőben"
+titleEn: "Chess at the baths"
+level: A2
+series: budapest
+position: 36
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "fürdő", "sakk" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Vasárnap David a fürdőbe ment."
+    en: "On Sunday David went to the baths."
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőbe", g: "baths + to", lemma: "fürdő", parts: ["fürdő", "be"] }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+  - id: s2
+    hu: "Az utcán hideg volt, de a víz nagyon meleg volt."
+    en: "It was cold in the street, but the water was very warm."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "street + on", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s3
+    hu: "A vízben férfiak ültek, és sakkot játszottak."
+    en: "Men were sitting in the water, playing chess."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vízben", g: "water + in", lemma: "víz", parts: ["víz", "ben"] }
+      - { t: "férfiak", g: "men", lemma: "férfi", parts: ["férfi", "ak"] }
+      - { t: "ültek", g: "were sitting (they)", lemma: "ül", parts: ["ül", "t", "ek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sakkot", g: "chess (object)", lemma: "sakk", parts: ["sakk", "ot"] }
+      - { t: "játszottak", g: "played", lemma: "játszik", parts: ["játsz", "ott", "ak"] }
+  - id: s4
+    hu: "Egy idős férfi egyedül ült a sakktábla előtt."
+    en: "An old man was sitting alone in front of a chessboard."
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "old, elderly", lemma: "idős" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sakktábla", g: "chessboard", lemma: "sakktábla" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s5
+    hu: "– Szabad ez a hely? – kérdezte David."
+    en: "\"Is this place free?\" asked David."
+    tokens:
+      - { t: "Szabad", g: "free", lemma: "szabad" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hely", g: "place", lemma: "hely" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s6
+    hu: "– Hm – mondta a férfi."
+    en: "\"Hm,\" said the man."
+    tokens:
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s7
+    hu: "David leült, és lépett."
+    en: "David sat down and made a move."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "lépett", g: "made a move", lemma: "lép", parts: ["lép", "ett"] }
+  - id: s8
+    hu: "– Hm – mondta a férfi, és ő is lépett."
+    en: "\"Hm,\" said the man, and he made a move too."
+    tokens:
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "lépett", g: "made a move", lemma: "lép", parts: ["lép", "ett"] }
+  - id: s9
+    hu: "Tíz perc múlva a férfi nyert."
+    en: "Ten minutes later the man won."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "nyert", g: "won", lemma: "nyer", parts: ["nyer", "t"] }
+  - id: s10
+    hu: "– Még egyszer? – kérdezte David."
+    en: "\"Once more?\" asked David."
+    tokens:
+      - { t: "Még", g: "more, again", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s11
+    hu: "– Hm – mondta a férfi."
+    en: "\"Hm,\" said the man."
+    tokens:
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s12
+    hu: "Ezután David minden vasárnap sakkot játszott a fürdőben. Mindig a férfi nyert."
+    en: "After that David played chess at the baths every Sunday. The man always won."
+    tokens:
+      - { t: "Ezután", g: "after this", lemma: "ezután" }
+      - { t: "David", g: "David", name: true }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "sakkot", g: "chess (object)", lemma: "sakk", parts: ["sakk", "ot"] }
+      - { t: "játszott", g: "played", lemma: "játszik", parts: ["játsz", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőben", g: "baths + in", lemma: "fürdő", parts: ["fürdő", "ben"] }
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "nyert", g: "won", lemma: "nyer", parts: ["nyer", "t"] }
+  - id: s13
+    hu: "– Ki ez a férfi? – kérdezte Emma."
+    en: "\"Who is this man?\" asked Emma."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s14
+    hu: "– Nem tudom – mondta David. – Sakkot játszik, és csak azt mondja: „hm”."
+    en: "\"I don't know,\" said David. \"He plays chess, and he only says 'hm'.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Sakkot", g: "chess (object)", lemma: "sakk", parts: ["Sakk", "ot"] }
+      - { t: "játszik", g: "plays", lemma: "játszik" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond", tags: [3sg, definite, present] }
+      - { t: "hm", g: "hm", sound: true }
+  - id: s15
+    hu: "– És az mit jelent?"
+    en: "\"And what does that mean?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "jelent", g: "means", lemma: "jelent" }
+  - id: s16
+    hu: "– Mindent. A rövid „hm” azt jelenti: „igen”. A hosszú „hm” azt jelenti: „ez nagyon rossz ötlet”."
+    en: "\"Everything. A short 'hm' means 'yes'. A long 'hm' means 'that's a very bad idea'.\""
+    tokens:
+      - { t: "Mindent", g: "everything (object)", lemma: "minden", parts: ["Minden", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "rövid", g: "short", lemma: "rövid" }
+      - { t: "hm", g: "hm", sound: true }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "hm", g: "hm", sound: true }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+      - { t: "ötlet", g: "idea", lemma: "ötlet" }
+  - id: s17
+    hu: "Októberben David egy vasárnap sokáig nézte a táblát. Aztán lépett."
+    en: "One Sunday in October David looked at the board for a long time. Then he made his move."
+    tokens:
+      - { t: "Októberben", g: "October + in", lemma: "október", parts: ["Október", "ben"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táblát", g: "board (object)", lemma: "tábla", parts: ["táblá", "t"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "lépett", g: "made a move", lemma: "lép", parts: ["lép", "ett"] }
+  - id: s18
+    hu: "A férfi is a táblát nézte. Nem lépett, és nem mondott semmit."
+    en: "The man looked at the board too. He didn't make a move, and he didn't say anything."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táblát", g: "board (object)", lemma: "tábla", parts: ["táblá", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "lépett", g: "made a move", lemma: "lép", parts: ["lép", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "semmit", g: "nothing, anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s19
+    hu: "Már az egész fürdő figyelt."
+    en: "By now everyone at the baths was watching."
+    tokens:
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "fürdő", g: "baths", lemma: "fürdő" }
+      - { t: "figyelt", g: "was watching", lemma: "figyel", parts: ["figyel", "t"] }
+  - id: s20
+    hu: "– Ön nyert – mondta végül a férfi."
+    en: "\"You've won,\" the man said at last."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nyert", g: "won (you, polite)", lemma: "nyer", parts: ["nyer", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s21
+    hu: "– Ön tud beszélni?! – kérdezte David."
+    en: "\"You can talk?!\" asked David."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "tud", g: "can (you, polite)", lemma: "tud" }
+      - { t: "beszélni", g: "to speak", lemma: "beszél", parts: ["beszél", "ni"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s22
+    hu: "– Persze! – mondta a férfi. – De a sakk csendes játék. Most már lehet beszélni. Gyula vagyok."
+    en: "\"Of course!\" said the man. \"But chess is a quiet game. Now we can talk. I'm Gyula.\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sakk", g: "chess", lemma: "sakk" }
+      - { t: "csendes", g: "quiet", lemma: "csendes" }
+      - { t: "játék", g: "game", lemma: "játék" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already, now", lemma: "már" }
+      - { t: "lehet", g: "you can, may", lemma: "lehet" }
+      - { t: "beszélni", g: "to speak", lemma: "beszél", parts: ["beszél", "ni"] }
+      - { t: "Gyula", g: "Gyula", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s23
+    hu: "És Gyula beszélni kezdett. Volt egy nagy családja, egy szép kertje, egy kutyája és egy régi autója..."
+    en: "And Gyula began to talk. He had a big family, a lovely garden, a dog and an old car..."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "Gyula", g: "Gyula", name: true }
+      - { t: "beszélni", g: "to speak", lemma: "beszél", parts: ["beszél", "ni"] }
+      - { t: "kezdett", g: "started", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "Volt", g: "there was", lemma: "van", parts: ["Vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "családja", g: "his family", lemma: "család", parts: ["család", "ja"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "kertje", g: "his garden", lemma: "kert", parts: ["kert", "je"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kutyája", g: "his dog", lemma: "kutya", parts: ["kutyá", "ja"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "autója", g: "his car", lemma: "autó", parts: ["autó", "ja"] }
+  - id: s24
+    hu: "Egy óra múlva David már nagyon éhes volt, de Gyula még beszélt."
+    en: "An hour later David was already very hungry, but Gyula was still talking."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "David", g: "David", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "Gyula", g: "Gyula", name: true }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s25
+    hu: "– Játszunk még egyszer? – kérdezte végül Gyula."
+    en: "\"Shall we play once more?\" Gyula asked at last."
+    tokens:
+      - { t: "Játszunk", g: "we play", lemma: "játszik", parts: ["Játsz", "unk"] }
+      - { t: "még", g: "more, again", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "Gyula", g: "Gyula", name: true }
+  - id: s26
+    hu: "– Hm – mondta David."
+    en: "\"Hm,\" said David."
+    tokens:
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol játszottak a férfiak?"
+      options: [ "A kertben", "A vízben", "Az utcán" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit jelent a hosszú „hm”?"
+      options: [ "„Igen”", "„Jó napot”", "„Ez nagyon rossz ötlet”" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor kezdett beszélni Gyula?"
+      options: [ "Amikor David nyert.", "Amikor David leült.", "Amikor Emma kérdezett." ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mondott David végül?"
+      options: [ "„Nem”", "„Hm”", "„Persze”" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Szabad ez a hely?", en: "Is this place free?" }
+  - { n: 2, hu: "És az mit jelent?", en: "And what does that mean?" }
+  - { n: 3, hu: "Ez nagyon rossz ötlet.", en: "That's a very bad idea." }
+  - { n: 4, hu: "Játszunk még egyszer?", en: "Shall we play once more?" }

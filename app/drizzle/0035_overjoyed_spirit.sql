@@ -1,0 +1,1 @@
+ALTER TABLE "stories" ADD COLUMN "notes" jsonb DEFAULT '[]'::jsonb NOT NULL;
