@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import { sql } from 'drizzle-orm';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
@@ -23,7 +23,7 @@ const speak = (text: string, voice: 'f' | 'm', userId = me) => speakFor(text, vo
 const clips = async () => Number((await getDb().execute(sql`SELECT count(*) AS n FROM speech_clips`)).rows[0].n);
 
 describe.skipIf(!process.env.DATABASE_URL)('spoken replies through ElevenLabs', () => {
-  let log: ReturnType<typeof vi.spyOn>;
+  let log: MockInstance<typeof console.error>;
   beforeEach(async () => {
     await getDb().execute(sql`DELETE FROM speech_clips`);
     await getDb().execute(sql`DELETE FROM speech_months WHERE month NOT LIKE 'stt:%'`);

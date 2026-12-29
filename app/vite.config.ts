@@ -13,14 +13,16 @@ const fallbackMessages = Object.fromEntries(
   })
 );
 
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig({
   plugins: [sveltekit()],
   define: { FALLBACK_MESSAGES: JSON.stringify(fallbackMessages) },
-  build: {
-    rollupOptions: {
-      output: isSsrBuild
-        ? {}
-        : {
+  environments: {
+    client: {
+      build: {
+        // Keep Vite 5's browser targets across the new Baseline defaults.
+        target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+        rolldownOptions: {
+          output: {
             // The framework in one file instead of a dozen tiny ones: every page needs it, and each
             // file counts against the request budget (e2e/helpers/perf.ts). App code stays split.
             // What the layout also uses is named here, or the chunk below would take it and pages
@@ -32,13 +34,21 @@ export default defineConfig(({ isSsrBuild }) => ({
             // share, and the word list under a story and on an exam topic. The answer checker too: lessons and
             // the review page use it. The popover is left out: it loads at the first tap. The recorder too:
             // the speaking exercise reads its size limit, and the story reader loads the exercises.
-            manualChunks: (id: string) =>
-              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|i18n|translator|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/.test(id)
-                ? 'framework'
-                : /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio|speech\/record)/.test(id)
-                  ? 'hungarian'
-                  : undefined
+            codeSplitting: {
+              groups: [
+                {
+                  name: 'framework',
+                  test: /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|features|i18n|translator|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/
+                },
+                {
+                  name: 'hungarian',
+                  test: /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio|speech\/record)/
+                }
+              ]
+            }
           }
+        }
+      }
     }
   },
   test: {
@@ -46,7 +56,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     globalSetup: ['scripts/test-temp.mjs', 'scripts/test-content.mjs'],
     // By default there is one per core. Several worktrees test at once, and the workers then starve each
     // other: with 23 a run was slower than with 6 (105 s, 67 s), and password hashing passed the time limit.
-    maxWorkers: 6,
-    minWorkers: 1
+    maxWorkers: 6
   }
-}));
+});
