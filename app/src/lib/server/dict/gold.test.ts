@@ -24,7 +24,10 @@ function analyses(cells: string[] | undefined, tags: string[][]) {
   expect(cells).toHaveLength(tags.length);
   return cells.flatMap((cell, i) =>
     // "~form" is correct Hungarian that Wiktionary does not list: it must not appear from anywhere.
-    cell === '-' ? [] : cell.split('|').filter((f) => !f.startsWith('~')).map((form) => `${form} ${[...tags[i]].sort()}`)
+    cell === '-' ? [] : cell.split('|').filter((f) => !f.startsWith('~')).map((form) => {
+      const dated = form.startsWith('*');
+      return `${dated ? form.slice(1) : form} ${(dated ? [...tags[i], 'dated'] : [...tags[i]]).sort()}`;
+    })
   );
 }
 
