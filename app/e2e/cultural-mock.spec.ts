@@ -98,7 +98,7 @@ test('a citizenship mock is sat in Hungarian, and 27 of 45 points pass', { tag: 
   await expect(page).toHaveTitle('Alkotmányos alapismeretek próbavizsga · Magyarul');
   await expectOnlyHungarian(page);
   const sent = await page.content();
-  for (const q of questions) for (const text of [q.payload.translation, q.explanation]) expect(sent).not.toContain(text);
+  for (const q of questions) for (const text of [q.payload.translation, q.explanation, shown(q.explanation)]) expect(sent).not.toContain(text);
   await expectNoA11yViolations(page);
   await shots(page, 'Z08', 'mock');
 
