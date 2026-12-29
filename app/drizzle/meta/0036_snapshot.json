@@ -1,5 +1,5 @@
 {
-  "id": "33f4257d-8322-41e8-9438-47b827987676",
+  "id": "b7d8b8a9-6d04-46b0-82cd-bb01fc751023",
   "prevId": "be66f35f-9734-46bf-9df0-7d458c378219",
   "version": "7",
   "dialect": "postgresql",
@@ -2147,13 +2147,6 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
-        },
-        "links": {
-          "name": "links",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'::jsonb"
         }
       },
       "indexes": {},
@@ -3402,6 +3395,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "paragraph": {
+          "name": "paragraph",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "tokens": {
           "name": "tokens",

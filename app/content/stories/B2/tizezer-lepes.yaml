@@ -4,7 +4,7 @@ titleEn: "Ten thousand steps"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -261,7 +261,7 @@ sentences:
       - { t: "ebéd", g: "lunch", lemma: "ebéd" }
       - { t: "után", g: "after", lemma: "után" }
       - { t: "már", g: "already", lemma: "már" }
-      - { t: "hatan", g: "six of them", lemma: "hatan" }
+      - { t: "hatan", g: "six of them", lemma: "hatan", parts: ["hat", "an"] }
       - { t: "sétálnak", g: "walk", lemma: "sétál", parts: ["sétál", "nak"] }
       - { t: "együtt", g: "together", lemma: "együtt" }
   - id: s16
@@ -334,7 +334,7 @@ sentences:
       - { t: "ilyen", g: "such", lemma: "ilyen" }
       - { t: "órát", g: "watch (object)", lemma: "óra", parts: ["órá", "t"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "fiától", g: "from his son", lemma: "fia" }
+      - { t: "fiától", g: "from his son", lemma: "fiú" }
       - { t: "de", g: "but", lemma: "de" }
       - { t: "két", g: "two", lemma: "két" }
       - { t: "hét", g: "week", lemma: "hét" }

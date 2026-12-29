@@ -25,11 +25,16 @@ test('a kind without a link has no card, and a lesson without links no section',
   await expect(page.getByText('Keep going')).toHaveCount(0);
 });
 
-test('an area that is switched off has no card', async ({ page }) => {
+test('an area that is switched off has no card, and the manual does not describe one', async ({ page }) => {
   const { url, app } = await startApp({ PUBLIC_FEATURES: 'practice' });
   try {
     await page.goto(`${url}/learn/a1-accusative`);
     await expect(page.getByTestId('keep-going').getByRole('heading', { level: 3 })).toHaveText(['Practise']);
+
+    await page.goto(`${url}/help`); // names the one card, without the picture of all four
+    const help = page.getByRole('region', { name: 'After a lesson' });
+    await expect(help.getByRole('listitem')).toHaveText([/^Practise/]);
+    await expect(help.getByRole('img')).toHaveCount(0);
   } finally {
     app.kill();
   }
