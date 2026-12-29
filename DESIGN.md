@@ -38,9 +38,10 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
 
 ## Typography
 
-- **Inter**, weights 400/600/700. One variable font, served from this site (`app/src/fonts/`, Latin and
-  Latin Extended, declared in `app.css`), so no visitor's browser asks a third party for it. System
-  fonts show until it has loaded.
+- **Inter**, weights 400/600/700. One variable font, served from this site (`app/src/fonts/`, in
+  three files declared in `app.css`: Latin, a small one with ő, ű and the pronunciation signs, and Latin
+  Extended for the rest), so no visitor's browser asks a third party for it. Until it has loaded the
+  device's Arial or Roboto shows, scaled to Inter's width and height so that nothing moves.
 - Hungarian diacritics rule: exercise-critical Hungarian ≥ 1rem, never
   tighten letter-spacing below normal; ő/ö and ű/ü must be distinguishable.
 - Hierarchy: page title `text-2xl font-bold`, section `text-lg font-semibold`,
