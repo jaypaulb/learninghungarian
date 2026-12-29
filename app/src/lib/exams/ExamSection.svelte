@@ -1,6 +1,6 @@
 <script lang="ts">
   // The section being sat: its clock, its questions and the way out of it.
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { GRACE_MS, type Answer, type Answers, type publicSection } from '$lib/engine/exam-rules';
   import ExamItem from './ExamItem.svelte';
   import ExamRecording from './ExamRecording.svelte';
@@ -36,6 +36,11 @@
   // svelte-ignore state_referenced_locally
   let remaining = $state(remainingMs);
   let confirming = $state(false);
+  async function confirmFinish(show: boolean) {
+    confirming = show;
+    await tick();
+    form.querySelector('button')?.focus();
+  }
   let ready = $state(false); // nothing can be saved until the scripts run, so nothing is taken before
   let unsaved = $state(false);
   let locked = $state(false); // time is up: what was typed is still being sent, nothing new is taken
@@ -191,7 +196,7 @@
   const flush = () => void (unconfirmed.size && post([...unconfirmed]));
 </script>
 
-<svelte:window onpagehide={flush} />
+<svelte:window onpagehide={flush} onkeydown={(e) => e.key === 'Escape' && confirming && confirmFinish(false)} />
 
 <div class="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2">
   <h2 class="text-lg font-semibold text-text-strong">{lang ? text.title : section.title}</h2>
@@ -234,6 +239,7 @@
   <p class="mt-4 text-sm text-warning-strong" role="alert">{text.unsaved}</p>
 {/if}
 
+
 <form method="POST" action="?/finish" class="mt-6" bind:this={form} onsubmit={() => {
     answersField.value = JSON.stringify(pick(unconfirmed));
     revisionsField.value = JSON.stringify(pickRevisions(unconfirmed));
@@ -249,12 +255,12 @@
     <p class="mb-2 text-sm">{text.noReturn}</p>
     <div class="flex flex-wrap gap-3">
       <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">{text.yesFinish}</button>
-      <button type="button" onclick={() => (confirming = false)} class="min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
+      <button type="button" onclick={() => confirmFinish(false)} class="min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
         {text.keepWorking}
       </button>
     </div>
   {:else}
-    <button type="button" onclick={() => (confirming = true)} disabled={!ready} class="disabled:opacity-60 min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
+    <button type="button" onclick={() => confirmFinish(true)} disabled={!ready} class="disabled:opacity-60 min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
       {text.finish}
     </button>
   {/if}

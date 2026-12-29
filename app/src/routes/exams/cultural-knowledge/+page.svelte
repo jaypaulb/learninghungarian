@@ -27,12 +27,12 @@
       {#each section.statements as statement}<p class="mt-2 leading-relaxed">{statement.text}</p>{/each}
     </section>
   {/each}
-  <p class="mt-4"><a href="/exams/about/cultural-knowledge" class="text-action underline">Applying, cost and resits</a></p>
+  <p class="mt-4"><a href="/exams/about/cultural-knowledge" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Applying, cost and resits</a></p>
 
   <section class="mt-6 rounded-lg border border-line bg-card p-4">
     <h2 class="font-semibold text-text-strong">Official sources</h2>
     <ul class="mt-2 space-y-1 text-sm">
-      {#each about.links as [label, url]}<li><a href={url} rel="external" class="text-action underline">{label}</a></li>{/each}
+      {#each about.links as [label, url]}<li><a href={url} rel="external" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">{label}</a></li>{/each}
     </ul>
   </section>
 

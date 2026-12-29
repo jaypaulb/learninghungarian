@@ -1,5 +1,6 @@
 import type { APIRequestContext, Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
@@ -55,7 +56,7 @@ test('an answer whose reply got lost is sent again and counted once', async ({ p
 });
 
 test('a review grade sent twice moves the schedule once', async ({ page }) => {
-  await page.request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' } });
+  await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
   await page.goto('/review');
   await page.getByRole('button', { name: 'flip review card' }).click();
   const graded = answered(page, '/api/review');
@@ -67,7 +68,7 @@ test('a review grade sent twice moves the schedule once', async ({ page }) => {
   expect(body.srs).toEqual([expect.objectContaining({ reps: 1, lapses: 1, intervalDays: 1 })]);
   expect(body.attemptLog.map((e: { source: string; ref: string | null }) => [e.source, e.ref])).toEqual([
     ['lesson', null],
-    ['review', 'srs:reading:production:vocab:szia']
+    ['review', 'srs:reading:production:grammar:a-vs-az']
   ]);
 });
 

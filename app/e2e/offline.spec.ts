@@ -3,6 +3,7 @@ import { createServer, request as forward, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { BrowserContext, Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 import { audioUrlFor } from '../scripts/audio-lib.mjs';
@@ -280,7 +281,7 @@ test('two tabs that are connected again send a look at a word once', async ({ pa
 
 test('reviews are not graded without a connection, and a grade is never kept on the device', async ({ page, context }) => {
   await signUp(page);
-  await page.request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' } });
+  await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
   await page.goto('/review');
   await page.getByRole('button', { name: 'flip review card' }).click();
   const grade = page.getByRole('button', { name: 'Knew it' });

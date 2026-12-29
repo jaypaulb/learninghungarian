@@ -23,7 +23,7 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Credits</h1>
   <p class="mt-4 leading-relaxed">
-    Magyarul is built on other people’s work. Köszönjük! (thank you). Some of these sources are in use
+    Magyarul is built on other people’s work. <span lang="hu">Köszönjük!</span> (thank you). Some of these sources are in use
     today; others are for features still being built.
   </p>
 
@@ -32,7 +32,7 @@
     The MIT licence covers neither, and you must not use the ElevenLabs clips to train a model.
   </p>
 
-  <table class="mt-6 w-full border-collapse text-left text-xs sm:text-sm">
+  <table class="mt-6 w-full border-collapse [overflow-wrap:anywhere] text-left text-xs sm:text-sm">
     <thead>
       <tr class="border-b border-stone-300 text-slate-800">
         <th scope="col" class="py-2 pr-2">Source</th>

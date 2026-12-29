@@ -26,12 +26,13 @@
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ...(OFFLINE ? [['offline', 'Without a connection']] : []),
+    ...(data.placement ? [['placement', 'Placement test']] : []),
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
@@ -57,6 +58,8 @@
   <section aria-labelledby={id} class="mt-10 border-t border-line pt-6">
     <h2 {id} class="scroll-mt-4 text-lg font-semibold text-text-strong">{contents.find(([key]) => key === id)![1]}</h2>
     <div class="mt-3 space-y-3 leading-relaxed">{@render text()}</div>
+    <!-- A section whose picture has not been taken yet shows its text alone. -->
+    {#if screens[`./screens/${picture}-390.png`]}
     <picture>
       <source media="(min-width: 768px)" srcset={screens[`./screens/${picture}-1280.png`]} width="1280" height="800" />
       <img
@@ -68,6 +71,7 @@
         class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full"
       />
     </picture>
+    {/if}
   </section>
 {/snippet}
 
@@ -233,6 +237,23 @@
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
   {/if}
 
+  {#snippet placement()}
+    <p>
+      Already know some Hungarian? The <a href="/placement" class={link}>placement test</a> suggests the level to start
+      at. It asks three questions of a level at a time and takes less than ten minutes. Your first answer counts,
+      an answer with its accents wrong counts as right, and “I don’t know” is better than a guess. “Stop the test”
+      leaves it at any point.
+    </p>
+    <p>
+      The result says which level to start at, and marks no lesson as done. If it is too hard, choose the level
+      below on the same screen. Signed in, it is saved to your account and Today starts there. It offers an earlier
+      lesson only while you are in one you opened yourself. Without an account it is kept in this browser only.
+    </p>
+  {/snippet}
+  {#if data.placement}
+    {@render section('placement', 'placement', 'The result of the placement test: the level to start at, with a button to its first lesson.', placement)}
+  {/if}
+
   {#snippet today()}
     <p>
       Signed in, <a href="/" class={link}>Today</a> plans a session for you: the reviews that are due, the next part
@@ -241,10 +262,8 @@
     </p>
     <p>
       The times are estimates. To do only one thing, use the buttons below the plan. In a new account, it starts
-      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="/placement" class={link}>placement test</a>
-      while signed in, and Today starts at your level. It offers an earlier lesson only while you are in one you
-      opened yourself. If the suggested level is too hard, choose the level below on the result screen, and
-      Today starts there.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
+      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="#placement" class={link}>placement test</a>
+      while signed in, and Today starts at your level.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
     </p>
   {/snippet}
   {@render section('today', 'today', 'Today with a session of two steps, reviews and a lesson, a Start button and three lengths to choose from.', today)}
@@ -306,7 +325,11 @@
     </p>
     <p>
       You are asked at most 30 cards a day, a number you can change on your <a href="/account" class={link}>account page</a>.
-      A word you keep getting wrong is set aside and listed on the review page, with a button to try it again.
+      When that many are done, Today says “Today’s reviews are done” and how many are waiting for another day.
+    </p>
+    <p>
+      A word you keep getting wrong is set aside and listed on the review page under “Words that keep slipping”,
+      with a button to try it again.
     </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
@@ -337,6 +360,11 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet storyNotes()}
+      <p>Some stories have notes below the last sentence. They explain in English when or why someone uses a Hungarian word or phrase. You can read them in either reading mode.</p>
+    {/snippet}
+    {@render section('story-notes', 'story-notes', 'A Hungarian word and its English explanation below the story.', storyNotes)}
 
     {#snippet dialogues()}
       <p>
@@ -511,11 +539,11 @@
       A text also gets a spelling check when the spelling service is running. When AI feedback is on, mistakes are marked in your text: tap one to see
       the correction and the reason. Exam-style tasks also get an estimate on the five criteria the ECL exam
       marks. It is not an official mark, and the AI can be wrong. When AI feedback is off, you get a checklist and
-      a model answer instead, as in the picture.
+      a model answer instead.
     </p>
   {/snippet}
   {#if !isSwitchedOff('/write')}
-    {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+    {@render section('write', 'write', 'A marked text: a mistake picked out, with its correction and the reason.', write)}
   {/if}
 
   {#snippet examGuide()}
@@ -596,12 +624,13 @@
 
   {#snippet tutor()}
     <p>
-      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. When it is
-      switched off, its page says so, as in the picture. Everything else works without it. It is told your
-      level, from your placement result and the lessons you have finished, and the skills you find hardest.
+      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. It is told your
+      level, from your placement result and the lessons you have finished, and the skills you find hardest. It
+      can be wrong. When it is switched off, or the site’s budget for the month is used up, its page says so.
+      Everything else works without it.
     </p>
   {/snippet}
-  {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}
+  {@render section('tutor', 'tutor', 'The tutor’s answer to a question about Hungarian.', tutor)}
 
   {#snippet explain()}
     <p>
