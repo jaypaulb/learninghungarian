@@ -20,6 +20,11 @@ sources:
   - "Tóthné Péter Nóra: Frazémák C1-es magyar mint idegen nyelvi tanulók írott szövegeiben, THL2 2023/1–2"
   - "Tóthné Péter Nóra: Frazeológiai egységek a magyartanításban, Hungarológiai Évkönyv 2022–23"
 defaultSkills: [verb-noun-pairs]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A tanács döntést hozott"
+  - "A tanács nem hozott döntést"
+  - "A megbeszélésre kedden kerül sor"
 blocks:
   - type: prose
     payload:

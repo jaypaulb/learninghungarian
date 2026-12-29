@@ -21,6 +21,9 @@ sources:
   - "A magyar nyelv értelmező szótára (Akadémiai Kiadó, 1959–1962; ertelmezo.oszk.hu), entries “noha”, “holott”, “mindazonáltal”, “amennyiben” and “kifolyólag”"
   - "Council of Europe: CEFR Companion Volume (2020), scale “Coherence and cohesion”"
 defaultSkills: [written-links]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Nem jött el, holott megígérte"
 blocks:
   - type: prose
     payload:

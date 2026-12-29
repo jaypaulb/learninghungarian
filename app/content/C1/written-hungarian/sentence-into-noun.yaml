@@ -20,6 +20,9 @@ sources:
   - "Origó Hungarian C1 sample paper, written part (onyc.hu, sample papers)"
   - "Council of Europe: CEFR Companion Volume (2020), scale “Reports and essays”"
 defaultSkills: [nominal-style]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Az árak emelkedése következtében kevesebben utaznak"
 blocks:
   - type: prose
     payload:
