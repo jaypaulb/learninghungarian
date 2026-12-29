@@ -12,13 +12,14 @@ export default defineConfig(({ isSsrBuild }) => ({
             // file counts against the request budget (e2e/helpers/perf.ts). App code stays split.
             // What the layout also uses is named here, or the chunk below would take it and pages
             // without Hungarian text would load the word code to get it. The small modules that every
-            // page loads anyway (the layout's, and Meta) go with it for the same reason.
+            // page loads anyway (the layout's, and Meta) go with it for the same reason, and so do the two
+            // tiny ones for text of the course (Endings, InEnglish), which pages with and without Hungarian load.
             // Tappable words travel with the audio button, which the same pages load, and add no
             // file of their own, and so does the headword's recording, which the popover and the word page
             // share, and the word list under a story and on an exam topic. The answer checker too: lessons and
             // the review page use it. The popover is left out: it loads at the first tap.
             manualChunks: (id: string) =>
-              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|i18n|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte/.test(id)
+              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|i18n|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/.test(id)
                 ? 'framework'
                 : /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio)/.test(id)
                   ? 'hungarian'
