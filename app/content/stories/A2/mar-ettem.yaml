@@ -1,0 +1,355 @@
+id: story-mar-ettem
+title: "Már ettem"
+titleEn: "I have already eaten"
+level: A2
+series: budapest
+position: 39
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "kövér", "kiló" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Paprika, a család macskája, nagyon kövér volt."
+    en: "Paprika, the family's cat, was very fat."
+    tokens:
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "macskája", g: "(the family's) cat", lemma: "macska", parts: ["macská", "ja"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kövér", g: "fat", lemma: "kövér" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s2
+    hu: "Hétfőn David és Paprika az állatorvosnál ült."
+    en: "On Monday David and Paprika were sitting at the vet's."
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állatorvosnál", g: "vet + at", lemma: "állatorvos", parts: ["állatorvos", "nál"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+  - id: s3
+    hu: "– Hét kiló! – mondta az orvos. – Ez egy macska vagy két macska?"
+    en: "\"Seven kilos!\" said the vet. \"Is this one cat or two cats?\""
+    tokens:
+      - { t: "Hét", g: "seven", lemma: "hét" }
+      - { t: "kiló", g: "kilo", lemma: "kiló" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s4
+    hu: "– De nem eszik sokat – mondta David. – Csak reggel és este egy kicsit."
+    en: "\"But he doesn't eat much,\" said David. \"Only a little in the morning and in the evening.\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "sokat", g: "a lot", lemma: "sok", parts: ["sok", "at"], pos: adj }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s5
+    hu: "– Akkor most csak reggel kap enni – mondta az orvos."
+    en: "\"Then from now on he only gets food in the morning,\" said the vet."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "kap", g: "gets", lemma: "kap" }
+      - { t: "enni", g: "to eat (food)", lemma: "eszik", parts: ["e", "nni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+  - id: s6
+    hu: "Egy hét múlva Paprika még mindig kövér volt. Nyolc kiló!"
+    en: "A week later Paprika was still fat. Eight kilos!"
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "még", g: "still (with mindig)", lemma: "még" }
+      - { t: "mindig", g: "always (with még: still)", lemma: "mindig" }
+      - { t: "kövér", g: "fat", lemma: "kövér" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "kiló", g: "kilo", lemma: "kiló" }
+  - id: s7
+    hu: "– Ez nem lehet! – mondta David. – Mit csinál ez a macska egész nap?"
+    en: "\"That can't be!\" said David. \"What does this cat do all day?\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "can be, is possible", lemma: "lehet" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "csinál", g: "does", lemma: "csinál" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "egész", g: "whole, all", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+  - id: s8
+    hu: "Másnap Lili a macska után ment."
+    en: "The next day Lili followed the cat."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+  - id: s9
+    hu: "Az első emeleten Ádám kinyitotta az ajtót. – Szia, Paprika! Itt a sajt!"
+    en: "On the first floor Ádám opened the door. \"Hi, Paprika! Here's the cheese!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "emeleten", g: "floor + on", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sajt", g: "cheese", lemma: "sajt" }
+  - id: s10
+    hu: "A negyedik emeleten Zsófi várt. – Szia, Paprika! Itt a hal!"
+    en: "On the fourth floor Zsófi was waiting. \"Hi, Paprika! Here's the fish!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "negyedik", g: "fourth", lemma: "negyedik" }
+      - { t: "emeleten", g: "floor + on", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: noun }
+  - id: s11
+    hu: "Az udvaron Kati néni ült. – Szegény Paprika! Nagyon éhes vagy?"
+    en: "Auntie Kati was sitting in the courtyard. \"Poor Paprika! Are you very hungry?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "courtyard + in", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: verb }
+  - id: s12
+    hu: "Paprika mindenhol szomorú volt, és mindent megevett."
+    en: "Paprika was sad everywhere, and he ate everything."
+    tokens:
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "mindenhol", g: "everywhere", lemma: "mindenhol" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "megevett", g: "ate", lemma: "megeszik", parts: ["megev", "ett"], tags: [3sg, indefinite, past] }
+  - id: s13
+    hu: "Este Lili egy kis kártyára írt valamit, és a kártyát a nyakörvre tette."
+    en: "In the evening Lili wrote something on a little card and put the card on his collar."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "kártyára", g: "card + onto", lemma: "kártya", parts: ["kártyá", "ra"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kártyát", g: "card (object)", lemma: "kártya", parts: ["kártyá", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyakörvre", g: "collar + onto", lemma: "nyakörv", parts: ["nyakörv", "re"] }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+  - id: s14
+    hu: "Ez állt a kártyán: „Köszönöm, már ettem. Paprika”"
+    en: "The card said: \"Thank you, I have already eaten. Paprika\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "állt", g: "stood (was written)", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kártyán", g: "card + on", lemma: "kártya", parts: ["kártyá", "n"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "ettem", g: "I ate", lemma: "eszik", parts: ["e", "tt", "em"] }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+  - id: s15
+    hu: "Másnap Paprika nem kapott sajtot, és halat sem kapott."
+    en: "The next day Paprika got no cheese, and he got no fish either."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "sajtot", g: "cheese (object)", lemma: "sajt", parts: ["sajt", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "halat", g: "fish (object)", lemma: "hal", parts: ["hal", "at"], pos: noun }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s16
+    hu: "Egész nap a lépcsőn ült, és nagyon mérges volt."
+    en: "He sat on the stairs all day, and he was very angry."
+    tokens:
+      - { t: "Egész", g: "all, whole", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "stairs + on", lemma: "lépcső", parts: ["lépcső", "n"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s17
+    hu: "Egy hónap múlva Paprika öt kiló volt. Már nem volt kövér."
+    en: "A month later Paprika was five kilos. He wasn't fat any more."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hónap", g: "month", lemma: "hónap" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "kiló", g: "kilo", lemma: "kiló" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Már", g: "any more (with not)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "kövér", g: "fat", lemma: "kövér" }
+  - id: s18
+    hu: "Vasárnap a család Kati néninél ebédelt."
+    en: "On Sunday the family had lunch at Auntie Kati's."
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néninél", g: "auntie + at", lemma: "néni", parts: ["néni", "nél"] }
+      - { t: "ebédelt", g: "had lunch", lemma: "ebédel", parts: ["ebédel", "t"] }
+  - id: s19
+    hu: "Volt leves, hús, palacsinta és torta is."
+    en: "There was soup, meat, pancakes and cake too."
+    tokens:
+      - { t: "Volt", g: "was", lemma: "van", parts: ["Vol", "t"] }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "hús", g: "meat", lemma: "hús" }
+      - { t: "palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s20
+    hu: "– David, még egy kis tortát? – kérdezte Kati néni."
+    en: "\"David, a little more cake?\" asked Auntie Kati."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s21
+    hu: "David már nem tudott enni. Elővett egy kis kártyát, és az asztalra tette."
+    en: "David couldn't eat any more. He took out a little card and put it on the table."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "már", g: "any more (with not)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudott", g: "could, was able", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "enni", g: "to eat (food)", lemma: "eszik", parts: ["e", "nni"] }
+      - { t: "Elővett", g: "took out", lemma: "elővesz", parts: ["Előve", "tt"], checked: "past tense of elővesz: elő + vett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "kártyát", g: "card (object)", lemma: "kártya", parts: ["kártyá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalra", g: "table + onto", lemma: "asztal", parts: ["asztal", "ra"] }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+  - id: s22
+    hu: "Kati néni megnézte a kártyát: „Köszönöm, már ettem. David”"
+    en: "Auntie Kati looked at the card: \"Thank you, I have already eaten. David\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "megnézte", g: "looked at", lemma: "megnéz", parts: ["megnéz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kártyát", g: "card (object)", lemma: "kártya", parts: ["kártyá", "t"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "ettem", g: "I ate", lemma: "eszik", parts: ["e", "tt", "em"] }
+      - { t: "David", g: "David", name: true }
+  - id: s23
+    hu: "– Jó – mondta. – Akkor csak egy kicsit!"
+    en: "\"All right,\" she said. \"Then just a little!\""
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt Paprika kövér?"
+      options: [ "Mert mindenhol kapott enni.", "Mert beteg volt.", "Mert sokat aludt." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kapott Paprika Ádámnál?"
+      options: [ "Halat", "Sajtot", "Tortát" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mire írt Lili?"
+      options: [ "Egy levélre", "Egy dobozra", "Egy kártyára" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált David vasárnap?"
+      options: [ "Kártyát tett az asztalra.", "Tortát hozott.", "A lépcsőn ült." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ez nem lehet!", en: "That can't be!" }
+  - { n: 2, hu: "Nagyon éhes vagy?", en: "Are you very hungry?" }
+  - { n: 3, hu: "Köszönöm, már ettem.", en: "Thank you, I have already eaten." }
+  - { n: 4, hu: "Akkor csak egy kicsit!", en: "Then just a little!" }

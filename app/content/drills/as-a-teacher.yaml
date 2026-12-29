@@ -2,7 +2,7 @@ id: drill-as-a-teacher
 title: "I work as a cook"
 skill: essive-formal
 level: B1
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
@@ -39,7 +39,7 @@ frames:
   - id: use-the-room
     ask: form
     hu: "Ezt a szobát ___ használjuk."
-    en: "We use this room as ___."
+    en: "We use this room as ___. (with -ként)"
     pos: noun
     tags: [essive-formal, sg]
     why: "What something is used as: -ként. A final -a stays short."
@@ -47,7 +47,7 @@ frames:
   - id: got-this-as
     ask: form
     hu: "Ezt a könyvet ___ kaptam."
-    en: "I got this book as ___."
+    en: "I got this book as ___. (with -ként)"
     pos: noun
     tags: [essive-formal, sg]
     fillers: { ajándék: "a present", emlék: "a souvenir", jutalom: "a reward" }

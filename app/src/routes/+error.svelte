@@ -6,7 +6,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-16 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">
-    {$page.status === 404 ? 'Nem találjuk (We can’t find that page)' : 'Something went wrong'}
+    {#if $page.status === 404}<span lang="hu">Nem találjuk</span> (We can’t find that page){:else}Something went wrong{/if}
   </h1>
   <p class="mt-3 text-slate-700">
     {$page.status === 404

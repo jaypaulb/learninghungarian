@@ -7,8 +7,8 @@ import { z } from 'zod';
 import { parse } from 'yaml';
 import skillsYaml from '../../../../content/skills.yaml?raw';
 import { getDb } from '$lib/server/db';
-import { conversationSessions, dictEntries, scenarios, srsItems, users, userSrsState } from '$lib/server/db/schema';
-import { addCard, deckItem, isDictionaryCard, TooManyWords } from '$lib/server/words/state';
+import { conversationSessions, dictEntries, scenarios, srsItems, users } from '$lib/server/db/schema';
+import { addCard, deckItem, TooManyWords } from '$lib/server/words/state';
 import { liveEntries } from '$lib/server/dict/live';
 import { correctSkill } from '$lib/server/progress/skills';
 import { isOver, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Feedback, type Line, type Word } from '$lib/conversation';
@@ -307,28 +307,10 @@ export async function addWord(userId: string, session: Session, itemId: string):
   if (!session.feedback?.words.some((w) => w.itemId === itemId)) {
     throw new ConversationError(404, 'That word is not in this conversation.');
   }
-  if (isDictionaryCard(itemId)) {
-    try {
-      await getDb().transaction((tx) => addCard(tx, userId, itemId));
-    } catch (e) {
-      if (e instanceof TooManyWords) throw new ConversationError(422, 'You have saved as many words as an account can hold');
-      throw e;
-    }
-    return;
+  try {
+    await getDb().transaction((tx) => addCard(tx, userId, itemId));
+  } catch (e) {
+    if (e instanceof TooManyWords) throw new ConversationError(422, 'You have saved as many words as an account can hold');
+    throw e;
   }
-  // A course card: there are only as many as the course has.
-  await getDb()
-    .insert(userSrsState)
-    .values({
-      userId,
-      srsItemId: itemId,
-      skill: 'reading',
-      modality: 'text',
-      direction: 'recognition',
-      stability: 0,
-      difficulty: 0,
-      fsrsState: 0,
-      scheduler: 'fsrs'
-    })
-    .onConflictDoNothing();
 }

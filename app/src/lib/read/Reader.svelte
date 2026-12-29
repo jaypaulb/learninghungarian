@@ -13,7 +13,7 @@
   import { EVENTS, track } from '$lib/analytics';
   import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
   import type { StoryWords } from '$lib/server/stories/stories';
-  import type { StoryPicture, StorySeries, StoryToken } from '$lib/engine/story';
+  import type { StoryNote, StoryPicture, StorySeries, StoryToken } from '$lib/engine/story';
   import HuText from '$lib/word/HuText.svelte';
   import { keep } from '$lib/offline/queue';
   import { offline } from '$lib/offline/status';
@@ -29,6 +29,7 @@
     title: string;
     level: string;
     series: StorySeries;
+    notes: StoryNote[];
     sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[]; audioUrl: string | null; image: StoryPicture | null }[];
     next: { id: string; title: string; titleEn: string } | null;
   };
@@ -454,6 +455,14 @@
       </p>
     {/each}
   </div>
+{/if}
+
+{#if story.notes.length}
+  <aside aria-label="Story notes" class="mt-4 space-y-2 break-words border-l-4 border-action-line px-4 text-text-muted">
+    {#each story.notes as note}
+      <p><strong lang="hu" class="font-semibold text-text-strong">{note.hu}</strong> — {note.en}</p>
+    {/each}
+  </aside>
 {/if}
 
 <div class="mt-6">

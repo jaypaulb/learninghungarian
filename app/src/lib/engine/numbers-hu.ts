@@ -113,8 +113,12 @@ const loose = (s: string) =>
  * The két/kettő forms of an expected answer. Heard, either will do anywhere. Written, "két" is right
  * only before a noun, where "kettő" may stand too (A1, numbers); alone it is "kettő".
  */
-const twos = (w: string, written: boolean) =>
-  written ? [w, w.replace(/két(?= (óra|perc|forint))/g, 'kettő')] : [w, w.replace(/két/g, 'kettő'), w.replace(/kettő/g, 'két')];
+function twos(w: string, written: boolean): string[] {
+  const [first, ...rest] = w.split(written ? /(?:két|kettő)(?= (?:óra|perc|forint))/ : /két|kettő/);
+  let forms = [first];
+  for (const part of rest) forms = forms.flatMap((prefix) => [prefix + 'két' + part, prefix + 'kettő' + part]);
+  return forms;
+}
 
 /** 1500, 1 500, 1.500, 1,500 or 12 ezer; null if it is not a whole number written like that. */
 function digits(s: string): number | null {
@@ -151,9 +155,12 @@ function wordings(of: QuantityKind, value: string, said: string): string[] {
     said,
     ...(twelve && !minute ? ['dél', 'éjfél'] : []),
     ...[hour % 12 || 12, (hour % 12) + 12, ...(twelve ? [0] : [])].flatMap((h) => {
-      const hours = `${attributive(numberToWords(h))} óra`;
-      if (!minute) return [hours, numberToWords(h)];
-      return [`${hours} ${numberToWords(minute)}`, `${hours} ${attributive(numberToWords(minute))} perc`];
+      const hourWord = numberToWords(h);
+      const hours = `${attributive(hourWord)} óra`;
+      if (!minute) return [hours, hourWord];
+      const minutes = numberToWords(minute);
+      // the two numbers alone only from ten minutes on: "nyolc öt" is not how 8:05 is read out
+      return [...(minute >= 10 ? [`${hourWord} ${minutes}`] : []), `${hours} ${minutes}`, `${hours} ${attributive(minutes)} perc`];
     })
   ];
 }
