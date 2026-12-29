@@ -5,7 +5,7 @@ level: A2
 series: real-life
 register: formal
 position: 12
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "SIM-kártya", "csomag", "külföldön", "működik", "csörög", "próba", "internet", "megmarad" ]
@@ -58,7 +58,7 @@ sentences:
       - { t: "ajánlom", g: "I recommend it", lemma: "ajánl", parts: ["ajánl", "om"] }
       - { t: "Ebben", g: "this + in", lemma: "ez", parts: ["Eb", "ben"] }
       - { t: "sok", g: "a lot of", lemma: "sok" }
-      - { t: "internet", g: "internet", lemma: "internet" }
+      - { t: "internet", g: "internet (here: mobile data)", lemma: "internet" }
       - { t: "van", g: "there is", lemma: "van" }
   - id: s5
     hu: "Ez külföldön is működik?"

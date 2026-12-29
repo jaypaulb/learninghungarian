@@ -4,7 +4,7 @@ titleEn: "Two midnights"
 level: A2
 series: budapest
 position: 44
-version: 1
+version: 2
 status: reviewed
 minutes: 5
 newWords: [ "éjfél", "pezsgő" ]
@@ -124,7 +124,7 @@ sentences:
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "David", g: "David", name: true }
       - { t: "és", g: "and", lemma: "és" }
-      - { t: "elővette", g: "took out", lemma: "elővesz", parts: ["elővett", "e"], checked: "past tense of elővesz: elő + vette" }
+      - { t: "elővette", g: "took out", lemma: "elővesz", parts: ["előve", "tt", "e"], checked: "past tense of elővesz: elő + vette" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
       - { t: "Nem", g: "no", lemma: "nem" }

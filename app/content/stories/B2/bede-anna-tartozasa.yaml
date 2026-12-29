@@ -4,7 +4,7 @@ titleEn: "The debt of Anna Bede"
 level: B2
 series: classics
 position: 15
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -222,7 +222,7 @@ sentences:
       - { t: "kell", g: "must", lemma: "kell" }
       - { t: "mennie", g: "for her to go", lemma: "megy" }
       - { t: "fél", g: "half", lemma: "fél" }
-      - { t: "évre", g: "for a year", lemma: "év", parts: ["év", "re"] }
+      - { t: "évre", g: "for … year (with the word before: half a year)", lemma: "év", parts: ["év", "re"] }
       - { t: "mert", g: "because", lemma: "mert" }
       - { t: "olyan", g: "such", lemma: "olyan" }
       - { t: "dolgokat", g: "things (object)", lemma: "dolog" }
@@ -559,7 +559,7 @@ sentences:
       - { t: "itt", g: "here", lemma: "itt" }
       - { t: "maradok", g: "I stay", lemma: "marad", parts: ["marad", "ok"] }
       - { t: "fél", g: "half", lemma: "fél" }
-      - { t: "évig", g: "for a year", lemma: "év", parts: ["év", "ig"] }
+      - { t: "évig", g: "for … year (with the word before: half a year)", lemma: "év", parts: ["év", "ig"] }
   - id: s40
     hu: "– Így Anna nyugodtan pihenhet, mert senkinek sem tartozik semmivel."
     en: "\"This way Anna can rest in peace, because she doesn't owe anybody anything.\""

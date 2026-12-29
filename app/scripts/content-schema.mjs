@@ -740,6 +740,7 @@ const storySentence = z
     hu: hungarian.refine((s) => s.length <= 250, 'a sentence is at most 250 characters'),
     en: z.string().trim().min(1),
     speaker: z.enum(['a', 'b']).nullable().default(null),
+    paragraph: z.boolean().optional().transform((start) => start || undefined), // omit false from the content hash
     image: illustrationSchema.optional(), // the reader shows it above the sentence
     tokens: z.array(storyTokenSchema).min(1)
   })

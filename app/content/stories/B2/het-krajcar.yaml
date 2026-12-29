@@ -4,7 +4,7 @@ titleEn: "Seven pennies"
 level: B2
 series: classics
 position: 13
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["krajcár", "koldus"]
@@ -678,7 +678,7 @@ sentences:
       - { t: "Ezen", g: "at this", lemma: "ez", parts: ["Ez", "en"] }
       - { t: "nevetett", g: "she laughed", lemma: "nevet", parts: ["nevet", "ett"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "legnagyobbat", g: "hardest", lemma: "legnagyobb", parts: ["legnagyobb", "at"] }
+      - { t: "legnagyobbat", g: "hardest", lemma: "legnagyobb", parts: ["leg", "nagy", "obb", "at"] }
       - { t: "olyan", g: "so", lemma: "olyan" }
       - { t: "nagyot", g: "hard", lemma: "nagy", parts: ["nagy", "ot"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }

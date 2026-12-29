@@ -1,6 +1,6 @@
 id: symbols
 title: { en: "National symbols and holidays", hu: "Nemzeti jelképek és ünnepek" }
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -277,7 +277,7 @@ questions:
     sources: [guide-p18, wikipedia-kokarda]
     explanation: "The cockade ('kokárda') is a round ribbon in the national colours, a symbol of the revolution of 1848–49."
     payload:
-      prompt: "Mi a neve annak a piros-fehér-zöld szalagdísznek, amelyet március 15-én a kabátunkra tűzünk? ___"
-      translation: "What is the name of the red, white and green ribbon decoration that we pin on our coats on 15 March? ___"
+      prompt: "Mi a neve annak a kör alakú, piros-fehér-zöld szalagdísznek, amelyet március 15-én a kabátunkra tűzünk? ___"
+      translation: "What is the name of the round red, white and green ribbon decoration that we pin on our coats on 15 March? ___"
       answer: "kokárda"
-      accept: ["a kokárda", "nemzeti kokárda", "a nemzeti kokárda", "szalagrózsa", "a szalagrózsa", "szalagcsillag", "a szalagcsillag", "háromszínű rózsa", "a háromszínű rózsa"]
+      accept: ["a kokárda", "nemzeti kokárda", "a nemzeti kokárda", "szalagrózsa", "a szalagrózsa", "szalagcsillag", "a szalagcsillag", "háromszínű rózsa", "a háromszínű rózsa", "magyar kokárda", "a magyar kokárda"]
