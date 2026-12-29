@@ -7,7 +7,9 @@ ENV UV_PYTHON_DOWNLOADS=never HF_HUB_OFFLINE=1
 # Without a number torch starts a thread for every core of the host.
 ENV OMP_NUM_THREADS=4
 
-# The models at fixed versions, 1.3 GB each. First, so that nothing below downloads them again.
+# Made first: ADD would give folders it creates the mode of the files, which nobody but root can open.
+RUN mkdir -p models/letters models/phones
+# The models at fixed versions, 1.3 GB each. Before the rest, so that nothing below downloads them again.
 ARG LETTERS=https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-hungarian/resolve/2bd0786e71cad097c4e6ce9b3e45b40c74ad8f37
 ARG PHONES=https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft/resolve/2c733782da5604684829819a5eb744c193fe9398
 ADD --chmod=644 --checksum=sha256:9ab6510ff7c1c59ff751c63047eba527956df889284321f87a73cbf322012932 ${LETTERS}/pytorch_model.bin models/letters/
@@ -23,6 +25,7 @@ COPY app.py judge.py limits.json ./
 
 RUN useradd --system --uid 10001 pron
 USER pron
+RUN cat models/*/config.json models/*/vocab.json > /dev/null && test -r models/letters/pytorch_model.bin -a -r models/phones/pytorch_model.bin
 
 EXPOSE 8002
 HEALTHCHECK --interval=10s --timeout=5s --start-period=120s \
