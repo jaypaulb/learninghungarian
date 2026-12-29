@@ -185,6 +185,8 @@ notes:
     en: a polite word for an older woman
 ```
 
+In tap mode, set `paragraph: true` on a sentence to start a new paragraph there. Once you mark any sentence, mark every break you want, including changes of speaker. The first sentence and any sentence with a picture always start a paragraph. Mark just the first sentence to keep an unillustrated story in one paragraph. With no marks (or only `false`), the reader uses speaker changes, dialogue dashes and groups of up to five narrator sentences. Interlinear mode still shows one sentence at a time. Changing breaks needs a version bump but no new level check.
+
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator), optionally an `image` ([a picture above it](#in-story-yaml)) and `tokens`: one per word, in order, without punctuation. A token has:
 
 | Field | What it is |

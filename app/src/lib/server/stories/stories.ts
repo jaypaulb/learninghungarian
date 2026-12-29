@@ -85,7 +85,7 @@ async function nextInSeries(story: typeof stories.$inferSelect) {
 /** None if there is no such story, or it is retired. */
 export const sentencesOf = (storyId: string) =>
   getDb()
-    .select({ sid: storySentences.sid, hu: storySentences.hu, en: storySentences.en, speaker: storySentences.speaker, tokens: storySentences.tokens, audioUrl: storySentences.audioUrl, image: storySentences.image })
+    .select({ sid: storySentences.sid, hu: storySentences.hu, en: storySentences.en, speaker: storySentences.speaker, paragraph: storySentences.paragraph, tokens: storySentences.tokens, audioUrl: storySentences.audioUrl, image: storySentences.image })
     .from(storySentences)
     .innerJoin(stories, eq(stories.id, storySentences.storyId))
     .where(and(eq(storySentences.storyId, storyId), live))

@@ -568,7 +568,7 @@
       <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
       Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
       in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
-      account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      account for any of this. The mock exams at the end of the page are sat signed in, against the clock and in Hungarian only. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
       plan is for this exam, the Today page leads you to the next topic.
     </p>
   {/snippet}

@@ -3,7 +3,7 @@ exam: ecl
 level: B2
 title: "ECL B2 mock exam 2"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, put the missing parts back into the article (two parts are left over), then answer the questions about the opinion piece in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -129,7 +129,7 @@ sections:
             payload: { prompt: "10. részlet: ___", options: *pieces, correct: elmondják-e a gyerekeknek az igazat }
       - text: |-
           OLVASÁS, 2. RÉSZ
-          Olvassa el Révész Tamás véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Olvassa el Révész Tamás véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Mit akart venni Tamás a piacon? – epret
 
@@ -154,7 +154,7 @@ sections:
             payload:
               prompt: "Ki fizette ki az epret az eladónak? ___"
               answer: a mögötte álló férfi
-              accept: [mögötte álló férfi, egy férfi, egy mögötte álló férfi, egy másik vásárló, egy másik vevő, a mögötte álló, a mögötte álló ember, a mögöttem álló férfi, a mögötte lévő férfi, a mögötte álló vásárló, a mögötte álló vevő, a mögötte sorban álló, egy másik férfi, a mögötte várakozó férfi, a sorban mögötte álló, a következő vásárló, a következő vevő, a mögötte lévő vásárló, a másik vásárló, a másik vevő, Tamás mögött álló férfi]
+              accept: [mögötte álló férfi, egy férfi, egy mögötte álló férfi, egy másik vásárló, egy másik vevő, a mögötte álló, a mögötte álló ember, a mögöttem álló férfi, a mögötte lévő férfi, a mögötte álló vásárló, a mögötte álló vevő, a mögötte sorban álló, egy másik férfi, a mögötte várakozó férfi, a sorban mögötte álló, a következő vásárló, a következő vevő, a mögötte lévő vásárló, a másik vásárló, a másik vevő, Tamás mögött álló férfi, a férfi, a mögötte álló úr]
           - id: r2-2
             type: fill_blank
             points: 1.25
@@ -194,7 +194,7 @@ sections:
             payload:
               prompt: "Kiknek vesz ajándékot Tamás apja a félretett pénzéből? ___"
               answer: az unokáinak
-              accept: [unokáinak, az unokáknak, unokáknak, az unokái, unokái, az unokák, unokák, a saját unokáinak, saját unokáinak, az unokái számára, az unokák számára]
+              accept: [unokáinak, az unokáknak, unokáknak, az unokái, unokái, az unokák, unokák, a saját unokáinak, saját unokáinak, az unokái számára, az unokák számára, az unokái részére, az unokák részére]
           - id: r2-7
             type: fill_blank
             points: 1.25
@@ -218,7 +218,7 @@ sections:
             payload:
               prompt: "Kinek ad Tamás nevelési célból papírpénzt? ___"
               answer: a lányának
-              accept: [lányának, a tizenkét éves lányának, tizenkét éves lányának, "a 12 éves lányának", "12 éves lányának", a saját lányának, saját lányának, a kislányának, kislányának, a gyerekének, a gyermekének, a lánya, Tamás lányának]
+              accept: [lányának, a tizenkét éves lányának, tizenkét éves lányának, "a 12 éves lányának", "12 éves lányának", a saját lányának, saját lányának, a kislányának, kislányának, a gyerekének, a gyermekének, a lánya, Tamás lányának, a leányának, leányának]
           - id: r2-10
             type: fill_blank
             points: 1.25
@@ -411,7 +411,7 @@ sections:
               correctIndex: 0
       - text: |-
           BESZÉDÉRTÉS, 2. RÉSZ
-          Egy előadást fog hallani kétszer arról, hogyan beszéljünk mások előtt. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Egy előadást fog hallani kétszer arról, hogyan beszéljünk mások előtt. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hány éves volt az előadó, amikor először tartott előadást? – huszonhárom
         audioText: |-
@@ -486,11 +486,11 @@ sections:
           - id: l2-7
             type: fill_blank
             points: 1.25
-            explanation: "'Sokan a tükörre esküsznek, de én nem ajánlom, mert közben magunkat figyeljük, nem a mondanivalónkat' (many people swear by the mirror, but I do not recommend it, because we focus on ourselves instead of on what we want to say)."
+            explanation: "'Meg is kapta a támogatást, amelyre pályázott' (and the client did get the funding they had applied for)."
             payload:
-              prompt: "Mire figyelünk a mondanivalónk helyett, ha tükör előtt gyakorolunk? ___"
-              answer: magunkra
-              accept: [saját magunkra, önmagunkra, magunkat, önmagunkat, saját magunkat, csak magunkra, inkább magunkra, a tükörképünkre, tükörképünkre, a saját tükörképünkre, a külsőnkre, külsőnkre, a megjelenésünkre]
+              prompt: "Mit kapott végül az ügyfél? ___"
+              answer: támogatást
+              accept: [a támogatást, egy támogatást, támogatás, a támogatás, egy támogatás]
           - id: l2-8
             type: fill_blank
             points: 1.25
@@ -504,9 +504,9 @@ sections:
             points: 1.25
             explanation: "'Mondják azt, hogy utánanéznek a dolognak, és másnap írásban válaszolnak' (say that you will look into it and answer in writing the next day)."
             payload:
-              prompt: "Mikor válaszoljunk arra a kérdésre, amelyre nem tudjuk a választ? ___"
+              prompt: "Melyik napon válaszoljunk írásban arra a kérdésre, amelyre nem tudtuk a választ? ___"
               answer: másnap
-              accept: [a következő napon, következő napon, a következő nap, következő nap, az előadás utáni napon, csak másnap, egy nappal később, miután utánanéztünk, utánanézés után]
+              accept: [a következő napon, következő napon, a következő nap, következő nap, az előadás utáni napon, csak másnap, egy nappal később, az előadást követő napon, a rákövetkező napon]
           - id: l2-10
             type: fill_blank
             points: 1.25

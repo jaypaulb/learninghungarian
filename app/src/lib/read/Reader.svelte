@@ -31,7 +31,7 @@
     level: string;
     series: StorySeries;
     notes: StoryNote[];
-    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[]; audioUrl: string | null; image: StoryPicture | null; times?: Times }[];
+    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; paragraph: boolean; tokens: StoryToken[]; audioUrl: string | null; image: StoryPicture | null; times?: Times }[];
     next: { id: string; title: string; titleEn: string } | null;
   };
   let {
@@ -455,7 +455,7 @@
     {#each paragraphsOf(sentences) as paragraph (paragraph[0].sid)}
       {@render picture(paragraph[0].image)}
       <p>
-        {@render speaker(paragraph[0].speaker)}{#each paragraph as sentence (sentence.sid)}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
+        {#each paragraph as sentence, i (sentence.sid)}{#if sentence.speaker !== paragraph[i - 1]?.speaker}{@render speaker(sentence.speaker)}{/if}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
             id={sentence.sid}
             tabindex="-1"
             lang="hu"

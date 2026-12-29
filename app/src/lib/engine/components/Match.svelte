@@ -4,8 +4,9 @@
     left,
     right,
     value,
+    choice = 'Choose…',
     onchange
-  }: { left: string[]; right: string[]; value: (number | null)[] | undefined; onchange: (v: (number | null)[]) => void } = $props();
+  }: { left: string[]; right: string[]; value: (number | null)[] | undefined; choice?: string; onchange: (v: (number | null)[]) => void } = $props();
 
   function choose(l: number, e: Event) {
     const v = (e.target as HTMLSelectElement).value;
@@ -23,7 +24,7 @@
           value={String(value?.[l] ?? '')}
           onchange={(e) => choose(l, e)}
         >
-          <option value="">Choose…</option>
+          <option value="">{choice}</option>
           {#each right as option, r}<option value={String(r)}>{option}</option>{/each}
         </select>
       </label>

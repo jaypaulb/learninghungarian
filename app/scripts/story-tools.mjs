@@ -50,6 +50,7 @@ sentences:
     hu: ""
     en: ""
     # speaker: a    (or b; leave out for the narrator)
+    # paragraph: true    (starts a paragraph in tap mode. Mark every desired break or leave all unmarked for automatic breaks.)
 # 3 to 5 questions: in English at A1, in Hungarian from A2.
 # questions:
 #   - id: q1

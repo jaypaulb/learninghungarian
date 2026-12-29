@@ -3,7 +3,7 @@ exam: ecl
 level: B1
 title: "ECL B1 mock exam 3"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, choose the kind of programme that fits each short text (two kinds are left over), then answer the questions about the article in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -132,7 +132,7 @@ sections:
             payload: { prompt: "10. műsor: ___", options: *kinds, correct: Gyerekeknek }
       - text: |-
           OLVASÁS, 2. RÉSZ
-          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hány éves Ferenc? – hetvenegy
 
@@ -140,7 +140,7 @@ sections:
 
           Amikor Somogyi Ferenc először lépett be az egyetemi terembe, a diákok elhallgattak, és elővették a füzetüket. Azt hitték, ő a professzor. „Szépen köszöntem, és leültem az utolsó sorba” – nevet Ferenc, aki most, hetvenegy évesen kapta meg a diplomáját történelemből.
 
-          Ferenc szegény családban nőtt fel hét testvérével. Jó tanuló volt, de korán dolgoznia kellett, ezért a gimnáziumba csak este járt. Negyven évig vezetett buszt. Amikor az utasokra kellett várnia, mindig olvasott. „Volt, aki azt hitte, hogy alszom, pedig egy könyv volt a kezemben” – mondja.
+          Ferenc szegény családban nőtt fel hét testvérével. Jó tanuló volt, de korán dolgoznia kellett, ezért a gimnáziumba csak este járt. Negyven évig vezetett buszt. Sok utas már név szerint ismerte, és reggelente mindig váltott vele néhány kedves szót. Amikor az utasokra kellett várnia, mindig olvasott. „Volt, aki azt hitte, hogy alszom, pedig egy könyv volt a kezemben” – mondja.
 
           Már nyugdíjas volt, amikor az unokája, Lilla az érettségire készült. Ferenc segített neki történelmet tanulni, és közben ő maga is kedvet kapott hozzá. Végül együtt jelentkeztek az egyetemre, és mindkettőjüket felvették.
 
@@ -189,7 +189,7 @@ sections:
             payload:
               prompt: "Kivel együtt jelentkezett Ferenc az egyetemre? ___"
               answer: az unokájával
-              accept: [unokájával, Lillával, "az unokájával, Lillával", "unokájával, Lillával", az unokájával Lillával, "Lillával, az unokájával", "Lillával, unokájával", a lányunokájával, lányunokájával, az unokája, unokája, Lilla, "az unokája, Lilla", Lillával együtt, az unokájával együtt, a lányunokája, Lilla nevű unokájával, Lillával az unokájával, unokájával együtt, "a lányunokájával, Lillával", "Lillával, a lányunokájával"]
+              accept: [unokájával, Lillával, "az unokájával, Lillával", "unokájával, Lillával", az unokájával Lillával, "Lillával, az unokájával", "Lillával, unokájával", a lányunokájával, lányunokájával, az unokája, unokája, Lilla, "az unokája, Lilla", Lillával együtt, az unokájával együtt, a lányunokája, Lilla nevű unokájával, Lillával az unokájával, unokájával együtt, "a lányunokájával, Lillával", "Lillával, a lányunokájával", a Lilla nevű unokájával]
           - id: r2-6
             type: fill_blank
             points: 1.25
@@ -205,7 +205,7 @@ sections:
             payload:
               prompt: "Mit vitt Ferenc a társainak? ___"
               answer: süteményt
-              accept: [süteményeket, sütit, sütiket, a süteményt, egy süteményt, házi süteményt, a felesége süteményét, felesége süteményét, sütemény, süti, egy sütit, a sütit, a süteményeket, házi sütit, a felesége sütijét, a felesége süteményeit, házi süteményeket, a sütiket, sütemények, sütik]
+              accept: [süteményeket, sütit, sütiket, a süteményt, egy süteményt, házi süteményt, a felesége süteményét, felesége süteményét, sütemény, süti, egy sütit, a sütit, a süteményeket, házi sütit, a felesége sütijét, a felesége süteményeit, házi süteményeket, a sütiket, sütemények, sütik, a felesége sütötte süteményt, felesége által sütött süteményt]
           - id: r2-8
             type: fill_blank
             points: 1.25
@@ -373,10 +373,10 @@ sections:
           - id: l1-9
             type: mcq
             points: 1.25
-            explanation: "Gergő asks 'Eljöhet érte az apám?' (can my father come for it?), and he will go for it at about ten."
+            explanation: "Gergő asks 'Eljöhet érte az apám?' (can my father come for it?). If the bag is found, his father will collect it at about ten tomorrow."
             lang: { prompt: hu, options: hu }
             payload:
-              prompt: "Az irodába … megy el a táskáért."
+              prompt: "Ha megtalálják a táskát, az irodába … megy el érte."
               options: [Gergő, Gergő apja, Gergő felesége]
               correctIndex: 1
           - id: l1-10
@@ -390,7 +390,7 @@ sections:
               correctIndex: 1
       - text: |-
           BESZÉDÉRTÉS, 2. RÉSZ
-          Laci bácsi a méhekről beszél egy iskolában. A szöveget kétszer fogja hallani. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Laci bácsi a méhekről beszél egy iskolában. A szöveget kétszer fogja hallani. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hány éve foglalkozik Laci bácsi méhekkel? – húsz
         audioText: |-
