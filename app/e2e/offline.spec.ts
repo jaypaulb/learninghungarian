@@ -3,12 +3,13 @@ import { createServer, request as forward, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { BrowserContext, Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { startApp } from './helpers/app';
 import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 import { audioUrlFor } from '../scripts/audio-lib.mjs';
 
-// The only spec with a service worker (playwright.config.ts). Every other one sees what the site sends.
+// Exercise the real service worker, disabled by default in playwright.config.ts.
 test.use({ serviceWorkers: 'allow' });
 
 const LESSON = '/learn/a1-smoke-test';
@@ -515,6 +516,7 @@ test('the site can be installed', async ({ page, request }) => {
 test.describe('a site that changes', () => {
   // Stands before the app, for visitors: it can answer later than the app, or something else.
   let proxy: Server;
+  let app: URL;
   let url: string;
   let slow: boolean;
   let down: boolean;
@@ -522,7 +524,7 @@ test.describe('a site that changes', () => {
   test.beforeEach(async ({ baseURL }) => {
     slow = down = false;
     change = (_, body) => body;
-    const app = new URL(baseURL!);
+    app = new URL(baseURL!);
     proxy = createServer((req, res) => {
       if (down) return void res.destroy();
       if (slow) return; // never answers
@@ -587,6 +589,48 @@ test.describe('a site that changes', () => {
     await opened;
     await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
     expect(await page.content()).not.toContain(address);
+  });
+
+  test('a saved review and its queued grade stay with the original account', async ({ page, context }) => {
+    const site = await startApp({ PUBLIC_FEATURES: 'offline,offline-reviews', ORIGIN: url });
+    app = new URL(site.url);
+    try {
+      await signUp(page);
+      const other = await context.cookies();
+      await context.clearCookies();
+      const address = await signUp(page);
+      const owner = await context.cookies();
+      await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
+      await save(page, url + '/review');
+      down = true;
+      await page.goto(url + '/review');
+      await page.getByRole('button', { name: 'flip review card' }).click();
+      await page.getByRole('button', { name: 'Knew it' }).click();
+      await expect.poll(async () => (await held(page)).events).toBe(1);
+
+      // Session replaced in another tab without an explicit sign-out or a storage wipe.
+      await page.goto('about:blank', { waitUntil: 'load' });
+      await context.addCookies(other);
+      await page.goto(url + '/review', { waitUntil: 'load' });
+      await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+      expect(await page.content()).not.toContain(address);
+      let sent = 0;
+      page.on('request', (req) => { if (req.url() === url + '/api/review') sent++; });
+      down = false;
+      await page.goto(url + '/offline');
+      await expect(page.getByText('Nothing is saved yet')).toBeVisible();
+      await expect(page.getByTestId('unsent')).toHaveCount(0);
+      expect((await exported(page)).reviewLog).toEqual([]);
+      expect((await held(page)).events).toBe(1);
+      expect(sent).toBe(0);
+
+      await context.addCookies(owner);
+      await page.goto(url + '/review');
+      await expect.poll(async () => (await held(page)).events).toBe(0);
+      expect((await exported(page)).reviewLog).toHaveLength(2);
+    } finally {
+      site.app.kill();
+    }
   });
 
   test('a saved lesson is saved again when its content has a new version', async ({ page, context }) => {
