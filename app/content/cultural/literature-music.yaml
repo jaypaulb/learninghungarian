@@ -1,6 +1,6 @@
 id: literature-music
 title: { en: "Literature and music", hu: "Irodalom és zene" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -46,3 +46,229 @@ words:
   - { hu: "kiad", en: "to publish" }
   - { hu: "szobor", en: "statue" }
   - { hu: "barátság", en: "friendship" }
+sources:
+  guide-p32: { title: "Official study guide (Budapest Government Office, September 2026), page 32", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=32" }
+  guide-p30: { title: "Official study guide (Budapest Government Office, September 2026), page 30", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=30" }
+  guide-p34: { title: "Official study guide (Budapest Government Office, September 2026), page 34", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=34" }
+  eu-anthem: { title: "European Union: the European anthem", url: "https://european-union.europa.eu/principles-countries-history/symbols/european-anthem_hu" }
+  guide-p33: { title: "Official study guide (Budapest Government Office, September 2026), page 33", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=33" }
+  guide-p31: { title: "Official study guide (Budapest Government Office, September 2026), page 31", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=31" }
+questions:
+  - id: literature-music-01
+    type: mcq
+    points: 2
+    sources: [guide-p32]
+    explanation: "Sándor Petőfi wrote it in March 1848."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta a Nemzeti dal című verset?"
+      translation: "Who wrote the poem 'Nemzeti dal' (National Song)? (Sándor Petőfi / Attila József / Endre Ady / János Arany)"
+      options: ["Petőfi Sándor", "József Attila", "Ady Endre", "Arany János"]
+      correctIndex: 0
+  - id: literature-music-02
+    type: mcq
+    points: 2
+    sources: [guide-p32]
+    explanation: "It is a novel by Mór Jókai, one of the best-known writers of Hungarian Romanticism."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta A kőszívű ember fiai című regényt?"
+      translation: "Who wrote the novel 'A kőszívű ember fiai' (The Heartless Man's Sons)? (Dezső Kosztolányi / Imre Madách / Mór Jókai / Zsigmond Móricz)"
+      options: ["Kosztolányi Dezső", "Madách Imre", "Jókai Mór", "Móricz Zsigmond"]
+      correctIndex: 2
+  - id: literature-music-03
+    type: dropdown
+    points: 2
+    sources: [guide-p30, guide-p32]
+    explanation: "Ferenc Erkel wrote the opera. The play of the same title is by József Katona."
+    payload:
+      prompt: "A Bánk bán című opera zeneszerzője ___."
+      translation: "The composer of the opera 'Bánk bán' is ___. (Zoltán Kodály / Ferenc Liszt / Ferenc Erkel)"
+      options: ["Kodály Zoltán", "Liszt Ferenc", "Erkel Ferenc"]
+      correct: "Erkel Ferenc"
+  - id: literature-music-04
+    type: mcq
+    points: 2
+    sources: [guide-p30]
+    explanation: "Bartók and Kodály are the two best-known researchers of Hungarian folk music."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik két zeneszerző kutatta a magyar népzenét?"
+      translation: "Which two composers researched Hungarian folk music? (Béla Bartók and Zoltán Kodály / Ferenc Liszt and Ferenc Erkel / Béni Egressy and Tchaikovsky / Mozart and Beethoven)"
+      options: ["Bartók Béla és Kodály Zoltán", "Liszt Ferenc és Erkel Ferenc", "Egressy Béni és Csajkovszkij", "Mozart és Beethoven"]
+      correctIndex: 0
+  - id: literature-music-05
+    type: mcq
+    points: 2
+    sources: [guide-p34]
+    explanation: "'Rómeó és Júlia' is by the English writer William Shakespeare."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta a Rómeó és Júlia című drámát?"
+      translation: "Who wrote the play 'Romeo and Juliet'? (Friedrich von Schiller / Voltaire / William Shakespeare / Johann Wolfgang von Goethe)"
+      options: ["Friedrich von Schiller", "Voltaire", "William Shakespeare", "Johann Wolfgang von Goethe"]
+      correctIndex: 2
+  - id: literature-music-06
+    type: match
+    points: 3
+    sources: [guide-p30, guide-p34]
+    explanation: "Kodály: 'Háry János'. Bartók: 'A kékszakállú herceg vára' (Bluebeard's Castle). Liszt: 'Magyar rapszódiák' (Hungarian Rhapsodies). 'A varázsfuvola' (The Magic Flute) is by Mozart."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik zeneszerző melyik művet írta? Párosítsa össze!"
+      translation: "Which composer wrote which work? Match them. Zoltán Kodály / Béla Bartók / Ferenc Liszt. Choices: Hungarian Rhapsodies / The Magic Flute / Háry János / Bluebeard's Castle."
+      left: ["Kodály Zoltán", "Bartók Béla", "Liszt Ferenc"]
+      right: ["Magyar rapszódiák", "A varázsfuvola", "Háry János", "A kékszakállú herceg vára"]
+      pairs: [[0, 2], [1, 3], [2, 0]]
+  - id: literature-music-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p32]
+    explanation: "János Arany was one of the great poets of the 19th century."
+    payload:
+      prompt: "Ki írta A walesi bárdok című verset? ___"
+      translation: "Who wrote the poem 'A walesi bárdok' (The Bards of Wales)? ___"
+      answer: "Arany János"
+      accept: ["Arany", "János Arany"]
+  - id: literature-music-08
+    type: match
+    points: 3
+    sources: [guide-p32]
+    explanation: "Madách: 'Az ember tragédiája' (The Tragedy of Man). Vörösmarty: 'Szózat'. Kölcsey: 'Himnusz'."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki írta ezeket a műveket? Párosítsa össze!"
+      translation: "Who wrote these works? Match them. The Tragedy of Man / Szózat (Appeal) / the words of the Hungarian anthem. Choices: Mihály Vörösmarty / Ferenc Kölcsey / Miklós Zrínyi / Imre Madách."
+      left: ["Az ember tragédiája", "Szózat", "a magyar Himnusz szövege"]
+      right: ["Vörösmarty Mihály", "Kölcsey Ferenc", "Zrínyi Miklós", "Madách Imre"]
+      pairs: [[0, 3], [1, 0], [2, 1]]
+  - id: literature-music-09
+    type: fill_blank
+    points: 3
+    sources: [eu-anthem, guide-p34]
+    explanation: "The melody is from the last movement of Beethoven's Ninth Symphony, which sets Schiller's Ode to Joy to music. The anthem itself has no words."
+    payload:
+      prompt: "Az Európai Unió himnuszának dallamát ___ írta."
+      translation: "The melody of the anthem of the European Union was written by ___."
+      answer: "Beethoven"
+      accept: ["Ludwig van Beethoven", "van Beethoven", "L. van Beethoven", "L. v. Beethoven", "Ludwig Beethoven"]
+  - id: literature-music-10
+    type: match
+    points: 3
+    sources: [guide-p33, guide-p34]
+    explanation: "Voltaire: 'Candide'. Goethe: 'Faust'. Shakespeare: 'Rómeó és Júlia'. 'Édes Anna' is a Hungarian novel by Dezső Kosztolányi."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik európai író melyik művet írta? Párosítsa össze!"
+      translation: "Which European writer wrote which work? Match them. Voltaire / Johann Wolfgang von Goethe / William Shakespeare. Choices: Romeo and Juliet / Faust / Anna Édes / Candide."
+      left: ["Voltaire", "Johann Wolfgang von Goethe", "William Shakespeare"]
+      right: ["Rómeó és Júlia", "Faust", "Édes Anna", "Candide"]
+      pairs: [[0, 3], [1, 1], [2, 0]]
+  - id: literature-music-11
+    type: mcq
+    points: 2
+    sources: [guide-p33]
+    explanation: "It is a 20th-century novel by Dezső Kosztolányi."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta az Édes Anna című regényt?"
+      translation: "Who wrote the novel 'Édes Anna' (Anna Édes)? (Dezső Kosztolányi / Frigyes Karinthy / Sándor Márai / Mór Jókai)"
+      options: ["Kosztolányi Dezső", "Karinthy Frigyes", "Márai Sándor", "Jókai Mór"]
+      correctIndex: 0
+  - id: literature-music-12
+    type: mcq
+    points: 2
+    sources: [guide-p32]
+    explanation: "The 'Szózat' is by Vörösmarty, the 'Himnusz' by Kölcsey, and 'Az ember tragédiája' by Madách."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik művet írta Petőfi Sándor?"
+      translation: "Which work was written by Sándor Petőfi? (The Tragedy of Man / National Song / Himnusz (the anthem) / Szózat (Appeal))"
+      options: ["Az ember tragédiája", "Nemzeti dal", "Himnusz", "Szózat"]
+      correctIndex: 1
+  - id: literature-music-13
+    type: dropdown
+    points: 2
+    sources: [guide-p31]
+    explanation: "Ferenc Kazinczy led the language reform ('nyelvújítás')."
+    payload:
+      prompt: "A magyar nyelvújítók élén ___ állt."
+      translation: "At the head of the Hungarian language reformers was ___. (Miklós Radnóti / Miklós Zrínyi / Ferenc Kazinczy)"
+      options: ["Radnóti Miklós", "Zrínyi Miklós", "Kazinczy Ferenc"]
+      correct: "Kazinczy Ferenc"
+  - id: literature-music-14
+    type: mcq
+    points: 2
+    sources: [guide-p30]
+    explanation: "The 'Magyar rapszódiák' are by Ferenc (Franz) Liszt."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik zeneszerző írta a Magyar rapszódiákat?"
+      translation: "Which composer wrote the 'Hungarian Rhapsodies'? (Ferenc Erkel / Wolfgang Amadeus Mozart / Ferenc Liszt / Zoltán Kodály)"
+      options: ["Erkel Ferenc", "Wolfgang Amadeus Mozart", "Liszt Ferenc", "Kodály Zoltán"]
+      correctIndex: 2
+  - id: literature-music-15
+    type: mcq
+    points: 2
+    sources: [guide-p31]
+    explanation: "Bálint Balassi and Janus Pannonius are the two great names of Hungarian Renaissance literature."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik korszak költője volt Balassi Bálint?"
+      translation: "Of which period was Bálint Balassi a poet? (the 20th century / Romanticism / the Enlightenment / the Renaissance)"
+      options: ["a 20. századé", "a romantikáé", "a felvilágosodásé", "a reneszánszé"]
+      correctIndex: 3
+  - id: literature-music-16
+    type: match
+    points: 3
+    sources: [guide-p32, guide-p33]
+    explanation: "All three are 20th-century poets. 'A walesi bárdok' is by János Arany, from the 19th century."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik költő melyik verset írta? Párosítsa össze!"
+      translation: "Which poet wrote which poem? Match them. Attila József / Miklós Radnóti / Endre Ady. Choices: I Cannot Know / A Beautiful Message of Dismissal / With a Pure Heart / The Bards of Wales."
+      left: ["József Attila", "Radnóti Miklós", "Ady Endre"]
+      right: ["Nem tudhatom…", "Elbocsátó, szép üzenet", "Tiszta szívvel", "A walesi bárdok"]
+      pairs: [[0, 2], [1, 0], [2, 1]]
+  - id: literature-music-17
+    type: fill_blank
+    points: 3
+    sources: [guide-p34]
+    explanation: "Wolfgang Amadeus Mozart composed the music of 'A varázsfuvola'."
+    payload:
+      prompt: "A varázsfuvola című opera zenéjét ___ szerezte."
+      translation: "The music of the opera 'The Magic Flute' was composed by ___."
+      answer: "Mozart"
+      accept: ["Wolfgang Amadeus Mozart", "W. A. Mozart", "W.A. Mozart", "WA Mozart", "Wolfgang Mozart"]
+  - id: literature-music-18
+    type: match
+    points: 3
+    sources: [guide-p30, guide-p34]
+    explanation: "Beethoven: the Ninth Symphony. Mozart: 'A varázsfuvola' (The Magic Flute). Tchaikovsky: 'A hattyúk tava' (Swan Lake). 'Háry János' is by Kodály."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik zeneszerző melyik művet írta? Párosítsa össze!"
+      translation: "Which composer wrote which work? Match them. Ludwig van Beethoven / Wolfgang Amadeus Mozart / Pyotr Ilyich Tchaikovsky. Choices: Háry János / the Ninth Symphony with the Ode to Joy / Swan Lake / The Magic Flute."
+      left: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Pjotr Iljics Csajkovszkij"]
+      right: ["Háry János", "IX. szimfónia az Örömódával", "A hattyúk tava", "A varázsfuvola"]
+      pairs: [[0, 1], [1, 3], [2, 2]]
+  - id: literature-music-19
+    type: fill_blank
+    points: 3
+    sources: [guide-p32]
+    explanation: "'Az ember tragédiája' is the best-known work of Imre Madách."
+    payload:
+      prompt: "Az ember tragédiája című drámát ___ írta."
+      translation: "The play 'The Tragedy of Man' was written by ___."
+      answer: "Madách Imre"
+      accept: ["Madách", "Imre Madách"]
+  - id: literature-music-20
+    type: fill_blank
+    points: 3
+    sources: [guide-p30]
+    explanation: "Zoltán Kodály was a composer and, with Bartók, a researcher of folk music."
+    payload:
+      prompt: "Bartók Béla mellett ___ volt a magyar népzene másik nagy kutatója. Ő szerezte a Háry János zenéjét."
+      translation: "Beside Béla Bartók, ___ was the other great researcher of Hungarian folk music. He composed the music of 'Háry János'."
+      answer: "Kodály Zoltán"
+      accept: ["Kodály", "Zoltán Kodály"]

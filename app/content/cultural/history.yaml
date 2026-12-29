@@ -1,6 +1,6 @@
 id: history
 title: { en: "Hungarian history", hu: "Magyarország történelme" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -51,3 +51,237 @@ words:
   - { hu: "egypártrendszer", en: "one-party system" }
   - { hu: "rendszerváltás", en: "the change of regime (1989–90)" }
   - { hu: "köztársaság", en: "republic" }
+sources:
+  guide-p12: { title: "Official study guide (Budapest Government Office, September 2026), page 12", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12" }
+  guide-p15: { title: "Official study guide (Budapest Government Office, September 2026), page 15", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=15" }
+  guide-p13: { title: "Official study guide (Budapest Government Office, September 2026), page 13", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=13" }
+  guide-p14: { title: "Official study guide (Budapest Government Office, September 2026), page 14", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=14" }
+  guide-p19: { title: "Official study guide (Budapest Government Office, September 2026), page 19", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=19" }
+  guide-p20: { title: "Official study guide (Budapest Government Office, September 2026), page 20", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=20" }
+  guide-p21: { title: "Official study guide (Budapest Government Office, September 2026), page 21", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=21" }
+  guide-p17: { title: "Official study guide (Budapest Government Office, September 2026), page 17", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=17" }
+  guide-p26: { title: "Official study guide (Budapest Government Office, September 2026), page 26", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=26" }
+  guide-p28: { title: "Official study guide (Budapest Government Office, September 2026), page 28", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=28" }
+  guide-p23: { title: "Official study guide (Budapest Government Office, September 2026), page 23", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=23" }
+  guide-p27: { title: "Official study guide (Budapest Government Office, September 2026), page 27", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=27" }
+  guide-p18: { title: "Official study guide (Budapest Government Office, September 2026), page 18", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=18" }
+  nori-muhi: { title: "National Heritage Institute: the Muhi memorial", url: "https://intezet.nori.gov.hu/public/tortenelmi-emlekhelyek/Muhi/muhi-csata-emlekmuve" }
+questions:
+  - id: history-01
+    type: mcq
+    points: 2
+    sources: [guide-p12]
+    explanation: "Seven tribes arrived in 895–896, led by Árpád. This is the 'honfoglalás'."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki vezette a magyar törzseket a Kárpát-medencébe a 9. század végén?"
+      translation: "Who led the Hungarian tribes into the Carpathian Basin at the end of the 9th century? (János Hunyadi / Árpád / Saint Stephen / Prince Géza)"
+      options: ["Hunyadi János", "Árpád", "Szent István", "Géza fejedelem"]
+      correctIndex: 1
+  - id: history-02
+    type: mcq
+    points: 2
+    sources: [guide-p12]
+    explanation: "The official study guide gives 1 January 1001 as the day of Stephen's coronation. Árpád was a leader of the tribes, not a king."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt az első magyar király?"
+      translation: "Who was the first Hungarian king? (Saint Ladislaus / Béla IV / Árpád / Saint Stephen)"
+      options: ["Szent László", "IV. Béla", "Árpád", "Szent István"]
+      correctIndex: 3
+  - id: history-03
+    type: dropdown
+    points: 2
+    sources: [guide-p15]
+    explanation: "At Mohács, on 29 August 1526, the Hungarian army was badly defeated by the Ottoman Turks."
+    payload:
+      prompt: "1526-ban, a mohácsi csatában ___ győzött."
+      translation: "In 1526, at the battle of Mohács, ___ won. (the army of the Habsburgs / the Turkish army / the Hungarian army)"
+      options: ["a Habsburgok serege", "a török sereg", "a magyar sereg"]
+      correct: "a török sereg"
+  - id: history-04
+    type: mcq
+    points: 2
+    sources: [guide-p15]
+    explanation: "The Turks took Buda in 1541, and the country was divided into three parts for almost 150 years."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik város került török uralom alá 1541-ben?"
+      translation: "Which city came under Turkish rule in 1541? (Buda / Kassa, today Košice / Pozsony, today Bratislava / Debrecen)"
+      options: ["Buda", "Kassa", "Pozsony", "Debrecen"]
+      correctIndex: 0
+  - id: history-05
+    type: mcq
+    points: 2
+    sources: [guide-p15]
+    explanation: "Ferenc Rákóczi II led the uprising against Habsburg rule from 1703 to 1711."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kinek a nevét viseli az 1703-ban kezdődött szabadságharc?"
+      translation: "Whose name does the war of independence that began in 1703 bear? (István Széchenyi / Artúr Görgei / Ferenc Rákóczi II / Matthias Hunyadi (King Matthias))"
+      options: ["Széchenyi István", "Görgei Artúr", "II. Rákóczi Ferenc", "Hunyadi Mátyás"]
+      correctIndex: 2
+  - id: history-06
+    type: match
+    points: 3
+    sources: [guide-p13, guide-p14]
+    explanation: "Andrew II issued the Golden Bull in 1222. Béla IV is called the second founder of the country. Matthias ruled from 1458 to 1490."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik királyra igaz? Párosítsa össze!"
+      translation: "Which king is it true of? Match them. Andrew II / Béla IV / Matthias Hunyadi (King Matthias). Choices: He rebuilt the country after the Mongol invasion / He issued the Golden Bull / He ruled in the second half of the 15th century / He was the first Hungarian king."
+      left: ["II. András", "IV. Béla", "Hunyadi Mátyás"]
+      right: ["Újjáépítette az országot a tatárjárás után.", "Kiadta az Aranybullát.", "A 15. század második felében uralkodott.", "Ő volt az első magyar király."]
+      pairs: [[0, 1], [1, 0], [2, 2]]
+  - id: history-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p19, guide-p20]
+    explanation: "Lajos Batthyány led the government of 1848. He was executed in Pest on 6 October 1849."
+    payload:
+      prompt: "Az első felelős magyar kormány miniszterelnöke ___ volt 1848-ban."
+      translation: "The prime minister of the first Hungarian government answerable to parliament, in 1848, was ___."
+      answer: "Batthyány Lajos"
+      accept: ["Batthyány", "Lajos Batthyány", "gróf Batthyány Lajos", "gr. Batthyány Lajos"]
+  - id: history-08
+    type: match
+    points: 3
+    sources: [guide-p14, guide-p15]
+    explanation: "János Hunyadi won at Nándorfehérvár in 1456, the battle of Mohács was lost in 1526, and Buda was taken back from the Turks in 1686."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik évben mi történt? Párosítsa össze!"
+      translation: "What happened in which year? Match them. 1456 / 1526 / 1686. Choices: the Compromise with Austria / the victory at Nándorfehérvár (Belgrade) / the battle of Mohács / the retaking of Buda."
+      left: ["1456", "1526", "1686"]
+      right: ["a kiegyezés", "győzelem Nándorfehérvárnál", "a mohácsi csata", "Buda visszafoglalása"]
+      pairs: [[0, 1], [1, 2], [2, 3]]
+  - id: history-09
+    type: fill_blank
+    points: 3
+    sources: [guide-p21]
+    explanation: "The 'kiegyezés' is the Compromise of 1867. It created Austria-Hungary, and Ferenc Deák had a key part in it."
+    payload:
+      prompt: "Hogyan nevezzük Ausztria és Magyarország 1867-es megállapodását? ___"
+      translation: "What do we call the agreement of 1867 between Austria and Hungary? ___"
+      answer: "kiegyezés"
+      accept: ["a kiegyezés", "kiegyezésnek", "az 1867-es kiegyezés", "1867-es kiegyezés", "1867-es kiegyezésnek", "osztrák–magyar kiegyezés", "osztrák-magyar kiegyezés", "osztrák–magyar kiegyezésnek", "osztrák-magyar kiegyezésnek", "az osztrák–magyar kiegyezés", "az osztrák-magyar kiegyezés"]
+  - id: history-10
+    type: match
+    points: 3
+    sources: [guide-p17, guide-p26, guide-p28]
+    explanation: "Széchenyi is linked with the Chain Bridge, Imre Nagy led the government in 1956, and József Antall became prime minister after the elections of 1990."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kihez melyik esemény kapcsolódik? Párosítsa össze!"
+      translation: "Which event is connected with whom? Match them. István Széchenyi / Imre Nagy / József Antall. Choices: the peace treaty of Trianon / the building of the Chain Bridge / leading the government formed in 1990 / leading the revolutionary government of 1956."
+      left: ["Széchenyi István", "Nagy Imre", "Antall József"]
+      right: ["a trianoni békeszerződés", "a Lánchíd megépítése", "az 1990-ben alakult kormány vezetése", "az 1956-os forradalmi kormány vezetése"]
+      pairs: [[0, 1], [1, 3], [2, 2]]
+  - id: history-11
+    type: mcq
+    points: 2
+    sources: [guide-p23]
+    explanation: "The treaty that closed the First World War for Hungary was signed on 4 June 1920."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor írták alá a trianoni békeszerződést?"
+      translation: "When was the peace treaty of Trianon signed? (in 1914 / in 1920 / in 1938 / in 1947)"
+      options: ["1914-ben", "1920-ban", "1938-ban", "1947-ben"]
+      correctIndex: 1
+  - id: history-12
+    type: mcq
+    points: 2
+    sources: [guide-p23]
+    explanation: "Hungary lost about two thirds of its territory, and 3.3 million Hungarians found themselves outside the new borders."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a trianoni békeszerződés következménye?"
+      translation: "What was the result of the peace treaty of Trianon? (Austria-Hungary was created / Hungary got a new king / The territory of Hungary grew / Only about one third of the former territory of Hungary was left)"
+      options: ["Megalakult az Osztrák–Magyar Monarchia.", "Magyarország új királyt kapott.", "Magyarország területe nagyobb lett.", "Magyarország korábbi területének csak körülbelül egyharmada maradt meg."]
+      correctIndex: 3
+  - id: history-13
+    type: dropdown
+    points: 2
+    sources: [guide-p27]
+    explanation: "Soviet troops attacked on 4 November 1956. One-party communist rule returned under János Kádár."
+    payload:
+      prompt: "Az 1956-os forradalmat ___ verte le."
+      translation: "The revolution of 1956 was put down by ___. (the Soviet army / the Turkish army / the German army)"
+      options: ["a szovjet hadsereg", "a török hadsereg", "a német hadsereg"]
+      correct: "a szovjet hadsereg"
+  - id: history-14
+    type: mcq
+    points: 2
+    sources: [guide-p28]
+    explanation: "József Antall became prime minister. Árpád Göncz became president of the republic."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki lett Magyarország miniszterelnöke az 1990-es szabad választások után?"
+      translation: "Who became prime minister of Hungary after the free elections of 1990? (Pál Teleki / János Kádár / József Antall / Árpád Göncz)"
+      options: ["Teleki Pál", "Kádár János", "Antall József", "Göncz Árpád"]
+      correctIndex: 2
+  - id: history-15
+    type: mcq
+    points: 2
+    sources: [guide-p28]
+    explanation: "The last Soviet troops left in 1991, after the change of regime."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik évben ért véget a szovjet katonai jelenlét Magyarországon?"
+      translation: "In which year did the Soviet military presence in Hungary end? (1945 / 1956 / 1991 / 2004)"
+      options: ["1945", "1956", "1991", "2004"]
+      correctIndex: 2
+  - id: history-16
+    type: fill_blank
+    points: 3
+    sources: [guide-p14]
+    explanation: "János Hunyadi defeated the Turks at Nándorfehérvár. The bells at noon remind people of this victory."
+    payload:
+      prompt: "Ki vezette a magyar sereget 1456-ban, a nándorfehérvári győzelem idején? ___"
+      translation: "Who led the Hungarian army in 1456, at the time of the victory of Nándorfehérvár (Belgrade)? ___"
+      answer: "Hunyadi János"
+      accept: ["Hunyadi", "János Hunyadi"]
+  - id: history-17
+    type: match
+    points: 3
+    sources: [guide-p19, guide-p21, guide-p28]
+    explanation: "The first government answerable to parliament was formed in April 1848, the Compromise was made in 1867, and free elections were held in spring 1990."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik évhez melyik esemény tartozik? Párosítsa össze!"
+      translation: "Which event belongs to which year? Match them. 1848 / 1867 / 1990. Choices: the Compromise with Austria / the siege of Budapest / free elections at the time of the change of regime / the first Hungarian government answerable to parliament."
+      left: ["1848", "1867", "1990"]
+      right: ["a kiegyezés Ausztriával", "Budapest ostroma", "szabad választások a rendszerváltás idején", "az első felelős magyar kormány"]
+      pairs: [[0, 3], [1, 0], [2, 2]]
+  - id: history-18
+    type: fill_blank
+    points: 3
+    sources: [guide-p18]
+    explanation: "The list is called the Twelve Points ('tizenkét pont'). It was printed in Landerer's printing house on 15 March 1848."
+    payload:
+      prompt: "Hány pontból állt a márciusi ifjak követeléseinek listája 1848-ban? ___"
+      translation: "How many points were there in the list of demands of the youth of March in 1848? ___"
+      answer: "12"
+      accept: ["tizenkettő", "tizenkét", "tizenkettőből", "12-ből", "tizenkét pontból", "12 pontból", "tizenkét pont", "12 pont"]
+  - id: history-19
+    type: match
+    points: 3
+    sources: [guide-p23, guide-p26, guide-p27]
+    explanation: "Horthy was regent between the wars. Rákosi led the communist system before the revolution of 1956, Kádár after it."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik leírás kihez tartozik? Párosítsa össze!"
+      translation: "Which description belongs to whom? Match them. Miklós Horthy / Mátyás Rákosi / János Kádár. Choices: leader of the communist dictatorship in the early 1950s / regent between the two world wars / heir to the throne of Austria-Hungary / leader of the country after the revolution of 1956 was put down."
+      left: ["Horthy Miklós", "Rákosi Mátyás", "Kádár János"]
+      right: ["a kommunista diktatúra vezetője az 1950-es évek elején", "kormányzó a két világháború között", "az Osztrák–Magyar Monarchia trónörököse", "az ország vezetője az 1956-os forradalom leverése után"]
+      pairs: [[0, 1], [1, 0], [2, 3]]
+  - id: history-20
+    type: fill_blank
+    points: 3
+    sources: [guide-p13, nori-muhi]
+    explanation: "The Mongols defeated the army of King Béla IV at Muhi. After the Mongol invasion of 1241–42, in Hungarian 'tatárjárás', the king rebuilt the country."
+    payload:
+      prompt: "Melyik nép serege győzött 1241-ben a muhi csatában? ___"
+      translation: "Which people's army won the battle of Muhi in 1241? ___"
+      answer: "a tatároké"
+      accept: ["a tatárok", "tatárok", "a mongoloké", "a mongolok", "mongolok", "tatár", "a tatár", "mongol", "a mongol", "tatároké", "mongoloké", "a tatár sereg", "tatár sereg", "a mongol sereg", "mongol sereg", "a tatárok serege", "tatárok serege", "a mongolok serege", "mongolok serege"]

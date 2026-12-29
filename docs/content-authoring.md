@@ -81,6 +81,9 @@ Never present our cultural exam's question types or points per question as the o
 `content/cultural/<topic>.yaml`, one file for each of the exam's six topics, named after its `id` (`symbols`, `history`, `literature-music`, `institutions`, `rights-duties`, `everyday-life`). The schema is `culturalSchema`. The app reads the files when it is built and shows a topic on `/exams/cultural-knowledge/<topic>`, with the stories whose `examTopic` it is.
 
 - `words`: 30 to 50 pairs of `hu` and `en`, from the topic's readers and `docs/exams/cultural-knowledge-exam.md`. The importer makes each one a review card (`vocab:cultural:<hu>`) with this `en` on its back, so a word may be several words long and need not be in the dictionary. No word may be in two topics.
+- `sources`: by a short key, the `title` and `url` of each page or document the questions were checked in. For the official study guide add the page, `#page=12`.
+- `questions`: 20, with the ids `<topic>-01` to `<topic>-20`; learners' answers are kept by id, so a replacement asks about the same fact where it can. An item has the shape of a mock exam's (above) and also `sources`, the keys of its own sources, and `payload.translation`, the English of the question and its choices, shown at a tap. Questions 01 to 10 are only in the quiz; 11 to 20 are also in the mocks. In both halves the first five give 2 points and the other five 3.
+- Write our own questions from the facts. Never copy or closely rephrase the official samples or the study guide. Ask nothing that changes with an election, and open every source again before a fact changes. A question whose fact no source confirms is replaced.
 
 ## Writing tasks
 

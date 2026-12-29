@@ -11,7 +11,7 @@
 
 <Meta
   title="{topic.title.en}: cultural knowledge exam · Magyarul"
-  description="{topic.title.en}, one of the six topics of the Hungarian cultural knowledge exam: easy readers and {data.words.length} words with their meaning."
+  description="{topic.title.en}, one of the six topics of the Hungarian cultural knowledge exam: easy readers, {data.words.length} words with their meaning and a practice quiz."
   path="/exams/cultural-knowledge/{topic.id}"
 />
 
@@ -32,6 +32,11 @@
     {#key topic.id}
       <WordList groups={[{ items: data.words }]} url="/exams/cultural-knowledge/{topic.id}/review" accountId={data.user?.id} tap />
     {/key}
+  </section>
+
+  <section aria-labelledby="quiz" class="mt-8">
+    <h2 id="quiz" class="text-lg font-semibold text-text-strong">Test yourself</h2>
+    <a href="/exams/cultural-knowledge/{topic.id}/quiz" class="mt-2 inline-flex min-h-11 items-center rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">Practice quiz: 20 questions</a>
   </section>
 
   <ExamNotice kinds={['cultural']} />
