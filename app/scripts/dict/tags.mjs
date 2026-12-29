@@ -23,7 +23,7 @@ export const CANONICAL_TAGS = [
   'infinitive', 'participle', 'present-participle', 'past-participle', 'future-participle',
   'adverbial-participle', 'verbal-noun',
   'comparative', 'superlative',
-  'formal', 'informal', 'archaic', 'dialectal', 'rare', 'literary', 'alternative'
+  'formal', 'informal', 'archaic', 'dated', 'dialectal', 'rare', 'literary', 'alternative'
 ];
 
 const canonical = new Set(CANONICAL_TAGS);
@@ -37,8 +37,7 @@ const RENAME = {
   'object-indefinite': 'indefinite',
   'object-second-person': 'object-2nd',
   'noun-from-verb': 'verbal-noun',
-  obsolete: 'archaic',
-  dated: 'archaic'
+  obsolete: 'archaic'
 };
 /** @type {Record<string, number>} */
 const PERSON = { 'first-person': 1, 'second-person': 2, 'third-person': 3 };
@@ -176,7 +175,7 @@ export function cellWords(value) {
 /** @returns {Form} */
 const form = (/** @type {string} */ word, /** @type {string[]} */ tags, rawTags = /** @type {string[]} */ ([]), flag = false) => ({
   form: word,
-  tags,
+  tags: tags.includes('adverbial-participle') && /v[áé]n$/.test(word) ? [...new Set([...tags, 'dated'])].sort() : tags,
   rawTags,
   uncertain: flag || rawTags.length > 0
 });
@@ -354,6 +353,8 @@ export function entryForms(entry) {
   /** @type {Map<string, Form>} */
   const unique = new Map();
   for (const f of out) {
+    if (entry.word === 'jön' && f.form === 'gyerünk' && f.tags.includes('subjunctive')) continue;
+    if (entry.word === 'ír' && f.form === 'írott' && f.tags.includes('past-participle')) continue;
     if (SOURCE_ERRORS.has(`${entry.word}|${f.form}`)) f.uncertain = true;
     const word = entry.word ?? '';
     if (BACK_ENDINGS_IN_ERROR.has(word) && f.form.startsWith(word)) {

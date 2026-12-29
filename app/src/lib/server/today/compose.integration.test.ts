@@ -1,10 +1,14 @@
+import { english } from '$lib/i18n';
+import { stepName, type StepName } from '$lib/session/session';
 import { randomUUID } from 'node:crypto';
+import { eq, inArray } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { attemptLog, contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
+import { assessments, attemptLog, contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
 import { recordAttempt, touchLesson } from '$lib/server/progress/record-attempt';
+import { levelEstimate } from '$lib/server/progress/skills';
 import { setSetting } from '$lib/server/settings';
 import { composeSession } from './compose';
 import { currentLesson } from './current-lesson';
@@ -46,21 +50,22 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     getDb()
       .insert(userSrsState)
       .values(Array.from({ length: n }, (_, i) => ({ userId: me, srsItemId: `card-${i}`, skill: 'reading', modality: 'text', direction: 'recognition' })));
-  const names = async (minutes?: number) => (await composeSession(me, minutes)).map((s) => s.name);
+  const name = (step: StepName) => stepName(step, english).map((p) => p.text).join('');
+  const names = async (minutes?: number) => (await composeSession(me, minutes)).map(name);
   const total = async (minutes: number) => (await composeSession(me, minutes)).reduce((sum, s) => sum + s.minutes, 0);
 
   it('gives a new learner the explanation and first exercises of the first lesson, then a story', async () => {
     expect(await composeSession(me)).toEqual([
       // half of 20 minutes, less 2 for four blocks: 5 exercises
-      { kind: 'lesson', name: 'Lesson: Lesson one, the explanation and exercises 1 to 5', href: '/learn/one?from=next', minutes: 9.5 },
-      { kind: 'story', name: 'Story:', hu: 'T', en: 'E', href: '/read/short', minutes: 4 }
+      { kind: 'lesson', titles: { en: 'Lesson one' }, explanation: true, exercises: { n: 5, first: 1, last: 5 }, href: '/learn/one?from=next', minutes: 9.5 },
+      { kind: 'story', hu: 'T', en: 'E', href: '/read/short', minutes: 4 }
     ]);
   });
 
   it('caps many due reviews at 40% of the time, and at the day’s cap', async () => {
     await due(50);
-    expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', name: '16 reviews in this session', href: '/review?limit=16', minutes: 4 });
-    expect((await composeSession(me, 30))[0]).toMatchObject({ name: '30 reviews', minutes: 7.5 });
+    expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', reviews: 16, more: true, href: '/review?limit=16', minutes: 4 });
+    expect((await composeSession(me, 30))[0]).toMatchObject({ reviews: 30, more: false, minutes: 7.5 });
   });
 
   it('offers only what is left of the day’s reviews, wherever they were done', async () => {
@@ -108,8 +113,8 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     await answer('one', TEN);
     const steps = await composeSession(me, 30);
     expect(steps.map((s) => s.kind)).toEqual(['lesson', 'story', 'speaking']);
-    expect(steps[0].name).toContain('Lesson two, the explanation');
-    expect(steps[2]).toMatchObject({ name: 'Speaking: a phrase from Lesson one', href: '/learn/one#one-ex10' });
+    expect(name(steps[0])).toContain('Lesson two, the explanation');
+    expect(steps[2]).toMatchObject({ titles: { en: 'Lesson one' }, href: '/learn/one#one-ex10' });
   });
 
   it('keeps to the lesson in progress after a finished one was opened again', async () => {
@@ -139,6 +144,45 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     for (const minutes of [10, 20, 30]) expect(await total(minutes)).toBeLessThanOrEqual(minutes);
     await answer('one', TEN);
     for (const minutes of [10, 20, 30]) expect(await total(minutes)).toBeLessThanOrEqual(minutes);
+  });
+
+  it('keeps a learner at B2, with a story, while C1 has lessons but no checkpoint', async () => {
+    const db = getDb();
+    const own = ['b2', 'c1-1', 'c1-2', 'c1-3', 'c1-4'];
+    const step = async (kind: string) => (await composeSession(me)).find((s) => s.kind === kind)?.href;
+    const story = () => step('story');
+    const complete = (ids: string[]) => db.insert(lessonProgress).values(ids.map((lessonId) => ({ userId: me, lessonId, status: 'completed' as const })));
+    try {
+      await db.insert(modules).values([{ id: 'b2', tier: 'B2', title: 'B2', position: 0 }, { id: 'c1', tier: 'C1', title: 'C1', position: 0 }]);
+      await db.insert(lessons).values(own.map((id, position) => ({ id, moduleId: id.slice(0, 2), position, title: id, status: 'reviewed' as const })));
+      await db.insert(exercises).values(own.map((id) => ({ id: `${id}-ex1`, lessonId: id, position: 1, type: 'mcq', payload: {} })));
+      await db.insert(assessments).values((['A1', 'B2'] as const).map((tier) => ({ id: tier, tier, title: tier })));
+      await db.insert(stories).values({
+        id: 'b2-story', title: 'T', titleEn: 'E', series: 'classics', level: 'B2', position: 4, minutes: 4,
+        status: 'reviewed', contentVersion: 1, newWords: [], phrases: [], provenance: {}
+      });
+
+      await setSetting(me, 'placement', { level: 'B2', date: new Date().toISOString() });
+      expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
+      await complete(['b2']);
+      expect(await step('lesson')).toContain('/learn/c1-1'); // after B2 comes C1
+      await complete(['c1-1', 'c1-2']);
+      expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
+
+      me = (await getOrCreateUserByEmail(`compose-${randomUUID()}@example.com`)).id; // came here lesson by lesson
+      await complete(['one', 'two', 'three', 'b2', 'c1-1', 'c1-2']);
+      expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
+
+      await db.insert(assessments).values({ id: 'C1', tier: 'C1', title: 'C1' });
+      expect(await levelEstimate(me)).toBe('C1');
+    } finally {
+      await db.delete(assessments);
+      await db.delete(stories).where(eq(stories.id, 'b2-story'));
+      await db.delete(lessonProgress).where(inArray(lessonProgress.lessonId, own));
+      await db.delete(exercises).where(inArray(exercises.lessonId, own));
+      await db.delete(lessons).where(inArray(lessons.id, own));
+      await db.delete(modules).where(inArray(modules.id, ['b2', 'c1']));
+    }
   });
 
   it('has nothing to offer when everything is done', async () => {

@@ -7,11 +7,12 @@ import type { z } from 'zod';
 import type { DrillItem } from '$lib/drills/types';
 import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, drillFrames, drills } from '$lib/server/db/schema';
-import { liveForms } from '$lib/server/dict/live';
+import { liveEntries, liveForms } from '$lib/server/dict/live';
+import { judged, type Judged } from '$lib/server/pron/client';
 import { confirmedClips } from '$lib/server/reviews/status';
 import { linked } from './credits';
 import type { drillFrameSchema } from '../../../../scripts/content-schema.mjs';
-import { bare, certainForm, fillSlot, SLOT } from '../../../../scripts/drill-frames.mjs';
+import { bare, certainForm, fillSlot, SLOT, soundsApart } from '../../../../scripts/drill-frames.mjs';
 
 export type DrillFrame = z.infer<typeof drillFrameSchema>;
 type FrameOf<A extends DrillFrame['ask']> = Extract<DrillFrame, { ask: A }>;
@@ -40,8 +41,8 @@ const askable = (pairs: SoundPair[], clips: Clip[]) =>
 const pairFillers = (ask: 'hear' | 'same', [a, b]: { hu: string }[]) =>
   (ask === 'hear' ? [a.hu, b.hu] : ['same', 'different']).map((end) => `${a.hu}-${b.hu}-${end}`);
 
-/** Every item a frame can give. `forms` has the dictionary forms of the words of `ask: form` frames, `clips` the confirmed clips of the drill. */
-const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], clips: Clip[]) => NewItem[] } = {
+/** Every item a frame can give. `forms` has the dictionary forms of the words of `ask: form` frames, `clips` the confirmed clips of the drill, `canJudge` the sounds a recording can be judged on. */
+const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], clips: Clip[], canJudge: Judged) => NewItem[] } = {
   form: (frame, forms) =>
     Object.entries(frame.fillers).flatMap(([word, english]) => {
       const { form, also, rare = [] } = certainForm(forms.filter((f) => f.lemma === word), frame);
@@ -63,7 +64,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
       const said = { sentence: hu, translation: en };
       const items: NewItem[] = [{ filler: value ?? hu, exercise: { type: 'listening', payload: heard }, ...said }];
       if (frame.write) {
-        const payload = { prompt: `${en} in words: ${SLOT}`, answer: hu, quantity: { ...quantity!, wordsOnly: true }, wide: true };
+        const payload = { prompt: `${en} in words: ${SLOT}`, answer: hu, quantity: { ...quantity!, wordsOnly: true }, wide: true, lang: { prompt: 'en' } };
         items.push({ filler: `write-${value}`, exercise: { type: 'fill_blank', payload }, ...said });
       }
       return items;
@@ -76,7 +77,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
         filler: bare(frame.answer) || frame.answer,
         exercise: {
           type: 'mcq',
-          payload: { prompt: fillSlot(frame.hu, frame.answer, SLOT), options, correctIndex: options.indexOf(frame.answer), translation: frame.en }
+          payload: { prompt: fillSlot(frame.hu, frame.answer, SLOT), options, correctIndex: options.indexOf(frame.answer), translation: frame.en, lang: { prompt: 'hu', options: 'hu' } }
         },
         sentence: fillSlot(frame.hu, frame.answer),
         translation: frame.en
@@ -96,11 +97,13 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
     }
   ],
   // Which voice is heard is drawn for every round, so it is not in the ref.
-  hear: (frame, _forms, clips) =>
+  hear: (frame, _forms, clips, canJudge) =>
     askable(frame.pairs, clips).flatMap((pair) =>
       pair.map((word, i) => {
         const clip = pick(word.clips);
         const other = pair[1 - i];
+        const [sound, instead] = soundsApart(word.hu, other.hu) ?? [];
+        const otherClip = sound && canJudge[sound]?.includes(instead!) ? pick(other.clips) : undefined;
         return {
           filler: pairFillers('hear', pair)[i],
           exercise: {
@@ -109,7 +112,8 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
           },
           sentence: word.hu,
           translation: `${word.en} (not ${other.hu}: ${other.en})`,
-          ...creditsOf({ clip, word })
+          ...(otherClip && { say: { word: { hu: word.hu, en: word.en, url: clip.url }, other: { hu: other.hu, en: other.en, url: otherClip.url } } }),
+          ...creditsOf({ clip, word }, ...(otherClip ? [{ clip: otherClip, word: other }] : []))
         };
       })
     ),
@@ -181,14 +185,18 @@ export async function answeredType(ref: string): Promise<string | undefined> {
 
 /** The items of these frames, with the forms the dictionary has now. */
 export async function itemsOf(drillId: string, frames: DrillFrame[]): Promise<DrillItem[]> {
-  const wanted = frames.flatMap((f) =>
-    f.ask === 'form' ? [and(inArray(dictEntries.lemma, Object.keys(f.fillers)), arrayContains(dictForms.tags, f.tags))] : []
-  );
-  const forms = wanted.length ? (await liveForms(or(...wanted)!)).map((r) => ({ ...r, lemma: r.entry.lemma, pos: r.entry.pos })) : [];
+  // Give Postgres the entry IDs up front. Joining on the frame alternatives scanned every dictionary form.
+  const wanted = frames.filter((f) => f.ask === 'form');
+  const words = [...new Set(wanted.flatMap((f) => Object.keys(f.fillers)))];
+  const entries = words.length ? await liveEntries(inArray(dictEntries.lemma, words)) : [];
+  const tags = or(...wanted.map((f) => arrayContains(dictForms.tags, f.tags)));
+  const rows = entries.length ? await liveForms(and(inArray(dictForms.entryId, entries.map((e) => e.id)), tags)!) : [];
+  const forms = rows.map((r) => ({ ...r, lemma: r.entry.lemma, pos: r.entry.pos }));
   const clips = frames.some((f) => SOUND_ASKS.includes(f.ask)) ? await confirmedClips(drillId) : [];
+  const canJudge = clips.length ? await judged() : {};
   return frames.flatMap((frame) => {
-    const make = ITEMS[frame.ask] as (frame: DrillFrame, forms: FormRow[], clips: Clip[]) => NewItem[];
-    return make(frame, forms, clips).map(({ filler, exercise, ...item }) => {
+    const make = ITEMS[frame.ask] as (frame: DrillFrame, forms: FormRow[], clips: Clip[], canJudge: Judged) => NewItem[];
+    return make(frame, forms, clips, canJudge).map(({ filler, exercise, ...item }) => {
       const ref = refOf(drillId, frame, filler);
       return { ...item, ref, exercise: { id: ref, ...exercise }, why: frame.why };
     });

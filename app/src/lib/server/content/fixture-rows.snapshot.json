@@ -3,6 +3,7 @@
     {
       "r": {
         "id": "a1-smoke-test",
+        "links": {},
         "title": "Pipeline smoke test",
         "status": "draft",
         "sources": [
@@ -49,6 +50,10 @@
         "id": "a1-smoke-test-ex2",
         "type": "mcq",
         "payload": {
+          "lang": {
+            "prompt": "quoted",
+            "options": "en"
+          },
           "prompt": "What does 'szia' mean?",
           "options": [
             "hello (informal)",
@@ -73,7 +78,7 @@
         "payload": {
           "back": "hi / bye (informal)",
           "front": "szia",
-          "audioUrl": "/audio/f/baf778b6e154518530e8.mp3"
+          "audioUrl": "/audio/f/baf778b6e154518530e8.mp3?v=73affb0ec473-f58fe5078495"
         },
         "position": 2,
         "story_id": null,
@@ -194,7 +199,7 @@
         "type": "example",
         "payload": {
           "english": "Hi!",
-          "audioUrl": "/audio/f/4f2bcb73c6ff5a988112.mp3",
+          "audioUrl": "/audio/f/4f2bcb73c6ff5a988112.mp3?v=77386617c007-540148ecc328",
           "hungarian": "Szia!"
         },
         "position": 1,
@@ -210,7 +215,7 @@
         "payload": {
           "back": "hi / bye (informal)",
           "front": "szia",
-          "audioUrl": "/audio/f/baf778b6e154518530e8.mp3"
+          "audioUrl": "/audio/f/baf778b6e154518530e8.mp3?v=73affb0ec473-f58fe5078495"
         }
       }
     }

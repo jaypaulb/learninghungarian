@@ -3,7 +3,7 @@ title: "Két kert"
 titleEn: "Two gardens"
 level: A2
 series: single
-version: 2
+version: 3
 status: reviewed
 minutes: 4
 newWords: []
@@ -227,10 +227,14 @@ sentences:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you", lemma: "te" }
   - id: s19
-    hu: "– Pali! – Az én fejem is fáj!"
-    en: "\"Pali!\" \"My head hurts too!\""
+    hu: "– Pali!"
+    en: "\"Pali!\""
     tokens:
       - { t: "Pali", g: "Pali", name: true }
+  - id: s26
+    hu: "– Az én fejem is fáj!"
+    en: "\"My head hurts too!\""
+    tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "én", g: "my (emphatic)", lemma: "én", pos: pron }
       - { t: "fejem", g: "my head", lemma: "fej", parts: ["fej", "em"] }

@@ -79,11 +79,12 @@ export async function weakest(userId: string, n: number): Promise<string[]> {
 /**
  * The level of the learner's placement result, raised by each following tier of which they completed
  * at least half the published lessons. Without a result it starts at the first tier. A tier does not
- * count while an earlier one is unfinished. Null when there is neither.
+ * count while an earlier one is unfinished, or before it has a checkpoint: until then its lessons are
+ * only the first ones of a level still being written. Null when there is neither.
  */
 export async function levelEstimate(userId: string): Promise<Tier | null> {
   const { rows } = await getDb().execute<{ tier: Tier; done: boolean }>(sql`
-    SELECT m.tier, count(p.lesson_id) * 2 >= count(*) AS done FROM lessons l
+    SELECT m.tier, count(p.lesson_id) * 2 >= count(*) AND m.tier IN (SELECT tier FROM assessments) AS done FROM lessons l
     JOIN modules m ON m.id = l.module_id
     LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = ${userId} AND p.status = 'completed'
     WHERE l.status <> 'draft'

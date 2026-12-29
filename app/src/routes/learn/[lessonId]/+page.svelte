@@ -1,11 +1,15 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { tick } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import StatusBadge from '$lib/content/StatusBadge.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
+  import PrintButton from '$lib/content/PrintButton.svelte';
+  import Worksheet from '$lib/content/Worksheet.svelte';
   import Blocks from '$lib/content/Blocks.svelte';
+  import InEnglish from '$lib/content/InEnglish.svelte';
   import Endings from '$lib/content/Endings.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
@@ -16,7 +20,7 @@
 
   let { data } = $props();
   const description = $derived(
-    data.lesson.objectives[0] ?? `${data.lesson.title}: a free ${data.module.tier} Hungarian lesson.`
+    data.lesson.objectives[0] ?? $t('{title}: a free {level} Hungarian lesson.', { title: data.lesson.title, level: data.module.tier })
   );
 
   // Derived, so moving to another lesson starts a new count.
@@ -80,84 +84,86 @@
     description,
     educationalLevel: data.module.tier,
     timeRequired: data.lesson.minutes ? `PT${data.lesson.minutes}M` : undefined,
-    inLanguage: 'en',
+    inLanguage: $t.own && data.translated ? $t.lang : 'en',
     isAccessibleForFree: true
   }}
 />
 
-<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
+<main class="worksheet mx-auto max-w-3xl px-4 py-8 md:px-8">
+  <nav aria-label={$t('Breadcrumb')} class="text-sm text-text-muted">
     <ol class="flex flex-wrap items-center gap-x-2">
-      <li><a href="/learn" class="text-teal-700 hover:underline">Curriculum</a></li>
-      <li><span aria-hidden="true" class="mr-2">/</span><a href="/learn#{data.module.tier}" class="text-teal-700 hover:underline">{data.module.tier}</a></li>
-      <li><span aria-hidden="true" class="mr-2">/</span>{data.module.title}</li>
+      <li><a href="/learn" class="text-action hover:underline">{$t('Curriculum')}</a></li>
+      <li><span aria-hidden="true" class="mr-2">/</span><a href="/learn#{data.module.tier}" class="text-action hover:underline">{data.module.tier}</a></li>
+      <li><span aria-hidden="true" class="mr-2">/</span><span lang={$t.of(data.module.titleLang)}>{data.module.title}</span></li>
     </ol>
   </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-    <h1 class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
+    <h1 class="text-2xl font-bold text-action"><Endings text={data.lesson.title} lang={$t.of(data.lesson.titleLang)} /></h1>
+    <PrintButton />
     <StatusBadge status={data.lesson.status} />
-    {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
+    {#if data.lesson.minutes}<span class="text-sm text-text-muted">{$t('about {n} min', { n: data.lesson.minutes })}</span>{/if}
   </div>
 
   {#if data.lesson.status === 'native_verified'}
-    <p class="mt-2 text-sm text-slate-600" data-testid="covers">
-      Covers every Hungarian sentence and exercise on this page; single words quoted in the explanations are not included.
-      <a href="/about#verified" class="text-teal-700 underline">What this means</a>
+    <p class="mt-2 text-sm text-text-muted" data-testid="covers">
+      {$t('Covers every Hungarian sentence and exercise on this page; single words quoted in the explanations are not included.')}
+      <a href="/about#verified" class="text-action underline">{$t('What this means')}</a>
     </p>
   {/if}
 
   {#if !data.user}
-    <p class="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
-      You are not signed in, so your answers are kept on this device only.
-      <a href="/signup" class="font-semibold underline">Create a free account</a> or
-      <a href="/login" class="font-semibold underline">sign in</a>.
+    <p class="print:hidden mt-3 rounded-md bg-warning-soft px-3 py-2 text-sm text-warning-heading ring-1 ring-warning-line">
+      {$t('You are not signed in, so your answers are kept on this device only.')}
+      <a href="/signup" class="font-semibold underline">{$t('Create a free account')}</a> {$t('or')}
+      <a href="/login" class="font-semibold underline">{$t('sign in')}</a>.
     </p>
   {/if}
 
+  <InEnglish textLang={data.lesson.objectives.length ? data.lesson.titleLang && data.lesson.objectivesLang : data.lesson.titleLang} />
   {#if data.lesson.objectives.length > 0}
-    <ul class="mt-2 list-inside list-disc text-sm text-slate-600">
+    <ul lang={$t.of(data.lesson.objectivesLang)} class="mt-2 list-inside list-disc text-sm text-text-muted">
       {#each data.lesson.objectives as objective}<li><Endings text={objective} /></li>{/each}
     </ul>
   {/if}
 
   {#key data.lesson.id}
-    <SaveOffline path="/learn/{data.lesson.id}" title={data.lesson.title} {...data.offline} />
+    <SaveOffline path="/learn/{data.lesson.id}" title={data.lesson.title} titleLang={data.lesson.titleLang} {...data.offline} />
   {/key}
 
   {#if data.grammar.length > 0}
-    <p class="mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
-      <span class="text-text-muted">Grammar:</span>
+    <p class="print:hidden mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
+      <span class="text-text-muted">{$t('Grammar:')}</span>
       {#each data.grammar as topic (topic.id)}
-        <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} /></a>
+        <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} lang={$t.of()} /></a>
       {/each}
     </p>
   {/if}
 
   {#if resume >= 0}
-    <p class="mt-3">
+    <p class="print:hidden mt-3">
       <a href="#continue" class="inline-flex min-h-11 items-center text-sm font-semibold text-action underline" data-testid="resume"
-        >Continue from exercise {resume + 1} of {data.exercises.length}</a
+        >{$t('Continue from exercise {n} of {total}', { n: resume + 1, total: data.exercises.length })}</a
       >
     </p>
   {/if}
 
-  <div class="mt-4"><KeyboardSwitch /></div>
+  <div class="mt-4 print:hidden"><KeyboardSwitch /></div>
 
-  <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
+  <div class="mt-2 space-y-4 rounded-xl bg-card p-4 shadow-md md:p-6">
     <Blocks blocks={data.blocks} />
   </div>
 
   {#if data.exercises.length > 0}
-    <h2 class="mt-8 text-lg font-semibold text-slate-700">Practice</h2>
-    <div class="mt-3 space-y-4">
+    <h2 class="print:hidden mt-8 text-lg font-semibold text-text">{$t('Practice')}</h2>
+    <div class="print:hidden mt-3 space-y-4">
       <!-- keyed by id: exercises must be destroyed/recreated across client-side
            navigations, or stale component instances crash on the next lesson's
            payloads (found via prev/next navigation, 2026-07-05) -->
       {#each data.exercises as exercise, i (exercise.id)}
         {#if i === resume}
           <p id="continue" tabindex="-1" class="flex scroll-mt-4 flex-wrap items-center gap-x-4 text-sm font-semibold text-text-strong">
-            Continue from exercise {i + 1} of {data.exercises.length}
-            <a href="#main" class="inline-flex min-h-11 items-center text-action underline">To the top of the lesson</a>
+            {$t('Continue from exercise {n} of {total}', { n: i + 1, total: data.exercises.length })}
+            <a href="#main" class="inline-flex min-h-11 items-center text-action underline">{$t('To the top of the lesson')}</a>
           </p>
         {/if}
         <div id={exercise.id} class="scroll-mt-4">
@@ -168,40 +174,66 @@
   {/if}
 
   <!-- always in the page, so that screen readers hear the line when it appears -->
-  <div role="status">
+  <div class="print:hidden" role="status">
     {#if invite && !data.user}
       <p class="mt-4 flex items-center justify-between gap-3 rounded-md border border-action-line bg-action-tint px-4 py-2 text-sm text-text-strong" data-testid="invite">
-        <a href="/signup" class="font-semibold text-action-hover underline">Create a free account to keep your progress on every device.</a>
-        <button onclick={() => (invite = false)} aria-label="Dismiss" class="min-h-11 min-w-11 shrink-0 rounded-md text-lg text-text-muted hover:bg-card">×</button>
+        <a href="/signup" class="font-semibold text-action-hover underline">{$t('Create a free account to keep your progress on every device.')}</a>
+        <button onclick={() => (invite = false)} aria-label={$t('Dismiss')} class="min-h-11 min-w-11 shrink-0 rounded-md text-lg text-text-muted hover:bg-card">×</button>
       </p>
     {/if}
   </div>
 
-  <nav aria-label="Lessons" class="mt-8 flex items-center justify-between gap-4">
+  {#if data.keepGoing.length > 0}
+    <section aria-labelledby="keep-going" class="print:hidden mt-8" data-testid="keep-going">
+      <h2 id="keep-going" class="text-lg font-semibold text-text-strong">{$t('Keep going')}</h2>
+      <ul class="mt-3 grid gap-4 sm:grid-cols-2">
+        {#each data.keepGoing as card (card.title)}
+          <li class="rounded-xl bg-card p-4 shadow-md">
+            <h3 class="font-semibold text-text-strong">{$t(card.title)}</h3>
+            <p class="mt-1 text-sm text-text-muted">{$t(card.about)}</p>
+            <ul class="mt-1">
+              {#each card.items as item (item.href)}
+                <li>
+                  <a href={item.href} class="inline-flex min-h-11 flex-wrap items-center gap-x-2 py-1 font-semibold text-action underline">
+                    {#if item.titleEn}
+                      <span lang="hu">{item.title}</span> <span lang="en" class="text-sm font-normal text-text-muted">{item.titleEn}</span>
+                    {:else}<Endings text={item.title} lang={$t.of()} />{/if}
+                  </a>
+                </li>
+              {/each}
+            </ul>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+
+  <nav aria-label={$t('Lessons')} class="mt-8 flex items-center justify-between gap-4">
     {#if data.prev}
-      <a href="/learn/{data.prev.id}" class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50" data-testid="prev-lesson"
-        >&larr; {data.prev.title}</a
+      <a href="/learn/{data.prev.id}" class="rounded-md border border-field-line px-4 py-2 text-sm text-text-muted hover:bg-panel" data-testid="prev-lesson"
+        >&larr; <span lang={$t.of(data.prev.titleLang)}>{data.prev.title}</span></a
       >
     {:else}<span></span>{/if}
     {#if data.next}
-      <a href="/learn/{data.next.id}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800" data-testid="next-lesson"
-        >{data.next.title} &rarr;</a
+      <a href="/learn/{data.next.id}" class="rounded-md bg-action px-4 py-2 text-sm font-semibold text-on-action hover:bg-action-hover" data-testid="next-lesson"
+        ><span lang={$t.of(data.next.titleLang)}>{data.next.title}</span> &rarr;</a
       >
     {:else}
-      <a href="/learn" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800" data-testid="next-lesson"
-        >Back to curriculum &rarr;</a
+      <a href="/learn" class="rounded-md bg-action px-4 py-2 text-sm font-semibold text-on-action hover:bg-action-hover" data-testid="next-lesson"
+        >{$t('Back to curriculum')} &rarr;</a
       >
     {/if}
   </nav>
 
-  <FeedbackForm lessonId={data.lesson.id} />
+  <div class="print:hidden"><FeedbackForm lessonId={data.lesson.id} /></div>
 
   {#if data.lesson.sources.length > 0}
-    <footer class="mt-8 border-t border-slate-200 pt-4">
-      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-600">Sources</h3>
-      <ul class="mt-1 text-xs text-slate-600">
+    <footer class="mt-8 border-t border-panel-line pt-4">
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-text-muted">{$t('Sources')}</h3>
+      <ul lang={$t.of()} class="mt-1 text-xs text-text-muted">
         {#each data.lesson.sources as source}<li>{source}</li>{/each}
       </ul>
     </footer>
   {/if}
+  <Worksheet path="/learn/{data.lesson.id}" exercises={data.exercises} />
 </main>

@@ -4,7 +4,7 @@ titleEn: "The third line"
 level: B1
 series: budapest
 position: 50
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["vers", "sor", "színpad", "felhő", "közönség"]
@@ -57,6 +57,7 @@ sentences:
   - id: s3
     hu: "Lili reggel a fürdőszobában gyakorol, délután a lépcsőn, este pedig vacsora közben."
     en: "In the morning Lili practises in the bathroom, in the afternoon on the stairs, and in the evening during dinner."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -112,6 +113,7 @@ sentences:
   - id: s6
     hu: "Csak David szomorú. – A harmadik sort sosem értem – mondja. – Miért fut a felhő a hegy mögé?"
     en: "Only David is sad. \"I never understand the third line,\" he says. \"Why does the cloud run behind the mountain?\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "David", g: "David", name: true }
@@ -132,6 +134,7 @@ sentences:
   - id: s7
     hu: "– Mert fél, apa! – mondja Lili. – Nem akar sírni a többiek előtt."
     en: "\"Because it's afraid, Dad!\" says Lili. \"It doesn't want to cry in front of the others.\""
+    paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "fél", g: "is afraid", lemma: "fél" }
@@ -147,6 +150,7 @@ sentences:
   - id: s8
     hu: "David ezt nagyon szépnek találja. Minden este elmondja a harmadik sort, lassan, újra és újra."
     en: "David finds this very beautiful. Every evening he says the third line, slowly, again and again."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
@@ -164,8 +168,9 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "újra", g: "again", lemma: "újra" }
   - id: s9
-    hu: "– De te ne mondd a színpadon, apa! – kéri Lili. – Dehogy! Én csak ülök majd, és figyelek."
-    en: "\"But don't you say it on the stage, Dad!\" asks Lili. \"Of course not! I'll just sit and listen.\""
+    hu: "– De te ne mondd a színpadon, apa! – kéri Lili."
+    en: "\"But don't you say it on the stage, Dad!\" asks Lili."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "te", g: "you", lemma: "te" }
@@ -176,6 +181,11 @@ sentences:
       - { t: "apa", g: "Dad", lemma: "apa" }
       - { t: "kéri", g: "asks", lemma: "kér", parts: ["kér", "i"] }
       - { t: "Lili", g: "Lili", name: true }
+  - id: s24
+    hu: "– Dehogy! Én csak ülök majd, és figyelek."
+    en: "\"Of course not! I'll just sit and listen.\""
+    paragraph: true
+    tokens:
       - { t: "Dehogy", g: "of course not", lemma: "dehogy" }
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -186,6 +196,7 @@ sentences:
   - id: s10
     hu: "Végre itt az ünnep napja. A terem tele van. Az egész ház ott van, László is, kalapban."
     en: "At last the day of the celebration is here. The hall is full. The whole building is there, László too, in his hat."
+    paragraph: true
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -207,6 +218,7 @@ sentences:
   - id: s11
     hu: "Lili a színpad mellett áll, és nagyon fehér az arca. – Mi a baj? – kérdezi Emma."
     en: "Lili is standing beside the stage, and her face is very white. \"What's the matter?\" asks Emma."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -226,6 +238,7 @@ sentences:
   - id: s12
     hu: "– Kívülről tudom. De mi lesz, ha mégsem?"
     en: "\"I know it by heart. But what if I don't after all?\""
+    paragraph: true
     tokens:
       - { t: "Kívülről", g: "by heart (from outside)", lemma: "kívülről" }
       - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
@@ -237,6 +250,7 @@ sentences:
   - id: s13
     hu: "– Ne félj! – mondja Emma. – Mi ott ülünk a harmadik sorban."
     en: "\"Don't be afraid!\" says Emma. \"We'll be sitting there in the third row.\""
+    paragraph: true
     tokens:
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "félj", g: "be afraid!", lemma: "fél", parts: ["fél", "j"] }
@@ -251,6 +265,7 @@ sentences:
   - id: s14
     hu: "Lili felmegy a színpadra. Mindenki rá néz. Az első sort szépen mondja, a másodikat is."
     en: "Lili goes up on the stage. Everybody looks at her. She says the first line nicely, and the second one too."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "felmegy", g: "goes up", lemma: "felmegy" }
@@ -296,6 +311,7 @@ sentences:
   - id: s17
     hu: "Ekkor feláll egy férfi a közönségben. Hangosan, angol akcentussal elmondja a harmadik sort."
     en: "Then a man in the audience stands up. Loudly, with an English accent, he says the third line."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "at this time", lemma: "ekkor" }
       - { t: "feláll", g: "stands up", lemma: "feláll" }
@@ -332,6 +348,7 @@ sentences:
   - id: s19
     hu: "Lili nevetni kezd. Most már nem fél. Az utolsó sort együtt mondja az egész harmadik sor: Emma, Kati néni, Péter, Zsófi és László."
     en: "Lili starts to laugh. She is not afraid any more. The whole third row says the last line together: Emma, Auntie Kati, Péter, Zsófi and László."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
@@ -359,6 +376,7 @@ sentences:
   - id: s20
     hu: "A közönség hosszan tapsol. A tanárnő is nevet, és Davidhez megy."
     en: "The audience claps for a long time. The teacher is laughing too, and she goes over to David."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "közönség", g: "audience", lemma: "közönség" }
@@ -374,6 +392,7 @@ sentences:
   - id: s21
     hu: "– Gratulálok! Ezt a sort még soha nem hallottam ilyen szépen. Jövőre is jön?"
     en: "\"Congratulations! I've never heard that line said so beautifully. Will you come next year too?\""
+    paragraph: true
     tokens:
       - { t: "Gratulálok", g: "I congratulate you", lemma: "gratulál", parts: ["Gratulál", "ok"] }
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
@@ -391,6 +410,7 @@ sentences:
   - id: s22
     hu: "– Jövőre két sort is megtanulok – mondja David büszkén."
     en: "\"Next year I'll learn two whole lines,\" says David proudly."
+    paragraph: true
     tokens:
       - { t: "Jövőre", g: "next year", lemma: "jövőre" }
       - { t: "két", g: "two", lemma: "két" }
@@ -403,6 +423,7 @@ sentences:
   - id: s23
     hu: "Hazafelé esni kezd. Senkinek sincs esernyője. Lili az égre néz. – Látod, apa? Végül mégis sírt."
     en: "On the way home it starts to rain. Nobody has an umbrella. Lili looks up at the sky. \"You see, Dad? In the end it did cry.\""
+    paragraph: true
     tokens:
       - { t: "Hazafelé", g: "on the way home", lemma: "hazafelé" }
       - { t: "esni", g: "to rain", lemma: "esik", parts: ["es", "ni"] }

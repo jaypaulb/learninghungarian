@@ -1,3 +1,5 @@
+import { CULTURAL_EXAM_LINK } from './labels';
+
 // The public exam pages. Every statement is from docs/exams/claims.md and carries its number there;
 // about.test.ts fails on a number the file does not have, and if `CHECKED` differs from its date.
 
@@ -10,12 +12,13 @@ export type AboutPage = {
   links: [label: string, url: string][];
 };
 
-const C1 = 'https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam';
 const C2 = 'https://njt.jog.gov.hu/jogszabaly/2024-35-20-22';
 const C3 = 'https://kormanyhivatalok.hu/sites/default/files/2025-01/magyar-kulturalis-ismereti-vizsga-tajekoztato.pdf';
 const C6 = 'https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf';
 const Z1 = 'https://njt.jog.gov.hu/jogszabaly/1993-55-00-00';
 const Z3 = 'https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tajekoztato-2026.pdf';
+const Z2 = 'https://njt.jog.gov.hu/jogszabaly/1993-125-20-22';
+const Z4 = 'https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf';
 const O1 = 'https://www.onyc.hu/magyar-mint-idegen-nyelv-vizsga/';
 
 const s = (text: string, ...claims: number[]): Statement => ({ text, claims });
@@ -29,7 +32,7 @@ export const ABOUT_PAGES: AboutPage[] = [
       {
         heading: 'You are applying for a national or EU residence card',
         statements: [s('Since 1 January 2025, applicants for these cards must pass the cultural knowledge exam, written in Hungarian, unless they are exempt. The rules we read for the cards do not ask for a language certificate or name a language level.', 1, 2, 19)],
-        links: [['Official page: the cultural knowledge exam', C1]]
+        links: [CULTURAL_EXAM_LINK]
       },
       {
         heading: 'You are applying for citizenship by ordinary naturalisation',
@@ -56,7 +59,7 @@ export const ABOUT_PAGES: AboutPage[] = [
         statements: [s('We think B2 is a good goal for living and working in Hungarian, and it is this course’s goal. It is not a legal requirement for the residence cards.', 21)]
       }
     ],
-    links: [['Official page: the cultural knowledge exam', C1], ['The citizenship law (in Hungarian)', Z1]]
+    links: [CULTURAL_EXAM_LINK, ['The citizenship law (in Hungarian)', Z1]]
   },
   {
     slug: 'cultural-knowledge',
@@ -91,7 +94,7 @@ export const ABOUT_PAGES: AboutPage[] = [
         ]
       }
     ],
-    links: [['Official page: the cultural knowledge exam', C1], ['Government Decree 35/2024 (in Hungarian)', C2], ['Government Office notice (in Hungarian)', C3], ['Official study guide (in Hungarian)', C6]]
+    links: [CULTURAL_EXAM_LINK, ['Government Decree 35/2024 (in Hungarian)', C2], ['Government Office notice (in Hungarian)', C3], ['Official study guide (in Hungarian)', C6]]
   },
   {
     slug: 'ecl',
@@ -152,19 +155,30 @@ export const ABOUT_PAGES: AboutPage[] = [
         heading: 'Who takes it',
         statements: [
           s('Ordinary naturalisation requires an exam in basic constitutional knowledge, taken in Hungarian, unless the law exempts you.', 13),
-          s('The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian.', 15),
+          s('The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian. At a partly Hungarian-medium institution, the qualification must be from a Hungarian-language class.', 15),
           s('Simplified naturalisation, for example for people with an ancestor who was a Hungarian citizen, does not require this exam. It does require knowledge of Hungarian.', 18)
         ]
       },
       {
         heading: 'The exam',
         statements: [
-          s('It has a written and an oral part, and you must pass both. The examining board can excuse someone from one part because of a physical disability, on a medical certificate.', 14),
-          s('In 2026 the fee was 161,400 forints. It is half of the monthly minimum wage, so it changes.', 16),
+          s('It has a written and an oral part, and you must pass both. The chair of the examining board can excuse someone from one part because of a physical disability, on a medical certificate.', 14),
+          s('Both parts are on the same day: the written part from 9:00 to 10:00, then the oral exams. You get at least 30 minutes to prepare for the oral part.', 33),
+          s('The nine topics are: Hungary’s place in the region, Europe and international organisations; national symbols and holidays; turning points in Hungarian history; leading Hungarians in art, music and science; Hungarian literature; the main institutions of the Fundamental Law; public administration; basic rights and duties; Hungarian citizenship.', 32),
+          s('The Budapest Government Office publishes 20 pairs of questions. The official pages do not say how the written part is built or marked, or how the pairs are given out.', 34, 35),
           s('This is a different exam from the cultural knowledge exam for residence cards.', 17)
+        ]
+      },
+      {
+        heading: 'Applying, cost and resits',
+        statements: [
+          s('You apply to the Budapest Government Office for a date it has published. The form and the copies must arrive at least five working days before that date, and at most 25 people can sit the exam on one day.', 36),
+          s('In 2026 the fee was 161,400 forints. It is half of the monthly minimum wage, so it changes.', 16),
+          s('If you fail only one part, you can repeat that part on another date for half the fee.', 37),
+          s('The office runs free one-day preparation sessions. You have to register for them.', 38)
         ]
       }
     ],
-    links: [['Official notice for 2026 (in Hungarian)', Z3], ['The citizenship law (in Hungarian)', Z1]]
+    links: [['Official notice for 2026 (in Hungarian)', Z3], ['The 20 published pairs of questions (in Hungarian)', Z4], ['Government Decree 125/1993 (in Hungarian)', Z2], ['The citizenship law (in Hungarian)', Z1]]
   }
 ];

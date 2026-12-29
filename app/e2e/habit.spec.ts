@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from './helpers/test';
-import { sameDay, now } from './helpers/fixed-date';
+import { fixedDate, sameDay, now } from './helpers/fixed-date';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { ADMIN_EMAIL } from './helpers/admin';
+import { startApp } from './helpers/app';
+import { WITH_LANGUAGES } from './helpers/languages';
 import { shots } from './helpers/screens';
 import { dayOf, mondayOf, plusDays } from '../src/lib/habit/days';
 
@@ -27,6 +29,18 @@ sameDay('the goal bar, last week’s card and the progress page', async ({ page 
   await expect(week).toContainText('Minutes 5');
   await shots(page, 'X02', 'goal', goal);
   await shots(page, 'X02', 'week-card', week);
+  // The grammar point's name follows the language, with the noun's capital letter in German.
+  await expect(week).toContainText('practise sounds and spelling.');
+  const { url, app } = await startApp({ ...fixedDate, ...WITH_LANGUAGES });
+  try {
+    await page.context().addCookies([{ name: 'lang', value: 'de', url }]);
+    await page.goto(url);
+    await expect(week).toContainText('Laute und Schreibung üben.');
+  } finally {
+    app.kill();
+  }
+  await page.context().clearCookies({ name: 'lang' });
+  await page.goto('/');
 
   await goal.getByRole('link', { name: 'Your progress' }).click();
   await expect(page.getByTestId('progress-minutes-in-total')).toHaveText('8');

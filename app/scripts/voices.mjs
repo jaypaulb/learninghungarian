@@ -1,6 +1,8 @@
 // The ElevenLabs voices and models: the one place that names them, for the clips made before a
 // release (audio-synth.mjs) and for the replies spoken at run time (src/lib/server/speech/tts.ts).
 
+import { fetchWhole } from './fetch-whole.mjs';
+
 /** The voices. `f` and `m` are the paired default voices;
  *  `n` is single-voice audio, which is never swapped; the numbered ones speak only the sound pairs.
  *  Dialogues have the key `d`. */
@@ -36,6 +38,5 @@ export function scribe(/** @type {string} */ key, /** @type {Blob} */ audio, /**
   form.append('model_id', 'scribe_v3');
   form.append('language_code', 'hu');
   form.append('tag_audio_events', 'false');
-  // no redirects: fetch would take the key along to another host
-  return fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': key }, redirect: 'error', signal: AbortSignal.timeout(60_000), body: form });
+  return fetchWhole('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': key }, body: form }, 60_000);
 }

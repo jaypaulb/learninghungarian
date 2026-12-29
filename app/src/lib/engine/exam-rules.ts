@@ -51,7 +51,7 @@ export type PassRule = {
 };
 export type Paper = {
   id: string;
-  exam: 'cultural' | 'ecl';
+  exam: 'cultural' | 'citizenship' | 'ecl';
   level: string | null;
   title: string;
   status: string;

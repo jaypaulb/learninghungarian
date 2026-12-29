@@ -11,6 +11,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
+import { fakePron, sayItDrill, sayWord, recordSentence } from './helpers/say-it';
 import { shots } from './helpers/screens';
 import { startedEarlier } from './helpers/session';
 import { rightAnswer } from './helpers/drill';
@@ -62,6 +63,14 @@ const fail = async (page: Page, exerciseId: string) =>
   expect(
     (await page.request.post(`${site.url}/api/attempts`, { headers: { Origin: site.url }, data: { exerciseId, result: 'wrong' } })).ok()
   ).toBeTruthy();
+
+test('manual: change the theme', async ({ page }) => {
+  await page.goto(site.url + '/login');
+  const theme = page.getByRole('combobox', { name: 'Theme' });
+  await theme.selectOption('dark');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await picture(page, 'theme', theme, 'Z09');
+});
 
 test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page }) => {
   await page.goto(site.url);
@@ -281,6 +290,66 @@ test('manual: practice', async ({ page }) => {
   }
 });
 
+// Each kind of hint is a setting of its own, and so is the practice area: a lesson has speaking exercises without it.
+for (const [name, words, sentences, features] of [
+  ['words alone', ['e/é'], [], 'practice'],
+  ['sentences alone', [], ['e/é'], 'practice'],
+  ['both, without the practice area', ['e/é'], ['e/é'], '']
+] as const) {
+  test(`help describes the hints that are on: ${name}`, async ({ page }) => {
+    const pron = await fakePron({}, { words: [...words], sentences: [...sentences] });
+    const { url, app } = await startApp({ PUBLIC_FEATURES: features, PRON_BASE_URL: pron.url });
+    try {
+      await page.goto(`${url}/help`);
+      for (const [id, there] of [['say-it', words.length && features], ['say-sentence', sentences.length]] as const) {
+        await expect(page.locator(`h2#${id}`)).toHaveCount(there ? 1 : 0);
+        await expect(page.locator(`main nav a[href="#${id}"]`)).toHaveCount(there ? 1 : 0);
+      }
+    } finally {
+      app.kill();
+      pron.close();
+    }
+  });
+}
+
+test('manual: a hint on a sentence', async ({ page }) => {
+  const pron = await fakePron({ remark: { word: 'kilenc', sound: 'e', heard: 'é' } }, { words: [] });
+  const { url, app } = await startApp({ PRON_BASE_URL: pron.url });
+  try {
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email('help-say-sentence') });
+    await page.goto(`${url}/help`);
+    await expect(page.getByText('The only sounds it knows in a sentence are e/é.')).toBeVisible();
+    await page.goto(url + LESSON);
+    await recordSentence(page);
+    await expect(exercise(page, 10).getByTestId('sound-hint')).toContainText('In kilenc, the e sounded like é.');
+    await expect(exercise(page, 10)).not.toContainText('MOCK_TRANSCRIPT');
+    await picture(page, 'say-sentence', exercise(page, 10), 'Z03');
+  } finally {
+    app.kill();
+    pron.close();
+  }
+});
+
+test('manual: saying the words of a sound pair', async ({ page }) => {
+  const drill = await sayItDrill();
+  const pron = await fakePron({ other: true });
+  const { url, app } = await startApp({ PUBLIC_FEATURES: 'practice', PRON_BASE_URL: pron.url });
+  try {
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email('help-say-it') });
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Saying the words of a sound pair' })).toBeVisible();
+    await expect(page.getByText('It is a hint, not a mark.')).toBeVisible();
+    await expect(page.getByText('The only sounds it knows are e/é, s/sz.')).toBeVisible();
+    await sayWord(page, url + drill.path);
+    await expect(page.getByTestId('say-it-hint')).toContainText('This sounded like');
+    await picture(page, 'say-it', page.getByTestId('say-it'), 'Z03');
+  } finally {
+    app.kill();
+    pron.close();
+    await drill.remove();
+  }
+});
+
 test('manual: reading your own text', async ({ page }) => {
   const nlp = await fakeNlp();
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'read', NLP_BASE_URL: nlp.url });
@@ -318,7 +387,7 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
     await expect(page.getByTestId('speaking-practice')).toBeVisible();
     await picture(page, 'exam-speaking', undefined, 'E08');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mock exams', exact: true })).toBeVisible();
   } finally {
     app.kill();
   }
@@ -329,6 +398,10 @@ test('manual: the exam pages and the study plan', async ({ page }) => {
   try {
     await page.goto(`${url}/exams/about/ecl`);
     await picture(page, 'exam-page', undefined, 'E09');
+    await page.goto(`${url}/exams`);
+    await expect(page.getByRole('link', { name: 'ECL A2 mock exam 1' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Cultural knowledge mock exam 5' })).toBeVisible();
+    await picture(page, 'exam-hub', undefined, 'L5');
     await page.goto(`${url}/signup`);
     await page.getByLabel('Email').fill(email('help-plan'));
     await page.getByLabel('Password').fill(PW);
@@ -357,9 +430,21 @@ test('manual: the cultural knowledge exam', async ({ page }) => {
     await page.goto(`${url}/exams/cultural-knowledge/symbols`);
     await picture(page, 'cultural-topic', undefined, 'E03');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam', exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
     await expect(page.locator('[data-topic]')).toHaveCount(6);
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-mock'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/help`);
+    await page.getByRole('region', { name: 'Mock exams for the cultural knowledge exam' }).getByRole('link', { name: 'mock exams' }).click();
+    await page.getByRole('link', { name: 'Cultural knowledge mock exam 1' }).click();
+    await page.goto(`${url}/exams/cultural-mock-1/run`);
+    await page.getByRole('button', { name: 'Start the exam' }).click();
+    await expect(page.getByRole('button', { name: 'Befejezem a vizsgát' })).toBeEnabled();
+    await picture(page, 'cultural-mock', undefined, 'L5');
   } finally {
     app.kill();
   }
@@ -373,6 +458,14 @@ test('manual: reading a story', async ({ page }) => {
     const hidden = page.getByRole('button', { name: /tap to check/ });
     await expect(hidden.first()).toBeVisible();
     await picture(page, 'read', hidden.first(), 'R03');
+    // The second word of the first sentence, held where it is said.
+    await page.getByRole('button', { name: 'Play sentence 1', exact: true }).click();
+    await page.locator('audio').evaluate((a: HTMLAudioElement) => void (a.playbackRate = 0.07));
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.locator('audio').evaluate((a: HTMLAudioElement) => void (a.currentTime = 0.8));
+    await expect(page.locator('#s1 [data-speaking]')).toHaveCount(1);
+    await picture(page, 'read-along', page.locator('#s1'), 'Z10');
+    await expect(page.locator('#s1 [data-speaking]')).toHaveCount(1);
     const notes = page.getByRole('complementary', { name: 'Story notes' });
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 800 });
@@ -456,6 +549,18 @@ test('manual: dictation and shadowing', async ({ page }) => {
   } finally {
     app.kill();
   }
+});
+
+test('manual: the end of a lesson', async ({ page }) => {
+  await page.goto('/learn/a1-accusative');
+  await expect(page.getByTestId('keep-going')).toBeVisible();
+  await picture(page, 'keep-going', page.getByTestId('keep-going'), 'X06');
+});
+
+test('manual: downloads', async ({ page }) => {
+  await page.goto('/data');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await picture(page, 'downloads', undefined, 'L6');
 });
 
 test('manual: grammar', async ({ page }) => {
@@ -566,6 +671,23 @@ test('manual: a passkey and a recovery code sign in', async ({ page }) => {
   await page.waitForURL('**/account/password');
 });
 
+test('manual: explanations in another language', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'languages' });
+  try {
+    await page.goto(url + LESSON);
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' }).click();
+    await expect(page.getByTestId('translation-note')).toBeVisible();
+    await picture(page, 'language', exercise(page, 1), 'Z05');
+    await page.goto(`${url}/help`);
+    await expect(page.locator('h2#language')).toBeVisible();
+  } finally {
+    app.kill();
+  }
+  // As on the live site until it is switched on: the manual says nothing of it.
+  await page.goto(`${site.url}/help`);
+  await expect(page.locator('h2#language')).toHaveCount(0);
+});
+
 test.describe('with the service worker', () => {
   test.use({ serviceWorkers: 'allow' });
   test('manual: a lesson saved for offline is in the list and opens without a connection', async ({ page, context }) => {
@@ -586,6 +708,9 @@ test('/help is linked from the footer, shows every picture and is within the bud
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Help' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Help' })).toBeVisible();
+  const downloads = page.getByRole('region', { name: 'Printing and downloads' });
+  await expect(downloads.getByRole('link', { name: 'Downloads' })).toHaveAttribute('href', '/data');
+  await expect(downloads.getByRole('link', { name: 'Anki decks' })).toHaveAttribute('href', '/data/anki');
   await expectWithinBudget(page);
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 });

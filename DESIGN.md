@@ -6,10 +6,9 @@ PRODUCT.md (energetic & encouraging).
 
 ## Theme
 
-Light, single theme. Scene: an adult learner at the kitchen table in the
+Follow the device by default, with a Light or Dark override in the footer. Scene: an adult learner at the kitchen table in the
 evening or on a phone during a commute; ambient light varies, text-heavy
-Hungarian content must stay maximally legible — light surfaces with warm
-accents. (Dark mode is a future nicety, not a default.)
+Hungarian content must stay maximally legible — both palettes use the same semantic tokens. The values below describe the light palette.
 
 ## Color
 
@@ -68,7 +67,7 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   bottom, 48 px tall. The picture has the top half: it fills it on an upright screen, so its sides are cut, and is shown whole on a wide one.
 - **Story player** (`$lib/read/StoryPlayer.svelte`): a bar fixed to the bottom, above the phone's menu bar, with
   previous, play (solid teal) and next, the speed and the voice. The sentence that plays has `action-line` at half strength behind it
-  and `aria-current`; each sentence has a small round play button. Under “Listen first” the words of a sentence
+  and `aria-current`; each sentence has a small round play button. Where the clip's words are timed, the word being said has a 2 px `action` outline on `card` (`data-speaking`): no motion, nothing shifts, and the coloured endings stay readable. Under “Listen first” the words of a sentence
   keep their room but are invisible until heard. `app.css` keeps focused controls and the page's end clear of the bar.
 - **Main navigation** (`app/src/routes/+layout.svelte`): each area is an English label with the
   Hungarian under it, in lighter weight and marked `lang="hu"`. The first four enabled areas are shown
@@ -90,6 +89,8 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   On a story with audio it stands at the end of the page instead, because the story player has that place.
 - **Without a connection** (`$lib/offline/`): "Offline" as a small `warning-tint` badge beside the name in the header; one line at the top
   of the page for "This needs a connection" and "A new version is ready". Neither is fixed, so they cover nothing.
+- **Keep going** (end of a lesson): up to four white cards (Read, Look it up, Practise, Speak), one column on a phone and
+  two from 640 px, each a heading, one line and its links. A kind with nothing to offer has no card.
 - **In-page navigation**: back-links top-left, prev/next lesson footer chain.
 
 ## Motion

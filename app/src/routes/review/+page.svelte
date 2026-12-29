@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { OFFLINE_REVIEWS } from '$lib/features';
+  import SaveOffline from '$lib/offline/SaveOffline.svelte';
+  import { waiting } from '$lib/offline/queue';
   import Meta from '$lib/seo/Meta.svelte';
   import SentenceCredit from '$lib/dictionary/SentenceCredit.svelte';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
@@ -20,21 +24,49 @@
 
   // The sitting: it loses the other cards of a word that an answer set aside.
   let queue = $derived(data.due);
+  const blocked = $derived($offline && !OFFLINE_REVIEWS);
+  let scheduler: typeof import('$lib/engine/offline-reviews') | undefined;
+  let restoring = $state(OFFLINE_REVIEWS);
+  let localSchedule = $state('');
+  onMount(async () => {
+    if (!OFFLINE_REVIEWS || !data.user) return;
+    try {
+      scheduler = await import('$lib/engine/offline-reviews');
+      const pending = await waiting(data.user.id).catch(() => []);
+      if (pending.length) queue = scheduler.dueOffline(data.due, pending, new Date(), data.remaining);
+    } finally {
+      restoring = false;
+    }
+  });
   const current = $derived(queue[index] ?? null);
   const hear = $derived(current?.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word');
   const NO_CONNECTION = 'You are offline. You can answer this card when you are connected again, because your answer decides when it comes back.';
 
   function send(answer: AnswerClass, selfGraded?: SelfGrade) {
-    const { srsItemId, skill, modality, direction } = current!;
+    const { srsItemId, skill, modality, direction, state } = current!;
+    const event = newAnswerEvent(data.user?.id);
     if (index === 0) track(EVENTS.reviewSession);
-    // Not awaited: retries must not hold up the next card.
-    sendAnswer('/api/review', { srsItemId, skill, modality, direction, result: answer, selfGraded, ...newAnswerEvent(data.user?.id) }, async (res) => {
-      if (!(await res.json().catch(() => null))?.setAside) return;
+    function setAside() {
       // Kept: what is behind the learner, and an answered card that is still being looked at.
       const kept = queue.filter((c, i) => i < index || (i === index && result) || c.srsItemId !== srsItemId);
       if (kept[index] !== current) reset();
       queue = kept;
+    }
+    sendAnswer('/api/review', { srsItemId, skill, modality, direction, result: answer, selfGraded, ...event }, async (res) => {
+      if (OFFLINE_REVIEWS) window.dispatchEvent(new Event('review-saved'));
+      if ((await res.json().catch(() => null))?.setAside) setAside();
     });
+    if (scheduler && state && $offline) {
+      const { card, setAside } = scheduler.gradeOffline(state, answer, selfGraded, new Date(event.occurredAt));
+      localSchedule = card.intervalDays
+        ? `Next review in ${card.intervalDays} ${card.intervalDays === 1 ? 'day' : 'days'} on this device.`
+        : 'Due again when you reopen Review.';
+      // Leave this card in place until next() has moved past it.
+      if (setAside) {
+        localSchedule = 'Word set aside until you bring it back online.';
+        queue = queue.filter((c, i) => i <= index || c.srsItemId !== srsItemId);
+      }
+    }
   }
 
   function reset() {
@@ -55,7 +87,7 @@
 
   /** Sent at once, so that leaving the page does not lose it. */
   function answer(given: AnswerClass) {
-    if (result || $offline) return;
+    if (result || blocked) return;
     result = given;
     send(given);
   }
@@ -83,27 +115,35 @@
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
-        class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+        class="mt-1 block w-full rounded-md border border-divider px-3 py-2 text-base font-normal"
       />
     </label>
     {#if !result}
-      <button disabled={$offline} class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover disabled:opacity-60">Check</button>
+      <button disabled={blocked} class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover disabled:opacity-60">Check</button>
     {/if}
   </form>
 {/snippet}
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>
-  <h1 class="mt-2 text-2xl font-bold text-teal-700">Review</h1>
+  <a href="/" class="text-sm text-action hover:underline">&larr; Home</a>
+  <h1 class="mt-2 text-2xl font-bold text-action">Review</h1>
 
+  {#if OFFLINE_REVIEWS}
+    <SaveOffline path="/review" title="Review" version={1} bytes={{ f: null, m: null }} />
+    {#if $offline}
+      <p role="status" class="mt-3 text-sm text-text-muted">{localSchedule} Your answers will be sent when you reconnect. Open Review online to see the updated schedule.</p>
+    {/if}
+  {/if}
   {#if data.waiting}
     <p class="mt-1 text-sm text-text-muted" data-testid="review-cap-note">
       {data.today} today, {data.waiting} more waiting. <a href="/account" class="text-action underline">Change the daily limit</a>
     </p>
   {/if}
 
-  {#if !current}
-    <p class="mt-6 text-slate-600" tabindex="-1" {@attach index > 0 && focus} data-testid="review-done">
+  {#if restoring}
+    <p role="status" class="mt-6 text-text-muted">Checking saved answers…</p>
+  {:else if !current}
+    <p class="mt-6 text-text-muted" tabindex="-1" {@attach index > 0 && focus} data-testid="review-done">
       {queue.length ? 'That’s all for now.' : data.waiting ? 'That’s all for today.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
@@ -116,7 +156,7 @@
           {@attach index > 0 && focus}
           aria-live="polite"
           onclick={() => (flipped = !flipped)}
-          class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
+          class="mt-6 w-full rounded-xl border border-panel-line bg-card p-10 text-center text-xl font-semibold text-text shadow-md hover:bg-panel"
         >
           <span class="sr-only">flip review card:</span>
           {#if flipped}{current.payload.back}{:else}<span lang="hu">{current.payload.front}</span>{/if}
@@ -129,7 +169,7 @@
         {/if}
         {#if flipped}
           <div class="mt-4">
-            {#if $offline}
+            {#if blocked}
               <p role="status" class="text-center text-sm text-warning-strong" data-testid="no-grading">
                 You are offline. You can grade this card when you are connected again, because your grade decides when it comes back.
               </p>
@@ -139,7 +179,7 @@
           </div>
         {/if}
       {:else}
-        <div class="mt-6 rounded-xl border border-slate-200 bg-white p-6 text-center shadow-md" data-testid="review-{current.type}">
+        <div class="mt-6 rounded-xl border border-panel-line bg-card p-6 text-center shadow-md" data-testid="review-{current.type}">
           {#if current.type === 'gap'}
             {@const gap = current.gap}
             <p lang="hu" class="text-xl font-semibold text-text-strong" data-testid="gap-sentence">
@@ -157,14 +197,14 @@
                 {#each current.options as option, i (option)}
                   <button
                     onclick={() => ((chosen = option), answer(option === current.payload.back ? 'correct' : 'wrong'))}
-                    disabled={!!result || $offline}
+                    disabled={!!result || blocked}
                     {@attach index > 0 && i === 0 && focus}
                     aria-pressed={chosen === option}
                     class="min-h-11 rounded-md border px-3 py-2 text-base {result && option === current.payload.back
-                      ? 'border-emerald-500 bg-success-tint font-semibold'
+                      ? 'border-success-border bg-success-tint font-semibold'
                       : chosen === option
-                        ? 'border-red-400'
-                        : 'border-slate-300 hover:bg-slate-50'}">{option}</button
+                        ? 'border-error-border'
+                        : 'border-field-line hover:bg-panel'}">{option}</button
                   >
                 {/each}
               </div>
@@ -173,7 +213,7 @@
             {/if}
           {/if}
 
-          {#if $offline && !result}
+          {#if blocked && !result}
             <p role="status" class="mt-3 text-sm text-warning-strong" data-testid="no-grading">{NO_CONNECTION}</p>
           {/if}
           <div role="status" aria-atomic="true">
@@ -212,7 +252,7 @@
             <div class="mt-3 flex flex-wrap items-center gap-4">
               <form method="POST" action="?/retry">
                 <input type="hidden" name="id" value={item.srsItemId} />
-                <button class="min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint">Try again</button>
+                <button disabled={OFFLINE_REVIEWS && $offline} class="min-h-11 rounded-md border border-action-line disabled:opacity-60 px-4 text-sm font-semibold text-action hover:bg-action-tint">Try again</button>
               </form>
               {#if item.lemma && data.dictionary}
                 <a href={entryPath(item.lemma)} class="text-sm text-action underline">In the dictionary</a>

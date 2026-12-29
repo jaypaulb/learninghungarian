@@ -22,6 +22,8 @@ COPY src/lib/engine ./src/lib/engine
 COPY content ./content
 # the content importer checks audio against the manifest, not the files
 COPY audio-manifest.json image-manifest.json ./
+# word times for read-along highlighting (src/lib/server/stories/timings.ts)
+COPY audio-timings ./audio-timings
 COPY static ./static
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh

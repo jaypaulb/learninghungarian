@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey } from './reader';
+// @ts-ignore a script in plain JavaScript
+import { contentTypes } from '../../../scripts/content-types.mjs';
+import { blocksOf, defaultMode, paragraphsOf, repeatedDash, senseKey, wordKey } from './reader';
+import type { Story } from './story';
 
 const token = (t: string, more = {}) => ({ t, g: 'x', lemma: t.toLowerCase(), ...more });
 
@@ -60,4 +63,35 @@ it('uses marks instead of guessed breaks, keeping pictures at paragraph starts',
   const all = [...'1234567'].map((hu) => ({ hu, speaker: null, paragraph: hu === '7' }));
   expect(paragraphsOf([...all, { hu: '–', speaker: 'a' }]).map((p) => p.length)).toEqual([6, 2]);
   expect(paragraphsOf([{ ...all[0], paragraph: true }, { ...all[1], image: {} }]).map((p) => p.length)).toEqual([1, 1]);
+});
+
+it('leaves out the dash of a speech that goes on, and keeps it after the narrator', () => {
+  const s = (hu: string, more = {}) => ({ hu, speaker: null as string | null, ...more });
+  const next = s('– És nagy.');
+  const shown = (before?: ReturnType<typeof s>, after = next) => after.hu.slice(repeatedDash(after, before));
+  expect(shown(s('– Szép volt.'))).toBe('És nagy.');
+  expect(shown(s('– Szép – mondta Kati. – Régi is.'))).toBe('És nagy.');
+  expect(shown(s('– Szép – mondta –, de régi.'))).toBe('És nagy.');
+  expect(shown(s('Kati leült. – Szép volt.'))).toBe('És nagy.');
+  expect(shown(s('– Szép – mondta Kati, és leült.'))).toBe('– És nagy.');
+  expect(shown(s('Kati leült.'))).toBe('– És nagy.');
+  expect(shown()).toBe('– És nagy.');
+  expect(shown(s('– Szép volt.'), s('– És nagy.', { paragraph: true }))).toBe('– És nagy.');
+  expect(shown(s('– Szép volt.'), s('– És nagy.', { speaker: 'b' }))).toBe('– És nagy.');
+});
+
+const stories = contentTypes.find((t) => t.name === 'stories')!.discover('content', { includeDrafts: false }) as Story[];
+
+// The English has quotation marks, so it says on its own whether a speech is still open.
+// It looks only at sentences that the author joined, and takes the join as right. It does not prove that
+// both have the same speaker: with a mark missing between two speakers it passes, because the first one's
+// English ends in a quotation mark all the same. Only reading the story shows that.
+it('agrees with the English of every story about where a speech goes on', () => {
+  const joined = stories.flatMap((story) =>
+    paragraphsOf(story.sentences.map((x) => ({ ...x, speaker: x.speaker ?? null }))).flatMap((p) =>
+      p.slice(1).flatMap((x, i) => (/^[–—]/.test(x.hu) ? [{ at: `${story.id} ${x.id}`, left: repeatedDash(x, p[i]) > 0, open: /["”]$/.test(p[i].en) }] : []))
+    )
+  );
+  expect(joined.length).toBeGreaterThan(0);
+  expect(joined.filter((x) => x.left !== x.open)).toEqual([]);
 });

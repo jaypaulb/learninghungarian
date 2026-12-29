@@ -1,0 +1,58 @@
+id: citizenship-oral-10
+title: 'Citizenship oral 10: 20th-century literature, Hungarikums, citizenship'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- present two or three Hungarian writers or poets of the 20th century
+- explain what citizenship is and how it arises
+- say what a Hungarikum is, with examples, and recite the first verse of the anthem
+- explain how citizenship is gained, how it ends and how it is proved
+opening:
+  hu: Jó napot kívánok! Kezdjük a 20. századi irodalommal. Kiket ismer a korszak magyar írói és költői közül?
+  en: Good morning. Let's start with 20th-century literature. Which Hungarian writers and poets from this period do you know?
+phrases:
+- hu: Ady Endre és Kosztolányi Dezső a Nyugat című folyóiratban is publikált.
+  en: Endre Ady and Dezső Kosztolányi also published in the journal Nyugat.
+- hu: Kertész Imre 2002-ben irodalmi Nobel-díjat kapott.
+  en: Imre Kertész received the Nobel Prize in Literature in 2002.
+- hu: Az állampolgárság jogi kapcsolat egy ember és egy állam között.
+  en: Citizenship is a legal bond between a person and a state.
+- hu: Magyar állampolgár gyermeke a születésével magyar állampolgár lesz.
+  en: The child of a Hungarian citizen becomes a Hungarian citizen by birth.
+- hu: A hungarikum olyan kiemelkedő nemzeti érték, amelyet felvettek a Hungarikumok Gyűjteményébe, például a tokaji aszú vagy a halasi csipke.
+  en: A Hungarikum is an outstanding national value that has been entered in the Collection of Hungarikums, for example Tokaji aszú or Halas lace.
+- hu: Isten, áldd meg a magyart / Jó kedvvel, bőséggel,
+  en: God, bless the Hungarians with good cheer and plenty, (the anthem, lines 1–2)
+- hu: Nyújts feléje védő kart, / Ha küzd ellenséggel;
+  en: Reach out a protecting arm to them when they fight the enemy; (lines 3–4)
+- hu: Balsors akit régen tép, / Hozz rá víg esztendőt,
+  en: To those long torn by ill fate, bring a happy year, (lines 5–6)
+- hu: Megbűnhődte már e nép / A múltat s jövendőt!
+  en: This people has already paid for the past and the future! (lines 7–8)
+- hu: Aki nem magyar állampolgár, honosítással szerezheti meg az állampolgárságot.
+  en: Someone who is not a Hungarian citizen can gain citizenship by naturalisation.
+- hu: Az állampolgárság megszűnhet lemondással vagy visszavonással, például ha valaki hamis adatokkal szerezte meg.
+  en: Citizenship can end by renunciation or by withdrawal, for example if someone gained it with false information.
+- hu: A magyar állampolgárságot például érvényes magyar személyazonosító igazolvánnyal vagy magyar útlevéllel lehet igazolni.
+  en: Hungarian citizenship can be proved, for example, with a valid Hungarian identity card or passport.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 19 and 20, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- "Goal 1 (literature): Nyugat (the journal) (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Nyugat_(foly%C3%B3irat)"
+- "Goal 1 (literature): The Nobel Prize in Literature 2002, https://www.nobelprize.org/prizes/literature/2002/summary/"
+- "Goal 2 (citizenship): The Fundamental Law of Hungary, Article G(1), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 2: Act III of 2002 on the European Convention on Nationality, Article 2, https://njt.jog.gov.hu/jogszabaly/2002-3-00-00"
+- "Goal 3 (emblems): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 48, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=48"
+- "Goal 3 (emblems): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 8, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=8"
+- "Goal 3: Act XXX of 2012 on Hungarian national values and Hungarikums, §1, https://njt.jog.gov.hu/jogszabaly/2012-30-00-00"
+- "Goal 4 (citizenship): Act LV of 1993 on Hungarian citizenship, §4, §8, §9 and §10, https://njt.jog.gov.hu/jogszabaly/1993-55-00-00"
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

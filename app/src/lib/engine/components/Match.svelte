@@ -20,7 +20,7 @@
       <label class="flex flex-wrap items-center justify-between gap-2">
         <span>{item}</span>
         <select
-          class="min-h-11 w-full rounded-md border border-slate-500 bg-card px-2 sm:w-64"
+          class="min-h-11 w-full rounded-md border border-field-strong bg-card px-2 sm:w-64"
           value={String(value?.[l] ?? '')}
           onchange={(e) => choose(l, e)}
         >

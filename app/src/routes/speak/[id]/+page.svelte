@@ -3,7 +3,7 @@
   import { invalidateAll } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
   import { voice } from '$lib/voice';
-  import { startRecording, type Recording } from '$lib/speech/record';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
   import {
     HUNGARIAN_LETTERS,
     isOver,
@@ -187,6 +187,10 @@
   }
 
   async function transcribe(audio: Blob) {
+    if (audio.size > MAX_AUDIO_BYTES) {
+      problem = TOO_LARGE;
+      return void (phase = 'idle');
+    }
     phase = 'transcribing';
     const form = new FormData();
     form.append('audio', audio, 'speech.webm');
@@ -303,7 +307,7 @@
         <div class="mt-2 flex flex-wrap gap-2">
           <button type="submit" class={primary} disabled={busy || !input.trim()}>Send</button>
           {#if phase === 'recording'}
-            <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
+            <button type="button" class="{button} animate-pulse bg-error text-on-action" onclick={() => recorder?.stop()}>■ Stop recording</button>
           {:else}
             <button type="button" class={secondary} disabled={busy || phase !== 'idle'} onclick={record}>
               {phase === 'transcribing' ? 'Listening to you…' : '🎤 Speak your reply'}

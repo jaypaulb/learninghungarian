@@ -7,9 +7,10 @@
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import HuText from '$lib/word/HuText.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import type { SayItStep } from './say-it';
   import type { DrillItem } from './types';
 
-  let { drillId, items, onAgain }: { drillId: string; items: DrillItem[]; onAgain: () => Promise<unknown> } = $props();
+  let { drillId, items, SayIt, onAgain }: { drillId: string; items: DrillItem[]; SayIt?: SayItStep; onAgain: () => Promise<unknown> } = $props();
 
   let index = $state(0);
   let results = $state<(AnswerClass | 'skipped')[]>([]); // the first answer to each item counts
@@ -17,6 +18,7 @@
   let loading = $state(false);
   let next = $state<HTMLButtonElement>();
   let summary = $state<HTMLElement>();
+  let step = $state<{ focus: () => void }>();
   const sending: Promise<void>[] = [];
 
   const item = $derived(items[index]);
@@ -40,7 +42,7 @@
     const endsRound = index === items.length - 1;
     if (page.data.user) sending.push(sendAnswer('/api/attempts', { ref, result, endsRound, ...event }));
     // Not at once: the Enter that checked the answer would go on to press the button.
-    setTimeout(() => next?.focus());
+    setTimeout(() => (step ?? next)?.focus());
   }
 
   let progress = $state<HTMLParagraphElement>();
@@ -98,6 +100,7 @@
       {/if}
     </div>
     {#if answered}
+      {#if item.say && SayIt}{#key index}<SayIt bind:this={step} {...item.say} />{/key}{/if}
       <button bind:this={next} onclick={goOn} class="{button} mt-4">{index + 1 < items.length ? 'Next' : 'See your score'}</button>
     {/if}
   </div>

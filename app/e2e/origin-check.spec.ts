@@ -6,6 +6,7 @@ import pg from 'pg';
 import { test, expect } from './helpers/test';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { buildApp, copyApp, startApp } from './helpers/app';
+import { WITH_LANGUAGES } from './helpers/languages';
 import { STATE_CHANGING } from './helpers/state-changing';
 
 // Requests here are made with Node's fetch, which adds no Origin and no content type of its own.
@@ -182,6 +183,25 @@ async function word(path: string, more: Record<string, unknown> = {}) {
   return learner(path, { entryId, ...more });
 }
 
+async function classCase(action: 'assign' | 'preview' | 'join' | 'leave' | 'replaceCode' | 'removeMember'): Promise<Case> {
+  const teacher = await learner('/classes?/create', form({ name: 'Evening class' }), 303);
+  await own(teacher);
+  const { id } = (await exported(teacher.headers!)).classes[0];
+  const path = '/classes?/' + action;
+  if (action === 'assign')
+    return { ...teacher, path, body: form({ classId: id, item: 'lesson:a1-alphabet', due: '2030-01-15' }) };
+  const codes = () => sql('SELECT join_code AS code FROM classes WHERE id = $1', [id]);
+  if (action === 'replaceCode') return { ...teacher, path, body: form({ classId: id }), state: codes };
+  const [{ code }] = await codes();
+  const member = await learner(path, form({ code, classId: id, nickname: 'Sam', agree: 'yes' }), 303);
+  if (action === 'preview')
+    return { ...member, ok: 200, answers: async (res) => expect(await res.text()).toContain('Evening class') };
+  if (action === 'leave' || action === 'removeMember') await own({ ...member, path: '/classes?/join' });
+  if (action === 'removeMember')
+    return { ...teacher, path, body: form({ classId: id, nickname: 'Sam' }), state: member.state };
+  return member;
+}
+
 const EXAM = '/exams/sample-how-it-works/run';
 
 /** An exam that is being sat: in its first section, or with that one handed in and `begun` or not the next. */
@@ -238,6 +258,21 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       body.append('audio', new Blob([new Uint8Array([1, 2, 3])], { type: 'audio/webm' }), 'speech.webm');
       body.append('exerciseId', 'a1-alphabet-ex10');
       return learner('/api/speech', body);
+    }
+  ],
+  [
+    '/api/pronounce',
+    async () => {
+      const body = new FormData();
+      const recording = readFileSync(new URL('./fixtures/recording/silence.webm', import.meta.url));
+      body.append('audio', new Blob([new Uint8Array(recording)], { type: 'audio/webm' }), 'speech.webm');
+      body.append('word', 'bal');
+      body.append('other', 'bál');
+      return {
+        ...(await learner('/api/pronounce', body)),
+        state: nothing,
+        answers: async (res) => expect(await res.json()).toEqual({ other: true })
+      };
     }
   ],
   [
@@ -324,8 +359,16 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       return { path: '/forgot', body: form({ email }), ok: 200, state };
     }
   ],
+  ['/language', () => learner('/language', form({ lang: 'de' }), 303)],
   ['/session', () => learner('/session', { segments: [[Date.now() - 60_000, Date.now()]] })],
   ['/?/minutes', () => learner('/?/minutes', form({ minutes: '10' }))],
+  ['/classes?/create', () => learner('/classes?/create', form({ name: 'Morning class' }), 303)],
+  ['/classes?/assign', () => classCase('assign')],
+  ['/classes?/preview', () => classCase('preview')],
+  ['/classes?/join', () => classCase('join')],
+  ['/classes?/replaceCode', () => classCase('replaceCode')],
+  ['/classes?/removeMember', () => classCase('removeMember')],
+  ['/classes?/leave', () => classCase('leave')],
   ['/account?/delete', () => learner('/account?/delete', form({}), 303)],
   ['/account?/goal', () => learner('/account?/goal', form({ minutes: '20' }), 200)],
   [
@@ -408,7 +451,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/api/placement', () => learner('/api/placement', { level: 'A2' })],
   ['/read/[storyId]/progress', () => learner('/read/story-reader-test/progress', { position: 1 })],
   ['/read/[storyId]/review', () => learner('/read/story-ending-test/review', {})],
-  ['/exams/cultural-knowledge/[topic]/review', () => learner('/exams/cultural-knowledge/symbols/review', {})],
+  ['/exams/[track=track]/[topic]/review', () => learner('/exams/cultural-knowledge/symbols/review', {})],
   [
     '/api/read/analyze',
     async () => {
@@ -418,32 +461,32 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   ['/api/can-do', () => learner('/api/can-do', { id: 'a1-greet', done: true })],
-  ['/exams/[examId]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
-  ['/exams/[examId]/run?/finish', async () => (await exam('questions')).finish],
-  ['/exams/[examId]/run?/begin', async () => (await exam('listening', false)).begin],
+  ['/exams/[examId=paper]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
+  ['/exams/[examId=paper]/run?/finish', async () => (await exam('questions')).finish],
+  ['/exams/[examId=paper]/run?/begin', async () => (await exam('listening', false)).begin],
   [
-    '/exams/[examId]/run/answer',
+    '/exams/[examId=paper]/run/answer',
     async () => {
       const { attemptId, json } = await exam('questions');
       return json('/answer', { attemptId, sectionId: 'questions', answers: { shop: 0 }, revisions: { shop: 1 } });
     }
   ],
   [
-    '/exams/[examId]/run/play',
+    '/exams/[examId=paper]/run/play',
     async () => {
       const { attemptId, json } = await exam('listening');
       return json('/play', { attemptId, sectionId: 'listening', part: 0, voice: 'f' });
     }
   ],
   [
-    '/exams/[examId]/run/speak',
+    '/exams/[examId=paper]/run/speak',
     async () => {
       const { c, attemptId } = await oral();
       return { ...c, ok: 200, path: `${ORAL}/run/speak`, body: { action: 'next', attemptId, sectionId: 'speaking', from: 0 } };
     }
   ],
   [
-    '/exams/[examId]/run/transcribe',
+    '/exams/[examId=paper]/run/transcribe',
     async () => {
       const { c, attemptId } = await oral();
       const body = new FormData();
@@ -460,7 +503,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   [
-    '/exams/[examId]/results/[attemptId]?/mark',
+    '/exams/[examId=paper]/results/[attemptId]?/mark',
     async () => {
       const { c, attemptId } = await oral();
       const speak = (body: object) => own({ ...c, path: `${ORAL}/run/speak`, body: { attemptId, sectionId: 'speaking', ...body } });
@@ -471,7 +514,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   [
-    '/exams/[examId]/results/[attemptId]/mark',
+    '/exams/[examId=paper]/results/[attemptId]/mark',
     async () => {
       const { attemptId, finish, json } = await exam('listening');
       await own({ ...finish, body: form({ attemptId, sectionId: 'listening', answers: '{}', revisions: '{}' }) });
@@ -557,26 +600,33 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
 
 for (const [name, make] of CASES) {
   test(`${name} refuses a cross-site request, changes nothing, and takes a normal one`, async () => {
-    const c = await make();
-    const before = await c.state();
-    for (const [what, origin, withType, status] of [
-      ['foreign origin', FOREIGN, true, 403],
-      ['opaque origin', 'null', true, 403],
-      ['no origin', null, true, 403],
-      ['foreign origin, no content type', FOREIGN, false, 403],
-      ['no origin, no content type', null, false, 403],
-      ['own origin, no content type', base, false, 415]
-    ] as const) {
-      const res = await post(c, origin, withType);
-      expect(res.status, what).toBe(status);
-      expect(res.headers.getSetCookie(), what).toEqual([]);
-    }
-    expect(await c.state()).toEqual(before);
+    // The shared test stack offers no language to choose, and has no such address.
+    const own = name === '/language' ? await startApp(WITH_LANGUAGES) : undefined;
+    const at = own?.url ?? base;
+    try {
+      const c = await make();
+      const before = await c.state();
+      for (const [what, origin, withType, status] of [
+        ['foreign origin', FOREIGN, true, 403],
+        ['opaque origin', 'null', true, 403],
+        ['no origin', null, true, 403],
+        ['foreign origin, no content type', FOREIGN, false, 403],
+        ['no origin, no content type', null, false, 403],
+        ['own origin, no content type', at, false, 415]
+      ] as const) {
+        const res = await post(c, origin, withType, at);
+        expect(res.status, what).toBe(status);
+        expect(res.headers.getSetCookie(), what).toEqual([]);
+      }
+      expect(await c.state()).toEqual(before);
 
-    const res = await post(c, base);
-    expect(res.status).toBe(c.ok);
-    if (c.answers) await c.answers(res);
-    else expect(await c.state()).not.toEqual(before);
+      const res = await post(c, at, true, at);
+      expect(res.status).toBe(c.ok);
+      if (c.answers) await c.answers(res);
+      else expect(await c.state()).not.toEqual(before);
+    } finally {
+      own?.app.kill();
+    }
   });
 }
 

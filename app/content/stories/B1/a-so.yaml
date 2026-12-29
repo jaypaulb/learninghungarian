@@ -4,7 +4,7 @@ titleEn: "Salt"
 level: B1
 series: classics
 position: 1
-version: 1
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["só", "király", "királyné", "ország", "édesapa"]
@@ -60,6 +60,7 @@ sentences:
   - id: s3
     hu: "Egy nap magához hívta őket. – Annak adom a legszebb országot, aki a legjobban szeret engem – mondta."
     en: "One day he called them to him. \"I'll give the most beautiful country to the one who loves me best,\" he said."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "nap", g: "day", lemma: "nap" }
@@ -80,6 +81,7 @@ sentences:
   - id: s4
     hu: "– Úgy szeretem, édesapám, mint a virág az esőt – mondta a legidősebb lány."
     en: "\"I love you as a flower loves the rain, Father,\" said the eldest girl."
+    paragraph: true
     tokens:
       - { t: "Úgy", g: "so", lemma: "úgy" }
       - { t: "szeretem", g: "I love you (formal)", lemma: "szeret", parts: ["szeret", "em"] }
@@ -96,6 +98,7 @@ sentences:
   - id: s5
     hu: "– Én pedig úgy szeretem, mint a hal a vizet – mondta a középső. Az öreg királynak mindkét válasz nagyon tetszett."
     en: "\"And I love you as a fish loves water,\" said the middle one. The old king liked both answers very much."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "pedig", g: "and", lemma: "pedig" }
@@ -117,8 +120,9 @@ sentences:
       - { t: "nagyon", g: "very", lemma: "nagyon" }
       - { t: "tetszett", g: "was pleasing", lemma: "tetszik", parts: ["tetsz", "ett"] }
   - id: s6
-    hu: "– És te hogyan szeretsz engem? – kérdezte a legkisebb lányától. – Úgy, édesapám, ahogy az emberek a sót."
-    en: "\"And how do you love me?\" he asked his youngest daughter. \"The way people love salt, Father.\""
+    hu: "– És te hogyan szeretsz engem? – kérdezte a legkisebb lányától."
+    en: "\"And how do you love me?\" he asked his youngest daughter."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you", lemma: "te" }
@@ -129,6 +133,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "legkisebb", g: "youngest", lemma: "kis", parts: ["leg", "kis", "ebb"] }
       - { t: "lányától", g: "his daughter (from)", lemma: "lány", parts: ["lány", "á", "tól"] }
+  - id: s27
+    hu: "– Úgy, édesapám, ahogy az emberek a sót."
+    en: "\"The way people love salt, Father.\""
+    paragraph: true
+    tokens:
       - { t: "Úgy", g: "in the way", lemma: "úgy" }
       - { t: "édesapám", g: "Father (my)", lemma: "édesapa", parts: ["édesapá", "m"] }
       - { t: "ahogy", g: "as", lemma: "ahogy" }
@@ -139,6 +148,7 @@ sentences:
   - id: s7
     hu: "A király nagyon mérges lett. – A sót?! Azt a fehér port? Mindennap ott van az asztalon, és senki sem figyel rá!"
     en: "The king became very angry. \"Salt?! That white powder? It's on the table every day, and nobody pays any attention to it!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "király", g: "king", lemma: "király" }
@@ -162,8 +172,9 @@ sentences:
       - { t: "figyel", g: "pays attention", lemma: "figyel" }
       - { t: "rá", g: "to it", lemma: "ő" }
   - id: s8
-    hu: "– Édesapám, a só nagyon... – kezdte a lány. – Elég! Menj el az országomból, és ne is gyere vissza!"
-    en: "\"Father, salt is very...\" the girl began. \"Enough! Leave my country, and don't come back!\""
+    hu: "– Édesapám, a só nagyon... – kezdte a lány."
+    en: "\"Father, salt is very...\" the girl began."
+    paragraph: true
     tokens:
       - { t: "Édesapám", g: "Father (my)", lemma: "édesapa", parts: ["Édesapá", "m"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -172,6 +183,11 @@ sentences:
       - { t: "kezdte", g: "began", lemma: "kezd", parts: ["kezd", "t", "e"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s28
+    hu: "– Elég! Menj el az országomból, és ne is gyere vissza!"
+    en: "\"Enough! Leave my country, and don't come back!\""
+    paragraph: true
+    tokens:
       - { t: "Elég", g: "enough", lemma: "elég" }
       - { t: "Menj", g: "go!", lemma: "megy" }
       - { t: "el", g: "away", lemma: "el" }
@@ -185,6 +201,7 @@ sentences:
   - id: s9
     hu: "A lány sírt, de hiába. Egyedül ment el otthonról, és este egy nagy erdőbe ért."
     en: "The girl cried, but in vain. She left home alone, and in the evening she came to a great forest."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -220,6 +237,7 @@ sentences:
   - id: s11
     hu: "Egyszer egy fiatal király járt arra. Meglátta a lányt a fák között, és megkérdezte tőle, kicsoda."
     en: "One day a young king passed that way. He saw the girl among the trees and asked her who she was."
+    paragraph: true
     tokens:
       - { t: "Egyszer", g: "once", lemma: "egyszer" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -281,6 +299,7 @@ sentences:
   - id: s14
     hu: "Boldogan éltek, de a fiatal királyné néha szomorúan nézett ki az ablakon. – Mi a baj? – kérdezte a férje."
     en: "They lived happily, but sometimes the young queen looked sadly out of the window. \"What's the matter?\" asked her husband."
+    paragraph: true
     tokens:
       - { t: "Boldogan", g: "happily", lemma: "boldogan" }
       - { t: "éltek", g: "lived", lemma: "él" }
@@ -303,6 +322,7 @@ sentences:
   - id: s15
     hu: "Akkor a királyné végre elmesélte neki, mit mondott a sóról az apjának. A férje gondolkodott egy kicsit, aztán mosolyogni kezdett."
     en: "Then at last the queen told him what she had said to her father about salt. Her husband thought a little, then began to smile."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "a", g: "the", lemma: "a" }
@@ -327,6 +347,7 @@ sentences:
   - id: s16
     hu: "– Meghívom ebédre édesapádat – mondta. – Te várj a másik szobában, és ne szólj semmit!"
     en: "\"I'll invite your father to lunch,\" he said. \"You wait in the other room, and don't say anything!\""
+    paragraph: true
     tokens:
       - { t: "Meghívom", g: "I'll invite", lemma: "meghív", parts: ["Meghív", "om"] }
       - { t: "ebédre", g: "to lunch", lemma: "ebéd", parts: ["ebéd", "re"] }
@@ -344,6 +365,7 @@ sentences:
   - id: s17
     hu: "Az öreg király el is jött. Leült az asztalhoz, és a szolgák egymás után hozták a gyönyörű ételeket."
     en: "And the old king did come. He sat down at the table, and the servants brought one beautiful dish after another."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "öreg", g: "old", lemma: "öreg" }
@@ -402,6 +424,7 @@ sentences:
   - id: s20
     hu: "Az öreg király egyre éhesebb lett. – Barátom, milyen szakácsod van neked? – kérdezte végül. – Nincs só az ételben!"
     en: "The old king got hungrier and hungrier. \"My friend, what kind of cook do you have?\" he asked in the end. \"There's no salt in the food!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "öreg", g: "old", lemma: "öreg" }
@@ -423,6 +446,7 @@ sentences:
   - id: s21
     hu: "– Tudom – felelte a fiatal király. – Azt hallottam, hogy nem szereti a sót."
     en: "\"I know,\" answered the young king. \"I heard that you don't like salt.\""
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -439,6 +463,7 @@ sentences:
   - id: s22
     hu: "– Ki mondott ilyet? – kiáltotta az öreg király. – Só nélkül semmi sem jó! Só nélkül élni sem lehet!"
     en: "\"Who said such a thing?\" cried the old king. \"Without salt nothing is any good! Without salt you can't even live!\""
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
@@ -460,6 +485,7 @@ sentences:
   - id: s23
     hu: "Aztán hirtelen elhallgatott. Csak most értette meg, mit mondott neki a legkisebb lánya."
     en: "Then he suddenly fell silent. Only now did he understand what his youngest daughter had said to him."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "hirtelen", g: "suddenly", lemma: "hirtelen" }
@@ -477,6 +503,7 @@ sentences:
   - id: s24
     hu: "Kinyílt az ajtó, és bejött a fiatal királyné. Az öreg király sírt örömében, és bocsánatot kért tőle."
     en: "The door opened, and the young queen came in. The old king wept for joy and asked her to forgive him."
+    paragraph: true
     tokens:
       - { t: "Kinyílt", g: "opened", lemma: "kinyílik", checked: "ki (out) and nyílik (to open) together: to come open" }
       - { t: "az", g: "the", lemma: "az" }
@@ -498,6 +525,7 @@ sentences:
   - id: s25
     hu: "– Nem haragszom, édesapám – mondta a lány, és elé tette a sót. – De most már egyen, mert kihűl a leves!"
     en: "\"I'm not angry, Father,\" said the girl, and put the salt in front of him. \"But please eat now, or the soup will get cold!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "haragszom", g: "I am angry", lemma: "haragszik", parts: ["haragsz", "om"] }
@@ -521,6 +549,7 @@ sentences:
   - id: s26
     hu: "Így kapta meg a legkisebb lány a legszebb országot. Az öreg király asztalán pedig ezután mindig ott volt a só egy kis aranydobozban."
     en: "That is how the youngest daughter got the most beautiful country. And from then on the old king always kept salt on his table, in a little gold box."
+    paragraph: true
     tokens:
       - { t: "Így", g: "in this way", lemma: "így" }
       - { t: "kapta", g: "got", lemma: "kap", parts: ["kap", "t", "a"] }

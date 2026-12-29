@@ -4,14 +4,16 @@ import type { TodayCardSource } from '..';
 export default {
   area: 'review',
   order: 20,
-  async load(_db, userId) {
+  async load(_db, userId, t) {
     const { due, today, waiting } = await dueToday(userId);
     if (due === 0) return null;
     const title = !waiting
-      ? `${due} word${due === 1 ? '' : 's'} due for review`
+      ? due === 1
+        ? t('1 word due for review')
+        : t('{n} words due for review', { n: due })
       : today
-        ? `${today} today, ${waiting} more waiting`
-        : `Today’s reviews are done, ${waiting} more waiting`;
-    return { title, action: today ? 'Review now' : 'Open review', href: '/review' };
+        ? t('{n} today, {waiting} more waiting', { n: today, waiting })
+        : t('Today’s reviews are done, {n} more waiting', { n: waiting });
+    return { title, action: today ? t('Review now') : t('Open review'), href: '/review' };
   }
 } satisfies TodayCardSource;

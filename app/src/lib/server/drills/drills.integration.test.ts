@@ -3,6 +3,7 @@ import { eq, sql } from 'drizzle-orm';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { english } from '$lib/i18n';
 import { getDb } from '$lib/server/db';
 import { attemptLog, drillFrames, drills, reviewLog, userSkillState } from '$lib/server/db/schema';
 import practiceCard from '$lib/server/today/cards/practice';
@@ -62,6 +63,8 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
         const [item] = await itemsOf('t', [frame(pos, word, [...tags]) as never]);
         expect(item.exercise.payload).toMatchObject({ answer: form });
       }
+      const mixed = await itemsOf('t', [frame('verb', 'vár', ['1sg', 'indefinite', 'present']), frame('noun', 'vár', ['inessive', 'sg'])] as never);
+      expect(mixed.map((item) => item.exercise.payload)).toMatchObject([{ answer: 'várok' }, { answer: 'várban' }]);
       await expect(run([doc({}, { frames: [frame('noun', 'vár', ['1sg', 'indefinite', 'present'])] })])).rejects.toThrow('"vár" has no such form');
       expect(await itemsOf('t', [frame('noun', 'vár', ['1sg', 'indefinite', 'present']) as never])).toEqual([]);
     });
@@ -222,10 +225,10 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
   it('suggests a drill for a weak skill, on the hub and on Today', async () => {
     const userId = await newUser();
     expect(await suggestedDrills(userId)).toEqual([]);
-    expect(await practiceCard.load(getDb(), userId)).toBeNull();
+    expect(await practiceCard.load(getDb(), userId, english)).toBeNull();
     for (let i = 0; i < 5; i++) await recordDrillAnswer(userId, `drill:${DRILL}:i-am:bolt`, 'accent');
     expect((await suggestedDrills(userId)).map((d) => d.id)).toEqual([DRILL]);
-    expect(await practiceCard.load(getDb(), userId)).toMatchObject({ action: expect.stringMatching(/^Practise: /), href: `/practice/${DRILL}` });
+    expect(await practiceCard.load(getDb(), userId, english)).toMatchObject({ action: expect.stringMatching(/^Practise: /), href: `/practice/${DRILL}` });
     const listed = (await listDrills(userId)).find((d) => d.id === DRILL)!;
     expect(listed.score).toBeCloseTo(0.7, 5);
     expect((await listDrills(null)).find((d) => d.id === DRILL)!.score).toBeNull();
@@ -238,7 +241,7 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
       const [heard, written] = items;
       expect(heard).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:1:00', sentence: 'egy óra', translation: '1:00' });
       expect(heard.exercise).toMatchObject({ type: 'listening', payload: { mode: 'transcribe', quantity: { of: 'time', value: '1:00' } } });
-      expect((heard.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/n\/\w+\.mp3$/);
+      expect((heard.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/n\/\w+\.mp3\?v=[a-f0-9]{12}$/);
       expect(written).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:write-1:00', exercise: { type: 'fill_blank' } });
       // The second voice has an address of its own, which the voice switch leaves alone.
       expect((items[2].exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/m\//);

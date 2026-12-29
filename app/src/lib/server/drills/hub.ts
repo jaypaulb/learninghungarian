@@ -28,7 +28,9 @@ export async function listDrills(userId: string | null) {
 
 /** One drill for each of the learner's three weakest skills that has one, weakest first. */
 export async function suggestedDrills(userId: string): Promise<{ id: string; title: string }[]> {
-  const [skills, all] = [await weakest(userId, 3), await listDrills(null)];
+  const skills = await weakest(userId, 3);
+  if (!skills.length) return [];
+  const all = await listDrills(null);
   return skills.flatMap((skill) => all.find((d) => d.skill === skill && !d.checking) ?? []);
 }
 

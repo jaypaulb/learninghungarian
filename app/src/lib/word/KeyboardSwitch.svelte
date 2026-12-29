@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { keyboardWords, restoreKeyboardWords, setKeyboardWords } from './keyboard';
@@ -15,7 +16,7 @@
 </script>
 
 {#if page.data.dictionary || always}
-  <label class="flex min-h-11 w-fit cursor-pointer has-[:disabled]:cursor-default has-[:disabled]:opacity-60 items-center gap-2 text-sm text-text-muted">
+  <label lang={$t.own} class="flex min-h-11 w-fit cursor-pointer has-[:disabled]:cursor-default has-[:disabled]:opacity-60 items-center gap-2 text-sm text-text-muted">
     <input
       type="checkbox"
       role="switch"
@@ -24,6 +25,6 @@
       disabled={!ready}
       onchange={(e) => setKeyboardWords(e.currentTarget.checked)}
     />
-    Look up words with the keyboard
+    {$t('Look up words with the keyboard')}
   </label>
 {/if}

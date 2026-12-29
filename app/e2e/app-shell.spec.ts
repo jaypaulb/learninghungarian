@@ -36,6 +36,17 @@ test.describe('nothing switched on', () => {
     expect((await request.get(`${site.url}/read`)).status()).toBe(404);
   });
 
+  test('the podcast has no menu link, sitemap entry, feed or audio when off', async ({ page, request }) => {
+    await page.goto(site.url + '/more');
+    await expect(page.locator('a[href^="/podcast"]')).toHaveCount(0);
+    for (const path of ['/podcast', '/podcast.xml', '/podcast.xml?voice=m', '/podcast/' + 'a'.repeat(64) + '.mp3']) {
+      expect((await request.get(site.url + path)).status()).toBe(404);
+    }
+    expect(await (await request.get(site.url + '/sitemap.xml')).text()).not.toContain('/podcast');
+    await page.goto(site.url + '/help');
+    await expect(page.getByRole('main')).not.toContainText(/podcast/i);
+  });
+
   test('saving for offline is off too: no list, no button on a lesson, no section in the manual', async ({ page, request }) => {
     expect((await request.get(`${site.url}/offline`)).status()).toBe(404);
     await page.goto(`${site.url}/learn/a1-smoke-test`);
@@ -56,7 +67,7 @@ test.describe('nothing switched on', () => {
       const registered = () => page.evaluate(() => navigator.serviceWorker.getRegistration('/').then((r) => !!r));
       await page.goto(`${site.url}/about`);
       await waitForHydration(page);
-      await page.evaluate(() => navigator.serviceWorker.register('/service-worker.js', { type: 'module' }).then(() => navigator.serviceWorker.ready));
+      await page.evaluate(() => navigator.serviceWorker.register('/service-worker.js').then(() => navigator.serviceWorker.ready));
       expect(await registered()).toBe(true);
       await page.reload();
       await expect.poll(registered).toBe(false);

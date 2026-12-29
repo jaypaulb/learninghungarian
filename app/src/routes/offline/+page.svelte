@@ -4,7 +4,7 @@
   import { clearGuest, guestEvents } from '$lib/guest-progress';
   import { megabytes } from '$lib/offline/audio';
   import { wipe, type SavedPage } from '$lib/offline/db';
-  import { removePage, savedPages } from '$lib/offline/pages';
+  import { inShownLang, removePage, savedPages } from '$lib/offline/pages';
   import { waiting } from '$lib/offline/queue';
   import { refreshed } from '$lib/offline/status';
   import Meta from '$lib/seo/Meta.svelte';
@@ -47,6 +47,8 @@
   }
 
   const answers = $derived(data.user ? unsent : pages ? guestEvents().length : 0);
+  const titleLang = (page: SavedPage) => (page.titleEn ? 'hu' : page.titleLang);
+  const inEnglish = new Intl.DisplayNames(['en'], { type: 'language' });
   const outlined = 'min-h-11 shrink-0 rounded-md border px-4 text-sm font-semibold';
 </script>
 
@@ -69,12 +71,12 @@
       {#each pages as page (page.path)}
         <li class="flex items-center justify-between gap-4 px-5 py-3">
           <div class="min-w-0">
-            <a href={page.path} class="inline-flex min-h-11 items-center font-semibold text-action underline"><span lang={page.titleEn ? 'hu' : undefined}>{page.title}</span></a>
+            <a href={page.path} class="inline-flex min-h-11 items-center font-semibold text-action underline"><span lang={titleLang(page)}>{page.title}</span></a>
             <p class="text-sm text-text-muted">
-              {[page.titleEn, page.path.startsWith('/read/') ? 'Story' : 'Lesson', page.oneVoice ? 'both voices' : `${page.voice === 'm' ? 'male' : 'female'} voice`, megabytes(page.bytes)].filter(Boolean).join(' · ')}
+              {[page.titleEn, !inShownLang(page) && `saved in ${inEnglish.of(page.lang ?? 'en')}`, page.path === '/review' ? 'Due cards' : page.path.startsWith('/read/') ? 'Story' : 'Lesson', page.oneVoice ? 'both voices' : `${page.voice === 'm' ? 'male' : 'female'} voice`, megabytes(page.bytes)].filter(Boolean).join(' · ')}
             </p>
           </div>
-          <button type="button" class="{outlined} border-error text-error hover:bg-error-tint" onclick={() => remove(page)}>Remove<span class="sr-only"> {page.title}</span></button>
+          <button type="button" class="{outlined} border-error text-error hover:bg-error-tint" onclick={() => remove(page)}>Remove<span class="sr-only" lang={titleLang(page)}> {page.title}</span></button>
         </li>
       {/each}
     </ul>

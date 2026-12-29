@@ -87,8 +87,12 @@ test('an exam takes no answer until it can save it', async ({ page }) => {
   await expect(page.getByTestId('exam-loading')).toContainText('the clock is already running');
   await shots(page, 'I225', 'exam-loading');
 
+  // The questions stay where they are when the line goes.
+  const top = async () => (await answer.boundingBox())!.y;
+  const before = await top();
   await release();
-  await expect(page.getByTestId('exam-loading')).toHaveCount(0);
+  await expect(page.getByTestId('exam-loading')).toBeHidden();
+  expect(await top()).toBe(before);
   const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer') && r.ok());
   await answer.fill('sört');
   await saved;

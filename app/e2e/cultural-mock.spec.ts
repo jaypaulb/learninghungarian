@@ -8,10 +8,14 @@ import { shots } from './helpers/screens';
 
 const read = (file: string) => parse(readFileSync(`content/${file}.yaml`, 'utf8'));
 const MOCK = '/exams/cultural-mock-1';
-const QUESTIONS = read('exams/cultural/mock-1').sections[0].fromBank.map((id: string) =>
-  read(`cultural/${id.slice(0, -3)}`).questions.find((q: { id: string }) => q.id === id)
-);
-const worth = (points: number) => QUESTIONS.filter((q: { points: number }) => q.points === points);
+const questionsOf = (exam: string) =>
+  read(`exams/${exam}/mock-1`).sections[0].fromBank.map((id: string) =>
+    read(`${exam}/${id.slice(0, -3)}`).questions.find((q: { id: string }) => q.id === id)
+  );
+const QUESTIONS = questionsOf('cultural');
+/** An explanation as the page shows it, without the marks of its Hungarian. */
+const shown = (text: string) => text.replaceAll('`', '');
+const worth = (points: number, questions = QUESTIONS) => questions.filter((q: { points: number }) => q.points === points);
 
 test.beforeEach(({ context }) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-mock-${crypto.randomUUID()}@example.com` }));
 
@@ -22,8 +26,8 @@ async function answer(page: Page, { id, type, payload }: (typeof QUESTIONS)[numb
   else if (type === 'fill_blank') await box.getByRole('textbox').fill(payload.answer);
   else for (const [left, right] of payload.pairs) await box.getByRole('combobox').nth(left).selectOption({ label: payload.right[right] });
 }
-async function start(page: Page) {
-  await page.goto(`${MOCK}/run`);
+async function start(page: Page, mock = MOCK) {
+  await page.goto(`${mock}/run`);
   await page.getByRole('button', { name: 'Start the exam' }).click();
   await expect(page.getByTestId('clock')).toBeVisible();
   await waitForHydration(page);
@@ -55,7 +59,7 @@ test('a mock is sat in Hungarian without feedback, and 16 of 30 points pass', { 
   await expect(page).toHaveTitle('Kulturális ismereti próbavizsga · Magyarul');
   await expectOnlyHungarian(page);
   const sent = await page.content();
-  for (const q of QUESTIONS) for (const text of [q.payload.translation, q.explanation]) expect(sent).not.toContain(text);
+  for (const q of QUESTIONS) for (const text of [q.payload.translation, q.explanation, shown(q.explanation)]) expect(sent).not.toContain(text);
   await expectNoA11yViolations(page);
   await shots(page, 'E03', 'mock');
 
@@ -67,7 +71,12 @@ test('a mock is sat in Hungarian without feedback, and 16 of 30 points pass', { 
   await finish(page);
   await expect(page.locator('[data-section="questions"]')).toContainText('16 of 30 points');
   await expect(page.locator('[data-verdict="pass"]')).toContainText('Passed');
-  await expect(page.locator('main')).toContainText(QUESTIONS[0].explanation);
+  await expect(page.locator('main')).toContainText(shown(QUESTIONS[0].explanation));
+  // Quoted Hungarian in an explanation is marked as such, and the marks are not shown.
+  const quoted = QUESTIONS.find((q) => q.explanation.includes('`'))!;
+  const review = page.locator(`[data-review="${quoted.id}"]`);
+  await expect(review.locator('p span[lang="hu"]')).toHaveText(quoted.explanation.split('`').filter((_, i) => i % 2));
+  await expect(review).not.toContainText('`');
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);
   await shots(page, 'E03', 'mock-result');
@@ -79,4 +88,23 @@ test('15 of 30 points do not pass', async ({ page }) => {
   await finish(page);
   await expect(page.locator('[data-section="questions"]')).toContainText('15 of 30 points');
   await expect(page.locator('[data-verdict="pass"]')).toContainText('Not passed yet');
+});
+
+test('a citizenship mock is sat in Hungarian, and 27 of 45 points pass', { tag: '@a11y' }, async ({ page }) => {
+  const questions = questionsOf('citizenship');
+  await start(page, '/exams/citizenship-mock-1');
+  await expect(page.locator('[data-item]')).toHaveCount(18);
+  for (const question of [...worth(3, questions).slice(0, 5), ...worth(2, questions).slice(0, 6)]) await answer(page, question);
+  await expect(page).toHaveTitle('Alkotmányos alapismeretek próbavizsga · Magyarul');
+  await expectOnlyHungarian(page);
+  const sent = await page.content();
+  for (const q of questions) for (const text of [q.payload.translation, q.explanation, shown(q.explanation)]) expect(sent).not.toContain(text);
+  await expectNoA11yViolations(page);
+  await shots(page, 'Z08', 'mock');
+
+  await finish(page);
+  await expect(page.locator('[data-section="questions"]')).toContainText('27 of 45 points');
+  await expect(page.locator('[data-verdict="pass"]')).toContainText('Passed');
+  await expectNoA11yViolations(page);
+  await shots(page, 'Z08', 'mock-result');
 });

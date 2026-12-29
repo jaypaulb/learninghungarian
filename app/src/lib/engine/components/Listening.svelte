@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { english, t } from '$lib/i18n';
   import Verdict from './Verdict.svelte';
+  import Marked from '$lib/content/Marked.svelte';
   import { classifyQuantity, type QuantityKind } from '$lib/engine/numbers-hu';
   import { classifyAnswer, normalize, type AnswerClass } from '$lib/engine/validate';
   import AudioButton from './AudioButton.svelte';
@@ -22,12 +24,14 @@
     /** What to do, instead of "type exactly what you hear" or "what does it mean?". */
     instruction?: string;
   };
-  let { payload, onResult, onAudioFail }: { payload: Payload; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void; onAudioFail?: () => void } = $props();
+  let { payload, langs = {}, help, onResult, onAudioFail }: { payload: Payload; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void; onAudioFail?: () => void } = $props();
 
   let value = $state('');
   let picked = $state<number | null>(null);
   let result = $state<AnswerClass | null>(null);
   let revealed = $state(false);
+
+  const say = $derived(payload.instruction ? english : $t);
 
   function checkTranscribe() {
     const q = payload.quantity;
@@ -44,16 +48,17 @@
 <div>
   <div class="flex flex-wrap items-center gap-3">
     {#if payload.audioUrl}
-      <AudioButton src={payload.audioUrl} oneVoice={payload.oneVoice} label={payload.secondUrl ? 'Play the first word' : 'Play the Hungarian'} onFail={onAudioFail} />
+      <AudioButton src={payload.audioUrl} oneVoice={payload.oneVoice} label={payload.secondUrl ? $t('Play the first word') : $t('Play the Hungarian')} onFail={onAudioFail} />
     {/if}
     {#if payload.secondUrl}
-      <AudioButton src={payload.secondUrl} oneVoice={payload.oneVoice} label="Play the second word" onFail={onAudioFail} />
+      <AudioButton src={payload.secondUrl} oneVoice={payload.oneVoice} label={$t('Play the second word')} onFail={onAudioFail} />
     {/if}
-    <p class="text-sm font-semibold text-slate-600">
-      🎧 Listen{payload.mode === 'transcribe' ? `, then ${payload.instruction ?? 'type exactly what you hear'}.` : `: ${payload.instruction ?? 'what does it mean?'}`}
+    <!-- An instruction of its own is English, and so is the sentence around it. -->
+    <p lang={payload.instruction && help} class="text-sm font-semibold text-text-muted">
+      🎧 {payload.mode === 'transcribe' ? say(/* i18n */ 'Listen, then {task}.', { task: payload.instruction ?? $t('type exactly what you hear') }) : say(/* i18n */ 'Listen: {task}', { task: payload.instruction ?? $t('what does it mean?') })}
     </p>
   </div>
-  {#if payload.hint}<p class="mt-1 text-xs italic text-slate-600">{payload.hint}</p>{/if}
+  {#if payload.hint}<p lang={help} class="mt-1 text-xs italic text-text-muted">{payload.hint}</p>{/if}
 
   {#if payload.mode === 'transcribe'}
     <div class="mt-2 flex flex-wrap items-center gap-3">
@@ -61,15 +66,15 @@
         lang="hu"
         bind:value
         onkeydown={(e) => e.key === 'Enter' && checkTranscribe()}
-        class="w-64 min-w-0 rounded-md border border-slate-300 px-3 py-1"
-        aria-label="what you heard"
+        class="w-64 min-w-0 rounded-md border border-field-line px-3 py-1"
+        aria-label={$t('what you heard')}
       />
-      <button onclick={checkTranscribe} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800">Check</button>
+      <button onclick={checkTranscribe} class="rounded-md bg-action px-3 py-1 text-sm font-semibold text-on-action hover:bg-action-hover">{$t('Check')}</button>
     </div>
     <div class="mt-2 flex flex-wrap items-center gap-3">
       <Verdict {result} />
       {#if result && result !== 'correct'}
-        <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">Show answer</button>
+        <button onclick={() => (revealed = true)} class="text-sm text-text-muted hover:underline">{$t('Show answer')}</button>
       {/if}
       <span lang="hu" aria-live="polite" class="font-semibold text-action">{#if revealed}{payload.answer}{/if}</span>
       <!-- Right but for punctuation: show how it is written. -->
@@ -80,16 +85,15 @@
       {#each payload.options ?? [] as option, i}
         <button
           onclick={() => choose(i)}
-          lang={payload.optionsLang}
           class="{payload.oneVoice ? 'min-h-11 min-w-20 font-semibold ' : ''}rounded-md border px-3 py-1 text-sm {picked === i
             ? result === 'correct'
-              ? 'border-emerald-500 bg-emerald-50'
-              : 'border-red-400 bg-red-50'
-            : 'border-slate-300 hover:bg-slate-50'}">{option}</button
+              ? 'border-success-border bg-success-soft'
+              : 'border-error-border bg-error-tint'
+            : 'border-field-line hover:bg-panel'}"><Marked text={option} lang={langs.options} {help} /></button
         >
       {/each}
     </div>
     <Verdict {result} class="block mt-2" />
   {/if}
-  {#if result && payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if result && payload.translation}<p lang={help} class="mt-1 text-sm italic text-text-muted">{payload.translation}</p>{/if}
 </div>

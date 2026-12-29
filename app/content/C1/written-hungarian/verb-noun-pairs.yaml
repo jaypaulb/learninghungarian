@@ -1,0 +1,176 @@
+id: c1-verb-noun-pairs
+title: "Decisions are \"brought\": verb and noun pairs"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Use the fixed verb of a formal pair (döntést hoz, javaslatot tesz, megállapodásra jut)
+  - Give each pair the ending it asks for (javaslatot tesz valamire, véget vet valaminek)
+  - Put the noun before the verb, and after it in an ordinary negative sentence
+  - Replace a padded pair with one plain verb
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [c1-sentence-into-noun]
+sources:
+  - "Tóthné Péter Nóra: Frazémák C1-es magyar mint idegen nyelvi tanulók írott szövegeiben, THL2 2023/1–2"
+  - "Tóthné Péter Nóra: Frazeológiai egységek a magyartanításban, Hungarológiai Évkönyv 2022–23"
+defaultSkills: [verb-noun-pairs]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A tanács döntést hozott"
+  - "A tanács nem hozott döntést"
+  - "A megbeszélésre kedden kerül sor"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        In formal Hungarian many actions are named by a noun with a fixed
+        verb. A decision is 'brought' (döntést hoz), a proposal is made with tesz (javaslatot tesz), and an agreement is something you 'get to'
+        (megállapodásra jut). You cannot always predict the verb from English, so learn each pair as a whole, together with the ending it asks for. A
+        pair is worth using when the noun needs a description: nehéz döntést
+        hozott (she made a difficult decision). When it adds nothing, one verb
+        is better: not elvégezte a lift javítását (carried out the repair of
+        the lift) but megjavította a liftet (repaired the lift).
+  - type: table
+    lang: [hu, en, hu, en]
+    payload:
+      headers: ["Pair", "Meaning", "Example", "In English"]
+      audioColumns: [0, 2]
+      rows:
+        - ["döntést hoz", "make a decision", "A bíróság döntést hozott az ügyben.", "The court made a decision in the case."]
+        - ["javaslatot tesz valamire", "make a proposal for something", "Javaslatot tettek a megoldásra.", "They made a proposal for a solution."]
+        - ["megállapodásra jut valakivel", "reach an agreement with somebody", "A cég megállapodásra jutott a dolgozókkal.", "The company reached an agreement with its employees."]
+        - ["kapcsolatba lép valakivel", "get in touch with somebody", "Kapcsolatba léptünk a szervezőkkel.", "We got in touch with the organisers."]
+        - ["figyelembe vesz valamit", "take something into account", "Figyelembe vették a lakók véleményét.", "They took the residents' opinion into account."]
+        - ["sor kerül valamire", "something takes place", "Májusban sor kerül a választásra.", "The election will take place in May."]
+        - ["véget vet valaminek", "put an end to something", "Véget vetettek a vitának.", "They put an end to the argument."]
+  - type: callout
+    payload:
+      text: >-
+        The noun behaves much like a verbal prefix. In a neutral sentence it stands
+        right before the verb: A tanács döntést hozott (The council made a
+        decision). In an ordinary negative sentence, or when another word is singled out, it stands behind the verb: A tanács nem hozott döntést (The council did not make
+        a decision); A megbeszélésre kedden kerül sor (It is on Tuesday that the meeting takes place). Formal reports also have döntést nem hozott, which stresses that there was no decision.
+  - type: example
+    payload:
+      hungarian: "A tanács hosszú vita után nehéz döntést hozott."
+      english: "After a long debate, the council made a difficult decision."
+  - type: example
+    payload:
+      hungarian: "A megbeszélésre kedden kerül sor."
+      english: "It is on Tuesday that the meeting takes place."
+srsItems:
+  - id: "vocab:dontest-hoz"
+    payload: { front: "döntést hoz", back: "to make a decision" }
+  - id: "vocab:javaslatot-tesz"
+    payload: { front: "javaslatot tesz", back: "to make a proposal (for something: -ra, -re)" }
+  - id: "vocab:megallapodasra-jut"
+    payload: { front: "megállapodásra jut", back: "to reach an agreement (with somebody: -val, -vel)" }
+  - id: "vocab:kapcsolatba-lep"
+    payload: { front: "kapcsolatba lép", back: "to get in touch (with somebody: -val, -vel)" }
+  - id: "vocab:figyelembe-vesz"
+    payload: { front: "figyelembe vesz", back: "to take into account" }
+  - id: "vocab:sor-kerul"
+    payload: { front: "sor kerül valamire", back: "something takes place" }
+  - id: "vocab:veget-vet"
+    payload: { front: "véget vet valaminek", back: "to put an end to something" }
+  - id: "grammar:pair-with-nem"
+    payload: { front: "The council did not make a decision.", back: "A tanács nem hozott döntést. — the usual order: nem, verb, noun" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:sor-kerul"]
+    lang: { prompt: quoted, options: en }
+    payload:
+      prompt: "'Májusban sor kerül a választásra.' What does it say?"
+      options: ["The election will take place in May.", "There are queues at the election in May.", "In May it is your turn to choose."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:dontest-hoz"]
+    payload:
+      prompt: "A bíróság holnap ___ döntést az ügyben. (It is tomorrow that the court makes a decision in the case.)"
+      options: ["hoz", "tesz", "vesz"]
+      correct: "hoz"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:javaslatot-tesz"]
+    payload:
+      prompt: "Anna javaslatot tett a ___. (Anna made a proposal for a solution.)"
+      options: ["megoldásra", "megoldással", "megoldásnak"]
+      correct: "megoldásra"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:megallapodasra-jut"]
+    payload:
+      prompt: "A cég megállapodásra ___ a dolgozókkal. (The company reached an agreement with its employees.)"
+      answer: "jutott"
+      hint: "the verb of this pair, in the past"
+      translation: "The company reached an agreement with its employees."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:veget-vet"]
+    payload:
+      prompt: "Véget vetettek a ___. (They put an end to the argument. — vita)"
+      answer: "vitának"
+      translation: "They put an end to the argument."
+  - id: ex6
+    type: transform
+    srs: ["grammar:pair-with-nem", "vocab:dontest-hoz"]
+    payload:
+      instruction: "Make it an ordinary negative sentence. Begin with the council, put nem right before the verb and end with the noun."
+      prompt: "A tanács döntést hozott."
+      answer: "A tanács nem hozott döntést"
+      translation: "The council made a decision. → The council did not make a decision."
+  - id: ex7
+    type: transform
+    payload:
+      instruction: "Say it more plainly: replace the verb and noun with one verb made from javít (repair) and the prefix meg-. Keep the tense. Begin with the mechanic and end with the lift, which becomes the object."
+      prompt: "A szerelő elvégezte a lift javítását."
+      answer: "A szerelő megjavította a liftet"
+      translation: "The mechanic carried out the repair of the lift. → The mechanic repaired the lift."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:kapcsolatba-lep", "vocab:figyelembe-vesz", "vocab:dontest-hoz"]
+    payload:
+      intro: "Paul interviews Kovács Péter, a member of the council (formal). Fill each gap with one word of a pair from this lesson."
+      gaps:
+        - before: "Paul: Kapcsolatba"
+          answer: "léptek"
+          after: "már a lakókkal?"
+          translation: "Have you got in touch with the residents yet? (they-form, past)"
+        - before: "Kovács Péter: Igen, és"
+          answer: "figyelembe"
+          after: "vettük a véleményüket."
+          translation: "Yes, and we took their opinion into account."
+        - before: "Paul: Mikor hoznak"
+          answer: "döntést"
+          after: "? Kovács Péter: A jövő héten."
+          translation: "When will you make a decision? — Next week."
+  - id: ex9
+    type: listening
+    srs: ["vocab:megallapodasra-jut"]
+    payload:
+      audioText: "A felek egész éjjel tárgyaltak, de nem jutottak megállapodásra."
+      mode: meaning
+      options:
+        - "The parties negotiated all night but did not reach an agreement."
+        - "The parties reached an agreement after a night of negotiation."
+        - "The parties agreed not to negotiate at night."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:sor-kerul"]
+    payload:
+      promptText: "A megbeszélésre kedden kerül sor."
+      expected: "A megbeszélésre kedden kerül sor."
+      translation: "It is on Tuesday that the meeting takes place."
+links:
+  stories: [story-berelni-vagy-venni]
+  grammar: [prefix-position, everyday-patterns]
+  drills: [drill-prefix-position]

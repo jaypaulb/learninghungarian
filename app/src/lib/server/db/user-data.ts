@@ -4,6 +4,9 @@ import { getDb } from '$lib/server/db';
 import {
   aiUsage,
   attemptLog,
+  classes,
+  classMembers,
+  classAssignments,
   contentReviews,
   conversationSessions,
   examAttempts,
@@ -73,6 +76,9 @@ const exportedByEmail = <T extends EmailTable>(section: string, table: T, column
  * secret.
  */
 export const USER_DATA: UserDataEntry[] = [
+  exported('classes', classes, ['id', 'name']),
+  exported('classMemberships', classMembers, ['classId', 'nickname']),
+  exported('classAssignments', classAssignments, ['classId', 'lessonId', 'storyId', 'due']),
   exported('lessonProgress', lessonProgress, ['userId', 'lessonId', 'status', 'firstAccuracy', 'lastVisitedAt']),
   exported('exerciseProgress', exerciseProgress, [
     'userId',
@@ -109,6 +115,7 @@ export const USER_DATA: UserDataEntry[] = [
     'eventId',
     'reviewedAt',
     'elapsedDays',
+    'beforeCard',
     'scheduledDays'
   ]),
   exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'lastRevealId', 'markedKnownAt', 'updatedAt']),

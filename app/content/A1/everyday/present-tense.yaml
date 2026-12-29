@@ -1,6 +1,6 @@
 id: a1-present-tense
 title: "Present tense: the indefinite conjugation"
-version: 3
+version: 4
 position: 5
 status: reviewed
 provenance:
@@ -23,9 +23,10 @@ blocks:
   - type: prose
     payload:
       text: >-
-        Hungarian verbs are listed by their 3rd-person singular form — the
-        shortest form, with no ending: tanul (he/she learns), beszél (he/she
-        speaks). Endings attach to this stem and harmonise with its vowels.
+        Hungarian verbs are listed by their 3rd-person singular form — for the
+        regular verbs here, that is the stem with no ending: tanul (he/she
+        learns), beszél (he/she speaks). Endings attach to this stem and
+        harmonise with its vowels.
   - type: table
     lang: [hu, hu, hu, hu]
     payload:
@@ -112,3 +113,8 @@ exercises:
       promptText: "Magyarul tanulok."
       expected: "Magyarul tanulok."
       translation: "I am learning Hungarian."
+links:
+  stories: [story-beszelsz-magyarul, story-holnap-futok, story-a-nagy-repa]
+  grammar: [present-indefinite]
+  drills: [drill-present-indefinite]
+  scenarios: [a1-introductions]

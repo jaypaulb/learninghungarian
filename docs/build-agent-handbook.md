@@ -72,7 +72,7 @@ When the package is merged, remove what you made. The first three lines apply to
 
 ```bash
 scripts/test-stack.sh down
-source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp down --rmi local
+source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp --profile pron down --rmi local
 source scripts/dev-env.sh && for db in "$LH_DB" "$LH_DB"_{content,lock,import,levels}; do docker exec pg-dev dropdb -U hungarian --if-exists --force "$db"; done
 cd .. && git worktree remove lh-<package id>
 ```
@@ -87,6 +87,8 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
 | `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
 | `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
+| `scripts/dev-setup.sh --with-pron` | Also builds and starts the pronunciation service in Docker, on port `LH_PORT` + 6000, and `dev-env.sh` then sets `PRON_BASE_URL` to it. The first build downloads about 3 GB, and it needs up to 4 GB of memory. |
+| `cd services/pron && uv run pytest` | The pronunciation service's tests, without its models. `verify.sh` does not run them either. If you change `judge.py`, also run the lab's tests (`tools/pron-lab`). |
 | `scripts/dev-setup.sh --with-dictionary` | Imports the full dictionary (the 44 MB Hungarian extract, fetched once into `~/.cache/magyarul/`) instead of the sample. `--raw-dictionary` uses the raw 3 GB extract: only to move to a newer source. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
@@ -147,9 +149,10 @@ No test may call a real service or need a key.
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
+| Pronunciation service | `PRON_BASE_URL=mock` (off in production; unset is off everywhere) | Every word of a sound pair was said as the other one. A sentence was judged and gets no remark. |
 | Spoken replies (ElevenLabs) | `ELEVENLABS_API_KEY` unset (never in production) | Half a second of silence, MP3 |
 
-`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `ELEVENLABS_API_KEY`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL ELEVENLABS_API_KEY` after sourcing `dev-env.sh`.
+`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `ELEVENLABS_API_KEY`, and set `PRON_BASE_URL=mock`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL ELEVENLABS_API_KEY` after sourcing `dev-env.sh`.
 
 
 Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.
@@ -251,7 +254,9 @@ Keep personalised routes out of that list. See the [runbook](runbooks/hal-deploy
 
 `app/src/lib/offline/` and `app/src/service-worker.ts`, switched on by `offline` in `PUBLIC_FEATURES` (see "Switching on an area of the menu"). The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
 
-- **Saved pages** are in IndexedDB (`lh-offline`) with their owner, the account's marker or `none`, and the worker shows them only to that owner. It asks who is signed in last, just before it answers; where it cannot read cookies it sends `askPage` (`fallback.ts`), which holds nothing private and asks itself. Keep that order in anything you add. The page saves them, not the worker, because browsers stop a worker that takes long. Recordings and pictures are in the cache `lh-files`. To make another kind of page savable, put `SaveOffline` on it and add its content version to `/api/offline` (a page that goes with another, as a story's dictation does, only goes in that one's `also`): a saved page is saved again when that version or the build changes.
+- **Saved pages** are in IndexedDB (`lh-offline`) with their owner, the account's marker or `none`, and the worker shows them only to that owner. It never decides itself who that is: it sends `askPage` (`fallback.ts`), which holds nothing private, reads the cookie, asks the worker for that account's copy and looks once more before it shows it. It writes only an answer with the worker's own header (`SAVED_ANSWER`), never something from the network. Do not read cookies in the worker: Firefox gives it old values there. The page saves them, not the worker, because browsers stop a worker that takes long. Recordings and pictures are in the cache `lh-files`. To make another kind of page savable, put `SaveOffline` on it and add its content version to `/api/offline` (a page that goes with another, as a story's dictation does, only goes in that one's `also`): a saved page is saved again when that version or the build changes.
+- **A saved page also has a language**, that of the site when it was saved, and so has its title (`titleLang`). It is shown and listed whatever is chosen now; where the two differ, the worker writes above the page in which language it was saved, and the lists say it beside the title. `refreshPages` saves it again in the language chosen, with its title. What is chosen now is always the cookie `lh_lang` (`SHOWN_LANG_COOKIE`, which the server keeps right), never what an open tab shows; `askPage` sends it to the worker with the account.
+- **The texts of `fallback.ts`** go through `t('…')` like the rest of the interface, but the worker cannot ask the server for them: `vite.config.ts` puts their translations into it at build time. The page that asks has its own message in every language and picks one by the cookie; in its `<noscript>` nothing can be read, so that stays in English.
 - **Leaving nothing behind**: whatever ends a session calls `endSessionCookie`. The next page sees its cookie and removes saved pages, unsent answers and visitor progress (`swept` in `db.ts`). Anything new you keep on the device goes into `wipe` there, and on the About page. Work that takes long reads `generation` first and stores with `putPage`, so that nothing comes back after a wipe.
 - **Answers that wait** (`queue.ts`): only the addresses in `CAN_WAIT`, whose server side must count the same event once. One that can be neither sent nor kept stays in the open page, which says so (`$unsaved`). One tab sends at a time.
 - **`$offline`** (`status.ts`) is true when the browser says so and the site cannot be reached. Where a request can fail because of that, say `NEEDS_CONNECTION`. A page that is useless without the server goes in the list in `Offline.svelte`; do not promise there something that is switched off.
@@ -364,9 +369,25 @@ The package that builds an area:
 
 **One switch that is no area: `offline`.** Saving pages for use without a connection has no place in the menu, but `PUBLIC_FEATURES` switches it too (`OFFLINE` in `features.ts`). Without the name no service worker is registered, and one a browser still has is removed; no page offers "Save for offline"; `/offline` answers 404; the manual and the About page leave it out. `scripts/dev-env.sh` has it on, so tests see the feature. A registered worker stays in a visitor's browser, which is why it has its own switch: production gets `offline` in `NYOLC_PUBLIC_FEATURES` only once the app has been tried on the devices it is for (issue 349).
 
+**The other one: `languages`.** The choice of another language for explanations and interface (`LANGUAGES` in `features.ts`, see "Text in another language"). Without the name nobody is offered a choice, one made before counts for nothing, `/language` answers 404, and the manual and the About page leave it out. `scripts/dev-env.sh` has it off, as in production: a browser test that needs it takes `test` or `WITH_LANGUAGES` from `e2e/helpers/languages.ts`.
+
 The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
 
 The guard is `app/src/hooks.ts`, and works by address. It does not cover routes outside the area's own address, such as `/api/...`: an endpoint that must stay dark calls `isSwitchedOff('/read')` from `$lib/features` and answers 404.
+
+## Text in another language
+
+The interface and the explanations of lessons can be shown in the languages that have a folder in `app/i18n/` (German at present). [content-authoring.md](content-authoring.md), "Other languages", says what the files look like. In code:
+
+- **Text of the interface goes through `$t` from `$lib/i18n`:** `$t('Show answer')`, `$t('Step {n} of {total}', { n, total })`. The English text is the key, so there is nothing to register, and a text without a translation appears in English. Write the text out in the call, never a variable or a ternary inside it (`done ? $t('Saved') : $t('Save')`), because `npm run i18n:check` finds the texts by reading the source. Where a text is defined away from its call, put the comment `/* i18n */` directly before it, as in `features.ts`.
+- **On the server** `await translatorFor(locals.lang)` gives the same function. Pass it on as `t`, as the Today cards do; a function with other callers takes `t = english`. What the browser keeps, such as the steps of a Today session, holds what a text is made from and never the text: the language can change before it is shown (`stepName` in `session.ts`).
+- **Every text says what language it is in.** `$t.own` is the `lang` for what `$t` gives inside something in another language: put it on the outermost element of a component that untranslated pages use too. `$t.of(textLang)` is the `lang` for a text of the course: the server gives a title, a teaching block or an exercise `textLang` when it is translated, and without it the text is English. `Marked.svelte` shows a text that can be Hungarian with notes in brackets, and `around()` splits a sentence of the interface that has a text in another language in it. All of them give nothing for a reader of English.
+- **A part in English on a translated page says so there** (`InEnglish.svelte`): blocks, exercises, titles with objectives, questions of a worksheet.
+- **Hungarian is never put through it**, and neither is what a learner typed.
+- **A page whose own text is translated is added to `TRANSLATED` in `app/src/lib/i18n.ts`.** Every page says at the top that a machine did the translation; the others add that they are not translated yet, and are marked as English for screen readers. The pages still in English are the ones not in that list.
+- **English readers download no translations.** The messages come with a page only for somebody who chose another language, and such a page is sent `private, no-store`.
+- **A page with translated texts from the server returns `...(await pageLanguage(event))` in its data.** The browser keeps the root layout's data as it was when the tab was opened, while the language can change in another tab. With this the page brings its controls and the label with it. A request that depends on what the learner sees sends `$t.lang` and checks it with `isLang`, as "Explain this" does.
+- After you change an English text, run `npm run i18n:check`: the translation of the old text no longer belongs to anything. Remove it, and leave the new one missing if you cannot write it: nothing fails, and the text is shown in English.
 
 ## Adding a Today card
 
@@ -380,9 +401,9 @@ The cards on the signed-in home page are files that the page finds by itself. Ad
    export default {
      area: 'read',
      order: 30,
-     async load(db, userId) {
+     async load(db, userId, t) {
        const story = await nextStory(db, userId);
-       return story && { title: 'A story at your level', action: story.title, href: `/read/${story.id}` };
+       return story && { title: t('A story at your level'), action: story.title, href: `/read/${story.id}` };
      }
    } satisfies TodayCardSource;
    ```

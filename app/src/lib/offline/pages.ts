@@ -1,6 +1,7 @@
 // Saving pages for use without a connection. The page does it, not the service worker: browsers stop a
 // worker that takes long, and a story's recordings on a slow connection do. The worker serves them.
-import { ACCOUNT_COOKIE, NOBODY, readCookie } from '$lib/account-marker';
+import { ACCOUNT_COOKIE, NOBODY, readCookie, SHOWN_LANG_COOKIE } from '$lib/account-marker';
+import { offlineReviews } from './enabled';
 import { withBase, type Voice } from '$lib/voice';
 import { placesOf, filesIn } from './audio';
 import { all, alone, FILES, generation, get, putPage, remove, SHELL, swept, Wiped, type SavedPage } from './db';
@@ -11,6 +12,10 @@ const AT_ONCE = 4;
 
 /** Whether the account a page was made for is still the one signed in. */
 const signedInAs = (owner: string) => (readCookie(ACCOUNT_COOKIE) ?? NOBODY) === owner;
+/** The language the site shows now. Not that of the open tab, which can be from before it was changed. */
+const shownLang = () => readCookie(SHOWN_LANG_COOKIE) ?? 'en';
+/** One in another language is still shown, and says so, until `refreshPages` has replaced it. */
+export const inShownLang = (p: SavedPage) => (p.lang ?? 'en') === shownLang();
 const key = ({ owner, path }: Pick<SavedPage, 'owner' | 'path'>) => [owner, path];
 
 /** What one tab is saving must not look unused to another. */
@@ -21,7 +26,10 @@ export async function savedPages(owner: string): Promise<SavedPage[]> {
   return (await all('pages')).filter((p) => p.owner === owner && p.path !== LIST && !p.of);
 }
 
-export const isSaved = async (owner: string, path: string) => (await swept(), !!(await get('pages', [owner, path])));
+export const isSaved = async (owner: string, path: string) => {
+  await swept();
+  return !!(await get('pages', [owner, path]));
+};
 
 /** For the learner to read. */
 export class NotSaved extends Error {}
@@ -34,22 +42,29 @@ async function buildOf(html: string): Promise<string> {
     const found = await Promise.all(files.map((f) => shell.match(f, { ignoreVary: true })));
     if (files.length && found.every(Boolean)) return name.slice(SHELL.length);
   }
-  throw new NotSaved('The site has just been updated. Load this page again, then save it.');
+  throw new NotSaved(/* i18n */ 'The site has just been updated. Load this page again, then save it.');
 }
 
-type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'version' | 'voice' | 'oneVoice'>;
+type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'titleLang' | 'version' | 'voice' | 'oneVoice'>;
 
 /** `since`: the `generation` when this began. */
 async function store(item: Item, since: string, base: string | undefined, renew: boolean, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
   const stale = () => {
-    if (!signedInAs(item.owner)) throw new NotSaved('The account that is signed in has changed. Load this page again.');
+    if (!signedInAs(item.owner)) throw new NotSaved(/* i18n */ 'The account that is signed in has changed. Load this page again.');
   };
   stale();
   const res = await fetch(item.path, { cache: 'no-store' });
   if (!res.ok || res.redirected) throw new Error(`${item.path}: ${res.status}`);
   const html = await res.text();
   // Another tab may have signed in to another account just now: this must be the owner's page.
-  if (!html.includes(item.owner === NOBODY ? 'accountMarker:null' : `accountMarker:"${item.owner}"`)) throw new NotSaved('The account that is signed in has changed. Load this page again.');
+  if (!html.includes(item.owner === NOBODY ? 'accountMarker:null' : `accountMarker:"${item.owner}"`)) throw new NotSaved(/* i18n */ 'The account that is signed in has changed. Load this page again.');
+  const lang = /<html lang="([\w-]+)"/.exec(html)?.[1] ?? 'en';
+  const changed = () => {
+    if (lang !== shownLang()) throw new NotSaved(/* i18n */ 'The language has been changed. Load this page again.');
+  };
+  changed();
+  // The title in that language, from the save button (SaveOffline.svelte). The pages that go with one have none.
+  const button = new DOMParser().parseFromString(html, 'text/html').querySelector<HTMLElement>('[data-testid="save-offline"]');
   const build = await buildOf(html);
 
   const cache = await caches.open(FILES);
@@ -65,7 +80,7 @@ async function store(item: Item, since: string, base: string | undefined, renew:
     for (const place of placesOf(path, item.voice)) {
       const url = new URL(sound ? withBase(place, base) : place, location.origin).href;
       const held = renew ? undefined : await cache.match(url);
-      // no-cache: a new take keeps its address, and an older one may still be in the browser's own cache
+      // Pictures and recordings from older builds may have unversioned addresses.
       const res = held ?? (await fetch(url, { cache: renew ? 'no-cache' : 'default' }));
       if (res.status === 404) continue;
       if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -89,7 +104,8 @@ async function store(item: Item, since: string, base: string | undefined, renew:
   );
 
   stale();
-  const page = { ...item, build, bytes, missing, files, html };
+  changed();
+  const page = { ...item, title: button?.dataset.title ?? item.title, titleEn: button ? button.dataset.titleEn : item.titleEn, titleLang: button ? button.dataset.titleLang : item.titleLang, lang, build, bytes, missing, files, html };
   await putPage(page, since); // last: a page is saved whole or not at all
   return page;
 }
@@ -110,8 +126,8 @@ export async function savePage(item: Item, also: string[], base?: string, onProg
   await swept();
   const since = await generation();
   // Undefined where the browser, or a test, does not allow one.
-  const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js', { type: 'module' });
-  if (!worker) throw new NotSaved('This browser cannot save pages.');
+  const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js').catch(() => undefined);
+  if (!worker) throw new NotSaved(/* i18n */ 'This browser cannot save pages.');
   await navigator.serviceWorker.ready;
   void navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear it to make room
   return alone(LOCK, async () => {
@@ -122,7 +138,7 @@ export async function savePage(item: Item, also: string[], base?: string, onProg
       await store(listOf(item.owner), since, base, false);
       return page;
     } catch (e) {
-      if (e instanceof Wiped) throw new NotSaved('This page was not saved: what this device kept was removed in the meantime.');
+      if (e instanceof Wiped) throw new NotSaved(/* i18n */ 'This page was not saved: what this device kept was removed in the meantime.');
       throw e;
     } finally {
       await prune().catch(() => {});
@@ -137,8 +153,8 @@ export const removePage = (page: SavedPage) =>
   });
 
 /**
- * With a connection, after a page has loaded. Pages whose content has a new version, or that were made by
- * an earlier build of the site, are saved again. What a visitor saved becomes the account's that signs in;
+ * With a connection, after a page has loaded. Pages whose content has a new version, that were made by
+ * an earlier build of the site, or that are in another language than the one chosen now, are saved again. What a visitor saved becomes the account's that signs in;
  * another account's pages go. One that fails is tried again on the next page.
  */
 export async function refreshPages(owner: string, build: string, base?: string): Promise<void> {
@@ -155,10 +171,14 @@ export async function refreshPages(owner: string, build: string, base?: string):
     if (!versions) return;
     for (const old of pages) {
       if (others.includes(old) || (owner === NOBODY && old.owner !== NOBODY)) continue;
+      if (old.path === '/review' && !offlineReviews()) {
+        await remove('pages', [key(old)]);
+        continue;
+      }
       const adopted = old.owner !== owner;
       const version = versions[old.of ?? old.path] ?? old.version;
-      if (!adopted && old.build === build && old.version === version) continue;
-      const has = adopted && (await all('pages')).some((p) => p.owner === owner && p.path === old.path);
+      if (old.path !== '/review' && !adopted && old.build === build && old.version === version && inShownLang(old)) continue;
+      const has = adopted && (await all('pages')).some((p) => p.owner === owner && inShownLang(p) && p.path === old.path);
       try {
         if (!has) await store({ ...old, owner, version }, since, base, old.version !== version);
         if (adopted) await remove('pages', [key(old)]);

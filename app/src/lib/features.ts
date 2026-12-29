@@ -1,4 +1,5 @@
 import * as env from '$app/env/public';
+import { hasOffline, named, offlineReviews } from './offline/enabled';
 
 /**
  * Every main area of the site, in menu order. `alwaysOn: false` areas appear only when their id is
@@ -6,17 +7,19 @@ import * as env from '$app/env/public';
  * `also`: further addresses that belong to the area and are switched with it.
  */
 const AREAS = [
-  { id: 'today', href: '/', label: 'Today', hu: 'Ma', alwaysOn: true },
-  { id: 'learn', href: '/learn', label: 'Learn', hu: 'Tanulás', alwaysOn: true },
-  { id: 'read', href: '/read', label: 'Read', hu: 'Olvasás', alwaysOn: false },
-  { id: 'practice', href: '/practice', label: 'Practice', hu: 'Gyakorlás', alwaysOn: false },
-  { id: 'dictionary', href: '/dictionary', label: 'Dictionary', hu: 'Szótár', alwaysOn: false, also: ['/conjugate'] },
-  { id: 'grammar', href: '/grammar', label: 'Grammar', hu: 'Nyelvtan', alwaysOn: false },
-  { id: 'speak', href: '/speak', label: 'Speak', hu: 'Beszéd', alwaysOn: false },
-  { id: 'write', href: '/write', label: 'Write', hu: 'Írás', alwaysOn: false },
-  { id: 'exams', href: '/exams', label: 'Exams', hu: 'Vizsgák', alwaysOn: false },
-  { id: 'review', href: '/review', label: 'Review', hu: 'Ismétlés', alwaysOn: true },
-  { id: 'tutor', href: '/tutor', label: 'Tutor', hu: 'AI-tanár', alwaysOn: true }
+  { id: 'today', href: '/', label: /* i18n */ 'Today', hu: 'Ma', alwaysOn: true },
+  { id: 'learn', href: '/learn', label: /* i18n */ 'Learn', hu: 'Tanulás', alwaysOn: true },
+  { id: 'read', href: '/read', label: /* i18n */ 'Read', hu: 'Olvasás', alwaysOn: false },
+  { id: 'practice', href: '/practice', label: /* i18n */ 'Practice', hu: 'Gyakorlás', alwaysOn: false },
+  { id: 'dictionary', href: '/dictionary', label: /* i18n */ 'Dictionary', hu: 'Szótár', alwaysOn: false, also: ['/conjugate'] },
+  { id: 'grammar', href: '/grammar', label: /* i18n */ 'Grammar', hu: 'Nyelvtan', alwaysOn: false },
+  { id: 'speak', href: '/speak', label: /* i18n */ 'Speak', hu: 'Beszéd', alwaysOn: false },
+  { id: 'write', href: '/write', label: /* i18n */ 'Write', hu: 'Írás', alwaysOn: false },
+  { id: 'exams', href: '/exams', label: /* i18n */ 'Exams', hu: 'Vizsgák', alwaysOn: false },
+  { id: 'podcast', href: '/podcast', label: /* i18n */ 'Podcast', hu: '', alwaysOn: false, also: ['/podcast.xml'] },
+  { id: 'review', href: '/review', label: /* i18n */ 'Review', hu: 'Ismétlés', alwaysOn: true },
+  { id: 'tutor', href: '/tutor', label: /* i18n */ 'Tutor', hu: 'AI-tanár', alwaysOn: true },
+  { id: 'classes', href: '/classes', label: /* i18n */ 'Classes', hu: 'Osztályok', alwaysOn: false }
 ] as const;
 
 export type AreaId = (typeof AREAS)[number]['id'];
@@ -42,10 +45,13 @@ export const DESTINATIONS = destinationsFor(env.PUBLIC_FEATURES);
  * offers to save a page, and /offline answers 404. A registered worker stays in a visitor's browser, so this is
  * switched on only once the app has been tried on the devices it is for.
  */
-export const hasOffline = (publicFeatures = '') => publicFeatures.split(',').some((s) => s.trim().toLowerCase() === 'offline');
+export { hasOffline };
 export const OFFLINE = hasOffline(env.PUBLIC_FEATURES);
+export const OFFLINE_REVIEWS = offlineReviews();
+/** The choice of another language than English (src/lib/i18n.ts), switched on by `languages`. Off, nobody is offered one and a choice made before counts for nothing. */
+export const LANGUAGES = named(env.PUBLIC_FEATURES, 'languages');
 export const MENU = menuFor(DESTINATIONS);
-export const MORE = { href: '/more', label: 'More', hu: 'Továbbiak' };
+export const MORE = { href: '/more', label: /* i18n */ 'More', hu: 'Továbbiak' };
 
 export const isCurrent = (href: string, pathname: string) =>
   pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
