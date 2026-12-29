@@ -3,6 +3,7 @@ import { eq, sql } from 'drizzle-orm';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { english } from '$lib/i18n';
 import { getDb } from '$lib/server/db';
 import { attemptLog, drillFrames, drills, reviewLog, userSkillState } from '$lib/server/db/schema';
 import practiceCard from '$lib/server/today/cards/practice';
@@ -222,10 +223,10 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
   it('suggests a drill for a weak skill, on the hub and on Today', async () => {
     const userId = await newUser();
     expect(await suggestedDrills(userId)).toEqual([]);
-    expect(await practiceCard.load(getDb(), userId)).toBeNull();
+    expect(await practiceCard.load(getDb(), userId, english)).toBeNull();
     for (let i = 0; i < 5; i++) await recordDrillAnswer(userId, `drill:${DRILL}:i-am:bolt`, 'accent');
     expect((await suggestedDrills(userId)).map((d) => d.id)).toEqual([DRILL]);
-    expect(await practiceCard.load(getDb(), userId)).toMatchObject({ action: expect.stringMatching(/^Practise: /), href: `/practice/${DRILL}` });
+    expect(await practiceCard.load(getDb(), userId, english)).toMatchObject({ action: expect.stringMatching(/^Practise: /), href: `/practice/${DRILL}` });
     const listed = (await listDrills(userId)).find((d) => d.id === DRILL)!;
     expect(listed.score).toBeCloseTo(0.7, 5);
     expect((await listDrills(null)).find((d) => d.id === DRILL)!.score).toBeNull();

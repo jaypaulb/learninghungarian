@@ -3,6 +3,7 @@ import { and, eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StoryToken } from '$lib/engine/story';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { english } from '$lib/i18n';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
@@ -219,7 +220,7 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
       expect(seen.next?.id).toBe('story-draft');
     }
     expect([...(await knownShares(me.id)).keys()]).toEqual(['story-a']);
-    expect((await card.load(getDb(), me.id))?.href).toBe('/read/story-draft');
+    expect((await card.load(getDb(), me.id, english))?.href).toBe('/read/story-draft');
     expect((await listStories(me.id)).map((s) => s.progress)).toEqual(['started', null]);
     expect((await listStories((await learner()).id)).map((s) => s.progress)).toEqual([null, null]);
   });
