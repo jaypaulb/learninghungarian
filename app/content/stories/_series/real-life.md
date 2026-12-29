@@ -48,3 +48,9 @@ Short conversations that somebody living in Hungary really has: at the market, a
 22. Buying a SIM card (`A2/uj-telefonszam`).
 23. Querying an electricity bill (`B1/tul-magas-szamla`).
 24. Talking to a teacher (`B1/fogadoora`).
+25. At the immigration office (`B1/sorszam`).
+26. Reporting a broken heater (`B1/hideg-radiator`).
+27. A job interview (`B1/allasinterju`).
+28. A blocked bank card (`B1/letiltott-kartya`).
+29. At the garage (`B1/furcsa-hang`).
+30. A talk with a noisy neighbour (`B1/zaj-ejszaka`).
