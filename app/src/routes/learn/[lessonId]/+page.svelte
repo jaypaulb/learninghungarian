@@ -5,6 +5,8 @@
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import StatusBadge from '$lib/content/StatusBadge.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
+  import PrintButton from '$lib/content/PrintButton.svelte';
+  import Worksheet from '$lib/content/Worksheet.svelte';
   import Blocks from '$lib/content/Blocks.svelte';
   import Endings from '$lib/content/Endings.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
@@ -85,7 +87,7 @@
   }}
 />
 
-<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
+<main class="worksheet mx-auto max-w-3xl px-4 py-8 md:px-8">
   <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
     <ol class="flex flex-wrap items-center gap-x-2">
       <li><a href="/learn" class="text-teal-700 hover:underline">Curriculum</a></li>
@@ -95,6 +97,7 @@
   </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
     <h1 class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
+    <PrintButton />
     <StatusBadge status={data.lesson.status} />
     {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
   </div>
@@ -107,7 +110,7 @@
   {/if}
 
   {#if !data.user}
-    <p class="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
+    <p class="print:hidden mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
       You are not signed in, so your answers are kept on this device only.
       <a href="/signup" class="font-semibold underline">Create a free account</a> or
       <a href="/login" class="font-semibold underline">sign in</a>.
@@ -125,7 +128,7 @@
   {/key}
 
   {#if data.grammar.length > 0}
-    <p class="mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
+    <p class="print:hidden mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
       <span class="text-text-muted">Grammar:</span>
       {#each data.grammar as topic (topic.id)}
         <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} /></a>
@@ -134,22 +137,22 @@
   {/if}
 
   {#if resume >= 0}
-    <p class="mt-3">
+    <p class="print:hidden mt-3">
       <a href="#continue" class="inline-flex min-h-11 items-center text-sm font-semibold text-action underline" data-testid="resume"
         >Continue from exercise {resume + 1} of {data.exercises.length}</a
       >
     </p>
   {/if}
 
-  <div class="mt-4"><KeyboardSwitch /></div>
+  <div class="mt-4 print:hidden"><KeyboardSwitch /></div>
 
   <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
     <Blocks blocks={data.blocks} />
   </div>
 
   {#if data.exercises.length > 0}
-    <h2 class="mt-8 text-lg font-semibold text-slate-700">Practice</h2>
-    <div class="mt-3 space-y-4">
+    <h2 class="print:hidden mt-8 text-lg font-semibold text-slate-700">Practice</h2>
+    <div class="print:hidden mt-3 space-y-4">
       <!-- keyed by id: exercises must be destroyed/recreated across client-side
            navigations, or stale component instances crash on the next lesson's
            payloads (found via prev/next navigation, 2026-07-05) -->
@@ -168,7 +171,7 @@
   {/if}
 
   <!-- always in the page, so that screen readers hear the line when it appears -->
-  <div role="status">
+  <div class="print:hidden" role="status">
     {#if invite && !data.user}
       <p class="mt-4 flex items-center justify-between gap-3 rounded-md border border-action-line bg-action-tint px-4 py-2 text-sm text-text-strong" data-testid="invite">
         <a href="/signup" class="font-semibold text-action-hover underline">Create a free account to keep your progress on every device.</a>
@@ -194,7 +197,7 @@
     {/if}
   </nav>
 
-  <FeedbackForm lessonId={data.lesson.id} />
+  <div class="print:hidden"><FeedbackForm lessonId={data.lesson.id} /></div>
 
   {#if data.lesson.sources.length > 0}
     <footer class="mt-8 border-t border-slate-200 pt-4">
@@ -204,4 +207,5 @@
       </ul>
     </footer>
   {/if}
+  <Worksheet path="/learn/{data.lesson.id}" exercises={data.exercises} />
 </main>

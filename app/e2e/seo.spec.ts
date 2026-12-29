@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/help', '/about', '/credits', '/login', '/signup', '/tutor', '/forgot', '/more', '/practice', '/practice/drill-inessive', '/read', '/read/story-reader-test', '/dictionary', '/dictionary/ház', '/dictionary/qqqq', '/conjugate'];
+const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/help', '/about', '/credits', '/data', '/data/anki', '/login', '/signup', '/tutor', '/forgot', '/more', '/practice', '/practice/drill-inessive', '/read', '/read/story-reader-test', '/dictionary', '/dictionary/ház', '/dictionary/qqqq', '/conjugate'];
 
 for (const path of PAGES) {
   test(`${path} has exactly one title and one description`, async ({ request }) => {
@@ -39,7 +39,7 @@ test('the curriculum carries a Course block', async ({ request }) => {
 test('the sitemap lists the public pages and every published lesson', async ({ page, request, baseURL }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].slice(baseURL!.length));
-  expect(paths).toEqual(expect.arrayContaining(['/', '/learn', '/placement', '/can-do', '/help', '/about', '/credits']));
+  expect(paths).toEqual(expect.arrayContaining(['/', '/learn', '/placement', '/can-do', '/help', '/about', '/credits', '/data', '/data/anki']));
   await page.goto('/learn');
   const lessons = (await page.locator('main li a[href^="/learn/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href'))))
     .filter((href) => href !== '/learn/a1-smoke-test'); // the draft fixture
