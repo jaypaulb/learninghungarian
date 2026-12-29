@@ -2,6 +2,11 @@ import { LEECH_LAPSES, ratingFor, schedule, type CardState, type SelfGrade } fro
 import type { AnswerClass } from '$lib/engine/validate';
 import type { Waiting } from '$lib/offline/db';
 
+export function gradeOffline(state: CardState, answer: AnswerClass, selfGraded: SelfGrade | undefined, at: Date) {
+  const next = schedule(state, ratingFor(answer, selfGraded), at);
+  return { ...next, setAside: answer === 'wrong' && next.card.lapses >= LEECH_LAPSES };
+}
+
 type Card = { srsItemId: string; skill: string; modality: string; direction: string; state?: CardState };
 
 /** A saved batch starts at the last download. Pending answers are its only local changes. */
@@ -17,11 +22,10 @@ export function dueOffline<T extends Card>(cards: T[], events: Waiting[], now: D
       if (body.srsItemId !== card.srsItemId || body.skill !== card.skill ||
           body.modality !== card.modality || body.direction !== card.direction) continue;
       const at = new Date(Math.min(now.getTime(), Date.parse(body.occurredAt as string)));
-      const grade = ratingFor(body.result as AnswerClass, body.selfGraded as SelfGrade);
-      const next = schedule(state, grade, at);
+      const next = gradeOffline(state, body.result as AnswerClass, body.selfGraded as SelfGrade, at);
       state = next.card;
       dueAt = next.dueAt;
-      if (grade === 1 && state.lapses >= LEECH_LAPSES) aside.add(card.srsItemId);
+      if (next.setAside) aside.add(card.srsItemId);
     }
     return dueAt <= now ? [{ ...card, state }] : [];
   });

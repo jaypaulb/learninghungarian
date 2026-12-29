@@ -1,5 +1,6 @@
 import { expect, test } from './helpers/test';
 import { startApp } from './helpers/app';
+import { FLIP_EXERCISE } from './helpers/review';
 import { shots } from './helpers/screens';
 import { expectNoA11yViolations } from './helpers/a11y';
 
@@ -13,7 +14,7 @@ test('save, grade, reopen and sync a review without losing a typed answer', asyn
     await page.getByLabel('Password').fill('correct horse battery');
     await page.getByRole('button', { name: 'Create an account' }).click();
     await page.waitForURL('**/learn');
-    for (const exerciseId of ['a1-smoke-test-ex1', 'a1-alphabet-ex10']) {
+    for (const exerciseId of [FLIP_EXERCISE, 'a1-alphabet-ex10']) {
       expect((await page.request.post(`${url}/api/attempts`, { data: { exerciseId, result: 'wrong' } })).ok()).toBe(true);
     }
     await page.goto(`${url}/review`);

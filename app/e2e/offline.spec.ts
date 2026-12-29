@@ -279,10 +279,11 @@ test('two tabs that are connected again send a look at a word once', async ({ pa
   expect(words.reduce((sum: number, w: { reveals: number }) => sum + w.reveals, 0)).toBe(1);
 });
 
-test('reviews are not graded without a connection, and a grade is never kept on the device', async ({ page, context }) => {
+test('offline without offline-reviews neither saves review cards nor queues grades', async ({ page, context }) => {
   await signUp(page);
   await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
   await page.goto('/review');
+  await expect(box(page)).toHaveCount(0);
   await page.getByRole('button', { name: 'flip review card' }).click();
   const grade = page.getByRole('button', { name: 'Knew it' });
   await expect(grade).toBeVisible();
@@ -298,7 +299,9 @@ test('reviews are not graded without a connection, and a grade is never kept on 
   expect((await held(page)).events).toBe(0);
   await page.unroute('**/api/review');
   await expect(page.getByTestId('unsaved')).toHaveCount(0);
-  expect((await exported(page)).attemptLog.filter((e: { source: string }) => e.source === 'review')).toHaveLength(1);
+  const { attemptLog, reviewLog } = await exported(page);
+  expect(attemptLog.filter((e: { source: string }) => e.source === 'review')).toHaveLength(1);
+  expect(reviewLog).toMatchObject([{ beforeCard: null }, { beforeCard: null }]);
 });
 
 for (const [how, press] of [

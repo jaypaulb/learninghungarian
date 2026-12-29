@@ -3,8 +3,6 @@
   import { OFFLINE_REVIEWS } from '$lib/features';
   import SaveOffline from '$lib/offline/SaveOffline.svelte';
   import { waiting } from '$lib/offline/queue';
-  import { dueOffline } from '$lib/engine/offline-reviews';
-  import { LEECH_LAPSES, ratingFor, schedule } from '$lib/engine/scheduler';
   import Meta from '$lib/seo/Meta.svelte';
   import SentenceCredit from '$lib/dictionary/SentenceCredit.svelte';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
@@ -27,13 +25,18 @@
   // The sitting: it loses the other cards of a word that an answer set aside.
   let queue = $derived(data.due);
   const blocked = $derived($offline && !OFFLINE_REVIEWS);
+  let scheduler: typeof import('$lib/engine/offline-reviews') | undefined;
   let restoring = $state(OFFLINE_REVIEWS);
   let localSchedule = $state('');
   onMount(async () => {
     if (!OFFLINE_REVIEWS || !data.user) return;
-    const pending = await waiting(data.user.id).catch(() => []);
-    if (pending.length) queue = dueOffline(data.due, pending, new Date(), data.remaining);
-    restoring = false;
+    try {
+      scheduler = await import('$lib/engine/offline-reviews');
+      const pending = await waiting(data.user.id).catch(() => []);
+      if (pending.length) queue = scheduler.dueOffline(data.due, pending, new Date(), data.remaining);
+    } finally {
+      restoring = false;
+    }
   });
   const current = $derived(queue[index] ?? null);
   const hear = $derived(current?.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word');
@@ -53,13 +56,13 @@
       if (OFFLINE_REVIEWS) window.dispatchEvent(new Event('review-saved'));
       if ((await res.json().catch(() => null))?.setAside) setAside();
     });
-    if (state && $offline) {
-      const { card } = schedule(state, ratingFor(answer, selfGraded), new Date(event.occurredAt));
+    if (scheduler && state && $offline) {
+      const { card, setAside } = scheduler.gradeOffline(state, answer, selfGraded, new Date(event.occurredAt));
       localSchedule = card.intervalDays
         ? `Next review in ${card.intervalDays} ${card.intervalDays === 1 ? 'day' : 'days'} on this device.`
         : 'Due again when you reopen Review.';
       // Leave this card in place until next() has moved past it.
-      if (answer === 'wrong' && card.lapses >= LEECH_LAPSES) {
+      if (setAside) {
         localSchedule = 'Word set aside until you bring it back online.';
         queue = queue.filter((c, i) => i <= index || c.srsItemId !== srsItemId);
       }
