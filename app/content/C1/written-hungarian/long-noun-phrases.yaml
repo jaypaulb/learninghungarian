@@ -1,6 +1,6 @@
 id: c1-long-noun-phrases
 title: "Long phrases before the noun"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
@@ -26,12 +26,20 @@ blocks:
     payload:
       text: >-
         News reports and official texts pack a whole clause in front of a noun.
-        English says 'the doctors working in the building renovated last
-        year'; Hungarian puts everything before doctors: a tavaly felújított
-        épületben dolgozó orvosok. Read it from the end. First find the noun
-        the phrase is about (orvosok, doctors). Then find the word before it
-        that comes from a verb: -ó, -ő for what is going on (dolgozó, working), -t, -tt for what is complete, whether something was done to it (felújított, renovated) or it did it itself (érkezett, arrived). Look to the left of it for the words that complete its meaning, such as where, when or by whom (által, by). One such phrase can sit
-        inside another, as here: the building has a description of its own.
+        English says 'the doctors working in the building renovated last year';
+        Hungarian puts everything before doctors: a tavaly felújított épületben
+        dolgozó orvosok. Read it from the end. First find the noun the phrase is
+        about (orvosok, doctors). Then find the word before it that comes from a
+        verb: -ó, -ő for what is going on (dolgozó, working), -t, -tt for what
+        is complete. The completed form often describes what something
+        underwent: a felújított épület (the renovated building). With some verbs
+        it describes what happened to the subject itself: a tegnap érkezett
+        levél (the letter that arrived yesterday). For the person who performed
+        a past action, you can keep the relative clause: a nő, aki levelet írt
+        (the woman who wrote a letter). Look to the left of that verb form for
+        the words that complete its meaning, such as where, when or by whom
+        (által, by). One such phrase can sit inside another, as here: the
+        building has a description of its own.
   - type: table
     lang: [hu, en]
     payload:
@@ -170,3 +178,6 @@ exercises:
       promptText: "A tiszta vízhez való hozzáférés alapvető jog."
       expected: "A tiszta vízhez való hozzáférés alapvető jog."
       translation: "Access to clean water is a basic right."
+links:
+  grammar: [participles]
+  drills: [drill-participles]
