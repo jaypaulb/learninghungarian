@@ -1,6 +1,6 @@
 id: arts-sciences
 title: { en: "Leading figures in Hungarian art, music and science", hu: "A magyar művészet, zene és tudomány kiemelkedő alakjai" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -243,7 +243,7 @@ questions:
       prompt: "Semmelweis rájött, hogy az orvosoknak a vizsgálat előtt fertőtleníteniük kell a ___."
       translation: "Semmelweis realised that doctors must disinfect their ___ before an examination."
       answer: "kezüket"
-      accept: ["kezeiket", "kezet", "kezeket", "kéz", "saját kezüket", "a kezüket", "a kezeiket"]
+      accept: ["kezeiket", "kezet", "kezeket", "saját kezüket"]
   - id: arts-sciences-17
     type: match
     points: 3

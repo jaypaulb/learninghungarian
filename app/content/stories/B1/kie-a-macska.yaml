@@ -121,8 +121,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "szabályokat", g: "rules (object)", lemma: "szabály", parts: ["szabály", "ok", "at"] }
   - id: s8
-    hu: "– Van a macskának valamilyen papírja? – kérdezi. – Nincs – feleli Olga. – Csak bajusza van."
-    en: "\"Has the cat got any papers?\" she asks. \"No,\" answers Olga. \"It's only got whiskers.\""
+    hu: "– Van a macskának valamilyen papírja? – kérdezi."
+    en: "\"Has the cat got any papers?\" she asks."
     paragraph: true
     tokens:
       - { t: "Van", g: "is there", lemma: "van" }
@@ -131,6 +131,11 @@ sentences:
       - { t: "valamilyen", g: "some kind of", lemma: "valamilyen" }
       - { t: "papírja", g: "its paperwork", lemma: "papír", parts: ["papír", "ja"] }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s8b
+    hu: "– Nincs – feleli Olga. – Csak bajusza van."
+    en: "\"No,\" answers Olga. \"It's only got whiskers.\""
+    paragraph: true
+    tokens:
       - { t: "Nincs", g: "there is no", lemma: "nincs" }
       - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }
       - { t: "Olga", g: "Olga", name: true }

@@ -9,10 +9,13 @@ status: reviewed
 minutes: 6
 newWords: ["papagáj", "eskü", "esküszik", "állampolgár", "polgármester", "állampolgársági", "köztársasági", "városháza"]
 newGrammar: []
+notes:
+  - hu: esküt tesz
+    en: "to take an oath. Daniela chose the oath. The law also lets a new citizen make a solemn promise instead, a fogadalom (an affirmation)."
 sources:
   - "Original story written for Magyarul; the people in it are invented"
   - "Alaptörvény (Fundamental Law), Article G (the child of a Hungarian citizen is a Hungarian citizen by birth): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
-  - "Act LV of 1993 on Hungarian Citizenship, §4, §6 and §7 (as a rule eight years of living in Hungary; the President of the Republic decides; the oath before the mayor, its words, and citizenship from the day of the oath): https://njt.jog.gov.hu/jogszabaly/1993-55-00-00"
+  - "Act LV of 1993 on Hungarian Citizenship, §4, §6 and §7 (as a rule eight years of living in Hungary; the President of the Republic decides; the oath or affirmation before the mayor, its words, and citizenship from the day of the oath): https://njt.jog.gov.hu/jogszabaly/1993-55-00-00"
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
@@ -152,8 +155,8 @@ sentences:
       - { t: "mindig", g: "always", lemma: "mindig" }
       - { t: "megáll", g: "she stops", lemma: "megáll" }
   - id: s10
-    hu: "– Az Alap… az Alap… – mondja. – Az Alaptörvényt! – kiabálja Rió."
-    en: "\"The Funda… the Funda…\" she says. \"The Fundamental Law!\" shouts Rió."
+    hu: "– Az Alap… az Alap… – mondja."
+    en: "\"The Funda… the Funda…\" she says."
     paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
@@ -161,6 +164,11 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "Alap", g: "Funda-", name: true, checked: "the first half of the title Alaptörvény (Fundamental Law), broken off" }
       - { t: "mondja", g: "says", lemma: "mond" }
+  - id: s10b
+    hu: "– Az Alaptörvényt! – kiabálja Rió."
+    en: "\"The Fundamental Law!\" shouts Rió."
+    paragraph: true
+    tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "Alaptörvényt", g: "Fundamental Law (object)", name: true }
       - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
@@ -234,14 +242,19 @@ sentences:
       - { t: "nagy", g: "big", lemma: "nagy" }
       - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
   - id: s15
-    hu: "– Mi van a dobozban? – Meglepetés – feleli a kisfiú."
-    en: "\"What's in the box?\" \"A surprise,\" answers the little boy."
+    hu: "– Mi van a dobozban?"
+    en: "\"What's in the box?\""
     paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "van", g: "is", lemma: "van" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "dobozban", g: "in the box", lemma: "doboz", parts: ["doboz", "ban"] }
+  - id: s15b
+    hu: "– Meglepetés – feleli a kisfiú."
+    en: "\"A surprise,\" answers the little boy."
+    paragraph: true
+    tokens:
       - { t: "Meglepetés", g: "surprise", lemma: "meglepetés" }
       - { t: "feleli", g: "he answers", lemma: "felel", parts: ["felel", "i"] }
       - { t: "a", g: "the", lemma: "a" }

@@ -360,8 +360,8 @@ sentences:
       - { t: "házat", g: "building (object)", lemma: "ház", parts: ["ház", "at"] }
       - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
   - id: s23
-    hu: "– Mit keresel? – kérdezi az anyja. – A méheket – feleli Vince."
-    en: "\"What are you looking for?\" asks his mother. \"The bees,\" answers Vince."
+    hu: "– Mit keresel? – kérdezi az anyja."
+    en: "\"What are you looking for?\" asks his mother."
     paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
@@ -369,6 +369,11 @@ sentences:
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "anyja", g: "his mother", lemma: "anya" }
+  - id: s23b
+    hu: "– A méheket – feleli Vince."
+    en: "\"The bees,\" answers Vince."
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "méheket", g: "bees (object)", lemma: "méh", parts: ["méh", "ek", "et"] }
       - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
