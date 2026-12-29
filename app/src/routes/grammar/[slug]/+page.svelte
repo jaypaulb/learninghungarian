@@ -72,7 +72,7 @@
       <h2 id="practise" class="text-lg font-semibold text-text-strong">Practise this</h2>
       {#if !data.user}<p class="mt-1 text-sm text-text-muted">You are not signed in, so your answers are not kept.</p>{/if}
       {#key data.items}
-        <DrillRound drillId={topic.drillId} items={data.items} onAgain={() => invalidate('drill:round')} />
+        <DrillRound drillId={topic.drillId} items={data.items} SayIt={data.SayIt} onAgain={() => invalidate('drill:round')} />
       {/key}
     </section>
   {/if}

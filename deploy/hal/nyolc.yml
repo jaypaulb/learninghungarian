@@ -57,14 +57,21 @@ services:
       STT_MONTHLY_SECONDS: ${NYOLC_STT_MONTHLY_SECONDS:-0}
       STT_DAILY_SECONDS_PER_LEARNER: ${NYOLC_STT_DAILY_SECONDS_PER_LEARNER:-600}
       STT_BASE_URL: ${NYOLC_STT_BASE_URL:-}
+      # where recordings are converted: in memory, the tmpfs below
+      SPEECH_TMPDIR: /run/speech
       # language service (nyolc-nlp.yml): http://nyolc-nlp:8001
       NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
+      # hints on single sounds (nyolc-pron.yml): http://nyolc-pron:8002; empty = off
+      PRON_BASE_URL: ${NYOLC_PRON_BASE_URL:-}
       # areas switched on in the menu, comma-separated (app/src/lib/features.ts)
       PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
       # spoken AI replies: characters a month that ElevenLabs may be sent; 0 = off (docs/ai-routing.md)
       SPEECH_MONTHLY_CHARACTERS: ${NYOLC_SPEECH_MONTHLY_CHARACTERS:-0}
       # of those, for one person in a day
       SPEECH_DAILY_CHARACTERS: ${NYOLC_SPEECH_DAILY_CHARACTERS:-2000}
+    # Learners' recordings, for the second it takes to convert one. Never on the disk.
+    tmpfs:
+      - /run/speech:size=64m,mode=0700,noexec,nosuid,nodev
     labels:
       - "diun.enable=true"
       - "dashboard.enabled=true"

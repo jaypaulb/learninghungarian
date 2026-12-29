@@ -1,14 +1,28 @@
 /**
  * A learner's recording, checked and shortened before the speech service sees it: ffmpeg decodes it,
- * so what goes on is real audio of a bounded length. The temporary files are removed at once.
+ * so what goes on is real audio of a bounded length. It works on files, because the MP4 that Safari records has to be
+ * read from both ends. They are removed at once, and in production their folder is in memory (SPEECH_TMPDIR).
  */
 import { execFile } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { lstat, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
 export const MAX_SECONDS = 21; // the page stops at 20
+
+const folder = () => process.env.SPEECH_TMPDIR || tmpdir();
+const OURS = 'lh-rec-';
+
+/** Removes what a server that was killed left behind. Only our own folders: the default one is shared with everything else. */
+export async function sweepRecordings() {
+  for (const name of await readdir(folder())) {
+    if (!name.startsWith(OURS)) continue;
+    const path = join(folder(), name);
+    const made = await lstat(path).catch(() => null); // another server may just have removed it
+    if (made && made.mtimeMs < Date.now() - 5 * 60_000) await rm(path, { recursive: true, force: true });
+  }
+}
 
 // Only for the WAV produced below, never the uploaded file.
 export const recordingSeconds = (wav: Blob) => Math.ceil((wav.size - 44) / 32_000);
@@ -22,7 +36,7 @@ export async function toWav(audio: Blob): Promise<Blob | null> {
   const bytes = Buffer.from(await audio.arrayBuffer());
   const from = bytes.length >= 8 && format(bytes);
   if (!from) return null;
-  const dir = await mkdtemp(join(tmpdir(), 'lh-rec-'));
+  const dir = await mkdtemp(join(folder(), OURS));
   try {
     const [input, output] = [join(dir, 'in'), join(dir, 'out.wav')];
     await writeFile(input, bytes);

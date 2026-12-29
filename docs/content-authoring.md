@@ -226,6 +226,7 @@ frames:
 - `npm run audio:commons -- --bundle <name>` adds the Wikimedia Commons recording of a word where the dictionary links one, as the voice `commons`, with its author, licence and address. It needs `COMMONS_USER_AGENT`, a client name with a contact address: Wikimedia refuses a client without one.
 - **Only clips a native speaker has confirmed are ever played.** A word is used once three of its voices are confirmed (`MIN_VOICES` in `items.ts`), and a pair once both its words are. A round always has 20 questions: with few pairs open they come round again, in other voices, but only after every question has been asked. An answer still counts if a clip loses its confirmation while the learner is in the round. Until a drill has a pair, the hub and its page say “Being checked by native speakers”. See [Native review](#native-review).
 - In a `same` item the two clips are always of two different voices, so that the voice does not give the answer away.
+- **"Say it".** After an `ask: hear` question the learner can say the word, if the pronunciation service is on and judges the sound in which the pair differs (a setting of `services/pron`; for single words `e`/`é` and `s`/`sz` unless changed). It uses the pair's confirmed clips and needs nothing in the file. It is a hint: nothing is marked or stored.
 - The refs are `drill:<drill>:<frame>:<word>-<word>-<played word>` and `…-same` or `…-different`.
 
 ### Word order: tiles to arrange

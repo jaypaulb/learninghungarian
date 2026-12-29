@@ -7,12 +7,14 @@ import { startApp } from './helpers/app';
 import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
+import { answerWhich, sayItDrill, toneMicrophone } from './helpers/say-it';
 import { audioUrlFor } from '../scripts/audio-lib.mjs';
 
 // Exercise the real service worker, disabled by default in playwright.config.ts.
 test.use({ serviceWorkers: 'allow' });
 
 const LESSON = '/learn/a1-smoke-test';
+const SPEAKING = '/learn/a1-alphabet';
 const STORY = '/read/story-reader-test';
 const ENDING = '/read/story-ending-test';
 const PW = 'correct horse battery';
@@ -139,6 +141,68 @@ test('an answer given in a lesson without a connection survives a reload and is 
   const body = await exported(page);
   expect(body.exerciseProgress).toEqual([expect.objectContaining({ exerciseId: 'a1-smoke-test-ex1', attempts: 1, bestResult: 'correct' })]);
   expect(body.attemptLog).toHaveLength(1);
+});
+
+test('a recording is never kept or sent later: speaking says that it needs a connection', async ({ page, context }) => {
+  const speech: string[] = [];
+  context.on('request', (r) => void (/\/api\/(speech|pronounce)$/.test(r.url()) && speech.push(r.url())));
+  const needsConnection = 'This needs a connection, and you are offline.';
+  await signUp(page);
+  await save(page, SPEAKING);
+  const ex = page.locator('[data-exercise-type="speaking"]').first();
+  const stored = () => page.evaluate(async () => {
+    const urls = [];
+    for (const name of await caches.keys()) for (const { url } of await (await caches.open(name)).keys()) urls.push(new URL(url).pathname);
+    return urls.filter((path) => path.startsWith('/api/'));
+  });
+
+  // The connection goes while the learner speaks.
+  await toneMicrophone(page);
+  await ex.getByTestId('record').click();
+  await page.waitForTimeout(500); // record something
+  await goOffline(context, page);
+  await ex.getByTestId('stop').click();
+  await expect(ex).toContainText(needsConnection);
+  expect(speech.length).toBeGreaterThan(0); // tried once, from the page
+
+  // The saved page, opened without one: nothing is recorded at all.
+  await page.goto(SPEAKING);
+  await waitForHydration(page);
+  await toneMicrophone(page);
+  await ex.getByTestId('record').click();
+  await expect(ex).toContainText(needsConnection);
+  await expect(ex.getByTestId('stop')).toHaveCount(0);
+  expect((await held(page)).events).toBe(0);
+  expect(await stored()).toEqual([]);
+
+  const tried = speech.length;
+  await context.setOffline(false);
+  await expect(mark(page)).toHaveCount(0);
+  await page.goto(SPEAKING);
+  await page.waitForLoadState('networkidle');
+  expect(speech.length).toBe(tried);
+  expect((await exported(page)).attemptLog).toEqual([]);
+});
+
+test('saying a word of a sound pair needs a connection too', async ({ page, context }) => {
+  const drill = await sayItDrill();
+  try {
+    await signUp(page);
+    await answerWhich(page, drill.path);
+    await toneMicrophone(page);
+    const step = page.getByTestId('say-it');
+    await step.getByRole('button', { name: '● Record' }).click();
+    await page.waitForTimeout(500); // record something
+    await goOffline(context, page);
+    await step.getByRole('button', { name: '■ Stop' }).click();
+    await expect(step).toContainText('This needs a connection, and you are offline.');
+    await expect(step).not.toContainText(/could not check|No remark/);
+    await step.getByRole('button', { name: '● Say it again' }).click();
+    await expect(step.getByRole('button', { name: '■ Stop' })).toHaveCount(0);
+    await expect(step).toContainText('This needs a connection, and you are offline.');
+  } finally {
+    await drill.remove();
+  }
 });
 
 test('a visitor answers offline, and the answer joins the account made later', async ({ page, context }) => {

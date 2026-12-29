@@ -14,7 +14,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | Wikimedia Commons recordings | Per file | Use only files whose licence allows it: `audio:commons` takes CC0, public domain, CC BY and CC BY-SA. We convert them to MP3 and add a short silence, and say so on `/credits`. Per-item rule below. |
 | Mozilla Common Voice 17.0, Hungarian | CC0 | Speech recognition test and pronunciation research. Only transcripts and clip ids are committed (`tools/stt-bench/clips.json`), no audio. Do not try to identify speakers. |
 | FLEURS, Hungarian (Google) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Pronunciation research only (`tools/pron-lab`), not on the site. Credit it. No audio is committed. |
-| wav2vec2 models `jonatasgrosman/wav2vec2-large-xlsr-53-hungarian` and `facebook/wav2vec2-xlsr-53-espeak-cv-ft` | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Pronunciation research only (`tools/pron-lab`), not on the site. Keep the licence with any copy we distribute. |
+| wav2vec2 models `jonatasgrosman/wav2vec2-large-xlsr-53-hungarian` and `facebook/wav2vec2-xlsr-53-espeak-cv-ft` | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | The pronunciation service (`services/pron`) and its research (`tools/pron-lab`). Used unchanged. Keep the licence with any copy we distribute. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |

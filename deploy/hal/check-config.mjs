@@ -5,13 +5,14 @@ import { text } from 'node:stream/consumers';
 
 const site = process.argv[2];
 if (!site) throw new Error('usage: check-config.mjs <public address>');
-const { image, environment: env = {}, labels = {}, pull_policy } = JSON.parse(await text(process.stdin)).services.nyolc;
+const { image, environment: env = {}, labels = {}, pull_policy, tmpfs = [] } = JSON.parse(await text(process.stdin)).services.nyolc;
 /** What a browser sends as Origin: https, a lower-case host, no default port, no path and no slash at the end. */
 const canonical = (address) => URL.canParse(address ?? '') && new URL(address).protocol === 'https:' && new URL(address).origin === address;
 const host = URL.canParse(site) ? new URL(site).hostname : '';
 const seconds = Number(env.STT_MONTHLY_SECONDS || 0);
 const dailySeconds = Number(env.STT_DAILY_SECONDS_PER_LEARNER ?? 600);
 const checks = {
+  'recordings are converted in memory (SPEECH_TMPDIR names a tmpfs)': Boolean(env.SPEECH_TMPDIR) && tmpfs.some((t) => t.split(':')[0] === env.SPEECH_TMPDIR),
   'STT_DAILY_SECONDS_PER_LEARNER is a positive whole number': Number.isSafeInteger(dailySeconds) && dailySeconds > 0,
   'STT_PROVIDER is empty, whisper or elevenlabs': ['', 'whisper', 'elevenlabs'].includes(env.STT_PROVIDER ?? ''),
   'explicit Whisper has STT_BASE_URL': env.STT_PROVIDER !== 'whisper' || Boolean(env.STT_BASE_URL),

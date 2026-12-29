@@ -11,6 +11,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
+import { fakePron, sayItDrill, sayWord, toneMicrophone } from './helpers/say-it';
 import { shots } from './helpers/screens';
 import { startedEarlier } from './helpers/session';
 import { rightAnswer } from './helpers/drill';
@@ -286,6 +287,76 @@ test('manual: practice', async ({ page }) => {
     await picture(page, 'by-ear', undefined, 'P06');
   } finally {
     app.kill();
+  }
+});
+
+// Each kind of hint is a setting of its own, and so is the practice area: a lesson has speaking exercises without it.
+for (const [name, words, sentences, features] of [
+  ['words alone', ['e/é'], [], 'practice'],
+  ['sentences alone', [], ['e/é'], 'practice'],
+  ['both, without the practice area', ['e/é'], ['e/é'], '']
+] as const) {
+  test(`help describes the hints that are on: ${name}`, async ({ page }) => {
+    const pron = await fakePron({}, { words: [...words], sentences: [...sentences] });
+    const { url, app } = await startApp({ PUBLIC_FEATURES: features, PRON_BASE_URL: pron.url });
+    try {
+      await page.goto(`${url}/help`);
+      for (const [id, there] of [['say-it', words.length && features], ['say-sentence', sentences.length]] as const) {
+        await expect(page.locator(`h2#${id}`)).toHaveCount(there ? 1 : 0);
+        await expect(page.locator(`main nav a[href="#${id}"]`)).toHaveCount(there ? 1 : 0);
+      }
+    } finally {
+      app.kill();
+      pron.close();
+    }
+  });
+}
+
+test('manual: a hint on a sentence', async ({ page }) => {
+  const pron = await fakePron({ remark: { word: 'kilenc', sound: 'e', heard: 'é' } }, { words: [] });
+  const { url, app } = await startApp({ PRON_BASE_URL: pron.url });
+  try {
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email('help-say-sentence') });
+    await page.goto(`${url}/help`);
+    await expect(page.getByText('The only sounds it knows in a sentence are e/é.')).toBeVisible();
+    await page.goto(url + LESSON);
+    await toneMicrophone(page);
+    await page.evaluate(() => {
+      const send = window.fetch;
+      window.fetch = (to, init) => {
+        if (init?.body instanceof FormData) init.body.set('mockTranscript', 'Nyolc, kilenc, tíz.'); // for the picture
+        return send(to, init);
+      };
+    });
+    await exercise(page, 10).getByTestId('record').click();
+    await page.waitForTimeout(700); // record something
+    await exercise(page, 10).getByTestId('stop').click();
+    await expect(exercise(page, 10).getByTestId('sound-hint')).toContainText('In kilenc, the e sounded like é.');
+    await expect(exercise(page, 10)).not.toContainText('MOCK_TRANSCRIPT');
+    await picture(page, 'say-sentence', exercise(page, 10), 'Z03');
+  } finally {
+    app.kill();
+    pron.close();
+  }
+});
+
+test('manual: saying the words of a sound pair', async ({ page }) => {
+  const drill = await sayItDrill();
+  const pron = await fakePron({ other: true });
+  const { url, app } = await startApp({ PUBLIC_FEATURES: 'practice', PRON_BASE_URL: pron.url });
+  try {
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email('help-say-it') });
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Saying the words of a sound pair' })).toBeVisible();
+    await expect(page.getByText('It is a hint, not a mark.')).toBeVisible();
+    await expect(page.getByText('The only sounds it knows are e/é, s/sz.')).toBeVisible();
+    await sayWord(page, url + drill.path);
+    await expect(page.getByTestId('say-it-hint')).toContainText('This sounded like');
+    await picture(page, 'say-it', page.getByTestId('say-it'), 'Z03');
+  } finally {
+    app.kill();
+    pron.close();
+    await drill.remove();
   }
 });
 
