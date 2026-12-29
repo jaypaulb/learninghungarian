@@ -66,7 +66,7 @@ async function store(item: Item, since: string, base: string | undefined, renew:
     for (const place of placesOf(path, item.voice)) {
       const url = new URL(sound ? withBase(place, base) : place, location.origin).href;
       const held = renew ? undefined : await cache.match(url);
-      // no-cache: a new take keeps its address, and an older one may still be in the browser's own cache
+      // Pictures and recordings from older builds may have unversioned addresses.
       const res = held ?? (await fetch(url, { cache: renew ? 'no-cache' : 'default' }));
       if (res.status === 404) continue;
       if (!res.ok) throw new Error(`${url}: ${res.status}`);

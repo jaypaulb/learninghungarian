@@ -36,7 +36,6 @@
     restoring = false;
   });
   const current = $derived(queue[index] ?? null);
-  const shown = $derived(current ? (flipped ? current.payload.back : current.payload.front) : '');
   const hear = $derived(current?.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word');
   const NO_CONNECTION = 'You are offline. You can answer this card when you are connected again, because your answer decides when it comes back.';
 
@@ -141,7 +140,7 @@
   {#if restoring}
     <p role="status" class="mt-6 text-text-muted">Checking saved answers…</p>
   {:else if !current}
-    <p class="mt-6 text-slate-600" data-testid="review-done">
+    <p class="mt-6 text-slate-600" tabindex="-1" {@attach index > 0 && focus} data-testid="review-done">
       {queue.length ? 'That’s all for now.' : data.waiting ? 'That’s all for today.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
@@ -151,11 +150,13 @@
     {#key current}
       {#if current.type === 'flip'}
         <button
+          {@attach index > 0 && focus}
+          aria-live="polite"
           onclick={() => (flipped = !flipped)}
           class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
         >
           <span class="sr-only">flip review card:</span>
-          {shown}
+          {#if flipped}{current.payload.back}{:else}<span lang="hu">{current.payload.front}</span>{/if}
           {#if !flipped}
             <span class="mt-1 block text-xs font-normal text-text-muted">tap to reveal</span>
           {/if}
@@ -179,7 +180,7 @@
           {#if current.type === 'gap'}
             {@const gap = current.gap}
             <p lang="hu" class="text-xl font-semibold text-text-strong" data-testid="gap-sentence">
-              {gap.before}{#if result}<mark class="rounded bg-success-tint px-1">{gap.answer}</mark>{:else}<span aria-hidden="true">_____</span><span class="sr-only">(gap)</span>{/if}{gap.after}
+              {gap.before}{#if result}<mark class="rounded bg-success-tint px-1">{gap.answer}</mark>{:else}<span aria-hidden="true">_____</span><span lang="en" class="sr-only">(gap)</span>{/if}{gap.after}
             </p>
             <p class="mt-1 italic text-text">{gap.en}</p>
             {@render typing('The missing word')}
@@ -212,9 +213,16 @@
           {#if blocked && !result}
             <p role="status" class="mt-3 text-sm text-warning-strong" data-testid="no-grading">{NO_CONNECTION}</p>
           {/if}
-          <p role="status" class="mt-3 text-sm font-semibold" data-testid="feedback">{result ? FEEDBACK[result].replace(': try again', '') : ''}</p>
+          <div role="status" aria-atomic="true">
+            {#if result}
+              {@const message = FEEDBACK[result]}
+              <p class="mt-3 text-sm font-semibold" data-testid="feedback">
+                {#if message.hu}<span lang="hu">{message.hu}</span>{' '}{/if}{message.en.replace(': try again', '')}
+              </p>
+              <p class="mt-1 text-text"><span lang="hu" class="font-semibold">{current.payload.front}</span> = {current.payload.back}</p>
+            {/if}
+          </div>
           {#if result}
-            <p class="mt-1 text-text"><span lang="hu" class="font-semibold">{current.payload.front}</span> = {current.payload.back}</p>
             <button onclick={next} {@attach focus} class="mt-3 min-h-11 rounded-md bg-action px-6 text-sm font-semibold text-on-action hover:bg-action-hover">Next</button>
           {/if}
         </div>

@@ -4,7 +4,7 @@ titleEn: "The first day"
 level: B1
 series: single
 position: 0
-version: 1
+version: 3
 status: reviewed
 minutes: 8
 newWords: ["igazgató", "iroda", "cég", "portás", "megbeszélés"]
@@ -60,6 +60,7 @@ sentences:
   - id: s3
     hu: "– Jó reggelt kívánok! – mondta a portásnak. – Én vagyok az új... – Tudjuk, tudjuk! – kiáltotta a portás, és felállt. – Már mindenki várja önt!"
     en: "\"Good morning,\" she said to the porter. \"I'm the new...\" \"We know, we know!\" cried the porter, and stood up. \"Everybody is already waiting for you!\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
@@ -85,6 +86,7 @@ sentences:
   - id: s4
     hu: "A liftben két férfi azonnal elhallgatott. Az egyik gyorsan a zsebébe tette a szendvicsét."
     en: "In the lift two men fell silent at once. One of them quickly put his sandwich in his pocket."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "liftben", g: "in the lift", lemma: "lift", parts: ["lift", "ben"] }
@@ -103,6 +105,7 @@ sentences:
   - id: s5
     hu: "A harmadik emeleten egy magas nő fogadta. – Judit vagyok – mondta. – Megmutatom az irodáját."
     en: "On the third floor a tall woman met her. \"I'm Judit,\" she said. \"I'll show you your office.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "harmadik", g: "third", lemma: "harmadik" }
@@ -120,6 +123,7 @@ sentences:
   - id: s6
     hu: "A folyosón mindenki udvariasan köszönt neki, és egy fiatal lány kinyitotta előtte az ajtót."
     en: "In the corridor everybody greeted her politely, and a young woman opened the door for her."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "folyosón", g: "in the corridor", lemma: "folyosó", parts: ["folyosó", "n"] }
@@ -180,6 +184,7 @@ sentences:
   - id: s9
     hu: "Kilenckor tizenkét ember jött be hozzá, és leült. Mindenki őt nézte. – Mondana nekünk néhány szót? – kérte Judit."
     en: "At nine o'clock twelve people came in to see her and sat down. Everybody looked at her. \"Would you say a few words to us?\" asked Judit."
+    paragraph: true
     tokens:
       - { t: "Kilenckor", g: "at nine", lemma: "kilenc", parts: ["Kilenc", "kor"] }
       - { t: "tizenkét", g: "twelve", lemma: "tizenkét" }
@@ -201,6 +206,7 @@ sentences:
   - id: s10
     hu: "Réka felállt. – Réka vagyok – mondta. – Még semmit sem tudok erről a cégről. Kérem, segítsenek nekem!"
     en: "Réka stood up. \"I'm Réka,\" she said. \"I don't know anything about this company yet. Please help me!\""
+    paragraph: true
     tokens:
       - { t: "Réka", g: "Réka", name: true }
       - { t: "felállt", g: "stood up", lemma: "feláll", parts: ["feláll", "t"] }
@@ -220,11 +226,12 @@ sentences:
   - id: s11
     hu: "Csend lett. – Ezt még soha senki nem mondta nekünk – szólalt meg végül egy szemüveges férfi."
     en: "It went quiet. \"Nobody has ever said that to us before,\" a man with glasses said at last."
+    paragraph: true
     tokens:
       - { t: "Csend", g: "silence", lemma: "csend" }
       - { t: "lett", g: "became", lemma: "lesz" }
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
-      - { t: "még", g: "still", lemma: "még" }
+      - { t: "még", g: "before (with 'never')", lemma: "még" }
       - { t: "soha", g: "never", lemma: "soha" }
       - { t: "senki", g: "nobody", lemma: "senki" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -239,6 +246,7 @@ sentences:
   - id: s12
     hu: "– És mi a baj itt? – kérdezte Réka. – Valami baj mindenhol van."
     en: "\"And what's wrong here?\" asked Réka. \"There's something wrong everywhere.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -254,6 +262,7 @@ sentences:
   - id: s13
     hu: "Az emberek először óvatosan beszéltek, aztán egyre gyorsabban. Túl sok a megbeszélés. Az ablaknál hideg van, az ajtónál meleg. És a kávé borzasztó!"
     en: "At first people spoke carefully, then faster and faster. There are too many meetings. It's cold by the window and warm by the door. And the coffee is terrible!"
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
@@ -281,6 +290,7 @@ sentences:
   - id: s14
     hu: "Réka mindent felírt. – Akkor legyen kevesebb megbeszélés – mondta. – És aki fázik, üljön az ajtóhoz!"
     en: "Réka wrote everything down. \"Then let's have fewer meetings,\" she said. \"And anybody who is cold should sit by the door!\""
+    paragraph: true
     tokens:
       - { t: "Réka", g: "Réka", name: true }
       - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
@@ -299,6 +309,7 @@ sentences:
   - id: s15
     hu: "– És a kávé? – kérdezte a fiatal lány. – Új kávégép kell – mondta Réka. – Vagy legalább új kávé."
     en: "\"And the coffee?\" asked the young woman. \"We need a new coffee machine,\" said Réka. \"Or at least new coffee.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -319,6 +330,7 @@ sentences:
   - id: s16
     hu: "– Ilyen egyszerű? – kérdezte a szemüveges férfi. – Miért, nehéz? – felelte Réka."
     en: "\"Is it that simple?\" asked the man with glasses. \"Why, is it difficult?\" answered Réka."
+    paragraph: true
     tokens:
       - { t: "Ilyen", g: "so", lemma: "ilyen" }
       - { t: "egyszerű", g: "simple", lemma: "egyszerű" }
@@ -333,6 +345,7 @@ sentences:
   - id: s17
     hu: "Akkor bejött egy ősz hajú nő, és kávét hozott nekik. – Tessék! – mondta. – Sajnos tényleg borzasztó."
     en: "Then a grey-haired woman came in and brought them coffee. \"Here you are,\" she said. \"Unfortunately, it really is terrible.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "bejött", g: "came in", lemma: "bejön" }
@@ -352,6 +365,7 @@ sentences:
   - id: s18
     hu: "Réka segített neki. – Ön is új itt? – kérdezte halkan. – Igen, ma van az első napom – felelte a nő. – A portás azt mondta, hogy a konyha balra van."
     en: "Réka helped her. \"Are you new here, too?\" she asked quietly. \"Yes, it's my first day today,\" answered the woman. \"The porter told me that the kitchen was on the left.\""
+    paragraph: true
     tokens:
       - { t: "Réka", g: "Réka", name: true }
       - { t: "segített", g: "helped", lemma: "segít", parts: ["segít", "ett"] }
@@ -383,6 +397,7 @@ sentences:
   - id: s19
     hu: "– És mit fog itt csinálni? – Én leszek az igazgató – mondta a nő nyugodtan."
     en: "\"And what are you going to do here?\" \"I'm going to be the director,\" said the woman calmly."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
@@ -400,6 +415,7 @@ sentences:
   - id: s20
     hu: "Senki sem mozdult. A szemüveges férfi leejtette a tollát. – Akkor ön kicsoda? – kérdezte Judit Rékától."
     en: "Nobody moved. The man with glasses dropped his pen. \"Then who are you?\" Judit asked Réka."
+    paragraph: true
     tokens:
       - { t: "Senki", g: "nobody", lemma: "senki" }
       - { t: "sem", g: "not (either)", lemma: "sem" }
@@ -419,6 +435,7 @@ sentences:
   - id: s21
     hu: "– Az új titkárnő – mondta Réka. – Reggel el akartam mondani, de a portás gyorsabb volt nálam."
     en: "\"The new secretary,\" said Réka. \"I wanted to say so this morning, but the porter was quicker than me.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "új", g: "new", lemma: "új" }
@@ -438,6 +455,7 @@ sentences:
   - id: s22
     hu: "Az igazgató leült az egyik üres székre. – Kérem, folytassa! – mondta Rékának. – Most kezd érdekes lenni."
     en: "The director sat down on one of the empty chairs. \"Please go on!\" she said to Réka. \"It's just getting interesting.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "igazgató", g: "director", lemma: "igazgató" }
@@ -457,6 +475,7 @@ sentences:
   - id: s23
     hu: "– De ez az ön irodája! – Az iroda várhat. Én ma mindent megtudtam a kávéról, ön pedig mindent a cégről. Jól fogunk együtt dolgozni."
     en: "\"But this is your office!\" \"The office can wait. Today I've learned everything about the coffee, and you've learned everything about the company. We'll work well together.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -484,6 +503,7 @@ sentences:
   - id: s24
     hu: "– Na, milyen volt az első nap? – kérdezte este a nővére. – Jó – felelte Réka, és levette a cipőjét. – Kilenctől tízig igazgató voltam."
     en: "\"Well, how was the first day?\" asked her older sister in the evening. \"Good,\" answered Réka, and took off her shoes. \"From nine to ten I was the director.\""
+    paragraph: true
     tokens:
       - { t: "Na", g: "well", lemma: "na" }
       - { t: "milyen", g: "how", lemma: "milyen" }
@@ -509,12 +529,13 @@ sentences:
   - id: s25
     hu: "– És utána? – Utána végre vettünk egy új kávégépet – nevetett Réka."
     en: "\"And after that?\" \"After that we finally bought a new coffee machine,\" laughed Réka."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "utána", g: "after that", lemma: "utána" }
       - { t: "Utána", g: "after that", lemma: "utána" }
       - { t: "végre", g: "at last", lemma: "végre" }
-      - { t: "vettünk", g: "we bought", lemma: "vesz", parts: ["vett", "ünk"] }
+      - { t: "vettünk", g: "we bought", lemma: "vesz", parts: ["ve", "tt", "ünk"] }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "új", g: "new", lemma: "új" }
       - { t: "kávégépet", g: "coffee machine (object)", lemma: "kávégép", parts: ["kávégép", "et"], checked: "kávé (coffee) and gép (machine), one word" }

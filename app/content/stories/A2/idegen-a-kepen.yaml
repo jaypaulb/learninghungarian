@@ -1,0 +1,305 @@
+id: story-idegen-a-kepen
+title: "Idegen a képen"
+titleEn: "A stranger in the photo"
+level: A2
+series: single
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "idegen", "vödör" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Vasárnap esett az eső. Ági és Zoli régi képeket néztek."
+    en: "It was raining on Sunday. Ági and Zoli were looking at old photos."
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "esett", g: "was falling", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "Ági", g: "Ági", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "képeket", g: "pictures (object)", lemma: "kép", parts: ["kép", "ek", "et"] }
+      - { t: "néztek", g: "were looking at", lemma: "néz", parts: ["néz", "t", "ek"] }
+  - id: s2
+    hu: "– Ez én vagyok – mondta Ági. – Itt hatéves vagyok, és a Balatonnál vagyunk."
+    en: "\"This is me,\" said Ági. \"Here I'm six years old, and we're at Lake Balaton.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ági", g: "Ági", name: true }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "hatéves", g: "six years old", lemma: "hatéves", checked: "hat (six) and éves (years old) together" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Balatonnál", g: "at Lake Balaton", name: true }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+  - id: s3
+    hu: "A képen egy kislány állt a víz mellett."
+    en: "In the photo a little girl was standing by the water."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "képen", g: "picture + in", lemma: "kép", parts: ["kép", "en"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kislány", g: "little girl", lemma: "kislány" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+  - id: s4
+    hu: "Piros ruha volt rajta, és nagyon sírt."
+    en: "She was wearing a red dress and crying hard."
+    tokens:
+      - { t: "Piros", g: "red", lemma: "piros" }
+      - { t: "ruha", g: "dress", lemma: "ruha" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on her", lemma: "rajta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "a lot, very much", lemma: "nagyon" }
+      - { t: "sírt", g: "was crying", lemma: "sír", parts: ["sír", "t"], pos: verb }
+  - id: s5
+    hu: "– Miért sírsz? – kérdezte Zoli."
+    en: "\"Why are you crying?\" asked Zoli."
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "sírsz", g: "are you crying", lemma: "sír", parts: ["sír", "sz"], pos: verb }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Zoli", g: "Zoli", name: true }
+  - id: s6
+    hu: "– Ott van a földön a fagylalt – mondta Ági."
+    en: "\"The ice cream is there on the ground,\" said Ági."
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "földön", g: "ground + on", lemma: "föld", parts: ["föld", "ön"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fagylalt", g: "ice cream", lemma: "fagylalt" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ági", g: "Ági", name: true }
+  - id: s7
+    hu: "Zoli megint a képre nézett."
+    en: "Zoli looked at the photo again."
+    tokens:
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képre", g: "picture + at", lemma: "kép", parts: ["kép", "re"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s8
+    hu: "A kislány mögött egy kisfiú állt."
+    en: "Behind the little girl stood a little boy."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kislány", g: "little girl", lemma: "kislány" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s9
+    hu: "Egy nagy kék sapka volt rajta, és egy sárga vödör volt nála."
+    en: "He was wearing a big blue cap, and he had a yellow bucket with him."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "sapka", g: "hat", lemma: "sapka" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on him", lemma: "rajta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "vödör", g: "bucket", lemma: "vödör" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with him", lemma: "nála" }
+  - id: s10
+    hu: "– És ki ez? – kérdezte Zoli."
+    en: "\"And who's this?\" asked Zoli."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Zoli", g: "Zoli", name: true }
+  - id: s11
+    hu: "– Nem tudom – mondta Ági. – Egy idegen."
+    en: "\"I don't know,\" said Ági. \"A stranger.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ági", g: "Ági", name: true }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "idegen", g: "stranger", lemma: "idegen", pos: noun }
+  - id: s12
+    hu: "Zoli sokáig nem mondott semmit."
+    en: "Zoli didn't say anything for a long time."
+    tokens:
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "semmit", g: "nothing, anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s13
+    hu: "Aztán felállt, és hozott egy régi dobozt."
+    en: "Then he stood up and brought an old box."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "felállt", g: "stood up", lemma: "feláll", parts: ["feláll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+  - id: s14
+    hu: "– Ezek az én képeim – mondta, és elővett egy képet."
+    en: "\"These are my photos,\" he said, and took out a photo."
+    tokens:
+      - { t: "Ezek", g: "these", lemma: "ez", parts: ["Ez", "ek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "my (emphatic)", lemma: "én", pos: pron }
+      - { t: "képeim", g: "my pictures", lemma: "kép", parts: ["kép", "eim"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővett", g: "took out", lemma: "elővesz", parts: ["előve", "tt"], checked: "past tense of elővesz: elő + vett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+  - id: s15
+    hu: "Egy kisfiú volt rajta. Kék sapka, sárga vödör..."
+    en: "There was a little boy in it. A blue cap, a yellow bucket..."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+      - { t: "Kék", g: "blue", lemma: "kék" }
+      - { t: "sapka", g: "hat", lemma: "sapka" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "vödör", g: "bucket", lemma: "vödör" }
+  - id: s16
+    hu: "– Zoli! – mondta Ági. – Ez te vagy?!"
+    en: "\"Zoli!\" said Ági. \"Is this you?!\""
+    tokens:
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ági", g: "Ági", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: verb }
+  - id: s17
+    hu: "– Igen – mondta Zoli. – Én vagyok az idegen!"
+    en: "\"Yes,\" said Zoli. \"I'm the stranger!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idegen", g: "stranger", lemma: "idegen", pos: noun }
+  - id: s18
+    hu: "Ági most a második képet nézte. A sárga vödör mellett ott állt a kislány is."
+    en: "Now Ági looked at the second photo. The little girl was standing there too, beside the yellow bucket."
+    tokens:
+      - { t: "Ági", g: "Ági", name: true }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "vödör", g: "bucket", lemma: "vödör" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kislány", g: "little girl", lemma: "kislány" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s19
+    hu: "Már nem sírt. Egy új, nagy fagylalt volt nála."
+    en: "She wasn't crying any more. She had a big new ice cream."
+    tokens:
+      - { t: "Már", g: "any more (with not)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "sírt", g: "was crying", lemma: "sír", parts: ["sír", "t"], pos: verb }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "fagylalt", g: "ice cream", lemma: "fagylalt" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with her", lemma: "nála" }
+  - id: s20
+    hu: "– Ki vette ezt a fagylaltot? – kérdezte Ági."
+    en: "\"Who bought this ice cream?\" asked Ági."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "vette", g: "bought", lemma: "vesz", parts: ["ve", "tt", "e"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fagylaltot", g: "ice cream (object)", lemma: "fagylalt", parts: ["fagylalt", "ot"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Ági", g: "Ági", name: true }
+  - id: s21
+    hu: "Zoli az ablakot nézte, és mosolygott."
+    en: "Zoli looked at the window and smiled."
+    tokens:
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakot", g: "window (object)", lemma: "ablak", parts: ["ablak", "ot"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+  - id: s22
+    hu: "– Nem tudom – mondta. – Egy idegen."
+    en: "\"I don't know,\" he said. \"A stranger.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "idegen", g: "stranger", lemma: "idegen", pos: noun }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért sírt a kislány az első képen?"
+      options: [ "Mert esett az eső.", "Mert a földre esett a fagylalt.", "Mert nem volt sapkája." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a kisfiúnál?"
+      options: [ "Egy sárga vödör", "Egy kék doboz", "Egy piros ruha" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a kisfiú?"
+      options: [ "Ági testvére", "Zoli", "Senki sem tudja." ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a kislánynál a második képen?"
+      options: [ "Egy vödör", "Egy sapka", "Egy új fagylalt" ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Ez én vagyok.", en: "This is me." }
+  - { n: 2, hu: "Miért sírsz?", en: "Why are you crying?" }
+  - { n: 3, hu: "És ki ez?", en: "And who's this?" }
+  - { n: 4, hu: "Nem mondott semmit.", en: "He didn't say anything." }

@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { audioId, audioUrlFor, PAIR_VOICES, VOICE_KEYS } from './audio-lib.mjs';
+import { clipUrl } from './clip-url.mjs';
+import { audioId, PAIR_VOICES, VOICE_KEYS } from './audio-lib.mjs';
 
 /**
  * @typedef {{ voice: string, sha256: string, bundle?: string, source?: string, author?: string,
@@ -94,11 +95,11 @@ export function addClip(manifest, { text, bundle, ...clip }) {
  */
 export function requireAudio(manifest, text, kind, context) {
   const id = audioId(text);
-  if (kind === 'single' && hasVoice(manifest, id, 'n')) return audioUrlFor(text, 'n');
-  if (kind === 'male' && hasVoice(manifest, id, 'm')) return audioUrlFor(text, 'm');
-  if (kind === 'dialogue' && hasVoice(manifest, id, 'd')) return audioUrlFor(text, 'd');
+  if (kind === 'single' && hasVoice(manifest, id, 'n')) return clipUrl(manifest, id, 'n');
+  if (kind === 'male' && hasVoice(manifest, id, 'm')) return clipUrl(manifest, id, 'm');
+  if (kind === 'dialogue' && hasVoice(manifest, id, 'd')) return clipUrl(manifest, id, 'd');
   const missing = (kind === 'every' ? PAIR_VOICES : ['f', 'm']).filter((voice) => !hasVoice(manifest, id, voice));
-  if (!missing.length && kind !== 'dialogue') return audioUrlFor(text, 'f');
+  if (!missing.length && kind !== 'dialogue') return clipUrl(manifest, id, 'f');
   const voices = kind === 'dialogue' ? 'd' : kind === 'single' ? 'n' : kind === 'male' ? 'm' : missing.join(' and ');
   throw new Error(`${context}: missing ${voices} audio for "${text}" (id ${id}) in ${MANIFEST_PATH} — run npm run audio:generate`);
 }

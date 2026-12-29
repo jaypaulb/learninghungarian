@@ -1,6 +1,6 @@
 id: a1-nouns-articles
 title: "Nouns, articles & plurals"
-version: 3
+version: 4
 position: 2
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Use the definite article a/az correctly
   - Use the indefinite article egy
   - Form regular plurals with -k and a linking vowel
-skills: [reading, writing]
+skills: [reading, writing, speaking]
 minutes: 25
 prerequisites: [a1-vowel-harmony]
 sources:
@@ -117,3 +117,13 @@ exercises:
       mode: meaning
       options: ["the restaurant", "the apple", "the house"]
       correctIndex: 0
+  - id: ex9
+    type: speaking
+    payload:
+      promptText: "Kérek egy kávét."
+      expected: "Kérek egy kávét."
+      translation: "I'd like a coffee."
+links:
+  stories: [story-a-konyvtarban, story-az-alma]
+  grammar: [articles, plural-nouns]
+  drills: [drill-articles, drill-plural-nouns]

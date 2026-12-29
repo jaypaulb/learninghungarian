@@ -4,7 +4,7 @@ titleEn: "Name day"
 level: A1
 series: budapest
 position: 13
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: ["névnap", "virág"]
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "November van. Itt jön Ádám. Egy szép virágot hoz."
     en: "It is November. Here comes Ádám. He is bringing a beautiful flower."
+    paragraph: true
     tokens:
       - { t: "November", g: "November", lemma: "november" }
       - { t: "van", g: "is", lemma: "van" }
@@ -31,6 +32,7 @@ sentences:
   - id: s2
     hu: "– Szia, Ádám! Milyen szép virág!"
     en: "\"Hi, Ádám! What a beautiful flower!\""
+    paragraph: true
     tokens:
       - { t: "Szia", g: "hi", lemma: "szia" }
       - { t: "Ádám", g: "Ádám", name: true }
@@ -40,6 +42,7 @@ sentences:
   - id: s3
     hu: "– Igen! Ma Katalin-nap van!"
     en: "\"Yes! Today is Katalin Day!\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Ma", g: "today", lemma: "ma" }
@@ -48,6 +51,7 @@ sentences:
   - id: s4
     hu: "– Katalin? Ki az a Katalin?"
     en: "\"Katalin? Who's this Katalin?\""
+    paragraph: true
     tokens:
       - { t: "Katalin", g: "Katalin", name: true }
       - { t: "Ki", g: "who", lemma: "ki", pos: "pron" }
@@ -57,6 +61,7 @@ sentences:
   - id: s5
     hu: "– Kati néni! Ma névnap van."
     en: "\"Auntie Kati! Today is a name day.\""
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -66,11 +71,13 @@ sentences:
   - id: s6
     hu: "– Születésnap?"
     en: "\"Birthday?\""
+    paragraph: true
     tokens:
       - { t: "Születésnap", g: "birthday", lemma: "születésnap" }
   - id: s7
     hu: "– Nem! Névnap! Itt a naptár. Minden nap egy név. Ma Katalin."
     en: "\"No! Name day! Here is the calendar. Every day, a name. Today it is Katalin.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Névnap", g: "name day", lemma: "névnap" }
@@ -86,6 +93,7 @@ sentences:
   - id: s8
     hu: "– Aha! Akkor virág kell!"
     en: "\"I see! Then we need a flower!\""
+    paragraph: true
     tokens:
       - { t: "Aha", g: "I see", lemma: "aha" }
       - { t: "Akkor", g: "then", lemma: "akkor" }
@@ -94,6 +102,7 @@ sentences:
   - id: s9
     hu: "Este sok virág van a konyhában. Kati néni tortát hoz."
     en: "In the evening there are a lot of flowers in the kitchen. Auntie Kati brings a cake."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "sok", g: "a lot of", lemma: "sok" }
@@ -124,6 +133,7 @@ sentences:
   - id: s12
     hu: "– Itt van Emma! Április!"
     en: "\"Here is Emma! April!\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "van", g: "is", lemma: "van" }
@@ -143,6 +153,7 @@ sentences:
   - id: s14
     hu: "– December? Nagyon jó! Én is kérek tortát!"
     en: "\"December? Very good! I'd like some cake too!\""
+    paragraph: true
     tokens:
       - { t: "December", g: "December", lemma: "december" }
       - { t: "Nagyon", g: "very", lemma: "nagyon" }

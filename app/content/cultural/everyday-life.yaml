@@ -1,6 +1,6 @@
 id: everyday-life
 title: { en: "Europe and Hungary in everyday life", hu: "Európa és Magyarország a mindennapokban" }
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -113,8 +113,8 @@ questions:
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Magyarországon baleset történt, és azonnal segítségre van szüksége. Melyik számot hívja?"
-      translation: "There has been an accident in Hungary and you need help at once. Which number do you call? (100 / 112 / 1848 / 199)"
-      options: ["100", "112", "1848", "199"]
+      translation: "There has been an accident in Hungary and you need help at once. Which number do you call? (100 / 112 / 101 / 199)"
+      options: ["100", "112", "101", "199"]
       correctIndex: 1
   - id: everyday-life-05
     type: mcq
@@ -229,7 +229,7 @@ questions:
     type: mcq
     points: 2
     sources: [labour-code]
-    explanation: "1 November is All Saints' Day. The Labour Code lists the public holidays."
+    explanation: "The Labour Code lists 1 November as a public holiday."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Az alábbi napok közül melyik munkaszüneti nap minden évben Magyarországon?"
@@ -240,7 +240,7 @@ questions:
     type: match
     points: 3
     sources: [eu-austria, eu-slovakia, eu-romania]
-    explanation: "Vienna is 'Bécs' in Hungarian and Bratislava is 'Pozsony'. Belgrade is the capital of Serbia, also a neighbour."
+    explanation: "Vienna is 'Bécs' in Hungarian and Bratislava is 'Pozsony'."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik szomszédos országnak mi a fővárosa? Párosítsa össze!"
@@ -252,7 +252,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [eu-hungary, guide-p50]
-    explanation: "The Schengen area ('schengeni övezet') makes it possible to cross the borders between its members freely. Checks can come back for a time."
+    explanation: "The Schengen area ('schengeni övezet') makes it possible to cross the borders between its members freely."
     payload:
       prompt: "Magyarország 2007 óta a ___ övezet tagja. A tagországok közös határain általában nincs útlevél-ellenőrzés."
       translation: "Hungary has been a member of the ___ area since 2007. There is usually no passport check at the borders between its members."

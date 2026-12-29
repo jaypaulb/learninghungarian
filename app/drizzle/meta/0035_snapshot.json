@@ -1,5 +1,5 @@
 {
-  "id": "8890df1e-7350-4a90-872d-170ec7840681",
+  "id": "be66f35f-9734-46bf-9df0-7d458c378219",
   "prevId": "3e6547c9-760a-49ed-94d0-cb7df9c40f15",
   "version": "7",
   "dialect": "postgresql",
@@ -2493,12 +2493,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "before_card": {
-          "name": "before_card",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
         "scheduled_days": {
           "name": "scheduled_days",
           "type": "real",
@@ -3261,6 +3255,13 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true
+        },
+        "notes": {
+          "name": "notes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
         },
         "phrases": {
           "name": "phrases",

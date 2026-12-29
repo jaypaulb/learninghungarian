@@ -18,8 +18,6 @@ http:
         referrerPolicy: "same-origin"
         permissionsPolicy: "camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
         customResponseHeaders:
-          # Keeps the site out of search engines. Remove this line, and only then does the sitemap do anything.
-          X-Robots-Tag: "none,noindex,nofollow,noarchive,nosnippet,notranslate,noimageindex"
           server: ""
         customRequestHeaders:
           X-Forwarded-Proto: https

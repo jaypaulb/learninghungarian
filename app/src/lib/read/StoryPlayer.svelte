@@ -157,7 +157,7 @@
 ></audio>
 
 {#snippet choice(label: string, options: { text: string; name?: string; on: boolean; choose: () => void }[])}
-  <div role="group" aria-label={label} class="flex overflow-hidden rounded-md border border-action-line text-xs font-semibold">
+  <div role="group" aria-label={label} class="flex rounded-md border border-action-line text-xs font-semibold">
     {#each options as { text, name, on, choose }}
       <button
         type="button"

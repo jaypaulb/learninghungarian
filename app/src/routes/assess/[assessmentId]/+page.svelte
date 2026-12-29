@@ -42,21 +42,23 @@
     {/each}
   </div>
 
-  {#if done}
-    <div class="mt-8 rounded-xl p-6 shadow-md {passed ? 'celebrate bg-emerald-50' : 'bg-amber-50'}" data-testid="assessment-result">
-      {#if passed}
-        <div aria-hidden="true" class="text-xl">
-          <span class="spark">✨</span><span class="spark">🎉</span><span class="spark">✨</span>
-        </div>
-      {/if}
-      <h2 class="text-lg font-bold {passed ? 'text-emerald-800' : 'text-amber-800'}">
-        {passed ? '🎉 Passed!' : 'Not yet. Keep practising!'}
-      </h2>
-      <p class="mt-1 text-sm text-slate-700">
-        {correct}/{data.exercises.length} correct on first attempt{passed
-          ? `. Szép munka! The ${data.assessment.tier} level has stuck.`
-          : '. Revisit the lessons and try again (80% to pass).'}
-      </p>
-    </div>
-  {/if}
+  <div aria-live="polite">
+    {#if done}
+      <div class="mt-8 rounded-xl p-6 shadow-md {passed ? 'celebrate bg-emerald-50' : 'bg-amber-50'}" data-testid="assessment-result">
+        {#if passed}
+          <div aria-hidden="true" class="text-xl">
+            <span class="spark">✨</span><span class="spark">🎉</span><span class="spark">✨</span>
+          </div>
+        {/if}
+        <h2 class="text-lg font-bold {passed ? 'text-emerald-800' : 'text-amber-800'}">
+          {passed ? '🎉 Passed!' : 'Not yet. Keep practising!'}
+        </h2>
+        <p class="mt-1 text-sm text-slate-700">
+          {correct}/{data.exercises.length} correct on first attempt.
+          {#if passed}<span lang="hu">Szép munka!</span> The {data.assessment.tier} level has stuck.
+          {:else}Revisit the lessons and try again (80% to pass).{/if}
+        </p>
+      </div>
+    {/if}
+  </div>
 </main>
