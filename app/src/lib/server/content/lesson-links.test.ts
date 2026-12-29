@@ -30,6 +30,11 @@ describe('the links of a lesson', () => {
     expect(() => checkLessonLinks(lesson({ [kind]: [id] }, 'draft'), docs)).not.toThrow();
   });
 
+  it.each(['hear', 'same'])('are refused for a drill with a "%s" frame, which may still be closed', (ask) => {
+    const drills = [{ ...item('drill-sounds'), frames: [{ ask: 'choose' }, { ask }] }];
+    expect(() => checkLessonLinks(lesson({ drills: ['drill-sounds'] }), { ...docs, drills })).toThrow('"drill-sounds" is a drill of sound pairs');
+  });
+
   it.each([{ story: ['fish'] }, { stories: ['fish', 'fish'] }, { stories: [] }, { stories: 'fish' }])('are refused by the schema: %j', (links) => {
     expect(lessonLinksSchema.safeParse(links).success).toBe(false);
   });

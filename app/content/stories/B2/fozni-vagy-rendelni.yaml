@@ -4,7 +4,7 @@ titleEn: "To cook or to order?"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -358,7 +358,7 @@ sentences:
       - { t: "egyetlen", g: "a single", lemma: "egyetlen" }
       - { t: "edényhez", g: "to a pot", lemma: "edény", parts: ["edény", "hez"] }
       - { t: "sem", g: "not", lemma: "sem" }
-      - { t: "nyúlhatott", g: "she was allowed to touch", lemma: "nyúlhat" }
+      - { t: "nyúlhatott", g: "she was allowed to touch", lemma: "nyúl", parts: ["nyúl", "hat", "ott"] }
       - { t: "Mártonnak", g: "Márton (who had to)", name: true }
       - { t: "pedig", g: "and", lemma: "pedig" }
       - { t: "minden", g: "every", lemma: "minden" }
@@ -480,7 +480,7 @@ sentences:
       - { t: "férjével", g: "with her husband", lemma: "férj", parts: ["férj", "é", "vel"] }
       - { t: "amire", g: "for which", lemma: "ami", parts: ["ami", "re"] }
       - { t: "évek", g: "years", lemma: "év", parts: ["év", "ek"] }
-      - { t: "óta", g: "for (with óta)", lemma: "óta" }
+      - { t: "óta", g: "for (after a length of time)", lemma: "óta" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "volt", g: "there was", lemma: "van" }
       - { t: "idejük", g: "their time", lemma: "idő" }

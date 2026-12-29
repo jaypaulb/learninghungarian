@@ -84,6 +84,7 @@ Never present our cultural exam's question types or points per question as the o
 - `words`: 30 to 50 pairs of `hu` and `en`, from the topic's readers and `docs/exams/cultural-knowledge-exam.md`. The importer makes each one a review card (`vocab:cultural:<hu>`) with this `en` on its back, so a word may be several words long and need not be in the dictionary. No word may be in two topics.
 - `sources`: by a short key, the `title` and `url` of each page or document the questions were checked in. For the official study guide add the page, `#page=12`.
 - `questions`: 20, with the ids `<topic>-01` to `<topic>-20`; learners' answers are kept by id, so a replacement asks about the same fact where it can. An item has the shape of a mock exam's (above) and also `sources`, the keys of its own sources, and `payload.translation`, the English of the question and its choices, shown at a tap. Questions 01 to 10 are only in the quiz; 11 to 20 are also in the mocks. In both halves the first five give 2 points and the other five 3.
+- The mocks are `content/exams/cultural/mock-<n>.yaml`. Their one section has `fromBank`, a list of question ids, in place of `parts`: two of each topic, 30 points, and no question in two mocks (`src/lib/server/content/cultural-mocks.test.ts`). A question of a mock is part of it: when one changes, raise the `version` of its topic and of that mock.
 - Write our own questions from the facts. Never copy or closely rephrase the official samples or the study guide. Ask nothing that changes with an election, and open every source again before a fact changes. A question whose fact no source confirms is replaced.
 
 ## Writing tasks
@@ -594,9 +595,9 @@ They become the cards of “Keep going” after the last exercise, in this order
 area is switched off, has no card. Each entry is the `id` in the target's file. The import refuses an unknown
 id, and in a published lesson one that is a draft or retired: before you take such a page down, remove the
 links to it. Which links each lesson has, and why, is in [lesson-links.md](lesson-links.md): keep its row in step
-(a test compares them). Links are not part of the hashed content, so changing them needs no `version` bump. Do not link a
-drill of [sound pairs](#sound-pairs-which-of-two-words): it stays closed until native speakers have confirmed
-its clips.
+(a test compares them). Links are not part of the hashed content, so changing them needs no `version` bump. The import
+also refuses a drill of [sound pairs](#sound-pairs-which-of-two-words): it stays closed until native speakers
+have confirmed its clips.
 
 ### Blocks (teaching content, rendered in order)
 

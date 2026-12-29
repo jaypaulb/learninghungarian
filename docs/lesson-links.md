@@ -2,14 +2,14 @@
 
 Every published lesson ends with cards that send the learner on to a story, a grammar page, a drill or a practice conversation. This page records which ones, why, and who checked it. The links themselves are the `links` section of each lesson file ([how to write it](content-authoring.md#links-what-comes-after-the-lesson)); when you change one, change its row here.
 
-Last checked against the stories, pages, drills and scenarios of main at `c4e8d230` (2026-12-29).
+Last checked against the stories, pages, drills and scenarios of main at `2a5b6ae4` (2026-12-29).
 
 ## How a link was chosen
 
 - The story has the lesson's level and is reviewed. It uses the lesson's grammar or is about its subject, and the quoted words are in it.
 - The grammar page and the drill cover what the lesson teaches. They may be labelled with another level when no closer one exists.
 - A scenario is linked only when the learner can use the lesson in it. Many lessons have none.
-- The [sound pair drills](content-authoring.md#sound-pairs-which-of-two-words) are not linked: they stay closed until native speakers have confirmed their clips. The `a1-smoke-test` draft has no links.
+- The [sound pair drills](content-authoring.md#sound-pairs-which-of-two-words) are not linked: they stay closed until native speakers have confirmed their clips, and the import refuses them. The `a1-smoke-test` draft has no links.
 
 ## When a change shows
 

@@ -123,8 +123,8 @@
   {#if read || grammar || practice || speaking}
     {#snippet keepGoing()}
       <p>
-        After its last exercise a lesson has “Keep going”: what to do next on the same topic. A card is there only
-        when we have something that fits the lesson, so some lessons have fewer cards than others.
+        After its last exercise a lesson may have “Keep going”: what to do next on the same topic. A card is there
+        only when we have something that fits the lesson, so some lessons have fewer cards than others.
       </p>
       <ul class="list-disc space-y-1 pl-5">
         {#if read}<li><strong>Read</strong>: a story that uses what the lesson taught.</li>{/if}
@@ -133,7 +133,8 @@
         {#if speaking}<li><strong>Speak</strong>: an everyday situation to act out.</li>{/if}
       </ul>
     {/snippet}
-    {@render section('keep-going', 'keep-going', 'The end of the lesson on the accusative: cards with a story, a grammar page, a drill and a conversation.', keepGoing)}
+    <!-- The picture has all four cards, so it is shown only where all four can appear. -->
+    {@render section('keep-going', read && grammar && practice && speaking ? 'keep-going' : '', 'The end of the lesson on the accusative: cards with a story, a grammar page, a drill and a conversation.', keepGoing)}
   {/if}
 
   {#if $page.data.dictionary}
@@ -576,7 +577,7 @@
       <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
       Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
       in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
-      account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      account for any of this. The mock exams at the end of the page are sat signed in, against the clock and in Hungarian only. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
       plan is for this exam, the Today page leads you to the next topic.
     </p>
   {/snippet}
