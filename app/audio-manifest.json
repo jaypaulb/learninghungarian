@@ -1605,6 +1605,23 @@
    }
   ]
  },
+ "01d66700bff142cae118": {
+  "text": "Éjjel ő is átment a másik kertbe, és tizenöt paradicsomot tett az ajtó elé.",
+  "chars": 75,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7b9bbf408058840c7a00578bba255eb5cb5a1c2276ea783fa822173c84e474ef",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7e6ae152f15b18c6bbe088d020db8e68f4ce6bbdb3bc6020137dfabf74b79eb9",
+    "qa": "pass"
+   }
+  ]
+ },
  "01da85e6782a35e442b2": {
   "text": "zenész",
   "chars": 6,
@@ -25443,6 +25460,23 @@
    {
     "voice": "m",
     "sha256": "8203a9cd485df1de77d48c53d3c0d0a5a2b85c3ec3dcfc7551024fc64ec64306",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1bede2e986c2e9ee523f": {
+  "text": "László kijön a lakásából, és leül a piros székre. – Fel kell emelni – mondja. – Az én ágyam is így akadt meg.",
+  "chars": 109,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "de47bce506306c1f0cf68bf3521efe2c4b4b3aa170616c836ff2690f233fb765",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e2c187094b200fa22de734b209a2186c1cb70c294818a33138d80fc8ae24f37d",
     "qa": "pass"
    }
   ]
@@ -129175,6 +129209,23 @@
    }
   ]
  },
+ "8a1ccda29904fbf076d4": {
+  "text": "– Ma éjfélig válaszolnom kell – mondta. – Ma este tehát döntünk.",
+  "chars": 64,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "44b53373725c6172d083265f752d9ab923eff9dcb188945df98731f4e217d695",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "826aef0399123a88fdda8c7d3de2bfa54e2655accf3ee015e95a058b489d6a51",
+    "qa": "pass"
+   }
+  ]
+ },
  "8a1f12f445e9b158991e": {
   "text": "Elegem van ebből.",
   "chars": 17,
@@ -139090,6 +139141,23 @@
    }
   ]
  },
+ "9479c1e95bc3017009f1": {
+  "text": "Kedd este tízkor egyszerre sötét lett az egész házban.",
+  "chars": 54,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "727513775f2cdaf51a3ad57bbbc587f3a1595630bf055454d600da28507329f2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "adba3c3767b3cab4fcd6da916b7fa301d32a5499746e62ba7a431723a981f401",
+    "qa": "pass"
+   }
+  ]
+ },
  "947a7851c4ddfb9045dc": {
   "text": "Fél óra múlva a fodrász letette az ollót.",
   "chars": 41,
@@ -147504,6 +147572,23 @@
    {
     "voice": "n",
     "sha256": "cbc430fe98abb79926910b4b0b4fea1a74716a49d3e3f1013edf58544fa81836",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9e7ac6ac3aeada98d305": {
+  "text": "– Pali! – Az én fejem is fáj!",
+  "chars": 29,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e585cf8869696e5eff9e3d9d3eece472d0116dfc16b9f619a3c4e6c549d41502",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d5330007001228eb9a57b33682fa4bd6f9c89ac7465f70ccf805a83125f645b2",
     "qa": "pass"
    }
   ]
@@ -190570,6 +190655,18 @@
    {
     "voice": "m",
     "sha256": "56f5dbaa625bdc92b276fcb3fe5ae2a436509eae1c94e37713be073c0c05bdba",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ce24aa5792c895e1e7ae": {
+  "text": "Jó napot! Szeretném meghosszabbítani a tartózkodási engedélyemet. A papírokat már elküldtem az interneten.",
+  "chars": 106,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "m",
+    "sha256": "10fb2b5e7ac78683007839d4b3493cec7fab85f973cb879f3c13c9bd136a650c",
     "qa": "pass"
    }
   ]

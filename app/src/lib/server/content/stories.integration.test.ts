@@ -114,6 +114,19 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     expect((await getStory(ID))?.notes).toEqual([]);
   });
 
+  it('keeps the original hash without paragraph starts and versions a new break', async () => {
+    await load();
+    const [row] = await rows("SELECT provenance->>'contentHash' AS hash FROM stories WHERE id=$1");
+    expect(row.hash).toBe('3d8a9b2ecce856c7');
+    await load((s) => (s.sentences[1].paragraph = false));
+    await expect(load((s) => (s.sentences[1].paragraph = true))).rejects.toThrow(/bump 'version:'/);
+    await load((s) => {
+      s.version++;
+      s.sentences[1].paragraph = true;
+    });
+    expect((await getStory(ID))!.sentences.map((s) => s.paragraph)).toEqual([false, true]);
+  });
+
   it('stores the exam topic, and takes it away when it leaves the file', async () => {
     const topic = () => rows('SELECT exam_topic FROM stories WHERE id=$1');
     await load((s) => (s.examTopic = 'rights-duties'));

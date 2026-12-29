@@ -1,6 +1,6 @@
 id: history
 title: { en: "Hungarian history", hu: "Magyarország történelme" }
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -107,7 +107,7 @@ questions:
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Melyik város került török uralom alá 1541-ben?"
-      translation: "Which city came under Turkish rule in 1541? (Buda / Kassa, today Košice / Pozsony, today Bratislava / Debrecen)"
+      translation: "Which city came under Turkish rule in 1541? (Buda / Košice / Bratislava / Debrecen)"
       options: ["Buda", "Kassa", "Pozsony", "Debrecen"]
       correctIndex: 0
   - id: history-05
@@ -164,7 +164,7 @@ questions:
       prompt: "Hogyan nevezzük Ausztria és Magyarország 1867-es megállapodását? ___"
       translation: "What do we call the agreement of 1867 between Austria and Hungary? ___"
       answer: "kiegyezés"
-      accept: ["a kiegyezés", "kiegyezésnek", "az 1867-es kiegyezés", "1867-es kiegyezés", "1867-es kiegyezésnek", "osztrák–magyar kiegyezés", "osztrák-magyar kiegyezés", "osztrák–magyar kiegyezésnek", "osztrák-magyar kiegyezésnek", "az osztrák–magyar kiegyezés", "az osztrák-magyar kiegyezés"]
+      accept: ["a kiegyezés", "kiegyezésnek", "az 1867-es kiegyezés", "1867-es kiegyezés", "1867-es kiegyezésnek", "osztrák–magyar kiegyezés", "osztrák-magyar kiegyezés", "osztrák–magyar kiegyezésnek", "osztrák-magyar kiegyezésnek", "az osztrák–magyar kiegyezés", "az osztrák-magyar kiegyezés", "az 1867-es kiegyezésnek", "az osztrák–magyar kiegyezésnek", "az osztrák-magyar kiegyezésnek"]
   - id: history-10
     type: match
     points: 3

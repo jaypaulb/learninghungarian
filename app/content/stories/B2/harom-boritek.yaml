@@ -4,7 +4,7 @@ titleEn: "Three envelopes"
 level: B2
 series: budapest
 position: 71
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -29,12 +29,12 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "konyhaasztalra", g: "onto the kitchen table", lemma: "konyhaasztal", checked: "konyha (kitchen) and asztal (table), one word" }
   - id: s2
-    hu: "– Holnap reggel telefonálnom kell – mondta. – Ma este tehát döntünk."
-    en: "\"I have to telephone tomorrow morning,\" she said. \"So we decide this evening.\""
+    hu: "– Ma éjfélig válaszolnom kell – mondta. – Ma este tehát döntünk."
+    en: "\"I have to reply by midnight tonight,\" she said. \"So we decide this evening.\""
     tokens:
-      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
-      - { t: "reggel", g: "morning", lemma: "reggel" }
-      - { t: "telefonálnom", g: "for me to telephone", lemma: "telefonál", parts: ["telefonál", "nom"] }
+      - { t: "Ma", g: "today (tonight)", lemma: "ma" }
+      - { t: "éjfélig", g: "by midnight", lemma: "éjfél", parts: ["éjfél", "ig"] }
+      - { t: "válaszolnom", g: "for me to reply", lemma: "válaszol", parts: ["válaszol", "nom"] }
       - { t: "kell", g: "it is necessary", lemma: "kell" }
       - { t: "mondta", g: "she said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Ma", g: "today", lemma: "ma" }
