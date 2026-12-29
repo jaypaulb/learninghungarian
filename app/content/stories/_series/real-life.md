@@ -30,3 +30,9 @@ Short conversations that somebody living in Hungary really has: at the market, a
 4. Buying a monthly travel pass (`A1/egy-berlet`).
 5. A train ticket (`A1/hol-a-jegy`).
 6. Checking in at a hotel (`A1/harom-ejszaka`).
+7. Buying shoes (`A1/tul-kicsi-cipo`).
+8. Taking a taxi (`A1/szabad-a-taxi`).
+9. At the hairdresser's (`A1/csak-egy-kicsit`).
+10. Meeting a neighbour (`A1/uj-szomszed`).
+11. At the chemist (`A2/faj-a-torkom`).
+12. Making a doctor's appointment by phone (`A2/idopontot-kerek`).
