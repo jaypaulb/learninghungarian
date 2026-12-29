@@ -149,7 +149,8 @@ Nothing enforces these; the check's report gives the word count.
 - [budapest](../app/content/stories/_series/budapest.md): a family newly arrived in Budapest.
 - [classics](../app/content/stories/_series/classics.md): retold folk tales and works by authors who died before 1956, each on its own.
 - [hungary](../app/content/stories/_series/hungary.md): readers about the country, for the cultural knowledge exam at B1.
-- `real-life` has no bible yet: the first package that writes one adds it. `single` needs none.
+- [real-life](../app/content/stories/_series/real-life.md): two people in an everyday situation, always in two voices.
+- `single` needs no bible.
 
 ## Rules
 
