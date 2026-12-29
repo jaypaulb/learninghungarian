@@ -11,7 +11,7 @@
   import { page } from '$app/stores';
   import { SvelteSet } from 'svelte/reactivity';
   import { EVENTS, track } from '$lib/analytics';
-  import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
+  import { blocksOf, defaultMode, paragraphsOf, repeatedDash, senseKey, wordKey, type Mode } from '$lib/engine/reader';
   import type { StoryWords } from '$lib/server/stories/stories';
   import type { Times } from '$lib/server/stories/timings';
   import type { StoryNote, StoryPicture, StorySeries, StoryToken } from '$lib/engine/story';
@@ -79,9 +79,10 @@
   /** The token of this sentence that is being said, or -1. */
   const spoken = (index: number) => (audio.current === index ? audio.word : -1);
   /** The same as a stretch of its text, for the plain view. */
-  const spokenStretch = (index: number): [number, number] | undefined => {
+  // `skip`: how much of the sentence's start the shown text leaves out.
+  const spokenStretch = (index: number, skip = 0): [number, number] | undefined => {
     const block = sentences[index].blocks[spoken(index)];
-    return block && [block.at, block.at + block.token.t.length];
+    return block && [block.at - skip, block.at + block.token.t.length - skip];
   };
 
   /** Listen first: the text waits until its clip has been heard. */
@@ -455,14 +456,14 @@
     {#each paragraphsOf(sentences) as paragraph (paragraph[0].sid)}
       {@render picture(paragraph[0].image)}
       <p>
-        {#each paragraph as sentence, i (sentence.sid)}{#if sentence.speaker !== paragraph[i - 1]?.speaker}{@render speaker(sentence.speaker)}{/if}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
+        {#each paragraph as sentence, i (sentence.sid)}{@const skip = repeatedDash(sentence, paragraph[i - 1])}{#if sentence.speaker !== paragraph[i - 1]?.speaker}{@render speaker(sentence.speaker)}{/if}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
             id={sentence.sid}
             tabindex="-1"
             lang="hu"
             use:watch={sentence.index}
             aria-current={audio.current === sentence.index || undefined}
             class="scroll-mb-8 scroll-mt-4 rounded aria-[current]:bg-action-line/50 {covered(sentence.index) ? 'bg-line [&>*]:invisible' : ''}"
-            ><HuText text={sentence.hu} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at)?.token.g} spoken={spokenStretch(sentence.index)} /></span></span
+            ><HuText text={sentence.hu.slice(skip)} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at + skip)?.token.g} spoken={spokenStretch(sentence.index, skip)} /></span></span
           >{' '}{/each}
       </p>
     {/each}

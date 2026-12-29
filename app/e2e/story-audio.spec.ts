@@ -7,13 +7,16 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
 import { startApp } from './helpers/app';
-import { audioUrlFor } from '../scripts/audio-lib.mjs';
+import { loadManifest, requireAudio } from '../scripts/audio-manifest.mjs';
+import { audioId, audioUrlFor } from '../scripts/audio-lib.mjs';
+import { clipUrl } from '../scripts/clip-url.mjs';
 
 // Runs in Chromium and in Firefox (playwright.config.ts).
 const STORY = '/read/story-reader-test'; // ten sentences, A1: the English under the words
 const TAP = '/read/story-reader-test-2'; // six sentences, B1: plain text
 const S1 = audioUrlFor('Jó napot kívánok! Egy kávét kérek. Köszönöm szépen!');
-const S2 = audioUrlFor('Kérek egy kávét és két almát.');
+const secondLine = 'Kérek egy kávét és két almát.';
+const S2 = audioUrlFor(secondLine);
 const DIALOGUE = '/read/story-dialogue-test'; // five sentences, real-life: b answers a in the same words
 const HELLO = audioUrlFor('Jó napot kívánok!');
 const S4 = audioUrlFor('Ki ez? — Ő Anna. Ő tanár.');
@@ -242,9 +245,10 @@ test('listen first: a look at a meaning counts no word of a sentence that is sti
 
 test('a sentence without a clip has no button, is skipped, and is never hidden', async ({ page }) => {
   await shortClips(page);
+  const stored = requireAudio(loadManifest(), secondLine, 'paired', STORY);
   await page.route('**/__data.json*', async (route) => {
     const response = await route.fetch();
-    await route.fulfill({ response, body: (await response.text()).replace(`"${S2}"`, 'null') });
+    await route.fulfill({ response, body: (await response.text()).replace(`"${stored}"`, 'null') });
   });
   await page.goto('/read');
   await page.locator(`main a[href="${STORY}"]`).first().click();
@@ -592,7 +596,8 @@ test.describe('read-along: the word that is being said', () => {
       await page.goto(`${url}${STORY}`);
       await one(page, 1).click();
       await expect(marked(page)).toHaveCount(1);
-      expect(await element(page, (a) => a.src)).toBe(`${host}${S1}`);
+      const address = clipUrl(loadManifest('audio-manifest.json'), audioId('Jó napot kívánok! Egy kávét kérek. Köszönöm szépen!'), 'f');
+      expect(await element(page, (a) => a.src)).toBe(`${host}${address}`);
     } finally {
       app.kill();
       files.closeAllConnections();

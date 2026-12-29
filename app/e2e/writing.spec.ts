@@ -99,6 +99,6 @@ test.describe('with the AI off', () => {
     await shots(page, 'S05', 'result-ai-off', page.getByTestId('self-check'));
     await expectNoA11yViolations(page);
     await page.goto(`${site.url}/help`);
-    await expect(page.getByRole('heading', { name: 'Writing' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Writing', exact: true })).toBeVisible();
   });
 });

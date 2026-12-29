@@ -1,6 +1,11 @@
 /** The day the facts of docs/exams/claims.md were checked. Change it only after checking the sources again. */
-export const CHECKED = '2026-12-28';
+export const CHECKED = '2026-12-29';
 export const CHECKED_NAME = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(Date.parse(CHECKED));
+
+export const CULTURAL_EXAM_LINK: [string, string] = [
+  'Official page: the cultural knowledge exam (in Hungarian)',
+  'https://oif.gov.hu/tajekoztatok-magyar-kulturalis-ismereti-vizsga'
+];
 
 export const EXAM_NAMES = { cultural: 'Cultural knowledge exam', ecl: 'ECL-format practice' } as const;
 

@@ -1,8 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { loadTimings, withTimes } from './timings';
+import { clipUrl } from '../../../../scripts/clip-url.mjs';
 
 const ID = 'a'.repeat(20);
 const dir = mkdtempSync(join(tmpdir(), 'timings-'));
@@ -25,7 +26,9 @@ describe('withTimes', () => {
   });
 
   it('finds the clip in an address that also names its bytes', () => {
-    const versioned = { ...sentence, audioUrl: `${sentence.audioUrl}?v=0123456789ab-ba9876543210` };
+    const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+    const versioned = { ...sentence, audioUrl: clipUrl(manifest, ID, 'f') };
+    expect(versioned.audioUrl).toContain('?v=');
     expect(withTimes([versioned], timings)[0].times).toEqual({ f: good.ms });
   });
 

@@ -78001,6 +78001,23 @@
    }
   ]
  },
+ "525f8af8c954bb33cd90": {
+  "text": "Kérek egy kávét.",
+  "chars": 16,
+  "bundle": "lesson-speaking-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e95f994f0af1185f310748123ca84094739c8bf01eac9a29b0950dc7b8ecfa6d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2dae1e337b7cd97b3727beb9af0b9f82c38a1832863ba0d57ce99b359aacb6a4",
+    "qa": "pass"
+   }
+  ]
+ },
  "5260a368deada2e0fc14": {
   "text": "csomó",
   "chars": 5,
@@ -82014,6 +82031,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-%C3%B6cs.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "56825ac6109356727f1b": {
+  "text": "David leült az asztalhoz.",
+  "chars": 25,
+  "bundle": "a2-stories-303-fourth-floor",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "62bd2137b798bb3d5c42918966a172b52b66782b290c993e4327e27325e0dbe8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "63df1e8cdd0ceb5e5bde0b817992da688256147eadb137fe9a90b1d29359ddd9",
     "qa": "pass"
    }
   ]

@@ -1,6 +1,6 @@
 id: a2-negation
 title: "Negation: nem, nincs, sincs"
-version: 3
+version: 4
 position: 1
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Negate verbs and nouns with nem
   - Use nincs/nincsenek for 'there is no…'
   - Add sincs for 'neither / not either'
-skills: [reading, writing]
+skills: [reading, writing, speaking]
 minutes: 25
 prerequisites: [a1-present-tense]
 sources:
@@ -90,3 +90,14 @@ exercises:
       words: ["Nem", "magyar", "vagyok,", "hanem", "angol"]
       answer: "Nem magyar vagyok, hanem angol"
       translation: "I'm not Hungarian but English."
+  - id: ex7
+    type: speaking
+    srs: ["vocab:nincs"]
+    payload:
+      promptText: "Nincs időm, és pénzem sincs."
+      expected: "Nincs időm, és pénzem sincs."
+      translation: "I have no time, and no money either."
+links:
+  stories: [story-uj-cim, story-kati-neni-telefonja, story-zene-ejjel]
+  grammar: [negation, also]
+  drills: [drill-negation, drill-also]

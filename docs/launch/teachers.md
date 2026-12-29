@@ -1,0 +1,46 @@
+# Message to Hungarian teachers and university departments
+
+**Draft only. Nothing has been sent.** Use it after release 6.
+
+## Subject
+
+A free Hungarian course with graded stories: would you look at it?
+
+## Message
+
+Dear colleague,
+
+I have made a free website for learning Hungarian, from the first letters to B2: https://magyarul.nyolc.cc. It has no adverts.
+
+[Jaypaul: one sentence on who you are and why you are writing to this person]
+
+Before you look, you should know how it was made. The material was drafted with AI and checked by machine: word forms against a dictionary, and a second AI model reading it over. It is labelled "AI-drafted, provisional", and no Hungarian speaker has checked any of it yet. You will probably find mistakes.
+
+Three things may be useful to you:
+
+- Graded stories and dialogues (212 of them), with audio and a meaning for every word.
+- Printable lessons and grammar pages. The exercises print as a worksheet with the answer key on a separate page.
+- A correction form on lessons, stories and grammar pages. You need a free account to send one.
+
+The printed sheets currently say "All rights reserved. For personal study only." [Jaypaul: say whether teachers may copy them for a class]
+
+If you have a few minutes, I would be glad to hear what is wrong, or what would make it usable for your students.
+
+With thanks,
+Jaypaul
+
+## Claims and sources
+
+All dated 2026-12-29.
+
+- Free, no adverts: https://magyarul.nyolc.cc/about.
+- First letters to B2: https://magyarul.nyolc.cc/about, "from the alphabet to B2"; `select count(*) from lessons where status='reviewed'` = 58, the same number as lesson links on live `/learn`.
+- AI-drafted, second model, label: https://magyarul.nyolc.cc/about, "How the lessons were made".
+- Dictionary-form check: `docs/content-authoring.md`, "Content checks".
+- No native review: `grep -rl 'status: native_verified\|status: community_verified' app/content` finds no file, and the project owner's status of 2026-12-29 says no Hungarian speaker has reviewed anything. The live coverage page `/admin/reviews` needs an admin sign-in and was not opened.
+- Stories and dialogues: `select count(*) from stories where status='reviewed' and retired_at is null` = 212, of which 30 with `series='real-life'`; the same number of story links on live `/read`.
+- Audio: https://magyarul.nyolc.cc/about, "The voices". Meaning under each word: `app/src/routes/help/+page.svelte`, "Reading a story".
+- Printable lessons and grammar pages with answer key, **live after release 6**: `app/src/lib/content/Worksheet.svelte`, `app/e2e/exports.spec.ts`.
+- Notice on printed sheets: `app/src/lib/content/notice.ts`.
+- Correction form on lessons, stories and grammar pages: `FeedbackForm` in `app/src/routes/{learn,read,grammar}`; sign-in needed: `app/src/routes/api/feedback/+server.ts`.
+- capacity: to add from the load test report when issue 182 closes.

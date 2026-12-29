@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 3
 examTopic: symbols
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["naptár", "zászló", "kokárda", "tűzijáték", "lyuk"]
@@ -53,6 +53,7 @@ sentences:
   - id: s3
     hu: "Március 15-én reggel Sofia tejet akar venni, de a bolt zárva van."
     en: "On the morning of 15 March, Sofia wants to buy milk, but the shop is closed."
+    paragraph: true
     tokens:
       - { t: "Március", g: "March", lemma: "március" }
       - { t: "15-én", g: "on the 15th", lemma: "15.", checked: "a number in figures with its case ending" }
@@ -86,6 +87,7 @@ sentences:
   - id: s5
     hu: "– Pali bácsi, miért van zárva a bolt? És miért van virág a kabátján?"
     en: "\"Uncle Pali, why is the shop closed? And why is there a flower on your coat?\""
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -103,6 +105,7 @@ sentences:
   - id: s6
     hu: "– Ma nemzeti ünnep van! 1848-ban ezen a napon kezdődött a forradalom Pesten."
     en: "\"Today is a national holiday! On this day in 1848 the revolution began in Pest.\""
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "nemzeti", g: "national", lemma: "nemzeti" }
@@ -137,6 +140,7 @@ sentences:
   - id: s8
     hu: "Pali bácsi ad neki egy üveg tejet. Sofia örül, és már nem gondol a naptárra."
     en: "Uncle Pali gives her a bottle of milk. Sofia is pleased, and she no longer thinks about the calendar."
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -156,6 +160,7 @@ sentences:
   - id: s9
     hu: "Augusztus 20-án nagyon meleg van. Sofia tejet akar venni, de a bolt megint zárva van."
     en: "On 20 August it is very hot. Sofia wants to buy milk, but the shop is closed again."
+    paragraph: true
     tokens:
       - { t: "Augusztus", g: "August", lemma: "augusztus" }
       - { t: "20-án", g: "on the 20th", lemma: "20.", checked: "a number in figures with its case ending" }
@@ -175,6 +180,7 @@ sentences:
   - id: s10
     hu: "– Pali bácsi, mi történt? Megint forradalom volt? De ma nincs kokárda a kabátján!"
     en: "\"Uncle Pali, what happened? Was there another revolution? But there's no cockade on your coat today!\""
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -192,6 +198,7 @@ sentences:
   - id: s11
     hu: "Pali bácsi nevet. – Augusztusban nem hordok kabátot."
     en: "Uncle Pali laughs. \"I don't wear a coat in August.\""
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -242,6 +249,7 @@ sentences:
   - id: s14
     hu: "Este együtt nézik a tűzijátékot. A tűzijáték gyönyörű, de Sofia egy kicsit szégyelli magát."
     en: "In the evening they watch the fireworks together. The fireworks are beautiful, but Sofia feels a little ashamed."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "együtt", g: "together", lemma: "együtt" }
@@ -260,6 +268,7 @@ sentences:
   - id: s15
     hu: "Otthon megáll a naptár előtt, és keresi a következő nemzeti ünnepet. Október 23.!"
     en: "At home she stops in front of the calendar and looks for the next national holiday. 23 October!"
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "megáll", g: "stops", lemma: "megáll" }
@@ -277,6 +286,7 @@ sentences:
   - id: s16
     hu: "– Ezt már nem felejtem el – mondja magának."
     en: "\"I won't forget this one!\" she says to herself."
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "már", g: "now", lemma: "már" }
@@ -288,6 +298,7 @@ sentences:
   - id: s17
     hu: "Október 22-én két üveg tejet vesz a boltban."
     en: "On 22 October she buys two bottles of milk in the shop."
+    paragraph: true
     tokens:
       - { t: "Október", g: "October", lemma: "október" }
       - { t: "22-én", g: "on the 22nd", lemma: "22.", checked: "a number in figures with its case ending" }
@@ -300,6 +311,7 @@ sentences:
   - id: s18
     hu: "Másnap hideg van, és esik az eső. Az utcán megint zászlók vannak."
     en: "The next day it is cold and it is raining. There are flags in the street again."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "hideg", g: "cold", lemma: "hideg" }
@@ -329,6 +341,7 @@ sentences:
   - id: s20
     hu: "Sofia éppen kávét iszik, amikor kopognak. Pali bácsi áll az ajtóban."
     en: "Sofia is just drinking coffee when there is a knock. Uncle Pali is standing in the doorway."
+    paragraph: true
     tokens:
       - { t: "Sofia", g: "Sofia", name: true }
       - { t: "éppen", g: "just", lemma: "éppen" }
@@ -344,6 +357,7 @@ sentences:
   - id: s21
     hu: "– Jó reggelt! Képzeld, elfogyott a tejem, és a bolt zárva van..."
     en: "\"Good morning! Guess what: I've run out of milk, and the shop is closed...\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning", lemma: "reggel", parts: ["reggel", "t"] }
@@ -359,6 +373,7 @@ sentences:
   - id: s22
     hu: "– Pali bácsi, nem nézte meg a naptárt? – nevet Sofia. – Jöjjön be, ma nekem van tejem!"
     en: "\"Uncle Pali, didn't you look at the calendar?\" Sofia asks with a laugh. \"Come in! Today I'm the one with milk!\""
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -378,6 +393,7 @@ sentences:
   - id: s23
     hu: "Leülnek a konyhában, és kávét isznak, sok tejjel."
     en: "They sit down in the kitchen and drink coffee, with a lot of milk."
+    paragraph: true
     tokens:
       - { t: "Leülnek", g: "they sit down", lemma: "leül", parts: ["Leül", "nek"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -390,6 +406,7 @@ sentences:
   - id: s24
     hu: "– Miért van lyuk a zászló közepén? – kérdezi Sofia."
     en: "\"Why is there a hole in the middle of the flag?\" asks Sofia."
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "van", g: "there is", lemma: "van" }
@@ -402,6 +419,7 @@ sentences:
   - id: s25
     hu: "Pali bácsi arca komoly lesz."
     en: "Uncle Pali's face turns serious."
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -411,6 +429,7 @@ sentences:
   - id: s26
     hu: "– 1956. október 23-án megint forradalom kezdődött. Az emberek szabadságot akartak."
     en: "\"On 23 October 1956 another revolution began. The people wanted freedom.\""
+    paragraph: true
     tokens:
       - { t: "1956", g: "1956", lemma: "1956." }
       - { t: "október", g: "October", lemma: "október" }
@@ -453,6 +472,7 @@ sentences:
   - id: s29
     hu: "Pali bácsi a kávéját nézi. – Én akkor még kisfiú voltam, de a zászlóra jól emlékszem."
     en: "Uncle Pali looks at his coffee. \"I was still a little boy then, but I remember the flag well.\""
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -472,6 +492,7 @@ sentences:
   - id: s30
     hu: "Egy percig csendben ülnek. A kávé lassan kihűl."
     en: "They sit in silence for a minute. The coffee slowly goes cold."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "percig", g: "for a minute", lemma: "perc", parts: ["perc", "ig"] }
@@ -484,6 +505,7 @@ sentences:
   - id: s31
     hu: "– Most már értem – mondja Sofia. – Három piros nap, három nemzeti ünnep: március 15., augusztus 20. és október 23."
     en: "\"Now I understand,\" says Sofia. \"Three red days, three national holidays: 15 March, 20 August and 23 October.\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "already", lemma: "már" }
@@ -506,6 +528,7 @@ sentences:
   - id: s32
     hu: "– Nagyon jó! És mi van november elsején?"
     en: "\"Very good! And what about the first of November?\""
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -517,6 +540,7 @@ sentences:
   - id: s33
     hu: "Sofia a naptárra néz. November 1. is piros!"
     en: "Sofia looks at the calendar. 1 November is red too!"
+    paragraph: true
     tokens:
       - { t: "Sofia", g: "Sofia", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -529,6 +553,7 @@ sentences:
   - id: s34
     hu: "– Az nem nemzeti ünnep – mondja Pali bácsi –, de a bolt akkor is zárva lesz. Vegyünk sok tejet!"
     en: "\"That's not a national holiday,\" says Uncle Pali, \"but the shop will be closed then too. Let's buy lots of milk!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "nem", g: "not", lemma: "nem" }

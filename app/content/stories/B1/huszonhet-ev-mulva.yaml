@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 11
 examTopic: institutions
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["elnök", "köztársasági", "aláír", "egység"]
@@ -55,6 +55,7 @@ sentences:
   - id: s3
     hu: "– Ki lakik itt? – kérdezi Panni."
     en: "\"Who lives here?\" asks Panni."
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
@@ -64,6 +65,7 @@ sentences:
   - id: s4
     hu: "– Ez a Sándor-palota. 2003 óta itt van a köztársasági elnök hivatala."
     en: "\"This is the Sándor Palace. The office of the president of the republic has been here since 2003.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -79,6 +81,7 @@ sentences:
   - id: s5
     hu: "Panni azonnal elindul az ajtó felé. Az egyik katona nézi őt, de nem mozdul."
     en: "Panni sets off for the door at once. One of the soldiers watches her but does not move."
+    paragraph: true
     tokens:
       - { t: "Panni", g: "Panni", name: true }
       - { t: "azonnal", g: "at once", lemma: "azonnal" }
@@ -97,6 +100,7 @@ sentences:
   - id: s6
     hu: "– Várj! Hova mész? – kérdezi az apja."
     en: "\"Wait! Where are you going?\" asks her father."
+    paragraph: true
     tokens:
       - { t: "Várj", g: "wait!", lemma: "vár", parts: ["Vár", "j"] }
       - { t: "Hova", g: "where (to)", lemma: "hova" }
@@ -107,6 +111,7 @@ sentences:
   - id: s7
     hu: "– Dolgozni. Én leszek az új elnök."
     en: "\"To work. I'm going to be the new president.\""
+    paragraph: true
     tokens:
       - { t: "Dolgozni", g: "to work", lemma: "dolgozik", parts: ["Dolgoz", "ni"] }
       - { t: "Én", g: "I", lemma: "én" }
@@ -117,6 +122,7 @@ sentences:
   - id: s8
     hu: "– Az nem ilyen egyszerű. Az elnököt az Országgyűlés öt évre választja."
     en: "\"It isn't that simple. Parliament elects the president, for five years.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -132,12 +138,14 @@ sentences:
   - id: s9
     hu: "– És utána?"
     en: "\"And after that?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "utána", g: "after it", lemma: "utána" }
   - id: s10
     hu: "– Még egyszer lehet választani ugyanazt az embert, de harmadszor már nem."
     en: "\"The same person can be elected once more, but not a third time.\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "more", lemma: "még" }
       - { t: "egyszer", g: "once", lemma: "egyszer" }
@@ -153,6 +161,7 @@ sentences:
   - id: s11
     hu: "– Jó. Tíz év elég lesz – mondja Panni. – És mit csinál egy elnök?"
     en: "\"All right. Ten years will be enough,\" says Panni. \"And what does a president do?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "Tíz", g: "ten", lemma: "tíz" }
@@ -169,6 +178,7 @@ sentences:
   - id: s12
     hu: "– Magyarországot képviseli, például ha külföldre utazik."
     en: "\"The president represents Hungary, for example on trips abroad.\""
+    paragraph: true
     tokens:
       - { t: "Magyarországot", g: "Hungary (object)", name: true }
       - { t: "képviseli", g: "represents", lemma: "képvisel", parts: ["képvisel", "i"] }
@@ -179,12 +189,14 @@ sentences:
   - id: s13
     hu: "– Szeretek utazni."
     en: "\"I like travelling.\""
+    paragraph: true
     tokens:
       - { t: "Szeretek", g: "I like", lemma: "szeret" }
       - { t: "utazni", g: "to travel", lemma: "utazik", parts: ["utaz", "ni"] }
   - id: s14
     hu: "– Aláírja a törvényeket is. Ha egy törvény nem tetszik neki, egyszer visszaküldheti az Országgyűlésnek."
     en: "\"The president signs the laws too. If the president doesn't like a law, it can be sent back to Parliament once.\""
+    paragraph: true
     tokens:
       - { t: "Aláírja", g: "signs", lemma: "aláír" }
       - { t: "a", g: "the", lemma: "a" }
@@ -203,6 +215,7 @@ sentences:
   - id: s15
     hu: "– Én is nemet szoktam mondani – mondja Panni. – Ez könnyű munka!"
     en: "\"I often say no too,\" says Panni. \"This is an easy job!\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "is", g: "also", lemma: "is" }
@@ -217,6 +230,7 @@ sentences:
   - id: s16
     hu: "– És az elnök a hadsereg, vagyis a Magyar Honvédség főparancsnoka is. De a hadsereg munkáját a kormány irányítja."
     en: "\"And the president is also the commander-in-chief of the army, that is, of the Hungarian Defence Forces. But it is the government that directs the army's work.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "az", g: "the", lemma: "az" }
@@ -239,6 +253,7 @@ sentences:
   - id: s17
     hu: "Panni a két katonára néz. – Ők is nekem fognak dolgozni?"
     en: "Panni looks at the two soldiers. \"Will they work for me too?\""
+    paragraph: true
     tokens:
       - { t: "Panni", g: "Panni", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -253,6 +268,7 @@ sentences:
   - id: s18
     hu: "– Nem neked. Az országnak. Az elnök a nemzet egységét fejezi ki."
     en: "\"Not for you. For the country. The president expresses the unity of the nation.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "neked", g: "for you", lemma: "neki" }
@@ -268,6 +284,7 @@ sentences:
   - id: s19
     hu: "– Mi az, hogy egység?"
     en: "\"What does 'unity' mean?\""
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "az", g: "that", lemma: "az" }
@@ -276,6 +293,7 @@ sentences:
   - id: s20
     hu: "– Azt jelenti, hogy összetartozunk. Az elnök mindenkinek az elnöke: annak is, aki mást akart."
     en: "\"It means that we belong together. The president is everybody's president, including the people who wanted somebody else.\""
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
@@ -294,6 +312,7 @@ sentences:
   - id: s21
     hu: "Panni gondolkodik egy kicsit. – Az öcsémnek is?"
     en: "Panni thinks for a while. \"My little brother's too?\""
+    paragraph: true
     tokens:
       - { t: "Panni", g: "Panni", name: true }
       - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
@@ -305,6 +324,7 @@ sentences:
   - id: s22
     hu: "– Igen, az öcsédnek is."
     en: "\"Yes, your little brother's too.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "az", g: "the", lemma: "az" }
@@ -313,6 +333,7 @@ sentences:
   - id: s23
     hu: "– Akkor ez mégis nehéz munka – mondja Panni. – És mennyi pénzt kapok érte?"
     en: "\"Then this is a difficult job after all,\" says Panni. \"And how much money do I get for it?\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -329,6 +350,7 @@ sentences:
   - id: s24
     hu: "– Biztosan eleget. De közben nem dolgozhatsz máshol."
     en: "\"Enough, I'm sure. But you can't have another job at the same time.\""
+    paragraph: true
     tokens:
       - { t: "Biztosan", g: "surely", lemma: "biztosan" }
       - { t: "eleget", g: "enough (object)", lemma: "elég" }
@@ -340,6 +362,7 @@ sentences:
   - id: s25
     hu: "– Akkor házi feladatot sem írhatok?"
     en: "\"Then I can't do homework either?\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "házi", g: "home", lemma: "házi" }
@@ -349,6 +372,7 @@ sentences:
   - id: s26
     hu: "– Van még egy kis probléma – mondja az apja. – Hány éves vagy?"
     en: "\"There is one more small problem,\" says her father. \"How old are you?\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "még", g: "one more", lemma: "még" }
@@ -364,6 +388,7 @@ sentences:
   - id: s27
     hu: "– Nyolc. De már majdnem kilenc!"
     en: "\"Eight. But I'm already almost nine!\""
+    paragraph: true
     tokens:
       - { t: "Nyolc", g: "eight", lemma: "nyolc" }
       - { t: "De", g: "but", lemma: "de" }
@@ -373,6 +398,7 @@ sentences:
   - id: s28
     hu: "– Csak az lehet elnök, aki legalább harmincöt éves. És magyar állampolgár."
     en: "\"Only somebody who is at least thirty-five can be president. And a Hungarian citizen.\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "az", g: "that person", lemma: "az" }
@@ -388,6 +414,7 @@ sentences:
   - id: s29
     hu: "Panni az ujjain számol. Egy, kettő, három... Sokáig tart, mert csak tíz ujja van."
     en: "Panni counts on her fingers. One, two, three... It takes a long time, because she has only ten fingers."
+    paragraph: true
     tokens:
       - { t: "Panni", g: "Panni", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -406,6 +433,7 @@ sentences:
   - id: s30
     hu: "– Huszonhét év múlva! – mondja végül."
     en: "\"In twenty-seven years!\" she says in the end."
+    paragraph: true
     tokens:
       - { t: "Huszonhét", g: "twenty-seven", lemma: "huszonhét" }
       - { t: "év", g: "year", lemma: "év" }
@@ -415,6 +443,7 @@ sentences:
   - id: s31
     hu: "Visszamegy a két katonához, és nagyon komolyan rájuk néz."
     en: "She goes back to the two soldiers and looks at them very seriously."
+    paragraph: true
     tokens:
       - { t: "Visszamegy", g: "goes back", lemma: "visszamegy" }
       - { t: "a", g: "the", lemma: "a" }
@@ -428,6 +457,7 @@ sentences:
   - id: s32
     hu: "– Huszonhét év múlva jövök – mondja nekik. – Addig vigyázzanak a házra!"
     en: "\"I'll come in twenty-seven years,\" she tells them. \"Look after the house until then!\""
+    paragraph: true
     tokens:
       - { t: "Huszonhét", g: "twenty-seven", lemma: "huszonhét" }
       - { t: "év", g: "year", lemma: "év" }
@@ -442,6 +472,7 @@ sentences:
   - id: s33
     hu: "A katonák most sem mozdulnak. De az egyik talán mosolyog egy kicsit."
     en: "The soldiers still do not move. But perhaps one of them smiles a little."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "katonák", g: "soldiers", lemma: "katona", parts: ["katoná", "k"] }
@@ -458,6 +489,7 @@ sentences:
   - id: s34
     hu: "– És ma mit csinálunk? – kérdezi az apja."
     en: "\"And what shall we do today?\" asks her father."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ma", g: "today", lemma: "ma" }
@@ -469,6 +501,7 @@ sentences:
   - id: s35
     hu: "– Ma fagyit eszünk – mondja az elnök."
     en: "\"Today we're having ice cream,\" says the president."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "fagyit", g: "ice cream (object)", lemma: "fagyi", parts: ["fagyi", "t"] }

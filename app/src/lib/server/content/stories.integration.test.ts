@@ -10,7 +10,8 @@ import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
-import { audioId, audioUrlFor } from '../../../../scripts/audio-lib.mjs';
+import { audioId } from '../../../../scripts/audio-lib.mjs';
+import { clipUrl } from '../../../../scripts/clip-url.mjs';
 import { hasVoice, loadManifest } from '../../../../scripts/audio-manifest.mjs';
 import { contentTypes, readStory } from '../../../../scripts/content-types.mjs';
 import { recordPass } from '../../../../scripts/pass.mjs';
@@ -34,6 +35,8 @@ vi.mock('../../../../scripts/audio-manifest.mjs', async (original) => {
   return { ...real, loadManifest };
 });
 
+const manifest = loadManifest();
+const audioUrlFor = (text: string, voice = 'f') => clipUrl(manifest, audioId(text), voice);
 const type = contentTypes.find((t) => t.name === 'stories')!;
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
@@ -261,8 +264,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     const clip = (hu: string) => audioUrlFor(hu, 'f');
     await load((s) => (s.version = 200));
     const [one, two, three] = [
-      // No clip of its own: it plays the sentence that holds it.
-      { front: 'Kérek egy kávét.', back: 'A coffee, please.', audioUrl: clip('Kérek egy kávét és két almát.') },
+      { front: 'Kérek egy kávét.', back: 'A coffee, please.', audioUrl: clip('Kérek egy kávét.') },
       { front: 'Ez a kávé nagyon finom!', back: 'This coffee is very tasty!', audioUrl: clip('Ez a kávé nagyon finom!') },
       { front: 'Köszönöm szépen!', back: 'Thank you very much!', audioUrl: clip('Köszönöm szépen!') }
     ];
@@ -278,6 +280,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       1: one,
       2: { ...two, front: 'A kávé nagyon finom!' },
       3: { ...three, back: 'Thanks a lot!' },
+      // No clip of its own: it plays the sentence that holds it.
       4: { front: 'Két almát.', back: 'Two apples.', audioUrl: clip('Kérek egy kávét és két almát.') }
     };
     expect(await cards()).toEqual(now);
@@ -289,7 +292,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   it('gives each line of a real-life dialogue, and the card of a phrase in it, the voice of its speaker', async () => {
     const hello = 'Jó napot kívánok!'; // has both voices
     const [woman, man] = ['három óra', 'kétszáz forint']; // each has one
-    const voices = (hu: string) => ['f', 'm', 'n'].filter((v) => hasVoice(loadManifest(), audioId(hu), v));
+    const voices = (hu: string) => ['f', 'm', 'n'].filter((v) => hasVoice(manifest, audioId(hu), v));
     expect([hello, woman, man].map(voices)).toEqual([['f', 'm'], ['n'], ['m']]);
     const line = (hu: string, speaker: string, i: number) => ({
       id: `s${i}`, hu, en: 'x', speaker, tokens: hu.replace(/[!.]/, '').split(' ').map((t) => ({ t, g: 'x', lemma: t.toLowerCase() }))

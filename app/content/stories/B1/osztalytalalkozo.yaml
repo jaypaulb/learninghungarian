@@ -4,7 +4,7 @@ titleEn: "The class reunion"
 level: B1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["osztálytalálkozó", "terem", "pincér", "béka", "osztály"]
@@ -44,6 +44,7 @@ sentences:
   - id: s2
     hu: "Pontosan hétkor érkezett. – Az osztálytalálkozó? – kérdezte a pincértől. – Fent, balra – felelte a pincér."
     en: "He arrived at seven exactly. \"The class reunion?\" he asked the waiter. \"Upstairs, on the left,\" answered the waiter."
+    paragraph: true
     tokens:
       - { t: "Pontosan", g: "exactly", lemma: "pontosan" }
       - { t: "hétkor", g: "at seven", lemma: "hét", parts: ["hét", "kor"] }
@@ -61,6 +62,7 @@ sentences:
   - id: s3
     hu: "A teremben már harmincan ültek, és hangosan nevettek. Tamás megállt az ajtóban. Senkit sem ismert meg."
     en: "There were already thirty people sitting in the room, laughing loudly. Tamás stopped in the doorway. He did not recognise anybody."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "teremben", g: "in the room", lemma: "terem", parts: ["terem", "ben"] }
@@ -95,6 +97,7 @@ sentences:
   - id: s5
     hu: "– Laci! – kiáltotta egy kövér férfi, és megölelte. – Végre itt vagy! Semmit sem változtál!"
     en: "A fat man shouted, \"Laci!\" and hugged him. \"You're here at last! You haven't changed at all!\""
+    paragraph: true
     tokens:
       - { t: "Laci", g: "Laci", name: true }
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
@@ -112,6 +115,7 @@ sentences:
   - id: s6
     hu: "Tamás el akarta mondani, hogy ő nem Laci. De akkor már egy pohár bor volt a kezében, és mindenki örült neki."
     en: "Tamás wanted to say that he was not Laci. But by then there was a glass of wine in his hand, and everybody was glad to see him."
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "el", g: "(part of the verb: tell)", lemma: "el" }
@@ -137,6 +141,7 @@ sentences:
   - id: s7
     hu: "– Emlékszel a békára a tanári asztalon? – kérdezte egy szőke nő. – Hogyne – mondta Tamás. Nem emlékezett semmilyen békára."
     en: "\"Do you remember the frog on the teacher's desk?\" asked a blonde woman. \"Of course,\" said Tamás. He did not remember any frog."
+    paragraph: true
     tokens:
       - { t: "Emlékszel", g: "you remember", lemma: "emlékszik", parts: ["Emléksz", "el"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -158,6 +163,7 @@ sentences:
   - id: s8
     hu: "– És amikor kiestél az ablakon? – Az fájt – mondta Tamás óvatosan. Mindenki nagyon nevetett."
     en: "\"And when you fell out of the window?\" \"That hurt,\" said Tamás carefully. Everybody laughed a lot."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "amikor", g: "when", lemma: "amikor" }
@@ -175,6 +181,7 @@ sentences:
   - id: s9
     hu: "Egy óra múlva már sok mindent tudott Laciról. Ő volt az osztályban a legviccesebb, soha nem tanult, és szerelmes volt Juditba."
     en: "An hour later he already knew a lot about Laci. He was the funniest in the class, he never studied, and he was in love with Judit."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "an", lemma: "egy" }
       - { t: "óra", g: "hour", lemma: "óra" }
@@ -200,6 +207,7 @@ sentences:
   - id: s10
     hu: "Judit éppen mellette ült. – Sokat gondoltam rád – mondta halkan. – Miért nem írtál soha?"
     en: "Judit was sitting right beside him. \"I've thought about you a lot,\" she said quietly. \"Why did you never write?\""
+    paragraph: true
     tokens:
       - { t: "Judit", g: "Judit", name: true }
       - { t: "éppen", g: "just", lemma: "éppen" }
@@ -217,6 +225,7 @@ sentences:
   - id: s11
     hu: "– Nem tudtam a címedet – felelte Tamás. Ez legalább igaz volt."
     en: "\"I didn't know your address,\" answered Tamás. That at least was true."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudtam", g: "I knew", lemma: "tud", parts: ["tud", "t", "am"] }
@@ -231,6 +240,7 @@ sentences:
   - id: s12
     hu: "A kövér férfi hozott neki még egy pohár bort. – Mesélj, Laci! Mit csinálsz mostanában? – Könyveket árulok – mondta Tamás. Mindenki azt hitte, hogy ez is vicc."
     en: "The fat man brought him another glass of wine. \"Tell us, Laci! What are you doing these days?\" \"I sell books,\" said Tamás. Everybody thought that this was a joke, too."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kövér", g: "fat", lemma: "kövér" }
@@ -260,6 +270,7 @@ sentences:
   - id: s13
     hu: "Tamás az iskolában csendes fiú volt, és soha nem történt vele semmi. Ma este viszont érdekes ember volt."
     en: "At school Tamás had been a quiet boy, and nothing ever happened to him. This evening, however, he was an interesting person."
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -282,6 +293,7 @@ sentences:
   - id: s14
     hu: "Akkor kinyílt az ajtó, és bejött egy magas férfi. – Sziasztok! Bocsánat a késésért! – mondta. – Nem ismertek meg? Laci vagyok!"
     en: "Then the door opened, and a tall man came in. \"Hi, everybody! Sorry I'm late!\" he said. \"Don't you recognise me? I'm Laci!\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "kinyílt", g: "opened", lemma: "kinyílik", checked: "ki (out) and nyílik (to open) together: to come open" }
@@ -305,6 +317,7 @@ sentences:
   - id: s15
     hu: "Csend lett. Harminc ember nézett először az egyik Lacira, aztán a másikra."
     en: "Silence fell. Thirty people looked first at one Laci, then at the other."
+    paragraph: true
     tokens:
       - { t: "Csend", g: "silence", lemma: "csend" }
       - { t: "lett", g: "became (fell)", lemma: "lesz" }
@@ -321,6 +334,7 @@ sentences:
   - id: s16
     hu: "– Akkor te ki vagy? – kérdezte Judit. – Tamás – mondta Tamás. – És azt hiszem, rossz teremben ülök."
     en: "\"Then who are you?\" asked Judit. \"Tamás,\" said Tamás. \"And I think I'm sitting in the wrong room.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "te", g: "you", lemma: "te" }
@@ -340,6 +354,7 @@ sentences:
   - id: s17
     hu: "Ekkor a pincér is odajött. – Elnézést, uram! Ma két osztálytalálkozó van nálunk. A másik terem jobbra van."
     en: "At that moment the waiter came over, too. \"I'm sorry, sir! We have two class reunions today. The other room is on the right.\""
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "a", g: "the", lemma: "a" }
@@ -361,6 +376,7 @@ sentences:
   - id: s18
     hu: "Tamás átment a másik terembe. Egy hosszú asztalnál egyetlen ember ült húsz üres szék között: Zoltán bácsi, az öreg tanára."
     en: "Tamás went across to the other room. At a long table, just one person was sitting among twenty empty chairs: Zoltán, his old teacher."
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "átment", g: "went over", lemma: "átmegy" }
@@ -385,6 +401,7 @@ sentences:
   - id: s19
     hu: "– Tamás! – mondta az öreg azonnal. – A harmadik padban ültél, az ablaknál, és mindig madarakat rajzoltál."
     en: "\"Tamás!\" said the old man at once. \"You sat at the third desk, by the window, and you were always drawing birds.\""
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -404,6 +421,7 @@ sentences:
   - id: s20
     hu: "Tamás nem tudott megszólalni. – A többiek nem jöttek el – mondta Zoltán bácsi. – Pedig rendeltem nekik egy nagy tortát."
     en: "Tamás could not speak. \"The others didn't come,\" said Zoltán. \"And I'd even ordered them a big cake.\""
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -426,6 +444,7 @@ sentences:
   - id: s21
     hu: "Tamás az üres székekre nézett. A folyosó másik végéről hangos nevetést lehetett hallani."
     en: "Tamás looked at the empty chairs. From the other end of the corridor you could hear loud laughter."
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -443,6 +462,7 @@ sentences:
   - id: s22
     hu: "– Jöjjön velem, tanár úr! – mondta. – A tortát is visszük! Megmutatom az új osztályomat."
     en: "\"Come with me, sir!\" he said. \"We're taking the cake, too! I'll show you my new class.\""
+    paragraph: true
     tokens:
       - { t: "Jöjjön", g: "come (formal)", lemma: "jön" }
       - { t: "velem", g: "with me", lemma: "vele" }
@@ -460,6 +480,7 @@ sentences:
   - id: s23
     hu: "Az ajtóban az igazi Laci fogadta őket. – Gyertek be! Tamás, te többet tudsz rólam, mint én! Mesélj még!"
     en: "The real Laci welcomed them at the door. \"Come in! Tamás, you know more about me than I do! Tell me more!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ajtóban", g: "in the doorway", lemma: "ajtó", parts: ["ajtó", "ban"] }
@@ -482,6 +503,7 @@ sentences:
   - id: s24
     hu: "Éjfélkor Zoltán bácsi hangosan énekelt, Laci a békáról mesélt, Judit pedig felírta Tamás címét."
     en: "At midnight Zoltán was singing loudly, Laci was talking about the frog, and Judit wrote down Tamás's address."
+    paragraph: true
     tokens:
       - { t: "Éjfélkor", g: "at midnight", lemma: "éjfél", parts: ["Éjfél", "kor"] }
       - { t: "Zoltán", g: "Zoltán", name: true }
@@ -500,6 +522,7 @@ sentences:
   - id: s25
     hu: "– Jövőre is eljössz? – kérdezte a kövér férfi. – Persze – felelte Tamás. – Hiszen ez az én osztályom."
     en: "\"Will you come next year, too?\" asked the fat man. \"Of course,\" answered Tamás. \"After all, this is my class.\""
+    paragraph: true
     tokens:
       - { t: "Jövőre", g: "next year", lemma: "jövőre" }
       - { t: "is", g: "too", lemma: "is" }
