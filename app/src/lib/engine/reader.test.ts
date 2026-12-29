@@ -81,6 +81,9 @@ it('leaves out the dash of a speech that goes on, and keeps it after the narrato
 });
 
 // The English has quotation marks, so it says on its own whether a speech is still open.
+// It looks only at sentences that the author joined, and takes the join as right. It does not prove that
+// both have the same speaker: with a mark missing between two speakers it passes, because the first one's
+// English ends in a quotation mark all the same. Only reading the story shows that.
 it('agrees with the English of every story about where a speech goes on', () => {
   const stories = contentTypes.find((t) => t.name === 'stories')!.discover('content', { includeDrafts: false }) as Story[];
   const joined = stories.flatMap((story) =>
