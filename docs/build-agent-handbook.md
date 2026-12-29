@@ -149,7 +149,7 @@ No test may call a real service or need a key.
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
-| Pronunciation service | `PRON_BASE_URL=mock` (off in production; unset is off everywhere) | Every word of a sound pair was said as the other one. No remark on a sentence. |
+| Pronunciation service | `PRON_BASE_URL=mock` (off in production; unset is off everywhere) | Every word of a sound pair was said as the other one. A sentence was judged and gets no remark. |
 | Spoken replies (ElevenLabs) | `ELEVENLABS_API_KEY` unset (never in production) | Half a second of silence, MP3 |
 
 `npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `ELEVENLABS_API_KEY`, and set `PRON_BASE_URL=mock`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL ELEVENLABS_API_KEY` after sourcing `dev-env.sh`.

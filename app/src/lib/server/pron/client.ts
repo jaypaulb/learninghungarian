@@ -2,12 +2,14 @@
  * Client for the pronunciation service in services/pron: was one sound of a recording said as another?
  * PRON_BASE_URL is the switch. Unset: off. An address: that service. `mock`, outside production: every
  * word was said as its partner, and a sentence gets no remark.
- * The service only ever adds a hint, so its failure is never the learner's: every call then answers "no remark".
+ * The service only ever adds a hint, so its failure is never the learner's: every call then answers "not judged".
  */
 import { z } from 'zod';
 
 export type Judged = Record<string, string[]>;
 export type SentenceRemark = { word: string; sound: string; heard: string };
+/** `judged`: whether the sound was judged. Null: there is none to judge in this sentence. */
+export type SentenceHint = { judged: boolean | null; remark: SentenceRemark | null };
 
 const HEALTH_MS = 500; // a page may be waiting for it
 const WORD_MS = 5_000;
@@ -20,8 +22,8 @@ const sound = z.string().regex(/^\p{Ll}{1,3}$/u);
 const contrast = z.string().regex(/^\p{Ll}{1,3}(\/\p{Ll}{1,3})?$/u); // e/é, or gy alone
 /** What the service answers: the sounds, and for people the contrasts, in single words and in sentences. */
 const healthShape = z.object({ judged: z.record(sound, z.array(sound)), words: z.array(contrast), sentences: z.array(contrast) });
-const wordShape = z.object({ other: z.boolean() });
-const sentenceShape = z.object({ remark: z.object({ word: z.string(), sound, heard: sound }).nullable() });
+const wordShape = z.object({ other: z.boolean().nullable() });
+const sentenceShape = z.object({ judged: z.boolean().nullable(), remark: z.object({ word: z.string(), sound, heard: sound }).nullable() });
 type Health = z.infer<typeof healthShape>;
 const NOTHING: Health = { judged: {}, words: [], sentences: [] };
 const MOCK: Health = { judged: { e: ['é'], é: ['e'], s: ['sz'], sz: ['s'] }, words: ['e/é', 's/sz'], sentences: ['e/é'] };
@@ -33,16 +35,38 @@ function baseUrl(): string | undefined {
 
 export const pronunciationOn = () => baseUrl() !== undefined;
 
-/** The answer, or an error for anything that is not one. */
+/**
+ * The answer, or an error for anything that is not one. `ms` is for all of it, to the last byte. The timer is our own:
+ * with AbortSignal.timeout, an answer that came a byte at a time was read for ever (Node 24.11).
+ */
 async function call<T>(shape: z.ZodType<T>, path: string, ms: number, body?: Blob): Promise<T> {
-  const res = await fetch(`${baseUrl()}${path}`, { method: body ? 'POST' : 'GET', body, redirect: 'error', signal: AbortSignal.timeout(ms) });
+  const stop = new AbortController();
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new DOMException('', 'TimeoutError')), ms);
+  });
+  try {
+    return await Promise.race([exchange(shape, path, stop.signal, body), late]);
+  } finally {
+    clearTimeout(timer);
+    stop.abort(); // ends the request, and the reading of its answer
+  }
+}
+
+async function exchange<T>(shape: z.ZodType<T>, path: string, signal: AbortSignal, body?: Blob): Promise<T> {
+  const res = await fetch(`${baseUrl()}${path}`, { method: body ? 'POST' : 'GET', body, redirect: 'error', signal });
+  // Cancelled here as well: the signal alone does not always reach an answer that is being read.
+  const reader = res.body!.getReader();
+  const hangUp = () => void reader.cancel().catch(() => {});
+  signal.addEventListener('abort', hangUp);
+  if (signal.aborted) hangUp();
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const parts: Uint8Array[] = [];
   let size = 0;
-  for await (const part of res.body as unknown as AsyncIterable<Uint8Array>) {
-    size += part.length;
-    if (size > MOST_BYTES) throw new RangeError(); // leaving the loop closes the connection
-    parts.push(part);
+  for (let part = await reader.read(); !part.done; part = await reader.read()) {
+    size += part.value.length;
+    if (size > MOST_BYTES) throw new RangeError();
+    parts.push(part.value);
   }
   return shape.parse(JSON.parse(Buffer.concat(parts).toString()));
 }
@@ -70,10 +94,10 @@ export function contrasts(): Promise<Health> {
 /** Each sound that is judged in single words, with those it can be mistaken for. */
 export const judged = async (): Promise<Judged> => (await contrasts()).judged;
 
-/** Whether `other` was said where `expected` should have been. The two words differ in one sound. */
-export async function saidOther(wav: Blob, expected: string, other: string): Promise<boolean> {
+/** Whether `other` was said where `expected` should have been, or null if that was not judged. The two words differ in one sound. */
+export async function saidOther(wav: Blob, expected: string, other: string): Promise<boolean | null> {
   if (baseUrl() === 'mock') return true;
-  return call(wordShape, '/word', WORD_MS, withWords({ expected, other }, wav)).then((r) => r.other, (e) => (failed(e), false));
+  return call(wordShape, '/word', WORD_MS, withWords({ expected, other }, wav)).then((r) => r.other, (e) => (failed(e), null));
 }
 
 /** Whether a remark is about a word of this text, and a contrast that is judged. */
@@ -83,17 +107,19 @@ const fits = ({ word, sound, heard }: SentenceRemark, text: string, sentences: s
   heard !== sound &&
   sentences.map((c) => c.split('/')).some((c) => c.includes(sound) && (c.length === 1 || c.includes(heard)));
 
-/** The remark on the one sound that is judged in this sentence. */
-export async function sentenceRemark(wav: Blob, text: string): Promise<SentenceRemark | null> {
-  if (baseUrl() === 'mock') return null;
-  const { sentences } = await contrasts();
-  if (!sentences.length) return null;
+/** The hint on the one sound that is judged in this sentence. */
+export async function sentenceHint(wav: Blob, text: string): Promise<SentenceHint> {
+  if (baseUrl() === 'mock') return { judged: true, remark: null };
+  const health = await contrasts();
+  if (health === NOTHING) return { judged: false, remark: null }; // it is away, and that is in the log
+  const { sentences } = health;
+  if (!sentences.length) return { judged: null, remark: null };
   try {
-    const { remark } = await call(sentenceShape, '/sentence', SENTENCE_MS, withWords({ text }, wav));
-    if (remark && !fits(remark, text, sentences)) throw new RangeError();
-    return remark;
+    const { judged, remark } = await call(sentenceShape, '/sentence', SENTENCE_MS, withWords({ text }, wav));
+    if (remark && !(judged && fits(remark, text, sentences))) throw new RangeError();
+    return { judged, remark };
   } catch (e) {
     failed(e);
-    return null;
+    return { judged: false, remark: null };
   }
 }

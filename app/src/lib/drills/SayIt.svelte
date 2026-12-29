@@ -5,7 +5,7 @@
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
-  import { startRecording, type Recording } from '$lib/speech/record';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
   import type { DrillItem } from './types';
 
   let { word, other }: NonNullable<DrillItem['say']> = $props();
@@ -13,7 +13,7 @@
   const SECONDS = 4;
   let phase = $state<'idle' | 'starting' | 'recording' | 'checking' | 'done'>('idle');
   let signedOut = $state(false);
-  let saidOther = $state(false);
+  let saidOther = $state<boolean | null>(null); // null: it was not judged
   let problem = $state('');
   let recording: Recording | null = null;
   let gone = false;
@@ -49,6 +49,10 @@
   }
 
   async function check(audio: Blob) {
+    if (audio.size > MAX_AUDIO_BYTES) {
+      problem = TOO_LARGE;
+      return void (phase = 'idle');
+    }
     phase = 'checking';
     const form = new FormData();
     form.append('audio', audio, 'speech.webm');
@@ -58,8 +62,7 @@
     const body = await res?.json().catch(() => null);
     signedOut = res?.status === 401;
     if (res?.status === 429) problem = body?.message ?? 'Wait a minute and try again.';
-    // Without an answer there is simply no remark: the learner can still compare by ear.
-    saidOther = body?.other === true;
+    saidOther = (res?.ok ? body?.other : null) ?? null;
     phase = problem || signedOut ? 'idle' : 'done';
   }
 </script>
@@ -95,10 +98,12 @@
           {#if saidOther}
             <p class="mt-3">This sounded like <span lang="hu" class="font-semibold">{other.hu}</span> ({other.en}). Compare the two:</p>
             <p class="mt-2 flex flex-wrap gap-x-6 gap-y-2">{@render clip(word)} {@render clip(other)}</p>
+          {:else if saidOther === null}
+            <p class="mt-3">We could not check this one. Play the word again and compare it yourself.</p>
           {:else}
             <p class="mt-3">No remark. Play the word again and compare it with how you said it.</p>
           {/if}
-          <p class="mt-2 text-xs text-text-muted">Automatic feedback, may be wrong. It is not a mark, and your recording is not kept.</p>
+          <p class="mt-2 text-xs text-text-muted">{saidOther === null ? 'Your recording is not kept.' : 'Automatic feedback, may be wrong. It is not a mark, and your recording is not kept.'}</p>
         </div>
       {/if}
     </div>

@@ -6,6 +6,7 @@ import logging
 import os
 import threading
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
@@ -22,7 +23,9 @@ HERE = Path(__file__).parent
 MODELS = Path(os.environ.get("PRON_MODELS", HERE / "models"))
 LIMITS = json.loads((HERE / "limits.json").read_text())  # from tools/pron-lab: lab.py limits
 MAX_SECONDS = 22
-WAIT_SECONDS = 3  # for the recordings before this one; the caller gives up soon after
+# For the wait and the judging together. The site gives up after 5 and 10 seconds (app/src/lib/server/pron/client.ts).
+WORD_SECONDS = 4
+SENTENCE_SECONDS = 8
 MOST_IN_HAND = 4  # the recording being judged and those waiting for it; one more is told "busy" at once
 
 
@@ -45,7 +48,7 @@ SENTENCES = contrasts("PRON_SENTENCES", "e-é")  # in whole sentences
 IN_WORDS = {s for c in WORDS for s in c}
 
 heard_by = {}
-one_at_a_time = threading.Lock()
+one_at_a_time = ThreadPoolExecutor(1)
 in_hand = threading.BoundedSemaphore(MOST_IN_HAND)
 
 
@@ -127,23 +130,27 @@ def samples(wav):
         raise HTTPException(415, "not a 16 kHz mono WAV") from None
 
 
-def listen(audio, words, w, i):
-    """The sound said instead of words[w][i], or None. "Busy" when too many recordings are waiting."""
+def too_quiet(audio):
+    return len(audio) < 3200 or audio.std() < 1e-4  # under 0.2 s, or nothing on the microphone
+
+
+def listen(seconds, *what):
+    """The sound said instead of words[w][i], or None. "Busy" when too many recordings are waiting, or time is up."""
     if not in_hand.acquire(blocking=False):
         raise HTTPException(503, "busy")
+    job = one_at_a_time.submit(heard, *what)
+    # Judging cannot be stopped half way. Its place is taken until it has really ended.
+    job.add_done_callback(lambda _: in_hand.release())
     try:
-        return heard(audio, words, w, i)
-    finally:
-        in_hand.release()
+        return job.result(timeout=seconds)
+    except TimeoutError:
+        job.cancel()  # if it has not begun
+        raise HTTPException(503, "busy") from None
 
 
 def heard(audio, words, w, i):
     sound = words[w][i][0]
     kind = kind_of(sound)
-    if len(audio) < 3200 or audio.std() < 1e-4:  # under 0.2 s, or nothing on the microphone
-        return None
-    if not one_at_a_time.acquire(timeout=WAIT_SECONDS):
-        raise HTTPException(503, "busy")
     # The server would log the traceback, and an error's message can quote the text.
     try:
         model, vocab = heard_by[kind]
@@ -154,30 +161,35 @@ def heard(audio, words, w, i):
     except Exception as error:
         logging.getLogger("uvicorn.error").error("judging failed: %s", type(error).__name__)
         raise HTTPException(500, "judging failed") from None
-    finally:
-        one_at_a_time.release()
 
 
 # Plain `def`: FastAPI runs these in a thread pool.
 @app.post("/word")
 def word(sent: Annotated[tuple, Depends(upload(Pair))]):
-    """Whether `other`, which differs from `expected` in one sound, was said instead."""
+    """Whether `other`, which differs from `expected` in one sound, was said instead. Null: there was nothing to hear."""
     pair, audio = sent
     place = judge.place_in_word(pair.expected, pair.other)
     if not place or place[0][0][place[1]][0] not in IN_WORDS:
         raise HTTPException(422, "not a pair this service judges")
     words, i, wanted = place
-    said = listen(audio, words, 0, i)
+    if too_quiet(audio):
+        return {"other": None}
+    said = listen(WORD_SECONDS, audio, words, 0, i)
     return {"other": said is not None and said.replace("ly", "j") == wanted.replace("ly", "j")}
 
 
 @app.post("/sentence")
 def sentence(sent: Annotated[tuple, Depends(upload(Sentence))]):
-    """The remark on the one sound that is judged in this sentence, or null."""
+    """The remark on the one sound that is judged in this sentence, or null. `judged`: whether that sound was judged, or
+    null for a sentence that has none."""
     asked, audio = sent
     place = judge.place_in_sentence(asked.text, SENTENCES)
-    said = place and listen(audio, *place)
+    if not place:
+        return {"judged": None, "remark": None}
+    if too_quiet(audio):
+        return {"judged": False, "remark": None}
+    said = listen(SENTENCE_SECONDS, audio, *place)
     if not said:
-        return {"remark": None}
+        return {"judged": True, "remark": None}
     words, w, i = place
-    return {"remark": {"word": "".join(s[0] + s if doubled else s for s, doubled in words[w]), "sound": words[w][i][0], "heard": said}}
+    return {"judged": True, "remark": {"word": "".join(s[0] + s if doubled else s for s, doubled in words[w]), "sound": words[w][i][0], "heard": said}}

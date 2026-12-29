@@ -22,6 +22,8 @@ async function signIn(page: Page) {
   return headers;
 }
 const NEUTRAL = 'No remark. Play the word again and compare it with how you said it.';
+const NOT_CHECKED = 'We could not check this one. Play the word again and compare it yourself.';
+const SENTENCE_NOT_CHECKED = 'We could not check a sound in this one. Play the sentence again and compare it yourself.';
 
 /** A copy of the app with this service, or without one. */
 async function withApp(pronUrl: string | undefined, run: (url: string) => Promise<void>) {
@@ -118,8 +120,8 @@ for (const [name, address] of [['switched off', undefined], ['unreachable', 'htt
       await expect(page.getByTestId('say-it')).toHaveCount(0);
       const ex = await speak(page, url);
       await expect(ex).toContainText('I heard:');
+      if (address) return void (await expect(ex.getByTestId('sound-hint')).toHaveText(SENTENCE_NOT_CHECKED));
       await expect(ex.getByTestId('sound-hint')).toHaveCount(0);
-      if (address) return;
       expect(await hints()).toEqual([]);
       expect(await page.content()).not.toContain('pronunciation:');
       expect((await page.request.post(`${url}/api/pronounce`, { multipart: { word: 'fel', other: 'fél' }, headers: { ...headers, Origin: url } })).status()).toBe(404);
@@ -134,7 +136,7 @@ for (const [name, address] of [['switched off', undefined], ['unreachable', 'htt
   });
 }
 
-test('a service that does not answer delays no result, and ends in the neutral line', async ({ page }) => {
+test('a service that does not answer delays no result, and the page says that nothing was checked', async ({ page }) => {
   const pron = await fakePron({}, { hang: true });
   await withApp(pron.url, async (url) => {
     await signIn(page);
@@ -142,7 +144,69 @@ test('a service that does not answer delays no result, and ends in the neutral l
     expect(pron.asked.map((a) => a.path)).not.toContain('/word');
     await expect(ex.getByTestId('sound-hint')).toHaveCount(0);
     await sayWord(page, url + drill.path);
-    await expect(page.getByTestId('say-it-hint')).toContainText(NEUTRAL);
+    const hint = page.getByTestId('say-it-hint');
+    await expect(hint).toContainText(NOT_CHECKED, { timeout: 10_000 }); // the site waits five seconds for a word
+    await expect(hint).not.toContainText(/no remark|may be wrong/i);
+    await expect(page.getByRole('button', { name: 'Report this hint' })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+    await shots(page, 'Z03', 'word-not-checked', page.getByTestId('say-it'));
+  });
+  pron.close();
+});
+
+for (const [name, judged, line] of [
+  ['nothing was wrong', true, 'No remark on the sound we checked. Play the sentence again and compare it with how you said it.'],
+  ['nothing could be judged', false, SENTENCE_NOT_CHECKED],
+  ['the sentence has no such sound', null, null]
+] as const) {
+  test(`a speaking exercise when ${name}`, { tag: '@a11y' }, async ({ page }) => {
+    const pron = await fakePron({ judged });
+    await withApp(pron.url, async (url) => {
+      await signIn(page);
+      const answered = page.waitForResponse('**/api/pronounce');
+      const ex = await speak(page, url);
+      await (await answered).finished();
+      if (!line) return void (await expect(ex.getByTestId('sound-hint')).toHaveCount(0));
+      await expect(ex.getByTestId('sound-hint')).toHaveText(line);
+      await expect(ex.getByRole('button', { name: 'Report this hint' })).toHaveCount(0);
+      await expectNoA11yViolations(page);
+      await shots(page, 'Z03', judged ? 'sentence-no-remark' : 'sentence-not-checked', ex);
+    });
+    pron.close();
+  });
+}
+
+test('a recording that is too large is not sent, and the largest one gets through', async ({ page }) => {
+  const pron = await fakePron();
+  await withApp(pron.url, async (url) => {
+    const headers = await signIn(page);
+    await page.addInitScript(() => {
+      const start = MediaRecorder.prototype.start;
+      MediaRecorder.prototype.start = function () {
+        start.call(this);
+        this.dispatchEvent(new BlobEvent('dataavailable', { data: new Blob([new Uint8Array(600 * 1024)]) }));
+      };
+    });
+    const sent: string[] = [];
+    page.on('request', (r) => void (r.method() === 'POST' && /pronounce|speech/.test(r.url()) && sent.push(r.url())));
+    const message = 'That recording is too long to send. Try a shorter one.';
+    await sayWord(page, url + drill.path);
+    await expect(page.getByTestId('say-it')).toContainText(message);
+    await page.goto(`${url}/learn/a1-alphabet`);
+    const ex = page.locator('[data-exercise-id="a1-alphabet-ex10"]');
+    await ex.getByTestId('record').click();
+    await ex.getByTestId('stop').click();
+    await expect(ex).toContainText(message);
+    expect(sent).toEqual([]);
+
+    // The server's own limit and the route's are the same one.
+    const post = async (bytes: number) =>
+      (await page.request.post(`${url}/api/pronounce`, {
+        multipart: { audio: { name: 'speech.webm', mimeType: 'audio/webm', buffer: Buffer.alloc(bytes) }, word: 'fel', other: 'fél' },
+        headers: { ...headers, Origin: url }
+      })).status();
+    expect(await post(508 * 1024)).toBe(415); // read, and it is no recording
+    expect(await post(512 * 1024)).toBe(413);
   });
   pron.close();
 });
@@ -173,6 +237,12 @@ test('the step comes before Next, keeps the focus on its one button, and asks wh
   const pron = await fakePron();
   await withApp(pron.url, async (url) => {
     await signIn(page);
+    // However slowly the step itself arrives, the first question waits for it.
+    await page.route('**/*.js', async (route) => {
+      const response = await route.fetch();
+      if ((await response.text()).includes('say-it-hint')) await page.waitForTimeout(1500);
+      await route.fulfill({ response });
+    });
     await answerWhich(page, url + drill.path);
     const step = page.getByTestId('say-it');
     await expect(step.getByText('Now say it:')).toBeFocused();

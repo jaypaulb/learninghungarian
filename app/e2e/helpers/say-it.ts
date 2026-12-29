@@ -36,7 +36,7 @@ export async function sayItDrill() {
   };
 }
 
-type Answers = { other?: boolean; remark?: object | null };
+type Answers = { other?: boolean | null; judged?: boolean | null; remark?: object | null };
 
 /**
  * A stand-in for the pronunciation service, for a copy of the app. `hang`: it says what it judges, and then never
@@ -52,7 +52,7 @@ export async function fakePron(answers: Answers = {}, { hang = false } = {}) {
     const line = sent.indexOf('\n'); // the words, then the recording
     asked.push({ path: request.url!, words: JSON.parse(sent.toString('utf8', 0, Math.max(line, 0)) || '{}'), starts: sent.toString('latin1', line + 1, line + 5) });
     if (hang && url.pathname !== '/health') return;
-    const body = url.pathname === '/health' ? { judged: { e: ['é'], é: ['e'] }, words: ['e/é', 's/sz'], sentences: ['e/é'] } : { other: false, remark: null, ...answers };
+    const body = url.pathname === '/health' ? { judged: { e: ['é'], é: ['e'] }, words: ['e/é', 's/sz'], sentences: ['e/é'] } : { other: false, judged: true, remark: null, ...answers };
     response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));

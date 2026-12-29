@@ -4,6 +4,7 @@ import importlib
 import io
 import json
 import logging
+import threading
 import wave
 
 import numpy as np
@@ -129,7 +130,7 @@ def test_a_sentence_gets_a_remark_on_the_chosen_sound(say):
 @pytest.mark.parametrize("text,said", [("Itt a ház.", "Itt a haz."), ("Gyönyörű nyúl.", "Dönörű núl."), ("Tíz kör, kór, őr.", "Tiz kőr, kor, ör."), ("Jó tyúk.", "Jó túk."), ("Húsz kis kos.", "Hús kisz kosz."), ("3 500", "")])
 def test_a_sentence_with_only_other_contrasts_gets_nothing(say, text, said):
     assert judge.place_in_sentence(text, service.SENTENCES) is None
-    assert sentence(say(said), text) is None
+    assert say(said).post("/sentence", content=body(text=text)).json() == {"judged": None, "remark": None}
 
 
 def test_in_a_sentence_no_sound_outside_the_list_is_ever_chosen():
@@ -189,7 +190,8 @@ def test_only_the_recordings_the_app_makes(say):
         assert word(client, "fel", "fél", bad).status_code == 415
     assert word(client, "fel", "fél", recording(23)).status_code == 413
     for quiet in (recording(0.1), recording(loud=False)):
-        assert word(client, "fel", "fél", quiet).json() == {"other": False}
+        assert word(client, "fel", "fél", quiet).json() == {"other": None}
+        assert client.post("/sentence", content=body(quiet, text="Itt fél volt.")).json() == {"judged": False, "remark": None}
 
 
 @pytest.mark.parametrize("sent", [b"", recording(), b'{"expected": "fel"}\n' + recording(), b'{"expected": "titkos", "other": 1}\n' + recording(), body(expected="titkos" * 60, other="b")])
@@ -214,15 +216,30 @@ def test_a_failure_logs_nothing_of_the_text(say, monkeypatch, caplog):
     assert response.status_code == 500 and "ValueError" in caplog.text
     assert "titkos" not in caplog.text + response.text
     monkeypatch.undo()
-    assert service.one_at_a_time.acquire(blocking=False)  # let go after a failure
-    service.one_at_a_time.release()
+    assert word(client, "fel", "fél").json() == {"other": True}  # and the next one is judged
 
 
-def test_a_busy_service_says_so(say, monkeypatch):
+def test_judging_that_takes_too_long_is_told_as_busy(say, monkeypatch):
     client = say("fél")
-    monkeypatch.setattr(service, "WAIT_SECONDS", 0.01)
-    with service.one_at_a_time:
-        assert word(client, "fel", "fél").status_code == 503
+    go_on = threading.Event()
+    monkeypatch.setattr(service, "WORD_SECONDS", 0.05)
+    monkeypatch.setattr(service, "SENTENCE_SECONDS", 0.05)
+    monkeypatch.setattr(judge, "heard_instead", lambda *_: go_on.wait(10) and None)
+    try:
+        assert word(client, "fel", "fél").status_code == 503  # is being judged
+        assert client.post("/sentence", content=body(text="Itt fél volt.")).status_code == 503  # waits behind it
+        # The one that waited gave its place back. The one that is still being judged keeps its own.
+        assert service.in_hand._value == service.MOST_IN_HAND - 1
+    finally:
+        go_on.set()
+    service.one_at_a_time.submit(int).result(5)
+    monkeypatch.undo()
+    assert service.in_hand._value == service.MOST_IN_HAND
+
+
+def test_the_site_waits_longer_than_the_service():
+    client = (service.HERE.parents[1] / "app/src/lib/server/pron/client.ts").read_text()
+    assert f"WORD_MS = {service.WORD_SECONDS + 1}_000" in client and f"SENTENCE_MS = {service.SENTENCE_SECONDS + 2}_000" in client
 
 
 def test_one_recording_too_many_is_told_at_once(say):

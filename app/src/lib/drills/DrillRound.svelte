@@ -1,15 +1,16 @@
 <script lang="ts">
   // One round of a drill, an item at a time. For another round pass new items inside a {#key} block.
-  import { onMount, tick } from 'svelte';
+  import { tick } from 'svelte';
   import { page } from '$app/stores';
   import { EVENTS, track } from '$lib/analytics';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import HuText from '$lib/word/HuText.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import type { SayItStep } from './say-it';
   import type { DrillItem } from './types';
 
-  let { drillId, items, onAgain }: { drillId: string; items: DrillItem[]; onAgain: () => Promise<unknown> } = $props();
+  let { drillId, items, SayIt, onAgain }: { drillId: string; items: DrillItem[]; SayIt?: SayItStep; onAgain: () => Promise<unknown> } = $props();
 
   let index = $state(0);
   let results = $state<(AnswerClass | 'skipped')[]>([]); // the first answer to each item counts
@@ -17,12 +18,7 @@
   let loading = $state(false);
   let next = $state<HTMLButtonElement>();
   let summary = $state<HTMLElement>();
-  // Loaded only when the server offers the step. Without it the round goes on as usual.
-  let SayIt = $state<typeof import('./SayIt.svelte').default>();
   let step = $state<{ focus: () => void }>();
-  onMount(() => {
-    if (items.some((i) => i.say)) import('./SayIt.svelte').then((m) => (SayIt = m.default), () => {});
-  });
   const sending: Promise<void>[] = [];
 
   const item = $derived(items[index]);
