@@ -4,7 +4,7 @@ titleEn: "I'm going alone!"
 level: B1
 series: budapest
 position: 54
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["egyedül", "elbújik", "télikabát"]
@@ -39,22 +39,34 @@ sentences:
       - { t: "már", g: "any more", lemma: "már" }
       - { t: "kicsi", g: "small", lemma: "kicsi" }
   - id: s2
-    hu: "– Persze – mondja Emma. – Persze – mondja David is. Aztán egymásra néznek."
-    en: "\"Of course,\" says Emma. \"Of course,\" says David, too. Then they look at each other."
+    hu: "– Persze – mondja Emma."
+    en: "\"Of course,\" says Emma."
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Emma", g: "Emma", name: true }
+  - id: s22
+    hu: "– Persze – mondja David is."
+    en: "\"Of course,\" says David, too."
+    paragraph: true
+    tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "David", g: "David", name: true }
       - { t: "is", g: "also", lemma: "is" }
+  - id: s23
+    hu: "Aztán egymásra néznek."
+    en: "Then they look at each other."
+    paragraph: true
+    tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "egymásra", g: "at each other", lemma: "egymás", parts: ["egymás", "ra"] }
       - { t: "néznek", g: "they look", lemma: "néz", parts: ["néz", "nek"] }
   - id: s3
     hu: "Az iskola az utca végén van, tíz percre a háztól. Lili felveszi a táskáját, és büszkén elindul."
     en: "The school is at the end of the street, ten minutes from the building. Lili puts on her bag and sets off proudly."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "iskola", g: "school", lemma: "iskola" }
@@ -76,6 +88,7 @@ sentences:
   - id: s4
     hu: "Egy perc múlva David is készülni kezd: felveszi a télikabátját és egy nagy kalapot. – Lemegyek kenyérért – mondja Emmának."
     en: "A minute later David starts to get ready, too: he puts on his winter coat and a big hat. \"I'm going down for bread,\" he says to Emma."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "perc", g: "minute", lemma: "perc" }
@@ -98,6 +111,7 @@ sentences:
   - id: s5
     hu: "Lassan megy Lili után, és egy újságot tart az arca elé. A sarkon gyorsan elbújik egy fa mögé."
     en: "He walks slowly after Lili, holding a newspaper in front of his face. At the corner he quickly hides behind a tree."
+    paragraph: true
     tokens:
       - { t: "Lassan", g: "slowly", lemma: "lassan" }
       - { t: "megy", g: "goes", lemma: "megy" }
@@ -118,8 +132,9 @@ sentences:
       - { t: "fa", g: "tree", lemma: "fa" }
       - { t: "mögé", g: "behind", lemma: "mögé" }
   - id: s6
-    hu: "De a fa mögött már áll valaki. – Emma?! – Halkabban! Mit csinálsz itt? – Kenyeret veszek. – Egy fa mögött?"
-    en: "But somebody is already standing behind the tree. \"Emma?!\" \"Keep your voice down! What are you doing here?\" \"Buying bread.\" \"Behind a tree?\""
+    hu: "De a fa mögött már áll valaki. – Emma?!"
+    en: "But somebody is already standing behind the tree. \"Emma?!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "a", g: "the", lemma: "a" }
@@ -129,18 +144,34 @@ sentences:
       - { t: "áll", g: "stands", lemma: "áll" }
       - { t: "valaki", g: "somebody", lemma: "valaki" }
       - { t: "Emma", g: "Emma", name: true }
+  - id: s24
+    hu: "– Halkabban! Mit csinálsz itt?"
+    en: "\"Keep your voice down! What are you doing here?\""
+    paragraph: true
+    tokens:
       - { t: "Halkabban", g: "more quietly", lemma: "halkan", pos: "adv" }
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "csinálsz", g: "you do", lemma: "csinál", parts: ["csinál", "sz"] }
       - { t: "itt", g: "here", lemma: "itt" }
+  - id: s25
+    hu: "– Kenyeret veszek."
+    en: "\"Buying bread.\""
+    paragraph: true
+    tokens:
       - { t: "Kenyeret", g: "bread (object)", lemma: "kenyér" }
       - { t: "veszek", g: "I buy", lemma: "vesz", parts: ["vesz", "ek"] }
+  - id: s26
+    hu: "– Egy fa mögött?"
+    en: "\"Behind a tree?\""
+    paragraph: true
+    tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "fa", g: "tree", lemma: "fa" }
       - { t: "mögött", g: "behind", lemma: "mögött" }
   - id: s7
     hu: "Lili megáll a piros lámpánál. Balra néz, jobbra néz, és csak akkor megy át, amikor már zöld."
     en: "Lili stops at the red light. She looks left, she looks right, and she crosses only when it is green."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "megáll", g: "stops", lemma: "megáll" }
@@ -160,14 +191,20 @@ sentences:
       - { t: "már", g: "(by then)", lemma: "már" }
       - { t: "zöld", g: "green", lemma: "zöld" }
   - id: s8
-    hu: "– Milyen ügyes! – mondja Emma halkan. – Tőlem tanulta – mondja David, és nekimegy egy biciklinek."
-    en: "\"How clever she is!\" says Emma quietly. \"She learned it from me,\" says David, and walks into a bicycle."
+    hu: "– Milyen ügyes! – mondja Emma halkan."
+    en: "\"How clever she is!\" says Emma quietly."
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "how", lemma: "milyen" }
       - { t: "ügyes", g: "clever", lemma: "ügyes" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Emma", g: "Emma", name: true }
       - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s27
+    hu: "– Tőlem tanulta – mondja David, és nekimegy egy biciklinek."
+    en: "\"She learned it from me,\" says David, and walks into a bicycle."
+    paragraph: true
+    tokens:
       - { t: "Tőlem", g: "from me", lemma: "tőle" }
       - { t: "tanulta", g: "she learned it", lemma: "tanul", parts: ["tanul", "t", "a"] }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -179,6 +216,7 @@ sentences:
   - id: s9
     hu: "A pékség előtt Kati néni áll egy nagy kosárral. – Jaj, Lili, te vagy az? Én csak a piacra megyek."
     en: "Auntie Kati is standing in front of the bakery with a big basket. \"Oh, Lili, is that you? I'm just going to the market.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "pékség", g: "bakery", lemma: "pékség" }
@@ -202,6 +240,7 @@ sentences:
   - id: s10
     hu: "– Kati néni, a piac a másik irányban van! – mondja Lili, és megy tovább."
     en: "\"Auntie Kati, the market is in the other direction!\" says Lili, and walks on."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
@@ -219,6 +258,7 @@ sentences:
   - id: s11
     hu: "A buszmegállóban László egy könyvet olvas. Nagyon komolyan nézi, de a könyv fejjel lefelé van a kezében."
     en: "At the bus stop László is reading a book. He is looking at it very seriously, but the book is upside down in his hands."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "buszmegállóban", g: "at the bus stop", lemma: "buszmegálló", parts: ["buszmegálló", "ban"] }
@@ -256,6 +296,7 @@ sentences:
   - id: s13
     hu: "Lili az iskola kapujában megfordul. – Jó, most már mindenki előjöhet! – kiabálja."
     en: "At the school gate Lili turns round. \"All right, everybody can come out now!\" she shouts."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -271,6 +312,7 @@ sentences:
   - id: s14
     hu: "Egy percig nem történik semmi. Aztán lassan előjön Emma és David, Kati néni, László és Péter is."
     en: "For a minute nothing happens. Then Emma, David, Auntie Kati, László and Péter all slowly come out."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "percig", g: "for (a) minute", lemma: "perc", parts: ["perc", "ig"] }
@@ -290,13 +332,19 @@ sentences:
       - { t: "Péter", g: "Péter", name: true }
       - { t: "is", g: "also", lemma: "is" }
   - id: s15
-    hu: "– Honnan tudtad? – kérdezi David. – Apa, huszonöt fok van, és te télikabátban vagy!"
-    en: "\"How did you know?\" asks David. \"Dad, it's twenty-five degrees, and you're wearing a winter coat!\""
+    hu: "– Honnan tudtad? – kérdezi David."
+    en: "\"How did you know?\" asks David."
+    paragraph: true
     tokens:
       - { t: "Honnan", g: "how (from where)", lemma: "honnan" }
       - { t: "tudtad", g: "you knew it", lemma: "tud", parts: ["tud", "t", "ad"] }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "David", g: "David", name: true }
+  - id: s28
+    hu: "– Apa, huszonöt fok van, és te télikabátban vagy!"
+    en: "\"Dad, it's twenty-five degrees, and you're wearing a winter coat!\""
+    paragraph: true
+    tokens:
       - { t: "Apa", g: "Dad", lemma: "apa" }
       - { t: "huszonöt", g: "twenty-five", lemma: "huszonöt" }
       - { t: "fok", g: "degrees", lemma: "fok" }
@@ -331,13 +379,19 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "ásít", g: "yawns", lemma: "ásít" }
   - id: s17
-    hu: "– Haragszol ránk? – kérdezi Emma. Lili gondolkodik egy kicsit. – Nem. De holnap tényleg egyedül akarok jönni."
-    en: "\"Are you angry with us?\" asks Emma. Lili thinks a little. \"No. But tomorrow I really want to come alone.\""
+    hu: "– Haragszol ránk? – kérdezi Emma."
+    en: "\"Are you angry with us?\" asks Emma."
+    paragraph: true
     tokens:
       - { t: "Haragszol", g: "you are angry", lemma: "haragszik", parts: ["Haragsz", "ol"] }
       - { t: "ránk", g: "we (with us)", lemma: "mi", pos: "pron" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "Emma", g: "Emma", name: true }
+  - id: s29
+    hu: "Lili gondolkodik egy kicsit. – Nem. De holnap tényleg egyedül akarok jönni."
+    en: "Lili thinks a little. \"No. But tomorrow I really want to come alone.\""
+    paragraph: true
+    tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -352,6 +406,7 @@ sentences:
   - id: s18
     hu: "– Megígérjük! – mondja mindenki egyszerre."
     en: "\"We promise!\" everybody says at the same time."
+    paragraph: true
     tokens:
       - { t: "Megígérjük", g: "we promise it", lemma: "megígér", parts: ["Megígér", "jük"] }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -360,6 +415,7 @@ sentences:
   - id: s19
     hu: "– Délután is egyedül jössz haza? – kérdezi David. – Vagy jöjjek érted?"
     en: "\"Are you coming home alone in the afternoon, too?\" asks David. \"Or should I come and get you?\""
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "is", g: "also", lemma: "is" }
@@ -374,6 +430,7 @@ sentences:
   - id: s20
     hu: "Lili a nagy iskolára néz, aztán a hosszú utcára. – Hát... jöhetsz. De csak a fáig!"
     en: "Lili looks at the big school, then at the long street. \"Well... you can come. But only as far as the tree!\""
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -393,6 +450,7 @@ sentences:
   - id: s21
     hu: "Délután négykor öten állnak a fa mögött. Paprika is ott van, és most ő is elbújik."
     en: "At four in the afternoon five people are standing behind the tree. Paprika is there as well, and this time he is hiding, too."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "négykor", g: "at four", lemma: "négy", parts: ["négy", "kor"] }

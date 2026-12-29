@@ -1,0 +1,58 @@
+# Post for r/hungarian
+
+**Draft only. Nothing has been posted.** Use it after release 6.
+
+## Rules that matter
+
+From https://www.reddit.com/r/hungarian/about/rules/, read on 2026-12-29:
+
+> Ads are permitted only once a week (free or paid). Paid products/services must be clearly stated. Posts are limited to a maximum of 7 links, and include a brief description for each.
+
+> Note: It is perfectly fine to be a Redditor with a website or product, but it's not okay to be a website or product with a Reddit account.
+
+> All posts must be related to the Hungarian *language*
+
+No rule there about AI-written text on that date. Posts on the front page show some members want nothing to do with AI, so expect that and answer it plainly. Rewriting this in your own words would be better. Post it from an account that does more than advertise, at most once a week, and check the rules again on the day.
+
+## Title
+
+Free Hungarian course, A1 to B2. It was drafted with AI and needs Hungarians to check it
+
+## Post
+
+[Jaypaul: one sentence on why you built this]
+
+It's a website: https://magyarul.nyolc.cc. It is free and has no adverts.
+
+What's in it:
+
+- 58 lessons from A1 to B2
+- 212 graded stories and everyday dialogues with audio in two voices. Tap a word to see what it means
+- A dictionary with tables of word forms, short drills and a grammar guide
+- Mock papers for the cultural knowledge exam and in the ECL format. They are my own papers, not official ones
+
+Before you use it: the course was drafted with AI and checked by machine (word forms against a dictionary, and a second model reading it over). The pages are labelled "AI-drafted, provisional", and no Hungarian speaker has checked any of it yet. The voices are synthetic. So there will be mistakes, and I want to hear about them.
+
+Lessons, stories and the dictionary work without an account. A few parts need a free one, including the AI conversation and writing feedback, which send what you write to an AI company (speaking recordings go to a speech service).
+
+If you speak Hungarian and have ten minutes to check some sentences, say so in a comment or send me a message.
+
+## Claims and sources
+
+All dated 2026-12-29.
+
+- Rules quoted above: https://www.reddit.com/r/hungarian/about/rules/.
+- Some members avoid AI: a post on https://www.reddit.com/r/hungarian/ asking people not to recommend "anything AI".
+- Free, no adverts: https://magyarul.nyolc.cc/about.
+- Lessons: `select count(*) from lessons where status='reviewed'` = 58, the same number as lesson links on live `/learn`.
+- Stories and dialogues: `select count(*) from stories where status='reviewed' and retired_at is null` = 212, of which 30 with `series='real-life'`; the same number of story links on live `/read`.
+- Two voices, synthetic: https://magyarul.nyolc.cc/about, "The voices".
+- Tap a word: changelog release 2; `app/src/routes/help/+page.svelte`, "Reading a story".
+- Dictionary with form tables, drills, grammar guide: live `/dictionary`, `/practice`, `/grammar`.
+- Mock papers, our own: `select count(*) from exams where status='reviewed' and (id like 'cultural-mock-%' or id like 'ecl-%')` = 14 (5 cultural knowledge, 9 ECL format; the two how-it-works samples are not counted), as on live `/exams`; `docs/exams/claims.md`.
+- AI-drafted, second model, label: https://magyarul.nyolc.cc/about, "How the lessons were made".
+- Dictionary-form check: `docs/content-authoring.md`, "Content checks".
+- No native review: `grep -rl 'status: native_verified\|status: community_verified' app/content` finds no file, and the project owner's status of 2026-12-29 says no Hungarian speaker has reviewed anything. The live coverage page `/admin/reviews` needs an admin sign-in and was not opened.
+- What needs an account, what is sent where: https://magyarul.nyolc.cc/about; sign-in redirects in `app/src/routes/`.
+- Checking sentences takes an account that the owner switches to reviewer: `app/src/routes/admin/reviewers/+page.server.ts`.
+- capacity: to add from the load test report when issue 182 closes.

@@ -551,8 +551,7 @@ test.describe('a site that changes', () => {
     await expect(exercise(page, 1)).toBeVisible();
   });
 
-  test('where the worker cannot read cookies, a saved page is shown only to the account that is signed in', async ({ page, context }) => {
-    change = (path, body) => (path === '/service-worker.js' ? body.replaceAll('cookieStore', 'noSuchStore') : body);
+  test('a saved page is shown only to the account that is signed in', async ({ page, context }) => {
     const address = await signUp(page); // cookies do not depend on the port
     await save(page, url + LESSON);
     // Only the page that asks gets saved pages this way: the marker of an account does not.

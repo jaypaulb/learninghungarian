@@ -4,7 +4,7 @@ titleEn: "Your mother's name?"
 level: B1
 series: budapest
 position: 47
-version: 2
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["bank", "ablak", "születik", "ügyfél", "aláír"]
@@ -66,6 +66,7 @@ sentences:
   - id: s4
     hu: "– Ma semmi baj nem lehet! – mondta reggel Emmának, és egyedül jött."
     en: "\"Nothing can go wrong today!\" he told Emma in the morning, and he came alone."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "semmi", g: "no (nothing)", lemma: "semmi", pos: "pron" }
@@ -81,6 +82,7 @@ sentences:
   - id: s5
     hu: "– Százhuszonhét! – David az ablakhoz megy. Egy komoly nő ül ott, nagy szemüvegben."
     en: "\"A hundred and twenty-seven!\" David goes to the counter. A serious woman is sitting there, in big glasses."
+    paragraph: true
     tokens:
       - { t: "Százhuszonhét", g: "one hundred and twenty-seven", lemma: "százhuszonhét" }
       - { t: "David", g: "David", name: true }
@@ -95,31 +97,49 @@ sentences:
       - { t: "nagy", g: "big", lemma: "nagy" }
       - { t: "szemüvegben", g: "in glasses", lemma: "szemüveg", parts: ["szemüveg", "ben"] }
   - id: s6
-    hu: "– Jó napot! Miben segíthetek? – Jó napot! Új kártyát szeretnék."
-    en: "\"Hello! How can I help you?\" \"Hello! I'd like a new card.\""
+    hu: "– Jó napot! Miben segíthetek?"
+    en: "\"Hello! How can I help you?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
       - { t: "Miben", g: "in what", lemma: "mi", parts: ["Mi", "ben"] }
       - { t: "segíthetek", g: "I can help", lemma: "segíthet" }
+  - id: s29
+    hu: "– Jó napot! Új kártyát szeretnék."
+    en: "\"Hello! I'd like a new card.\""
+    paragraph: true
+    tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
       - { t: "Új", g: "new", lemma: "új" }
       - { t: "kártyát", g: "card (object)", lemma: "kártya", parts: ["kártyá", "t"] }
       - { t: "szeretnék", g: "I would like", lemma: "szeret", parts: ["szeret", "né", "k"] }
   - id: s7
-    hu: "– Rendben. Neve? – David Miller. – Mikor született?"
-    en: "\"All right. Your name?\" \"David Miller.\" \"When were you born?\""
+    hu: "– Rendben. Neve?"
+    en: "\"All right. Your name?\""
+    paragraph: true
     tokens:
       - { t: "Rendben", g: "all right", lemma: "rend", parts: ["Rend", "ben"] }
       - { t: "Neve", g: "your name (polite)", lemma: "név" }
+  - id: s30
+    hu: "– David Miller."
+    en: "\"David Miller.\""
+    paragraph: true
+    tokens:
       - { t: "David", g: "David", name: true }
       - { t: "Miller", g: "Miller", name: true }
+  - id: s31
+    hu: "– Mikor született?"
+    en: "\"When were you born?\""
+    paragraph: true
+    tokens:
       - { t: "Mikor", g: "when", lemma: "mikor" }
       - { t: "született", g: "you were born (polite)", lemma: "születik", parts: ["szület", "ett"] }
   - id: s8
     hu: "David mindent tud, és nagyon büszke. Aztán a nő azt kérdezi: – Anyja neve?"
     en: "David knows everything, and he is very proud. Then the woman asks, \"Mother's name?\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
@@ -137,6 +157,7 @@ sentences:
   - id: s9
     hu: "– Tessék? – kérdezi David."
     en: "\"Pardon?\" asks David."
+    paragraph: true
     tokens:
       - { t: "Tessék", g: "pardon", lemma: "tessék" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
@@ -144,6 +165,7 @@ sentences:
   - id: s10
     hu: "– Az anyja neve – mondja a nő lassan."
     en: "\"Your mother's name,\" says the woman slowly."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "anyja", g: "your mother (polite)", lemma: "anya" }
@@ -155,6 +177,7 @@ sentences:
   - id: s11
     hu: "David nem érti. Miért érdekli ez a bankot? Talán ismerik az anyját?"
     en: "David does not understand. Why does this interest the bank? Do they know his mother, perhaps?"
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -171,6 +194,7 @@ sentences:
   - id: s12
     hu: "– Jól van, köszönöm – mondja végül udvariasan. – Sokat kertészkedik."
     en: "\"She's fine, thank you,\" he says politely in the end. \"She does a lot of gardening.\""
+    paragraph: true
     tokens:
       - { t: "Jól", g: "well", lemma: "jól" }
       - { t: "van", g: "is", lemma: "van" }
@@ -183,6 +207,7 @@ sentences:
   - id: s13
     hu: "– Örülök neki – mondja a nő. – De hogy hívják?"
     en: "\"I'm glad to hear it,\" says the woman. \"But what is she called?\""
+    paragraph: true
     tokens:
       - { t: "Örülök", g: "I'm glad", lemma: "örül", parts: ["Örül", "ök"] }
       - { t: "neki", g: "about it", lemma: "ő" }
@@ -195,6 +220,7 @@ sentences:
   - id: s14
     hu: "– Telefonon – válaszolja David. – Minden vasárnap."
     en: "\"By phone,\" answers David. \"Every Sunday.\""
+    paragraph: true
     tokens:
       - { t: "Telefonon", g: "by phone", lemma: "telefon", parts: ["Telefon", "on"] }
       - { t: "válaszolja", g: "answers", lemma: "válaszol" }
@@ -204,6 +230,7 @@ sentences:
   - id: s15
     hu: "A nő leveszi a szemüvegét. David mögött egy másik ügyfél nevet."
     en: "The woman takes off her glasses. Behind David another customer laughs."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nő", g: "woman", lemma: "nő" }
@@ -219,6 +246,7 @@ sentences:
   - id: s16
     hu: "– Nem telefonálunk – mondja a nő. – Csak egy nevet kérek. Az anyja nevét!"
     en: "\"We're not phoning anybody,\" says the woman. \"I'm only asking for a name. Your mother's name!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "telefonálunk", g: "we phone", lemma: "telefonál", parts: ["telefonál", "unk"] }
@@ -235,6 +263,7 @@ sentences:
   - id: s17
     hu: "David már nagyon ideges. Kiveszi a zsebéből a telefonját, és felhívja az anyját."
     en: "David is very nervous by now. He takes his phone out of his pocket and calls his mother."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "már", g: "already", lemma: "már" }
@@ -252,6 +281,7 @@ sentences:
   - id: s18
     hu: "– Szia, anya! A bankban vagyok. Téged keresnek!"
     en: "\"Hi, Mum! I'm at the bank. They're looking for you!\""
+    paragraph: true
     tokens:
       - { t: "Szia", g: "hi", lemma: "szia" }
       - { t: "anya", g: "Mum", lemma: "anya" }
@@ -263,6 +293,7 @@ sentences:
   - id: s19
     hu: "– Engem? – kérdezi az anyja. – Minden rendben van? Ettél ma már?"
     en: "\"For me?\" asks his mother. \"Is everything all right? Have you eaten today?\""
+    paragraph: true
     tokens:
       - { t: "Engem", g: "me (object)", lemma: "én" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
@@ -277,6 +308,7 @@ sentences:
   - id: s20
     hu: "A nő elveszi a telefont. – Jó napot, asszonyom! Csak a nevét szeretném tudni."
     en: "The woman takes the phone. \"Hello, madam! I would only like to know your name.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nő", g: "woman", lemma: "nő" }
@@ -294,6 +326,7 @@ sentences:
   - id: s21
     hu: "David anyja nem beszél magyarul, a nő pedig csak egy kicsit beszél angolul. Mégis tíz percig beszélgetnek."
     en: "David's mother does not speak Hungarian, and the woman speaks only a little English. Still, they talk for ten minutes."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "anyja", g: "his mother", lemma: "anya" }
@@ -315,6 +348,7 @@ sentences:
   - id: s22
     hu: "A nő végül leírja a nevet: Margaret Brown. – Azt kérdezi, miért nincs magán sapka."
     en: "At last the woman writes down the name: Margaret Brown. \"She asks why you aren't wearing a hat.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nő", g: "woman", lemma: "nő" }
@@ -333,6 +367,7 @@ sentences:
   - id: s23
     hu: "– De miért kell a neve? – kérdezi David halkan."
     en: "\"But why do you need her name?\" asks David quietly."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "miért", g: "why", lemma: "miért" }
@@ -345,6 +380,7 @@ sentences:
   - id: s24
     hu: "– Mert Magyarországon sok Kovács János van. De az anyjukat nem ugyanúgy hívják!"
     en: "\"Because there are a lot of people called János Kovács in Hungary. But their mothers don't all have the same name!\""
+    paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "Magyarországon", g: "in Hungary", name: true }
@@ -361,6 +397,7 @@ sentences:
   - id: s25
     hu: "David aláírja a papírt. Az ablaknál most mindenki mosolyog. Már minden ügyfél ismeri David anyját."
     en: "David signs the paper. At the counter everybody is smiling now. By now every customer knows David's mother."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "aláírja", g: "signs", lemma: "aláír" }
@@ -380,6 +417,7 @@ sentences:
   - id: s26
     hu: "Másnap David megint a bankban van, sapkában. Süteményt hoz a nőnek, mert az anyja azt mondta."
     en: "The next day David is in the bank again, with a hat on. He is bringing the woman some cake, because his mother told him to."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "David", g: "David", name: true }
@@ -400,6 +438,7 @@ sentences:
   - id: s27
     hu: "Otthon a lépcsőn Kati nénivel találkozik. David nagyon komolyan néz rá. – Kati néni! Anyja neve?"
     en: "At home he meets Auntie Kati on the stairs. David looks at her very seriously. \"Auntie Kati! Mother's name?\""
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "a", g: "the", lemma: "a" }
@@ -419,6 +458,7 @@ sentences:
   - id: s28
     hu: "Kati néni megijed. – Miért? Mit csináltam?"
     en: "Auntie Kati gets a fright. \"Why? What have I done?\""
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }

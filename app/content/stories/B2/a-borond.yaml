@@ -4,7 +4,7 @@ titleEn: "The suitcase"
 level: B2
 series: budapest
 position: 68
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -31,6 +31,7 @@ sentences:
   - id: s2
     hu: "– Egy erős emberre van szükségem – mondta, és egyenesen Emmára nézett."
     en: "\"I need a strong person,\" she said, and she looked straight at Emma."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "erős", g: "strong", lemma: "erős" }
@@ -45,6 +46,7 @@ sentences:
   - id: s3
     hu: "– Én is itt vagyok – jegyezte meg David."
     en: "\"I'm here, too,\" remarked David."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "is", g: "also", lemma: "is" }
@@ -56,6 +58,7 @@ sentences:
   - id: s4
     hu: "– Te majd fogod a létrát, fiam."
     en: "\"You'll hold the ladder, my boy.\""
+    paragraph: true
     tokens:
       - { t: "Te", g: "you (one person)", lemma: "te" }
       - { t: "majd", g: "(shows the future)", lemma: "majd" }
@@ -66,6 +69,7 @@ sentences:
   - id: s5
     hu: "A ház padlásán már évek óta senki sem járt."
     en: "Nobody had been in the attic of the house for years."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "ház", g: "house", lemma: "ház" }
@@ -93,6 +97,7 @@ sentences:
   - id: s7
     hu: "Kati néni egy régi lámpát keresett, de a lámpa előtt egy barna bőrönd állt."
     en: "Auntie Kati was looking for an old lamp, but in front of the lamp stood a brown suitcase."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -121,6 +126,7 @@ sentences:
   - id: s9
     hu: "– Mi van ebben? Kövek?"
     en: "\"What's in this? Stones?\""
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "van", g: "there is", lemma: "van" }
@@ -129,6 +135,7 @@ sentences:
   - id: s10
     hu: "– Azt hagyd csak ott! – mondta Kati néni túl gyorsan."
     en: "\"Just leave that there!\" said Auntie Kati, too quickly."
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hagyd", g: "leave", lemma: "hagy", parts: ["hagy", "d"] }
@@ -142,6 +149,7 @@ sentences:
   - id: s11
     hu: "Lili azonban már a bőrönd mellett ült, és azt a kis papírt olvasta, amely rajta lógott."
     en: "But Lili was already sitting beside the suitcase, reading the little piece of paper that hung on it."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -162,6 +170,7 @@ sentences:
   - id: s12
     hu: "– Ez a te neved, Kati néni. És egy olyan város, ahol sohasem jártál."
     en: "\"This is your name, Auntie Kati. And a city where you've never been.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -179,6 +188,7 @@ sentences:
   - id: s13
     hu: "Kati néni sokáig hallgatott, aztán leült egy dobozra."
     en: "Auntie Kati was silent for a long time, then she sat down on a box."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -191,6 +201,7 @@ sentences:
   - id: s14
     hu: "– Nyissátok ki – mondta végül. – Negyven éve nem láttam, mi van benne."
     en: "\"Open it,\" she said at last. \"I haven't seen what's in it for forty years.\""
+    paragraph: true
     tokens:
       - { t: "Nyissátok", g: "open (you all)", lemma: "nyit" }
       - { t: "ki", g: "(completes the verb)", lemma: "ki" }
@@ -206,6 +217,7 @@ sentences:
   - id: s15
     hu: "A bőröndben minden szép rendben volt: egy télikabát, két ruha, egy pár cipő és egy szótár."
     en: "Everything was in good order in the suitcase: a winter coat, two dresses, a pair of shoes and a dictionary."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "bőröndben", g: "in the suitcase", lemma: "bőrönd", parts: ["bőrönd", "ben"] }
@@ -250,6 +262,7 @@ sentences:
   - id: s18
     hu: "– Ezt senki sem használta – csodálkozott David."
     en: "\"Nobody used this,\" said David in surprise."
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "senki", g: "nobody", lemma: "senki" }
@@ -260,6 +273,7 @@ sentences:
   - id: s19
     hu: "– A nővérem ment el először – kezdte Kati néni. – Talált munkát, talált lakást, és azt írta, hogy menjek utána."
     en: "\"My older sister left first,\" began Auntie Kati. \"She found work, she found a flat, and she wrote that I should follow her.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nővérem", g: "my older sister", lemma: "nővér", parts: ["nővér", "em"] }
@@ -331,6 +345,7 @@ sentences:
   - id: s24
     hu: "– És mi történt? – kérdezte Lili. – Elkéstél?"
     en: "\"And what happened?\" asked Lili. \"Were you late?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -341,6 +356,7 @@ sentences:
   - id: s25
     hu: "– Dehogy! A macskámnak éppen aznap reggel születtek kicsinyei."
     en: "\"Not at all! My cat had her little ones that very morning.\""
+    paragraph: true
     tokens:
       - { t: "Dehogy", g: "of course not", lemma: "dehogy" }
       - { t: "A", g: "the", lemma: "a" }
@@ -415,6 +431,7 @@ sentences:
   - id: s31
     hu: "Emma a kabátot nézte, amelyen még rajta volt az ára."
     en: "Emma was looking at the coat, which still had its price on it."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -442,6 +459,7 @@ sentences:
   - id: s33
     hu: "– És sohasem bántad meg? – kérdezte halkan."
     en: "\"And you never regretted it?\" she asked quietly."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "sohasem", g: "never", lemma: "sohasem" }
@@ -452,6 +470,7 @@ sentences:
   - id: s34
     hu: "– Dehogynem! Minden karácsonykor – felelte Kati néni. – A nővérem pedig minden nyáron megbánta, hogy elment."
     en: "\"Of course I did! Every Christmas,\" answered Auntie Kati. \"And my sister regretted every summer that she had gone.\""
+    paragraph: true
     tokens:
       - { t: "Dehogynem", g: "of course I did", lemma: "dehogynem", checked: "dehogy (not at all) and nem (no), one word: contradicts a negative question" }
       - { t: "Minden", g: "every", lemma: "minden" }
@@ -486,6 +505,7 @@ sentences:
   - id: s36
     hu: "– Akkor honnan lehet tudni, hogy melyik a jó döntés? – kérdezte Emma."
     en: "\"Then how can you know which is the right decision?\" asked Emma."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "honnan", g: "how", lemma: "honnan" }
@@ -501,6 +521,7 @@ sentences:
   - id: s37
     hu: "– Mindkét élet jó lett volna, drágám. Csak egyszerre nem lehet kettőt élni."
     en: "\"Both lives would have been good, my dear. It's just that you can't live two at once.\""
+    paragraph: true
     tokens:
       - { t: "Mindkét", g: "both", lemma: "mindkét" }
       - { t: "élet", g: "life", lemma: "élet" }
@@ -565,6 +586,7 @@ sentences:
   - id: s41
     hu: "Lili erre megkérdezte, mi lett a négy kismacskával."
     en: "At this Lili asked what had become of the four kittens."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "erre", g: "at this", lemma: "ez" }
@@ -577,6 +599,7 @@ sentences:
   - id: s42
     hu: "– Az egyiküknek a lánya, aztán az unokája, sőt annak az unokája is nálam született – felelte Kati néni. – Így jutottunk el Paprikáig."
     en: "\"The daughter of one of them, then her grandchild, and even that one's grandchild were born at my place, too,\" answered Auntie Kati. \"That's how we got to Paprika.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "egyiküknek", g: "of one of them", lemma: "egyik", parts: ["egyik", "ük", "nek"] }
@@ -602,6 +625,7 @@ sentences:
   - id: s43
     hu: "– Vagyis ha felszálltál volna arra a vonatra, most nem lenne Paprika! – kiáltotta Lili."
     en: "\"So if you had got on that train, there would be no Paprika now!\" cried Lili."
+    paragraph: true
     tokens:
       - { t: "Vagyis", g: "that is", lemma: "vagyis" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -619,6 +643,7 @@ sentences:
   - id: s44
     hu: "Ezen mindenki elgondolkodott."
     en: "This made everybody think."
+    paragraph: true
     tokens:
       - { t: "Ezen", g: "about this", lemma: "ez", parts: ["Ez", "en"] }
       - { t: "mindenki", g: "everybody", lemma: "mindenki" }
@@ -626,6 +651,7 @@ sentences:
   - id: s45
     hu: "A lámpát végül megtalálták, de már senkit sem érdekelt."
     en: "They found the lamp in the end, but nobody was interested in it any more."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lámpát", g: "lamp (object)", lemma: "lámpa", parts: ["lámpá", "t"] }
@@ -656,6 +682,7 @@ sentences:
   - id: s47
     hu: "– Vidd el! Ha elmentek, szükségetek lesz rá."
     en: "\"Take it! If you leave, you'll need it.\""
+    paragraph: true
     tokens:
       - { t: "Vidd", g: "take", lemma: "visz" }
       - { t: "el", g: "(completes the verb)", lemma: "el" }
@@ -667,6 +694,7 @@ sentences:
   - id: s48
     hu: "– És ha maradunk?"
     en: "\"And if we stay?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -674,6 +702,7 @@ sentences:
   - id: s49
     hu: "– Akkor is jó lesz valamire."
     en: "\"Then it'll be good for something, too.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "is", g: "also", lemma: "is" }
@@ -683,6 +712,7 @@ sentences:
   - id: s50
     hu: "Emma az ágya mellé tette, és egész este nem tudott másra figyelni."
     en: "Emma put it beside her bed, and all evening she could not pay attention to anything else."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -699,6 +729,7 @@ sentences:
   - id: s51
     hu: "Kilenckor David benézett a hálószobába, aztán csendben intett Emmának, aki a konyhában ült."
     en: "At nine David looked into the bedroom, and then he silently waved to Emma, who was sitting in the kitchen."
+    paragraph: true
     tokens:
       - { t: "Kilenckor", g: "at nine", lemma: "kilenc", parts: ["Kilenc", "kor"] }
       - { t: "David", g: "David", name: true }

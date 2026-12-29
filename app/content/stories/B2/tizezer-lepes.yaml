@@ -4,7 +4,7 @@ titleEn: "Ten thousand steps"
 level: B2
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -77,6 +77,7 @@ sentences:
   - id: s4
     hu: "Rita negyvenöt éves, és napi nyolc órát ül egy számítógép előtt."
     en: "Rita is forty-five, and she sits in front of a computer for eight hours a day."
+    paragraph: true
     tokens:
       - { t: "Rita", g: "Rita", name: true }
       - { t: "negyvenöt", g: "forty-five", lemma: "negyvenöt" }
@@ -108,6 +109,7 @@ sentences:
   - id: s6
     hu: "Az orvosa nem gyógyszert adott neki, hanem azt kérdezte, mennyit mozog."
     en: "Her doctor did not give her medicine, but asked how much exercise she got."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "orvosa", g: "her doctor", lemma: "orvos", parts: ["orvos", "a"] }
@@ -160,6 +162,7 @@ sentences:
   - id: s9
     hu: "Rita akkor elhatározta, hogy minden héten egy kicsivel többet sétál, mint az előzőn."
     en: "Rita then decided to walk a little more every week than the week before."
+    paragraph: true
     tokens:
       - { t: "Rita", g: "Rita", name: true }
       - { t: "akkor", g: "then", lemma: "akkor" }
@@ -210,6 +213,7 @@ sentences:
   - id: s12
     hu: "Szerinte a szám nem parancs, hanem segítség."
     en: "In her view the number is not an order but a help."
+    paragraph: true
     tokens:
       - { t: "Szerinte", g: "in her opinion", lemma: "szerinte" }
       - { t: "a", g: "the", lemma: "a" }
@@ -250,6 +254,7 @@ sentences:
   - id: s15
     hu: "A munkatársai is követték a példáját, és ebéd után már hatan sétálnak együtt."
     en: "Her colleagues have followed her example, too, and now they walk together in a group of six after lunch."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "munkatársai", g: "her colleagues", lemma: "munkatárs", parts: ["munkatárs", "ai"] }
@@ -281,6 +286,7 @@ sentences:
   - id: s17
     hu: "Egészen másképp gondolkodik Varga Ernő, aki két utcával arrébb lakik."
     en: "Ernő Varga, who lives two streets away, thinks quite differently."
+    paragraph: true
     tokens:
       - { t: "Egészen", g: "quite", lemma: "egészen" }
       - { t: "másképp", g: "differently", lemma: "másképp" }
@@ -325,6 +331,7 @@ sentences:
   - id: s20
     hu: "Egyszer ő is kapott egy ilyen órát a fiától, de két hét után visszaadta."
     en: "He once got a watch like this from his son, too, but he gave it back after two weeks."
+    paragraph: true
     tokens:
       - { t: "Egyszer", g: "once", lemma: "egyszer" }
       - { t: "ő", g: "he", lemma: "ő" }
@@ -400,6 +407,7 @@ sentences:
   - id: s25
     hu: "Ernő úgy látja, hogy a mérés elveszi az örömöt, és munkát csinál abból, ami pihenés lehetne."
     en: "The way Ernő sees it, measuring takes away the joy, and makes work out of something that could be a rest."
+    paragraph: true
     tokens:
       - { t: "Ernő", g: "Ernő", name: true }
       - { t: "úgy", g: "so", lemma: "úgy" }
@@ -474,6 +482,7 @@ sentences:
   - id: s29
     hu: "Rita elismeri, hogy ebben van némi igazság."
     en: "Rita admits that there is some truth in this."
+    paragraph: true
     tokens:
       - { t: "Rita", g: "Rita", name: true }
       - { t: "elismeri", g: "admits", lemma: "elismer", parts: ["elismer", "i"] }
@@ -520,6 +529,7 @@ sentences:
   - id: s32
     hu: "Ernő viszont azt ismeri be, hogy neki könnyű: van kutyája, van ideje, és a folyó mellett lakik."
     en: "Ernő, for his part, confesses that it is easy for him: he has a dog, he has time, and he lives beside the river."
+    paragraph: true
     tokens:
       - { t: "Ernő", g: "Ernő", name: true }
       - { t: "viszont", g: "however", lemma: "viszont" }
@@ -574,6 +584,7 @@ sentences:
   - id: s35
     hu: "Egy orvos, akit megkérdeztünk, egyiküknek sem adott teljesen igazat."
     en: "A doctor we asked did not fully agree with either of them."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "orvos", g: "doctor", lemma: "orvos" }
@@ -622,6 +633,7 @@ sentences:
   - id: s38
     hu: "Végül meghívtuk Ritát és Ernőt egy közös sétára."
     en: "In the end we invited Rita and Ernő for a walk together."
+    paragraph: true
     tokens:
       - { t: "Végül", g: "finally", lemma: "végül" }
       - { t: "meghívtuk", g: "we invited", lemma: "meghív", parts: ["meghív", "t", "uk"] }
@@ -668,6 +680,7 @@ sentences:
   - id: s41
     hu: "„Most honnan tudjam, mennyit mentem?” – kérdezte."
     en: "\"Now how am I supposed to know how far I've walked?\" she asked."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "honnan", g: "from where", lemma: "honnan" }
@@ -678,6 +691,7 @@ sentences:
   - id: s42
     hu: "„Onnan, hogy megéhezett” – felelte Ernő, és bementek a legközelebbi cukrászdába."
     en: "\"By the fact that you've got hungry,\" answered Ernő, and they went into the nearest cake shop."
+    paragraph: true
     tokens:
       - { t: "Onnan", g: "from that", lemma: "onnan" }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }

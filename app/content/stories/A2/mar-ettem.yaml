@@ -4,7 +4,7 @@ titleEn: "I have already eaten"
 level: A2
 series: budapest
 position: 39
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "kövér", "kiló" ]
@@ -29,6 +29,7 @@ sentences:
   - id: s2
     hu: "Hétfőn David és Paprika az állatorvosnál ült."
     en: "On Monday David and Paprika were sitting at the vet's."
+    paragraph: true
     tokens:
       - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
       - { t: "David", g: "David", name: true }
@@ -40,6 +41,7 @@ sentences:
   - id: s3
     hu: "– Hét kiló! – mondta az orvos. – Ez egy macska vagy két macska?"
     en: "\"Seven kilos!\" said the vet. \"Is this one cat or two cats?\""
+    paragraph: true
     tokens:
       - { t: "Hét", g: "seven", lemma: "hét" }
       - { t: "kiló", g: "kilo", lemma: "kiló" }
@@ -55,6 +57,7 @@ sentences:
   - id: s4
     hu: "– De nem eszik sokat – mondta David. – Csak reggel és este egy kicsit."
     en: "\"But he doesn't eat much,\" said David. \"Only a little in the morning and in the evening.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -71,6 +74,7 @@ sentences:
   - id: s5
     hu: "– Akkor most csak reggel kap enni – mondta az orvos."
     en: "\"Then from now on he only gets food in the morning,\" said the vet."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "most", g: "now", lemma: "most" }
@@ -84,6 +88,7 @@ sentences:
   - id: s6
     hu: "Egy hét múlva Paprika még mindig kövér volt. Nyolc kiló!"
     en: "A week later Paprika was still fat. Eight kilos!"
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "hét", g: "week", lemma: "hét" }
@@ -98,6 +103,7 @@ sentences:
   - id: s7
     hu: "– Ez nem lehet! – mondta David. – Mit csinál ez a macska egész nap?"
     en: "\"That can't be!\" said David. \"What does this cat do all day?\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -114,6 +120,7 @@ sentences:
   - id: s8
     hu: "Másnap Lili a macska után ment."
     en: "The next day Lili followed the cat."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "Lili", g: "Lili", name: true }
@@ -124,6 +131,7 @@ sentences:
   - id: s9
     hu: "Az első emeleten Ádám kinyitotta az ajtót. – Szia, Paprika! Itt a sajt!"
     en: "On the first floor Ádám opened the door. \"Hi, Paprika! Here's the cheese!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -140,6 +148,7 @@ sentences:
   - id: s10
     hu: "A negyedik emeleten Zsófi várt. – Szia, Paprika! Itt a hal!"
     en: "On the fourth floor Zsófi was waiting. \"Hi, Paprika! Here's the fish!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "negyedik", g: "fourth", lemma: "negyedik" }
@@ -154,6 +163,7 @@ sentences:
   - id: s11
     hu: "Az udvaron Kati néni ült. – Szegény Paprika! Nagyon éhes vagy?"
     en: "Auntie Kati was sitting in the courtyard. \"Poor Paprika! Are you very hungry?\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "udvaron", g: "courtyard + in", lemma: "udvar", parts: ["udvar", "on"] }
@@ -168,6 +178,7 @@ sentences:
   - id: s12
     hu: "Paprika mindenhol szomorú volt, és mindent megevett."
     en: "Paprika was sad everywhere, and he ate everything."
+    paragraph: true
     tokens:
       - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
       - { t: "mindenhol", g: "everywhere", lemma: "mindenhol" }
@@ -179,6 +190,7 @@ sentences:
   - id: s13
     hu: "Este Lili egy kis kártyára írt valamit, és a kártyát a nyakörvre tette."
     en: "In the evening Lili wrote something on a little card and put the card on his collar."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "Lili", g: "Lili", name: true }
@@ -208,6 +220,7 @@ sentences:
   - id: s15
     hu: "Másnap Paprika nem kapott sajtot, és halat sem kapott."
     en: "The next day Paprika got no cheese, and he got no fish either."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
@@ -234,6 +247,7 @@ sentences:
   - id: s17
     hu: "Egy hónap múlva Paprika öt kiló volt. Már nem volt kövér."
     en: "A month later Paprika was five kilos. He wasn't fat any more."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "hónap", g: "month", lemma: "hónap" }
@@ -249,6 +263,7 @@ sentences:
   - id: s18
     hu: "Vasárnap a család Kati néninél ebédelt."
     en: "On Sunday the family had lunch at Auntie Kati's."
+    paragraph: true
     tokens:
       - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
       - { t: "a", g: "the", lemma: "a" }
@@ -270,6 +285,7 @@ sentences:
   - id: s20
     hu: "– David, még egy kis tortát? – kérdezte Kati néni."
     en: "\"David, a little more cake?\" asked Auntie Kati."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "még", g: "more", lemma: "még" }
@@ -282,6 +298,7 @@ sentences:
   - id: s21
     hu: "David már nem tudott enni. Elővett egy kis kártyát, és az asztalra tette."
     en: "David couldn't eat any more. He took out a little card and put it on the table."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "már", g: "any more (with not)", lemma: "már" }
@@ -312,6 +329,7 @@ sentences:
   - id: s23
     hu: "– Jó – mondta. – Akkor csak egy kicsit!"
     en: "\"All right,\" she said. \"Then just a little!\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "all right", lemma: "jó" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }

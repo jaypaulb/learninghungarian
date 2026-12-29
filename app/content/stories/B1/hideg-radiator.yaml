@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: formal
 position: 4
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "fűtés", "radiátor", "kellemetlen", "elektromos", "fűtőtest", "megkínál", "melegít", "szerelő" ]
@@ -35,6 +35,7 @@ sentences:
     hu: "Jó estét! Miben segíthetek?"
     en: "Good evening! How can I help you?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -44,6 +45,7 @@ sentences:
     hu: "Tegnap óta nem működik a fűtés a lakásban."
     en: "The heating in the flat hasn't been working since yesterday."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
       - { t: "óta", g: "since", lemma: "óta" }
@@ -57,6 +59,7 @@ sentences:
     hu: "Minden radiátor hideg, vagy csak az egyik?"
     en: "Are all the radiators cold, or just one of them?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Minden", g: "every", lemma: "minden" }
       - { t: "radiátor", g: "radiator", lemma: "radiátor" }
@@ -69,6 +72,7 @@ sentences:
     hu: "Mindegyik. Tizenöt fok van a nappaliban."
     en: "All of them. It's fifteen degrees in the living room."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Mindegyik", g: "all of them", lemma: "mindegyik" }
       - { t: "Tizenöt", g: "fifteen", lemma: "tizenöt" }
@@ -80,6 +84,7 @@ sentences:
     hu: "Ez tényleg kellemetlen. Meleg víz van?"
     en: "That really is unpleasant. Is there hot water?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "tényleg", g: "really", lemma: "tényleg" }
@@ -91,6 +96,7 @@ sentences:
     hu: "Az szerencsére van. De a gyerekek kabátban vacsoráztak."
     en: "Luckily, there is. But the children had dinner in their coats."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "szerencsére", g: "luckily", lemma: "szerencsére" }
@@ -104,6 +110,7 @@ sentences:
     hu: "Azonnal felhívom a szerelőt. Holnap reggel nyolckor otthon lesz valaki?"
     en: "I'll call the repairman right away. Will anybody be at home at eight tomorrow morning?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Azonnal", g: "immediately", lemma: "azonnal" }
       - { t: "felhívom", g: "I'll call", lemma: "felhív", parts: ["felhív", "om"] }
@@ -119,6 +126,7 @@ sentences:
     hu: "Igen, én itthon leszek. Addig mit tegyünk?"
     en: "Yes, I'll be at home. What should we do until then?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "én", g: "I", lemma: "én" }
@@ -131,6 +139,7 @@ sentences:
     hu: "Felviszek önöknek két elektromos fűtőtestet. Tíz perc, és ott vagyok."
     en: "I'll bring two electric heaters up to you. I'll be there in ten minutes."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Felviszek", g: "I'll take up", lemma: "felvisz", parts: ["Felvisz", "ek"] }
       - { t: "önöknek", g: "you + to (polite, plural)", lemma: "ön", parts: ["ön", "ök", "nek"] }
@@ -146,6 +155,7 @@ sentences:
     hu: "Nagyon kedves öntől! Megkínálhatom egy teával?"
     en: "That's very kind of you! Can I offer you a cup of tea?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "kedves", g: "kind", lemma: "kedves" }
@@ -157,6 +167,7 @@ sentences:
     hu: "Köszönöm, elfogadom. Az igazság az, hogy nálam is hideg van."
     en: "Yes, please. The truth is, it's cold at my place too."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "elfogadom", g: "I accept it", lemma: "elfogad", parts: ["elfogad", "om"] }
@@ -172,6 +183,7 @@ sentences:
     hu: "Akkor vigyen haza egyet magának is!"
     en: "Then take one home for yourself too!"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "vigyen", g: "take (polite)", lemma: "visz" }
@@ -183,6 +195,7 @@ sentences:
     hu: "Csak kettő van. De a tea is melegít!"
     en: "There are only two. But tea warms you up too!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "kettő", g: "two", lemma: "kettő" }

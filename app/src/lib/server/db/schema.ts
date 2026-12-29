@@ -246,7 +246,11 @@ export const exercises = pgTable(
     // Set by the import when the exercise has left its lesson. The row stays: answers point at it.
     retiredAt: timestamp('retired_at', { withTimezone: true })
   },
-  (t) => [check('exercises_one_owner', sql`num_nonnulls(${t.lessonId}, ${t.assessmentId}, ${t.storyId}) = 1`)]
+  (t) => [
+    check('exercises_one_owner', sql`num_nonnulls(${t.lessonId}, ${t.assessmentId}, ${t.storyId}) = 1`),
+    index().on(t.lessonId, t.position).where(sql`${t.retiredAt} is null and ${t.lessonId} is not null`),
+    index().on(t.storyId, t.position).where(sql`${t.retiredAt} is null and ${t.storyId} is not null`)
+  ]
 );
 
 export const srsItems = pgTable('srs_items', {
@@ -255,7 +259,11 @@ export const srsItems = pgTable('srs_items', {
   payload: jsonb('payload').notNull(),
   // The dictionary word of a vocabulary card, where the look-up is certain of it (server/words/link.ts).
   entryId: integer('entry_id').references(() => dictEntries.id)
-});
+}, (t) => [
+  index().on(t.entryId),
+  // The unlinked spelling fallback in dict/page.ts, including long card fronts.
+  index('srs_items_unlinked_front_idx').using('hash', sql`rtrim(${t.payload}->>'front', '?!.… ')`).where(sql`${t.entryId} is null`)
+]);
 
 export const exerciseSrsItems = pgTable(
   'exercise_srs_items',
@@ -267,7 +275,7 @@ export const exerciseSrsItems = pgTable(
       .notNull()
       .references(() => srsItems.id)
   },
-  (t) => [primaryKey({ columns: [t.exerciseId, t.srsItemId] })]
+  (t) => [primaryKey({ columns: [t.exerciseId, t.srsItemId] }), index().on(t.srsItemId)]
 );
 
 export type Lesson = typeof lessons.$inferSelect;
@@ -616,6 +624,7 @@ export const dictEntries = pgTable(
   (t) => [
     unique().on(t.lemma, t.pos),
     index('dict_entries_lemma_plain_idx').on(t.lemmaPlain.op('text_pattern_ops')),
+    index('dict_entries_starters_idx').on(t.level, t.freqRank, t.lemma, t.id).where(sql`${t.retiredAt} is null and ${t.formOf} is null and ${t.level} is not null`),
     index('dict_entries_glosses_fts_idx').using('gin', sql`to_tsvector('english', ${t.glossesText})`)
   ]
 );

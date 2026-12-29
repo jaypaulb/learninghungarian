@@ -4,7 +4,7 @@ titleEn: "Four days' work, three days' rest"
 level: B2
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["fordítóiroda", "értekezlet"]
@@ -61,6 +61,7 @@ sentences:
   - id: s3
     hu: "Az ötlet Krisztinától, az iroda vezetőjétől származik, aki sokáig maga sem hitt benne."
     en: "The idea came from Krisztina, the head of the agency, who for a long time did not believe in it herself."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ötlet", g: "idea", lemma: "ötlet" }
@@ -78,6 +79,7 @@ sentences:
   - id: s4
     hu: "– Attól féltem, hogy az ügyfelek egyszerűen máshoz mennek – ismeri el."
     en: "\"I was afraid that the clients would simply go to somebody else,\" she admits."
+    paragraph: true
     tokens:
       - { t: "Attól", g: "of that", lemma: "az" }
       - { t: "féltem", g: "I was afraid", lemma: "fél" }
@@ -109,6 +111,7 @@ sentences:
   - id: s6
     hu: "Először tehát nem egy munkanapot töröltek, hanem az értekezletek felét."
     en: "So the first thing they cancelled was not a working day but half of the meetings."
+    paragraph: true
     tokens:
       - { t: "Először", g: "first", lemma: "először" }
       - { t: "tehát", g: "so", lemma: "tehát" }
@@ -154,6 +157,7 @@ sentences:
   - id: s9
     hu: "Az első hónap így sem volt könnyű."
     en: "Even so, the first month was not easy."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -202,6 +206,7 @@ sentences:
   - id: s12
     hu: "A fordítóiroda egyik munkatársa, Balázs eleinte nem tudott mit kezdeni magával."
     en: "At first Balázs, who works at the translation agency, didn't know what to do with himself."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "fordítóiroda", g: "translation agency", lemma: "fordítóiroda", checked: "fordító (translator) and iroda (office): translation agency" }
@@ -217,6 +222,7 @@ sentences:
   - id: s13
     hu: "– Minden pénteken háromszor is megnéztem a leveleimet, mintha valami rosszat tettem volna – meséli."
     en: "\"Every Friday I checked my emails as many as three times, as if I had done something wrong,\" he says."
+    paragraph: true
     tokens:
       - { t: "Minden", g: "every", lemma: "minden" }
       - { t: "pénteken", g: "on Friday", lemma: "péntek", parts: ["péntek", "en"] }
@@ -264,6 +270,7 @@ sentences:
   - id: s16
     hu: "A felesége eleinte irigykedett, azóta viszont megkérdezte a főnökét, nem lehetne-e náluk is kipróbálni valami hasonlót."
     en: "His wife was envious at first, but since then she has asked her boss whether they couldn't try something similar at her workplace too."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "felesége", g: "his wife", lemma: "feleség", parts: ["feleség", "e"] }
@@ -301,6 +308,7 @@ sentences:
   - id: s18
     hu: "Nem mindenki ilyen lelkes."
     en: "Not everyone is so enthusiastic."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "mindenki", g: "everybody", lemma: "mindenki" }
@@ -325,6 +333,7 @@ sentences:
   - id: s20
     hu: "– A munka nem lett kevesebb, csak négy napba sűrítettük – mondja."
     en: "\"There's just as much work, only we've packed it into four days,\" she says."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "munka", g: "work", lemma: "munka" }
@@ -358,6 +367,7 @@ sentences:
   - id: s22
     hu: "Csütörtökön gyakran csak kilenckor ér haza, a szabad péntek nagy részét pedig átalussza."
     en: "On Thursdays she often doesn't get home until nine, and she sleeps through most of her Friday off."
+    paragraph: true
     tokens:
       - { t: "Csütörtökön", g: "on Thursday", lemma: "csütörtök", parts: ["Csütörtök", "ön"] }
       - { t: "gyakran", g: "often", lemma: "gyakran" }
@@ -375,6 +385,7 @@ sentences:
   - id: s23
     hu: "– Egyedül élek, és nekem a közös kávézások is hiányoznak – teszi hozzá."
     en: "\"I live alone, and I also miss having coffee together,\" she adds."
+    paragraph: true
     tokens:
       - { t: "Egyedül", g: "alone", lemma: "egyedül" }
       - { t: "élek", g: "I live", lemma: "él", parts: ["él", "ek"] }
@@ -423,6 +434,7 @@ sentences:
   - id: s26
     hu: "Krisztina ismeri ezeket a panaszokat, és nem is tagadja, hogy jogosak."
     en: "Krisztina is familiar with these complaints, and she does not deny that they are justified."
+    paragraph: true
     tokens:
       - { t: "Krisztina", g: "Krisztina", name: true }
       - { t: "ismeri", g: "knows", lemma: "ismer", parts: ["ismer", "i"] }
@@ -458,6 +470,7 @@ sentences:
   - id: s28
     hu: "– Attól, hogy mi pénteken pihenünk, az ügyfeleknek még lehet sürgős dolguk – mondja."
     en: "\"Even when we're off on Fridays, our clients may still have something urgent to deal with,\" she says."
+    paragraph: true
     tokens:
       - { t: "Attól", g: "from that", lemma: "az" }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -474,6 +487,7 @@ sentences:
   - id: s29
     hu: "Ha folytatják a kísérletet, nyártól pénteken is dolgozik majd valaki, aki cserébe a hét egy másik napján pihenhet."
     en: "If they continue the experiment, from this summer someone will work on Fridays too and get a different day off in exchange."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "folytatják", g: "they continue", lemma: "folytat", parts: ["folytat", "ják"] }
@@ -496,6 +510,7 @@ sentences:
   - id: s30
     hu: "De lehetne-e így dolgozni egy kórházban, egy boltban vagy egy óvodában?"
     en: "But could people work like this in a hospital, a shop or a nursery school?"
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "lehetne-e", g: "would it be possible", lemma: "lehet", checked: "lehetne (it would be possible) with the question particle -e" }
@@ -529,6 +544,7 @@ sentences:
   - id: s32
     hu: "Zoltán, aki ápolóként dolgozik, csak nevet a kérdésen."
     en: "Zoltán, who works as a nurse, just laughs at the question."
+    paragraph: true
     tokens:
       - { t: "Zoltán", g: "Zoltán", name: true }
       - { t: "aki", g: "who", lemma: "aki" }
@@ -541,6 +557,7 @@ sentences:
   - id: s33
     hu: "– A beteg pénteken is beteg – mondja. – Nálunk már az is nagy dolog lenne, ha a szabadnapunkon nem hívnának be."
     en: "\"A patient is still sick on Friday,\" he says. \"For us, just getting through a day off without being called in would be a big thing.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "beteg", g: "patient", lemma: "beteg", pos: "noun" }
@@ -564,6 +581,7 @@ sentences:
   - id: s34
     hu: "Attól tart, hogy a négynapos hét csak azokon segítene, akik irodában dolgoznak."
     en: "He is afraid that the four-day week would only help those who work in an office."
+    paragraph: true
     tokens:
       - { t: "Attól", g: "of that", lemma: "az" }
       - { t: "tart", g: "he is afraid", lemma: "tart" }
@@ -580,6 +598,7 @@ sentences:
   - id: s35
     hu: "– Nem irigylem őket – teszi hozzá sietve. – Csak szeretném, ha rólunk is szó lenne."
     en: "\"I don't envy them,\" he hastens to add. \"I would just like people to talk about us as well.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "irigylem", g: "I envy", lemma: "irigyel" }
@@ -597,6 +616,7 @@ sentences:
   - id: s36
     hu: "Krisztina szerint éppen ezért nem szabad a fordítóiroda munkarendjét mindenkire ráerőltetni."
     en: "In Krisztina's view that is exactly why the agency's work schedule must not be forced on everyone."
+    paragraph: true
     tokens:
       - { t: "Krisztina", g: "Krisztina", name: true }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -612,6 +632,7 @@ sentences:
   - id: s37
     hu: "– Nem a négyes szám a lényeg, hanem az, hogy mire megy el az időnk – mondja."
     en: "\"The point isn't the number four, but where our time goes,\" she says."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "a", g: "the", lemma: "a" }
@@ -631,6 +652,7 @@ sentences:
   - id: s38
     hu: "A fordítóiroda dolgozói júniusban szavaznak arról, hogy folytassák-e a kísérletet."
     en: "In June the staff of the translation agency will vote on whether to continue the experiment."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "fordítóiroda", g: "translation agency", lemma: "fordítóiroda", checked: "fordító (translator) and iroda (office): translation agency" }
@@ -656,6 +678,7 @@ sentences:
   - id: s40
     hu: "– Ha sikerül igazságosabban elosztani a munkát, én is mellette leszek – mondja."
     en: "\"If we manage to share out the work more fairly, I'll be for it too,\" she says."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "sikerül", g: "(it) succeeds", lemma: "sikerül" }
@@ -671,6 +694,7 @@ sentences:
   - id: s41
     hu: "Aztán az órájára néz, elnézést kér, és már fogadja is a következő hívást."
     en: "Then she looks at her watch, apologises, and is already taking the next call."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "az", g: "the", lemma: "az" }
