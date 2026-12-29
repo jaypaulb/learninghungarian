@@ -51,6 +51,8 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 58: it is Christmas. David bought a live fish, Lili called it Béla, and nobody could cook it. Béla lives in the garden pond of Zsófi's father; the family ate pasta with poppy seeds.
 - Episode 59: it is January. Kati néni was ill, and David cooked her soup from a recipe without a single number (`amennyit felvesz`, as much as it takes). Now he passes the recipe on in the same way.
 - Episode 60: Emma lost her voice for three days, and everybody at the office found her wise. Mr Szabó has tried it since. Mr Bíró is a rich client who wanted twenty rooms and needs three.
+- Episode 61: it is February. David went to a parents' evening dressed as a bee, a day too early for the school carnival, and asked why there is so much homework. The next day all the parents came as bees.
+- Episode 62: László, who is seventy-nine, skates beautifully: he learned to go backwards sixty years ago to see the face of the girl who became his wife. David can skate now but cannot stop.
 - Episodes 63 to 72 (B2) close the series. They begin in March; the family has been in Budapest for more than two and a half years, Lili is ten and in class five, and one question runs through all ten: does the family stay or go back?
 - Episode 63: Emma's company back home offers her the lead of a whole department from September. She must answer by the end of May. Lili thought that they wanted to sell Paprika and hid him at Kati néni's. Rule of the family since then: no whispering behind doors, and Paprika has a vote. David's favourite mug is broken.
 - Episode 64: David's list of reasons to stay and to go was lost and went round the building; the neighbours added to it. It hangs on the fridge, with a blue paw print on it.
@@ -103,6 +105,8 @@ Episodes 21 to 45 are kept for level A2.
 58. The Christmas fish in the bath (`B1/a-hal-a-kadban`).
 59. Kati néni's soup without numbers (`B1/amennyit-felvesz`).
 60. Emma has no voice (`B1/emma-hallgat`).
+61. The bee at the parents' evening (`B1/a-mehecske`).
+62. On the ice (`B1/a-jegen`).
 63. Emma's news, half heard through the door (`B2/az-ajanlat`).
 64. The list that went round the building (`B2/mellette-es-ellene`).
 65. The job interview (`B2/az-allasinterju`).
