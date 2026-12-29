@@ -1,6 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
-  import { OFFLINE } from '$lib/features';
+  import { OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
   let { data } = $props();
 </script>
 
@@ -47,7 +47,7 @@
       <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons, in practice drills, about stories, in a story’s dictation and in the topic quizzes for the cultural knowledge exam. For a dictation and a topic quiz the answer you gave is kept too, also what you typed. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
-      <li>Your review schedule for each word, and every review of it: when, and how well you knew it, and whether a word you keep getting wrong has been set aside.</li>
+      <li>Your review schedule for each word, and every review of it: when, and how well you knew it, and whether a word you keep getting wrong has been set aside.{#if OFFLINE_REVIEWS} We keep the schedule before each review so we can put delayed answers in order.{/if}</li>
       <li>The words and phrases you have added to your review, the words you have marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
       <li>Not a text you paste to read. It is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged.</li>
       <li>Each story you open: whether you have finished it, how far you got, and when you first finished it.</li>
@@ -116,7 +116,7 @@
     {#if OFFLINE}<p>
       Your browser keeps this site’s own scripts, fonts and icons. It keeps a lesson or a story only if you press “Save for
       offline”: the page as you saw it, which includes your email address if you were signed in, its recordings and pictures, and the
-      <a href="/offline" class="text-teal-700 underline">list of what you saved</a>. Pages saved in one account are never
+      <a href="/offline" class="text-teal-700 underline">list of what you saved</a>.{#if OFFLINE_REVIEWS} Saving Review includes the cards and their schedules.{/if} Pages saved in one account are never
       shown to another, and are removed when another account signs in. What you save without an account becomes the
       account’s that signs in next.
     </p>{/if}

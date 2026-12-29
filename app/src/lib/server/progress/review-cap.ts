@@ -31,5 +31,6 @@ const reviewsLeft = async (userId: string) => Math.max(0, (await getReviewCap(us
 /** The due cards and the numbers that Today and the review page both show. */
 export async function dueToday(userId: string) {
   const { rows } = await dueSrsItems(userId);
-  return { rows, ...reviewCounts(rows.length, await reviewsLeft(userId)) };
+  const left = await reviewsLeft(userId);
+  return { rows, left, ...reviewCounts(rows.length, left) };
 }
