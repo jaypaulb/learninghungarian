@@ -175,7 +175,7 @@ export function exerciseStrings(c, item, at) {
 /** @param {ReturnType<typeof collector>} c @param {{ type: string, payload: any, lang?: Record<string, string>, explanation?: string }} item @param {string} at */
 function readExercise(c, { type, payload: p, lang = {}, explanation }, at) {
   const path = `${at}.payload`;
-  c.en(explanation, `${at}.explanation`);
+  c.en(explanation?.replaceAll('`', ''), `${at}.explanation`); // the marks are for the screen only
   c.en(p.translation, `${path}.translation`);
   c.en(p.hint, `${path}.hint`);
   if (type === 'fill_blank') {

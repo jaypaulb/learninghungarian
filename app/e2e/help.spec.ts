@@ -551,6 +551,12 @@ test('manual: the end of a lesson', async ({ page }) => {
   await picture(page, 'keep-going', page.getByTestId('keep-going'), 'X06');
 });
 
+test('manual: downloads', async ({ page }) => {
+  await page.goto('/data');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await picture(page, 'downloads', undefined, 'L6');
+});
+
 test('manual: grammar', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice,grammar' });
   try {
