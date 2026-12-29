@@ -158,11 +158,13 @@ describe('content checks', () => {
     expect(c.list.map((s) => s.text)).toEqual(['A kávé ___.']);
   });
 
-  it('covers every content type, and the content has no structural fault', () => {
-    const found = contentTypes.map((type) => ({ type, docs: type.discover('content', { includeDrafts: true }) }));
-    // Every type has both hooks and every string a language (a missing one throws).
-    contentTypes.forEach(requireQaHooks);
-    for (const { type, docs } of found) expect(type.hungarianStrings(docs), type.name).toBeInstanceOf(Array);
+  const found = contentTypes.map((type) => ({ type, docs: type.discover('content', { includeDrafts: true }) }));
+  it.each(found)('covers $type.name and gives every string a language', ({ type, docs }) => {
+    requireQaHooks(type);
+    expect(type.hungarianStrings(docs)).toBeInstanceOf(Array);
+  });
+
+  it('has no structural fault across content types', () => {
     const items = found.flatMap(({ type, docs }) => type.items(docs));
     expect(items.some((i) => i.file.endsWith('placement.yaml'))).toBe(true);
     expect([...checkAnswerKeys(items), ...checkConsistency(items)].filter((f) => f.severity === 'error')).toEqual([]);

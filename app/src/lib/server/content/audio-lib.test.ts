@@ -27,8 +27,8 @@ describe('audio pipeline', () => {
     expect(() => textParts('a'.repeat(5001))).toThrow('at most 5,000');
   });
 
+  const texts = collectAudioStrings('content');
   it('collects Hungarian strings only: examples, vocab fronts, card fronts, listening audioText', () => {
-    const texts = collectAudioStrings('content');
     expect(texts).toContain('nyolc'); // vocab front + listening
     expect(texts).toContain('Szia! Anna vagyok. Angol vagyok, és tanár vagyok.'); // example
     expect(texts).toContain('a házban'); // listening audioText
@@ -39,9 +39,10 @@ describe('audio pipeline', () => {
     expect(texts.find((t: string) => t.includes('in the house /'))).toBeUndefined();
   });
 
+  const audio = collectAudio('content');
   it('every collected string has its voices in the manifest', () => {
     const manifest = loadManifest();
-    for (const { text, voices } of collectAudio('content')) {
+    for (const { text, voices } of audio) {
       expect(() => requireAudio(manifest, text, voices, 'test')).not.toThrow();
     }
   });

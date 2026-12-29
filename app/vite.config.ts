@@ -4,7 +4,9 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [sveltekit()],
   build: {
-    rollupOptions: {
+    // Keep Vite 5's browser targets across the new Baseline defaults.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+    rolldownOptions: {
       output: isSsrBuild
         ? {}
         : {
@@ -31,7 +33,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     globalSetup: ['scripts/test-temp.mjs', 'scripts/test-content.mjs'],
     // By default there is one per core. Several worktrees test at once, and the workers then starve each
     // other: with 23 a run was slower than with 6 (105 s, 67 s), and password hashing passed the time limit.
-    maxWorkers: 6,
-    minWorkers: 1
+    maxWorkers: 6
   }
 }));

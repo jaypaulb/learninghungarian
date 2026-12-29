@@ -263,8 +263,9 @@ describe('the recorded pass', () => {
   });
 
   // Without the services, so scripts/verify.sh finds a story that was not checked again.
-  it('is there and up to date for every story of the course', () => {
-    for (const story of type.discover('content', { includeDrafts: true })) requirePass(story);
+  const stories: (Story & { file: string })[] = type.discover('content', { includeDrafts: true });
+  it.each(stories)('is there and up to date for $id', (story) => {
+    requirePass(story);
   });
 });
 

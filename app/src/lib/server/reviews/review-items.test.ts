@@ -35,17 +35,18 @@ describe('review rows from the real content', () => {
     expect(wordingHash('Jó nap')).not.toBe(wordingHash('jó nap'));
   });
 
-  it('gives every row an owner, and lessons their level', () => {
-    for (const type of contentTypes) {
-      const rows = rowsOf(type.name);
-      expect(rows.every((r) => r.owner_id && r.hu), type.name).toBe(true);
-    }
-    const lessons = rowsOf('course');
+  const rowsByType = contentTypes.map(({ name }) => ({ name, rows: rowsOf(name) }));
+  it.each(rowsByType)('gives every $name row an owner', ({ rows }) => {
+    expect(rows.every((r) => r.owner_id && r.hu)).toBe(true);
+  });
+
+  it('gives lessons their level and writing tasks their own ids', () => {
+    const lessons = rowsByType.find(({ name }) => name === 'course')!.rows;
     expect(lessons.find((r) => r.owner_id === 'a1-greetings')).toMatchObject({ kind: 'lesson', level: 'A1' });
     // word tiles are parts of the sentence, which is queued itself
     expect(lessons.some((r) => r.ref.includes('payload.words['))).toBe(false);
     // several tasks share one file: each keeps its own id and level
-    expect(new Set(rowsOf('writing').map((r) => r.owner_id)).size).toBeGreaterThan(1);
+    expect(new Set(rowsByType.find(({ name }) => name === 'writing')!.rows.map((r) => r.owner_id)).size).toBeGreaterThan(1);
   });
 
   it('queues just the frequency choices, with a separate identity for each cell and order', () => {
