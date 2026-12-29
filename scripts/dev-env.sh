@@ -39,6 +39,6 @@ export AI_PROVIDER=mock STT_PROVIDER=mock AUTH_RATE_LIMIT=off IMPORT_DRAFTS=1
 export AI_GLOBAL_DAILY_LIMIT=1000000000
 # The areas that are switched on in the menu, comma-separated (app/src/lib/features.ts). A package
 # that builds one adds its name after the dash: "${PUBLIC_FEATURES-read,practice}".
-export PUBLIC_FEATURES="${PUBLIC_FEATURES-read,exams,practice,speak,write,grammar,dictionary,offline,classes,languages}"
+export PUBLIC_FEATURES="${PUBLIC_FEATURES-read,exams,practice,speak,write,grammar,dictionary,offline,classes}"
 # An inherited NODE_ENV=production would make `npm ci` skip the dev dependencies.
 unset NODE_ENV

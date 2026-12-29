@@ -105,10 +105,10 @@
 <div>
   <div class="flex flex-wrap items-center gap-3">
     {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label={$t('Hear the model pronunciation')} />{/if}
-    <p class="text-sm font-semibold text-slate-600">🎤 {$t('Say it out loud:')}</p>
+    <p class="text-sm font-semibold text-text-muted">🎤 {$t('Say it out loud:')}</p>
   </div>
-  <p class="mt-1 text-lg font-semibold text-slate-700" lang="hu">{payload.promptText}</p>
-  {#if payload.translation}<p lang={help} class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  <p class="mt-1 text-lg font-semibold text-text" lang="hu">{payload.promptText}</p>
+  {#if payload.translation}<p lang={help} class="text-sm italic text-text-muted">{payload.translation}</p>{/if}
 
   <div class="mt-2 flex flex-wrap items-center gap-3">
     {#if phase !== 'unsupported' && phase !== 'denied' && phase !== 'signin'}
@@ -126,13 +126,13 @@
 
   <div aria-live="polite">
     {#if phase === 'done' && transcript}
-      <p class="mt-2 text-sm text-slate-600">{$t('I heard:')} <span lang="hu" class="font-semibold text-text">{transcript}</span></p>
+      <p class="mt-2 text-sm text-text-muted">{$t('I heard:')} <span lang="hu" class="font-semibold text-text">{transcript}</span></p>
     {:else if phase === 'unsupported'}
       <p class="mt-2 text-sm text-warning-strong">{$t('Your browser doesn\'t support recording here.')}</p>
     {:else if phase === 'denied'}
       <p class="mt-2 text-sm text-warning-strong">{$t('Microphone permission was blocked. Allow it in the address bar and try again.')}</p>
     {:else if phase === 'signin'}
-      <p class="mt-2 text-sm text-amber-800" role="status">{$t('Speaking is checked for signed-in learners.')} <a href="/signup" class="font-semibold underline">{$t('Create a free account')}</a>.</p>
+      <p class="mt-2 text-sm text-warning-strong" role="status">{$t('Speaking is checked for signed-in learners.')} <a href="/signup" class="font-semibold underline">{$t('Create a free account')}</a>.</p>
     {:else if phase === 'unavailable'}
       <p class="mt-2 text-sm text-warning-strong">{$t(unavailable)}</p>
     {:else if phase === 'error'}

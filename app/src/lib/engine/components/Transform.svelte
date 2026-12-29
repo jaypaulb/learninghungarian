@@ -16,23 +16,23 @@
 </script>
 
 <div>
-  <p lang={help} class="text-sm font-semibold text-slate-600">{payload.instruction}</p>
+  <p lang={help} class="text-sm font-semibold text-text-muted">{payload.instruction}</p>
   <p lang="hu" class="mt-1 text-text">{payload.prompt}</p>
-  {#if payload.translation}<p lang={help} class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if payload.translation}<p lang={help} class="mt-1 text-sm italic text-text-muted">{payload.translation}</p>{/if}
   <div class="mt-2 flex flex-wrap items-center gap-3">
     <input
       lang="hu"
       bind:value
       onkeydown={(e) => e.key === 'Enter' && check()}
-      class="w-72 min-w-0 rounded-md border border-slate-300 px-3 py-1"
+      class="w-72 min-w-0 rounded-md border border-field-line px-3 py-1"
       aria-label={$t('transformed sentence')}
     />
-    <button onclick={check} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800">{$t('Check')}</button>
+    <button onclick={check} class="rounded-md bg-action px-3 py-1 text-sm font-semibold text-on-action hover:bg-action-hover">{$t('Check')}</button>
   </div>
   <div class="mt-2 flex flex-wrap items-center gap-3">
     <Verdict {result} />
     {#if result && result !== 'correct'}
-      <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">{$t('Show answer')}</button>
+      <button onclick={() => (revealed = true)} class="text-sm text-text-muted hover:underline">{$t('Show answer')}</button>
     {/if}
     <span lang="hu" aria-live="polite" class="font-semibold text-action">{#if revealed}{payload.answer}{/if}</span>
     <!-- Right but for punctuation: show how it is written. -->

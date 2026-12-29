@@ -35,9 +35,9 @@
 />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; {$t('Curriculum')}</a>
-  <h1 lang={$t.of(title.textLang)} class="mt-2 text-2xl font-bold text-teal-700">{title.text}</h1>
-  {#if about}<p lang={$t.of(about.textLang)} class="mt-1 text-slate-600">{about.text}</p>{/if}
+  <a href="/learn" class="text-sm text-action hover:underline">&larr; {$t('Curriculum')}</a>
+  <h1 lang={$t.of(title.textLang)} class="mt-2 text-2xl font-bold text-action">{title.text}</h1>
+  {#if about}<p lang={$t.of(about.textLang)} class="mt-1 text-text-muted">{about.text}</p>{/if}
   <InEnglish textLang={about ? title.textLang && about.textLang : title.textLang} />
   <p class="mt-2 text-sm text-text-muted">{$t('{n}/{total} answered. First attempt counts.', { n: answered, total: data.exercises.length })}</p>
   <KeyboardSwitch />
@@ -50,16 +50,16 @@
 
   <div aria-live="polite">
     {#if done}
-      <div class="mt-8 rounded-xl p-6 shadow-md {passed ? 'celebrate bg-emerald-50' : 'bg-amber-50'}" data-testid="assessment-result">
+      <div class="mt-8 rounded-xl p-6 shadow-md {passed ? 'celebrate bg-success-soft' : 'bg-warning-soft'}" data-testid="assessment-result">
         {#if passed}
           <div aria-hidden="true" class="text-xl">
             <span class="spark">✨</span><span class="spark">🎉</span><span class="spark">✨</span>
           </div>
         {/if}
-        <h2 class="text-lg font-bold {passed ? 'text-emerald-800' : 'text-amber-800'}">
+        <h2 class="text-lg font-bold {passed ? 'text-success-strong' : 'text-warning-strong'}">
           {passed ? $t('🎉 Passed!') : $t('Not yet. Keep practising!')}
         </h2>
-        <p class="mt-1 text-sm text-slate-700">
+        <p class="mt-1 text-sm text-text">
           {$t('{n}/{total} correct on first attempt.', { n: correct, total: data.exercises.length })}
           {#if passed}<span lang="hu">Szép munka!</span> {$t('The {level} level has stuck.', { level: data.assessment.tier })}
           {:else}{$t('Revisit the lessons and try again (80% to pass).')}{/if}

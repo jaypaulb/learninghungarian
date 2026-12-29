@@ -47,17 +47,17 @@
   }
 </script>
 
-<button onclick={toggle} aria-expanded={open} class="mt-2 min-h-11 rounded-md border border-slate-300 px-3 text-sm font-semibold text-teal-700 hover:bg-slate-50" data-testid="explain">{$t('Explain this')}</button>
+<button onclick={toggle} aria-expanded={open} class="mt-2 min-h-11 rounded-md border border-field-line px-3 text-sm font-semibold text-action hover:bg-panel" data-testid="explain">{$t('Explain this')}</button>
 <div role="status">
   {#if open}
-    <div class="mt-2 rounded-lg bg-teal-50 p-3 text-sm leading-relaxed text-slate-800 ring-1 ring-teal-200" data-testid="explanation">
+    <div class="mt-2 rounded-lg bg-action-tint p-3 text-sm leading-relaxed text-heading ring-1 ring-action-line" data-testid="explanation">
       {#if busy}
         <p>{$t('Thinking…')}</p>
       {:else if problem}
         <p>{$t(problem)}</p>
       {:else}
         <p class="whitespace-pre-wrap break-words">{text}</p>
-        {#if followUp}<a href="/tutor" onclick={ask} class="inline-flex min-h-11 items-center font-semibold text-teal-700 underline">{$t('Ask a follow-up')}</a>{/if}
+        {#if followUp}<a href="/tutor" onclick={ask} class="inline-flex min-h-11 items-center font-semibold text-action underline">{$t('Ask a follow-up')}</a>{/if}
       {/if}
     </div>
   {/if}

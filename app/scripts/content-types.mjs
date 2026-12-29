@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, culturalSchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, culturalSchema, CITIZENSHIP_TOPICS, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm, fillSlot } from './drill-frames.mjs';
 import { audioId } from './audio-lib.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
@@ -440,15 +440,15 @@ const course = {
 
 const examParts = (/** @type {any} */ section) => section.parts ?? [];
 
-/** A paper's sections that name questions of the cultural topics (`fromBank`), with those questions in them. */
+/** A paper's sections that name questions of the exam topics (`fromBank`), with those questions in them. */
 function fillFromBank(/** @type {string} */ contentDir, /** @type {string} */ file, /** @type {any} */ paper) {
   if (!paper?.sections?.some?.((/** @type {any} */ s) => s.fromBank)) return paper;
   const both = paper.sections.find((/** @type {any} */ s) => s.fromBank && s.parts);
   if (both) throw new Error(`${file}: section ${both.id} has both fromBank and parts`);
-  const topics = cultural.discover(contentDir, { includeDrafts: true });
+  const topics = cultural.discover(contentDir, { includeDrafts: true }).filter((/** @type {any} */ t) => t.exam === paper.exam);
   const find = (/** @type {string} */ id) => {
     const topic = topics.find((/** @type {any} */ t) => t.questions.some((/** @type {any} */ q) => q.id === id));
-    if (!topic) throw new Error(`${file}: no question ${id} in content/cultural`);
+    if (!topic) throw new Error(`${file}: no question ${id} in content/${paper.exam}`);
     if (topic.status === 'draft' && paper.status !== 'draft') throw new Error(`${file}: ${id} is from a draft topic`);
     return topic.questions.find((/** @type {any} */ q) => q.id === id);
   };
@@ -580,46 +580,56 @@ const exams = {
 const culturalCard = (/** @type {{ hu: string, en: string }} */ w) => ({ id: `vocab:cultural:${w.hu}`, payload: { front: w.hu, back: w.en } });
 
 /**
- * The six topics of the cultural knowledge exam. The app reads the files when it is built
+ * The topics of the exams with a study track, a folder for each exam. The app reads the files when it is built
  * (src/lib/server/exams/cultural.ts), questions too; only the words' review cards are imported.
  * @type {ContentType}
  */
 const cultural = {
   name: 'cultural',
-  folders: ['cultural'],
+  folders: ['cultural', 'citizenship'],
 
   discover(contentDir, { includeDrafts }) {
-    const root = join(contentDir, 'cultural');
-    if (!existsSync(root)) return [];
     const found = [];
-    const words = new Map();
-    for (const f of readdirSync(root).sort()) {
+    const words = new Map(); // of all exams, by the word
+    const inExam = new Map(); // the file that has it, by the exam and the word
+    const files = this.folders
+      .filter((exam) => existsSync(join(contentDir, exam)))
+      .flatMap((exam) => readdirSync(join(contentDir, exam)).sort().map((f) => ({ exam, f })));
+    for (const { exam, f } of files) {
       if (!f.endsWith('.yaml')) continue;
-      const file = join(root, f);
+      const file = join(contentDir, exam, f);
       const parsed = culturalSchema.safeParse(loadYaml(file));
       if (!parsed.success) {
         throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
       }
       if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
-      for (const { hu } of parsed.data.words) {
-        if (words.has(hu)) throw new Error(`${file}: the word "${hu}" is in ${words.get(hu)} already`); // one card each
-        words.set(hu, file);
+      if (/** @type {readonly string[]} */ (CITIZENSHIP_TOPICS).includes(parsed.data.id) !== (exam === 'citizenship')) throw new Error(`${file}: ${parsed.data.id} is not a topic of this exam`);
+      for (const { hu, en } of parsed.data.words) {
+        const taken = inExam.get(`${exam}:${hu}`);
+        if (taken) throw new Error(`${file}: the word "${hu}" is in ${taken} already`);
+        inExam.set(`${exam}:${hu}`, file);
+        const other = words.get(hu);
+        // The two exams share a word's one card, so they must say the same on its back.
+        if (other && other.en !== en) throw new Error(`${file}: the word "${hu}" is "${other.en}" in ${other.file}`);
+        if (!other) words.set(hu, { en, file });
       }
       if (parsed.data.status === 'draft' && !includeDrafts) continue;
-      found.push({ ...parsed.data, file });
+      found.push({ ...parsed.data, exam, file });
     }
     return found;
   },
 
   async importAll(client, topics) {
-    const cards = topics.flatMap((/** @type {any} */ t) => t.words.map(culturalCard));
+    /** @type {ReturnType<typeof culturalCard>[]} */
+    const all = topics.flatMap((/** @type {any} */ t) => t.words.map(culturalCard));
+    const cards = [...new Map(all.map((c) => [c.id, c])).values()];
     for (const { id, payload } of cards) {
       await client.query(
         `INSERT INTO srs_items (id, kind, payload) VALUES ($1,'vocab',$2) ON CONFLICT (id) DO UPDATE SET payload=$2`, // the front is in the id, so the link to its dictionary word holds
         [id, JSON.stringify(payload)]
       );
     }
-    return `${topics.length} cultural knowledge topics, ${cards.length} words`;
+    return `${topics.length} exam topics, ${cards.length} words`;
   },
 
   audioStrings: () => [],

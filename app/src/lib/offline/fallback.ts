@@ -56,6 +56,12 @@ export function fallbackPage(saved: Listed[], styles: string[], lang: string): s
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0f766e" />
+    <script>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {} // Storage may be unavailable.
+    </script>
 <title>${t('This needs a connection')} · Magyarul</title>
 <link rel="icon" href="/favicon.svg" />
 ${styles.map((href) => `<link rel="stylesheet" href="${href}" />`).join('')}

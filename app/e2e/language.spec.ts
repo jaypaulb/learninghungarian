@@ -1,7 +1,8 @@
 // The language of the explanations: German for the interface and A1, English for the rest.
 import type { Locator, Page } from '@playwright/test';
 import pg from 'pg';
-import { test, expect, waitForHydration } from './helpers/test';
+import { expect, waitForHydration } from './helpers/test';
+import { test } from './helpers/languages';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
@@ -86,6 +87,14 @@ test('what is not translated yet is in English and says so', { tag: '@a11y' }, a
   await expect(note(page)).toContainText('Diese Seite ist noch nicht übersetzt.');
   await expect(page.locator('[lang="en"]').filter({ has: page.getByRole('heading', { level: 1, name: 'About, privacy and data' }) })).toHaveCount(1);
   await expectNoA11yViolations(page);
+
+  // The citizenship exam: English around Hungarian questions, on every kind of page of the track.
+  for (const path of ['/exams/citizenship', '/exams/citizenship/europe', '/exams/citizenship/europe/quiz', '/exams/citizenship-mock-1']) {
+    await page.goto(path);
+    await expect(note(page)).toContainText('Diese Seite ist noch nicht übersetzt.');
+    expect(await langOf(page.getByRole('heading', { level: 1 }))).toBe('en');
+    await expectNoA11yViolations(page);
+  }
 
   await page.goto('/help');
   await expect(note(page)).toContainText('Diese Seite ist noch nicht übersetzt.');

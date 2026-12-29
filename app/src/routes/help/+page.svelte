@@ -26,6 +26,7 @@
     ['downloads', 'Printing and downloads'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
+    ['theme', 'Light and dark themes'],
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
@@ -236,6 +237,14 @@
     {@render section('forms', 'forms', 'The page of a verb: the rule, then the present tense with the indefinite and definite forms side by side.', forms)}
   {/if}
 
+  {#snippet theme()}
+    <p>
+      At the bottom of any page, choose “Light” or “Dark” under “Theme”. This browser remembers your choice,
+      even when you sign out. Choose “Follow the device” to switch automatically when your device does.
+      That’s how the site starts.
+    </p>
+  {/snippet}
+  {@render section('theme', 'theme', 'The Theme menu at the bottom of the page, set to Dark.', theme)}
   {#if $page.data.dictionary}
     {#snippet saveWord()}
       <p>
@@ -691,6 +700,14 @@
       finish). The result is in English: your points, whether you passed, and why each answer is right. No question comes
       up in two of the mocks.
     </p>
+    {#if data.citizenship}
+      <p>
+        <a href="/exams/citizenship" class={link}>Study for the citizenship exam</a> has the same parts: a word list{#if read}, stories{/if} and a practice quiz
+        for each of that exam’s nine topics, and five mock exams, which you sit like the ones above. Only the 60 minutes
+        are official there: the 18 questions, their types, the points and the pass mark are our own choice.
+        {#if speaking}Its page also lists ten practice conversations for the oral part, which cover all 20 published pairs of questions.{/if}
+      </p>
+    {/if}
   {/snippet}
   {#snippet examPlan()}
     <p>

@@ -369,7 +369,7 @@ The package that builds an area:
 
 **One switch that is no area: `offline`.** Saving pages for use without a connection has no place in the menu, but `PUBLIC_FEATURES` switches it too (`OFFLINE` in `features.ts`). Without the name no service worker is registered, and one a browser still has is removed; no page offers "Save for offline"; `/offline` answers 404; the manual and the About page leave it out. `scripts/dev-env.sh` has it on, so tests see the feature. A registered worker stays in a visitor's browser, which is why it has its own switch: production gets `offline` in `NYOLC_PUBLIC_FEATURES` only once the app has been tried on the devices it is for (issue 349).
 
-**The other one: `languages`.** The choice of another language for explanations and interface (`LANGUAGES` in `features.ts`, see "Text in another language"). Without the name nobody is offered a choice, one made before counts for nothing, `/language` answers 404, and the manual and the About page leave it out. `scripts/dev-env.sh` has it on.
+**The other one: `languages`.** The choice of another language for explanations and interface (`LANGUAGES` in `features.ts`, see "Text in another language"). Without the name nobody is offered a choice, one made before counts for nothing, `/language` answers 404, and the manual and the About page leave it out. `scripts/dev-env.sh` has it off, as in production: a browser test that needs it takes `test` or `WITH_LANGUAGES` from `e2e/helpers/languages.ts`.
 
 The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
 

@@ -60,9 +60,9 @@ export async function goalCounts(userId: string, exam: PlanExam, level: Level, p
         .from(grammarTopics)
         .where(and(eq(grammarTopics.retired, false), ne(grammarTopics.status, 'draft'), lte(grammarTopics.level, level)));
 
-  // Our papers are for the cultural knowledge exam and in the style of ECL: there is none for the others.
+  // Our papers are for the two exams with a track and in the style of ECL: there is none for Origó.
   const [mockRow] =
-    exam === 'ecl' || exam === 'cultural'
+    exam !== 'origo'
       ? await db
           .select(
             tally(

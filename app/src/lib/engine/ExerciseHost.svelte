@@ -64,7 +64,7 @@
 </script>
 
 <!-- The controls are in the learner's language, on a page in English too. -->
-<div lang={$t.own} class="rounded-lg border border-slate-100 p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
+<div lang={$t.own} class="rounded-lg border border-panel-muted p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
   {#if done}<p class="mb-2 text-xs font-semibold text-success-strong" data-testid="done">✓ {$t('Done on this device')}</p>{/if}
   <InEnglish textLang={exercise.textLang} />
   {#if exercise.type === 'speaking'}
@@ -73,7 +73,7 @@
     <Component payload={exercise.payload as never} {langs} {help} onResult={report} {onAudioFail} />
   {:else}
     <!-- Future types (listening/speaking, SP3) render a placeholder, never crash. -->
-    <p class="text-sm text-slate-600">This exercise type ({exercise.type}) isn't available yet.</p>
+    <p class="text-sm text-text-muted">This exercise type ({exercise.type}) isn't available yet.</p>
   {/if}
   {#if explain && mistake}
     {#key mistake}<ExplainThis exerciseId={exercise.id} {...mistake} />{/key}

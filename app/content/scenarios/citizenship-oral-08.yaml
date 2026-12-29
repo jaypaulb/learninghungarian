@@ -1,0 +1,60 @@
+id: citizenship-oral-08
+title: 'Citizenship oral 8: Music and science, offices, early literature, human rights'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- present two or three Hungarian composers and scientists
+- explain how public administration is organised and what happens in an official procedure
+- talk about oral poetry, folk legends, codices, saints' legends and the first works in Hungarian
+- explain what human rights are and give examples
+opening:
+  hu: Jó napot kívánok! Kezdjük a zenével és a tudománnyal. Kérem, mutasson be néhány híres magyar zeneszerzőt és tudóst!
+  en: Good morning. Let's start with music and science. Please present a few famous Hungarian composers and scientists.
+phrases:
+- hu: Bartók Béla és Kodály Zoltán zeneszerzők voltak, és népdalokat is gyűjtöttek.
+  en: Béla Bartók and Zoltán Kodály were composers, and they also collected folk songs.
+- hu: Liszt Ferenc nevéhez fűződnek a Magyar rapszódiák.
+  en: Ferenc Liszt composed the Hungarian Rhapsodies.
+- hu: Semmelweis Ignácot az anyák megmentőjének nevezik, Karikó Katalin pedig Nobel-díjat kapott.
+  en: Ignác Semmelweis is called the saviour of mothers, and Katalin Karikó received a Nobel Prize.
+- hu: A közigazgatás legfőbb szerve a Kormány, a megyékben a kormányhivatalok képviselik.
+  en: The Government is the supreme body of public administration, and government offices represent it in the counties.
+- hu: Az eljárás gyakran azzal kezdődik, hogy az ügyfél kérelmet nyújt be.
+  en: The procedure often starts with someone submitting an application.
+- hu: A hatóság általában határozatban dönt az ügyről, és a döntését főszabály szerint megindokolja.
+  en: The authority usually decides the matter in a formal decision and, as a general rule, gives reasons for it.
+- hu: A csodaszarvas mondája a magyarok eredetéről szól.
+  en: The legend of the wondrous stag is about the origin of the Hungarians.
+- hu: A Halotti beszéd és könyörgés a legkorábbi fennmaradt összefüggő magyar szöveg latin betűkkel.
+  en: The Funeral Sermon and Prayer is the earliest surviving continuous Hungarian text in Latin letters.
+- hu: Az Ómagyar Mária-siralom az első fennmaradt magyar nyelvű vers.
+  en: The Old Hungarian Lament of Mary is the first surviving poem in Hungarian.
+- hu: Az emberi jogok minden embert megilletnek.
+  en: Human rights belong to every person.
+- hu: Az első generációhoz tartozik például a szólásszabadság és a vallásszabadság.
+  en: Freedom of speech and freedom of religion, for example, belong to the first generation.
+- hu: A munkához való jog a második, az egészséges környezethez való jog a harmadik generációba tartozik.
+  en: The right to work belongs to the second generation, and the right to a healthy environment to the third.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 15 and 16, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- "Goal 1 (arts-sciences): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 30, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=30"
+- "Goal 1 (arts-sciences): Ignác Semmelweis (Semmelweis University), https://semmelweis.hu/egyetemunkrol/tortenet/semmelweis-ignac/"
+- "Goal 1 (arts-sciences): The Nobel Prize in Physiology or Medicine 2023, https://www.nobelprize.org/prizes/medicine/2023/summary/"
+- "Goal 2 (administration): The Fundamental Law of Hungary, Articles XXIV(1), 15(2) and 17(3), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 2 (administration): Act CL of 2016 on general public administration procedures, §35 and §80, https://njt.jog.gov.hu/jogszabaly/2016-150-00-00"
+- "Goal 3 (literature): Csodaszarvas (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Csodaszarvas"
+- "Goal 3 (literature): Halotti beszéd és könyörgés (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Halotti_besz%C3%A9d_%C3%A9s_k%C3%B6ny%C3%B6rg%C3%A9s"
+- "Goal 3 (literature): Ómagyar Mária-siralom (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/%C3%93magyar_M%C3%A1ria-siralom"
+- "Goal 4 (civic-rights): The Fundamental Law of Hungary, Article I, https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 4 (civic-rights): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 42, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=42"
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

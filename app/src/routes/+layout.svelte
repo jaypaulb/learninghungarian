@@ -16,6 +16,23 @@
   onMount(restoreVoice);
   // The server writes it into the page, but a page opened from this one can be in another language: it was changed in another tab.
   $effect(() => void (document.documentElement.lang = $t.lang));
+  let theme = $state('device');
+  onMount(() => {
+    theme = document.documentElement.dataset.theme ?? 'device';
+  });
+
+  function chooseTheme(value: string) {
+    theme = value;
+    const root = document.documentElement;
+    if (value === 'device') delete root.dataset.theme;
+    else root.dataset.theme = value;
+    try {
+      if (value === 'device') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', value);
+    } catch {
+      // The choice still works for this page when storage is disabled.
+    }
+  }
   let { children, data } = $props();
   onMount(() => {
     startAnalytics();
@@ -142,6 +159,15 @@
     <a href="/changelog" class="text-action hover:underline">{$t('Changelog')}</a>
     <a href="https://github.com/jaypaulb/learninghungarian" class="text-action hover:underline">{$t('Source code')}</a>
   </p>
+  <label class="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
+    {$t('Theme')}
+    <select class="min-h-11 rounded-md border border-field-strong bg-card px-3 text-text"
+      value={theme} onchange={(event) => chooseTheme(event.currentTarget.value)}>
+      <option value="device">{$t('Follow the device')}</option>
+      <option value="light">{$t('Light')}</option>
+      <option value="dark">{$t('Dark')}</option>
+    </select>
+  </label>
 </footer>
 
 <nav aria-label={$t('Main')} class="fixed inset-x-0 bottom-0 z-10 flex border-t border-line bg-card md:hidden">

@@ -1,9 +1,11 @@
+import type { ChildProcess } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createServer, request as forward, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { BrowserContext, Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { startApp } from './helpers/app';
+import { WITH_LANGUAGES } from './helpers/languages';
 import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
@@ -588,6 +590,13 @@ test.describe('a site that changes', () => {
   /** An address the site answers with an error, and how often it was asked for. */
   let broken: { path: string; asked: number };
   let change: (path: string, body: string) => string;
+  let own: ChildProcess | undefined;
+  /** Puts a copy of the app behind the proxy that offers a choice of language. */
+  const withLanguages = async () => {
+    const site = await startApp(WITH_LANGUAGES);
+    own = site.app;
+    app = new URL(site.url);
+  };
   test.beforeEach(async ({ baseURL }) => {
     slow = down = false;
     broken = { path: '', asked: 0 };
@@ -619,6 +628,8 @@ test.describe('a site that changes', () => {
   test.afterEach(() => {
     proxy.closeAllConnections();
     proxy.close();
+    own?.kill();
+    own = undefined;
   });
 
   test('a saved page is shown when the site does not answer in time', async ({ page }) => {
@@ -723,6 +734,7 @@ test.describe('a site that changes', () => {
     });
 
     test(`the list of saved pages goes when the account changes in another tab${where}`, async ({ page, context }) => {
+      if (lang === 'de') await withLanguages();
       await signUp(page);
       const mine = (await context.cookies(url)).find((c) => c.name === 'lh_account')!.value;
       await save(page, url + LESSON);
@@ -748,6 +760,7 @@ test.describe('a site that changes', () => {
     });
 
     test(`an address with two slashes does not bring in the page of another site${where}`, async ({ page, context, browser }) => {
+      if (lang === 'de') await withLanguages();
       const asked: string[] = [];
       const other = createServer((req, res) => {
         asked.push(`${req.method} ${req.url}`);
@@ -844,6 +857,7 @@ test.describe('a site that changes', () => {
   const langOf = (page: Page, text: string) => page.getByText(text, { exact: true }).evaluate((el) => el.closest('[lang]')!.getAttribute('lang'));
 
   test('a saved page keeps its language and says so, until it is saved again in the one chosen', async ({ page, context }) => {
+    await withLanguages();
     const speak = (lang: string) => context.addCookies([{ name: 'lang', value: lang, url }]);
     const saved = page.getByTestId('saved');
     await speak('de');
@@ -901,6 +915,7 @@ test.describe('a site that changes', () => {
   });
 
   test('without a connection, someone who chose German is told so in German', { tag: '@a11y' }, async ({ page, context }) => {
+    await withLanguages();
     await context.addCookies([{ name: 'lang', value: 'de', url }]);
     await save(page, url + ALPHABET, 'de');
     down = true;
@@ -926,6 +941,7 @@ test.describe('a site that changes', () => {
   });
 
   test('a page saved in English says so in German, until another page is opened', { tag: '@a11y' }, async ({ page, context }) => {
+    await withLanguages();
     await save(page, url + ALPHABET);
     change = (path, body) => (path === '/api/offline' ? 'no' : body);
     await context.addCookies([{ name: 'lh_lang', value: 'de', url }]);
@@ -946,11 +962,12 @@ test.describe('a site that changes', () => {
     await expect(savedIn(page)).toHaveCount(0);
   });
 
-  test('an account that changes its language in another tab is told in that one, and only of its own pages', async ({ page, context, baseURL }) => {
+  test('an account that changes its language in another tab is told in that one, and only of its own pages', async ({ page, context }) => {
+    await withLanguages();
     await signUp(page);
     await save(page, url + LESSON); // in English, and this tab stays open
     const other = await context.newPage();
-    await other.goto(`${baseURL}/about`);
+    await other.goto(new URL('/about', app).href);
     await other.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' }).click();
     await expect(other.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' })).toHaveAttribute('aria-pressed', 'true');
     down = true;
@@ -970,6 +987,7 @@ test.describe('a site that changes', () => {
   });
 
   test('a tab from before the language was changed saves what the site shows now', async ({ page, context }) => {
+    await withLanguages();
     await context.addCookies([{ name: 'lang', value: 'de', url }]);
     await page.goto(url + ALPHABET);
     const save = box(page).getByRole('button', { name: 'Für offline speichern' });
