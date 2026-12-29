@@ -40,7 +40,7 @@ blocks:
         A date goes from large to small: year, month, day. The day has a his or her ending: május
         harmadika (the third of May). For on, add -n: május harmadikán. The first of May is május
         elseje, and on the first of May is május elsején. Years are read as one number, and in
-        takes -ban or -ben: kétezer-húszban (in 2020).
+        takes -ban or -ben: kétezerhúszban (in 2020).
   - type: table
     lang: [en, hu, en]
     payload:
@@ -66,7 +66,7 @@ blocks:
       english: "The train was an hour and a half late."
   - type: example
     payload:
-      hungarian: "Kétezer-húszban költöztem Budapestre."
+      hungarian: "Kétezerhúszban költöztem Budapestre."
       english: "I moved to Budapest in 2020."
   - type: callout
     payload:
