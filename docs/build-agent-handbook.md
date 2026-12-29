@@ -72,7 +72,7 @@ When the package is merged, remove what you made. The first three lines apply to
 
 ```bash
 scripts/test-stack.sh down
-source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp down --rmi local
+source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp --profile pron down --rmi local
 source scripts/dev-env.sh && for db in "$LH_DB" "$LH_DB"_{content,lock,import,levels}; do docker exec pg-dev dropdb -U hungarian --if-exists --force "$db"; done
 cd .. && git worktree remove lh-<package id>
 ```
@@ -87,6 +87,8 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
 | `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
 | `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
+| `scripts/dev-setup.sh --with-pron` | Also builds and starts the pronunciation service in Docker, on port `LH_PORT` + 6000, and `dev-env.sh` then sets `PRON_BASE_URL` to it. The first build downloads about 3 GB, and it needs up to 4 GB of memory. |
+| `cd services/pron && uv run pytest` | The pronunciation service's tests, without its models. `verify.sh` does not run them either. If you change `judge.py`, also run the lab's tests (`tools/pron-lab`). |
 | `scripts/dev-setup.sh --with-dictionary` | Imports the full dictionary (the 44 MB Hungarian extract, fetched once into `~/.cache/magyarul/`) instead of the sample. `--raw-dictionary` uses the raw 3 GB extract: only to move to a newer source. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
@@ -147,9 +149,10 @@ No test may call a real service or need a key.
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
+| Pronunciation service | `PRON_BASE_URL=mock` (off in production; unset is off everywhere) | Every word of a sound pair was said as the other one. A sentence was judged and gets no remark. |
 | Spoken replies (ElevenLabs) | `ELEVENLABS_API_KEY` unset (never in production) | Half a second of silence, MP3 |
 
-`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `ELEVENLABS_API_KEY`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL ELEVENLABS_API_KEY` after sourcing `dev-env.sh`.
+`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `ELEVENLABS_API_KEY`, and set `PRON_BASE_URL=mock`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL ELEVENLABS_API_KEY` after sourcing `dev-env.sh`.
 
 
 Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.

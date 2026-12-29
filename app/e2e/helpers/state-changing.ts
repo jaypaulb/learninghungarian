@@ -11,6 +11,7 @@ export const STATE_CHANGING = [
   '/api/words/known',
   '/api/words/deck',
   '/api/speech',
+  '/api/pronounce',
   '/api/speak',
   '/api/conversation',
   '/api/conversation/transcribe',

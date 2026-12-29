@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import type { Voice } from '$lib/voice';
+import { fetchWhole } from '../../../../scripts/fetch-whole.mjs';
 import { REPLY_MODEL, speechRequest, validKey, VOICES } from '../../../../scripts/voices.mjs';
 
 // Half a second of silence, MP3 (ffmpeg anullsrc).
@@ -98,13 +99,8 @@ export async function keep(id: string, audio: Clip, maxBytes = CACHE_BYTES) {
 /** Never the response body in an error: it is not ours and may repeat what we sent. */
 async function buy(key: string, path: string, body: string): Promise<{ status: number; audio?: Clip }> {
   try {
-    const res = await fetch(`https://api.elevenlabs.io/v1/${path}`, {
-      method: 'POST',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      redirect: 'error', // the key goes to ElevenLabs only
-      headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-      body
-    });
+    const headers = { 'xi-api-key': key, 'Content-Type': 'application/json' };
+    const res = await fetchWhole(`https://api.elevenlabs.io/v1/${path}`, { method: 'POST', headers, body }, TIMEOUT_MS);
     if (!res.ok) return { status: res.status };
     const audio = new Uint8Array(await res.arrayBuffer());
     if (audio.length && res.headers.get('content-type')?.startsWith('audio/')) return { status: res.status, audio };

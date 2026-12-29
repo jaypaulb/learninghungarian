@@ -30,6 +30,7 @@ strings:
   Ask a partner to read the answer aloud. Write what you hear.: Lass dir die Lösung von jemandem vorlesen. Schreib auf, was du hörst.
   Ask for a new password: Neues Passwort anfordern
   Audio failed to play: Die Aufnahme konnte nicht abgespielt werden
+  "Automatic feedback, may be wrong. It is not a mark: only one sound was checked.": "Automatische Rückmeldung, sie kann falsch sein. Das ist keine Bewertung: Geprüft wurde nur ein einziger Laut."
   Back to curriculum: Zurück zur Kursübersicht
   Back to sign in: Zurück zur Anmeldung
   "Be honest: this schedules when you'll see the word again.": "Sei ehrlich: Davon hängt ab, wann du das Wort wiedersiehst."
@@ -42,6 +43,7 @@ strings:
   Check: Prüfen
   Checking…: Wird geprüft …
   Choose the meaning of “{text}”.: Was bedeutet „{text}“?
+  "Compare with the model": "Mit der Aufnahme vergleichen"
   Continue: Weiter
   Continue from exercise {n} of {total}: Weiter ab Übung {n} von {total}
   Continue where you left off: Mach da weiter, wo du aufgehört hast
@@ -112,6 +114,7 @@ strings:
   Honest labels.: Ehrliche Kennzeichnung.
   Hungarian, from zero to B2. Free.: Ungarisch, von null bis B2. Kostenlos.
   "I heard:": "Ich habe gehört:"
+  "In {word}, the {sound} sounded like {heard}.": "In {word} klang das {sound} wie {heard}."
   It’s on our side. Try again in a moment; your progress is saved as you go.: Der Fehler liegt bei uns. Versuch es gleich noch einmal; dein Fortschritt wird laufend gespeichert.
   "Keep this page open: we keep trying to send it.": "Lass diese Seite offen: Wir versuchen weiter, sie zu senden."
   "Keep this page open: we keep trying to send them.": "Lass diese Seite offen: Wir versuchen weiter, sie zu senden."
@@ -133,6 +136,7 @@ strings:
     Seite nicht steht, dass sie von ungarischen Muttersprachlern geprüft ist, kann hier und da ein Fehler stecken. Hast du
     einen gefunden? Nutze in der Lektion „Korrektur oder Verbesserung vorschlagen“.
   Let's begin!: Fangen wir an!
+  "Listen to the model again and compare.": "Hör dir die Aussprache zum Vergleich noch einmal an."
   Listen, then {task}.: Hör zu und {task}.
   "Listen: {task}": Hör zu. {task}
   Load the page again: Seite neu laden
@@ -154,6 +158,7 @@ strings:
   No codes?: Keine Codes?
   No content imported yet.: Noch keine Inhalte importiert.
   No passkey was used. Try again, or carry on without one.: Es wurde kein Passkey benutzt. Versuch es noch einmal oder mach ohne weiter.
+  "No remark on the sound we checked. Play the sentence again and compare it with how you said it.": "Zu dem Laut, den wir geprüft haben, gibt es nichts anzumerken. Spiel den Satz noch einmal ab und vergleiche ihn mit deiner Aussprache."
   Not starting from zero?: Du fängst nicht bei null an?
   Not yet. Keep practising!: Noch nicht. Üb weiter!
   Not signed in: Du bist nicht angemeldet.
@@ -185,6 +190,7 @@ strings:
   Record: Aufnehmen
   Recovery code: Wiederherstellungscode
   Reload: Neu laden
+  "Report this hint": "Diesen Hinweis melden"
   Review: Wiederholen
   Review now: Jetzt wiederholen
   Review queue: Prüfliste
@@ -229,6 +235,7 @@ strings:
   "That email address is too long: 254 characters at most.": "Diese E-Mail-Adresse ist zu lang: höchstens 254 Zeichen."
   That email is already registered. Sign in instead.: Diese E-Mail-Adresse ist schon registriert. Melde dich stattdessen an.
   That passkey did not work here. Use your password or a recovery code.: Dieser Passkey hat hier nicht funktioniert. Nutze dein Passwort oder einen Wiederherstellungscode.
+  "That recording is too long to send. Try a shorter one.": "Diese Aufnahme ist zu lang zum Senden. Versuch es mit einer kürzeren."
   The account that is signed in has changed.: Es ist jetzt ein anderes Konto angemeldet.
   The account that is signed in has changed. Load this page again.: Es ist jetzt ein anderes Konto angemeldet. Lade diese Seite neu.
   The language has been changed. Load this page again.: Die Sprache wurde geändert. Lade diese Seite neu.
@@ -241,7 +248,6 @@ strings:
     Der Teil vor dem @ fehlt oder enthält ein Leerzeichen, eine Klammer, ein Anführungszeichen, ein Komma,
     einen Doppelpunkt, ein Semikolon oder einen Backslash.
   The path runs from the alphabet to B2, one of the levels of the ECL language exam.: Der Weg führt vom Alphabet bis B2, einer der Stufen der ECL-Sprachprüfung.
-  The recording is too large.: Die Aufnahme ist zu groß.
   "The rule on one page, with examples": Die Regel auf einer Seite, mit Beispielen
   The site has just been updated. Load this page again, then save it.: Die Website wurde gerade aktualisiert. Lade diese Seite neu und speichere sie dann.
   The tutor is unavailable right now.: Der Tutor ist gerade nicht verfügbar.
@@ -280,6 +286,7 @@ strings:
   Use a passkey: Passkey benutzen
   Use a recovery code: Wiederherstellungscode benutzen
   We can’t find that page: Wir finden diese Seite nicht
+  "We could not check a sound in this one. Play the sentence again and compare it yourself.": "Hier konnten wir keinen Laut prüfen. Spiel den Satz noch einmal ab und vergleiche selbst."
   Welcome back.: Willkommen zurück.
   What is on this page stays here until you are online again.: Was auf dieser Seite steht, bleibt hier, bis du wieder online bist.
   "What this lesson taught, in a story": "Was du in dieser Lektion gelernt hast, in einer Geschichte"
@@ -294,6 +301,7 @@ strings:
   You are part-way through a session: Du bist mitten in einer Einheit
   You are signed in now.: Du bist jetzt angemeldet.
   You are signed out now.: Du bist jetzt abgemeldet.
+  "You have used today's speech checking. It comes back tomorrow.": "Deine Sprachprüfung für heute ist aufgebraucht. Morgen kannst du wieder sprechen."
   You may email me the outcome of this suggestion (uses your sign-in address).: Ich möchte per E-Mail
     erfahren, was aus diesem Vorschlag wird (an die Adresse, mit der ich mich anmelde).
   Your account: Dein Konto

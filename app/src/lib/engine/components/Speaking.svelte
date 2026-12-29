@@ -6,6 +6,7 @@
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
+  import { MAX_AUDIO_BYTES, TOO_LARGE } from '$lib/speech/record';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = { promptText: string; expected: string; audioUrl?: string; translation?: string };
@@ -22,6 +23,9 @@
   let result = $state<AnswerClass | null>(null);
   let recorder: MediaRecorder | null = null;
   let chunks: BlobPart[] = [];
+  // A hint on one sound, beside the result and never part of it. Loaded only while the site gives such hints.
+  let SoundHint = $state<typeof import('./SoundHint.svelte').default>();
+  let said = $state<Blob>();
 
   async function start() {
     if (!['idle', 'done', 'unavailable', 'error'].includes(phase)) return;
@@ -33,6 +37,7 @@
     // someone is signed in who has signed out in another tab.
     if (!$page.data.user) return void (phase = 'signin');
     phase = 'starting';
+    said = undefined;
     const session = await fetch('/api/progress/merge').catch(() => null);
     if (session?.status === 401) return void (phase = 'signin');
     if (!session?.ok) return void (phase = 'error');
@@ -61,6 +66,14 @@
   }
 
   async function upload(blob: Blob, accountId: string) {
+    if (blob.size > MAX_AUDIO_BYTES) {
+      unavailable = TOO_LARGE;
+      return void (phase = 'unavailable');
+    }
+    if ($page.data.pronunciation) {
+      said = blob;
+      import('./SoundHint.svelte').then((m) => (SoundHint = m.default), () => {});
+    }
     try {
       // /api/speech records the answer; reporting it with the same event keeps it counted once.
       const event = newAnswerEvent(accountId); // the account it was recorded in
@@ -126,4 +139,5 @@
       <p class="mt-2 text-sm text-error">{$offline ? $t(NEEDS_CONNECTION) : $t("Couldn't check that. Try again!")}</p>
     {/if}
   </div>
+  {#if SoundHint && said}<SoundHint audio={said} {exerciseId} model={payload.audioUrl} shown={phase === 'done'} />{/if}
 </div>

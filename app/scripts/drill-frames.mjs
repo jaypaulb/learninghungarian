@@ -29,11 +29,15 @@ const capital = (/** @type {string} */ s) => s.charAt(0).toUpperCase() + s.slice
 const sounds = (/** @type {string} */ word) =>
   word.replace(/lly/g, 'jj').replace(/ly/g, 'j').match(/dzs|(?:c|zz?)s|cs|ccs|(?:gg?|nn?|tt?)y|ss?z|dz|(.)\1|./gu) ?? [];
 
-/** True if two words have the same number of sounds and differ in exactly one of them. */
-export function oneSoundApart(/** @type {string} */ a, /** @type {string} */ b) {
+/** The one sound in which two words differ, as each of them has it. Undefined if they differ in more, or in none. */
+export function soundsApart(/** @type {string} */ a, /** @type {string} */ b) {
   const [x, y] = [sounds(a), sounds(b)];
-  return x.length === y.length && x.filter((s, i) => s !== y[i]).length === 1;
+  const apart = x.flatMap((s, i) => (s === y[i] ? [] : [[s, y[i]]]));
+  return x.length === y.length && apart.length === 1 ? apart[0] : undefined;
 }
+
+/** True if two words have the same number of sounds and differ in exactly one of them. */
+export const oneSoundApart = (/** @type {string} */ a, /** @type {string} */ b) => soundsApart(a, b) !== undefined;
 
 /** True if the tiles, in this order, are the whole sentence: `answer` adds only the capital and the closing `.`, `?` or `!`. */
 export const tilesMake = (/** @type {string[]} */ words, /** @type {string} */ answer) =>

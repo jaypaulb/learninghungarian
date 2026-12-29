@@ -28,6 +28,10 @@ export SMOKE_BASE_URL="$ORIGIN"
 # Without the variable the app uses its mock.
 LH_NLP_ADDR="$(docker port "lh-nlp-$LH_SLUG-nlp-1" 8001 2>/dev/null | head -n 1)" || LH_NLP_ADDR=
 if [ -n "$LH_NLP_ADDR" ]; then export NLP_BASE_URL="http://$LH_NLP_ADDR"; else unset NLP_BASE_URL; fi
+# Hints on single sounds: `mock`, or the service, if `dev-setup.sh --with-pron` has it running. Unset is off, as in production.
+LH_PRON_ADDR="$(docker port "lh-nlp-$LH_SLUG-pron-1" 8002 2>/dev/null | head -n 1)" || LH_PRON_ADDR=
+export PRON_BASE_URL="${LH_PRON_ADDR:+http://$LH_PRON_ADDR}"
+export PRON_BASE_URL="${PRON_BASE_URL:-mock}"
 # Signs `npm run dev` in. test-stack.sh removes it, because the tests need visitors.
 export DEV_USER_EMAIL=dev@example.com
 export AI_PROVIDER=mock STT_PROVIDER=mock AUTH_RATE_LIMIT=off IMPORT_DRAFTS=1
