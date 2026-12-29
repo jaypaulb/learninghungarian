@@ -11,6 +11,8 @@ declare global {
       user: User | null;
       /** Which account that is, as the script-readable cookie has it. */
       accountMarker: string | null;
+      /** The language of the explanations and the interface, `en` unless the learner chose another. */
+      lang: string;
     }
     // interface PageData {}
     // interface Platform {}

@@ -1,0 +1,136 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Mark direct objects with -t
+    de: Direkte Objekte mit -t kennzeichnen
+  objectives[1]:
+    en: Insert the right linking vowel (házat, kertet, könyvet)
+    de: Den richtigen Bindevokal einfügen (házat, kertet, könyvet)
+  objectives[2]:
+    en: Order a coffee, buy a ticket — real object sentences
+    de: Einen Kaffee bestellen, eine Fahrkarte kaufen — echte Sätze mit Objekt
+  blocks[0].text:
+    en: English shows the object by position (I see THE HOUSE). Hungarian marks it with -t on the noun, which is
+      why word order is so free. Whatever gets the -t is the thing acted upon.
+    de: Im Deutschen erkennst du das Objekt oft am Artikel (Ich sehe DEN GARTEN). Das Ungarische hängt dafür ein
+      -t an das Substantiv, und deshalb ist die Wortstellung so frei. Was das -t trägt, ist das, worauf sich
+      die Handlung richtet.
+  blocks[1].headers:
+    en:
+      - Base
+      - Accusative
+      - Rule
+    de:
+      - Grundform
+      - Akkusativ
+      - Regel
+  blocks[1].rows:
+    en:
+      - - kávé
+        - kávét
+        - "after a vowel: just -t (final a/e lengthens: almát)"
+      - - ház
+        - házat
+        - "back-vowel consonant ending: -at here, -ot in other words"
+      - - kert
+        - kertet
+        - "front-vowel consonant ending: -et"
+      - - gyümölcs
+        - gyümölcsöt
+        - "front-rounded: -öt"
+      - - asztal
+        - asztalt
+        - some consonants (l, r, n, ny, s, sz, z, zs, j) often take bare -t
+    de:
+      - - kávé
+        - kávét
+        - "nach einem Vokal: nur -t (a/e am Ende wird lang: almát)"
+      - - ház
+        - házat
+        - "hintere Vokale, Konsonant am Ende: hier -at, bei anderen Wörtern -ot"
+      - - kert
+        - kertet
+        - "vordere Vokale, Konsonant am Ende: -et"
+      - - gyümölcs
+        - gyümölcsöt
+        - "vorn und gerundet: -öt"
+      - - asztal
+        - asztalt
+        - nach manchen Konsonanten (l, r, n, ny, s, sz, z, zs, j) steht oft nur -t
+  blocks[2].english:
+    en: I'd like a coffee and two apples.
+    de: Ich hätte gern einen Kaffee und zwei Äpfel.
+  blocks[3].text:
+    en: Learn nouns together with their -t form — the linking vowel follows vowel harmony, but which consonants
+      take bare -t is best absorbed word by word.
+    de: Lerne Substantive gleich zusammen mit ihrer Form auf -t — der Bindevokal folgt der Vokalharmonie, aber
+      nach welchen Konsonanten nur -t steht, prägst du dir am besten Wort für Wort ein.
+  exercises[ex1].instruction:
+    en: Put into the accusative
+    de: Setze das Wort in den Akkusativ
+  exercises[ex1].translation:
+    en: coffee -> (a) coffee as object
+    de: Kaffee -> (einen) Kaffee als Objekt
+  exercises[ex2].instruction:
+    en: Put into the accusative
+    de: Setze das Wort in den Akkusativ
+  exercises[ex2].translation:
+    en: house -> house as object (-at, back vowel)
+    de: Haus -> Haus als Objekt (-at, hinterer Vokal)
+  exercises[ex3].instruction:
+    en: Put into the accusative
+    de: Setze das Wort in den Akkusativ
+  exercises[ex3].translation:
+    en: garden -> garden as object (-et, front vowel)
+    de: Garten -> Garten als Objekt (-et, vorderer Vokal)
+  exercises[ex4].prompt:
+    en: Kérek egy almá___. (I'd like an apple.)
+    de: Kérek egy almá___. (Ich hätte gern einen Apfel.)
+  exercises[ex4].hint:
+    en: Final -a lengthens to á, then just -t.
+    de: Das -a am Ende wird zu á, dann folgt nur -t.
+  exercises[ex4].translation:
+    en: I'd like an apple.
+    de: Ich hätte gern einen Apfel.
+  exercises[ex5].prompt:
+    en: Which word is the OBJECT in 'Péter látja a filmet'?
+    de: Welches Wort ist das OBJEKT in „Péter látja a filmet“?
+  exercises[ex5].options:
+    en:
+      - a filmet (it carries -t)
+      - Péter
+      - látja
+    de:
+      - a filmet (es trägt das -t)
+      - Péter
+      - látja
+  exercises[ex6].translation:
+    en: I'd like a coffee.
+    de: Ich hätte gern einen Kaffee.
+  exercises[ex7].back:
+    en: "book (accusative: könyvet)"
+    de: "Buch (Akkusativ: könyvet)"
+  exercises[ex8].intro:
+    en: At the market.
+    de: Auf dem Markt.
+  exercises[ex8].gaps[0].translation:
+    en: I'd like two apples and a pear.
+    de: Ich hätte gern zwei Äpfel und eine Birne.
+  exercises[ex8].gaps[1].translation:
+    en: Here you are! Thank you for the purchase!
+    de: Bitte sehr! Danke für den Einkauf!
+  exercises[ex9].translation:
+    en: I'd like a coffee and two apples.
+    de: Ich hätte gern einen Kaffee und zwei Äpfel.
+  srsItems[vocab:kave].back:
+    en: coffee
+    de: Kaffee
+  srsItems[vocab:konyv].back:
+    en: book
+    de: Buch
+  srsItems[grammar:accusative-t].front:
+    en: I see the house (Hungarian object marking)
+    de: Ich sehe das Haus (wie das Ungarische das Objekt kennzeichnet)
+  srsItems[grammar:accusative-t].back:
+    en: Látom a házAT — the -t marks the object, not position
+    de: Látom a házAT — das -t kennzeichnet das Objekt, nicht die Stellung im Satz

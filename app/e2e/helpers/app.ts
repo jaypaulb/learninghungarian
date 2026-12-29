@@ -13,7 +13,7 @@ const APP = fileURLToPath(new URL('../..', import.meta.url));
 export function copyApp(): string {
   const copy = mkdtempSync(join(tmpdir(), 'lh-app-'));
   // The app imports a few modules from scripts/, and some pages read content/ when built.
-  for (const name of ['src', 'scripts', 'content', 'package.json', 'tsconfig.json', 'svelte.config.js', 'vite.config.ts', 'tailwind.config.js', 'postcss.config.js']) {
+  for (const name of ['src', 'scripts', 'content', 'i18n', 'package.json', 'tsconfig.json', 'svelte.config.js', 'vite.config.ts', 'tailwind.config.js', 'postcss.config.js']) {
     cpSync(join(APP, name), join(copy, name), { recursive: true });
   }
   symlinkSync(join(APP, 'node_modules'), join(copy, 'node_modules'));

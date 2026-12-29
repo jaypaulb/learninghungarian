@@ -6,10 +6,9 @@ PRODUCT.md (energetic & encouraging).
 
 ## Theme
 
-Light, single theme. Scene: an adult learner at the kitchen table in the
+Follow the device by default, with a Light or Dark override in the footer. Scene: an adult learner at the kitchen table in the
 evening or on a phone during a commute; ambient light varies, text-heavy
-Hungarian content must stay maximally legible — light surfaces with warm
-accents. (Dark mode is a future nicety, not a default.)
+Hungarian content must stay maximally legible — both palettes use the same semantic tokens. The values below describe the light palette.
 
 ## Color
 

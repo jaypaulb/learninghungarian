@@ -3,7 +3,7 @@
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
-  import { isSwitchedOff, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
+  import { isSwitchedOff, LANGUAGES, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 
@@ -26,9 +26,11 @@
     ['downloads', 'Printing and downloads'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
+    ['theme', 'Light and dark themes'],
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
+    ...(LANGUAGES ? [['language', 'Explanations in another language']] : []),
     ...(OFFLINE ? [['offline', 'Without a connection']] : []),
     ...(OFFLINE_REVIEWS ? [['offline-reviews', 'Offline reviews']] : []),
     ...(data.placement ? [['placement', 'Placement test']] : []),
@@ -235,6 +237,14 @@
     {@render section('forms', 'forms', 'The page of a verb: the rule, then the present tense with the indefinite and definite forms side by side.', forms)}
   {/if}
 
+  {#snippet theme()}
+    <p>
+      At the bottom of any page, choose “Light” or “Dark” under “Theme”. This browser remembers your choice,
+      even when you sign out. Choose “Follow the device” to switch automatically when your device does.
+      That’s how the site starts.
+    </p>
+  {/snippet}
+  {@render section('theme', 'theme', 'The Theme menu at the bottom of the page, set to Dark.', theme)}
   {#if $page.data.dictionary}
     {#snippet saveWord()}
       <p>
@@ -268,6 +278,26 @@
     </p>
   {/snippet}
   {@render section('visitor', 'visitor', 'The question after signing in: add this device’s progress to your account, or discard it.', visitor)}
+
+  {#if LANGUAGES}
+  {#snippet language()}
+    <p>
+      At the foot of every page, under “Language of the explanations”, choose Deutsch (German) or English. The menu,
+      Today, the list of lessons, the lessons of level A1 and the pages for signing in then change to that language.
+      The Hungarian and the recordings stay as they are.
+    </p>
+    <p>
+      The German was made by a machine and has not yet been checked by a native speaker. A line at the top of each
+      page says so. A page or lesson that has no German yet is shown in English, and that line says so too. What a word
+      means when you tap it is always in English.
+    </p>
+    <p>
+      Signed in, your choice is kept in your account and follows you to your other devices. Without an account it is kept
+      in this browser. If you find a mistake, use “Suggest a correction or improvement” at the end of the lesson.
+    </p>
+  {/snippet}
+  {@render section('language', 'language', 'An exercise of the alphabet lesson with its question and choices in German.', language)}
+  {/if}
 
   {#if OFFLINE}
   {#snippet offline()}
@@ -670,6 +700,14 @@
       finish). The result is in English: your points, whether you passed, and why each answer is right. No question comes
       up in two of the mocks.
     </p>
+    {#if data.citizenship}
+      <p>
+        <a href="/exams/citizenship" class={link}>Study for the citizenship exam</a> has the same parts: a word list{#if read}, stories{/if} and a practice quiz
+        for each of that exam’s nine topics, and five mock exams, which you sit like the ones above. Only the 60 minutes
+        are official there: the 18 questions, their types, the points and the pass mark are our own choice.
+        {#if speaking}Its page also lists ten practice conversations for the oral part, which cover all 20 published pairs of questions.{/if}
+      </p>
+    {/if}
   {/snippet}
   {#snippet examPlan()}
     <p>

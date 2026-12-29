@@ -47,7 +47,7 @@ export async function submitFeedback(opts: {
       .from(feedback)
       .where(and(eq(feedback.userId, opts.userId), gte(feedback.createdAt, hourAgo)));
     if (Number(recent[0].n) >= MAX_PER_HOUR) {
-      throw new FeedbackError('rate_limited', 'too many submissions — try again in an hour');
+      throw new FeedbackError('rate_limited', /* i18n */ 'too many submissions — try again in an hour');
     }
     const [added] = await tx
       .insert(feedback)

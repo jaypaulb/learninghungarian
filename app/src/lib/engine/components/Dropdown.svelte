@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Verdict from './Verdict.svelte';
+  import Marked from '$lib/content/Marked.svelte';
   import { onMount } from 'svelte';
   import type { AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; options: string[]; correct: string; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
+  let { payload, langs = {}, help, onResult }: { payload: { prompt: string; options: string[]; correct: string; translation?: string }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let result = $state<AnswerClass | null>(null);
   let ready = $state(false); // a choice made before the scripts run would be neither marked nor saved
@@ -18,19 +20,19 @@
 </script>
 
 <div>
-  <p class="text-slate-700">
+  <p class="text-text">
     {#each payload.prompt.split('___') as part, i}
-      {part}{#if i < payload.prompt.split('___').length - 1}<select
+      <Marked text={part} lang={langs.prompt} {help} />{#if i < payload.prompt.split('___').length - 1}<select
           onchange={onChange}
           disabled={!ready}
-          class="mx-1 max-w-[calc(100%-0.5rem)] rounded-md border border-slate-300 px-2 py-1 disabled:opacity-60"
-          aria-label="choose"
+          class="mx-1 max-w-[calc(100%-0.5rem)] rounded-md border border-field-line bg-card px-2 py-1 disabled:opacity-60"
+          aria-label={$t('choose')}
         >
           <option value="">…</option>
-          {#each payload.options as option}<option value={option}>{option}</option>{/each}
+          {#each payload.options as option}<option value={option} lang={langs.options === 'hu' ? 'hu' : help}>{option}</option>{/each}
         </select>{/if}
     {/each}
   </p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if payload.translation}<p lang={help} class="mt-1 text-sm italic text-text-muted">{payload.translation}</p>{/if}
   <Verdict {result} class="block mt-2" />
 </div>

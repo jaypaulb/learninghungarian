@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   // What happens to answers given before signing in. A new account, or one with no answers, gets
   // them at once. An account with answers of its own is asked first.
   import { afterNavigate, invalidateAll } from '$app/navigation';
@@ -75,14 +76,14 @@
 </script>
 
 {#if askFor && askFor === userId}
-  <section aria-label="Progress on this device" class="mx-auto mt-4 max-w-3xl px-4 md:px-8">
+  <section aria-label={$t('Progress on this device')} class="mx-auto mt-4 max-w-3xl px-4 md:px-8">
     <div class="rounded-lg border border-action-line bg-card p-4 text-sm shadow-md">
-      <p class="font-semibold text-text-strong">This device has progress from before you signed in. Add it to your account?</p>
-      {#if failed}<p role="alert" class="mt-1 text-error">That did not work. Check your connection and try again.</p>{/if}
-      {#if busy}<p role="status" class="mt-1 text-text-muted">Adding your answers…</p>{/if}
+      <p class="font-semibold text-text-strong">{$t('This device has progress from before you signed in. Add it to your account?')}</p>
+      {#if failed}<p role="alert" class="mt-1 text-error">{$t('That did not work. Check your connection and try again.')}</p>{/if}
+      {#if busy}<p role="status" class="mt-1 text-text-muted">{$t('Adding your answers…')}</p>{/if}
       <div class="mt-3 flex gap-3">
-        <button disabled={busy} onclick={() => run(() => merge(askFor!))} class="min-h-11 rounded-md bg-action px-4 py-2 font-semibold text-on-action hover:bg-action-hover disabled:opacity-60">Add</button>
-        <button disabled={busy} onclick={discard} class="min-h-11 rounded-md border border-action-line px-4 py-2 font-semibold text-action hover:bg-action-tint disabled:opacity-60">Discard</button>
+        <button disabled={busy} onclick={() => run(() => merge(askFor!))} class="min-h-11 rounded-md bg-action px-4 py-2 font-semibold text-on-action hover:bg-action-hover disabled:opacity-60">{$t('Add')}</button>
+        <button disabled={busy} onclick={discard} class="min-h-11 rounded-md border border-action-line px-4 py-2 font-semibold text-action hover:bg-action-tint disabled:opacity-60">{$t('Discard')}</button>
       </div>
     </div>
   </section>

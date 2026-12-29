@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
@@ -8,7 +9,7 @@
   let { exerciseId, answer, result, saved }: { exerciseId: string; answer: string; result: 'wrong' | 'accent'; saved?: Promise<unknown> } = $props();
 
   const MAX_ANSWER = 500;
-  const UNAVAILABLE = 'The tutor is unavailable right now.';
+  const UNAVAILABLE = /* i18n */ 'The tutor is unavailable right now.';
   let open = $state(false);
   let busy = $state(false);
   let text = $state('');
@@ -27,7 +28,7 @@
       const res = await fetch('/api/tutor/explain', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ exerciseId, answer: answer.slice(0, MAX_ANSWER), result })
+        body: JSON.stringify({ exerciseId, answer: answer.slice(0, MAX_ANSWER), result, lang: $t.lang })
       });
       const body = await res.json().catch(() => null);
       if (res.ok) ({ explanation: text, followUp } = body);
@@ -46,17 +47,17 @@
   }
 </script>
 
-<button onclick={toggle} aria-expanded={open} class="mt-2 min-h-11 rounded-md border border-slate-300 px-3 text-sm font-semibold text-teal-700 hover:bg-slate-50" data-testid="explain">Explain this</button>
+<button onclick={toggle} aria-expanded={open} class="mt-2 min-h-11 rounded-md border border-field-line px-3 text-sm font-semibold text-action hover:bg-panel" data-testid="explain">{$t('Explain this')}</button>
 <div role="status">
   {#if open}
-    <div class="mt-2 rounded-lg bg-teal-50 p-3 text-sm leading-relaxed text-slate-800 ring-1 ring-teal-200" data-testid="explanation">
+    <div class="mt-2 rounded-lg bg-action-tint p-3 text-sm leading-relaxed text-heading ring-1 ring-action-line" data-testid="explanation">
       {#if busy}
-        <p>Thinking…</p>
+        <p>{$t('Thinking…')}</p>
       {:else if problem}
-        <p>{problem}</p>
+        <p>{$t(problem)}</p>
       {:else}
         <p class="whitespace-pre-wrap break-words">{text}</p>
-        {#if followUp}<a href="/tutor" onclick={ask} class="inline-flex min-h-11 items-center font-semibold text-teal-700 underline">Ask a follow-up</a>{/if}
+        {#if followUp}<a href="/tutor" onclick={ask} class="inline-flex min-h-11 items-center font-semibold text-action underline">{$t('Ask a follow-up')}</a>{/if}
       {/if}
     </div>
   {/if}

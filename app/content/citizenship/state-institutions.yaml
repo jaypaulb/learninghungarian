@@ -1,0 +1,278 @@
+id: state-institutions
+title: { en: "The main institutions of the Fundamental Law", hu: "Az Alaptörvény alapvető intézményei" }
+version: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-hol-van-a-nagy-terem
+  - story-huszonhet-ev-mulva
+  - story-a-csaladi-kormany
+  - story-biro-leszek
+words:
+  - { hu: "Alaptörvény", en: "the Fundamental Law (Hungary's constitution)" }
+  - { hu: "alkotmány", en: "constitution" }
+  - { hu: "jogállam", en: "state governed by the rule of law" }
+  - { hu: "hatalom", en: "power" }
+  - { hu: "hatalommegosztás", en: "separation of powers" }
+  - { hu: "Országgyűlés", en: "the National Assembly (Hungary's Parliament)" }
+  - { hu: "képviselő", en: "member of parliament, representative" }
+  - { hu: "választás", en: "election; choice" }
+  - { hu: "választókerület", en: "constituency" }
+  - { hu: "szavaz", en: "to vote" }
+  - { hu: "szavazat", en: "vote" }
+  - { hu: "népszavazás", en: "referendum" }
+  - { hu: "többség", en: "majority" }
+  - { hu: "kétharmad", en: "two thirds" }
+  - { hu: "törvény", en: "law, act" }
+  - { hu: "jogszabály", en: "piece of legislation" }
+  - { hu: "jogalkotás", en: "law-making" }
+  - { hu: "rendelet", en: "decree, regulation" }
+  - { hu: "hatályba lép", en: "to come into force" }
+  - { hu: "kormány", en: "government" }
+  - { hu: "miniszterelnök", en: "prime minister" }
+  - { hu: "miniszter", en: "minister" }
+  - { hu: "köztársasági elnök", en: "president of the republic" }
+  - { hu: "megbízatás", en: "mandate, term of office" }
+  - { hu: "lemond", en: "to resign; to give up" }
+  - { hu: "bizalom", en: "trust, confidence" }
+  - { hu: "Alkotmánybíróság", en: "the Constitutional Court" }
+  - { hu: "alapvető jogok biztosa", en: "the Commissioner for Fundamental Rights" }
+  - { hu: "igazságszolgáltatás", en: "justice (the work of the courts)" }
+  - { hu: "bíróság", en: "court" }
+  - { hu: "bíró", en: "judge" }
+  - { hu: "ítélet", en: "judgment, sentence (of a court)" }
+  - { hu: "ügyészség", en: "prosecution service" }
+  - { hu: "vád", en: "charge, accusation" }
+  - { hu: "Kúria", en: "the Curia (Hungary's highest court)" }
+  - { hu: "költségvetés", en: "budget" }
+  - { hu: "Állami Számvevőszék", en: "the State Audit Office" }
+  - { hu: "honvédség", en: "the Hungarian armed forces" }
+  - { hu: "rendőrség", en: "police" }
+  - { hu: "nemzetbiztonság", en: "national security" }
+  - { hu: "párt", en: "political party" }
+  - { hu: "szakszervezet", en: "trade union" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  elections-act: { title: "Act CCIII of 2011 on the election of members of Parliament", url: "https://njt.jog.gov.hu/jogszabaly/2011-203-00-00" }
+questions:
+  - id: state-institutions-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law and the other laws are binding on everyone, including the bodies of the state."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit jelent az, hogy Magyarország jogállam?"
+      translation: "What does it mean that Hungary is a state governed by the rule of law? (Only lawyers can vote. / The prime minister judges in court. / The laws are written by the judges. / The state must obey the laws too.)"
+      options: ["Csak a jogászok szavazhatnak.", "A miniszterelnök ítélkezik a bíróságon.", "A törvényeket a bírák írják.", "A törvényeket az államnak is be kell tartania."]
+      correctIndex: 3
+  - id: state-institutions-02
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "If at least 200,000 voters ask for it, Parliament must order it. At the request of 100,000 voters, it may."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Legalább hány választópolgár kezdeményezésére köteles az Országgyűlés országos népszavazást elrendelni?"
+      translation: "At the request of at least how many voters must Parliament order a national referendum? (10,000 / 50,000 / 200,000 / 1,000,000)"
+      options: ["10 000", "50 000", "200 000", "1 000 000"]
+      correctIndex: 2
+  - id: state-institutions-03
+    type: dropdown
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The president signs the law and orders its publication. Before signing, the president may send it back to Parliament once, or, under the conditions of the Fundamental Law, to the Constitutional Court."
+    payload:
+      prompt: "Az elfogadott törvényt az Országgyűlés elnöke és ___ írja alá."
+      translation: "An adopted law is signed by the Speaker of Parliament and ___. (the president of the republic / the prosecutor general / the president of the Curia)"
+      options: ["a köztársasági elnök", "a legfőbb ügyész", "a Kúria elnöke"]
+      correct: "a köztársasági elnök"
+  - id: state-institutions-04
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Parliament elects the prime minister. The president of the republic then appoints the ministers whom the prime minister proposes."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki nevezi ki a minisztereket a miniszterelnök javaslatára?"
+      translation: "Who appoints the ministers on the proposal of the prime minister? (the mayor of Budapest / the president of the republic / the Constitutional Court / the Speaker of Parliament)"
+      options: ["a budapesti főpolgármester", "a köztársasági elnök", "az Alkotmánybíróság", "az Országgyűlés elnöke"]
+      correctIndex: 1
+  - id: state-institutions-05
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The State Audit Office is the financial control body of Parliament."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik szerv ellenőrzi, hogyan használják fel a közpénzt?"
+      translation: "Which body checks how public money is used? (the Hungarian Academy of Sciences / the Constitutional Court / the Hungarian Defence Forces / the State Audit Office)"
+      options: ["a Magyar Tudományos Akadémia", "az Alkotmánybíróság", "a Magyar Honvédség", "az Állami Számvevőszék"]
+      correctIndex: 3
+  - id: state-institutions-06
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The professional judges are appointed by the president of the republic."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szervnek mi a feladata? Párosítsa össze!"
+      translation: "What is the task of each body? Match them. the prosecution service / the Constitutional Court / the National Bank of Hungary. Choices: presents the charge in court / annuls laws that conflict with the Fundamental Law / appoints the professional judges / is responsible for monetary policy."
+      left: ["az ügyészség", "az Alkotmánybíróság", "a Magyar Nemzeti Bank"]
+      right: ["képviseli a vádat a bíróságon", "megsemmisíti az Alaptörvénnyel ellentétes jogszabályokat", "kinevezi a hivatásos bírákat", "felelős a monetáris politikáért"]
+      pairs: [[0, 0], [1, 1], [2, 3]]
+  - id: state-institutions-07
+    type: fill_blank
+    points: 3
+    sources: [elections-act]
+    explanation: "106 members are elected in single-member constituencies and 93 from national lists."
+    payload:
+      prompt: "A 199 képviselő közül ___ képviselőt egyéni választókerületben választanak meg."
+      translation: "Of the 199 members of Parliament, ___ are elected in single-member constituencies."
+      answer: "106"
+      accept: ["százhat"]
+  - id: state-institutions-08
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Parliament elects all three. Since 2026, transitional rules also apply to the president of the republic and the Constitutional Court."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Az Alaptörvény általános szabályai szerint hány évre választják őket? Párosítsa össze!"
+      translation: "Under the general rules of the Fundamental Law, for how many years are they elected? Match them. the president of the republic / the members of the Constitutional Court / the president of the State Audit Office. Choices: for nine years / for four years / for twelve years / for five years."
+      left: ["a köztársasági elnök", "az Alkotmánybíróság tagjai", "az Állami Számvevőszék elnöke"]
+      right: ["kilenc évre", "négy évre", "tizenkét évre", "öt évre"]
+      pairs: [[0, 3], [1, 0], [2, 2]]
+  - id: state-institutions-09
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The people normally use this power through elected representatives, and sometimes directly, in a referendum."
+    payload:
+      prompt: "Az Alaptörvény szerint a közhatalom forrása a ___."
+      translation: "According to the Fundamental Law, the source of public power is the ___."
+      answer: "nép"
+      accept: ["magyar nép"]
+  - id: state-institutions-10
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Under the ordinary rules, a government decree cannot conflict with an act, and a local decree cannot conflict with any other legislation."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik jogszabályt ki alkotja? Párosítsa össze!"
+      translation: "Who makes which kind of legislation? Match them. an act / a government decree / a local government decree. Choices: Parliament / the local council / the Government / the Curia."
+      left: ["a törvényt", "a kormányrendeletet", "az önkormányzati rendeletet"]
+      right: ["az Országgyűlés", "a helyi képviselő-testület", "a Kormány", "a Kúria"]
+      pairs: [[0, 0], [1, 2], [2, 1]]
+  - id: state-institutions-11
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law also excludes, for example, the acts on the central budget and central taxes, and duties under international treaties."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miről nem lehet országos népszavazást tartani az Alaptörvény szerint?"
+      translation: "According to the Fundamental Law, on what can no national referendum be held? (on an amendment to the Fundamental Law / on the rules on smoking / on the rules on gambling / on the Sunday opening of shops)"
+      options: ["az Alaptörvény módosításáról", "a dohányzás szabályairól", "a szerencsejátékok szabályairól", "az üzletek vasárnapi nyitvatartásáról"]
+      correctIndex: 0
+  - id: state-institutions-12
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The prime minister's mandate ends, for example, by resignation or when a newly elected Parliament is formed."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mivel szűnik meg a Kormány megbízatása?"
+      translation: "With what does the mandate of the Government end? (with the end of the prime minister's mandate / with the local elections / with the resignation of a single minister / with the last day of the year)"
+      options: ["a miniszterelnök megbízatásának megszűnésével", "a helyi választásokkal", "egyetlen miniszter lemondásával", "az év utolsó napjával"]
+      correctIndex: 0
+  - id: state-institutions-13
+    type: dropdown
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Nobody can tell a judge how to decide a case. Judges cannot be members of a party."
+    payload:
+      prompt: "Az Alaptörvény szerint a bírák az ítélkezés során ___."
+      translation: "According to the Fundamental Law, judges are ___ when they decide cases. (ministers / party members / independent)"
+      options: ["miniszterek", "párttagok", "függetlenek"]
+      correct: "függetlenek"
+  - id: state-institutions-14
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Anyone can turn to the commissioner, who investigates possible violations of fundamental rights."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki kezdeményezheti az alapvető jogok biztosának eljárását?"
+      translation: "Who can ask the Commissioner for Fundamental Rights to act? (only judges / anyone / only members of Parliament / only ministers)"
+      options: ["csak a bírák", "bárki", "csak az országgyűlési képviselők", "csak a miniszterek"]
+      correctIndex: 1
+  - id: state-institutions-15
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The police prevent and investigate crimes, protect public safety and public order, and keep order at the state border."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi a rendőrség egyik alapvető feladata?"
+      translation: "What is one of the basic tasks of the police? (passing judgments / adopting laws / preventing crimes / preparing the budget)"
+      options: ["az ítéletek meghozatala", "a törvények elfogadása", "a bűncselekmények megakadályozása", "a költségvetés elkészítése"]
+      correctIndex: 2
+  - id: state-institutions-16
+    type: fill_blank
+    points: 3
+    sources: [elections-act]
+    explanation: "The limit is 5% for one party. It is higher for a joint list of two or more parties."
+    payload:
+      prompt: "Az összes érvényes listás szavazat legalább hány százalékát kell megszereznie egy párt önálló listájának, hogy mandátumot kapjon? ___"
+      translation: "At least what percentage of all valid list votes must the list of a single party get in order to win seats? ___"
+      answer: "öt"
+      accept: ["5", "5%", "5 %", "öt százalék", "5 százalék", "öt százalékát", "5 százalékát", "öt százalékot", "5 százalékot"]
+  - id: state-institutions-17
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The Government directs the work of the Defence Forces, the police and the security services. The voters elect the members of Parliament."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szervnek mi a feladata? Párosítsa össze!"
+      translation: "What is the task of each body? Match them. the Hungarian Defence Forces / the national security services / the Fiscal Council. Choices: examining whether the central budget is well founded / the military defence of the country / electing the members of Parliament / protecting the independence and lawful order of the country."
+      left: ["a Magyar Honvédség", "a nemzetbiztonsági szolgálatok", "a Költségvetési Tanács"]
+      right: ["a központi költségvetés megalapozottságának vizsgálata", "az ország katonai védelme", "az országgyűlési képviselők megválasztása", "az ország függetlenségének és törvényes rendjének védelme"]
+      pairs: [[0, 1], [1, 3], [2, 0]]
+  - id: state-institutions-18
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Parliament elects the fifteen members with a two-thirds majority."
+    payload:
+      prompt: "Az Alkotmánybíróságnak ___ tagja van."
+      translation: "The Constitutional Court has ___ members."
+      answer: "tizenöt"
+      accept: ["15"]
+  - id: state-institutions-19
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Parties and trade unions can in general be formed freely. A party cannot use public power directly."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szervezetre melyik állítás igaz? Párosítsa össze!"
+      translation: "Which statement is true of which organisation? Match them. a political party / a trade union / the court. Choices: It passes judgment / It takes part in forming the will of the people / It appoints the president of the republic / It protects the interests of employees."
+      left: ["a politikai párt", "a szakszervezet", "a bíróság"]
+      right: ["Ítéletet hoz.", "Részt vesz a nép akaratának kialakításában.", "Kinevezi a köztársasági elnököt.", "Védi a munkavállalók érdekeit."]
+      pairs: [[0, 1], [1, 3], [2, 0]]
+  - id: state-institutions-20
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Every voter's vote counts the same. The voting itself is direct and secret."
+    payload:
+      prompt: "Az Alaptörvény szerint az országgyűlési választásokon a választójog általános és ___."
+      translation: "According to the Fundamental Law, in parliamentary elections the right to vote is universal and ___."
+      answer: "egyenlő"

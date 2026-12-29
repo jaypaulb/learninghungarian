@@ -1,0 +1,128 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Describe things with common adjectives
+    de: Dinge mit häufigen Adjektiven beschreiben
+  objectives[1]:
+    en: Know when adjectives agree (predicate plural) and when they don't (before nouns)
+    de: Wissen, wann sich Adjektive anpassen (als Prädikat im Plural) und wann nicht (vor Substantiven)
+  objectives[2]:
+    en: Build simple descriptions with nagyon (very)
+    de: Einfache Beschreibungen mit nagyon (sehr) bilden
+  blocks[0].headers:
+    en:
+      - Hungarian
+      - English
+      - Opposite
+    de:
+      - Ungarisch
+      - Deutsch
+      - Gegenteil
+  blocks[0].rows:
+    en:
+      - - nagy
+        - big
+        - kicsi (small)
+      - - jó
+        - good
+        - rossz (bad)
+      - - szép
+        - beautiful
+        - csúnya (ugly)
+      - - új
+        - new
+        - régi (old, of things)
+      - - drága
+        - expensive
+        - olcsó (cheap)
+      - - finom
+        - delicious
+        - ""
+      - - fáradt
+        - tired
+        - ""
+    de:
+      - - nagy
+        - groß
+        - kicsi (klein)
+      - - jó
+        - gut
+        - rossz (schlecht)
+      - - szép
+        - schön
+        - csúnya (hässlich)
+      - - új
+        - neu
+        - régi (alt, von Dingen)
+      - - drága
+        - teuer
+        - olcsó (billig)
+      - - finom
+        - lecker
+        - ""
+      - - fáradt
+        - müde
+        - ""
+  blocks[1].text:
+    en: "Before a noun, the adjective never changes: 'a nagy házak' (the big houses). As a predicate it agrees in
+      number: 'A házak nagyok' (the houses are big) — with the plural -k and a linking vowel."
+    de: "Vor einem Substantiv ändert sich das Adjektiv nie: „a nagy házak“ (die großen Häuser). Als Prädikat
+      stimmt es dagegen in der Zahl mit dem Subjekt überein: „A házak nagyok“ (die Häuser sind groß)
+      — mit dem Plural-k und einem Bindevokal."
+  blocks[2].english:
+    en: This coffee is really good!
+    de: Dieser Kaffee ist richtig lecker!
+  exercises[ex1].prompt:
+    en: "The opposite of 'drága':"
+    de: "Das Gegenteil von „drága“:"
+  exercises[ex2].prompt:
+    en: A házak ___. (The houses are big.)
+    de: A házak ___. (Die Häuser sind groß.)
+  exercises[ex3].prompt:
+    en: "'The big houses' — correct form?"
+    de: „Die großen Häuser“ — welche Form ist richtig?
+  exercises[ex4].prompt:
+    en: Ez a leves nagyon ___! (This soup is really good!)
+    de: Ez a leves nagyon ___! (Diese Suppe ist richtig lecker!)
+  exercises[ex4].translation:
+    en: This soup is really good!
+    de: Diese Suppe ist richtig lecker!
+  exercises[ex5].back:
+    en: big
+    de: groß
+  exercises[ex6].translation:
+    en: This coffee is really good.
+    de: Dieser Kaffee ist richtig lecker.
+  exercises[ex7].options:
+    en:
+      - This is very expensive!
+      - This is very cheap!
+      - This is very good!
+    de:
+      - Das ist sehr teuer!
+      - Das ist sehr billig!
+      - Das ist sehr gut!
+  exercises[ex8].instruction:
+    en: Say the opposite
+    de: Sag das Gegenteil
+  exercises[ex8].translation:
+    en: The house is big. -> The house is small.
+    de: Das Haus ist groß. -> Das Haus ist klein.
+  exercises[ex9].translation:
+    en: This coffee is really good!
+    de: Dieser Kaffee ist richtig lecker!
+  srsItems[vocab:nagy].back:
+    en: big
+    de: groß
+  srsItems[vocab:finom].back:
+    en: delicious
+    de: lecker
+  srsItems[vocab:draga].back:
+    en: expensive
+    de: teuer
+  srsItems[grammar:adjective-agreement].front:
+    en: the big houses / the houses are big
+    de: die großen Häuser / die Häuser sind groß
+  srsItems[grammar:adjective-agreement].back:
+    en: a nagy házak / a házak nagyOK — agree only as predicate
+    de: a nagy házak / a házak nagyOK — Anpassung nur als Prädikat

@@ -115,7 +115,7 @@
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
-        class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+        class="mt-1 block w-full rounded-md border border-divider px-3 py-2 text-base font-normal"
       />
     </label>
     {#if !result}
@@ -125,8 +125,8 @@
 {/snippet}
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>
-  <h1 class="mt-2 text-2xl font-bold text-teal-700">Review</h1>
+  <a href="/" class="text-sm text-action hover:underline">&larr; Home</a>
+  <h1 class="mt-2 text-2xl font-bold text-action">Review</h1>
 
   {#if OFFLINE_REVIEWS}
     <SaveOffline path="/review" title="Review" version={1} bytes={{ f: null, m: null }} />
@@ -143,7 +143,7 @@
   {#if restoring}
     <p role="status" class="mt-6 text-text-muted">Checking saved answers…</p>
   {:else if !current}
-    <p class="mt-6 text-slate-600" tabindex="-1" {@attach index > 0 && focus} data-testid="review-done">
+    <p class="mt-6 text-text-muted" tabindex="-1" {@attach index > 0 && focus} data-testid="review-done">
       {queue.length ? 'That’s all for now.' : data.waiting ? 'That’s all for today.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
@@ -156,7 +156,7 @@
           {@attach index > 0 && focus}
           aria-live="polite"
           onclick={() => (flipped = !flipped)}
-          class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
+          class="mt-6 w-full rounded-xl border border-panel-line bg-card p-10 text-center text-xl font-semibold text-text shadow-md hover:bg-panel"
         >
           <span class="sr-only">flip review card:</span>
           {#if flipped}{current.payload.back}{:else}<span lang="hu">{current.payload.front}</span>{/if}
@@ -179,7 +179,7 @@
           </div>
         {/if}
       {:else}
-        <div class="mt-6 rounded-xl border border-slate-200 bg-white p-6 text-center shadow-md" data-testid="review-{current.type}">
+        <div class="mt-6 rounded-xl border border-panel-line bg-card p-6 text-center shadow-md" data-testid="review-{current.type}">
           {#if current.type === 'gap'}
             {@const gap = current.gap}
             <p lang="hu" class="text-xl font-semibold text-text-strong" data-testid="gap-sentence">
@@ -201,10 +201,10 @@
                     {@attach index > 0 && i === 0 && focus}
                     aria-pressed={chosen === option}
                     class="min-h-11 rounded-md border px-3 py-2 text-base {result && option === current.payload.back
-                      ? 'border-emerald-500 bg-success-tint font-semibold'
+                      ? 'border-success-border bg-success-tint font-semibold'
                       : chosen === option
-                        ? 'border-red-400'
-                        : 'border-slate-300 hover:bg-slate-50'}">{option}</button
+                        ? 'border-error-border'
+                        : 'border-field-line hover:bg-panel'}">{option}</button
                   >
                 {/each}
               </div>

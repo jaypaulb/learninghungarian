@@ -31,9 +31,11 @@ app/content/
 └── drills/                    # one file per drill, see "Drills"
 ```
 
+The same texts in another language are in `app/i18n/<language>/`, see "Other languages".
+
 ## Adding a content type
 
-The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `stories` claims `stories` (see [story-authoring](story-authoring.md)), `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)), `cultural` claims `cultural` (below), `drills` claims `drills` and `grammar` claims `grammar`.
+The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `stories` claims `stories` (see [story-authoring](story-authoring.md)), `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)), `cultural` claims `cultural` and `citizenship` ([Exam topics](#exam-topics)), `drills` claims `drills` and `grammar` claims `grammar`.
 
 To add a kind of content, give it its own folder and add an entry to `contentTypes` in `app/scripts/content-types.mjs`. Add it after `course` if it refers to lessons: types are imported in list order.
 
@@ -55,7 +57,7 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 
 ## Mock exams
 
-`content/exams/<exam>/<slug>.yaml`, where `<exam>` is `cultural` or `ecl`. The schema is `examSchema` in `scripts/content-schema.mjs`; `exams/ecl/sample-how-it-works.yaml` is a working example. A paper has `id`, `exam`, `level` (required for `ecl`), `title`, `version`, `status`, `sources`, `passRule` and `sections`. The research in `docs/exams/` decides the format and the rules.
+`content/exams/<exam>/<slug>.yaml`, where `<exam>` is `cultural`, `citizenship` or `ecl`. The schema is `examSchema` in `scripts/content-schema.mjs`; `exams/ecl/sample-how-it-works.yaml` is a working example. A paper has `id`, `exam`, `level` (required for `ecl`), `title`, `version`, `status`, `sources`, `passRule` and `sections`. The research in `docs/exams/` decides the format and the rules.
 
 - Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam), `plays` (default 2) and may have a `text` with its instructions, shown above the recording. With `dialogue: true` it is one recording with two speakers: each line of `audioText` starts with `– `, the woman says the first and the two take turns, 2,000 characters at most. `writing` has `tasks` (below); `speaking` has `stages` (below).
 - `npm run exams:level -- <file>` (needs `--with-nlp --with-dictionary`) says how many words of each section are off the word lists of the paper's level, and which forms are above it. Keep the share under 5%. It guesses which word is meant, so it is a measure to read, not a pass. The instructions of a reading task are left out: they end with a line that starts with `Minta:` (example).
@@ -77,11 +79,19 @@ passRule:
 
 Never present our cultural exam's question types or points per question as the official format: they are not published.
 
-## Cultural knowledge topics
+## Exam topics
+
+Two exams have a study track: the cultural knowledge exam (`content/cultural/`, `/exams/cultural-knowledge`) and the citizenship exam (`content/citizenship/`, `/exams/citizenship`). What differs between them is in `src/lib/exams/tracks.ts`. This section describes the first; for the citizenship exam:
+
+- The nine topics are `CITIZENSHIP_TOPICS` in `scripts/content-schema.mjs`, from the decree ([citizenship.md](exams/citizenship.md)). While none is published, the track's address answers 404 and nothing links to it.
+- A topic lists the ids of its stories under `readers`, in reading order, so a story can serve both exams.
+- A word that a cultural knowledge topic has too must have the same `en`: they share one review card.
+- The mocks are `content/exams/citizenship/mock-<n>.yaml`: 18 questions, two of each topic, 45 points, 27 to pass, 60 minutes. Only the 60 minutes are official, and the pages say so.
+- The oral part is practised in the scenarios `citizenship-oral-<nn>`, which the track page lists by that name. Together they ask both questions of all 20 published pairs.
 
 `content/cultural/<topic>.yaml`, one file for each of the exam's six topics, named after its `id` (`symbols`, `history`, `literature-music`, `institutions`, `rights-duties`, `everyday-life`). The schema is `culturalSchema`. The app reads the files when it is built and shows a topic on `/exams/cultural-knowledge/<topic>`, with the stories whose `examTopic` it is.
 
-- `words`: 30 to 50 pairs of `hu` and `en`, from the topic's readers and `docs/exams/cultural-knowledge-exam.md`. The importer makes each one a review card (`vocab:cultural:<hu>`) with this `en` on its back, so a word may be several words long and need not be in the dictionary. No word may be in two topics.
+- `words`: 30 to 50 pairs of `hu` and `en`, from the topic's readers and `docs/exams/cultural-knowledge-exam.md`. The importer makes each one a review card (`vocab:cultural:<hu>`) with this `en` on its back, so a word may be several words long and need not be in the dictionary. No word may be in two topics of one exam.
 - `sources`: by a short key, the `title` and `url` of each page or document the questions were checked in. For the official study guide add the page, `#page=12`.
 - `questions`: 20, with the ids `<topic>-01` to `<topic>-20`; learners' answers are kept by id, so a replacement asks about the same fact where it can. An item has the shape of a mock exam's (above) and also `sources`, the keys of its own sources, and `payload.translation`, the English of the question and its choices, shown at a tap. Questions 01 to 10 are only in the quiz; 11 to 20 are also in the mocks. In both halves the first five give 2 points and the other five 3.
 - The mocks are `content/exams/cultural/mock-<n>.yaml`. Their one section has `fromBank`, a list of question ids, in place of `parts`: two of each topic, 30 points, and no question in two mocks (`src/lib/server/content/cultural-mocks.test.ts`). A question of a mock is part of it: when one changes, raise the `version` of its topic and of that mock.
@@ -497,6 +507,8 @@ blocks:
 
 The story reader outlines the word being said, in the clips whose words have been timed. The others highlight their sentence only.
 
+The whole library was timed on 2026-12-29. After buying new clips, time them with the two commands below, using `--all` for every clip that has no times yet (dry run first).
+
 ```bash
 cd app
 npm run audio:timings -- --story <id> --dry-run       # or <id>:<sentence id>, or --all
@@ -898,6 +910,54 @@ Pictures follow the same pattern (`app/image-manifest.json`, `npm run assets:pul
   above 10 completion rates will suffer.
 - Curriculum sequence lives in `devdocs/curriculum-plan.md` (52-week map,
   A1→B2); pick the next lesson from there rather than inventing scope.
+
+## Other languages
+
+The lessons explain Hungarian in English. `app/i18n/<language>/` holds the same explanations in another language: `de` (German) is there, for the interface, all A1 lessons and the A1 checkpoint. The Hungarian is never translated or repeated in a way that could change it, and the recordings are the same.
+
+```
+app/i18n/de/
+├── interface.yaml              # menus, buttons, messages: English text -> German
+├── course.yaml                 # titles of modules and lessons, descriptions of modules, names of skills
+├── lessons/a1-numbers.yaml     # one file per lesson, by the lesson's id
+└── assessments/a1-assessment.yaml
+```
+
+A lesson's file has each text with the English it was made from:
+
+```yaml
+reviews: []
+strings:
+  exercises[ex1].prompt:
+    en: What is 45?
+    de: Was ist 45?
+```
+
+- **The app reads these files itself.** They are not imported, so a translation needs no new `version` of the lesson and no database change. It takes effect with the next build.
+- **What has no translation is shown in English.** The same goes for a translation whose `en` is no longer what the lesson says: it is out of date, and the learner gets the correct English instead. A teaching block, an exercise and the list of objectives are each shown in one language only: if one of its texts is missing, out of date or wrong, all of it is in English, so that no choice stands out, and the page says so at that place.
+- **`npm run i18n:check` says what is missing, out of date or wrong.** It fails for a mistake: a gap `___` that got lost, two choices that became the same, a Hungarian word that disappeared, Hungarian that was changed in a table column. The unit tests run the same check. Missing and out-of-date texts are only reported (`-- --strict` fails on them too).
+- **`npm run i18n:check -- add de a2-definite-conjugation`** writes a lesson's texts with an empty `de:` to fill in, and keeps what is there. `course`, `interface` and `a1-assessment` work in place of a lesson's id.
+- **After changing English**, correct the translation as well, or run the check and leave it out of date: set `en` to the new text only when the translation says the same again.
+- **`reviews`** lists who checked the file, `[]` for nobody. Every page says to someone who chose the language that it is machine-translated and has not been checked by a native speaker. That line may go only when a native speaker has checked everything it stands on.
+
+How to write German:
+
+- Say `du` to the learner, everywhere. Quotation marks are „…“.
+- Compare sounds with German, not with English: `s` is like „sch“ in „Schiff“, `sz` like „ß“ in „Fuß“. A short vowel is like the long German one, only short: German „mit“, „Motto“ and „können“ have other vowels. The right choice of an exercise must stay right, and the wrong ones wrong.
+- Say „Prädikat“, „konjugieren“, „Digraph“ and „Nullkopula“, and state a rule by what a word does in the sentence, not by where it stands.
+- In a Hungarian sentence with a note, only the note changes: `a ház___ (in the house)` becomes `a ház___ (im Haus)`.
+
+A text with `{n}` must be right for 1 as well: one translation per plural form, as below, or wording that needs none.
+
+**A further language** is a further folder: `mkdir app/i18n/uk`, then `add uk interface`, `add uk course` and `add uk <lesson>` for each. The choice in the footer shows every folder. A language with more than two plural forms gives a text with `{n}` one translation per form:
+
+```yaml
+"{n} reviews":
+  one: "{n} повторення"
+  few: "{n} повторення"
+  many: "{n} повторень"
+  other: "{n} повторення"
+```
 
 ## Native review
 

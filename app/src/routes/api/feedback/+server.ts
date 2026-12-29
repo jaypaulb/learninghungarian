@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { submitFeedback, FeedbackError } from '$lib/server/feedback/submit';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
-  if (!locals.user) throw error(401, 'Not signed in');
+  if (!locals.user) throw error(401, /* i18n */ 'Not signed in');
   const body = await request.json().catch(() => null);
   if (!body || typeof body.message !== 'string') throw error(400, 'expected { message, lessonId?, exerciseId?, consentContact? }');
   try {

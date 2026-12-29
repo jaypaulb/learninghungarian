@@ -1,3 +1,5 @@
+import { english } from '$lib/i18n';
+import { stepName, type StepName } from '$lib/session/session';
 import { randomUUID } from 'node:crypto';
 import { eq, inArray } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -48,21 +50,22 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     getDb()
       .insert(userSrsState)
       .values(Array.from({ length: n }, (_, i) => ({ userId: me, srsItemId: `card-${i}`, skill: 'reading', modality: 'text', direction: 'recognition' })));
-  const names = async (minutes?: number) => (await composeSession(me, minutes)).map((s) => s.name);
+  const name = (step: StepName) => stepName(step, english).map((p) => p.text).join('');
+  const names = async (minutes?: number) => (await composeSession(me, minutes)).map(name);
   const total = async (minutes: number) => (await composeSession(me, minutes)).reduce((sum, s) => sum + s.minutes, 0);
 
   it('gives a new learner the explanation and first exercises of the first lesson, then a story', async () => {
     expect(await composeSession(me)).toEqual([
       // half of 20 minutes, less 2 for four blocks: 5 exercises
-      { kind: 'lesson', name: 'Lesson: Lesson one, the explanation and exercises 1 to 5', href: '/learn/one?from=next', minutes: 9.5 },
-      { kind: 'story', name: 'Story:', hu: 'T', en: 'E', href: '/read/short', minutes: 4 }
+      { kind: 'lesson', titles: { en: 'Lesson one' }, explanation: true, exercises: { n: 5, first: 1, last: 5 }, href: '/learn/one?from=next', minutes: 9.5 },
+      { kind: 'story', hu: 'T', en: 'E', href: '/read/short', minutes: 4 }
     ]);
   });
 
   it('caps many due reviews at 40% of the time, and at the day’s cap', async () => {
     await due(50);
-    expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', name: '16 reviews in this session', href: '/review?limit=16', minutes: 4 });
-    expect((await composeSession(me, 30))[0]).toMatchObject({ name: '30 reviews', minutes: 7.5 });
+    expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', reviews: 16, more: true, href: '/review?limit=16', minutes: 4 });
+    expect((await composeSession(me, 30))[0]).toMatchObject({ reviews: 30, more: false, minutes: 7.5 });
   });
 
   it('offers only what is left of the day’s reviews, wherever they were done', async () => {
@@ -110,8 +113,8 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     await answer('one', TEN);
     const steps = await composeSession(me, 30);
     expect(steps.map((s) => s.kind)).toEqual(['lesson', 'story', 'speaking']);
-    expect(steps[0].name).toContain('Lesson two, the explanation');
-    expect(steps[2]).toMatchObject({ name: 'Speaking: a phrase from Lesson one', href: '/learn/one#one-ex10' });
+    expect(name(steps[0])).toContain('Lesson two, the explanation');
+    expect(steps[2]).toMatchObject({ titles: { en: 'Lesson one' }, href: '/learn/one#one-ex10' });
   });
 
   it('keeps to the lesson in progress after a finished one was opened again', async () => {

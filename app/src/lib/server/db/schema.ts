@@ -507,7 +507,7 @@ export const userSkillState = pgTable(
 // of the paper in `state`, so a past result still matches what was sat after the paper changes.
 export const exams = pgTable('exams', {
   id: text('id').primaryKey(),
-  exam: text('exam', { enum: ['cultural', 'ecl'] }).notNull(),
+  exam: text('exam', { enum: ['cultural', 'citizenship', 'ecl'] }).notNull(),
   level: cefrTier('level'),
   title: text('title').notNull(),
   description: text('description'),

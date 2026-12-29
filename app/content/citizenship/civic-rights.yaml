@@ -1,0 +1,270 @@
+id: civic-rights
+title: { en: "Basic rights and duties of citizens", hu: "Alapvető állampolgári jogok és kötelezettségek" }
+version: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-jogom-van-hozza
+  - story-hova-lett-a-penzem
+words:
+  - { hu: "jog", en: "right; law" }
+  - { hu: "emberi jog", en: "human right" }
+  - { hu: "alapvető", en: "fundamental, basic" }
+  - { hu: "sérthetetlen", en: "inviolable" }
+  - { hu: "kötelesség", en: "duty" }
+  - { hu: "kötelezettség", en: "obligation" }
+  - { hu: "köteles", en: "obliged, bound (to do something)" }
+  - { hu: "egyenlő", en: "equal" }
+  - { hu: "szabadság", en: "freedom; leave from work" }
+  - { hu: "véleménynyilvánítás", en: "expression of opinion" }
+  - { hu: "gyülekezés", en: "assembly" }
+  - { hu: "egyesülés", en: "association (forming organisations)" }
+  - { hu: "egyesület", en: "association, club" }
+  - { hu: "vallás", en: "religion" }
+  - { hu: "lelkiismeret", en: "conscience" }
+  - { hu: "sajtó", en: "press" }
+  - { hu: "méltóság", en: "dignity" }
+  - { hu: "tulajdon", en: "property" }
+  - { hu: "személyes adat", en: "personal data" }
+  - { hu: "munkavállaló", en: "employee" }
+  - { hu: "pihenőidő", en: "rest time" }
+  - { hu: "sztrájk", en: "strike" }
+  - { hu: "művelődés", en: "education and culture" }
+  - { hu: "szociális biztonság", en: "social security" }
+  - { hu: "egészség", en: "health" }
+  - { hu: "környezet", en: "environment" }
+  - { hu: "nemzetiség", en: "nationality; national minority" }
+  - { hu: "anyanyelv", en: "mother tongue" }
+  - { hu: "megkülönböztetés", en: "distinction; discrimination" }
+  - { hu: "egyezmény", en: "convention, agreement" }
+  - { hu: "kínzás", en: "torture" }
+  - { hu: "véd", en: "to protect" }
+  - { hu: "korlátoz", en: "to limit, to restrict" }
+  - { hu: "megsért", en: "to violate; to offend" }
+  - { hu: "tilos", en: "forbidden" }
+  - { hu: "bűnös", en: "guilty" }
+  - { hu: "adó", en: "tax" }
+  - { hu: "hozzájárul", en: "to contribute; to consent" }
+  - { hu: "haza", en: "homeland" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  guide-p42: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 42", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=42" }
+questions:
+  - id: civic-rights-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Some other rights, such as voting for Parliament, belong to adult Hungarian citizens."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kit illetnek meg az emberi jogok?"
+      translation: "Who has human rights? (only Hungarian citizens / only those who work / every person / only adults)"
+      options: ["csak a magyar állampolgárokat", "csak azokat, akik dolgoznak", "minden embert", "csak a felnőtteket"]
+      correctIndex: 2
+  - id: civic-rights-02
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Everyone has the right to peaceful assembly."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik jogával él az, aki részt vesz egy békés tüntetésen?"
+      translation: "Which right does a person use who takes part in a peaceful demonstration? (the right of assembly / the right to inherit / the right of asylum / the right to property)"
+      options: ["a gyülekezési jogával", "az öröklési jogával", "a menedékjogával", "a tulajdonjogával"]
+      correctIndex: 0
+  - id: civic-rights-03
+    type: dropdown
+    points: 2
+    sources: [fundamental-law]
+    explanation: "People contribute according to their means and their part in the economy. For those who bring up children, the costs of this must be taken into account."
+    payload:
+      prompt: "A közös kiadásokhoz mindenki ___ járul hozzá."
+      translation: "Everyone contributes to the common costs ___. (only if they want to / according to what they can afford / with exactly the same amount)"
+      options: ["csak akkor, ha akar", "a teherbíró képessége szerint", "pontosan ugyanannyival"]
+      correct: "a teherbíró képessége szerint"
+  - id: civic-rights-04
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The limit must also be in proportion to its aim, and the essence of the right must remain."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az általános szabály szerint mikor lehet korlátozni egy alapvető jogot?"
+      translation: "Under the general rule, when can a fundamental right be limited? (if it is absolutely necessary to protect another fundamental right or constitutional value / if the mayor gets angry with somebody / if somebody was born abroad / if it is more convenient for an office)"
+      options: ["ha más alapvető jog vagy alkotmányos érték védelméhez feltétlenül szükséges", "ha a polgármester megharagszik valakire", "ha valaki külföldön született", "ha egy hivatalnak így kényelmesebb"]
+      correctIndex: 0
+  - id: civic-rights-05
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "This is a duty of all citizens. It does not mean that everyone is a soldier: the detailed rules are in separate laws."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki köteles a haza védelmére az Alaptörvény szerint?"
+      translation: "Who has the duty to defend the homeland according to the Fundamental Law? (every foreign tourist / only police officers / only professional soldiers / every Hungarian citizen)"
+      options: ["minden külföldi turista", "csak a rendőrök", "csak a hivatásos katonák", "minden magyar állampolgár"]
+      correctIndex: 3
+  - id: civic-rights-06
+    type: match
+    points: 3
+    sources: [guide-p42]
+    explanation: "The generations follow the order in which the rights developed."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Az emberi jogoknak három generációja van. Melyik jog hova tartozik? Párosítsa össze!"
+      translation: "There are three generations of human rights. Which right belongs where? Match them. first generation: freedoms / second generation: economic and social rights / third generation. Choices: the right to a healthy environment / the right to break the law / freedom of speech / the right to work."
+      left: ["első generáció: szabadságjogok", "második generáció: gazdasági és szociális jogok", "harmadik generáció"]
+      right: ["az egészséges környezethez való jog", "a törvények megsértésének joga", "a szólásszabadság", "a munkához való jog"]
+      pairs: [[0, 2], [1, 3], [2, 0]]
+  - id: civic-rights-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p42]
+    explanation: "The Convention obliges the countries that joined it to guarantee the rights in it to everyone within their jurisdiction."
+    payload:
+      prompt: "Az Emberi Jogok Európai Egyezménye ___-ben született."
+      translation: "The European Convention on Human Rights dates from ___."
+      answer: "1950"
+  - id: civic-rights-08
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "These rights apply within the limits of the law. The Fundamental Law says that Hungary strives to ensure decent housing for everyone, but it promises nobody a free flat."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik jogból mi következik? Párosítsa össze!"
+      translation: "What follows from which right? Match them. the right to stop work / the right to education and culture / the right to free movement. Choices: Primary school is free. / Everyone gets a flat for free. / If I live in Hungary lawfully, I can choose where I live within the limits of the law. / Employees may strike within the limits of the law."
+      left: ["a munkabeszüntetés joga", "a művelődéshez való jog", "a szabad mozgás joga"]
+      right: ["Az általános iskola ingyenes.", "Mindenki ingyen kap lakást.", "Ha jogszerűen élek Magyarországon, a törvény keretei között megválaszthatom, hol lakom.", "A dolgozók törvényes keretek között sztrájkolhatnak."]
+      pairs: [[0, 3], [1, 0], [2, 2]]
+  - id: civic-rights-09
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Everyone has the right to life and to human dignity."
+    payload:
+      prompt: "Egészítse ki az Alaptörvény mondatát! „Az emberi méltóság ___.”"
+      translation: "Complete the sentence from the Fundamental Law. Human dignity is ___."
+      answer: "sérthetetlen"
+  - id: civic-rights-10
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Parents must have their children educated, and whoever damages the environment must repair it or pay for the repair."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik példa melyik kötelességet mutatja? Párosítsa össze!"
+      translation: "Which example shows which duty? Match them. I pay my tax. / I send my child to school. / I pay for the cleaning of the river because I polluted it. Choices: the duty of a parent / contributing to the common costs / defending the homeland / repairing damage to the environment."
+      left: ["Befizetem az adómat.", "Iskolába járatom a gyerekemet.", "Kifizetem a folyó megtisztítását, mert én szennyeztem be."]
+      right: ["a szülő kötelessége", "hozzájárulás a közös kiadásokhoz", "a haza védelme", "a környezeti kár helyreállítása"]
+      pairs: [[0, 1], [1, 0], [2, 3]]
+  - id: civic-rights-11
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Nobody may be tortured or treated in an inhuman way. This right cannot be suspended even in a state of war."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit tilt meg az Alaptörvény minden esetben?"
+      translation: "What does the Fundamental Law forbid in every case? (moving house / strikes / torture / founding a party)"
+      options: ["a költözést", "a sztrájkot", "a kínzást", "a pártalapítást"]
+      correctIndex: 2
+  - id: civic-rights-12
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Everyone is equal before the law, and Hungary guarantees fundamental rights without discrimination."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik szabály véd attól, hogy valakit a neme, a bőrszíne vagy a vallása miatt hátrány érjen?"
+      translation: "Which rule protects people from being put at a disadvantage because of their sex, skin colour or religion? (the protection of property / the right to inherit / the ban on discrimination / the secrecy of elections)"
+      options: ["a tulajdon védelme", "az öröklés joga", "a hátrányos megkülönböztetés tilalma", "a választások titkossága"]
+      correctIndex: 2
+  - id: civic-rights-13
+    type: dropdown
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Employees also have the right to paid leave every year and to healthy and safe working conditions."
+    payload:
+      prompt: "Minden munkavállalónak joga van napi és heti ___."
+      translation: "Every employee has the right to daily and weekly ___. (a new job / a pay rise / rest time)"
+      options: ["új munkahelyhez", "fizetésemeléshez", "pihenőidőhöz"]
+      correct: "pihenőidőhöz"
+  - id: civic-rights-14
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Hungary recognises and protects the freedom and variety of the press."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Egy újság a Kormányt bírálja, és ezért nem büntetik meg. Melyik jog védi?"
+      translation: "A newspaper criticises the Government and is not punished for it. Which right protects it? (the right of asylum / freedom of the press / the right of assembly / the right to inherit)"
+      options: ["a menedékjog", "a sajtószabadság", "a gyülekezési jog", "az öröklési jog"]
+      correctIndex: 1
+  - id: civic-rights-15
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Everyone has the right to a remedy against a decision of a court or an authority that violates their rights."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit tehet az, akinek a jogát egy hivatal döntése megsérti?"
+      translation: "What can a person do if the decision of an office violates their rights? (They can make a new law. / They can dissolve Parliament. / They can appoint a new judge. / They can ask for a legal remedy.)"
+      options: ["Új törvényt hozhat.", "Feloszlathatja az Országgyűlést.", "Kinevezhet egy új bírót.", "Jogorvoslatot kérhet."]
+      correctIndex: 3
+  - id: civic-rights-16
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "They also have the right to education in their mother tongue and can form their own local and national self-governments."
+    payload:
+      prompt: "A Magyarországon élő nemzetiségeknek joguk van a saját kultúrájuk ápolásához és ___ használatához."
+      translation: "The nationalities living in Hungary have the right to maintain their own culture and to use their ___."
+      answer: "anyanyelvük"
+      accept: ["az anyanyelvük", "az anyanyelv", "saját nyelvük", "a saját nyelvük", "nyelvük", "a nyelvük"]
+  - id: civic-rights-17
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "New laws are adopted by Parliament."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki hogyan védi a jogainkat? Párosítsa össze!"
+      translation: "Who protects our rights and how? Match them. the Commissioner for Fundamental Rights / the court / the Constitutional Court. Choices: Can annul an act that conflicts with the Fundamental Law. / Investigates when an office violates someone's fundamental right. / Passes judgment in legal disputes. / Adopts new laws."
+      left: ["az alapvető jogok biztosa", "a bíróság", "az Alkotmánybíróság"]
+      right: ["Megsemmisítheti az Alaptörvénnyel ellentétes törvényt.", "Kivizsgálja, ha egy hivatal megsérti valakinek az alapvető jogát.", "Ítéletet hoz a jogvitákban.", "Új törvényeket fogad el."]
+      pairs: [[0, 1], [1, 2], [2, 0]]
+  - id: civic-rights-18
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "A person whose conscience does not allow the use of weapons serves without them."
+    payload:
+      prompt: "Hadiállapot idején a magyarországi lakóhellyel rendelkező, nagykorú, magyar állampolgárságú ___ katonai szolgálatot teljesítenek."
+      translation: "In a state of war, adult ___ of Hungarian citizenship with a residence in Hungary do military service."
+      answer: "férfiak"
+  - id: civic-rights-19
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Everyone has the right to create organisations and to join them."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik mondathoz melyik jog tartozik? Párosítsa össze!"
+      translation: "Which right belongs to which sentence? Match them. I found an association with my neighbours. / I sell my own car. / I decide how I bring up my child. Choices: the right to property / the parent's right to choose the upbringing / the right of association / the right to vote."
+      left: ["Egyesületet alapítok a szomszédaimmal.", "Eladom a saját autómat.", "Eldöntöm, hogyan nevelem a gyermekemet."]
+      right: ["a tulajdonhoz való jog", "a szülő joga a nevelés megválasztásához", "az egyesülési jog", "a választójog"]
+      pairs: [[0, 2], [1, 0], [2, 1]]
+  - id: civic-rights-20
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "This is the presumption of innocence."
+    payload:
+      prompt: "Senki nem tekinthető ___, amíg a bíróság jogerősen meg nem állapította a büntetőjogi felelősségét."
+      translation: "Nobody can be considered ___ until a court has established their criminal responsibility in a final decision."
+      answer: "bűnösnek"

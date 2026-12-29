@@ -114,7 +114,7 @@
           step="1"
           required
           defaultValue={data.reviewCap}
-          class="mt-1 block w-32 rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+          class="mt-1 block w-32 rounded-md border border-divider px-3 py-2 text-base font-normal"
         />
       </label>
       <button class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover">Save</button>
@@ -154,7 +154,7 @@
               type="password"
               required
               autocomplete="current-password"
-              class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+              class="mt-1 block w-full rounded-md border border-divider px-3 py-2 text-base font-normal"
             />
           </label>
           <button class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover">Confirm</button>
@@ -196,7 +196,7 @@
                 <input type="hidden" name="id" value={p.id} />
                 <button
                   aria-label="Remove {p.name}"
-                  class="min-h-11 rounded-md border border-red-300 px-3 text-sm font-semibold text-error hover:bg-error-tint"
+                  class="min-h-11 rounded-md border border-error-line px-3 text-sm font-semibold text-error hover:bg-error-tint"
                   >Remove</button
                 >
               </form>
@@ -216,7 +216,7 @@
             maxlength="60"
             autocomplete="off"
             placeholder="For example, My phone"
-            class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+            class="mt-1 block w-full rounded-md border border-divider px-3 py-2 text-base font-normal"
           />
         </label>
         <button
@@ -297,7 +297,7 @@
   <section class="mt-8 rounded-xl bg-card p-6 shadow-md">
     <h2 class="text-lg font-semibold text-text">Your data</h2>
     <p class="mt-1 text-sm text-text-muted">
-      Download everything we store about you, or delete your account. What you delete can remain in <a href="/about#backups" class="text-teal-700 underline">backup copies</a> for longer.
+      Download everything we store about you, or delete your account. What you delete can remain in <a href="/about#backups" class="text-action underline">backup copies</a> for longer.
     </p>
     <div class="mt-4 flex flex-wrap items-start gap-3">
       <a
@@ -308,7 +308,7 @@
       <!-- A native disclosure, so that the second step also works without scripts. -->
       <details class="group">
         <summary
-          class="flex min-h-11 w-fit cursor-pointer list-none items-center rounded-md border border-red-300 px-4 text-sm font-semibold text-error hover:bg-error-tint [&::-webkit-details-marker]:hidden"
+          class="flex min-h-11 w-fit cursor-pointer list-none items-center rounded-md border border-error-line px-4 text-sm font-semibold text-error hover:bg-error-tint [&::-webkit-details-marker]:hidden"
         >
           <span class="group-open:hidden">Delete my account</span>
           <span class="hidden group-open:inline">Cancel</span>

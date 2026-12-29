@@ -1,0 +1,457 @@
+id: story-hol-van-a-mez
+title: "Hol van a méz?"
+titleEn: "Where is the honey?"
+level: B1
+series: hungary
+position: 22
+version: 1
+status: reviewed
+minutes: 5
+newWords: ["méh", "méz", "építész", "díszít", "méhkas", "cserép", "nektár", "magyaros"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Wikipedia, Postatakarékpénztár (in Hold utca, opened in 1901; the plans of Ödön Lechner and Sándor Baumgarten; coloured Zsolnay tiles and Hungarian-style flower patterns; beehives on the gable as a sign of collecting and saving; one of the cheapest buildings of its day; today the State Treasury): https://hu.wikipedia.org/wiki/Postatakar%C3%A9kp%C3%A9nzt%C3%A1r"
+  - "Wikipedia, Lechner Ödön (he looked for a Hungarian style; the artists' society gave the building a gold medal, and a minister criticised in Parliament the money spent on it): https://hu.wikipedia.org/wiki/Lechner_%C3%96d%C3%B6n"
+  - "Wikipedia, Munkácsy Mihály (a painter): https://hu.wikipedia.org/wiki/Munk%C3%A1csy_Mih%C3%A1ly"
+  - "Wikipedia, Liszt Ferenc (a composer and pianist): https://hu.wikipedia.org/wiki/Liszt_Ferenc"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Hanna húsz éve mutatja be Budapestet a turistáknak. Ma a Hold utcába visz egy csoportot."
+    en: "Hanna has been showing Budapest to tourists for twenty years. Today she is taking a group to Hold utca."
+    tokens:
+      - { t: "Hanna", g: "Hanna", name: true }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "éve", g: "for years", lemma: "év", parts: ["év", "e"] }
+      - { t: "mutatja", g: "has been showing (with be: introducing)", lemma: "mutat", parts: ["mutat", "ja"] }
+      - { t: "be", g: "(with mutatja: introduces)", lemma: "be" }
+      - { t: "Budapestet", g: "Budapest (object)", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "turistáknak", g: "to tourists", lemma: "turista", parts: ["turistá", "k", "nak"] }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Hold", g: "Hold (moon)", lemma: "hold" }
+      - { t: "utcába", g: "to (Hold) street", lemma: "utca", parts: ["utcá", "ba"] }
+      - { t: "visz", g: "is taking", lemma: "visz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csoportot", g: "group (object)", lemma: "csoport", parts: ["csoport", "ot"] }
+  - id: s2
+    hu: "– Kérem, nézzenek fel! – mondja. – Ez az épület régen bank volt, a Postatakarékpénztár."
+    en: "\"Please look up!\" she says. \"This building used to be a bank, the Post Office Savings Bank.\""
+    paragraph: true
+    tokens:
+      - { t: "Kérem", g: "please", lemma: "kér", parts: ["Kér", "em"] }
+      - { t: "nézzenek", g: "look (polite, plural)", lemma: "néz", parts: ["néz", "z", "enek"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "épület", g: "building", lemma: "épület" }
+      - { t: "régen", g: "long ago", lemma: "régen" }
+      - { t: "bank", g: "bank", lemma: "bank" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Postatakarékpénztár", g: "Post Office Savings Bank", name: true }
+  - id: s3
+    hu: "Senki sem néz fel. Mindenki a telefonját nézi."
+    en: "Nobody looks up. Everyone is looking at their phone."
+    paragraph: true
+    tokens:
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(with senki: nobody)", lemma: "sem" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonját", g: "his or her phone (object)", lemma: "telefon", parts: ["telefon", "já", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+  - id: s4
+    hu: "Csak egy kisfiú, Vince emeli fel a fejét. – Miért laknak méhek a bank tetején?"
+    en: "Only a little boy, Vince, raises his head. \"Why do bees live on the roof of the bank?\""
+    paragraph: true
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "Vince", g: "Vince", name: true }
+      - { t: "emeli", g: "raises", lemma: "emel", parts: ["emel", "i"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fejét", g: "his head (object)", lemma: "fej", parts: ["fej", "é", "t"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "laknak", g: "do they live", lemma: "lakik", parts: ["lak", "nak"] }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bank", g: "bank", lemma: "bank" }
+      - { t: "tetején", g: "on the roof of", lemma: "tető" }
+  - id: s5
+    hu: "– Nagyon jó kérdés! – örül Hanna. – Azok ott a tető alatt méhkasok. De csak díszítik az épületet."
+    en: "\"Very good question!\" says Hanna, delighted. \"Those things under the roof are beehives. But they are only there to decorate the building.\""
+    paragraph: true
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "kérdés", g: "question", lemma: "kérdés" }
+      - { t: "örül", g: "is delighted", lemma: "örül" }
+      - { t: "Hanna", g: "Hanna", name: true }
+      - { t: "Azok", g: "those", lemma: "az", parts: ["Az", "ok"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tető", g: "roof", lemma: "tető" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "méhkasok", g: "beehives", lemma: "méhkas", parts: ["méhkas", "ok"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "díszítik", g: "they decorate", lemma: "díszít", parts: ["díszít", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "épületet", g: "building (object)", lemma: "épület", parts: ["épület", "et"] }
+  - id: s6
+    hu: "– A méhek egész nyáron nektárt gyűjtenek. Az emberek is így gyűjtötték a pénzüket ebben a bankban."
+    en: "\"Bees collect nectar all summer. People saved up their money in this bank in the same way.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "nyáron", g: "in summer", lemma: "nyár", parts: ["nyár", "on"] }
+      - { t: "nektárt", g: "nectar (object)", lemma: "nektár", checked: "nektár (nectar), object" }
+      - { t: "gyűjtenek", g: "they collect", lemma: "gyűjt", parts: ["gyűjt", "enek"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "így", g: "like this", lemma: "így" }
+      - { t: "gyűjtötték", g: "they saved up", lemma: "gyűjt", parts: ["gyűjt", "ött", "ék"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pénzüket", g: "their money (object)", lemma: "pénz", parts: ["pénz", "ük", "et"] }
+      - { t: "ebben", g: "in this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bankban", g: "in the bank", lemma: "bank", parts: ["bank", "ban"] }
+  - id: s7
+    hu: "– És van bennük méz? – kérdezi Vince."
+    en: "\"And is there honey in them?\" asks Vince."
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "van", g: "is there", lemma: "van" }
+      - { t: "bennük", g: "in them", lemma: "benne" }
+      - { t: "méz", g: "honey", lemma: "méz" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Vince", g: "Vince", name: true }
+  - id: s8
+    hu: "– Sajnos nincs – nevet Hanna."
+    en: "\"I'm afraid not,\" laughs Hanna."
+    paragraph: true
+    tokens:
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "Hanna", g: "Hanna", name: true }
+  - id: s9
+    hu: "– Az épületet 1901-ben nyitották meg. Az egyik építésze Lechner Ödön volt."
+    en: "\"The building was opened in 1901. One of its architects was Ödön Lechner.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "épületet", g: "building (object)", lemma: "épület", parts: ["épület", "et"] }
+      - { t: "1901-ben", g: "in 1901", lemma: "1901", checked: "a number in figures with its case ending" }
+      - { t: "nyitották", g: "they opened (it)", lemma: "nyit", parts: ["nyit", "ott", "ák"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "építésze", g: "architect of", lemma: "építész", parts: ["építész", "e"] }
+      - { t: "Lechner", g: "Lechner", name: true }
+      - { t: "Ödön", g: "Ödön", name: true }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s10
+    hu: "– Lechner valami újat akart. Magyar stílust keresett."
+    en: "\"Lechner wanted something new. He was looking for a Hungarian style.\""
+    tokens:
+      - { t: "Lechner", g: "Lechner", name: true }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "újat", g: "new (object)", lemma: "új", parts: ["új", "at"] }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "stílust", g: "style (object)", lemma: "stílus", parts: ["stílus", "t"] }
+      - { t: "keresett", g: "was looking for", lemma: "keres", parts: ["keres", "ett"] }
+  - id: s11
+    hu: "– Ezért vannak magyaros virágok a falakon. A tető színes cserepei a híres Zsolnay-gyárban készültek."
+    en: "\"That is why there are Hungarian-style flowers on the walls. The coloured roof tiles were made at the famous Zsolnay factory.\""
+    tokens:
+      - { t: "Ezért", g: "that is why", lemma: "ezért" }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "magyaros", g: "Hungarian-style", lemma: "magyaros" }
+      - { t: "virágok", g: "flowers", lemma: "virág", parts: ["virág", "ok"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falakon", g: "on the walls", lemma: "fal", parts: ["fal", "ak", "on"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tető", g: "roof", lemma: "tető" }
+      - { t: "színes", g: "coloured", lemma: "színes" }
+      - { t: "cserepei", g: "tiles of", lemma: "cserép" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "Zsolnay-gyárban", g: "in the Zsolnay factory", lemma: "Zsolnay-gyár", checked: "the Zsolnay factory, with -ban (in)" }
+      - { t: "készültek", g: "were made", lemma: "készül" }
+  - id: s12
+    hu: "– Biztosan nagyon drága volt – mondja Vince anyja."
+    en: "\"It must have been very expensive,\" says Vince's mother."
+    paragraph: true
+    tokens:
+      - { t: "Biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "drága", g: "expensive", lemma: "drága" }
+      - { t: "volt", g: "it was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Vince", g: "Vince", name: true }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+  - id: s13
+    hu: "– Nem! Akkoriban ez az egyik legolcsóbb ilyen épület volt."
+    en: "\"No! In those days it was one of the cheapest buildings of its kind.\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Akkoriban", g: "in those days", lemma: "akkoriban" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "legolcsóbb", g: "cheapest", lemma: "olcsó", parts: ["leg", "olcsó", "bb"] }
+      - { t: "ilyen", g: "such", lemma: "ilyen" }
+      - { t: "épület", g: "building", lemma: "épület" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s14
+    hu: "– És mindenkinek tetszett?"
+    en: "\"And did everyone like it?\""
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
+      - { t: "tetszett", g: "did it please", lemma: "tetszik", parts: ["tetsz", "ett"] }
+  - id: s15
+    hu: "– Nem mindenkinek. A művészek aranyérmet adtak érte, de egy miniszter a parlamentben azt mondta, hogy túl sok pénzt költöttek rá."
+    en: "\"Not everyone. The artists awarded a gold medal for it, but a minister said in Parliament that too much money had been spent on it.\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "művészek", g: "artists", lemma: "művész", parts: ["művész", "ek"] }
+      - { t: "aranyérmet", g: "gold medal (object)", lemma: "aranyérem" }
+      - { t: "adtak", g: "they gave", lemma: "ad", parts: ["ad", "t", "ak"] }
+      - { t: "érte", g: "for it", lemma: "ő" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "miniszter", g: "minister", lemma: "miniszter" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parlamentben", g: "in parliament", lemma: "parlament", parts: ["parlament", "ben"] }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "sok", g: "much", lemma: "sok" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "költöttek", g: "they spent", lemma: "költ", parts: ["költ", "ött", "ek"] }
+      - { t: "rá", g: "on it", lemma: "ő" }
+  - id: s16
+    hu: "Lassan a többiek is felnéznek. Egy néni fényképezni kezd."
+    en: "Slowly the others look up too. An elderly lady starts taking photos."
+    paragraph: true
+    tokens:
+      - { t: "Lassan", g: "slowly", lemma: "lassan" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többiek", g: "others", lemma: "többi", parts: ["többi", "ek"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "felnéznek", g: "they look up", lemma: "felnéz", parts: ["felnéz", "nek"] }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "néni", g: "elderly lady", lemma: "néni" }
+      - { t: "fényképezni", g: "to take photos", lemma: "fényképez", parts: ["fényképez", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+  - id: s17
+    hu: "– Más híres magyar művészek is éltek a 19. században? – kérdezi egy férfi."
+    en: "\"Were there other famous Hungarian artists in the 19th century?\" asks a man."
+    paragraph: true
+    tokens:
+      - { t: "Más", g: "other", lemma: "más" }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "művészek", g: "artists", lemma: "művész", parts: ["művész", "ek"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "éltek", g: "lived", lemma: "él" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "19", g: "19th", lemma: "19" }
+      - { t: "században", g: "in the century", lemma: "század" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s18
+    hu: "– Hogyne! Munkácsy Mihály csodálatos képeket festett. Liszt Ferenc zongorázott, és zenét írt. Őt egész Európa ismerte."
+    en: "\"Of course! Mihály Munkácsy painted wonderful pictures. Ferenc Liszt played the piano and wrote music. All Europe knew him.\""
+    paragraph: true
+    tokens:
+      - { t: "Hogyne", g: "of course", lemma: "hogyne" }
+      - { t: "Munkácsy", g: "Munkácsy", name: true }
+      - { t: "Mihály", g: "Mihály", name: true }
+      - { t: "csodálatos", g: "wonderful", lemma: "csodálatos" }
+      - { t: "képeket", g: "pictures (object)", lemma: "kép", parts: ["kép", "ek", "et"] }
+      - { t: "festett", g: "painted", lemma: "fest", parts: ["fest", "ett"] }
+      - { t: "Liszt", g: "Liszt", name: true }
+      - { t: "Ferenc", g: "Ferenc", name: true }
+      - { t: "zongorázott", g: "played the piano", lemma: "zongorázik", parts: ["zongoráz", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "zenét", g: "music (object)", lemma: "zene", parts: ["zené", "t"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "Őt", g: "him", lemma: "ő", parts: ["Ő", "t"] }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "Európa", g: "Europe", name: true }
+      - { t: "ismerte", g: "knew", lemma: "ismer", parts: ["ismer", "t", "e"] }
+  - id: s19
+    hu: "– És mi van most ebben a házban? – kérdezi Vince."
+    en: "\"And what is in this building now?\" asks Vince."
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "ebben", g: "in this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "in the building (house)", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Vince", g: "Vince", name: true }
+  - id: s20
+    hu: "– Ma itt kezelik az állam pénzét."
+    en: "\"Today the state's money is managed here.\""
+    paragraph: true
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "kezelik", g: "they manage", lemma: "kezel", parts: ["kezel", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állam", g: "state", lemma: "állam" }
+      - { t: "pénzét", g: "the money of", lemma: "pénz", parts: ["pénz", "é", "t"] }
+  - id: s21
+    hu: "– Akkor mégis van benne méz! – mondja Vince, és mindenki nevet."
+    en: "\"So there is honey in it after all!\" says Vince, and everyone laughs."
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "mégis", g: "after all", lemma: "mégis" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "méz", g: "honey", lemma: "méz" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Vince", g: "Vince", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s22
+    hu: "A csoport továbbmegy, de Vince még mindig a házat nézi."
+    en: "The group moves on, but Vince is still looking at the building."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "csoport", g: "group", lemma: "csoport" }
+      - { t: "továbbmegy", g: "moves on", lemma: "továbbmegy", checked: "tovább (further) and megy (to go): to go on" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "Vince", g: "Vince", name: true }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házat", g: "building (object)", lemma: "ház", parts: ["ház", "at"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+  - id: s23
+    hu: "– Mit keresel? – kérdezi az anyja."
+    en: "\"What are you looking for?\" asks his mother."
+    paragraph: true
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "keresel", g: "are you looking for", lemma: "keres", parts: ["keres", "el"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+  - id: s23b
+    hu: "– A méheket – feleli Vince."
+    en: "\"The bees,\" answers Vince."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "méheket", g: "bees (object)", lemma: "méh", parts: ["méh", "ek", "et"] }
+      - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Vince", g: "Vince", name: true }
+  - id: s24
+    hu: "– De hiszen itt nincsenek igazi méhek!"
+    en: "\"But there are no real bees here!\""
+    paragraph: true
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hiszen", g: "(but) after all", lemma: "hiszen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "nincsenek", g: "there are no", lemma: "nincs", parts: ["nincsen", "ek"] }
+      - { t: "igazi", g: "real", lemma: "igazi" }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+  - id: s25
+    hu: "– De vannak! – mondja Vince, és a kapura mutat."
+    en: "\"Oh yes, there are!\" says Vince, and points to the gate."
+    paragraph: true
+    tokens:
+      - { t: "De", g: "but (yes)", lemma: "de" }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Vince", g: "Vince", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapura", g: "at the gate", lemma: "kapu", parts: ["kapu", "ra"] }
+      - { t: "mutat", g: "points", lemma: "mutat" }
+  - id: s26
+    hu: "Pontosan öt óra van. Vége a munkának, és az emberek sorban jönnek ki az épületből."
+    en: "It is exactly five o'clock. Work is over, and the people are coming out of the building one after another."
+    paragraph: true
+    tokens:
+      - { t: "Pontosan", g: "exactly", lemma: "pontosan" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Vége", g: "(is) the end (of)", lemma: "vég", parts: ["Vég", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "munkának", g: "of work", lemma: "munka", parts: ["munká", "nak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "sorban", g: "one after another", lemma: "sor", parts: ["sor", "ban"] }
+      - { t: "jönnek", g: "they come", lemma: "jön", parts: ["jön", "nek"] }
+      - { t: "ki", g: "out", lemma: "ki", pos: "adv" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "épületből", g: "from the building", lemma: "épület", parts: ["épület", "ből"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt régen ez az épület?"
+      options: ["Bank", "Iskola", "Kerámiagyár"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit keresett Lechner Ödön?"
+      options: ["Olcsó képeket", "Magyar stílust", "Igazi méheket"]
+      correctIndex: 1
+  - id: q3
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A művészek ___ adtak az épületért."
+      options: ["mézet", "virágot", "aranyérmet"]
+      correct: "aranyérmet"
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kik jönnek ki öt órakor a kapun?"
+      options: ["Az emberek, akik ott dolgoznak", "A turisták", "Igazi méhek"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Kérem, nézzenek fel!", en: "Please look up!" }
+  - { n: 2, hu: "És mindenkinek tetszett?", en: "And did everyone like it?" }
+  - { n: 3, hu: "Mit keresel?", en: "What are you looking for?" }

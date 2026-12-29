@@ -1,8 +1,21 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
+import { parse } from 'yaml';
+import { interfaceTexts } from './scripts/i18n.mjs';
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+/** What the service worker says without a connection, by language: only the texts of that one file. */
+const fallbackMessages = Object.fromEntries(
+  readdirSync(new URL('i18n', import.meta.url)).map((lang) => {
+    const { strings } = parse(read(`i18n/${lang}/interface.yaml`));
+    return [lang, Object.fromEntries(interfaceTexts(read('src/lib/offline/fallback.ts')).flatMap((en) => (strings[en] ? [[en, strings[en]]] : [])))];
+  })
+);
 
 export default defineConfig({
   plugins: [sveltekit()],
+  define: { FALLBACK_MESSAGES: JSON.stringify(fallbackMessages) },
   environments: {
     client: {
       build: {
@@ -14,7 +27,8 @@ export default defineConfig({
             // file counts against the request budget (e2e/helpers/perf.ts). App code stays split.
             // What the layout also uses is named here, or the chunk below would take it and pages
             // without Hungarian text would load the word code to get it. The small modules that every
-            // page loads anyway (the layout's, and Meta) go with it for the same reason.
+            // page loads anyway (the layout's, and Meta) go with it for the same reason, and so do the two
+            // tiny ones for text of the course (Endings, InEnglish), which pages with and without Hungarian load.
             // Tappable words travel with the audio button, which the same pages load, and add no
             // file of their own, and so does the headword's recording, which the popover and the word page
             // share, and the word list under a story and on an exam topic. The answer checker too: lessons and
@@ -24,7 +38,7 @@ export default defineConfig({
               groups: [
                 {
                   name: 'framework',
-                  test: /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|features|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte/
+                  test: /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|features|i18n|translator|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/
                 },
                 {
                   name: 'hungarian',

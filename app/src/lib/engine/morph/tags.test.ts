@@ -51,6 +51,15 @@ describe('entryForms', () => {
     ]);
   });
 
+  it('marks dated adverbial participles separately, including potential forms and irregular tables', () => {
+    expect(read(template({ 5: 'ülve', '5-alt': 'ülvén', '105-alt': 'ülhetvén' }))).toEqual([
+      'ülve adverbial-participle',
+      'ülvén adverbial-participle,dated',
+      'ülhetvén adverbial-participle,dated,potential'
+    ]);
+    expect(read({ forms: [{ form: 'lévén', tags: ['participle', 'adverbial'] }] })).toEqual(['lévén adverbial-participle,dated']);
+  });
+
   it('keeps two analyses of one spelling', () => {
     expect(read(template({ '16': 'kérjük', '57': 'kérjük' }))).toEqual([
       'kérjük 1pl,definite,present',

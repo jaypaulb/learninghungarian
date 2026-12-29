@@ -48,7 +48,7 @@ export async function grammarPoints(userId: string) {
   return scores.flatMap(({ tag }) => {
     const drill = published.find((d) => d.skill === tag);
     const name = SKILL_NAMES.get(tag);
-    return drill && name ? [{ name, href: linked ? `/practice/${drill.id}` : null }] : [];
+    return drill && name ? [{ id: tag, name, href: linked ? `/practice/${drill.id}` : null }] : [];
   });
 }
 

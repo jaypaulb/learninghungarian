@@ -1,0 +1,63 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Combine everything into a self-introduction
+    de: Alles Gelernte nutzen, um dich vorzustellen
+  objectives[1]:
+    en: Handle a short real-world dialogue start to finish
+    de: Einen kurzen Dialog aus dem Alltag von Anfang bis Ende meistern
+  blocks[0].text:
+    en: Time to put it together. By the end of this lesson you can greet someone, introduce yourself, say your
+      age, your family, what you do, and say goodbye — the first real conversation.
+    de: Zeit, alles zusammenzusetzen. Am Ende dieser Lektion kannst du jemanden begrüßen, dich vorstellen, dein
+      Alter nennen, von deiner Familie und deinem Beruf erzählen und dich verabschieden — dein erstes echtes
+      Gespräch.
+  blocks[1].english:
+    en: Good day! I'm Paul, I'm English. I'm 38 years old. My wife is Hungarian. I'm learning Hungarian.
+    de: Guten Tag! Ich bin Paul, ich bin Engländer. Ich bin 38 Jahre alt. Meine Frau ist Ungarin. Ich lerne
+      Ungarisch.
+  exercises[ex1].intro:
+    en: Meeting a neighbour.
+    de: Du triffst jemanden aus der Nachbarschaft.
+  exercises[ex1].gaps[0].translation:
+    en: Hi! I'm Anna Kovács.
+    de: Hallo! Ich bin Anna Kovács.
+  exercises[ex1].gaps[1].translation:
+    en: Pleased to meet you! How are you?
+    de: Freut mich! Wie geht es dir?
+  exercises[ex1].gaps[2].translation:
+    en: I'm well, thank you.
+    de: Mir geht es gut, danke.
+  exercises[ex2].instruction:
+    en: "Say your age: 38"
+    de: "Sag dein Alter: 38"
+  exercises[ex2].translation:
+    en: I am 38 years old (number as one word).
+    de: Ich bin 38 Jahre alt (die Zahl in einem Wort).
+  exercises[ex3].translation:
+    en: My wife is Hungarian and I'm learning Hungarian.
+    de: Meine Frau ist Ungarin, und ich lerne Ungarisch.
+  exercises[ex4].prompt:
+    en: "Leaving the shop, you say:"
+    de: "Du verlässt das Geschäft und sagst:"
+  exercises[ex5].options:
+    en:
+      - I am 38 years old.
+      - I am 28 years old.
+      - I am 48 years old.
+    de:
+      - Ich bin 38 Jahre alt.
+      - Ich bin 28 Jahre alt.
+      - Ich bin 48 Jahre alt.
+  exercises[ex6].translation:
+    en: I'm learning Hungarian, and my wife is Hungarian.
+    de: Ich lerne Ungarisch, und meine Frau ist Ungarin.
+  exercises[ex7].instruction:
+    en: Introduce yourself as Anna, who is Hungarian, using the pattern 'X vagyok, Y vagyok'
+    de: Stell dich als Anna vor, die Ungarin ist. Nimm das Muster „X vagyok, Y vagyok“
+  exercises[ex7].translation:
+    en: I'm Anna, I'm Hungarian.
+    de: Ich bin Anna, ich bin Ungarin.
+  srsItems[vocab:eves].back:
+    en: years old (huszonnyolc éves vagyok)
+    de: Jahre alt (huszonnyolc éves vagyok)

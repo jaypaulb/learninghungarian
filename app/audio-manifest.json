@@ -1162,6 +1162,23 @@
    }
   ]
  },
+ "013bc77cd2489f5f7b4b": {
+  "text": "Olga egy kisvárosban dolgozik, a polgármesteri hivatalban. Reggel egy fekete macskát talál az ablakban.",
+  "chars": 103,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "47cad14c6f10798e8ab3020ec1696da3f1c8e58826944107bffcc2d6828d5aa8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2c24cacc56311850a38670576e8b70e67bc92295affc200906163621c665bc50",
+    "qa": "pass"
+   }
+  ]
+ },
  "013ebef407ae7da742bc": {
   "text": "turné",
   "chars": 5,
@@ -1936,6 +1953,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-haszn%C3%A1lat.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "023f6893cdae352f9137": {
+  "text": "– Senkit sem szabad bűnösnek tekinteni a bíróság végső döntése előtt – feleli.",
+  "chars": 78,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2948606f600fb066ebc435ce84666830844db0a3cc032e3c793288d5e2378fc1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1cf54a92a4b22cc6ccf8bb512e0f2b393dfb260313a0875120cb6a46d16a5bf3",
     "qa": "pass"
    }
   ]
@@ -3961,6 +3995,23 @@
    }
   ]
  },
+ "0419f639fa6828c0395e": {
+  "text": "– Tudom – feleli Judit néni, és gyorsan kikapcsolja a számítógépet.",
+  "chars": 67,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b8af66b5bc93f53a81d999169a56a8327d49540c16c7af980dd60da5a126c55b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1626b4f63442ad0d2674e9294c8d5272b770606565c573a2312c8f16e7133a68",
+    "qa": "pass"
+   }
+  ]
+ },
  "0424ce3f76e2d9047e2c": {
   "text": "köt",
   "chars": 3,
@@ -4284,6 +4335,23 @@
    }
   ]
  },
+ "04721cd7610d5fd20063": {
+  "text": "Velük szemben egy nő mosolyog. – Tudod, hogy húsz forgatás mindig elég?",
+  "chars": 71,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d3848619dc3a0e0e1870380caff27b4797c5d23477fcf80a2c5472190f4ffc5c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "18563a973a64ed6e2e1171bcbf9ccb312fbcc906e10cb6e6e9bfc61bc3170c9b",
+    "qa": "pass"
+   }
+  ]
+ },
  "0472afbe18f3f8a1ffb0": {
   "text": "Ne vedd meg a jegyet!",
   "chars": 21,
@@ -4342,6 +4410,23 @@
    {
     "voice": "n",
     "sha256": "353554a2bca2ccfe4e0beb13858bff46961c227020ddece402280ebb45f682ef",
+    "qa": "pass"
+   }
+  ]
+ },
+ "04913909d15c803e092d": {
+  "text": "– És senki sem harcolt ellenük?",
+  "chars": 31,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fd45e32896c90d01382630bf11e458af5d05ea3e6ad7b8aad92c3aea8182e536",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bce1dd256cec1abecee972bc0cf035ccb9ce8685fd222f4e16d9716ca25e3a37",
     "qa": "pass"
    }
   ]
@@ -6769,6 +6854,40 @@
    }
   ]
  },
+ "07351b343522bb610481": {
+  "text": "Bence forgatni kezdi. Öt perc múlva minden oldala tele van különböző színekkel.",
+  "chars": 79,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5025ddefc5a8d68e8e01ff3d4f142c3f2b00da9186937da5e6c613852046d086",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "03b864d1fceb36fc1f41db8b83e32f5a14d4bf9df1a0c5cc874bfd71e3a6e27d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0735f3e54ad0a967fb8d": {
+  "text": "– Van a macskának valamilyen papírja? – kérdezi. – Nincs – feleli Olga. – Csak bajusza van.",
+  "chars": 91,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8f7886a63a85fe728ef9cada32c9fe0a95091fb5cc20429ee199195013d428df",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c88ca634308773b6882481549a78b2cefb24ee25360242d49a48b204dd61f1f0",
+    "qa": "pass"
+   }
+  ]
+ },
  "0737a0673459008a7e0c": {
   "text": "behatol",
   "chars": 7,
@@ -8138,6 +8257,23 @@
    }
   ]
  },
+ "0889043f5d3961699860": {
+  "text": "– A macska marad – mondja a polgármester. – De legyen neve!",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f5e0705dd22bc065f1d5a0bd5bf4d391a20a6555944d371f67debcdc14fa20b8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "218f0949ae13e16f453e23416edae7464ede29d977eb6591bce004fd6aca7dc9",
+    "qa": "pass"
+   }
+  ]
+ },
  "088bc7fc97bbeb47e386": {
   "text": "Kitakarítottam a konyhát.",
   "chars": 25,
@@ -8730,6 +8866,23 @@
    {
     "voice": "m",
     "sha256": "b4216b69b635cd263d37c26da22b250f56f6bd71f2bc5292575ed155201302fa",
+    "qa": "pass"
+   }
+  ]
+ },
+ "091fe52e969cde8626b1": {
+  "text": "A városházán a polgármester kedvesen fogadja őket.",
+  "chars": 50,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ebbc0765152d6ecc68d513428045d5763a33bb8391dde7d60246865e6bbb1dc4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3f42b9b6225a06ff53847109f75db13d0e64f98e565fb233a9a0f6a486c82173",
     "qa": "pass"
    }
   ]
@@ -9754,6 +9907,23 @@
    }
   ]
  },
+ "0a5358da83f0cc6cde51": {
+  "text": "– Addig tanulhat a vizsgára – mondja a polgármester.",
+  "chars": 52,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "49b619b65ecce96e8d7bf5e1369135c4f5f82896a6a1677003cf5ef1550cd46d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "18ad752856174c387f8961ff0f62a8317cbd04ae34159581fe118cfa73649a6b",
+    "qa": "pass"
+   }
+  ]
+ },
  "0a53e74c62d14962c45c": {
   "text": "háromszázkilencven forint",
   "chars": 25,
@@ -10749,6 +10919,23 @@
    {
     "voice": "n",
     "sha256": "14dfd889a12d06be0243f5c1795bef6e0e09139e22afa839572b36c1323306a7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0b5f641043ff476077fc": {
+  "text": "– Akkor én sem tudok segíteni. Hívja fel a kormányhivatalt!",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9273531cf05ac2e2e9c3ba9660089539e787b2ffc34fd35bcc2482b412ce2868",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e98e73e486f6a77bdd3e612dbbb09268226faeb60edd08fdd02588d4f251034d",
     "qa": "pass"
    }
   ]
@@ -12027,6 +12214,23 @@
    {
     "voice": "n",
     "sha256": "bf287272c8abc010aea1128ef5d6bd56a5f1855cc98707d036e1b5e3fc4f5470",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0cb7d8cef9c5da737ddd": {
+  "text": "A könyvön egy fekete madár van, a csőrében gyűrűvel.",
+  "chars": 52,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c33598560bf4c92f1a523186a5c1f1b9fc19392e38881267591d363264dc80ec",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8ea6810a3aa4b70a120259a875dd1116bfd6b4955225c7a96ab046b2762de79b",
     "qa": "pass"
    }
   ]
@@ -13879,6 +14083,23 @@
    {
     "voice": "m",
     "sha256": "5a4315936736b6daaffcaea90884d0216eb04bf8dc52cc5524bac396a607c8da",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0f2c984d4540ff5f3453": {
+  "text": "Máté nevet. – Rió már jobban tudja, mint te!",
+  "chars": 44,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a31a6414fc5d22dd41b95a1db3840d1e8b71a7b176b4adb8382d05ddab63b57e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eca21a32fc11100ef723fcdaf89acb978e87c3c245d91fcf7d917661d0f69f79",
     "qa": "pass"
    }
   ]
@@ -15758,6 +15979,23 @@
    }
   ]
  },
+ "10ecde308388288891bb": {
+  "text": "Holnap a lányához utazik Bécsbe. De hogyan, útlevél nélkül?",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7933990b72ad5b84ed0ec4d35081cbcf855c4ad71ef7ee4f8eaa62bdd4ddfa02",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f9051e93ca8f3e5603709e936e728c0b3ffe9b191de0d96fc21037888828cb03",
+    "qa": "pass"
+   }
+  ]
+ },
  "10edd8cbe46eb0ce1957": {
   "text": "válás",
   "chars": 5,
@@ -16554,6 +16792,23 @@
    }
   ]
  },
+ "11dbfc6d36ad8713b440": {
+  "text": "– Sok könyv eltűnt. Másokat a törökök már 1526-ban magukkal vittek a szultán palotájába.",
+  "chars": 88,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c2f87b04008c8725200a7606cfa468e04f87eba2d1480c1c88ee5d7b2a70acf5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7920c6243618cc5bd3ffe5aaf6fe4fbcb3a0874f5436620ad5c56821b684af3a",
+    "qa": "pass"
+   }
+  ]
+ },
  "11dd89ffbdb3af53bd48": {
   "text": "Nem utasíthattam vissza.",
   "chars": 24,
@@ -16870,6 +17125,23 @@
    {
     "voice": "n",
     "sha256": "78a1825c100854f559687853c54927eb3ad84ca761c5020d20d56ae47ee19b06",
+    "qa": "pass"
+   }
+  ]
+ },
+ "123d44caf3d90cddd194": {
+  "text": "– Majd a buszon befejezed – mondja nagyapa.",
+  "chars": 43,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "811db09db3343ed889fce89ee848d52077add8bc2aee61f650c15455e93cd8fa",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "553fbf06bf79df39c4f37c8422a15b2a1f25f2ccf1984334abe473a28d961d87",
     "qa": "pass"
    }
   ]
@@ -18549,6 +18821,23 @@
    }
   ]
  },
+ "13eb4d189d9028f8a00c": {
+  "text": "– A méhek egész nyáron nektárt gyűjtenek. Az emberek is így gyűjtötték a pénzüket ebben a bankban.",
+  "chars": 98,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "95268a0db123e451a3f8224e9029d5f6e63fdbef02354bf892b3a7ecb7cb7e70",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "94dc8b142a51e5f7dda24df0e6ffe9148cf23ad6a26842d3721f93f4e7e7c32e",
+    "qa": "pass"
+   }
+  ]
+ },
  "13ec46023f311936d016": {
   "text": "Ismételje meg a gyakorlatot ötször.",
   "chars": 35,
@@ -18903,6 +19192,23 @@
    {
     "voice": "n",
     "sha256": "5e18e86ad54ede2ce5b7e6cb5cfd31f0a026a66b196a4e157cdb4e3408c01940",
+    "qa": "pass"
+   }
+  ]
+ },
+ "144067587b123e1b7cca": {
+  "text": "– Jó estét! Itt a zongora – mondja a portásnak. – Ez a tanács, ugye?",
+  "chars": 68,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e7cfa348c13f40c661fc725b82ecf2834929487b7f61ddac7f2e9c09fd7c983a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7a5e0c144d791ecb5664edaf27f7c271dc4ee795f7a4bf35a5a461870accd9c4",
     "qa": "pass"
    }
   ]
@@ -19499,6 +19805,23 @@
    {
     "voice": "m",
     "sha256": "3ae505a34bd4633f73f7a837b8b2e0c2317feb516810dc564259791eed9ce2b9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "14adc90bf8b097d85d6c": {
+  "text": "– Egy este alatt? Hogyan?",
+  "chars": 25,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8e2e69aeb89f7ca563a028a4ad565ce6287733b8b60dee21893d14311bfdf2e5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3be60179568d8ea8e4fcc2a4ead3c6db87f2a9b8db612eab9998a517514e91c5",
     "qa": "pass"
    }
   ]
@@ -20651,6 +20974,23 @@
    }
   ]
  },
+ "15d523263e4406b0291b": {
+  "text": "– Marci! Ki ette meg a torta felét?",
+  "chars": 35,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d3bb3e2c6eaa16c7e8557385e1b102fba6e932f3bd2bcf040d4632e23645f5b7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0ad4fdcd14690823582fdf3db92cd124757e184ce8293b24766eff5bbf0700a6",
+    "qa": "pass"
+   }
+  ]
+ },
  "15d6a621de32df90f911": {
   "text": "ránt",
   "chars": 4,
@@ -21055,8 +21395,8 @@
    {
     "voice": "m",
     "sha256": "14e5c0300b0fe7649e9694494ba1eb82e4091431f26cd98f2545f72017b1bb86",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -22057,6 +22397,23 @@
     "sha256": "7dc214be8ebfd4e1581bd87d4321eeb709a47d90a74a631aaa9a4a67e86f9957",
     "qa": "pass",
     "tries": 1
+   }
+  ]
+ },
+ "1770c5402a938b221b3b": {
+  "text": "– 1956 októberében aztán kitört a forradalom. Az utca neve Magyar Ifjúság útja lett.",
+  "chars": 84,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "104b1f84adb2729dc6417e335a6b5b81928f50803b8e857e423ec95edb1c304a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8a9cedf45e7a808c343e4d11427f481ee97bf6b2b55c22722b1d8a137d4e19b1",
+    "qa": "pass"
    }
   ]
  },
@@ -23864,6 +24221,23 @@
    {
     "voice": "m",
     "sha256": "52932eb847d8bfcf0f58a1fbfce58b29c05c216f52cf00a395421f7e089b9d36",
+    "qa": "pass"
+   }
+  ]
+ },
+ "191f9ab5a0ccd0de6723": {
+  "text": "– Nincs – feleli Olga. – Csak bajusza van.",
+  "chars": 42,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b9e06abb125b51b8a8c6e067eb6068677a5e26713bcf991a84ce388b4c8a970c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9ec1f3660170aa540b5436780b372bc12ff63d27441dd366e9141e2c169a4d6e",
     "qa": "pass"
    }
   ]
@@ -26008,6 +26382,23 @@
    }
   ]
  },
+ "1b85b218d2f8ea524151": {
+  "text": "– Én meg egész délelőtt sírtam!",
+  "chars": 31,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c332985012aef90b28ff70de75a4913281d9a668aa091a838c371a9ef92b5db1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1d1a32b7b1c091d1c5c352accdfc55f7eb6613c866d669878a49fb9a6a2d2a14",
+    "qa": "pass"
+   }
+  ]
+ },
  "1b8b653588f04c154bc2": {
   "text": "A tanító sok fizikai kísérletet mutatott be.",
   "chars": 44,
@@ -26053,6 +26444,23 @@
    {
     "voice": "m",
     "sha256": "51e40ebfd32343a69ca9876daa89dff280db2375237004c4731560db2ef836e6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1b93d54260db9d232cd1": {
+  "text": "Máté egy könyvvel a kezében áll a könyvtár előtt. Fél bemenni.",
+  "chars": 62,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "262aa510f398b5833ae7dd33a2cbaa840a3ac1b0d993a71d309bf805d86e18e2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b485439bce78cf38754ed17d1e50d1f7dfe73ae61f0146393aa8ec3dce2e31ef",
     "qa": "pass"
    }
   ]
@@ -26108,6 +26516,23 @@
    }
   ]
  },
+ "1b9a5f38903138692098": {
+  "text": "– Vigyük el innen! – mondja egy képviselő. – Egy hivatalban nincs szükség macskára.",
+  "chars": 83,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6b96af889dcd5e4c3735d485c15a1eaf2d8c37976df9dc80a552e1982b9a3a47",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2339ad84b5f39a821fae93e38ad3fd9fa09d53501d1734d8db03364f310f98f7",
+    "qa": "pass"
+   }
+  ]
+ },
  "1ba1d4d727a34f811ed0": {
   "text": "Nagyszerűen nézel ki.",
   "chars": 21,
@@ -26116,6 +26541,23 @@
    {
     "voice": "n",
     "sha256": "9fb86c5e29f9c7c11d1c963d155759a4780998afd347e38d01245e4a4a3b7cd5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1ba330ceb74a9c323e8e": {
+  "text": "– Mi van a dobozban?",
+  "chars": 20,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "34e3d80fa2fa764d3880da716006c4840feba58a97be60f1386a8b93a27a4e4e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8fb3a65078ffa8e11f89f9918b05fd94607427fff3e67195b55f0334a4c38bd9",
     "qa": "pass"
    }
   ]
@@ -27456,6 +27898,23 @@
    }
   ]
  },
+ "1cfcc2aacbedf772ffe0": {
+  "text": "– És ki a következő? – kérdezi a férfi.",
+  "chars": 39,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b6a10db3585b8f82f34aa399db8b5972989fc96bbbe8d301c90ef68717f269eb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ae3445b9bf570424d813632b7662dd060f73e4e88f6cbfe2f815ab3aa3ad34b2",
+    "qa": "pass"
+   }
+  ]
+ },
  "1cfe8644a80319eabeb7": {
   "text": "átverés",
   "chars": 7,
@@ -27609,6 +28068,23 @@
    {
     "voice": "n",
     "sha256": "cfdf39292141fe5729a41f530f75ff8a838eac3d37432f8e486c157001c444bf",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1d22eba03cac8e9685e3": {
+  "text": "– A mesékben igen. De az igazi Mátyás a könyveket is szerette. Harminckét évig volt király. Budán hatalmas könyvtára volt.",
+  "chars": 122,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "89ad05eac27de438aa4ed712b0bbb5ccd60af693045ff61918f1bd4c86506a93",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "338653f22fe6e59772ded032e9195b66217acb878249cd680606349ed1add755",
     "qa": "pass"
    }
   ]
@@ -27859,6 +28335,23 @@
    {
     "voice": "n",
     "sha256": "a0b13656c0704fac6ec110cf7f27d5bafc3dfec1de6c93e2efc8e5dbf087ca4b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1d7989168478f070f77c": {
+  "text": "– És ha az ügyész nagyon hangosan beszél?",
+  "chars": 41,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "34ce2f2ad235c3bf26b50977ac8005c05a9b8dbdfa13dcfcddf4eb18e2bab63d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "92400a5c1eeb1b523bbd8c9f20b7effd81dbcb45e1bd7c3866c5589064352a32",
     "qa": "pass"
    }
   ]
@@ -28348,6 +28841,23 @@
    {
     "voice": "m",
     "sha256": "e1b484d65dbd7ec42a5201e73b9c3e3267a32290f9f76bf1faa02f2c64b0dfa7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1de4f78286a0334d45ab": {
+  "text": "– Csak éppen sípja nincs – mondja Marci mindig az iskolában.",
+  "chars": 60,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "16b6c423441a6aa804c62c856933f5fbd85b1400d0e0f2ce8f602b427ed314e1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "85bf0d5c3ca13024f05846e2407ddd40bd7f98fab33f70f82957c2ca1328e4b5",
     "qa": "pass"
    }
   ]
@@ -29885,6 +30395,23 @@
    }
   ]
  },
+ "1faa464174632430d55d": {
+  "text": "Az utolsó kérdés ez: mi legyen a macskával?",
+  "chars": 43,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "215b3930f6d765e754003458e553acaa93d1b1517541ddb0e2fdee32d6fba564",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bfeefb900faeb724b4c875a881c900fbd728f436e0e482fb8a8f3874af77b796",
+    "qa": "pass"
+   }
+  ]
+ },
  "1fb2ad8c5672fa98a36d": {
   "text": "– Köszönöm. Kérsz süteményt? – kérdezi David.",
   "chars": 45,
@@ -30274,6 +30801,23 @@
     "voice": "m3",
     "sha256": "8fa6fe27cd128046566556eb2ec7c02a35840a3ecb499fbb9a5483e1326bade5",
     "bundle": "sound-pairs-zsofia-attila",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2017fb4bae58a2ed1da8": {
+  "text": "– De igen! 1552-ben Eger várában körülbelül kétezer ember harcolt egy óriási sereg ellen, és ők győztek.",
+  "chars": 104,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f85e6150cb2494c3faa94ec68dd464dd440cecf86ba783d6f92ab2cb259b032c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "96c466db4d9bae6f678ae63841a84956182ad200af2312997e2c81a730cf9991",
     "qa": "pass"
    }
   ]
@@ -31130,6 +31674,23 @@
    }
   ]
  },
+ "210480002f2f0ca8b338": {
+  "text": "A jegyző komoly nő, és nagyon szereti a szabályokat.",
+  "chars": 52,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "038fe1a99e9721fc62c452302a7e200d938d778634ca1c73fe30dd9dd0e72a19",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e455c0f0bd6bedd5d7e1491853ef20eb031e444534ef1db4e4ae669cae6c008e",
+    "qa": "pass"
+   }
+  ]
+ },
  "2111646edb345fe64626": {
   "text": "Akkor értette meg, hogy ez nem az ő kabátja. Ez is szürke volt, de egy kicsit hosszabb.",
   "chars": 87,
@@ -31291,6 +31852,23 @@
    }
   ]
  },
+ "214a266c497c886df552": {
+  "text": "– Nem mindenkinek. A művészek aranyérmet adtak érte, de egy miniszter a parlamentben azt mondta, hogy túl sok pénzt költöttek rá.",
+  "chars": 129,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4ff014997f30922c34dbca4c317c2076c15e0bc5bcabdfb0a40360c0626c93a8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6aee1a652b8c7abb75467276999efd089bcf9e1970d6019632969c601f9ba46c",
+    "qa": "pass"
+   }
+  ]
+ },
  "2154df63a13793770ef0": {
   "text": "Júniusban Petőfi végre elutazott Nagyszalontára, és tíz napig maradt Aranyéknál.",
   "chars": 80,
@@ -31394,6 +31972,23 @@
    {
     "voice": "m",
     "sha256": "306328ad352f27bccd355781838824b7e6af1bc2477af4507cd5db639cceeef9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "216e35992eac9811ca1a": {
+  "text": "– Persze, itt van a zsebemben.",
+  "chars": 30,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bec3b645fd6592a1c8f3ef9883f60d48e71ad99d2043575f8b80eb4733a182a9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f91bc45086d157c253226b87edd41d9d2a274c1401367db5b900a5b46d4565d0",
     "qa": "pass"
    }
   ]
@@ -33412,6 +34007,23 @@
    }
   ]
  },
+ "235b5b5a46459a394edf": {
+  "text": "– Micsoda? Mi történt? – Elveszett az útlevelem.",
+  "chars": 48,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "43ee640227fdb0847bb8a2922b10d475d9a2c2b6f0f39ca84fc8b581bb5a9c06",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f8924417acef1a0abfabb63c9b811807909de412299c1c4fa24719729c992b97",
+    "qa": "pass"
+   }
+  ]
+ },
  "235dc4cbcb9d518d8541": {
   "text": "Hová megy?",
   "chars": 10,
@@ -34686,6 +35298,23 @@
    }
   ]
  },
+ "248a9cbc0abb04dff4c6": {
+  "text": "Anna egy útlevelet vesz elő a táskájából. – Karácsonykor itt felejtetted.",
+  "chars": 73,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "870e170b3179beb02c059f6195403f16264bf33da3212c4ae3402b8e1ff849e7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fc0365ce197caf2d933b31ed229fdaba17d2f7e0ec30896ebccaf4f917ee88b4",
+    "qa": "pass"
+   }
+  ]
+ },
  "248e4abeebdd2277d478": {
   "text": "Nemcsak angolul beszél, de franciául is.",
   "chars": 40,
@@ -35775,6 +36404,23 @@
    {
     "voice": "m",
     "sha256": "9bd216134b25fab25e7b6be5117153cc1ea2472317bfb3a9c4174a55345feecc",
+    "qa": "pass"
+   }
+  ]
+ },
+ "25b89e666f05b8f36e7b": {
+  "text": "Margit néni ezt a kis sárga metrót szereti a legjobban.",
+  "chars": 55,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6901a354e538ddbedcc21f2444b97bc083f60cb736b7a6b3fcc39ff39e5d4bbd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9901f0a282cd9645288e665b954f4fd1d63d8d3a99475fd4fec8d9138a5c8620",
     "qa": "pass"
    }
   ]
@@ -38329,6 +38975,23 @@
    }
   ]
  },
+ "28710511111d9a0fea50": {
+  "text": "– És mi a különbség? Egy betű?",
+  "chars": 30,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d463a7b70acda2425faf1c34cc3b6490b4095b0e95c4c2f8dfdb52226c77e630",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8f50a20c85930bb10f82a906a8597eaf7bf1bd45f3641980426b9a008bc7e2c3",
+    "qa": "pass"
+   }
+  ]
+ },
  "28759b6e75a57a6963de": {
   "text": "Sok ennivaló van.",
   "chars": 17,
@@ -38402,6 +39065,23 @@
    }
   ]
  },
+ "288f5ed8a3a47171234b": {
+  "text": "– A másik oldalon az ügyvéd ül. Ő védi azt az embert.",
+  "chars": 53,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ba7df105869565f8f07ba044c9ba2a9c9f51ce374b4970013f612fe5a4737571",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d045c515278a2f33c38a52f8005d07e114ad68ef11ec585709b54b22670af84d",
+    "qa": "pass"
+   }
+  ]
+ },
  "2891aa85d2d969de05fa": {
   "text": "Mi az eddigi legfurcsább álmod?",
   "chars": 31,
@@ -38457,6 +39137,23 @@
    {
     "voice": "n",
     "sha256": "9490d2a83ceaf089b4bb48a561cedf023db19564123ea3b52f34bfe3e9afe749",
+    "qa": "pass"
+   }
+  ]
+ },
+ "28b22db9043cad9a8301": {
+  "text": "– Mit keresel? – kérdezi az anyja.",
+  "chars": 34,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9be584a5515f47fef3794897a1f66e520ad5d9a4c5d77c9e6686f22c5a889a93",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "af4b887181f04962e6947d223ba995680badfc582cd0cf92430f3c4dbaf7813c",
     "qa": "pass"
    }
   ]
@@ -38709,6 +39406,23 @@
    }
   ]
  },
+ "28f51fb981947f8de576": {
+  "text": "Bence és a nagyapja vonattal utazik Szegedre. Az út hosszú, és Bence otthon felejtette a telefonját.",
+  "chars": 100,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "77cc27a954b9aaa2434cc0ac253954ca746d8e8974547a61258571feea7a6464",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4eb71172caa091f45592bfebcfccf6cc47e58e9adb6042ae31204fae8b8c3ebe",
+    "qa": "pass"
+   }
+  ]
+ },
  "28f5efa33848db16de7a": {
   "text": "Mindenki meghal előbb-utóbb.",
   "chars": 28,
@@ -38753,6 +39467,23 @@
    {
     "voice": "n",
     "sha256": "053509feda32d9b0f1c80813c3b181a578e39c0602aec664a920aeb9f52e6603",
+    "qa": "pass"
+   }
+  ]
+ },
+ "28ff717e98bb404aa79a": {
+  "text": "– Húsz? Én már kétszázat csináltam!",
+  "chars": 35,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fe4b61622bd7654b69d265eb376bd38ca29270821693fed343cfd7688ee45d7a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "20d6ad86912a73b175be7db4f30e100f5b4f56bf370b44b224f9fab58b28331c",
     "qa": "pass"
    }
   ]
@@ -39001,6 +39732,23 @@
    }
   ]
  },
+ "294a05060ac9010b6b56": {
+  "text": "– Mi van a dobozban? – Meglepetés – feleli a kisfiú.",
+  "chars": 52,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "90eb28a5d4d2688b397ba110dfe52c71cb6aaecc950102ca58d160f4413581fd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "609cea85b9f957121b2ac479d51a1f243b5a0ea976fba45b417b7f1556c42de0",
+    "qa": "pass"
+   }
+  ]
+ },
  "294c0175fa687daf046d": {
   "text": "Kötelező cipőt viselni.",
   "chars": 23,
@@ -39033,6 +39781,23 @@
    {
     "voice": "n",
     "sha256": "9a0c997946e36ac684a774c81220968d5c1ec7ccf84be1dc2fe380da976c3035",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2956067f43bf69e3eaf5": {
+  "text": "– Van a macskának valamilyen papírja? – kérdezi.",
+  "chars": 48,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "94ae2ec619d7b1a417edc50db00edf976f0de847c11e9ee2106866cef3a574c3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "10a66d96d13622aca65f8b45bd6ac6f0f2060610cece02b79e1c19a52f906027",
     "qa": "pass"
    }
   ]
@@ -42319,6 +43084,23 @@
    }
   ]
  },
+ "2c8e8073e7d172c9228a": {
+  "text": "– Ők biztosan ki tudnák rakni – mondja Bence.",
+  "chars": 45,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e4024f0e3d5e95d06e4cd81fb2f778c4868f846c236694976878dfcacb3eb238",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bb4fdce7f41849d7e86ae6ba92018e6fcc11da755b2eb70bf2024c0c7e24e7b3",
+    "qa": "pass"
+   }
+  ]
+ },
  "2c92c7c87559496a0130": {
   "text": "Jó napot kívánok! Tessék!",
   "chars": 25,
@@ -43501,6 +44283,23 @@
    }
   ]
  },
+ "2d9ce02d65f42e415301": {
+  "text": "– És mennyit kellett fizetnie, mert ilyen sokat késett?",
+  "chars": 55,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fd1cd1921d804474fd5f791c81cd8ddfc2428589d00ac577684ac48be458fb18",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "21940a9f1b261e3015b641cd36efa54b9540bfc91105fe7d36d4f62a39e4d6bf",
+    "qa": "pass"
+   }
+  ]
+ },
  "2d9e0452bbbb44a8b046": {
   "text": "Szabadság, szerelem! E kettő kell nekem.",
   "chars": 40,
@@ -43687,6 +44486,23 @@
    {
     "voice": "m",
     "sha256": "7d7a8f1ccc50bbe50f93f3c0287ad19ff5185f3585825581d0b98e610e540328",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2dcf891ad7dfd1a27add": {
+  "text": "– És van bennük méz? – kérdezi Vince.",
+  "chars": 37,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e4061e8371bb79fbe6ec16fb2db0198bc856ff2a131bca679d845655fc175e73",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c0be4bd1d7b90195bced16d237ead65600c7383e560435b2cf114ba0c4773bca",
     "qa": "pass"
    }
   ]
@@ -45751,6 +46567,23 @@
    }
   ]
  },
+ "30020b898bc477943665": {
+  "text": "Dóri nevet. – És te mit írtál neki?",
+  "chars": 35,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4171bd6f5d31c94ba9aa70a40112a4374e6d61092c21dbde87ccc0a4fa08d7f3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cf14d0b9da1af2b526c432236b118b6295124a748214503fdcebcae4df27c8c6",
+    "qa": "pass"
+   }
+  ]
+ },
  "30029cb12af5db3d0210": {
   "text": "Béla kinyitotta a dobozt.",
   "chars": 25,
@@ -46523,8 +47356,8 @@
    {
     "voice": "m",
     "sha256": "be176a6a0adb82e0c493736b5f819a50ee11ab8c79c542f8e16cb855547ce228",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -47659,6 +48492,23 @@
    {
     "voice": "m",
     "sha256": "331d54ae6b3a09554d1e465870b381815eec2cf6572b2472fcc63ec6f8ef2a08",
+    "qa": "pass"
+   }
+  ]
+ },
+ "31c36528819a1db988c8": {
+  "text": "– De hát ez egy macska!",
+  "chars": 23,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "dcbfbeb4d8dfe9012976a3821a9a23c538c37b95bc888cb90f642e44a42521c6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2afd1b3828c84ae183d9cacc1a4f72e381a6883188c1cd69936eb29d6438fffa",
     "qa": "pass"
    }
   ]
@@ -50977,6 +51827,23 @@
    {
     "voice": "m",
     "sha256": "119ac4aeb008504b6f242a70cdedd9ea53262227df76812d42f4ea3e906b8697",
+    "qa": "pass"
+   }
+  ]
+ },
+ "35202caaece8a6726b74": {
+  "text": "Nagyapa az ablakon néz ki. – Én egy este alatt.",
+  "chars": 47,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ab66f03fb587d6bb2ab40589eb4bc60d09633ab8280e9949d0d2a5c70a887d6d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6984dd15818ebc9d6593b4a21684ad71d4f681ca13f95826090b5faf3a7cb53a",
     "qa": "pass"
    }
   ]
@@ -56592,6 +57459,23 @@
    }
   ]
  },
+ "3ab2f19e325d3e959dec": {
+  "text": "– Hogyne! Munkácsy Mihály csodálatos képeket festett. Liszt Ferenc zongorázott, és zenét írt. Őt egész Európa ismerte.",
+  "chars": 118,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "69ca9d71ba5cd3297b50d556bde8a46f5f01bc116ae9543952df990e581f5b5e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f07230e76ae65b5d80a8128968a34f168ef960bd0d6ca1f549dd1ca3dabcf3d4",
+    "qa": "pass"
+   }
+  ]
+ },
  "3ab5a7716ee9ab65953e": {
   "text": "– Tortát kérek! Tortát kérek!",
   "chars": 29,
@@ -56827,6 +57711,23 @@
    {
     "voice": "n",
     "sha256": "8345be6a3e128efca2c2cc27318c11f694b8952a49e005111a13033da97a2171",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3b03ced63dcc65309878": {
+  "text": "– Majdnem ezeréves, és értem! – mondja Réka.",
+  "chars": 44,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8c03c7257eb6a74e86e2cd6a2959f221d2adee11b2052e36df6cdff430287701",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5eaab90c9a68a0631e324ef0e9c4d1d9235d7f855411a6fc1f67582d9c93e4ed",
     "qa": "pass"
    }
   ]
@@ -57305,6 +58206,23 @@
    }
   ]
  },
+ "3bd9c61eed1f3a0b299f": {
+  "text": "Feri bácsi leül a lépcsőre. Nagyon fáradt, és egy kicsit szégyelli magát.",
+  "chars": 73,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4b68c8e228c42aa4a93890217865b219b938019bc36aa0e91a5237e8e9eb9991",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1d52074ea63bea5fc1f62bb4ada8e5eb0de39c29a45b6211b1594389814f4720",
+    "qa": "pass"
+   }
+  ]
+ },
  "3bdac85378b6fbda433b": {
   "text": "– Négyen voltak! Hogy hagyhattam volna ott őket?",
   "chars": 48,
@@ -57516,6 +58434,23 @@
    {
     "voice": "n",
     "sha256": "6a15da78f3d6b60327b53123e51656a9d557850bb1ab3726e00479a53e13e88f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3c0d2d70a04433da583b": {
+  "text": "– Az sem segít neki.",
+  "chars": 20,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e66b49c589a363e4c371c46e9b6b6c7a5227c14c478a044a569aa6aad26eb0b9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "646cc4602b23eba0fc06b2d8869e988d02a8e592fb707bde3026fb74e71c574a",
     "qa": "pass"
    }
   ]
@@ -58122,6 +59057,23 @@
    {
     "voice": "n",
     "sha256": "9f1257e03bd663aec7c9c45414c57cb4890e577fecd84940a38f7e6e70427413",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3cbc95454f279c053f57": {
+  "text": "Az anyja egy nagy teremben várja. Hosszú, fekete ruha van rajta.",
+  "chars": 64,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e2877db711b7a56f65a918a28646f6b67da1e4ff1319c98f75875641e15af5d7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d53dc6c2ae071f48ea56cd0f5ef8f76e4d4f55f010db3122ada681519de60ac5",
     "qa": "pass"
    }
   ]
@@ -59329,8 +60281,8 @@
    {
     "voice": "f",
     "sha256": "942323b1fbc0216541999107a86421809dcf725f73c8db985cab3175a07fed50",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -60420,6 +61372,23 @@
    }
   ]
  },
+ "3ed29bfedefb267504d0": {
+  "text": "A metró megáll, aztán megy tovább. Fölöttük az Andrássy út van.",
+  "chars": 63,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2510abc3ed43b5b34e65804d2a9a17caf6bf521c3ef87e6d7c891872b8f493c5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "933673734f66ee64930b42ac440595c802a032918d8b79502a5ffa5d910b7b21",
+    "qa": "pass"
+   }
+  ]
+ },
  "3ed42f422fd68bba1374": {
   "text": "számít",
   "chars": 6,
@@ -60569,6 +61538,23 @@
    {
     "voice": "m",
     "sha256": "c2046b31087ef054cc0fb1d82aaf7bcea2b8eefa6da1503115d65e4cbb8925ce",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3ef9d903337a4549764c": {
+  "text": "– A latin ábécében túl kevés betű volt a magyar hangokhoz. Ezért ma nem könnyű elolvasni a régi szövegeket.",
+  "chars": 107,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5fb6607e446381d318eca0a7894c86acdb03cd32e15bf5583876ca229ecf32e9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d8c27cf6d5c4af588b6b1e7f0d6f1388f2d54d1761b66f30e59c565d45f7dfb7",
     "qa": "pass"
    }
   ]
@@ -60991,6 +61977,23 @@
    {
     "voice": "n",
     "sha256": "6c85274821dbaad3eb780211145d87d97d5fb884403868918d0717fe81e10971",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3f7d77b010824008aa19": {
+  "text": "Olga telefonál. – Mi itt a megyében a kormányt képviseljük – mondja egy hang. – Ebben az ügyben sajnos nem tudunk segíteni.",
+  "chars": 123,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c60305aa595276187fc7413cb1ea6dd691f297c8cc0ca2c8d1ef562d5489b35e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6faf53e1cbf4bffcebf8dd5c925163117bf7181e57dcce9b782f3b83f4a149e9",
     "qa": "pass"
    }
   ]
@@ -62471,6 +63474,23 @@
    {
     "voice": "n",
     "sha256": "d92f84e94e38bc56f88afc07550e10c7adb315772bb00bff7c46cd1d8307bc96",
+    "qa": "pass"
+   }
+  ]
+ },
+ "40cfb5327907fb4b90cb": {
+  "text": "Marci végül előveszi a piros lapot, felmutatja magának, és bemegy a szobájába.",
+  "chars": 78,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c58bf5415734d51418171d45b46a82cc51a7a461d595684060bee80d532cb044",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "98890ebb4184c99edd295d76ca66bb3313d26a56aea849ae3f37d0f227738441",
     "qa": "pass"
    }
   ]
@@ -65726,6 +66746,23 @@
    }
   ]
  },
+ "448e65e12ed9b02eb948": {
+  "text": "– Értem – bólint Marci. – Tizenegy játékos és négy csere.",
+  "chars": 57,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0a3db96fccf76b78ea36d0d4bb1edcf7bb8c0e473066a96a4295ec887808c933",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "827e28f96f50aa56684a3eace0b0a37d5d34fcaf2d55c30eea67aaaf8e1f2134",
+    "qa": "pass"
+   }
+  ]
+ },
  "4493b0b5324636e7bb45": {
   "text": "– A negyedik!",
   "chars": 13,
@@ -65811,6 +66848,23 @@
    {
     "voice": "m",
     "sha256": "709e9c66f557929b48824e07bf288b6c4cb1c9a46a72a250ca50260be281500e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "449b8588992e28f56781": {
+  "text": "– Még egy perc! – kéri. – Már csak három kis kocka van rossz helyen!",
+  "chars": 68,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c5acd8074e294cf2b7a0f8625d5978236a404076352f022b88ab5c19f164538b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d4522d554c2cfe1ed0d921c66999179dabfa51a816d991b28a74c5635c0cd1b6",
     "qa": "pass"
    }
   ]
@@ -66807,6 +67861,23 @@
    }
   ]
  },
+ "459b4e7ecb0b1bbcb30f": {
+  "text": "– És nem vehetik el tőlem? – Nem. Ezt az Alaptörvény mondja ki.",
+  "chars": 63,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5ff04570e8494ca62e5c13f83be6edcc3de2fd17366c633ffa5248e782a7fefb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b96c9c789336a7a88edd64fd067b8fef110f60f06c7fc7fa5717855f54c35576",
+    "qa": "pass"
+   }
+  ]
+ },
  "459c4823149478749cac": {
   "text": "közeli",
   "chars": 6,
@@ -66819,6 +67890,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-k%C3%B6zeli.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "45a20288aefc81038598": {
+  "text": "Daniela minden este a konyhában gyakorol.",
+  "chars": 41,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1afa61ad10533f62ef7eb02ec1913dda6e62a8c242233c7d56a71f51112bb226",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7b45e90568e9f3a78e86925f2b89c81faf6de0ee6c69e11e042f5dda1449fbe6",
     "qa": "pass"
    }
   ]
@@ -67481,6 +68569,23 @@
    }
   ]
  },
+ "464fba3fb8b62974c9fa": {
+  "text": "– Az Alap… az Alap… – mondja.",
+  "chars": 29,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "723a3240f4874e595b2d59f924a2fceb84cdb204bf61b369974a34cc031df62f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "99593cc6d312125943e3157c842160b9894165bfdbc6c4ee34cf760f583ce7b2",
+    "qa": "pass"
+   }
+  ]
+ },
  "46516540e6d9a3f68034": {
   "text": "mondana",
   "chars": 7,
@@ -68126,6 +69231,23 @@
    }
   ]
  },
+ "46b9900b60fb97cc3dad": {
+  "text": "– Először gumiszalagokkal kötötte össze a kis kockákat, de a szalagok elszakadtak. Aztán mágnesekkel próbálta, de a kocka szétesett.",
+  "chars": 132,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7f731761da7c8022f15f45e5594b459ab413c5cb10628acad8897ab8674fdbdf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eb03af5e5a7f1d586437c3fc726453062adbce856056ad79225ea9202aca1db9",
+    "qa": "pass"
+   }
+  ]
+ },
  "46bfe82d4165175d9567": {
   "text": "– Nem taxi?!",
   "chars": 12,
@@ -68359,6 +69481,23 @@
    {
     "voice": "m",
     "sha256": "f40d83acd485242d01b868d06f1bc2927e2069ab0798b35b597286cff5f67dd2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4705134d2d4148efa805": {
+  "text": "– Egyszerűen – feleli nagyapa. – Levettem róla a színes matricákat, és színek szerint ragasztottam vissza őket.",
+  "chars": 111,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0cad98eca899611fdb576afa853e0503b5815c3dab2c755d1c4302464e6461f9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e14f53edcb705f5561e91119696d96fea4fc36cc106383dc6a96989c6f4553d4",
     "qa": "pass"
    }
   ]
@@ -69411,6 +70550,23 @@
    }
   ]
  },
+ "483ca9aabd20722d98ee": {
+  "text": "– 1541-ben a törökök elfoglalták Budát, és az ország három részre szakadt.",
+  "chars": 74,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fdab6b86479f25b420484ab146591d2dbb389eebf07bd3522dd49a51a2a75930",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eca846a2add03e92b244cf07913c74868899df2e4b255a51795bafaaea1a14fc",
+    "qa": "pass"
+   }
+  ]
+ },
  "483e504be7a70bd45189": {
   "text": "– Mindig azt mondtuk, hogy majd holnap kicseréljük – mondta Emma.",
   "chars": 65,
@@ -70147,6 +71303,23 @@
    {
     "voice": "m",
     "sha256": "6ea7680b0b3eef0c9964bf6d715e103defc1bdac9007889d07d5c5ee066ce604",
+    "qa": "pass"
+   }
+  ]
+ },
+ "48fc87338d0e2134e0c4": {
+  "text": "– András király akkor alapított itt egy kolostort. Az alapítólevélben leírták, hol van a kolostor földje.",
+  "chars": 105,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bf411654b5fb05c92ff6951d6b735777aca5902abafc1ea9d3185b42e7b7c13a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b3f5ff7c61b09d08816db068ecc1e4faa132746969ccd792d27eddf33d62ff71",
     "qa": "pass"
    }
   ]
@@ -71052,6 +72225,40 @@
    }
   ]
  },
+ "49b9f667173512aac93e": {
+  "text": "Ma nyílt nap van a bíróságon. A gyerekek is bemehetnek, és mindent megnézhetnek.",
+  "chars": 80,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c60e9d64608217b2384301943dc321973f5b5ee670a6ac13233c4f4d701ee33f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c24f756b38f8b044664de1920b3b73908b3c6bd62157107c70c179d3c7b5e423",
+    "qa": "pass"
+   }
+  ]
+ },
+ "49be3b95a7ea2f4af5d5": {
+  "text": "Marci a kutyára néz. A kutya feláll, és kimegy a konyhából.",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "530cb950d838982ed2fc47245be95f9b5b2494508b04deb6d058babca18f4c26",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3d5b6e39f5d3ed19e8e1dc922ba2b64d36bb78146f2c144473171f380939f5e2",
+    "qa": "pass"
+   }
+  ]
+ },
  "49be63faa5b14aba1c7e": {
   "text": "a házon",
   "chars": 7,
@@ -71707,6 +72914,40 @@
    }
   ]
  },
+ "4a80126ca6f2b3eccb3e": {
+  "text": "Aztán a dobozra néz. – És ez az úr? Ő is szeretne az lenni?",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3fb92361a3fb8770d4e219015b4b3234a2937733fba845a0a6ef4d250a9b869c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "452d895ec69c4e9471ca4e67993b7c0776abdccc4579265d726af5f29b3f3d4f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4a83769d3bfbe859213b": {
+  "text": "– És ha az ügyész nagyon hangosan beszél? – Az sem segít neki.",
+  "chars": 62,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "99f613174debab6c5a2be7e230cdf9722c9b992930509d3ff8c678b4614ada7d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9e549656070ea34e0ca7b159fef4e3463d6d838b164f665dca8100bc518937d2",
+    "qa": "pass"
+   }
+  ]
+ },
  "4a9138c627077051c01e": {
   "text": "Nem bízom benned.",
   "chars": 17,
@@ -72235,6 +73476,23 @@
    {
     "voice": "n",
     "sha256": "da852c2cbce9a2ba1eb19c456db2cae4c2c3a28dcea2ae3bcd34169c33e66a26",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4b1fad2a861b6e1765b1": {
+  "text": "– Nagyon hasznos szöveg – feleli Réka. – Azzal találtunk haza.",
+  "chars": 62,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7ab7775e1c1ca4e28cfb52d3f1e67d963e67e8faa783c7a989185d6373b0d01d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e5445491b2db538fc7c940b1a4e5526372e1c19343b2e741052cf106b72cf98e",
     "qa": "pass"
    }
   ]
@@ -72938,6 +74196,23 @@
    }
   ]
  },
+ "4bb62b8bfd67077ad44b": {
+  "text": "Két hét múlva a papagáj már kívülről tudja az egész esküt. Reggel hatkor kezdi.",
+  "chars": 79,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e41277da4a724055ce36bd8649669a0dbbeeac4d5eb3ae0762290b16ceffc78b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cd3a3a0be708d0bd04ebcf3e5b10194996cf81393572c25a5df9a1e33c54a774",
+    "qa": "pass"
+   }
+  ]
+ },
  "4bb8a6872985677563de": {
   "text": "elv",
   "chars": 3,
@@ -73091,6 +74366,23 @@
    {
     "voice": "n",
     "sha256": "4af7136715d00f3c0fe8978f00a21286940b3342b61e5b26f3371d1d12db863d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4bf8afeebb022c448b60": {
+  "text": "– Elveszett az útlevelem.",
+  "chars": 25,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c61958aa4025ceaaadbbd664d41b0eece4d1f0db9fd0f921a422bb053038bad5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "427427336b9f59a015e0405ae17f9be40f4945615105eff3f4923e34bf80b919",
     "qa": "pass"
    }
   ]
@@ -75257,6 +76549,23 @@
    }
   ]
  },
+ "4dd5e754b37880c2a5ff": {
+  "text": "Réka és Olivér Tihanyban nyaralt. Ma biciklivel mennek haza Székesfehérvárra.",
+  "chars": 77,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7f0d8bfc37136f8e13d1007e54e41972d42e8cad50fd7f8102ae2562f512abd3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "53fccd11bc66fb9de2767b049186cf2d2e597257dcd6e7734a3fd7aab5f3e5d4",
+    "qa": "pass"
+   }
+  ]
+ },
  "4dda7e4d7a5e12f9ffa7": {
   "text": "ekkor",
   "chars": 5,
@@ -77010,6 +78319,23 @@
    }
   ]
  },
+ "4f622962c40ce891500c": {
+  "text": "Az egész terem nevet. Daniela is nevet, és már egyáltalán nem fél. Szépen végigmondja az esküt.",
+  "chars": 95,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "11a47384359b172cd2046415985bff68f469684faf02a766835887f0b11551f6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e815933141afd69383ec2bbf6471bb7207eae920c9a6ad34bbde61b287f0e372",
+    "qa": "pass"
+   }
+  ]
+ },
  "4f66272e9eed24760777": {
   "text": "óh",
   "chars": 2,
@@ -77677,6 +79003,23 @@
     "sha256": "a4f7ec5150add67f1826c7ea6140e7033a454d9bf88c70f518fe5fff74de722f",
     "qa": "pass",
     "tries": 2
+   }
+  ]
+ },
+ "4fff5660a2ede78188c0": {
+  "text": "– Van érvényes személyi igazolványod?",
+  "chars": 37,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8e5bbc7ee10cefd3e3a3e2fc4844f47ddd438ffc2f79d721ff7de7d0151732ce",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a1ddbdaf7c543b065f0ebb514342514048b6411422c20fbf57d99bb571cd1ca5",
+    "qa": "pass"
    }
   ]
  },
@@ -78480,6 +79823,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-j%C5%91.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "50d37f896be87258b4e8": {
+  "text": "– Ki találta ki ezt? – kérdezi mérgesen.",
+  "chars": 40,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4f92e3ee4169cae2fef54986cfcdda3528c579b398ee722c3e25e9ea1f4d10ac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9b7b26ee0269f49cf9dcb6fdca324f2b96316f178b5ef0fa6874d066695b499c",
     "qa": "pass"
    }
   ]
@@ -79646,6 +81006,23 @@
    }
   ]
  },
+ "5213a28b161e1bdb0aeb": {
+  "text": "– Tegnap egeret láttam a régi papírok között – mondja halkan a jegyző.",
+  "chars": 70,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "772e0d8f1b2369c2239af2a9de5546bc415574737d54297b7e2b3dabcd54a907",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fbade3069047de9107f4c935ea9bc60c6c7e0baf594b8a59993ec7175fb05f66",
+    "qa": "pass"
+   }
+  ]
+ },
  "52196a2657685fa5ebfa": {
   "text": "felöltözik",
   "chars": 10,
@@ -79806,6 +81183,23 @@
    {
     "voice": "n",
     "sha256": "074896aeeb11a5b3be5cf3a72a95dc3a5f870e66394d223e98cf33cd4c33ac6a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "523feb0974a96a54e99a": {
+  "text": "Délután ülésezik a képviselő-testület. A képviselőket is az emberek választották meg.",
+  "chars": 85,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "21d08fc5e82ee5ff0dc6724fd3b6e9ba6040b8d1fc2a3a9945f8b1ea3f1b8856",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3eb64a59874b3008ffdad51660c8405eb6c402ec41cc0c178d3c14b39f48a13a",
     "qa": "pass"
    }
   ]
@@ -80707,6 +82101,23 @@
    }
   ]
  },
+ "52fcfe944ed86e581f73": {
+  "text": "– Persze! Az ENSZ a világbékéért dolgozik, és mi 1955 óta vagyunk a tagjai.",
+  "chars": 75,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "59619621df852aecaadef0bf2cabe64cc5fce9af7da0a694cd440507c548870c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bb85b6b2d155242ebc6e61238a6423edef740a1e0e39ee5d5ee1bd5e44478f84",
+    "qa": "pass"
+   }
+  ]
+ },
  "52ff0aab893e7c64a76d": {
   "text": "fiatal",
   "chars": 6,
@@ -81348,6 +82759,23 @@
     "voice": "m3",
     "sha256": "c9c0da54b5515faaabdb42bead7b0442f284c352e712fd2d928348d900db2ef3",
     "bundle": "sound-pairs-zsofia-attila",
+    "qa": "pass"
+   }
+  ]
+ },
+ "538fe291b6b2e7a50d7f": {
+  "text": "– És mindenkinek tetszett?",
+  "chars": 26,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b5f32a3d43c273bd0524e4e88410271f896325cb441222a74aac3349cbf29203",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "18766372fe65019d9f61f397b03d66055ee2b9d3b8496c6a9898dfb1c81b2dec",
     "qa": "pass"
    }
   ]
@@ -82155,6 +83583,23 @@
    }
   ]
  },
+ "54689e2ce09d7c387834": {
+  "text": "Máté fizet, aztán a könyvtáros mutat neki valamit a számítógépen: Mátyás egyik könyvét.",
+  "chars": 87,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1edcb941af043cb53b387f46a177dbf79816ec84ef43863739041a798c3c8489",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e1b2e0d95a7549c251bb06bb84381d3d7be41bf6ec7f7ff2fbbd7107963b8c99",
+    "qa": "pass"
+   }
+  ]
+ },
  "54698456869fc00faa32": {
   "text": "fagyi",
   "chars": 5,
@@ -82216,6 +83661,23 @@
    {
     "voice": "n",
     "sha256": "7b2fa62c037fe8d9e0eaaa5a126732c3780c10fbefbfc5cd69de6a2231dc7494",
+    "qa": "pass"
+   }
+  ]
+ },
+ "547e8c50e3fbd30e4e77": {
+  "text": "– Matematikát tanítok Szegeden – mondja a nő. – Ne csak egy színt nézz, hanem az egész kockát!",
+  "chars": 94,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0c6e912b23bed4dcc35f9bfb3e46bcfe1b1c3fcc1f90720a11336ad99c8acc2f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6955d4c45277863b5d1863560fbe5d942b408648c5544687e15c77d1f219cebe",
     "qa": "pass"
    }
   ]
@@ -82429,6 +83891,23 @@
    }
   ]
  },
+ "54c19b7c35e365cc109d": {
+  "text": "– Akkor Rákosi Mátyás vezette az országot. Az emberek féltek, és halkan beszéltek.",
+  "chars": 82,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8f0f8f073ff87bb9cce45151513b2e2eef68514e02fa82a18781c753bc569511",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c8f8a5f9f78fad2ca78a430aa2b19f713a9aec6abcd9c6e50fc1116c97baa13d",
+    "qa": "pass"
+   }
+  ]
+ },
  "54c8d4fc31ed5f8b61fb": {
   "text": "A cukrászda nyitva van. Itt van jobbra.",
   "chars": 39,
@@ -82466,6 +83945,23 @@
    {
     "voice": "n",
     "sha256": "b537d03ea4dd7715d01033eff32cc4c88afa76d6a35f74db8498fe4cf70fc619",
+    "qa": "pass"
+   }
+  ]
+ },
+ "54d43f31438864aa0928": {
+  "text": "Ők döntenek a város dolgairól. Először az új játszótérről beszélnek, aztán a rossz utakról.",
+  "chars": 91,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "debc3125accc3d5ec06b3907f8a8afa9287e3ef9039b38496af3e9ec38fbfd2c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8ab4735836b97f76a4dcc050e6f6e487d2f67b820b9c13fd77dc68834695e93c",
     "qa": "pass"
    }
   ]
@@ -83453,6 +84949,23 @@
    }
   ]
  },
+ "55d1c6adcab2fc042a2d": {
+  "text": "– 1862-ben magyar tudósok jártak a palotában, és megtalálták Mátyás néhány könyvét.",
+  "chars": 83,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "20a3f5a98ea5394d4b33b3204690e7d2aadf8670c77785112af0d7d4867e33d0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "db3687e92c4fe737d9a6c3a3c579c01f5cf6cedb1fc5c766ccda85572d060830",
+    "qa": "pass"
+   }
+  ]
+ },
  "55d2ddd81be22691e0ea": {
   "text": "Nem ideges, és nem is keres semmit: még négyszáz lépés hiányzik neki a mai tízezerhez.",
   "chars": 86,
@@ -83837,6 +85350,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-ak%C3%A1r.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "563addadd55614453237": {
+  "text": "– Engem most csak az érdekel, merre kell menni – feleli Olivér. – Nem működik a telefonom.",
+  "chars": 90,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3116f893775ed20cd47d2e795bb83b6d57cdc777b4e5e4603c146be5c0beabb0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "28927ecfe4749558e5da36853ea468364538fc8c7565c2feae0510d9a670b130",
     "qa": "pass"
    }
   ]
@@ -84392,6 +85922,23 @@
    {
     "voice": "n",
     "sha256": "6012026802ec1d759e177b7f9d5b3a3b4abc3e49b8034e626a4f0542b57947f2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "56bda840a39bd5e5ee71": {
+  "text": "– Esküszöm! – kiabálja olyan hangosan, hogy a szomszédok is felébrednek.",
+  "chars": 72,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4b1fbea2f3b0be668b2fb2da49045c9c5e54ce55b8c3305d627e922f63f9c0b9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6113c5d9f09790aab0821b3ab5f69586268c94c93c95e9e983feed478ed7be1e",
     "qa": "pass"
    }
   ]
@@ -85214,6 +86761,23 @@
    {
     "voice": "n",
     "sha256": "0da14ffd82747a91d757a07a69ab0aebe9deeb63828a605931e9ddfee831724c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "576d5a59fabe36132a90": {
+  "text": "– Szegeden sok okos ember él – mondja nagyapa. – Szent-Györgyi Albert is ott dolgozott, amikor 1937-ben Nobel-díjat kapott.",
+  "chars": 123,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "56888f4193bfc62dddfae727f9a6a1b6e729472d921409eb8359d843283b393c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "16c78bc4b35ec8c725dc1cf08d8568b411a786f396a55e19bcfef7800a67f38a",
     "qa": "pass"
    }
   ]
@@ -87420,6 +88984,23 @@
    }
   ]
  },
+ "596a68cbd8194bfe80b8": {
+  "text": "– Az nem az unió része? – kérdezi Feri bácsi halkan.",
+  "chars": 52,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f433974a182d66fb46d5d00e099472ed4da61334d0401b2d16283db46bcf71de",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "98778f4b0c34a332bbee69eeb59e0618f13052415641098228bf2152fccdc3ff",
+    "qa": "pass"
+   }
+  ]
+ },
  "59799cf8d55df955be46": {
   "text": "védelem",
   "chars": 7,
@@ -88116,6 +89697,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-orvosi.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5a1979dbda889842e16f": {
+  "text": "– Nézd! – mondja Réka. – Majdnem ugyanaz a szöveg!",
+  "chars": 50,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7490e7837abc147f1d38654dd827309a1cb0ec540abb706c896b808b360485fb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "380daa5875962095ac1fa5d5697000da6748ac35597816fb00980768b3349354",
     "qa": "pass"
    }
   ]
@@ -89225,6 +90823,23 @@
    }
   ]
  },
+ "5b5d6ae91d182cbfda8f": {
+  "text": "– És te hogy hívtad ezt az utcát, nagymama? – kérdezi Dóri.",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "01d927d32ef3a8ce503fc9c20f052bdcd61900e6f8006d7e99914711b2ff45a6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7fcb44bcd9319bbc025c561696b11f3f1a90056644a06e862e31078ea0b2883f",
+    "qa": "pass"
+   }
+  ]
+ },
  "5b6092a30d989a21ac30": {
   "text": "a költségek csökkenése",
   "chars": 22,
@@ -89789,6 +91404,23 @@
    {
     "voice": "m",
     "sha256": "8356bf4ec1aee5cf54d579f1352b1742a88861e7f62eb64b38d2bdfa8071f402",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5be7552a98294f1c492c": {
+  "text": "– Talán kétezer-ötszáz. Nagyon szép és nagyon drága könyvek voltak.",
+  "chars": 67,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5d56c51b7b2627933e03a5d9c228797c8932d61d29c4b127d6bb66078c6537c9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "972bdb77236889c8774b7d93419573d96c0da5a2a6fe8ace0517cc12e2d00801",
     "qa": "pass"
    }
   ]
@@ -90363,6 +91995,29 @@
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-ad%C3%B3.ogg",
     "qa": "pass"
+   }
+  ]
+ },
+ "5c63c5c51ccae6bb57e8": {
+  "text": "– A személyi igazolványoddal, apa. Mint mindig.",
+  "chars": 47,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5b67dcafd0fcac22b31f897747ac96e74a7447fdc23f4312840e31827c997e43",
+    "qa": "listen",
+    "heard": "A személyi igazolványod alapa, mint mindig.",
+    "why": "word error rate 0.333",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "98e869edc09553932395dc639d4b4da184626797923baaeac155090ca8693de4",
+    "qa": "listen",
+    "heard": "A személyi igazolványod darabja, mint mindig.",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -91409,6 +93064,29 @@
     "voice": "m",
     "sha256": "4cd62c5d7c45a38f549af57c4965600550b85d2bb8b0cca2d1b7408dde2cb6d4",
     "qa": "pass"
+   }
+  ]
+ },
+ "5d78c388173fd0ba706d": {
+  "text": "– Az Alap… az Alap… – mondja. – Az Alaptörvényt! – kiabálja Rió.",
+  "chars": 64,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "72596527d8ba5c2fc423b1506e6540673bea55ca01616b7ff9bdb0c7f8e88105",
+    "qa": "listen",
+    "heard": "\"Az alap, az alap!\" mondja. \"Az alaptörvényt!\" kiabálja Rio.",
+    "why": "last word not heard, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "cd2168aa7f7ebf1f76e50743a823ebb157d585fafbf9d5a77adc5bd772e6f40c",
+    "qa": "listen",
+    "heard": "\"Az alap, az alap!\" mondja. \"Az alaptörvényt!\" kiabálja Rio.",
+    "why": "last word not heard, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -93483,6 +95161,23 @@
    }
   ]
  },
+ "5fc8cab1b5bd63c419e5": {
+  "text": "Az eskü napján Daniela piros ruhát vesz fel. A férje virágot hoz, Máté pedig egy nagy dobozt.",
+  "chars": 93,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b98588d0e462db7885f799d2b2cb6eb87191c3d344957e5daddf3e957740de35",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "79b3d64615addbd8b9b8c2c58093b9c3523db54cc299a1bba3fa962698d42ad0",
+    "qa": "pass"
+   }
+  ]
+ },
  "5fd83c0972e196fb1c45": {
   "text": "Próbáltam nem felébreszteni téged.",
   "chars": 34,
@@ -93717,6 +95412,23 @@
    {
     "voice": "n",
     "sha256": "8159b508a734c705649ba9ad1f8da55255f3d6d1dc53a320d928e2c496c631a9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6018482c5edba5d9b5c9": {
+  "text": "– Nem. Ezt az Alaptörvény mondja ki.",
+  "chars": 36,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "411719e1020a11e77563d50dc7211faa7f39404cbe829a0c6d6c50b1211f50d9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "513b0eabcfd16bc626ead944c656326cc948e4cf7772860b5086c3a57ce87726",
     "qa": "pass"
    }
   ]
@@ -94008,6 +95720,23 @@
    }
   ]
  },
+ "607e660a63df8cc869e4": {
+  "text": "– Kié ez a macska? – kérdezi a kollégáit. Senki sem tudja.",
+  "chars": 58,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "dd05995f90cf73ac072977c15c05b2b37ec72a3eda4bace4df4e288c9751feca",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cdb34b8e45f5f7e3053bbbd0a1830ee9d514b184857346e8a5639adbd64cb5ca",
+    "qa": "pass"
+   }
+  ]
+ },
  "607efde45ad3071e736b": {
   "text": "nyomozás",
   "chars": 8,
@@ -94117,6 +95846,23 @@
    {
     "voice": "m",
     "sha256": "94008d9dab609d16262b242ca7e154120485e25c0441f75b8133870608c76e77",
+    "qa": "pass"
+   }
+  ]
+ },
+ "609f878218956f3f0dca": {
+  "text": "– Még nem. De Európát jól ismerem. Magyarország 2004 óta az Európai Unió tagja, azóta könnyebb utazni.",
+  "chars": 102,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "45f43a99e988837febfc7c04f48041b0d10aaabe5ac09985ca20e99ae2929a8b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ece43d3da1988fc1821f97e4e979e2e7e189b8e97320e58b858855b2cf0996ba",
     "qa": "pass"
    }
   ]
@@ -94929,6 +96675,23 @@
    }
   ]
  },
+ "615055bc2402c729be3c": {
+  "text": "– Van egy Alkotmánybíróság is. Ez a bíróság azt vizsgálja, hogy egy törvény megfelel-e az Alaptörvénynek.",
+  "chars": 105,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2715ecb0b40f1d42ef6a1061c0480e923e1732967508540accccd983c4bdacd1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "19f70af0ec2df08ef66bf538f1e57e3386f6157535c5a41de7c06900b537f8fc",
+    "qa": "pass"
+   }
+  ]
+ },
  "61505c623932580e0650": {
   "text": "nép",
   "chars": 3,
@@ -95575,6 +97338,23 @@
    }
   ]
  },
+ "61ee6f38db1a8ff109a9": {
+  "text": "Bence tovább forgatja a kockát. Az egyik oldala már majdnem kész.",
+  "chars": 65,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b1852022d12241c87098acda57d121df7be24d451ff618b185d07d3a5150d667",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eba6fbee98c13f7318dd994e8f952fb76bf4970ae06a90f6efc1d1599d1c47ae",
+    "qa": "pass"
+   }
+  ]
+ },
  "61f16529f98c5ed57128": {
   "text": "Ki kell kapcsolódnod.",
   "chars": 21,
@@ -95686,6 +97466,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-k%C3%BCl%C3%B6nleges.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "620e6d5af203fc51d0ef": {
+  "text": "Judit néni is mosolyog. – Te nem vagy szultán. Kétszáz forintot kérek.",
+  "chars": 70,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "439b4f783ae02bf364aa5405d46ff0ea7c8e34c5cb963badfccf570cedba8385",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f24a8b9d749fe64884c30d068eb8937a6ed53af26514920e88bc52c8dad6f4e0",
     "qa": "pass"
    }
   ]
@@ -95972,6 +97769,23 @@
    {
     "voice": "n",
     "sha256": "9854962942648ebc9270fae89af5534693b2e179176a259b0eda0d0e50fbf6e8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "625400f4c1bce0360512": {
+  "text": "– Ma itt kezelik az állam pénzét.",
+  "chars": 33,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fd2cc18e44cc7fe31839c00c7f3cf90cf84023fffe4dc921b9b9032b1fc71093",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "25f1e096d29269ad5518db9f81324a7ee00b17b558a2aa5d68079cc0f709b31e",
     "qa": "pass"
    }
   ]
@@ -96832,6 +98646,23 @@
    }
   ]
  },
+ "63399c3aa1977907c147": {
+  "text": "A papíron ez áll: „Koncert, Európa Tanács, péntek este.”",
+  "chars": 56,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c1ac1a97d1a480f193b463df92f4d293627c668341a35044c7dbc1932e757267",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "180cb504f52297b610abfc80bd181fa32f9167c20a44fc92a5ef929311af4851",
+    "qa": "pass"
+   }
+  ]
+ },
  "633bb0060939138c58c6": {
   "text": "Szombaton azonban mindenki egyszerre készült, és nagy volt a zaj.",
   "chars": 65,
@@ -96937,6 +98768,23 @@
    {
     "voice": "m",
     "sha256": "b6001e8b148f74c04a8a6a80e8fc98f0721e46f2d9d0a584d251609788fc918d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "635318109c0f4cd1e10f": {
+  "text": "Két éve vitte haza a könyvet, és csak tegnap találta meg az ágya alatt.",
+  "chars": 71,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f14db159a14145357f243755dabcfad6e0b20ed16115e63c3d875aebaf36ed9d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bc6da452d42564e5672f095877da792cef30a4ac09de559abda17f16c389932c",
     "qa": "pass"
    }
   ]
@@ -97151,6 +98999,23 @@
    {
     "voice": "n",
     "sha256": "a9642ddb75bd47fe185bb1ea708b4d648db2a586ba5e32dde9cb7576518f3d5b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "63925dde0821fbb71973": {
+  "text": "Senki sem néz fel. Mindenki a telefonját nézi.",
+  "chars": 46,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9b5beeeb1f43635cbc0f14a1b972d79dbf1ab9896860a942504a2e6265871019",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "47d5493502cdc6b052b4a34fae843534d7e1f265c777c005e9aac00b0b6e047c",
     "qa": "pass"
    }
   ]
@@ -97429,6 +99294,23 @@
    {
     "voice": "m",
     "sha256": "0eafcc361d5dd007878f32853082c4900aac2fc3434e2a2e2700a626c75aa346",
+    "qa": "pass"
+   }
+  ]
+ },
+ "63e4124a3b0a357f4ea1": {
+  "text": "Csütörtök este megérkeznek Brüsszelbe. Feri bácsi megáll egy nagy, modern épület előtt.",
+  "chars": 87,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "777500b1991166c851a8fea0120cfb588c3bcc26de8981926a84ea81442342ce",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "740b58b8d725398936a300fa2372a681b83ae820a6712cfed3e1d56a89abe9d2",
     "qa": "pass"
    }
   ]
@@ -97725,6 +99607,23 @@
    {
     "voice": "m",
     "sha256": "ea47050363516db4415afd3894862e441464057dfdf005f126861e42ce88175a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6432f9f169ecee858cbd": {
+  "text": "– Anya, itt kinek adsz piros lapot? – kérdezi Marci.",
+  "chars": 52,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6b038a2a83700237e443079843b8551194a165d616aba81ad465921be2b6ed2d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9b824bc810e409761ac465199b464544f663bf93cbc8384f7441303b509b914a",
     "qa": "pass"
    }
   ]
@@ -99567,6 +101466,23 @@
    }
   ]
  },
+ "664b8178326b4647cf88": {
+  "text": "– Engem az emberek választottak meg, nem a macskák – feleli a polgármester.",
+  "chars": 75,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a75036d755985a523475f692a307f44e3da49dda31c5b7078c2cb68958c1a19e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7fe38f915e66a440268453bc12bc44402f938100dfc1ea49fcc3a979bac0b4f4",
+    "qa": "pass"
+   }
+  ]
+ },
  "664f4cef269217f3f7f6": {
   "text": "távozik",
   "chars": 7,
@@ -101010,6 +102926,23 @@
    }
   ]
  },
+ "68170096e30efa6384b7": {
+  "text": "– Sajnos nincs – nevet Hanna.",
+  "chars": 29,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9c631cdf02f7e2f5b898921c4c0e8339c9059e40240559b5b382433eb4e039f6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c9553cbc14890aebd5908db29e71e08bf04d0ec7f41f48ba53959fff6c4dd915",
+    "qa": "pass"
+   }
+  ]
+ },
  "681b1450d8e09d3cfa72": {
   "text": "Mi okozta a halálát?",
   "chars": 20,
@@ -102015,6 +103948,23 @@
    {
     "voice": "m",
     "sha256": "2ecebea1b99da6f943bc8925761dd86256957b868c1f0c8373d26c8e5e7f6c51",
+    "qa": "pass"
+   }
+  ]
+ },
+ "692108c17406939f57c7": {
+  "text": "Reggel Feri bácsi új címet ír a telefonjába: Strasbourg.",
+  "chars": 56,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "88a46a6839a04f8a7a2491a2d9bfa1d370d7d19c7b7dee77d0e1fdfa62078b46",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "46a447ba47bd46bcdec66191937469ad7b2bea6801136dcd628c15e1df8b4bd3",
     "qa": "pass"
    }
   ]
@@ -103128,6 +105078,23 @@
    }
   ]
  },
+ "6a4743a7d994b584a5e4": {
+  "text": "Judit néni, a könyvtáros, megnézi a dátumot. – Két év? Az semmi! Hallottál már Mátyás király könyvtáráról?",
+  "chars": 106,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0df1d2f89cc3ce0edf208f19b71c1938db546e537e3a5b9d723182f4f3913330",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3171ef9ebf7314c003cff0334d0905783134bdcff78afb32507b207fcc6475cd",
+    "qa": "pass"
+   }
+  ]
+ },
  "6a484f55116f66cac640": {
   "text": "vallási",
   "chars": 7,
@@ -103274,6 +105241,23 @@
    {
     "voice": "m",
     "sha256": "7bcaa42bd12ad6fa4725cd98eb7a035f882e252ed1576949071c035bd0a2b821",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6a6edeea91c2a54d4e55": {
+  "text": "– Elnézést, de merre van Fehérvár? – kérdezi újra.",
+  "chars": 50,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7ef23bd3ad2657a28d81198543bef8f01920d6b38c96677aada60d317b562ee9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b201720797f265230915372ce902e32d291e9ab1db06fb6f07937fbf17ad637b",
     "qa": "pass"
    }
   ]
@@ -104733,6 +106717,23 @@
    }
   ]
  },
+ "6c445448b8c06f9bd52c": {
+  "text": "Pali bácsi megcsókolja az igazolványt. – Erzsi, te egy csoda vagy! Kérsz egy kávét?",
+  "chars": 83,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f604dafa603b33cef61cb0fd88ddd9cc63afe46bbebbcd675548a4cf771fa12d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "96f8f46fab9bf8bbbc7e03710d8aff234b1f929f9c40279aa2e3cedcc7c2824c",
+    "qa": "pass"
+   }
+  ]
+ },
  "6c45c997b09fd5148993": {
   "text": "érzelmi",
   "chars": 7,
@@ -106154,6 +108155,23 @@
    }
   ]
  },
+ "6e041bc2d5eb60257584": {
+  "text": "– Csak holnap este lesz a koncert, ugye? Akkor van idejük. Játszana nekünk valamit?",
+  "chars": 83,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "06f840462d8c27908e3d9ed1d6d2ba90267616418879fe4a24e177cdd5cb4753",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a6ec2c787d1e378e17646314eb8b4d171111cf9295f56d280b963becab74fec6",
+    "qa": "pass"
+   }
+  ]
+ },
  "6e0e1c40ec343b86c396": {
   "text": "Ez a szőnyeg szép.",
   "chars": 18,
@@ -107437,6 +109455,23 @@
    }
   ]
  },
+ "6f85575f5455c670e470": {
+  "text": "– És nem vehetik el tőlem?",
+  "chars": 26,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b2a6e28aa84d991449925af3e27534d1db34f5e6e9892266e518d49d2f14e8a8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "096a1ea059e9a3f198b27e6b6fd29d6142b1c445835ea3e15b0baf1aecdb418a",
+    "qa": "pass"
+   }
+  ]
+ },
  "6f8603809a8b7c713be5": {
   "text": "eredeti",
   "chars": 7,
@@ -107657,6 +109692,23 @@
    {
     "voice": "m",
     "sha256": "74b971002096686070965b4b4359d222df1f8d611a3e7ff7068cebc4702a17e6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6fdb108cddce7b0d6e21": {
+  "text": "Nóra meglepődik. Feri bácsi tényleg sokat tud.",
+  "chars": 46,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1e1f58285561829cb03e3b2ca6e4bbe662a3c086914503531a8dcec9d3520d20",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c9a444236cb2e55210b721e2383f694565fd913a49f8611e7a2f265424192f76",
     "qa": "pass"
    }
   ]
@@ -108170,6 +110222,23 @@
    {
     "voice": "n",
     "sha256": "56c5fde4fbb4d491fbd041829e36a0e71e16b6df56b3e8fe587cffc7753513cd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "706df9ee2d8b6dc28741": {
+  "text": "– Milyen volt akkor az ország? – kérdezi Dóri.",
+  "chars": 46,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c8c93c1a955df7c15f6dde5113a67c03848500294be22926d822cdfdeb72216a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "511d946ed09511280aade7118265e9b67ca06f68bf4407f658e20bf3fe18a599",
     "qa": "pass"
    }
   ]
@@ -111916,6 +113985,23 @@
    }
   ]
  },
+ "7497f99615acc81f6b54": {
+  "text": "– Buda azonban csak 1686-ban lett újra szabad. A legtöbb könyv akkor már nem volt ott.",
+  "chars": 86,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2ffdcb2187a427a90546d211cc9daa50be29558058bd73e3233bb4a183b7150b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "17eb2532902540718c99542d23fae070ac4775fde8976871fff513ad13229626",
+    "qa": "pass"
+   }
+  ]
+ },
  "7499aec225e0ad243121": {
   "text": "– És valakinek beszédet kellene mondania az esküvőn – tette hozzá Ádám. – David, te lennél az?",
   "chars": 94,
@@ -113824,8 +115910,8 @@
    {
     "voice": "f",
     "sha256": "e9af05652586495a3f9510744181bac707b4fb3f8da6863eaed1a82bb2460919",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -116065,6 +118151,23 @@
    {
     "voice": "m",
     "sha256": "ed20967b740e2142e91f5224d0fd4b527fb3ec074ae95b3d088a75f88e3bd1f2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "78923f3b09a638abac48": {
+  "text": "– Akkor most már magyar vagy? – kérdezi Máté.",
+  "chars": 45,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "570772eb3164ec522fb7cc60350cf5c47007e9c32d601600f22b08cd182cb39b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b29cae73961a908102290d334d9134a4c6ecbbd31f699c1d6cf649dac28866db",
     "qa": "pass"
    }
   ]
@@ -118970,6 +121073,23 @@
    }
   ]
  },
+ "7bb304bfbeb458989557": {
+  "text": "– Erzsi – mondja halkan –, nagy baj van.",
+  "chars": 40,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "26d29ccd1bf3aca978c91acde2f07729c672ac6857d2d3a85c2e0f4c948f1265",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "251f79207380bc010018bb64f1e68b55093c7c5ea31d407bcf3fe49d9b9a37fc",
+    "qa": "pass"
+   }
+  ]
+ },
  "7bbb617916403f5b699d": {
   "text": "És ha esik az eső? Az sem baj. 1848-ban is esett.",
   "chars": 49,
@@ -119954,6 +122074,23 @@
    }
   ]
  },
+ "7cd3fd18284c20091b45": {
+  "text": "Erzsi öt perc múlva ott van. Régen egy hivatalban dolgozott, és jól ismeri a törvényeket.",
+  "chars": 89,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9df40f63ae429046c4b6300223dd0028fb8cb8068534daf307b1d7989d9dcd39",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "05a4b8047f1a0379d4310c9e71a1ee7be9ab7d4fdbf63dd8844d167c2d47e7bf",
+    "qa": "pass"
+   }
+  ]
+ },
  "7cd569a022cea814424c": {
   "text": "– Kit tegezzek? – A családot, a barátokat, a gyerekeket és az állatokat. – És kit magázzak? – A felnőtteket, akiket nem ismersz, főleg az idős embereket.",
   "chars": 153,
@@ -120447,6 +122584,23 @@
    {
     "voice": "m",
     "sha256": "213c0ca55dbf5b3c95888127234ca261d5c6d1801462db7549d5cd793e663bfb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7d763619e98cf1f31c39": {
+  "text": "– Aztán jött az első világháború. 1920-ban Magyarország elveszítette a területének körülbelül a kétharmadát.",
+  "chars": 108,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d52a3642d38f54907040ba6b4649ad6b90d8c909589d043b0a4f5c964ce6af9a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "03deed56f1c43518df5d23be8b9808a1e9982a17ed202cefd5290ca093f3bd32",
     "qa": "pass"
    }
   ]
@@ -121235,6 +123389,23 @@
    {
     "voice": "m",
     "sha256": "6336253cf543933102c6f59a142a88dd5aa145ce13e48616aa72430f219054f9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7e2b43e7b9dc44ea9adf": {
+  "text": "Hanna húsz éve mutatja be Budapestet a turistáknak. Ma a Hold utcába visz egy csoportot.",
+  "chars": 88,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "445c62757ab23ebdae1215ee65fd7aac856af66980da8ff2e73e1a41e2bb15a6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8e3a85c1dd4f40df6634002eac8e47c4d69d581e7fd9aa37663faf126d12fa2f",
     "qa": "pass"
    }
   ]
@@ -122323,6 +124494,23 @@
    {
     "voice": "m",
     "sha256": "8f404841d1e227992e0d28b4ee74c251499d81e10ca176ae0506a13babc21846",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7f5dae93bb0fc0173d91": {
+  "text": "Tavaly letette az állampolgársági vizsgát. Ma végre levelet kapott: a köztársasági elnök igent mondott.",
+  "chars": 103,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b7441c4b32e41961a7f29abaa9f52bcda5fabde3da9ed8dde179de3811e6e358",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "89469b2370deab9448e475d2e70833a9de07e787590780541a53e40e44197d65",
     "qa": "pass"
    }
   ]
@@ -124779,6 +126967,23 @@
    }
   ]
  },
+ "821677e7245376aa40b8": {
+  "text": "Este az anyja kinyitja a hűtőt. A csokoládétorta fele hiányzik.",
+  "chars": 63,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "997337d36238d13bcfe38bcfc21a03ca422edd0adb9cc6dd44fdb6abbf9a4b6d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c654fcfbf887ce110ceb8ae8d814b6cd5ae011f09eafa73ec6ade5e8eeb07304",
+    "qa": "pass"
+   }
+  ]
+ },
  "8219a00ae7d7d0777203": {
   "text": "Nagyon hasonló volt.",
   "chars": 20,
@@ -126715,6 +128920,23 @@
    }
   ]
  },
+ "8481b736577c5ff18656": {
+  "text": "– És mikor lett Andrássy út?",
+  "chars": 28,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "919223498afc282026aff79e7e950c814a33274e747030ca9ac2ab06bc49cafb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f564c16cbcf4df3f9636b332338e31eef60a6f0c3d2270f09b636690ac8db5b7",
+    "qa": "pass"
+   }
+  ]
+ },
  "848351377c8efeaf6c93": {
   "text": "– Bee! Jó éjszakát, Péter!",
   "chars": 26,
@@ -126840,6 +129062,24 @@
    {
     "voice": "n",
     "sha256": "194d4e132faadd4004a0fcb612c4ce076dfb7bed2b2b1e023aabfc0302b24326",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8499a43cb2f945c2c239": {
+  "text": "– 1979-ben vettem. Akkor még bűvös kocka volt a neve.",
+  "chars": 53,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2634a2b9e3d52176e85b807944ddf50b4da37ab55dd17ca6921b5ffea559b5bd",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "a53c3a0c6d09d3f90fd08e5a86b0a31d9716c77193215db53035f424cb3f8294",
     "qa": "pass"
    }
   ]
@@ -127322,6 +129562,23 @@
    }
   ]
  },
+ "852281b10b0321084b10": {
+  "text": "– Ott hány bíró van? – Tizenöt.",
+  "chars": 31,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "065dc81fc5ac3aecebe947d837604fd1f3ff5cfd36d21bee2b55d848b25b6a22",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1a526d506918b3eabc5dc87efe1818d461947d4e7bf688332e79b97d5c5ade6a",
+    "qa": "pass"
+   }
+  ]
+ },
  "85236261daadf38a3cb5": {
   "text": "A burkus király pedig a lányát adta hozzá, mert látta, hogy a két fiatal szereti egymást.",
   "chars": 89,
@@ -127365,6 +129622,29 @@
     "voice": "m",
     "sha256": "e498f96f60f334a3260fb91755269b2bdc223c401c74e9fbc085ac240468dd9d",
     "qa": "pass"
+   }
+  ]
+ },
+ "8529fa859476991d1f3f": {
+  "text": "Daniela tizenegy éve él Magyarországon. Van egy férje, egy kisfia, Máté, és egy zöld papagája, Rió.",
+  "chars": 99,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "846343e7af52f94ce4114a1390745d2967c31827f8ffb33147857b9a48dadda2",
+    "qa": "listen",
+    "heard": "Daniela 11 éve él Magyarországon. Van egy férje, egy kisfia, Máté és egy zöld papagája, Rio.",
+    "why": "last word not heard, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "c7a996e6900e6094cb55880462f12cecd9d242efce88dd750ad53570ff3098b9",
+    "qa": "listen",
+    "heard": "Daniela 11 éve él Magyarországon. Van egy férje, egy kisfia, Máté és egy zöld papagája, Rio.",
+    "why": "last word not heard, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -129933,6 +132213,23 @@
    }
   ]
  },
+ "87a8b102f61996231f93": {
+  "text": "A metró megint megáll. Dóri segít a nagymamájának felmenni a lépcsőn.",
+  "chars": 69,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d393fd0351c76cda9ed9064ca28c8289d7da8e1b9615865db56859bf3a8685ee",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "08b1d8b977d00950dd033deb9a030db48f0130f6c0e5af4598fdf903a1e2ca2c",
+    "qa": "pass"
+   }
+  ]
+ },
  "87a8de9b2b05efd57b99": {
   "text": "Tudod, mibe kerül?",
   "chars": 18,
@@ -130072,6 +132369,23 @@
    }
   ]
  },
+ "87d123b4eee2175ba7d1": {
+  "text": "A bácsi leteszi a könyvet. – Ez nagyon régi kérdés. Már 1055-ben is írtak a fehérvári útról.",
+  "chars": 92,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f01162bd2474d593267b2e76a4889eee5e901d63abc4a35fb9815669133d22e5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1a31987f6c38f93e7462cb76f752d6ca5e672d59fdbc102ce67ac0b5ab9968f5",
+    "qa": "pass"
+   }
+  ]
+ },
  "87d44e9e91235a1915aa": {
   "text": "áru",
   "chars": 3,
@@ -130165,6 +132479,24 @@
    {
     "voice": "m",
     "sha256": "770f7e86d3c080a5102924ae76559710d95881d62ce420d64e0f33a37bd02492",
+    "qa": "pass"
+   }
+  ]
+ },
+ "87e66f14e6ba97b95eae": {
+  "text": "Olga kinyitja az ajtót. – Igen, Ügyfélnek hívják. Jöjjenek be nyugodtan!",
+  "chars": 72,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "37676fba213754e8d46ef60e98418512f5c3c54c053c3d346cbd4c5cbc149fb9",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "8e7e6b595fd5b5b901806cd69f93b0f1b5a587368362c92cbd5254d8ed07af02",
     "qa": "pass"
    }
   ]
@@ -131185,6 +133517,23 @@
    }
   ]
  },
+ "88ea80f2c534b7e6d39f": {
+  "text": "– A hivatalt a jegyző vezeti. Kérdezze meg őt!",
+  "chars": 46,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "81813b21e20fd8edfebd2f00c21c2a8cfecd3e48792763dd3ed95bfda88a3e0a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "af83433e38959c6d87de070c1887d99ba933ae9589ac70bf9b55fca5648e8613",
+    "qa": "pass"
+   }
+  ]
+ },
  "88ea8d70595ac838c1b7": {
   "text": "Leestem a létráról.",
   "chars": 19,
@@ -132062,6 +134411,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-innen.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "89df12069fe1772879b1": {
+  "text": "– Mit keresel? – kérdezi az anyja. – A méheket – feleli Vince.",
+  "chars": 62,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bfd0fae8b8ccc9a723a0135d0e105a8119f6717645ba7c5cadc4305a58e8291e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9ca81b1d5d42cedbbe448cf378a20aed632b6d57d65370738dde5ca365ce5e71",
     "qa": "pass"
    }
   ]
@@ -134211,6 +136577,23 @@
    }
   ]
  },
+ "8c10a02e653a5524718f": {
+  "text": "– Semmit. Egy szultántól nem kérünk pénzt.",
+  "chars": 42,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "af3f4599322f8b1f5352f3a1533d2c6136a2c4658da2e5076e319af7a9b0793c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "122932afbb1fbdaef5b1f33cebeac31dfc6e4bb7610f0832c1704e631aa9ff3c",
+    "qa": "pass"
+   }
+  ]
+ },
  "8c1443e4351b7f126891": {
   "text": "Senki sem hívta fel rá a figyelmemet.",
   "chars": 37,
@@ -134344,6 +136727,23 @@
    }
   ]
  },
+ "8c245073d00c41405268": {
+  "text": "A férfi benéz az ablakon. Bent csak egy fekete macska fekszik a széken.",
+  "chars": 71,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cff5df209466d6311f6d61f9b70d70fab91db89d63637dbc3e5d1062a22ba07d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7f80b6e9d9b3052c852581a3ab0a29ee61d7aa6296b27c89422915a9ad357d84",
+    "qa": "pass"
+   }
+  ]
+ },
  "8c290ab20a62c5348a95": {
   "text": "Talán helytelen volt.",
   "chars": 21,
@@ -134392,6 +136792,23 @@
    {
     "voice": "n",
     "sha256": "9c63eb23c207103036941574b767110062207286e34294b34e2b92a1297c107c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8c383e3f361e2af1dd04": {
+  "text": "Nóra még egyszer megnézi a papírt. – Feri bácsi! Mi nem az Európai Tanácshoz megyünk, hanem az Európa Tanácshoz!",
+  "chars": 112,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bbcc2cd5998084c46b42fb67f9eba966db6e8c1a9e3234b6ee5ee7633d602faa",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f9ba6ba30bdfcedd7e1e9ee7cf76b9d6706a8dadca32fd017de745ae23f00e5d",
     "qa": "pass"
    }
   ]
@@ -137255,6 +139672,23 @@
    }
   ]
  },
+ "8f48b7d4f4a0ff58997f": {
+  "text": "– Senkit sem szabad bűnösnek tekinteni a bíróság végső döntése előtt. Ez nagyon fontos szabály.",
+  "chars": 95,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f9a221e649a00777d142cdb7eb708714453a2dcaa6d3f4985fcc3c76aa4331f9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5ab832f1945f957dd23187cf7669de1e83788a375c80c2c5502a7816d586c02f",
+    "qa": "pass"
+   }
+  ]
+ },
  "8f4c4ca67f9fce7bb29b": {
   "text": "– Van egy új viccem is! – mondja. – Egy nő ül a gőzfürdőben, és... – Ezt már ismerem! – mondja Emma gyorsan.",
   "chars": 108,
@@ -137644,6 +140078,23 @@
    {
     "voice": "m",
     "sha256": "23e1629e0d9c7cfb6753dd60f50d8e4c17479cd24f9f38b49d646946bbaa6655",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8fa8d29209813e6ce353": {
+  "text": "– Neked nem. Apa magyar állampolgár, ezért te is az vagy születésed óta.",
+  "chars": 72,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "11f792ee4e7df2a9522cd366188e654fa1c0ae4b273f1f6a2d6ab31bc7700653",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2b9775b2a305e9e28344eff308c79e8b50e444a0b8529e056701163fcc452175",
     "qa": "pass"
    }
   ]
@@ -139166,14 +141617,14 @@
    {
     "voice": "f",
     "sha256": "db2b8108da3318acaa59d3cb8da27fbaf9a040b9c5b2d45ad33233362315a708",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "8c7e75fff53dadc291baa2941da09566a1fc14b6350d5bf4bbbfb8fea85b69f0",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -139426,6 +141877,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-m%C3%A1s.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "917aec669e3510fcdb36": {
+  "text": "Marci gondolkodik. – És neked ki parancsol? A miniszter?",
+  "chars": 56,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "993b60bb4a1be27bf21d479dfa14bf77023f7845dceb908269916ba74d2fa057",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0c11e62d0e359f60518adb5fe615c5ee77b176a82ca7893c4cc01de15bfe7be0",
     "qa": "pass"
    }
   ]
@@ -139836,6 +142304,23 @@
    {
     "voice": "n",
     "sha256": "13d8a1ba686b3f3bd07178c3af7720ecb10e19df1f07d5a249aa8fa59444cf8b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "91cab65d49baa0252a3a": {
+  "text": "– Én? Mindig ugyanúgy – feleli Margit néni. – Otthon.",
+  "chars": 53,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f772d46d72ab8b694054eadb2ea117f129b62916dfd2ef5c93af8f5ac64b4b17",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "18f8ae228e44752b5eff8622360965fa18b836a53a572812c366e650bcc74c0f",
     "qa": "pass"
    }
   ]
@@ -141528,6 +144013,23 @@
    }
   ]
  },
+ "93716f7ed25ff6b51c26": {
+  "text": "– Már régen is az volt, mielőtt Sztálin út lett. 1990-ben visszakapta a régi nevét. Abban az évben végre szabadon választhattunk.",
+  "chars": 129,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4815dbcff7b83812efba1251712ff9e50bab560d07b0af0e3b24ad0a8b51a628",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6cc6052ea4face5be9fdcd2a5dc272cdf48070cc542af8cb6417274856e713a3",
+    "qa": "pass"
+   }
+  ]
+ },
  "9371b742967ee1a667e0": {
   "text": "Jön egy néni.",
   "chars": 13,
@@ -141971,6 +144473,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-%C3%BCzleti.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "93ee5eb6b3c46dbef310": {
+  "text": "– Mert mai magyar nyelven mondom – nevet a bácsi. – Akkor egészen másképp írták.",
+  "chars": 80,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d5375f74d4080ea67c23cc33c8ef4378d943172c5aa6ef6df4d682d0ba61fd58",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "54f0592baebeaba323b51c00333dcb360853d152e2f889a93b2743373de108b3",
     "qa": "pass"
    }
   ]
@@ -142781,6 +145300,23 @@
    }
   ]
  },
+ "94c400f8ebd0abcad79f": {
+  "text": "– Karácsonykor? És akkor hogyan mentem haza?",
+  "chars": 44,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f6a21838f9a7000b3586d77c19da5456203659c37b45bb1abc9a278ab0955d19",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3041894029c86b015a50b932530f9fece77c80f964169b12490dc0509027b8d8",
+    "qa": "pass"
+   }
+  ]
+ },
  "94ca8c0c238d24d08d64": {
   "text": "– Milyen szép! – mondta. – De most már tudom, ki gitározott éjjel!",
   "chars": 66,
@@ -143492,6 +146028,23 @@
    }
   ]
  },
+ "95ca514f7abd376248a7": {
+  "text": "– És döntő is van?",
+  "chars": 18,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "45702d9ac0ff189d205ff02764b9ed7d2dfe698b70c8424b4346fe2f9af01258",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "54673a9a5cb4fc5ac2dbf0243bd0b2f20339f0609323a8a80996c1fa271923f8",
+    "qa": "pass"
+   }
+  ]
+ },
  "95cb0bfd2977c761298d": {
   "text": "y",
   "chars": 1,
@@ -143639,6 +146192,23 @@
    {
     "voice": "n",
     "sha256": "a4e00858dad81a1f396852b4da7e81d07dbc9b7e5a29d002064fbdefd52cd620",
+    "qa": "pass"
+   }
+  ]
+ },
+ "95f09075b5d014c922a8": {
+  "text": "– Ő még csak két éve lakik itt – mondja Máté. – Általában nyolc év kell hozzá.",
+  "chars": 78,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9fca5c2cf2ff8764b3d9e85337efc14d29b99dee418aadf5a8a12621b2497f3e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3cdb1734bf65bad0773cb39a3c047d336b3bfb33f423bb8a91d1b8d14b18d2d6",
     "qa": "pass"
    }
   ]
@@ -144365,6 +146935,23 @@
    }
   ]
  },
+ "96a39e786f88b69ecfdb": {
+  "text": "– A NATO országai pedig megvédik egymást – folytatja. – Oda 1999-ben léptünk be.",
+  "chars": 80,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e949a24ec706f8e996fb758902f4546bc433479e93f88f4dfe2b3255a4bc5ab2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3a8b808509f74d834c7e04843b835a10ed4e8983cf66e31e9d5b69afa8465a5e",
+    "qa": "pass"
+   }
+  ]
+ },
  "96a9aae81f63b1903bdf": {
   "text": "alkot",
   "chars": 5,
@@ -144445,6 +147032,23 @@
    {
     "voice": "n",
     "sha256": "5eb059c38ae4748d5d71ed2b1e42a51f440b98cf8ea5194ee36c467859d19698",
+    "qa": "pass"
+   }
+  ]
+ },
+ "96bd926d8853af1b817a": {
+  "text": "– És hol vannak most?",
+  "chars": 21,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fe9848c7a6c542362d1a3ff0e3bdc2739929e29a49a573a474e25a4da3136262",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2abc9ca8e97e97ff15f271be133e2741151f78adc82751a347728da7f0ab069a",
     "qa": "pass"
    }
   ]
@@ -144646,6 +147250,23 @@
    {
     "voice": "m",
     "sha256": "7e41e064c29e9bcac86e79fd79351523a0715359eaf2b60a0541a539d4fafe7b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "96df1c83dc60dceb17de": {
+  "text": "– Ez sokkal jobb, mint a foci! Ott mindig kiabálnak a bíróval.",
+  "chars": 62,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d2021890f900f4ab67046dbd03d855b39cca39762e105cdd47ee7a3a6130c892",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7bda726ece6488fd39aa23c3ddffd2ec0c06fcddc4363375aaf48e89ac20e0d6",
     "qa": "pass"
    }
   ]
@@ -144959,6 +147580,23 @@
    {
     "voice": "m",
     "sha256": "ea44355380bfecaaf6c64af2e6fc781deb3e8d22b5e46815cbf7f5663d68dabb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9738a932a5f601de04bf": {
+  "text": "Dóri az ujjain számol. – Andrássy, Sztálin, Magyar Ifjúság, Népköztársaság. Ez négy név.",
+  "chars": 88,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "50bc31c4c9c8b538b23b47cbb3e4a474da09acf6c1756ca5434a36ad57ad7e47",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d764506e43f27c7b106c233a409e330c8afe9f68e4054a25a5a1f1ed27e38fed",
     "qa": "pass"
    }
   ]
@@ -145431,6 +148069,23 @@
    {
     "voice": "m",
     "sha256": "6a6abd6871958fd4e03b3870ebeba1ba9b0f9ff16dab63bd5e752a5da43fa429",
+    "qa": "pass"
+   }
+  ]
+ },
+ "97bf6dee513ce9ca93cf": {
+  "text": "– Van érvényes személyi igazolványod? – Persze, itt van a zsebemben.",
+  "chars": 68,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "776a8ea0911c86cea4b639d756fcc66d5dff0c08ed1bbf59244e45162e08a1f1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "462298ec195c066d487d841c6bdb973284d59d5ece4eafb36e6da2408a85d1e9",
     "qa": "pass"
    }
   ]
@@ -146261,6 +148916,23 @@
    }
   ]
  },
+ "98e6b3f7c8b02a790685": {
+  "text": "Egy padon öreg bácsi ül. Könyvet olvas, és almát eszik.",
+  "chars": 55,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0998a2dc3e857bde59a22ba974d377c3630915d32363951789cb398ff43ec561",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "982860fa422bfbfb61bf2b4991a290bcf21f6fe40b67a7dffb28d9c87bc4bcd5",
+    "qa": "pass"
+   }
+  ]
+ },
  "98ea0371e86f576e48e7": {
   "text": "Ez egy használható információ.",
   "chars": 30,
@@ -146703,6 +149375,23 @@
    {
     "voice": "m",
     "sha256": "e799dd7eab16c72fb764008d36ba593405768a96d18ba06187502866798e72e0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "99731e77aeb8d828c2c2": {
+  "text": "– Ahhoz legalább harmincöt évesnek kell lenned. – Nem baj. Addig focizom.",
+  "chars": 73,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b915741aec5b45475d5508911ca387c742844a73be9f5a95935208f091730763",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "abc9311a5a9d1af31f12c7684db25c6c1239b90b3323d83304847d5d7b9b67c1",
     "qa": "pass"
    }
   ]
@@ -147365,6 +150054,23 @@
    }
   ]
  },
+ "9a400b25542b70d787fa": {
+  "text": "Nem jut eszembe a szó.",
+  "chars": 22,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "91710c31416a25f52940f163e3bd1ecd74e150a70c8aeb98e4b04a4886e02618",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "26040d623ec1f3d7ea449f9da0da4c30017c630a2bb8a4b44eb59b4299b143f6",
+    "qa": "pass"
+   }
+  ]
+ },
  "9a42e309d4d4f2825f34": {
   "text": "megfigyelő",
   "chars": 10,
@@ -147373,6 +150079,23 @@
    {
     "voice": "n",
     "sha256": "95a1f9fc14a0d52c9756b37fecd97b466cc2b36838d7088999d3191050ab8bf8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9a43b031a5e35a3e23b4": {
+  "text": "– Tizenöt.",
+  "chars": 10,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "34b048e845a34715a19714f318c6de04daf80ef853ae6fffce441ba6a22442bd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "be8dbd7941875a3c64d20ef4a1da88d35b3599fee8452f0ca1f11906e45266eb",
     "qa": "pass"
    }
   ]
@@ -148032,6 +150755,23 @@
    }
   ]
  },
+ "9af49dcc591c1e05df7a": {
+  "text": "Marci az ajtóban áll. Csokoládés az egész arca.",
+  "chars": 47,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6391381d1fbc56ab133cb42004061981780b0e3b9d0a6c7833dd568f8159d591",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "58c3ea5b4fd14f00cf7e17e2de28a74c76492e6b9387c66bff23663bf85d6657",
+    "qa": "pass"
+   }
+  ]
+ },
  "9af56e5cb576a4e3fb45": {
   "text": "háromezer-ötszáz forint",
   "chars": 23,
@@ -148115,6 +150855,23 @@
    {
     "voice": "m",
     "sha256": "605f514d01793c2e6f764ad27b5e37e39954ff882122749af6f7b246ca04aa78",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9b1206f3d05c91e10620": {
+  "text": "– Lechner valami újat akart. Magyar stílust keresett.",
+  "chars": 53,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5d62cf3d125081c279dc0bc7c58a3f91ed765f954bbcf0be7d5d7e7097ff30a0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bd04b5a443ff071577838e112f2af0edb53eba7ebdaf13a908d8f5a96fbcb605",
     "qa": "pass"
    }
   ]
@@ -148649,6 +151406,23 @@
    {
     "voice": "m",
     "sha256": "9bbb72a2a890f834c315e0befd629d3c00ea1c1fc027cbb02909b39130d93f47",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9bdc2dd731b31da62618": {
+  "text": "Máté sokáig nézi a képet. – Gyönyörű. Én ezt sosem adnám vissza.",
+  "chars": 64,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ad344619a0bf5bffbfcf0b4643cad939edd6d8a022d2460d7b4473a665f6078f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "493a6ad4e9c31f09b212742cb538ec488240135b37304e790782c8669b72b7a7",
     "qa": "pass"
    }
   ]
@@ -149264,6 +152038,23 @@
    }
   ]
  },
+ "9cb682d150e07159b785": {
+  "text": "– Igen. Az a legrégebbi ismert magyar szöveg latin betűkkel, a tizenkettedik század végéről.",
+  "chars": 92,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cf096ad179f5c4225f43ec4807387e4be1b033897fd1aeeb054b91892ea82718",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3f53f8a33f9d842c572f2b2419e98bd36ce02414441bf5ef6aa3377af41e28a6",
+    "qa": "pass"
+   }
+  ]
+ },
  "9cbc13450ea12437ee78": {
   "text": "ország",
   "chars": 6,
@@ -149712,6 +152503,23 @@
    }
   ]
  },
+ "9d53d1379779a3b71381": {
+  "text": "– Az Alaptörvényt! – kiabálja valaki a dobozból.",
+  "chars": 48,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a264b5bef946a6f8daedf8c672ca665276f305fc4158b3064ca9e37c82474cf4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ff3826a7ee0655b089face0fbc2e47f69f16774860989e91405f75f61f133658",
+    "qa": "pass"
+   }
+  ]
+ },
  "9d55b3b08df594c30a88": {
   "text": "– A kalapban!",
   "chars": 13,
@@ -150060,6 +152868,23 @@
    }
   ]
  },
+ "9d9cb509e6e2a4ef8a1b": {
+  "text": "– Nekem is kell esküdnöm?",
+  "chars": 25,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c8c5428bf3852e51badcf0b7f18ffe062ad3c56a83f9d48e0ac84fecf96c04af",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "328caca885a419b7a1ffe3d7f4cb72e8ea88e9ab1d47ba3cb0fa4367d2de2358",
+    "qa": "pass"
+   }
+  ]
+ },
  "9d9fb2157f81854bf1af": {
   "text": "– Csak egy lány.",
   "chars": 16,
@@ -150182,6 +153007,23 @@
    {
     "voice": "m",
     "sha256": "79644981089f8e55ff7138e401716c562d7f2b9947681c5d7125d8b1c3b05235",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9dba6249da8c62fbe7a5": {
+  "text": "Réka gyorsan jegyzetel. Olivér az óráját nézi. Lassan este lesz.",
+  "chars": 64,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "95716104c403a0dea2784a9e345b0ebbe11822e8ea72c62714ad193ae3bad5c2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e01fb282bf48e7f537137b4b2484787e685e97bdebd6f9882c9845cc88a0c917",
     "qa": "pass"
    }
   ]
@@ -151033,6 +153875,23 @@
    }
   ]
  },
+ "9e707f9dc9aba59c26e4": {
+  "text": "– Az útlevél csak igazolja, hogy magyar állampolgár vagy – mondja. – De nem attól vagy az.",
+  "chars": 90,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2999b0c964f58b06549c0bb501ea4f390a69ea210bd0fcd5968f7fd8bfe34127",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7ce098c2c15213d3c3200a60d60f413c4fffda5bab276ab52915dcf445696b65",
+    "qa": "pass"
+   }
+  ]
+ },
  "9e77dd154d80d1dc2428": {
   "text": "– Van még egy nagy doboz! David, harmadik emelet!",
   "chars": 49,
@@ -151185,6 +154044,23 @@
    {
     "voice": "m",
     "sha256": "cb30fc314b282ab5f4b8e7845c4d496d1603c53dca46210d83948d72a40fa22d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9e9a1170abf9e5ae6bca": {
+  "text": "– Lemondani lehet róla – mondja Erzsi. – Például akkor, ha külföldre költöztél, és egy másik ország állampolgára is vagy.",
+  "chars": 121,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9eeece806a43647ff416143c823fce7a13ac3842baa8ce21309fa0ac4b8ddb5e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7f65d0c685f1056019d8724ae90a7f8c87ec810f8e50194560daf32484edaa21",
     "qa": "pass"
    }
   ]
@@ -154141,6 +157017,23 @@
    }
   ]
  },
+ "a1c1ac714b7401f4b20d": {
+  "text": "Lassan a többiek is felnéznek. Egy néni fényképezni kezd.",
+  "chars": 57,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7d01d35ea57acc414b8f797518158c37d4ad5d22443c6a1a0bd6ac8815525dc6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c2f8696b950d839eeeee8211c7fbe63f13a0cb89f7b13cfbde3ff20c20be6451",
+    "qa": "pass"
+   }
+  ]
+ },
  "a1c5b30c5374870e15d9": {
   "text": "sosem",
   "chars": 5,
@@ -154922,6 +157815,23 @@
    {
     "voice": "m",
     "sha256": "0b38ab936337bf3fcb5ed8aa67f0576faaa1ee596759d71a0a92c92ee8a2c179",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a2970f5078f537e55f72": {
+  "text": "– Akkor mégis van benne méz! – mondja Vince, és mindenki nevet.",
+  "chars": 63,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a24c77e9370f6f352780cbdf36b952bbb3904e30e22e6c41f6f0d2cc85793170",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7dc7afbdfa95c501e680565ddfe8a63219f91d41c88a67b34f166653dc8917b6",
     "qa": "pass"
    }
   ]
@@ -155863,6 +158773,24 @@
    }
   ]
  },
+ "a3ef45444fc944dc1da8": {
+  "text": "– Janus Pannonius még latin nyelven írt – mondja. – Balassi Bálint már magyarul.",
+  "chars": 80,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c772be3d4a2076609f8a043a74809bff3112207cf4d0180732e2d8ece96a2d90",
+    "qa": "pass",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "d60b10a9545b8129837c4c0e4fdbcb75b981926d0dbc309ed56ee90e6d549a83",
+    "qa": "pass"
+   }
+  ]
+ },
  "a400a1d2ab21b0fce03d": {
   "text": "Nincs autótok.",
   "chars": 14,
@@ -156415,6 +159343,23 @@
    }
   ]
  },
+ "a47e56da75819c63bade": {
+  "text": "Kinyitják a teherautót, és Nóra leül a zongorához. Egy régi magyar dalt játszik.",
+  "chars": 80,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4523d44d2807475c7f9a57406d44a0a4dbda95f1bf1baa0b6224e0472b79528c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a1bdc9e690e0e8bdb56882da70119126cf8b27a061cdb9d1e43ac3cd49f833bc",
+    "qa": "pass"
+   }
+  ]
+ },
  "a48a3d9115de4bb7ad64": {
   "text": "Fizesd ki a titkárt!",
   "chars": 20,
@@ -156471,6 +159416,23 @@
     "sha256": "d3b76284b0a6d54a8efbf89c10d3a2f1c0e279b7238d34f8740153092ff44692",
     "qa": "pass",
     "tries": 1
+   }
+  ]
+ },
+ "a495b52c9030c2af75d9": {
+  "text": "Hazafelé Marci nagyon komoly. – Anya, én is bíró leszek!",
+  "chars": 56,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f0883a2b0ad143dbb79bc1603d4f6bb22782c3d002c2bacf3e891f7581d46f67",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e1492eed9778001133011e4bb0a88f296799d64b367a03c0cda3a2ec1ce33448",
+    "qa": "pass"
    }
   ]
  },
@@ -157634,6 +160596,23 @@
    }
   ]
  },
+ "a5ce4b4f1bd758925946": {
+  "text": "– Jó napot kívánok! Merre van Fehérvár?",
+  "chars": 39,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "32b6caeda2726dea910efa86160b921bc147d19511453f8403d7a0f6bf5d4720",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9df90585c966053bc41f1feb7e37243c046ef935a37420d257f258ca1e6a4d3a",
+    "qa": "pass"
+   }
+  ]
+ },
  "a5d09546619daf423fd8": {
   "text": "Sokat olvastunk.",
   "chars": 16,
@@ -158351,6 +161330,23 @@
    }
   ]
  },
+ "a675e63a6498cf6070a9": {
+  "text": "– És a többi szervezetet is ismered?",
+  "chars": 36,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c6d6511d4aa6b944e24b52724b77936edb8bdcabab7c6a2791fa9df0ccc06d54",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fcb9e751a60abe3a27046ea5a5896a029031e9ebae79d41b77a9cd675f3f7b2b",
+    "qa": "pass"
+   }
+  ]
+ },
  "a67db38923cb451f17ff": {
   "text": "háromnegyed egy",
   "chars": 15,
@@ -158847,6 +161843,23 @@
    }
   ]
  },
+ "a6f239ed8ceaa171eaa9": {
+  "text": "Az emberek megállnak az utcán. Valaki énekelni kezd, pedig nem is tud magyarul.",
+  "chars": 79,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9fe5f826b568e134e8df9107f8862513b4f4a7065202a4e64077bf4cec269753",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9c0cfa9f8f0dbcb130c6101f1c3081ad898d77ce864b43d89cbd075ce4c74f88",
+    "qa": "pass"
+   }
+  ]
+ },
  "a6fab75cdee1dd5c74e6": {
   "text": "A munkájának él.",
   "chars": 16,
@@ -159060,6 +162073,23 @@
    {
     "voice": "m",
     "sha256": "33147b762850063274e141bb0dfb50e93c028792f6626c9d0fe23978f61e17a9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a7453012075bd42ff52d": {
+  "text": "– Miért nem megyünk be? – kérdezi egy férfi.",
+  "chars": 44,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d316eea18fd6ca5c0340f6c1456fa1291e955b6dfe14a0525e7671256d042f3c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "602ea8959c710667a815981e68a7c8e68287ca48cfcf44c6b58598b334bdac34",
     "qa": "pass"
    }
   ]
@@ -160023,6 +163053,23 @@
    }
   ]
  },
+ "a8706c3235f20624fbaf": {
+  "text": "– De vannak! – mondja Vince, és a kapura mutat.",
+  "chars": 47,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "59d1849c45e572e6874b5170b815700b76394f3af7f564f4eae67045f801445f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8faaa8d6ef7030265e36929dba0d37fd908595d6ba62a08af06884a600410ae6",
+    "qa": "pass"
+   }
+  ]
+ },
  "a8711ad22c22727c5d17": {
   "text": "eldönt",
   "chars": 6,
@@ -160527,6 +163574,23 @@
    {
     "voice": "m",
     "sha256": "fd9adfb51388aed9f389029425ebc1b1573528fbea7c435a304023561a723bba",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a920048451f51dd9c8a3": {
+  "text": "– Ja, az út! Várjanak, leírom!",
+  "chars": 30,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3487ac19def126d1c4cd66a5d0075f7d37cff36b97f4f8114386da4bca2aa9c2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e47918d784b56bd632cfa429e25753cea3100a244076a977df396328ae6d2a9e",
     "qa": "pass"
    }
   ]
@@ -161176,6 +164240,23 @@
    {
     "voice": "n",
     "sha256": "4be6b93838240d3ef4c5d23272e600d1a03ee7e41d003c246f3e74c75b81c0e9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a9c176662cd7c39f85e0": {
+  "text": "– Apa, de jó, hogy itt vagy! Nálam van valami, ami a tiéd.",
+  "chars": 58,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e887c80ecb3fabab5260d6a73788775c8bf79016ebd223376393be67e06eb22f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d778ce0a2f62cab90d1add4952edcb866189057637a73555112bd8ee720d6bc9",
     "qa": "pass"
    }
   ]
@@ -162039,6 +165120,23 @@
    {
     "voice": "m",
     "sha256": "3ac72f3ad375cc2141ee2ffbd1bc864bfed914e792b7254ade7a3becaa4c763b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "aac6ff683a2157188c02": {
+  "text": "Pali bácsi a zsebébe nyúl. A zsebe üres.",
+  "chars": 40,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e5442f0740b1817c430e2d75d10715d7117ddc9e45e137431a65e25fe6b7f4b0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fb3d894e31ceac809e04c481927db0b6d6fd6bd8698961fbc08969dfd4f93abe",
     "qa": "pass"
    }
   ]
@@ -164004,6 +167102,23 @@
    }
   ]
  },
+ "acc18ff0a56a7f9607d9": {
+  "text": "Marci kilencéves, és nagyon szereti a focit. Az édesanyja bíró.",
+  "chars": 63,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "beead35b0cd2b02f21396a62dd9a4a3d8aee27cc608a517966aae850ed210194",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9b8f51ee71ab5ecf84f862e0452eb75e22290cf534c5ca4e84269d315e9e67bf",
+    "qa": "pass"
+   }
+  ]
+ },
  "acc8bb83f99f1fcd49aa": {
   "text": "Edit hete is másképp alakult, mint várta.",
   "chars": 41,
@@ -164442,6 +167557,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-film.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ad40d13f279caf961ba2": {
+  "text": "Olga felmegy a polgármesterhez. – Polgármester úr, van egy macskánk.",
+  "chars": 68,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "862239b16a3ac5e10acb11fdb1e9b6b847d6dae694cc29cb46ccc843a9552ddc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c53bc1422741f553a8873afdbc63c229f34972a4a2014db964b0a7a98e1c9c39",
     "qa": "pass"
    }
   ]
@@ -167052,6 +170184,23 @@
    }
   ]
  },
+ "b00b80df6c795d605cf1": {
+  "text": "– Senki. A bíró független. Csak a törvényt kell követnie.",
+  "chars": 57,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8e66585d811544ea5e5e93a6ab123f2da3c9643d7895513527e0a29c07d2efae",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c86f3741121fb7d0d8dcacb0e0f55505f459dd644b80294c3fcae3244e90bc51",
+    "qa": "pass"
+   }
+  ]
+ },
  "b00f28e44315e59e07d2": {
   "text": "Távolról sem tökéletes.",
   "chars": 23,
@@ -167889,6 +171038,23 @@
    {
     "voice": "m",
     "sha256": "fa985fba32b2402a1cae852d48f54a7408b95cc7b877456546cd13e3232f8dc8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b10400317c35dbcd8714": {
+  "text": "Merre kell menni?",
+  "chars": 17,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "22091e861b29a413c1f439070bc2f13e9f967e1b5c88092759274df554473166",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7be4f1f49cc18bd40cd464acf14bc194e922bca86d7be7b8f4aba9bd7eb22c25",
     "qa": "pass"
    }
   ]
@@ -168939,6 +172105,26 @@
    {
     "voice": "m",
     "sha256": "1c0535271d955b87899435640d30917231188cf67bb9881ed2ddbfdf15a3633f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b20b22fe149a08f5cb79": {
+  "text": "A macska ásít egyet, és elalszik a nyomtatón.",
+  "chars": 45,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "788d19cd2bafbcb0feb9230ebd27a7dd5fbdb33284f221febd96bc8c74ad40fb",
+    "qa": "listen",
+    "heard": "A macska ásít egyet és elalszik a nyomtatóon.",
+    "why": "last word not heard, a new take was heard the same",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "f9bab3be93f4220e9dade7d6cac47563f049b8a053794407b7d21fbdb48db9cc",
     "qa": "pass"
    }
   ]
@@ -170276,6 +173462,23 @@
    }
   ]
  },
+ "b33d1303458babea671a": {
+  "text": "A macska kinyitja az egyik szemét. – Még mindig ő – mondja Olga.",
+  "chars": 64,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "65dcb8f4eb888748bb0a10cf80015cfcd41e82447eaea564753173a4cecda8b7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2e1070cb46a66b9c05d6a26109d401871b86c1f94186f9e6f3d0c66d8981fb20",
+    "qa": "pass"
+   }
+  ]
+ },
  "b345c42fe522750adad3": {
   "text": "kazetta",
   "chars": 7,
@@ -170423,6 +173626,23 @@
    {
     "voice": "m",
     "sha256": "3eaee9d34093f38b9f2bc0d3a87570ec9e3bd74a07366ec70087c0f73c5c8564",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b36995cdc1ab5a93677a": {
+  "text": "– És Karikó Katalin is a szegedi egyetem professzora – teszi hozzá a nő. – Ő 2023-ban kapott Nobel-díjat.",
+  "chars": 105,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "dac3c1527a6b4e633d384e21848a70d45b6b32d86ddc66c8f8512c5eeb30e7da",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ef986a7850cf62415777896989f5dfb8ffc0cbfd04758c018aff5090258434d6",
     "qa": "pass"
    }
   ]
@@ -170669,6 +173889,23 @@
    }
   ]
  },
+ "b391b5036af789199733": {
+  "text": "A buszon Bence végre boldog. – Kész! Nézd, nagyapa! Te hány nap alatt raktad ki először?",
+  "chars": 88,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c6d2405eea3e7c31b382561736f74fec76a993a5307720c72f7036dfd6dd916e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ea43ca5d0cbb96893a5ac167c0b6455e9928528baae94fe84f726c0eb60a8e48",
+    "qa": "pass"
+   }
+  ]
+ },
  "b39685d90556377fe761": {
   "text": "Zárd be a széfet.",
   "chars": 17,
@@ -170773,6 +174010,23 @@
    {
     "voice": "m",
     "sha256": "e0a2e348c9bf488d61574bf02d75d8e43dd5dab945e1fb434c0a88cf25e215d2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b3ae643c95fef03adf09": {
+  "text": "– És mit csinált?",
+  "chars": 17,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e831af94065c2c333d611f032d97ae2f6d4704875ab3fa8e990e6d1ce6f41597",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "231970e8389d631e986204e29eb864f416259698dac7f14bbdcb3680b46230a7",
     "qa": "pass"
    }
   ]
@@ -173649,6 +176903,23 @@
    }
   ]
  },
+ "b6e1eb225562e8f7d162": {
+  "text": "– Akkor írásban kell nyilatkoznod a köztársasági elnöknek.",
+  "chars": 58,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ab107e7f3312fc2c369667c430327693cea2df59f5b5f0b84bf2ce68aba93bde",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d6ef3def281279016ea4bff8b31ab9c58ff47b8788315562071864c1a719edf4",
+    "qa": "pass"
+   }
+  ]
+ },
  "b6e9450e52700d357471": {
   "text": "legendás",
   "chars": 8,
@@ -174079,6 +177350,23 @@
    {
     "voice": "m",
     "sha256": "c1f26bff619fe36a6f97015186bd6c5191234c7153e83c8641d7c411dc690d51",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b76d8652f62fda4fb43e": {
+  "text": "– Ott ül az ügyész. Ő azt mondja: ez az ember rosszat tett.",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c40452344cf20fd4f4d57b1d1a00d0833b13cbbb0688efb023af077e8afc0ccb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "41bbb0e213044c35a36b2248669dd55b599a780ce3aa792b096db43998dec117",
     "qa": "pass"
    }
   ]
@@ -176996,6 +180284,23 @@
    }
   ]
  },
+ "ba640785911681ec6fd7": {
+  "text": "– Ez egy holló – mondja Judit néni. – Mátyás családjának a címerében is ott van.",
+  "chars": 80,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bf7f6062ce54567a11d0ac2a0c881d8bf2ae7ce92a265134c8247187af8a2522",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2dd9470b9f6f821b3d4d150e8c28a0c8a8e4f11c573beac46a2073c987914c03",
+    "qa": "pass"
+   }
+  ]
+ },
  "ba6d20d17c583ba3696f": {
   "text": "enyhe",
   "chars": 5,
@@ -177608,6 +180913,23 @@
    }
   ]
  },
+ "bb31a5437f6b99d9a3c9": {
+  "text": "Elnézést, merre van Fehérvár?",
+  "chars": 29,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "da34beb0e9a7a56864a81e4d2acb5b081511f92d43fe83c817fdd5d4991f9076",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "15ede9cfd0453c31970c26a400b495fc9629f0312b041432976fd97e50534b2c",
+    "qa": "pass"
+   }
+  ]
+ },
  "bb32134c057b5e5d7ff6": {
   "text": "Nem minden bohóc vicces.",
   "chars": 24,
@@ -177841,6 +181163,23 @@
    }
   ]
  },
+ "bb7ee66efa6784e9d9cd": {
+  "text": "– Egy betű és több száz kilométer – mondja a portás. – Az Európa Tanács Strasbourgban van.",
+  "chars": 90,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4cf473273642b75af4e146c05137408bc7999686d433ff70478e50d7bf2eecae",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5269b3b743459797907aa0570a56e3bfee17e104caaa9ee2ca1d0ce1d9cf8b47",
+    "qa": "pass"
+   }
+  ]
+ },
  "bb7f5cf5d56310035a8b": {
   "text": "Szereti a tigriseket.",
   "chars": 21,
@@ -178048,6 +181387,23 @@
    {
     "voice": "n",
     "sha256": "893aa85159cff4250a14df1bfc503dbf4225645112df0c9a5df2bb67e9aa0919",
+    "qa": "pass"
+   }
+  ]
+ },
+ "bbc581773ca0bd706de7": {
+  "text": "Aztán hirtelen megáll. Nem jut eszébe a következő szó. Mindenki vár.",
+  "chars": 68,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b8a286e6332789c24df567efeeefeccb3362950ebfc7f3e39f66e3784c2d499d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "60120216464151b0c367c2b912b0e316eb1ffc202e22c773d35e84b6f4b7012e",
     "qa": "pass"
    }
   ]
@@ -178879,6 +182235,23 @@
    }
   ]
  },
+ "bcc39ae0166199df1ba0": {
+  "text": "– És mik ezek a szavak? – kérdezi Réka. Már nem is siet.",
+  "chars": 56,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19d6979d2342e51550333504bca247995e5adedadda319040d0f54e101b251d1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "68041e6422af7a9adcf94e73b040cf56124832be5f7803dde05906640645f009",
+    "qa": "pass"
+   }
+  ]
+ },
  "bcc4da4d7de4155b1050": {
   "text": "túsz",
   "chars": 4,
@@ -178916,6 +182289,23 @@
    {
     "voice": "m",
     "sha256": "70523f1a84d7c9e8900a11f387a877c6f2efe28801de91058be1dcbd8d1dd7b5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "bccd92517e8b2e0c677e": {
+  "text": "Végül felhívja a szomszédját, Erzsit. – Nagy baj van – mondja. – Már nem vagyok magyar.",
+  "chars": 87,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c6549ddf0ddecc065520d3b356b34995430a4bff4827438172eaf61495ffb858",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a6ead2b7a66d792c8de232cb23436694569781e84bd92d26cf2e0cf5393b17e4",
     "qa": "pass"
    }
   ]
@@ -180325,6 +183715,23 @@
    }
   ]
  },
+ "be4299cb8fd5f99c0538": {
+  "text": "– Ez hosszú történet. Mátyás halála után nehéz idők jöttek. 1526-ban a török sereg Mohácsnál legyőzte a magyarokat.",
+  "chars": 115,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b1e024b78e546f13125b6e34a78d5bbded702037654cdf7e15b3f60ed6cc8892",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1cb3925c6a3958acd16de79bc77599edabf5c50d7e977ba23c4d58a44c402837",
+    "qa": "pass"
+   }
+  ]
+ },
  "be49b788c0dd0b6f7342": {
   "text": "Hoz egy régi dobozt. A dobozban három dolog van: egy térkép, egy levél és egy újság.",
   "chars": 84,
@@ -181602,6 +185009,23 @@
    }
   ]
  },
+ "bf958e9f7d1decf9fe15": {
+  "text": "– A méheket – feleli Vince.",
+  "chars": 27,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "73761fbc9ddc4c232e3ae40724ccc7f96aa6890fea59383b3bee0c15da1c7180",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "733c27ec3dd284d47bd1a1ae06e6faa554a4d6555b4fe7d091ac373992e09273",
+    "qa": "pass"
+   }
+  ]
+ },
  "bf98645d830bdd9ca1de": {
   "text": "hálózat",
   "chars": 7,
@@ -182491,6 +185915,23 @@
    {
     "voice": "n",
     "sha256": "638f4f0248ab0fe893c4b9a3d338058d30de5183a5fee3acd9ab1f1773a6b55e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c0733e8e468bb73836d8": {
+  "text": "– Igen, ez az Európai Tanács – feleli a portás. – De mi nem vártunk zongorát.",
+  "chars": 77,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f41f51e252e9002fc2821456e4fafccf814b6779005bbc64625a48b69ce4204e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3e4adea53da785a14ee720fa25f04d833fa9e9a6b9f2f601b6c3996e1b1c5e10",
     "qa": "pass"
    }
   ]
@@ -184968,6 +188409,23 @@
    }
   ]
  },
+ "c2b188cb0ee7b6a9f099": {
+  "text": "Feri bácsi teherautót vezet, és hangszereket szállít. Ma egy nagy zongorát visz Brüsszelbe.",
+  "chars": 91,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "805c38b45e128feb909e0367958faa9f6ea65c1354bdd26e08cf8f7810d4f630",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "045aa590cddf00058f033589ce84330cdfa346d1eb596705f88e2e30bdb03b0b",
+    "qa": "pass"
+   }
+  ]
+ },
  "c2b33271e140ab3b22ec": {
   "text": "Hazafelé bemegyek a postára.",
   "chars": 28,
@@ -184988,6 +188446,23 @@
    {
     "voice": "n",
     "sha256": "9fbd1b0f28ee1fb03a08db81448df2d0962f61fff880706390a2e00a2a409994",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c2b7c9f094c0411ef32c": {
+  "text": "– Csak később jött rá, hogy a kocka játéknak is jó. Aztán az egész világ ezt forgatta.",
+  "chars": 86,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "82fbb9ca3db199f086ca2a5dcb7374b2cdb04f3f4fa9e94123d11361d10134ec",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f5aa61603e9dc896e147b4d8dc16f5b9e64e167a2c878aa24a6d1b6ca1592b1d",
     "qa": "pass"
    }
   ]
@@ -185162,6 +188637,23 @@
    {
     "voice": "m",
     "sha256": "0a4d2e2591e8451b1b3ac2e6489386e89c2aa250e9a9d652727967bce4cd3cb7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c2e913d37f0bd939a056": {
+  "text": "– Meglepetés – feleli a kisfiú.",
+  "chars": 31,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3d6604f6ae6cd7e814cc950ac63e708920c215590eee5c2e3a2a53a9c2c4f9ad",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e890ddae7426d8ddbdccfa87477b0a1c2c11e7cd694c01dcad28d67c8bd4073e",
     "qa": "pass"
    }
   ]
@@ -185940,6 +189432,23 @@
    }
   ]
  },
+ "c3f20975fafda779b7c9": {
+  "text": "– Magyarország 1990 óta tag – teszi hozzá Nóra. Most ő tud többet.",
+  "chars": 66,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "59bb7bbb773c4980dd0ab5eee1fb162315b236ce43267dcd049b5ced675e549b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5cbf590a869aad513e37c1924123191ed019bf1a29deae8cdc20d337d51de086",
+    "qa": "pass"
+   }
+  ]
+ },
  "c3f3da4a16bc6cf0d5f4": {
   "text": "Ugyanakkor a bérlőket is óvja az illúzióktól.",
   "chars": 45,
@@ -186227,6 +189736,23 @@
    {
     "voice": "m",
     "sha256": "50cce724a67e0af02fcec72e4bfeaab5aed73f4c786e813a40043999f23a53b8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c44a81465410b93e2944": {
+  "text": "Megnézte a szekrényben, az ágy alatt és még a hűtőben is.",
+  "chars": 57,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f536f5bfebba05b027b1da9e64a01e24a97501452caac57f2e41944a90ae4c8e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "446805847886fc3899bf5f93fffe8d36f595a9550e45f56a5c4f8b5cf26c5361",
     "qa": "pass"
    }
   ]
@@ -187664,6 +191190,23 @@
    }
   ]
  },
+ "c616e416df6ff46e6137": {
+  "text": "– Rendben. Akkor mondd el, mi történt! Van ügyvéded?",
+  "chars": 52,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cb690120eaddb39809ef2bd72416fd6efa0c5b24832234c6c72685558b8b2810",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d586f022f2827cef4c6b70e7744abd12c57062d8f1f34c7b3f55944de054c45b",
+    "qa": "pass"
+   }
+  ]
+ },
  "c623525f852963db0cd2": {
   "text": "születik",
   "chars": 8,
@@ -187797,6 +191340,23 @@
    {
     "voice": "m",
     "sha256": "0e9407451cfd11459a328d536805065784af3eada76ac477b3b3af7ee1c11073",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c654e32182099072cbed": {
+  "text": "Pali bácsi reggel óta az útlevelét keresi.",
+  "chars": 42,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5fce4018737d21bcc00a5220c7bfea9df7d13b98f0d454203f625fa1935d8540",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "921900987ec41a047c1819dc29d41f3577df6800ddb5388963eab3a880fa6b9d",
     "qa": "pass"
    }
   ]
@@ -188701,6 +192261,23 @@
    }
   ]
  },
+ "c745e3dadf0f2521b48e": {
+  "text": "– Jövő héten Bukarestbe viszek egy zongorát – mondja még. – Vagy Budapestre?",
+  "chars": 76,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5d2acb2f2aa59fde573fd17a8159f1d7c66e544eb277ea27f84c8f91ae551a9a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "892085b7c6cc06c411ee35ac7477d2817cb54de558218374dbe37dbc29c2e237",
+    "qa": "pass"
+   }
+  ]
+ },
  "c74876f3a2a9ba3c9044": {
   "text": "A nyári szünet? De még el sem kezdődött az iskola!",
   "chars": 50,
@@ -188889,6 +192466,23 @@
    {
     "voice": "m",
     "sha256": "a486507ff247f134ae1725778b06d81439b002f777c5f42104df65882afe8b55",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c789d525b9ecd2a5e539": {
+  "text": "– És mi van most ebben a házban? – kérdezi Vince.",
+  "chars": 49,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2bb156622f82f51050834f2cec41dd7efd1ccfde7706be2d16e861218d4a7738",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "121e2c9e7a25a08d0b9a6ee9ccd394857409e6e93151b42c9b50b11f8703a7c7",
     "qa": "pass"
    }
   ]
@@ -189271,6 +192865,23 @@
    {
     "voice": "m",
     "sha256": "d6274b66829641d820bf523824881b13ecb7fbabd8629605c6695ace71577402",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c8012e75f95f52b33662": {
+  "text": "– 1867-ben Magyarország és Ausztria megegyezett. Néhány ügyet együtt intéztek, de mindkét országnak saját kormánya volt. Az ország akkoriban gyorsan fejlődött.",
+  "chars": 159,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d06e48d56d945fea8b8ce80d65fbff79f0758d3631ba0355500031a9f6dfd970",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c86e539b6ddf69e3fe9f50d34e6427cef7e008511745905b01cf13375f1ddc0e",
     "qa": "pass"
    }
   ]
@@ -191833,6 +195444,23 @@
    }
   ]
  },
+ "ca94bdbfa6301f3a68f4": {
+  "text": "– Azt, hogy én egész életemben ugyanabban a házban laktam. Csak az utca költözött.",
+  "chars": 82,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3a5ef6b35a39c7926cd75b4b1a1713acca467a230ef09a2eb4ee687321079d1a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cfa338ec8c1ae5912f2b540c9775450775b480a68dc73dcf8c1f646b60c23c91",
+    "qa": "pass"
+   }
+  ]
+ },
  "ca95e1c2e688524fc75e": {
   "text": "Ne bújj el mögé!",
   "chars": 16,
@@ -192248,6 +195876,23 @@
    }
   ]
  },
+ "cad81e64c569da9e9f99": {
+  "text": "– Ott hány bíró van?",
+  "chars": 20,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c4d9935afe867e12bb86222ae5dc682b3e79258455df98f470436e74c37d92bf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "795a9087428a6c2672f89de57f58e583f29645715dde389c989a8cfcfe378adf",
+    "qa": "pass"
+   }
+  ]
+ },
  "cadd5dd9e9e5880088ab": {
   "text": "– Telefonon – válaszolja David. – Minden vasárnap.",
   "chars": 50,
@@ -192336,6 +195981,23 @@
    {
     "voice": "n",
     "sha256": "cf9df226693020faebc023675cb48a2cec275d42d62342b5963d4912d69639b3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cafe99e423baffdea842": {
+  "text": "Pali bácsi felhívja Erzsit. – Megvan az útlevelem! Újra magyar vagyok!",
+  "chars": 70,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "129fcc1c2473973481ea2fe2e484bbbe28f55f212f4eea2fbc7c2924c7ef298e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e2ff526d19e0a1a77758ba103a01c009c77682541e529403ca5f915382f3f62a",
     "qa": "pass"
    }
   ]
@@ -192772,6 +196434,29 @@
    }
   ]
  },
+ "cb95553a956f41de580f": {
+  "text": "– Az Alaptörvényt! – kiabálja Rió.",
+  "chars": 34,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2de8379a7a0cacfdde9d834d5ea6981fb107cbc0c76ff5ae4f4f8ed4b65f4162",
+    "qa": "listen",
+    "heard": "Az alaptörvényt kiabálja Rio.",
+    "why": "word error rate 0.250, last word not heard, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "f1c1b4891f9a7445e17283e7ccf77fcc2d2fb8ee47058e326d94da673cfb5dd5",
+    "qa": "listen",
+    "heard": "Az alaptörvényt! - kiabálja Rio.",
+    "why": "word error rate 0.250, last word not heard, a new take was heard the same",
+    "tries": 1
+   }
+  ]
+ },
  "cb98bf7499650b8204e5": {
   "text": "„Azt hittem, senki sem fog gyalog eljönni egy könyvért.”",
   "chars": 56,
@@ -192785,6 +196470,23 @@
    {
     "voice": "m",
     "sha256": "cfd98d338741948260a83fd6bbde84da970c4f92d7f4c1ab4a23fe775e149864",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cba0669e54adbab88315": {
+  "text": "Daniela feláll, és hangosan beszélni kezd. Az első mondat jól megy. A másodikat is elkezdi.",
+  "chars": 91,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "784d758e1bdcfa1f1f9cfd9378ad4c3ef84fa8706179b6f4fced6f1b9629e7d9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "902972ce3a10fbb0a881b92ae3f980b8b87771d115c463ac81fedf9f72cdcddd",
     "qa": "pass"
    }
   ]
@@ -193794,6 +197496,23 @@
    }
   ]
  },
+ "cc836886917a0f4c381a": {
+  "text": "– Például ez: „a Fehérvárra menő hadi útra”. Vagyis arra az útra, amelyen a katonák Fehérvárra mentek.",
+  "chars": 102,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "45e1a86d3df6a41dd6b1af80eb41f9f511c7bca3706a4eaddc41e553f8af7121",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0f8e1c23cb2c3562fcc67bfcdd7a4ab4260e4ba8695fa0ea635681fa75d9b16b",
+    "qa": "pass"
+   }
+  ]
+ },
  "cc83f4806f0f8ab78c09": {
   "text": "Elestem, és eltörtem a karom.",
   "chars": 29,
@@ -194060,6 +197779,23 @@
    {
     "voice": "m",
     "sha256": "8e2bdd27a8d18e013d1635326ffa82c3c6bf5e1f16c4a941e0d7395752269b05",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ccb89adc7cd26d9285b0": {
+  "text": "– Micsoda? Mi történt?",
+  "chars": 22,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "282e793d4f4ca7b050902d4d4253e485a6434f2a704f96c99526775bbaebb651",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d1caa098d679e2095c31ef232dc09932a4a5d6d7ef689b3653176cda1d11cce2",
     "qa": "pass"
    }
   ]
@@ -194548,6 +198284,23 @@
    }
   ]
  },
+ "cd2938ea86c7622d1ec0": {
+  "text": "– Az alapítólevél latin nyelvű, de van benne ötvennyolc magyar szó is.",
+  "chars": 70,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4d3a189559d9b0d5764fad448bad2a8c6342792c8072375d23c3fa64bf2d5ca5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d4a8b7d99827f93d8a8bc45ab6d16a9e5479138a12cde5a9db01f77185d08661",
+    "qa": "pass"
+   }
+  ]
+ },
  "cd2e12ea455e5d3e3214": {
   "text": "Higgy a szívednek.",
   "chars": 18,
@@ -194916,6 +198669,23 @@
    }
   ]
  },
+ "cd944aa8ed50b136ce80": {
+  "text": "– Ezért vannak magyaros virágok a falakon. A tető színes cserepei a híres Zsolnay-gyárban készültek.",
+  "chars": 100,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1ff316d02c37352ad80d1fdda2e755091cafe46b4221e21f1c82e3b11d5df745",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "689dd749764a1f5a30ac10e349c56d9658fd00d6097c11e4f7c49a254dbdde89",
+    "qa": "pass"
+   }
+  ]
+ },
  "cd9d89b768e2ed34f3e8": {
   "text": "Jancsi arra gondolt, hogy ezzel a pénzzel már másnap hazamehetne Iluskához.",
   "chars": 75,
@@ -195024,6 +198794,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-aj%C3%A1nlott.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cddc0ac6f89287480b47": {
+  "text": "– Döntő nincs, de van Kúria. Az a legfőbb bíróság.",
+  "chars": 50,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3ab237d6c17ac23241e90e9f2e13f9e2539bb282ff460ae0bb56df7c0262bf23",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b2d66f84a7724314bcda22a0ef478b799568ee4649ab3dc53c0bb098ec6cbd39",
     "qa": "pass"
    }
   ]
@@ -197290,6 +201077,23 @@
    }
   ]
  },
+ "d02d9b918b9249b2c2de": {
+  "text": "Margit néni ma kilencvenöt éves. Az unokája, Dóri a metróval viszi el egy kávéházba.",
+  "chars": 84,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0182d636f575924e8416bf7ca170f6c567979f13989908ac0f16f3d62413419c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0c0196464639dcc321e7a8ba0f849a6979c5e96d7686ce755d0de95ef2bf8baf",
+    "qa": "pass"
+   }
+  ]
+ },
  "d02ed424c96400c94156": {
   "text": "erdő",
   "chars": 4,
@@ -197871,6 +201675,23 @@
    {
     "voice": "n",
     "sha256": "6dc5aed748ed2dd5e183733705394f9e04cc3e95761781eef6ecc0f830b38d54",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d0b3e73923692f2e3918": {
+  "text": "Másnap reggel hosszú sor áll a hivatal előtt. Az emberek csendben várnak.",
+  "chars": 73,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0af0babd969e28db992db4dd67aaab8004750d2b20a8bb2eff71d9a5519dc4ba",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0ed64e57b5945dde3ca385b3d8b49ab93b6596223fb653612a9fd17844bf6026",
     "qa": "pass"
    }
   ]
@@ -198857,6 +202678,23 @@
    {
     "voice": "m",
     "sha256": "6f23dd641df30ef5be8ef29687c586379dd4e6b2a4ce4aa05555fdc278a66637",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d19461bd80b8f7c7ddeb": {
+  "text": "– Mert kint van egy tábla – mondja egy néni. – Az áll rajta: „Csend! Bent alszik Ügyfél.”",
+  "chars": 89,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cc2378aa98aba69d072bcaa828b71e07612386f742f47ac99ad64d45017e8ff7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "776d187e482b08113fa7bc7174cac2e0bb113be37f374d5da8e68ee1b9ce9d40",
     "qa": "pass"
    }
   ]
@@ -199971,6 +203809,23 @@
    }
   ]
  },
+ "d28bec45786798d603e1": {
+  "text": "– Hány könyve volt?",
+  "chars": 19,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a4e5d6b6bd9f1949c19dfaa51b9f66f5b8bb4c29f4106631448a2d6517cb7a2e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f4ccd7424f96c12c59ada5a57ea1b8e58d52605489a00eb141204ecf1c7498a3",
+    "qa": "pass"
+   }
+  ]
+ },
  "d28d2e728f3b1f8f73c7": {
   "text": "Van egy bandánk.",
   "chars": 16,
@@ -200271,6 +204126,23 @@
    }
   ]
  },
+ "d2d0184d148fa210cdd2": {
+  "text": "– A Halotti beszédet is ezért nehéz elolvasni, ugye? Az is kell a vizsgára.",
+  "chars": 75,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "246e1fa4978bd0c58175129955e484bb7a0ef91d00e9ce7869dda8dd4f693d22",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e83cf6944ba67d9785e19c858e3580d9cd11cc02bb78e9ee3164b7f5c6850b39",
+    "qa": "pass"
+   }
+  ]
+ },
  "d2d3d70ac4d6c076005a": {
   "text": "táskája",
   "chars": 7,
@@ -200376,6 +204248,23 @@
    {
     "voice": "m",
     "sha256": "98be3bb80a79dcdc2524d28beb2faf3f50490090296f42ae2d123b86ceafbf31",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d302aef825ad5c6fdf70": {
+  "text": "Nagy csend lesz. Aztán minden képviselő a macskára szavaz.",
+  "chars": 58,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2261fa50128a3903f6cc0c9c03aebd3125b622f3ed4977c411123e90a4adde5f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d6b87b32b132bde7f1a9e6744b1c57cd732fb5a928cde491daf5b8636ec1eeb1",
     "qa": "pass"
    }
   ]
@@ -201266,6 +205155,23 @@
    }
   ]
  },
+ "d3ff1f4e892def55cc8b": {
+  "text": "– Van itt valami jobb – mondja nagyapa, és egy régi, színes kockát vesz elő a táskájából.",
+  "chars": 89,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9558295be902f53ce2ff2473045fbd07309afc880fbbd88e07bf558535d14242",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8237e26930b03ee9db87aec0b86d78772db3c591720cd33eb718ac573c72ad25",
+    "qa": "pass"
+   }
+  ]
+ },
  "d40c131753575aa469b2": {
   "text": "rejtett",
   "chars": 7,
@@ -201308,6 +205214,23 @@
    {
     "voice": "m",
     "sha256": "913a9441a211ed7317bb89a2d0e29886962d3a95639ec9b35612b816e6391f30",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d4150a4c11e688db913b": {
+  "text": "– Gratulálok! – mondja a polgármester. – Ön mától magyar állampolgár.",
+  "chars": 69,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8330742328fc7447630d636bc5e50ddf1663b9279b4a13f40a0427529c9f9500",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0bddcddc0d87752983e667e93ba3e3f8ee28117147ed7837fc244319203f32f9",
     "qa": "pass"
    }
   ]
@@ -202463,6 +206386,23 @@
    {
     "voice": "n",
     "sha256": "445be8691c46e1a94c2579290eedd32c9f645d9dedc9993b4fa39795843ac727",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d56c22d424beb1c4e604": {
+  "text": "A szöveg nem hosszú, de egy szónál mindig megáll.",
+  "chars": 49,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3572d37a3169bb538d10c1c409a41f85d0c0fc31d6c45c1f0d0e564bd6ac8c36",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b79353aa144850eeb6e22b709cba3191016cc5540efefa64b2e96896e1216949",
     "qa": "pass"
    }
   ]
@@ -204181,6 +208121,23 @@
    {
     "voice": "m",
     "sha256": "f7809d3cf59e999ca469b215475eb6ce279e7d6a0ae08e06d20e821652ed0ebf",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d74a0df312ee6b3aadb0": {
+  "text": "Marci egy sárga és egy piros lapot tesz a zsebébe.",
+  "chars": 50,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e8ad4064134b8c99c91d08f610c1a87e4ba3344bdef5c0220efb2b1726785f61",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "22cfa4de8905de39dbfbcca5c517686ae982a100aace2d95e0c743061b8dca61",
     "qa": "pass"
    }
   ]
@@ -206028,6 +209985,23 @@
    }
   ]
  },
+ "d8fd46d3d6f25bccbe09": {
+  "text": "– Nem baj. Addig focizom.",
+  "chars": 25,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "629639e5f83c7b947dd5ce080f0561f9512874a2417f8f8fdeb629fb4e34e7f6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6ebd150dea7b274ef1e556dfab60bb731469f9858015a838c65c41ae24e6af8a",
+    "qa": "pass"
+   }
+  ]
+ },
  "d90031d0c8c0330b842c": {
   "text": "– És ki látja most ezt a képet? – kérdezte.",
   "chars": 43,
@@ -206058,6 +210032,23 @@
    {
     "voice": "m",
     "sha256": "4cd09e34c2108dfb108731e6e210f51aecfd941961f791c6df618a946d00f048",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d9082dd5baeb8aa6a9ea": {
+  "text": "Voltál már Brüsszelben?",
+  "chars": 23,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "590e1c08e92b122cd4a4b983ed7259c39cf36823495813ad5e91b283477838c4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2d53fbd8045860862b1727ccabfafbc5ac5d57515520ea7e6eb6e2f6ae79330a",
     "qa": "pass"
    }
   ]
@@ -206488,6 +210479,23 @@
    {
     "voice": "n",
     "sha256": "04fbb0007ab3c98feb387c38d3cc2296507d5403498d5422ffa92043ca2f270d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d99138a04c706ad2d431": {
+  "text": "A csoport továbbmegy, de Vince még mindig a házat nézi.",
+  "chars": 55,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b04b6727f6760a960f2ac70e6f610cf6dbecbd87cdd73a073603a25ad6450fb4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6da0c22fbf598143fef1b1f4e7530769864628dafda170daca26fff85ae6867e",
     "qa": "pass"
    }
   ]
@@ -206973,6 +210981,23 @@
    }
   ]
  },
+ "da05551c041b6a3df0a7": {
+  "text": "Máté mosolyog. – És tőlem?",
+  "chars": 26,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d11e91f23d565ba404f6fc78f08214d1a4bd02b9f7557af01d02c473db598652",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1813cf76586eca513436811b92584a431cc77862fb0c21bca961bd29dc780642",
+    "qa": "pass"
+   }
+  ]
+ },
  "da05c600edb9d61d5c5e": {
   "text": "– Szegény! – mondja. – Biztosan keresi a párját.",
   "chars": 48,
@@ -207188,6 +211213,23 @@
    {
     "voice": "n",
     "sha256": "0b5da119129e6e435d65f30db22cc01a9e907c0c3b66616c728c74e127d580ed",
+    "qa": "pass"
+   }
+  ]
+ },
+ "da561bbeb7a469c2cb66": {
+  "text": "– Más híres magyar művészek is éltek a 19. században? – kérdezi egy férfi.",
+  "chars": 74,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "725390c595c9eac8cf4ff9771e83448d072fee282b54007089ea0154492e2626",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "af5a38caa6ac471ee3f66d2313ccf0b9aa6f6378f7b0b100b606fd20b09c18b0",
     "qa": "pass"
    }
   ]
@@ -207472,6 +211514,23 @@
    }
   ]
  },
+ "dabea564befee4b64e58": {
+  "text": "A bácsi elővesz egy papírt, és nagy betűkkel ír rá valamit.",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3651397f1f12c757299bb2668539a071033aac937e7e9a8cb21c07f5b35bbb91",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "53f89e8f8ff10774c926bafcdf9e8a300884295b902799ec09837e4c5766a9b4",
+    "qa": "pass"
+   }
+  ]
+ },
  "dac094785f10208a07fd": {
   "text": "ötszáz forint",
   "chars": 13,
@@ -207634,6 +211693,40 @@
    {
     "voice": "m",
     "sha256": "dfa7d6d8627d934bc39c42f79cd3637cfb389f4643e8e62e926366d7c8b5928f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "db00d7b2b56c0c942ceb": {
+  "text": "– Itt az uniós országok vezetői találkoznak. Sokat beszélnek, de nem szoktak zongorázni.",
+  "chars": 88,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fc8b0149ed7a24a3425cca9a5ffa372e04d2dc639560a09ac3dd7088fa097546",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0f9e72fb0b8754e3a108a40028ac0dc930b282a0367a853a9b5e7ecead2ee759",
+    "qa": "pass"
+   }
+  ]
+ },
+ "db0844f9496ed0e684ab": {
+  "text": "Feri bácsi mellett Nóra ül. Pénteken ő zongorázik a koncerten.",
+  "chars": 62,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8a45ca9b83daedddeb0cbab73073e620ff4e99649191c56f7b82002fbbd599aa",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9d0567d553ef966f5efbf9eae31e60501e9d4dc9a33171f4cea3a77798886b94",
     "qa": "pass"
    }
   ]
@@ -210672,6 +214765,23 @@
    }
   ]
  },
+ "de12bb07d57940aa268c": {
+  "text": "– Bizony. Aztán 1877-ben a szultán harmincöt régi könyvet küldött ajándékba. Ezek közül tizennégy Mátyás könyve volt.",
+  "chars": 117,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "88f54ef061ff7b89f8ca27f8af14a48e9fbbd25eb7d8723e3d0f0a07d600fe9b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "34ea775d6b49302f37f4d8a969a8a8f5fce99bb93ded59b90d9ed47e91e57058",
+    "qa": "pass"
+   }
+  ]
+ },
  "de1441c56baedece26e8": {
   "text": "esténként",
   "chars": 9,
@@ -211187,6 +215297,23 @@
    }
   ]
  },
+ "dec663a0abcc9e21687d": {
+  "text": "– Voltál már Brüsszelben, Feri bácsi? – kérdezi Nóra.",
+  "chars": 53,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c263289a4b3c80962306f9015b5674722516e9340a785d8203df2f8b2a9898d7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d3264cdd2774e18b871b5f46714564bbf2d6bbd7fba9572432cafad10968da52",
+    "qa": "pass"
+   }
+  ]
+ },
  "decdc557fde9e3fcf013": {
   "text": "önmagam",
   "chars": 7,
@@ -211333,6 +215460,23 @@
    {
     "voice": "m",
     "sha256": "96f9231d25b3c4641d9966435c411a59f9912ea4792b1dadf1b2f245d5ba2c14",
+    "qa": "pass"
+   }
+  ]
+ },
+ "df0b1599a59838a6fc42": {
+  "text": "Hétfőn a tanár megkérdezi tőle: – Mit tud a tihanyi alapítólevélről?",
+  "chars": 68,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bafb0b39747065ee5c124ec718581ff1b060a57211837d1e3e8d818fdff67295",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "30661d5d0dded51dd16f26372a93d91405332709c8c7944e3eaff0ced39515d9",
     "qa": "pass"
    }
   ]
@@ -211698,6 +215842,23 @@
    {
     "voice": "m",
     "sha256": "d35a6affb8bdf9da59de5422175c9f77f4b78b2b4084090ecf5586852b6a09fb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "df755e596a3cfed0464f": {
+  "text": "– Az épületet 1901-ben nyitották meg. Az egyik építésze Lechner Ödön volt.",
+  "chars": 74,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "da4a242fda8e1328546efc0caff6f4c70b9ee6b4f401fa2bad788254b07b302b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5debb4712bce5c2fb635f83ce277e1f0b1d05cce8a04adb63216af2ec98a1724",
     "qa": "pass"
    }
   ]
@@ -215622,6 +219783,23 @@
    }
   ]
  },
+ "e399dfb9749bd51ca77b": {
+  "text": "Máté gyorsan számol. – Az több mint háromszáz év!",
+  "chars": 49,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1feab8ff314f3fe263a69fcbe7771233f43f0743a332b0ee2cf87fc2f3e01356",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f5806dac409a0909e6d0563429143e2919114b39e5ad827d0676315545d5500b",
+    "qa": "pass"
+   }
+  ]
+ },
  "e3a03f2aa903b98a9ac6": {
   "text": "Egyetlen nagy hibája volt: lopott.",
   "chars": 34,
@@ -216509,6 +220687,23 @@
    }
   ]
  },
+ "e47fc5c50f7aa031c43a": {
+  "text": "– Még nem. Előbb esküt kell tennem a polgármester előtt. Azon a napon leszek magyar állampolgár.",
+  "chars": 96,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1df0d5d76fc406f1c6a2fa708a42492936c5bf25b914ae0047ee3acc34f671c0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f53ee24ab480924a4e77e32dd3e012d9b9def0798bc42984914e2aa332958e23",
+    "qa": "pass"
+   }
+  ]
+ },
  "e49000daa3a13a9dcdea": {
   "text": "érett",
   "chars": 5,
@@ -217187,6 +221382,23 @@
    }
   ]
  },
+ "e56c928476b6730793ff": {
+  "text": "– Ahhoz legalább harmincöt évesnek kell lenned.",
+  "chars": 47,
+  "bundle": "citizenship-readers-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "228ac898bdebb6f529e7c2335520b3a1eb6dcfd37c11745e4686070e6b16b9c4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "524e9cf0d1f9975480b988dc75e5446319da44565f4424d77e5dfe7d9bef3233",
+    "qa": "pass"
+   }
+  ]
+ },
  "e570b521170dd000d06d": {
   "text": "Ezt tudomásul kell vennetek!",
   "chars": 28,
@@ -217384,6 +221596,23 @@
    {
     "voice": "n",
     "sha256": "a32ca4d71cb4fd69013c653c7f087be26a13b075c2289452ce8903eff3dae6f5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e59596a12d3391250b2c": {
+  "text": "Pontosan öt óra van. Vége a munkának, és az emberek sorban jönnek ki az épületből.",
+  "chars": 82,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c58a7e271026c6b3ec7e812f3fef08397c78a37f7503055d33efaad2099481e1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6a5166e334f4501b38ce3b835dc5642ac91d28c7feaf0818081f2965e433a346",
     "qa": "pass"
    }
   ]
@@ -218594,6 +222823,23 @@
    }
   ]
  },
+ "e73ee71ffd9a594fb2fc": {
+  "text": "– Nem! Akkoriban ez az egyik legolcsóbb ilyen épület volt.",
+  "chars": 58,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b648b2cbe0b1e5211debf0a3bbbad6017c51ae3a6a482bfb6c422415e2736222",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3814456794def2a13e9f749e95ad77bbf1e8737bfc129e807933bcb508930678",
+    "qa": "pass"
+   }
+  ]
+ },
  "e7477032f488a539295e": {
   "text": "Csak az első négy fejezetet olvastam el.",
   "chars": 40,
@@ -218824,6 +223070,23 @@
    {
     "voice": "m",
     "sha256": "609eacdd15c2a5ccd84d6fbaa5d2bc9513f5cce432d28818c30ceb3fb31ed022",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e79354ed4da10bfe998e": {
+  "text": "– A házunk megmaradt. De az utca 1950-ben új nevet kapott: Sztálin út lett.",
+  "chars": 75,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7e997a8c411a687ae8f858a1c174ef297f8c07da34ed6273f6f5092f6dfbeaca",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "65581859542c61068d4241c9a194202c0d74b391a5851482a64d9a95a0366991",
     "qa": "pass"
    }
   ]
@@ -219413,6 +223676,23 @@
    }
   ]
  },
+ "e83d9bcbea41db5b7e7d": {
+  "text": "– Pedig először nem is játékot akart csinálni. Csak azt akarta megmutatni, hogyan mozognak a dolgok a térben.",
+  "chars": 109,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "480dee21af516dfe87cbbbe207bd7efb1b5e91ec5e92eeae2dc9f842ba0b8afd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7765cf41f60f88d457fd351717058f12eb043edb4c566a4436812660f7427175",
+    "qa": "pass"
+   }
+  ]
+ },
  "e84245e178f626d6d6be": {
   "text": "– Mi is – mondta anya. – Morzsi is nagyon szereti az ágyat.",
   "chars": 59,
@@ -219724,6 +224004,23 @@
    {
     "voice": "n",
     "sha256": "8228fabb8042ab1a826421283fb52972277f2be696111e175fcecc74ce8a973d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e8b553927bc9e95629a1": {
+  "text": "– Most már biztosan jó helyre megyünk – mondja. – De kérlek, nézd meg a másik papírt is!",
+  "chars": 88,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6310c779bba21c20a46e85c90bd1d122bc808e75cd25056fdf522549d1d975a9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d1ce4c1ee42a7266fb46af99dde2483dcfa10e823a8b1491094b728a8be9c2c4",
     "qa": "pass"
    }
   ]
@@ -220111,6 +224408,23 @@
    }
   ]
  },
+ "e91cf69931a4a5b1ff3b": {
+  "text": "A papíron ez áll: „Fehérvárra menő út: jobbra.”",
+  "chars": 47,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fe12040f9384e951420b168cc93620f589a9381dc9bcbf48ae7c94bcb0bed06e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a42bfb7fb217bde0f64eb2c878f3880ee27f689cd1debb9c075651abfe2e0ca3",
+    "qa": "pass"
+   }
+  ]
+ },
  "e91fe6696adc48e1854c": {
   "text": "Kaptam egy rosszat.",
   "chars": 19,
@@ -220196,6 +224510,23 @@
    {
     "voice": "n",
     "sha256": "5b2268e3bb5f87a50e822b14bb4776e15928168bdbe20234fca842ae8ddd0572",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e93e4cb213d3a8c485ef": {
+  "text": "– Senkinek – nevet az anyja. – Itt én döntöm el, hogy valaki bűnös-e. De előbb mindenkit meghallgatok.",
+  "chars": 102,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "98987c83c45757dc17217d73d79f4e9af5684abf41c30dad6e4c01ce254040b7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0613d2cd77be2c193ee67acabd041958d43d37227db4b40aa7906e8513a0f4c6",
     "qa": "pass"
    }
   ]
@@ -220480,6 +224811,29 @@
     "voice": "m",
     "sha256": "c209cc3533b34c0af4dc6cc6cd993a7153783cfc88d67ebb6c86f99b17a548f8",
     "qa": "pass"
+   }
+  ]
+ },
+ "e965334d9dc8607cdd60": {
+  "text": "– Esküszöm! – feleli Rió.",
+  "chars": 25,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "93cdf4274528e35ae8caa58547a09f28bd595e0f868702eba010abab0c972e89",
+    "qa": "listen",
+    "heard": "\"Esküszöm\" - feleli Ryo.",
+    "why": "word error rate 0.333, last word not heard, a new take was heard the same",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "43b3f5ad604a88a32bafb4ea2a6c52572fd756480f12d99773aa68e46943b373",
+    "qa": "listen",
+    "heard": "\"Esküszöm!\" - feleli Rio.",
+    "why": "word error rate 0.333, last word not heard, a new take was heard the same",
+    "tries": 2
    }
   ]
  },
@@ -220839,6 +225193,23 @@
    {
     "voice": "n",
     "sha256": "66437515c4809f077af2cbe90e8fdb310a81b4c61573975746633cb15cb008fe",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e9bfecd3dbd696f4f523": {
+  "text": "– Én, Daniela, esküszöm, hogy Magyarországot hazámnak tekintem…",
+  "chars": 63,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "41889ef7ad48ced76bd38261a1ccee3edf3b027668130b2dd6e0de35680e4c57",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "59bab8dde157e23ca6632d572ab01a76337c7ef09df52e9a62a0bccfa09f2cb9",
     "qa": "pass"
    }
   ]
@@ -223897,6 +228268,23 @@
    }
   ]
  },
+ "ed35a9ce9f1b64c4f21d": {
+  "text": "– Kérem, nézzenek fel! – mondja. – Ez az épület régen bank volt, a Postatakarékpénztár.",
+  "chars": 87,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c60dcd99ef417ee59a0966147353c38fd20dc498ba9b7eedfc0b5f6891bf554c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c0ff7ccd90b244c847fdb4c1fe003e992773d934b1b418e20bcbb6264dc5f033",
+    "qa": "pass"
+   }
+  ]
+ },
  "ed386e49b71cd2d29f62": {
   "text": "nyűgöz",
   "chars": 6,
@@ -225089,6 +229477,23 @@
    }
   ]
  },
+ "ee82d0583565ffbc1274": {
+  "text": "– Elégtek? – kérdezi Máté.",
+  "chars": 26,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0827cc9dddfe4f454e6c48209e5c0a5ef831987c9e2d63c3052dfaad119f2ad8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "31281bbb82d8326bfb6048729d56f100af893cf1af4381ed3f3f0be2bab81f6c",
+    "qa": "pass"
+   }
+  ]
+ },
  "ee8b261c0bb6daee2d33": {
   "text": "A kútban vagyunk.",
   "chars": 17,
@@ -226236,6 +230641,23 @@
    }
   ]
  },
+ "efa463e3bc6ed1eaa80f": {
+  "text": "– Biztosan nagyon drága volt – mondja Vince anyja.",
+  "chars": 50,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8fec0885be03746dd56fbb4c9ba12e668e7d67ca75443841126656e22c08c9ff",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dc76c92d362589418f5612d92852b3aec148283979ad4a955e84bc1f10b1cc50",
+    "qa": "pass"
+   }
+  ]
+ },
  "efa761b7d99a43488440": {
   "text": "pénztáros",
   "chars": 9,
@@ -226913,6 +231335,23 @@
    }
   ]
  },
+ "f03856b7990b80ef7495": {
+  "text": "– A szüleid magyar állampolgárok voltak, ezért te is az vagy születésed óta.",
+  "chars": 76,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "159bf46ab99a3cc3835fb77000c2ac045c3bdd040a5d7233fe42e3829793b876",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "78da9ea3bf120a72fc9b82a7e33a39e07df9c27c766b3a5cbbdc3c5d83ea15e2",
+    "qa": "pass"
+   }
+  ]
+ },
  "f042278d1f7cfe36a957": {
   "text": "Utálja a szabályokat.",
   "chars": 21,
@@ -227028,6 +231467,23 @@
    {
     "voice": "m",
     "sha256": "383c103b50aa75539c871b157845c69a27e778b1b64703409c2601ba007275f0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f05fc27e1d463d30fb54": {
+  "text": "– Akkor miért keresed az útleveledet? Bécsbe a személyi igazolvány is elég. Az is igazolja az állampolgárságodat.",
+  "chars": 113,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d23034c4c55466b9a3f798e01aa25d6acdbcc41c4af6e5c2d8c95673acfbd7fa",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bbe82cebddfd2f056736260089bfa325efbac1de186712d741022671eb07f7d9",
     "qa": "pass"
    }
   ]
@@ -228861,8 +233317,8 @@
    {
     "voice": "m",
     "sha256": "f68482655e4c5b44b46b60487842799c1bca4e3ffecc3db08f601b561f600d02",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -229144,6 +233600,23 @@
    }
   ]
  },
+ "f270eb1aa98937eca94b": {
+  "text": "– Rubik Ernő, 1974-ben. Neki sem volt könnyű dolga.",
+  "chars": 51,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e183a8f81930e54949b8dba21492c1569d988edd3f92054b8feaab93adf2a52d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ff7ee9fa04b595063fe81f9ff2dee921e4d90c1f5bd9c02fb854b1e4417ce7ac",
+    "qa": "pass"
+   }
+  ]
+ },
  "f2736d478f578b57d8fa": {
   "text": "Csak párat olvastam ezek közül a könyvek közül.",
   "chars": 47,
@@ -229368,6 +233841,23 @@
    {
     "voice": "n",
     "sha256": "2d9bc8bd58655b84c1731ac682ea42927fbb4e68bdcd176c3ee00317cffeae3d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f2a95c89db93b8cb033e": {
+  "text": "– Nem írok én senkinek! – kiált Pali bácsi. – Jó nekem így!",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2932998a55a8a2ca0bc289527ab771c3db39228b4d103736a4757fcaba9ad06f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2af7bc06bb8fe990db67195acc2dc15cac024c33cecf3972e4c0f6f9ac8b613d",
     "qa": "pass"
    }
   ]
@@ -229638,6 +234128,23 @@
    {
     "voice": "m",
     "sha256": "4d65d6075e24db5aa8aaa279f185c5f491d1e0f698c2682eb5ab54b3517a1d6a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f2f46679a813996696f0": {
+  "text": "– A következő évben megint új táblákat tettek a házakra: Népköztársaság útja. Kádár János idejében szinte végig ez volt a neve.",
+  "chars": 127,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e40acf6238d1df169022e5e3d6fd2fd72825889df9152fdec2c81685cb90b998",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4edbfc2a3f2363683ad19f159403fa512a6e609a7a1d1ff6132ae79a5bfbb37b",
     "qa": "pass"
    }
   ]
@@ -229920,6 +234427,23 @@
    {
     "voice": "m",
     "sha256": "0718b8b139df6d86caa7a12fa4b5def87f09258703c480c9bbaaa4a9f04cf430",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f34ac1ac9cecf567e383": {
+  "text": "– Tudod, hogy ez a metró még nálam is idősebb? – kérdezi. – 1896-ban nyitották meg. Európában csak a londoni régebbi.",
+  "chars": 117,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19845fec98e652ece9ad114b77a5def6be37860c1526cbb0f0acbc4f3572c53f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fc9dfd5daa9ebb339e877d8da3a9a02bd772ed12167a66bb633a8dbf9ec26836",
     "qa": "pass"
    }
   ]
@@ -231041,6 +235565,23 @@
    }
   ]
  },
+ "f47d325d557e32d1531d": {
+  "text": "– Ez szép név! – mondja Dóri.",
+  "chars": 29,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "340b24018cf2be8f22e5a91676024e654662caba842457e970ec40cdcc0e48e3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "56a704ae49c9a78becdff6d98d31fa9f9be520dad6b02ae4eeea529d22252743",
+    "qa": "pass"
+   }
+  ]
+ },
  "f4812de575cd398fa5f2": {
   "text": "Hányan haltak meg?",
   "chars": 18,
@@ -231638,6 +236179,23 @@
    }
   ]
  },
+ "f53e497691b0b3e010f3": {
+  "text": "– Nem. Az egy másik szervezet: az emberi jogokat védi. Olyan országok is a tagjai, amelyek nincsenek az unióban.",
+  "chars": 112,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b236847995d03f93ad1744092192313aaa194fcd54940ca532f7097d9974526a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6ea20d64bfb5485515df965cbb8c2b091b5c41f8b5275e21dfe0d0a0c87a4d6a",
+    "qa": "pass"
+   }
+  ]
+ },
  "f53ff1d29923ecdad7b6": {
   "text": "A papír fehér.",
   "chars": 14,
@@ -231782,6 +236340,23 @@
    {
     "voice": "m",
     "sha256": "9b8b55356037aa0253c0b08287430aa81ed1d1386a63349acf811fb6245535c8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f562eb7a4e47c4f6508c": {
+  "text": "– És döntő is van? – Döntő nincs, de van Kúria. Az a legfőbb bíróság.",
+  "chars": 69,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "75f6759e797890da0c84a5bbf6b0de7df002360a1e41475c780df1e08deb5945",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f3456a272a2f916a52b575597264c76d0a2333a3e787334abf740fdf85fea7fa",
     "qa": "pass"
    }
   ]
@@ -231962,6 +236537,23 @@
    {
     "voice": "m",
     "sha256": "9e1ddd5e8b7ee2b19f6f4183e9987f0562986fa54812cd0793796fee856a46da",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f5a94dd2a7f884897073": {
+  "text": "– Én itt születtem, ebben az utcában – mondja Margit néni. – A második világháborúban hetekig a pincében laktunk.",
+  "chars": 113,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "20e9955d498b253d3eafcca1f14816a27fc48979b9d87a9e0a8559b9e02844cd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "54fed622cbaa684d4ccad6bf08d2bc0c83da258fbc7dc5679d40365a09d788c3",
     "qa": "pass"
    }
   ]
@@ -232287,6 +236879,23 @@
    {
     "voice": "m",
     "sha256": "2a020bd192a906588b7faa3690948a6eae174eaa7b05746de13c838f897e0085",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f5f17fc4290a81679a62": {
+  "text": "– Ne add fel! Ők sem egy nap alatt lettek híresek.",
+  "chars": 50,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d9a06ad295ed2dbf80d18bf9e60321477538f16049ed37f1e19ea49439921c2b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c3ebf294f00da8c30acbc2a24de0f84a99bc9f52df39e62abb7b772d7ed9dc9a",
     "qa": "pass"
    }
   ]
@@ -232715,8 +237324,8 @@
    {
     "voice": "f",
     "sha256": "93c7c325edd34914092f9a9ca882bac4c8157f408ab3eea73945e19dec5bf1ee",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -233599,6 +238208,23 @@
    }
   ]
  },
+ "f7376294147c99a6f666": {
+  "text": "– Öt! A legelső neve egyszerűen Sugárút volt. De azt már én sem láttam.",
+  "chars": 71,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "34c61f8a7fc2a317ad9e9762fbf009703e878473fa922c6fbadc7dcc224e4099",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "aaebc18ee9f034109635eefa7bcd548ea01cc768b92c16103b62e153e5a50349",
+    "qa": "pass"
+   }
+  ]
+ },
  "f73fa6e4faa07b4e5aa1": {
   "text": "Elfelejtettem megemlíteni neked.",
   "chars": 32,
@@ -233631,6 +238257,23 @@
    {
     "voice": "m",
     "sha256": "c8b11436aaa7d80b93d09ee4fa3eea3074b1115889ff6b3558316b938cd7fca7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f74d4aeb8261fd796293": {
+  "text": "Kecskeméten már két oldal kész. Szegeden mindenki leszáll, csak Bence ül még a helyén.",
+  "chars": 86,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0e35dcc9b5157157a50bf71ed69dafe619e118f6f3d36ea1579abdb2a422f8f4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9ae981917e92529aa5273a32a0816e6736e810aae1f68943f35084cc67e85b75",
     "qa": "pass"
    }
   ]
@@ -234091,6 +238734,23 @@
    {
     "voice": "n",
     "sha256": "b9f79ff98115c5cd9f55bb761eb708cdf395ea8c61e67bfebc3107f0c01c7af1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f7c6d1a53725625fe0a3": {
+  "text": "– Szép volt, de rövid ideig élt. Novemberben a szovjet hadsereg leverte a forradalmat.",
+  "chars": 86,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1ea8fca464ffb4ca0e5339d2a9ea3fa87d1f576f4a50ee66d8a17cc2635e5dc0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4a04c5c24de9a0b70c309c607f06551ef7aa78419a52d25462bb70f11bb78711",
     "qa": "pass"
    }
   ]
@@ -234607,6 +239267,23 @@
    }
   ]
  },
+ "f84782f55d7b0a09a83c": {
+  "text": "Másnap délben leszáll a vonatról Bécsben. A lánya, Anna már várja.",
+  "chars": 66,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bea9731b697c6ab4b034b03f1d356f90f7e586fe1b9ef4ca1722079ba2c68fdf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b36e60c529099d6105ae2265e3e5287388fe4489a5a9ebbd39454e53e3cf77c9",
+    "qa": "pass"
+   }
+  ]
+ },
  "f8495423298349d289bc": {
   "text": "A városok nagyobbak a falvaknál.",
   "chars": 32,
@@ -234793,6 +239470,23 @@
    {
     "voice": "n",
     "sha256": "fc032c5e1e5c7c0ae15a8e4816852d673de87e60c8e0a422490fd72d87d8a364",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f876d320ffb598a98144": {
+  "text": "– A barátnőm Amerikában élt, és leveleket írt nekem – meséli Margit néni. – Egyszer ezt kérdezte: „Miért költözöl ilyen gyakran?”",
+  "chars": 129,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "11692574a8c87c7de3400fc1d01f99744d5092f9bb144832ecee903c1dc2f589",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "99594fc48fcad42a24c4903cd3794a72e1dceae58113cb3fc1397703fd174638",
     "qa": "pass"
    }
   ]
@@ -236086,6 +240780,23 @@
    }
   ]
  },
+ "f9e5b31de2f3418d2692": {
+  "text": "Fent süt a nap. Margit néni megáll a régi háza előtt.",
+  "chars": 53,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7bcf969933d4ebf2d6c1680c95a93362d6bb87963a4bfdeee2ff5ab7ebf2870e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3ed51ff23c3c96cd92d51955af41713a104670839b8c4023fd79f75755632b9a",
+    "qa": "pass"
+   }
+  ]
+ },
  "f9e62973d53b1c94d0d4": {
   "text": "lakosság",
   "chars": 8,
@@ -236298,6 +241009,23 @@
    }
   ]
  },
+ "fa2830f92a118d6a6b63": {
+  "text": "A portás kedves ember. Hoz két kávét, és kinyitja a kaput.",
+  "chars": 58,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b34b3fe918e160ebfe0fd1765af09128eb8f5761db6d350ae6fae31d2c6b3501",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "05eedcd63b8f605a0b980d3e277de4712d7267bfc4e229339cb4afa119e67888",
+    "qa": "pass"
+   }
+  ]
+ },
  "fa29c3872bd645a583e6": {
   "text": "A válasza helyes.",
   "chars": 17,
@@ -236461,6 +241189,23 @@
    {
     "voice": "m",
     "sha256": "17b3578a8a570cd0f2203997e7d7bcd6308e1ca4dd10061879bed1d8fe884915",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fa4bd0d62d9bf743586e": {
+  "text": "– A kis kockáknak olyan formát adott, hogy összetartsák egymást. Nézd, ebben nincs sem gumi, sem mágnes!",
+  "chars": 104,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ef3120bce51a82edc1fa2c957c69e06453f1a2872c2980d4f3733e48c474345b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f8f91144bce2facadaf618cc50fe16e98dc54dbae957c23cd99d71342074d9c6",
     "qa": "pass"
    }
   ]
@@ -236705,6 +241450,23 @@
    {
     "voice": "n",
     "sha256": "2098492ccdec439406cc6699b9d805e5133f615bc4a3fcc258eec01d32172015",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fa8db280a497cfc61ec7": {
+  "text": "Este tízkor érnek haza. Olivér azonnal elalszik, Réka még tanul egy kicsit.",
+  "chars": 75,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "503e3096d7eb5eb4ff9df1bbeeffc7e862272bbe69b59afecfda257abd607175",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cc414cd06c3f09acaeb5bac32a426ee0eeb16c5c650c82be203019d1efce5998",
     "qa": "pass"
    }
   ]
@@ -237703,6 +242465,23 @@
    }
   ]
  },
+ "fb9718aa3347179fe018": {
+  "text": "– Jó napot kívánok! Visszahoztam ezt a könyvet – mondja. – Egy kicsit elkéstem.",
+  "chars": 79,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e67edf2992c344116b95bba1d26a01877e7cd55fab5314c91d5b6532df5c385d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "68562a619e2cba12f90e35735bdc0ec0915c983265aaa5abd34cb2876b6a21b9",
+    "qa": "pass"
+   }
+  ]
+ },
  "fb98c1a35cafe3858b82": {
   "text": "ló",
   "chars": 2,
@@ -238048,6 +242827,23 @@
    }
   ]
  },
+ "fbe7aad5dbfade98dabb": {
+  "text": "Réka hétfőn irodalomból vizsgázik, ezért útközben is tanul.",
+  "chars": 59,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a389a39b5acf1fdefcdb0e69e981459dc3899b3a3e6c103f47b92bb31b4b96c7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "46b53cd8369ec31f4a88856c44c56ef7a6245983c05305ded041c43161ed65b0",
+    "qa": "pass"
+   }
+  ]
+ },
  "fbe85967e8056ee067b2": {
   "text": "A tanárnő a matematikáról beszél, de senki sem figyel. Mindenki a méhecskét nézi.",
   "chars": 81,
@@ -238147,6 +242943,23 @@
    {
     "voice": "n",
     "sha256": "0ee123cc592ed3a210dc67ef16b75aac64ab32e47383e3a9901de84307f7a6af",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fc0af3aaa3541486ceb6": {
+  "text": "– Nagyon jó kérdés! – örül Hanna. – Azok ott a tető alatt méhkasok. De csak díszítik az épületet.",
+  "chars": 97,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "de3f3d6edc2b5b1b55c21961b7ce219d81e44587a9d6f8c60e773216fe244da1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "07985d7d6991e26ce3a4e7174a8cc720070cccee48c83cfb2d6b667271d4dea1",
     "qa": "pass"
    }
   ]
@@ -238891,6 +243704,23 @@
    }
   ]
  },
+ "fcd2a1fac78c488c863e": {
+  "text": "Csak egy kisfiú, Vince emeli fel a fejét. – Miért laknak méhek a bank tetején?",
+  "chars": 78,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6be4ab55a5d6f0098feb8fe672aa8605d1b790eaa0abbb9fa001c676ddd94ca3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a93f2e5752517a48b61b4f8109a0a64062ba6d59de860775f6f86dab04a6f378",
+    "qa": "pass"
+   }
+  ]
+ },
  "fcd77695423c75e2e208": {
   "text": "– És most önök kérdeznek! – mondta.",
   "chars": 35,
@@ -239018,6 +243848,23 @@
    {
     "voice": "m",
     "sha256": "864a85c30200135209d3781af31210c5b8f1a899f4f709582659808790dc68d1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fcf7370ca7a663f83ac3": {
+  "text": "– Gratulálok – nevet Erzsi. – És hol van a személyi igazolványod?",
+  "chars": 65,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2e2669fe4234e1070e80467c6955240fcfcd4953023a67ed851ebb08d34d52c9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cdbb17b6a57eac3e5016c9b908d045d85c54c23fe18c6c3035dff4586993f4bc",
     "qa": "pass"
    }
   ]
@@ -239906,8 +244753,8 @@
    {
     "voice": "f",
     "sha256": "a256eaf27e5e0136a0514392927f33c469a022736314026aaa1e9268abe4a519",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -240264,6 +245111,23 @@
    {
     "voice": "n",
     "sha256": "ca4338b3c4f3c2ca94d3a3836c4793aff6a04ecc4f1466135acd5a2b69a7f846",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fe34968f457e864bcb56": {
+  "text": "– Mátyás királyt a mesékből ismerem. Ő volt az igazságos király.",
+  "chars": 64,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d9a7c147073605fd97bfe6ac617689e04e09cdb8e7075bc2c0cc948e68c4f47b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "90b8c30d328e8b43a944fa3f1b54aa53c9fff984bd52d53ee91e8f5b06a42c89",
     "qa": "pass"
    }
   ]
@@ -241654,6 +246518,23 @@
    {
     "voice": "n",
     "sha256": "aecc7bd4c3bf8e48f75d6a4e4ef43d56df5bc9e60a426ea817a7b7195e70e5d0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ffe15db55ea6ff4b61d1": {
+  "text": "– De hiszen itt nincsenek igazi méhek!",
+  "chars": 38,
+  "bundle": "citizenship-readers",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "28b5d279776bffbcc0c4e9901c5911c29c5c22035a4724fb71a6dc55b480a185",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ba5ee21e7818ba16b1aab064e21b5a47038e594d8b43099e4da53b0833fe7b05",
     "qa": "pass"
    }
   ]

@@ -1,5 +1,8 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { page } from '$app/stores';
+  import InEnglish from '$lib/content/InEnglish.svelte';
+  import { textLangs } from '../../../scripts/i18n.mjs';
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from './send-answer';
   import FillBlank from './components/FillBlank.svelte';
@@ -20,7 +23,8 @@
     onResult,
     onAudioFail
   }: {
-    exercise: { id: string; type: string; payload: unknown };
+    /** `textLang`: what it is translated into, if it is. */
+    exercise: { id: string; type: string; payload: unknown; textLang?: string };
     done?: boolean;
     /** Offer "Explain this" after a mistake: signed in, and the model for it is available. */
     explain?: boolean;
@@ -50,6 +54,8 @@
   // positional reuse across navigations otherwise pairs an old component
   // type with a new payload.
   const Component = $derived(components[exercise.type] as typeof Listening | undefined);
+  const langs = $derived(textLangs(exercise));
+  const help = $derived($t.of(exercise.textLang));
   // `answer` is what the learner gave. A flashcard has none, so it is never explained.
   function report(r: AnswerClass, event = newAnswerEvent($page.data.user?.id), answer?: string) {
     const saved = Promise.resolve(onResult?.(exercise.id, r, event));
@@ -57,15 +63,17 @@
   }
 </script>
 
-<div class="rounded-lg border border-slate-100 p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
-  {#if done}<p class="mb-2 text-xs font-semibold text-success-strong" data-testid="done">✓ Done on this device</p>{/if}
+<!-- The controls are in the learner's language, on a page in English too. -->
+<div lang={$t.own} class="rounded-lg border border-panel-muted p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
+  {#if done}<p class="mb-2 text-xs font-semibold text-success-strong" data-testid="done">✓ {$t('Done on this device')}</p>{/if}
+  <InEnglish textLang={exercise.textLang} />
   {#if exercise.type === 'speaking'}
-    <Speaking payload={exercise.payload as never} exerciseId={exercise.id} onResult={report} />
+    <Speaking payload={exercise.payload as never} exerciseId={exercise.id} {help} onResult={report} />
   {:else if Component}
-    <Component payload={exercise.payload as never} onResult={report} {onAudioFail} />
+    <Component payload={exercise.payload as never} {langs} {help} onResult={report} {onAudioFail} />
   {:else}
     <!-- Future types (listening/speaking, SP3) render a placeholder, never crash. -->
-    <p class="text-sm text-slate-600">This exercise type ({exercise.type}) isn't available yet.</p>
+    <p class="text-sm text-text-muted">This exercise type ({exercise.type}) isn't available yet.</p>
   {/if}
   {#if explain && mistake}
     {#key mistake}<ExplainThis exerciseId={exercise.id} {...mistake} />{/key}

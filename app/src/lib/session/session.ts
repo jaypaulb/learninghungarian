@@ -2,9 +2,23 @@
 // carry its id in their address. What the learner answers and reads is saved by those pages, as always.
 
 import { isSwitchedOff } from '$lib/features';
+import { around, type Translate } from '$lib/i18n';
 
-/** One step of the plan. `hu` and `en`: a Hungarian title after the name, and its meaning. */
-export type Step = { kind: 'review' | 'lesson' | 'story' | 'speaking'; name: string; hu?: string; en?: string; href: string; minutes: number };
+/** A lesson's by language: in English, and in each the learner has had meanwhile, null where it has none. */
+type Titles = Record<string, string | null>;
+/**
+ * What StepName.svelte makes a step's name from. Never the name itself: the browser keeps the steps, and
+ * the learner can choose another language before the session is over.
+ */
+export type StepName =
+  | { kind: 'review'; reviews: number; /** There are more than these today. */ more: boolean }
+  | { kind: 'lesson'; titles: Titles; /** It starts with the explanation. */ explanation: boolean; exercises: { n: number; first: number; last: number } }
+  | { kind: 'story'; hu: string; en: string }
+  | { kind: 'speaking'; titles: Titles }
+  /** From before the languages, when a step was kept with its name in English. */
+  | { kind: 'review' | 'lesson' | 'speaking'; name: string };
+/** One step of the plan. */
+export type Step = StepName & { href: string; minutes: number };
 /** From and to, in milliseconds of the server's clock. */
 export type Segment = [number, number];
 export type Summary = { minutes: number; reviews: number; exercises: number; stories: number; words: number };
@@ -106,4 +120,43 @@ export async function startSession(userId: string, steps: Step[]): Promise<Sessi
   return saveSession(session) ? session : null;
 }
 
-export const about = (minutes: number) => `about ${Math.max(1, Math.round(minutes))} min`;
+/** "exercises 6 to 10", or how many and from where if some in between are done. */
+function range({ n, first, last }: { n: number; first: number; last: number }, t: Translate): string {
+  if (n === 1) return t('exercise {n}', { n: first });
+  if (last - first === n - 1) return t('exercises {first} to {last}', { first, last });
+  return t('{n} exercises, from number {first}', { n, first });
+}
+
+/** The name of a step in the language of `t`, in pieces: a title is marked with the language it is in, `lang`. */
+export function stepName(step: StepName, t: Translate): { text: string; lang?: string }[] {
+  // First: one from before the languages has a `name` too, `Story:`.
+  if (step.kind === 'story') return [{ text: `${t('Story:')} ` }, { text: step.hu, lang: 'hu' }, { text: ' (' }, { text: step.en, lang: t.of() }, { text: ')' }];
+  if ('name' in step) return [{ text: step.name, lang: t.of() }];
+  if (step.kind === 'review') {
+    const reviews = step.reviews === 1 ? t('1 review') : t('{n} reviews', { n: step.reviews });
+    return [{ text: step.more ? t('{reviews} in this session', { reviews }) : reviews }];
+  }
+  const [before, after] =
+    step.kind === 'speaking'
+      ? around(t, /* i18n */ 'Speaking: a phrase from {title}', 'title')
+      : around(t, step.explanation ? /* i18n */ 'Lesson: {title}, the explanation and {exercises}' : /* i18n */ 'Lesson: {title}, {exercises}', 'title', { exercises: range(step.exercises, t) });
+  const translated = step.titles[t.lang];
+  return [{ text: before }, { text: translated ?? step.titles.en!, lang: t.own && (translated ? t.lang : 'en') }, { text: after }];
+}
+
+/** The session's steps with the titles of its lessons in `lang` too, if another language was chosen since it began. Kept in the browser as well. */
+export async function retitle({ id, userId, steps }: Session, lang: string): Promise<Step[]> {
+  const lacks = (s: Step): s is Step & { titles: Titles } => 'titles' in s && !Object.hasOwn(s.titles, lang);
+  const lesson = (s: Step) => pathOf(s).slice('/learn/'.length);
+  const wanted = steps.filter(lacks).map(lesson);
+  if (!wanted.length) return steps;
+  const res = await fetch(`/api/session/titles?${new URLSearchParams([['lang', lang], ...wanted.map((id) => ['lesson', id])])}`).catch(() => null);
+  if (!res?.ok) return steps; // they stay in English
+  const titles: Titles = await res.json();
+  const titled = steps.map((s) => (lacks(s) ? { ...s, titles: { ...s.titles, [lang]: titles[lesson(s)] ?? null } } : s));
+  const kept = readSession(userId); // it may have moved on since
+  if (kept?.id === id) saveSession({ ...kept, steps: titled });
+  return titled;
+}
+
+export const about = (minutes: number, t: Translate) => t('about {n} min', { n: Math.max(1, Math.round(minutes)) });
