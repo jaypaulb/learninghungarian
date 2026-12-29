@@ -18,12 +18,12 @@
 </script>
 
 <div>
-  <p class="text-slate-700">
+  <p class="text-text">
     {#each payload.prompt.split('___') as part, i}
       {part}{#if i < payload.prompt.split('___').length - 1}<select
           onchange={onChange}
           disabled={!ready}
-          class="mx-1 max-w-[calc(100%-0.5rem)] rounded-md border border-slate-300 px-2 py-1 disabled:opacity-60"
+          class="mx-1 max-w-[calc(100%-0.5rem)] rounded-md border border-field-line bg-card px-2 py-1 disabled:opacity-60"
           aria-label="choose"
         >
           <option value="">…</option>
@@ -31,6 +31,6 @@
         </select>{/if}
     {/each}
   </p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if payload.translation}<p class="mt-1 text-sm italic text-text-muted">{payload.translation}</p>{/if}
   <Verdict {result} class="block mt-2" />
 </div>

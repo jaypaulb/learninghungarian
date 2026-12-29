@@ -11,6 +11,23 @@
   import Offline from '$lib/offline/Offline.svelte';
   import { offline } from '$lib/offline/status';
   onMount(restoreVoice);
+  let theme = $state('device');
+  onMount(() => {
+    theme = document.documentElement.dataset.theme ?? 'device';
+  });
+
+  function chooseTheme(value: string) {
+    theme = value;
+    const root = document.documentElement;
+    if (value === 'device') delete root.dataset.theme;
+    else root.dataset.theme = value;
+    try {
+      if (value === 'device') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', value);
+    } catch {
+      // The choice still works for this page when storage is disabled.
+    }
+  }
   let { children, data } = $props();
   onMount(() => {
     startAnalytics();
@@ -130,6 +147,15 @@
     <a href="/changelog" class="text-action hover:underline">Changelog</a>
     <a href="https://github.com/jaypaulb/learninghungarian" class="text-action hover:underline">Source code</a>
   </p>
+  <label class="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
+    Theme
+    <select class="min-h-11 rounded-md border border-field-strong bg-card px-3 text-text"
+      value={theme} onchange={(event) => chooseTheme(event.currentTarget.value)}>
+      <option value="device">Follow the device</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
 </footer>
 
 <nav aria-label="Main" class="fixed inset-x-0 bottom-0 z-10 flex border-t border-line bg-card md:hidden">

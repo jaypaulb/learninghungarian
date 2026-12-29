@@ -15,17 +15,17 @@
 </script>
 
 <div>
-  <p class="text-slate-700">{payload.prompt}</p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  <p class="text-text">{payload.prompt}</p>
+  {#if payload.translation}<p class="mt-1 text-sm italic text-text-muted">{payload.translation}</p>{/if}
   <div class="mt-2 flex flex-wrap gap-2">
     {#each payload.options as option, i}
       <button
         onclick={() => choose(i)}
         class="rounded-md border px-3 py-1 text-sm {picked === i
           ? result === 'correct'
-            ? 'border-emerald-500 bg-emerald-50'
-            : 'border-red-400 bg-red-50'
-          : 'border-slate-300 hover:bg-slate-50'}">{option}</button
+            ? 'border-success-border bg-success-soft'
+            : 'border-error-border bg-error-tint'
+          : 'border-field-line hover:bg-panel'}">{option}</button
       >
     {/each}
   </div>

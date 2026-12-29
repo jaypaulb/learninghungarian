@@ -7,10 +7,10 @@
 <Meta title="About, privacy and data · Magyarul" description="What Magyarul is, how its Hungarian lessons are checked, and what it stores about you." path="/about" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <h1 class="text-2xl font-bold text-teal-700">About, privacy and data</h1>
+  <h1 class="text-2xl font-bold text-action">About, privacy and data</h1>
 
   <section class="mt-6 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">What this is</h2>
+    <h2 class="text-lg font-semibold text-heading">What this is</h2>
     <p>
       Magyarul is a free Hungarian course from the alphabet to B2, built as a personal project. It
       is open source, so you can read how it works and suggest changes.
@@ -18,7 +18,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">How the lessons were made</h2>
+    <h2 class="text-lg font-semibold text-heading">How the lessons were made</h2>
     <p>
       Lessons are drafted by an AI model, then checked line by line by a second, independent model
       against published grammars. That catches many errors, not all. Native speakers can confirm the
@@ -30,7 +30,7 @@
   </section>
 
   <section id="verified" class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">What “verified by a native speaker” covers</h2>
+    <h2 class="text-lg font-semibold text-heading">What “verified by a native speaker” covers</h2>
     <p>
       Every Hungarian sentence and exercise on the page, as it now reads and with the English shown
       with it, has been confirmed. Not included: single words and short phrases quoted in the
@@ -40,7 +40,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">What we store</h2>
+    <h2 class="text-lg font-semibold text-heading">What we store</h2>
     <ul class="list-disc space-y-1 pl-5">
       <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. A second one holds a code that stands for your account, so that a page left open in another tab notices when a different account signs in; it does not contain your email address, cannot be used to sign in, and is removed when you sign out. We only email you if you ask for a password reset, and we store when you asked and when it was dealt with.</li>
       <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
@@ -64,12 +64,12 @@
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
-      hold except {#if !isSwitchedOff('/classes')}private class codes and {/if}what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it (except what a reviewer’s list entry above says stays), on your <a href="/account" class="text-teal-700 underline">account page</a>.
+      hold except {#if !isSwitchedOff('/classes')}private class codes and {/if}what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it (except what a reviewer’s list entry above says stays), on your <a href="/account" class="text-action underline">account page</a>.
     </p>
   </section>
 
   <section id="backups" class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">Backups</h2>
+    <h2 class="text-lg font-semibold text-heading">Backups</h2>
     <p>
       Every night we copy the database, so that a fault does not lose your progress. That copy is encrypted before it goes to
       a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones, and a copy we
@@ -85,7 +85,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">Without an account</h2>
+    <h2 class="text-lg font-semibold text-heading">Without an account</h2>
     <p>
       When you answer exercises without signing in, your browser keeps a list of them on your device:
       which exercise, whether the answer was right, nearly right (accents) or wrong, for a flashcard whether
@@ -113,11 +113,11 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">What your device keeps for use without a connection</h2>
+    <h2 class="text-lg font-semibold text-heading">What your device keeps for use without a connection</h2>
     {#if OFFLINE}<p>
       Your browser keeps this site’s own scripts, fonts and icons. It keeps a lesson or a story only if you press “Save for
       offline”: the page as you saw it, which includes your email address if you were signed in, its recordings and pictures, and the
-      <a href="/offline" class="text-teal-700 underline">list of what you saved</a>.{#if OFFLINE_REVIEWS} Saving Review includes the cards and their schedules.{/if} Pages saved in one account are never
+      <a href="/offline" class="text-action underline">list of what you saved</a>.{#if OFFLINE_REVIEWS} Saving Review includes the cards and their schedules.{/if} Pages saved in one account are never
       shown to another, and are removed when another account signs in. What you save without an account becomes the
       account’s that signs in next.
     </p>{/if}
@@ -131,7 +131,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">Counting visits</h2>
+    <h2 class="text-lg font-semibold text-heading">Counting visits</h2>
     <p>
       To see whether changes help, we count visits with Umami, which runs on this project’s own
       server, so nothing goes to another company. It sets no cookies. It records the page opened,
@@ -146,7 +146,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">The tutor, writing, conversations and speaking practice</h2>
+    <h2 class="text-lg font-semibold text-heading">The tutor, writing, conversations and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
       don’t put anything private in one. The tutor is also told your level and the skills you find
@@ -178,16 +178,16 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">The voices</h2>
+    <h2 class="text-lg font-semibold text-heading">The voices</h2>
     <p>
       The spoken audio is synthetic, made with ElevenLabs, and so are the replies you have read aloud in a
       conversation. You can switch between a female and a male
-      voice in the header; your choice is remembered in this browser only. Synthetic voices can slip
+      voice in the header; your voice and theme choices are remembered in this browser only. Synthetic voices can slip
       on stress or rhythm, so treat them as a guide, not a native speaker.
     </p>
     <p>
       The other sources the course is built on, and their licences, are on the
-      <a href="/credits" class="text-teal-700 underline">credits page</a>.
+      <a href="/credits" class="text-action underline">credits page</a>.
     </p>
   </section>
 </main>

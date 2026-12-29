@@ -57,7 +57,7 @@
   if (e.key === 'Escape' && open && status !== 'sent' && status !== 'sending' && section.contains(document.activeElement)) show(false);
 }} />
 
-<section bind:this={section} class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
+<section bind:this={section} class={small ? 'mt-2' : 'mt-8 rounded-xl border border-panel-line p-4'}>
   {#if !open}
     <button onclick={() => show(true)} class="{small ? 'min-h-11' : ''} text-sm text-action hover:underline">
       {label}
@@ -67,7 +67,7 @@
       <span lang="hu">Köszönjük!</span> Your suggestion is queued for review. Every correction makes the course better.
     </p>
   {:else}
-    <label class="block text-sm font-semibold text-slate-600" for="{id}-message">
+    <label class="block text-sm font-semibold text-text-muted" for="{id}-message">
       What's wrong, or what could be better?
     </label>
     <textarea
@@ -75,10 +75,10 @@
       bind:value={message}
       maxlength={2000 - context.length}
       rows="3"
-      class="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
+      class="mt-1 w-full rounded-md border border-field-line p-2 text-sm"
       placeholder="e.g. 'kertben' is right, but the example sentence sounds unnatural. A Hungarian would say…"
     ></textarea>
-    <label class="mt-2 flex min-h-11 items-center gap-2 text-xs text-slate-600">
+    <label class="mt-2 flex min-h-11 items-center gap-2 text-xs text-text-muted">
       <input type="checkbox" bind:checked={consent} />
       You may email me the outcome of this suggestion (uses your sign-in address).
     </label>
