@@ -14,12 +14,12 @@ sentence collection imported. The figures come from the content and the database
 | Speaking and writing | 30 conversations; writing feedback on the five criteria of the ECL exam | 30 conversations (A1 8, A2 10, B1 7, B2 5) and 40 writing tasks, marked on the five ECL criteria | Query 5; send a text at `/write` | **Met** |
 | Exams | Full preparation for the cultural knowledge exam; three ECL-format mocks at each of A2, B1 and B2; a study planner | Six topics with 250 words and a quiz each, five cultural knowledge mocks, nine ECL-format papers (three at each level), a planner | Query 6; `/exams`, `/exams/plan` | **Met**. No teacher or examiner has read the papers |
 | Trust | Every Hungarian string passes automated checks and two independent model reviews; native confirmation tracked per sentence, aim 80% of lesson and story sentences | 30,588 strings checked: 0 errors, 1,493 warnings. Every published lesson, story, drill, grammar page, conversation, paper and topic records a review by one other model. **Confirmed by a native speaker: 0%** (0 of 10,595 lesson and story items in the review queue) | `npm run content:qa` with the language service; `validatedBy` in the content files; query 7 | **Missed.** The queue works and nobody has confirmed anything yet. The second model review was dropped by the owner on 28 December |
-| Product | Installable, reads offline, phone-first, WCAG 2.1 AA, Lighthouse 95 or better on lesson, story and dictionary pages | LIGHTHOUSE | The table below; `offline.spec.ts`; [accessibility audit](accessibility-audit-2026-12-29.md) | PRODUCT |
+| Product | Installable, reads offline, phone-first, WCAG 2.1 AA, Lighthouse 95 or better on lesson, story and dictionary pages | Lighthouse: not measured yet, follows before the merge | The table below; `offline.spec.ts`; [accessibility audit](accessibility-audit-2026-12-29.md) | Open until measured |
 | Reach | Measured: visits, sign-ups, 30-day return rate, session length | Visits are counted without cookies. Sign-ups, return after 7 and 30 days and median minutes a day come from the site's own records. The figures are not published | An administrator reads visits in the visit counter and the rest at `/admin/stats` | **Met**: it is measured. A 30-day return rate exists only from 30 days after the first sign-ups |
 
 "Met" is about the number and the working feature. That the Hungarian is right is the row "Trust", and it is open.
 
-LHTABLE
+Lighthouse table: follows before the merge.
 
 ## Queries
 
