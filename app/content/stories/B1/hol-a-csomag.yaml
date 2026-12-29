@@ -4,7 +4,7 @@ titleEn: "Where is the parcel?"
 level: B1
 series: budapest
 position: 48
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["csomag", "futár", "feladó", "emelet", "továbbad"]
@@ -212,9 +212,8 @@ sentences:
       - { t: "odaadta", g: "gave it", lemma: "odaad", parts: ["odaad", "t", "a"] }
       - { t: "valakinek", g: "to somebody", lemma: "valaki", parts: ["valaki", "nek"] }
   - id: s12
-    hu: "– Mit írt a futár a papírra? – kérdezi Péter. – Nem tudom elolvasni. – Én sem. Talán azt, hogy „Zsófi”. Vagy azt, hogy „zokni”."
-    en: "\"What did the courier write on the paper?\" asks Péter. \"I can't read it.\" \"Nor can I. Perhaps it says 'Zsófi'. Or perhaps 'sock'.\""
-    paragraph: true
+    hu: "– Mit írt a futár a papírra? – kérdezi Péter. – Nem tudom elolvasni."
+    en: "\"What did the courier write on the paper?\" asks Péter. \"I can't read it.\""
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
@@ -227,6 +226,11 @@ sentences:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I can", lemma: "tud", parts: ["tud", "om"] }
       - { t: "elolvasni", g: "to read", lemma: "elolvas", parts: ["elolvas", "ni"] }
+  - id: s24
+    hu: "– Én sem. Talán azt, hogy „Zsófi”. Vagy azt, hogy „zokni”."
+    en: "\"Nor can I. Perhaps it says 'Zsófi'. Or perhaps 'sock'.\""
+    paragraph: true
+    tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "sem", g: "not either", lemma: "sem" }
       - { t: "Talán", g: "perhaps", lemma: "talán" }
@@ -238,13 +242,17 @@ sentences:
       - { t: "hogy", g: "that", lemma: "hogy" }
       - { t: "zokni", g: "sock", lemma: "zokni" }
   - id: s13
-    hu: "– Kinek adta oda? – Nem tudom. Zsófi dolgozik. De kérsz egy kis levest?"
-    en: "\"Who did she give it to?\" \"I don't know. Zsófi is at work. But would you like a little soup?\""
-    paragraph: true
+    hu: "– Kinek adta oda?"
+    en: "\"Who did she give it to?\""
     tokens:
       - { t: "Kinek", g: "to whom", lemma: "ki", parts: ["Ki", "nek"] }
       - { t: "adta", g: "she gave", lemma: "ad", parts: ["ad", "t", "a"] }
       - { t: "oda", g: "(to there)", lemma: "oda" }
+  - id: s25
+    hu: "– Nem tudom. Zsófi dolgozik. De kérsz egy kis levest?"
+    en: "\"I don't know. Zsófi is at work. But would you like a little soup?\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
       - { t: "Zsófi", g: "Zsófi", name: true }
@@ -337,12 +345,17 @@ sentences:
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Lili", g: "Lili", name: true }
   - id: s19
-    hu: "– Honnan tudod? – Zsófi reggel ideadta. Azt mondta, hogy a tiéd. Azt hittem, hogy meglepetés!"
-    en: "\"How do you know?\" \"Zsófi gave it to me this morning. She said it was yours. I thought it was a surprise!\""
+    hu: "– Honnan tudod?"
+    en: "\"How do you know?\""
     paragraph: true
     tokens:
       - { t: "Honnan", g: "from where", lemma: "honnan" }
       - { t: "tudod", g: "you know", lemma: "tud", parts: ["tud", "od"] }
+  - id: s26
+    hu: "– Zsófi reggel ideadta. Azt mondta, hogy a tiéd. Azt hittem, hogy meglepetés!"
+    en: "\"Zsófi gave it to me this morning. She said it was yours. I thought it was a surprise!\""
+    paragraph: true
+    tokens:
       - { t: "Zsófi", g: "Zsófi", name: true }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
       - { t: "ideadta", g: "she gave it (to me)", lemma: "idead", parts: ["idead", "t", "a"] }

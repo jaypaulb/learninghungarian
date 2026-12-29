@@ -4,7 +4,7 @@ titleEn: "The clever girl"
 level: B1
 series: classics
 position: 5
-version: 3
+version: 4
 status: reviewed
 minutes: 7
 newWords: ["király", "korsó", "szita", "galamb", "szamár", "feladat"]
@@ -207,8 +207,8 @@ sentences:
       - { t: "ne", g: "not", lemma: "ne" }
       - { t: "is", g: "also", lemma: "is" }
   - id: s9
-    hu: "– Ez lehetetlen! – mondta az apja. – A király mérges lesz ránk! – Ne félj, apám! – mondta a lány. – Csak két szita kell, egy galamb és a szamarunk."
-    en: "\"That's impossible!\" said her father. \"The king will be angry with us!\" \"Don't be afraid, Father!\" said the girl. \"All I need is two sieves, a dove and our donkey.\""
+    hu: "– Ez lehetetlen! – mondta az apja. – A király mérges lesz ránk!"
+    en: "\"That's impossible!\" said her father. \"The king will be angry with us!\""
     paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
@@ -221,6 +221,11 @@ sentences:
       - { t: "mérges", g: "angry", lemma: "mérges" }
       - { t: "lesz", g: "will be", lemma: "lesz" }
       - { t: "ránk", g: "upon us (angry with us)", lemma: "mi" }
+  - id: s22
+    hu: "– Ne félj, apám! – mondta a lány. – Csak két szita kell, egy galamb és a szamarunk."
+    en: "\"Don't be afraid, Father!\" said the girl. \"All I need is two sieves, a dove and our donkey.\""
+    paragraph: true
+    tokens:
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "félj", g: "be afraid (with ne: don't)", lemma: "fél", parts: ["fél", "j"] }
       - { t: "apám", g: "father (my)", lemma: "apa", parts: ["apá", "m"] }

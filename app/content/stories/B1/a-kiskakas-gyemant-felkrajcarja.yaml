@@ -4,7 +4,7 @@ titleEn: "The little cockerel's diamond halfpenny"
 level: B1
 series: classics
 position: 2
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["kiskakas", "félkrajcár", "gyémánt", "császár", "szolga", "kút", "méh", "has"]
@@ -93,8 +93,8 @@ sentences:
       - { t: "volt", g: "was", lemma: "van" }
       - { t: "elég", g: "enough", lemma: "elég" }
   - id: s5
-    hu: "– Add ide azt a félkrajcárt, kiskakas! – Nem adom! Te gazdag vagy, mi pedig szegények vagyunk."
-    en: "\"Give me that halfpenny, little cockerel!\" \"No, I won't! You're rich, and we're poor.\""
+    hu: "– Add ide azt a félkrajcárt, kiskakas!"
+    en: "\"Give me that halfpenny, little cockerel!\""
     paragraph: true
     tokens:
       - { t: "Add", g: "give (it)", lemma: "ad", parts: ["Ad", "d"] }
@@ -103,6 +103,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "félkrajcárt", g: "halfpenny (object)", lemma: "félkrajcár", parts: ["félkrajcár", "t"], checked: "fél (half) and krajcár (kreuzer, an old coin), object" }
       - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+  - id: s26
+    hu: "– Nem adom! Te gazdag vagy, mi pedig szegények vagyunk."
+    en: "\"No, I won't! You're rich, and we're poor.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "adom", g: "I give (it)", lemma: "ad", parts: ["ad", "om"] }
       - { t: "Te", g: "you", lemma: "te" }
@@ -322,8 +327,8 @@ sentences:
       - { t: "mind", g: "all", lemma: "mind" }
       - { t: "bementek", g: "they went in", lemma: "bemegy" }
   - id: s16
-    hu: "– Kukurikú! – hallotta megint a császár. – Elég! – kiáltotta. – Hozzátok ide! Én magam ülök rá, és akkor végre csend lesz."
-    en: "Once again the emperor heard \"Cock-a-doodle-doo!\" \"Enough!\" he cried. \"Bring him here! I'll sit on him myself, and then there'll be silence at last.\""
+    hu: "– Kukurikú! – hallotta megint a császár."
+    en: "Once again the emperor heard \"Cock-a-doodle-doo!\""
     paragraph: true
     tokens:
       - { t: "Kukurikú", g: "cock-a-doodle-doo", sound: true }
@@ -331,6 +336,11 @@ sentences:
       - { t: "megint", g: "again", lemma: "megint" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "császár", g: "emperor", lemma: "császár" }
+  - id: s27
+    hu: "– Elég! – kiáltotta. – Hozzátok ide! Én magam ülök rá, és akkor végre csend lesz."
+    en: "\"Enough!\" he cried. \"Bring him here! I'll sit on him myself, and then there'll be silence at last.\""
+    paragraph: true
+    tokens:
       - { t: "Elég", g: "enough", lemma: "elég" }
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
       - { t: "Hozzátok", g: "bring him!", lemma: "hoz", parts: ["Hoz", "z", "átok"], pos: "verb" }

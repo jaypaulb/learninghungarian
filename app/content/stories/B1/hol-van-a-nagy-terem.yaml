@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 10
 examTopic: institutions
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["takarító", "képviselő", "országgyűlés", "folyosó", "lépcsőház"]
@@ -197,14 +197,19 @@ sentences:
       - { t: "Százkilencvenkilenc", g: "one hundred and ninety-nine", lemma: "százkilencvenkilenc", pos: "num" }
       - { t: "képviselő", g: "member of parliament", lemma: "képviselő" }
   - id: s13
-    hu: "– És mindig itt vannak? – Nem mindig. De a székek akkor is porosak lesznek, ha senki sem ül rajtuk."
-    en: "\"And are they always here?\" \"Not always. But the seats get dusty even when nobody sits on them.\""
+    hu: "– És mindig itt vannak?"
+    en: "\"And are they always here?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mindig", g: "always", lemma: "mindig" }
       - { t: "itt", g: "here", lemma: "itt" }
       - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
+  - id: s33
+    hu: "– Nem mindig. De a székek akkor is porosak lesznek, ha senki sem ül rajtuk."
+    en: "\"Not always. But the seats get dusty even when nobody sits on them.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "mindig", g: "always", lemma: "mindig" }
       - { t: "De", g: "but", lemma: "de" }

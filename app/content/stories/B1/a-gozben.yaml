@@ -4,7 +4,7 @@ titleEn: "In the steam"
 level: B1
 series: budapest
 position: 56
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["gőz", "gőzfürdő", "vicc", "kalap", "horkol"]
@@ -100,8 +100,8 @@ sentences:
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
       - { t: "jó", g: "good", lemma: "jó" }
   - id: s5
-    hu: "– Rossz ember? – kérdezi a férfi. – Nem, nagyon jó ember! Csak a viccei rosszak."
-    en: "\"Is he a bad person?\" asks the man. \"No, he's a very good person! It's only his jokes that are bad.\""
+    hu: "– Rossz ember? – kérdezi a férfi."
+    en: "\"Is he a bad person?\" asks the man."
     paragraph: true
     tokens:
       - { t: "Rossz", g: "bad", lemma: "rossz" }
@@ -109,6 +109,11 @@ sentences:
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s22
+    hu: "– Nem, nagyon jó ember! Csak a viccei rosszak."
+    en: "\"No, he's a very good person! It's only his jokes that are bad.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -118,13 +123,18 @@ sentences:
       - { t: "viccei", g: "his jokes", lemma: "vicc", parts: ["vicc", "ei"] }
       - { t: "rosszak", g: "bad", lemma: "rossz", parts: ["rossz", "ak"] }
   - id: s6
-    hu: "– Rosszak a viccei? – Minden hétfőn ugyanazt a viccet mondja el. És mindenki nevet, mert ő a főnök."
-    en: "\"Are his jokes bad?\" \"Every Monday he tells the same joke. And everybody laughs, because he's the boss.\""
+    hu: "– Rosszak a viccei?"
+    en: "\"Are his jokes bad?\""
     paragraph: true
     tokens:
       - { t: "Rosszak", g: "bad", lemma: "rossz", parts: ["Rossz", "ak"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "viccei", g: "his jokes", lemma: "vicc", parts: ["vicc", "ei"] }
+  - id: s23
+    hu: "– Minden hétfőn ugyanazt a viccet mondja el. És mindenki nevet, mert ő a főnök."
+    en: "\"Every Monday he tells the same joke. And everybody laughs, because he's the boss.\""
+    paragraph: true
+    tokens:
       - { t: "Minden", g: "every", lemma: "minden" }
       - { t: "hétfőn", g: "on Monday", lemma: "hétfő", parts: ["hétfő", "n"] }
       - { t: "ugyanazt", g: "the same (object)", lemma: "ugyanaz", parts: ["ugyanaz", "t"] }
@@ -229,14 +239,19 @@ sentences:
       - { t: "nekem", g: "to me", lemma: "én" }
       - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
   - id: s11
-    hu: "– Akkor szereti a munkáját? – Nagyon! Csak néha jó lenne hallani, hogy „köszönöm”."
-    en: "\"Then do you like your job?\" \"Very much! Only it would be nice to hear 'thank you' sometimes.\""
+    hu: "– Akkor szereti a munkáját?"
+    en: "\"Then do you like your job?\""
     paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "szereti", g: "you like (formal)", lemma: "szeret", parts: ["szeret", "i"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "munkáját", g: "your work (formal, object)", lemma: "munka", parts: ["munká", "já", "t"] }
+  - id: s24
+    hu: "– Nagyon! Csak néha jó lenne hallani, hogy „köszönöm”."
+    en: "\"Very much! Only it would be nice to hear 'thank you' sometimes.\""
+    paragraph: true
+    tokens:
       - { t: "Nagyon", g: "very much", lemma: "nagyon" }
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "néha", g: "sometimes", lemma: "néha" }
@@ -246,8 +261,8 @@ sentences:
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
       - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
   - id: s12
-    hu: "Emmának már túl melege van, ezért feláll. – Viszontlátásra! Jó volt önnel beszélgetni. – Önnel is – mondja a férfi."
-    en: "Emma is too hot by now, so she stands up. \"Goodbye! It was good to talk to you.\" \"It was good to talk to you, too,\" says the man."
+    hu: "Emmának már túl melege van, ezért feláll. – Viszontlátásra! Jó volt önnel beszélgetni."
+    en: "Emma is too hot by now, so she stands up. \"Goodbye! It was good to talk to you.\""
     paragraph: true
     tokens:
       - { t: "Emmának", g: "to Emma", name: true }
@@ -262,6 +277,11 @@ sentences:
       - { t: "volt", g: "was", lemma: "van" }
       - { t: "önnel", g: "with you (formal)", lemma: "ön", parts: ["ön", "nel"] }
       - { t: "beszélgetni", g: "to talk", lemma: "beszélget", parts: ["beszélget", "ni"] }
+  - id: s25
+    hu: "– Önnel is – mondja a férfi."
+    en: "\"It was good to talk to you, too,\" says the man."
+    paragraph: true
+    tokens:
       - { t: "Önnel", g: "with you (formal)", lemma: "ön", parts: ["Ön", "nel"] }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -289,8 +309,8 @@ sentences:
       - { t: "fekete", g: "black", lemma: "fekete" }
       - { t: "kalap", g: "hat", lemma: "kalap" }
   - id: s14
-    hu: "– Kati néni – kérdezi halkan –, ugye sok embernek van ilyen kalapja? – Ilyen nagy? – Kati néni a kalapra néz. – Nem hiszem."
-    en: "\"Auntie Kati,\" she asks quietly, \"a lot of people have a hat like this, don't they?\" \"This big?\" Auntie Kati looks at the hat. \"I don't think so.\""
+    hu: "– Kati néni – kérdezi halkan –, ugye sok embernek van ilyen kalapja?"
+    en: "\"Auntie Kati,\" she asks quietly, \"a lot of people have a hat like this, don't they?\""
     paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
@@ -303,6 +323,11 @@ sentences:
       - { t: "van", g: "is", lemma: "van" }
       - { t: "ilyen", g: "like this", lemma: "ilyen" }
       - { t: "kalapja", g: "hat (theirs)", lemma: "kalap", parts: ["kalap", "ja"] }
+  - id: s26
+    hu: "– Ilyen nagy? – Kati néni a kalapra néz. – Nem hiszem."
+    en: "\"This big?\" Auntie Kati looks at the hat. \"I don't think so.\""
+    paragraph: true
+    tokens:
       - { t: "Ilyen", g: "this", lemma: "ilyen" }
       - { t: "nagy", g: "big", lemma: "nagy" }
       - { t: "Kati", g: "Kati", name: true }
@@ -416,8 +441,8 @@ sentences:
       - { t: "boldogan", g: "happily", lemma: "boldogan" }
       - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
   - id: s21
-    hu: "– Van egy új viccem is! – mondja. – Egy nő ül a gőzfürdőben, és... – Ezt már ismerem! – mondja Emma gyorsan."
-    en: "\"I have a new joke, too!\" he says. \"A woman is sitting in a steam bath, and...\" \"I know that one already!\" says Emma quickly."
+    hu: "– Van egy új viccem is! – mondja. – Egy nő ül a gőzfürdőben, és..."
+    en: "\"I have a new joke, too!\" he says. \"A woman is sitting in a steam bath, and...\""
     paragraph: true
     tokens:
       - { t: "Van", g: "there is (I have)", lemma: "van" }
@@ -432,6 +457,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "gőzfürdőben", g: "in the steam bath", lemma: "gőzfürdő", parts: ["gőzfürdő", "ben"] }
       - { t: "és", g: "and", lemma: "és" }
+  - id: s27
+    hu: "– Ezt már ismerem! – mondja Emma gyorsan."
+    en: "\"I know that one already!\" says Emma quickly."
+    paragraph: true
+    tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "már", g: "already", lemma: "már" }
       - { t: "ismerem", g: "I know", lemma: "ismer", parts: ["ismer", "em"] }
