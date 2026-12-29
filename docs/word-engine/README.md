@@ -87,7 +87,28 @@ and says "rare".
   [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (`hu_full.txt`, 2018) as the source's first one,
   not counting forms that are also something else (`legyen`). They only order, and mark nothing as rare.
 
-**Limits.** No native speaker has checked the list. The 1,148 `frequency` rows are the ones to check first (`grep frequency`): their
+**Native review.** The content import puts only the 1,148 `frequency` pairs in the usual-forms queue.
+Reviewers and admins can choose “Usual forms only” at `/review-queue?kind=usual`. Each item identifies
+the word, part of speech, cell and ordered pair. Changing any of these asks for a fresh verdict.
+“Right order” confirms the pair unchanged. “Other order” reverses it. “Both equally usual” keeps the
+display order and records the tie. Both corrections appear in the admin report. Undo or Ask again
+withdraws a verdict. Settled only clears the report.
+
+To prepare a proposed replacement for `app/content/wordlists/usual-forms.tsv`, run this from `app/`
+with `DATABASE_URL` pointing to the database containing the reviews. Choose a new output path.
+
+```sh
+npm run dict:review-export -- /tmp/proposed-usual-forms.tsv
+```
+
+The command refuses to overwrite an existing file. It takes the latest active verdict for each current
+pair, marks corrections as `review` and adds a header comment with the cell, review ID and decision.
+The ID links to the reviewer in the database without publishing account details. Revision 9 has no
+tie marker, so the comment preserves the distinction. Compare the proposal with the tracked file.
+Commit the corrected file with the next importer revision (#361) and renew the grammar and story
+checks together. Saving a verdict or exporting a proposal leaves the live dictionary unchanged.
+
+**Limits.** Until a native speaker checks a pair, its order is provisional. The frequency
 numbers are from film subtitles, which favour speech over writing, and a cell without numbers of its own follows the sum of
 its part of the table. That can put a casual form first, or the form of a homograph that the dictionary does not list. About three in four cells with several forms belong to words too rare for
 numbers: they keep the source's order. Of `-ik` verbs the standard form comes first (`dolgozom`), although `dolgozok` is common in speech.
@@ -235,7 +256,7 @@ clip from the course is not made again.
 source scripts/dev-env.sh && cd app
 npm run dict:audio -- --dry-run                                  # what is missing, characters, allowance
 ELEVENLABS_API_KEY=... npm run dict:audio -- --bundle dict-2     # --limit <n> clips, --words-only
-npm run audio:qa                                                 # needs a transcriber (STT_BASE_URL)
+npm run audio:qa                                                 # ElevenLabs speech-to-text: needs ELEVENLABS_API_KEY, billed
 npm run audio:push -- dict-2                                     # then commit audio-manifest.json
 npm run dict:coverage                                            # writes docs/word-engine/coverage.md
 ```
@@ -269,7 +290,7 @@ The first build stopped with recordings still to download. To continue:
    After five failures in a row it stops by itself.
 5. It is finished when the dry run says `Missing: 0 recordings`.
 6. The files are in `app/static/audio/commons/`, listed in `app/audio-manifest.json` under bundle `dict-2`.
-   Then `npm run audio:qa` (needs a transcriber), `npm run audio:push -- dict-2`,
+   Then `npm run audio:qa` (needs `ELEVENLABS_API_KEY`, billed), `npm run audio:push -- dict-2`,
    `npm run dict:coverage`, and commit the manifest and the report. `audio:verify` wants every clip on
    disk: `npm run audio:pull` first in another checkout.
 

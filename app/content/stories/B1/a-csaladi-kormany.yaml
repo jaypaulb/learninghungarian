@@ -1,0 +1,472 @@
+id: story-a-csaladi-kormany
+title: "A családi kormány"
+titleEn: "The family government"
+level: B1
+series: hungary
+position: 12
+examTopic: institutions
+version: 2
+status: reviewed
+minutes: 6
+newWords: ["kormány", "miniszterelnök", "bíró", "országgyűlés", "mosogat"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), The State: articles 15 and 16 (the government is the prime minister and the ministers and answers to Parliament; Parliament elects the prime minister with more than half of its members; the president appoints the ministers the prime minister proposes), article 1 (Parliament makes laws and accepts the state's budget), article 26 (judges are independent and follow only the law), article R (the laws bind everybody): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Vasárnap este van. A család befejezte a vacsorát, és a konyha tele van piszkos tányérral."
+    en: "It is Sunday evening. The family has finished dinner, and the kitchen is full of dirty plates."
+    tokens:
+      - { t: "Vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "befejezte", g: "finished", lemma: "befejez", parts: ["befejez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vacsorát", g: "dinner (object)", lemma: "vacsora", parts: ["vacsorá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyha", g: "kitchen", lemma: "konyha" }
+      - { t: "tele", g: "full", lemma: "tele" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "piszkos", g: "dirty", lemma: "piszkos" }
+      - { t: "tányérral", g: "with plates", lemma: "tányér", parts: ["tányér", "ral"] }
+  - id: s2
+    hu: "– Ki mosogat ma? – kérdezi az anya. Senki sem néz rá."
+    en: "\"Who's washing up today?\" asks Mother. Nobody looks at her."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "mosogat", g: "washes up", lemma: "mosogat" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anya", g: "mother", lemma: "anya" }
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "rá", g: "at her", lemma: "ő" }
+  - id: s3
+    hu: "– Nem én! – mondja Marci. – Mindig én mosogatok. Ez nem igazságos!"
+    en: "\"Not me!\" says Marci. \"It's always me who washes up. That isn't fair!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "mosogatok", g: "I wash up", lemma: "mosogat", parts: ["mosogat", "ok"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "igazságos", g: "fair", lemma: "igazságos" }
+  - id: s4
+    hu: "– Kellene nekünk egy kormány – mondja a nővére, Hanna. – Az majd dönt."
+    en: "\"We could do with a government,\" says his older sister, Hanna. \"It'll decide.\""
+    tokens:
+      - { t: "Kellene", g: "would be needed", lemma: "kell", parts: ["Kell", "ene"] }
+      - { t: "nekünk", g: "for us", lemma: "neki" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kormány", g: "government", lemma: "kormány" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nővére", g: "his older sister", lemma: "nővér", parts: ["nővér", "e"] }
+      - { t: "Hanna", g: "Hanna", name: true }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "majd", g: "then (in the future)", lemma: "majd" }
+      - { t: "dönt", g: "decides", lemma: "dönt" }
+  - id: s5
+    hu: "– És én leszek a miniszterelnök! – mondja Marci."
+    en: "\"And I'll be the prime minister!\" says Marci."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "leszek", g: "I will be", lemma: "lesz", parts: ["lesz", "ek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "miniszterelnök", g: "prime minister", lemma: "miniszterelnök" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Marci", g: "Marci", name: true }
+  - id: s6
+    hu: "– Várj! A miniszterelnököt az Országgyűlés választja. Először szavazni kell."
+    en: "\"Wait! Parliament elects the prime minister. First there has to be a vote.\""
+    tokens:
+      - { t: "Várj", g: "wait!", lemma: "vár", parts: ["Vár", "j"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "miniszterelnököt", g: "prime minister (object)", lemma: "miniszterelnök", parts: ["miniszterelnök", "öt"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országgyűlés", g: "Parliament", lemma: "országgyűlés" }
+      - { t: "választja", g: "chooses (elects)", lemma: "választ", parts: ["választ", "ja"] }
+      - { t: "Először", g: "first", lemma: "először" }
+      - { t: "szavazni", g: "to vote", lemma: "szavaz", parts: ["szavaz", "ni"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+  - id: s7
+    hu: "– Jó, akkor mi öten vagyunk az országgyűlés – mondja az apa. – A miniszterelnökre több mint a képviselők felének kell szavaznia."
+    en: "\"All right, then the five of us are the parliament,\" says Father. \"A prime minister needs the votes of more than half of the members.\""
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "mi", g: "we", lemma: "mi" }
+      - { t: "öten", g: "five of us", lemma: "öten" }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "országgyűlés", g: "parliament", lemma: "országgyűlés" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apa", g: "father", lemma: "apa" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "miniszterelnökre", g: "for the prime minister", lemma: "miniszterelnök", parts: ["miniszterelnök", "re"] }
+      - { t: "több", g: "more", lemma: "több" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képviselők", g: "members of parliament", lemma: "képviselő", parts: ["képviselő", "k"] }
+      - { t: "felének", g: "half of (them)", lemma: "fél" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "szavaznia", g: "vote (their voting)", lemma: "szavaz", parts: ["szavaz", "nia"] }
+  - id: s8
+    hu: "– Ki szavaz Marcira?"
+    en: "\"Who votes for Marci?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "szavaz", g: "votes", lemma: "szavaz" }
+      - { t: "Marcira", g: "for Marci", name: true }
+  - id: s9
+    hu: "Csak Marci emeli fel a kezét. Mind a kettőt."
+    en: "Only Marci puts his hand up. Both of them, in fact."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "emeli", g: "raises", lemma: "emel", parts: ["emel", "i"] }
+      - { t: "fel", g: "up", lemma: "fel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezét", g: "his hand (object)", lemma: "kéz" }
+      - { t: "Mind", g: "both", lemma: "mind" }
+      - { t: "a", g: "(the)", lemma: "a" }
+      - { t: "kettőt", g: "two (object)", lemma: "kettő", parts: ["kettő", "t"] }
+  - id: s10
+    hu: "– Egy ember, egy szavazat! – mondja a nagymama. – Ki szavaz Hannára?"
+    en: "\"One person, one vote!\" says Grandmother. \"Who votes for Hanna?\""
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "szavazat", g: "vote", lemma: "szavazat" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "szavaz", g: "votes", lemma: "szavaz" }
+      - { t: "Hannára", g: "for Hanna", name: true }
+  - id: s11
+    hu: "Négy kéz. Hanna feláll. – Köszönöm! Most minisztereket javaslok."
+    en: "Four hands. Hanna stands up. \"Thank you! Now I'll propose some ministers.\""
+    tokens:
+      - { t: "Négy", g: "four", lemma: "négy" }
+      - { t: "kéz", g: "hand", lemma: "kéz" }
+      - { t: "Hanna", g: "Hanna", name: true }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "Köszönöm", g: "thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "minisztereket", g: "ministers (object)", lemma: "miniszter", parts: ["miniszter", "ek", "et"] }
+      - { t: "javaslok", g: "I propose", lemma: "javasol" }
+  - id: s12
+    hu: "– Hogy lesz elég pénzünk a nyárra? Apa, te leszel a pénzügyminiszter."
+    en: "\"How will we have enough money for the summer? Dad, you'll be the finance minister.\""
+    tokens:
+      - { t: "Hogy", g: "how", lemma: "hogy" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "pénzünk", g: "our money", lemma: "pénz", parts: ["pénz", "ünk"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyárra", g: "for the summer", lemma: "nyár", parts: ["nyár", "ra"] }
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "leszel", g: "you will be", lemma: "lesz", parts: ["lesz", "el"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pénzügyminiszter", g: "finance minister", lemma: "pénzügyminiszter" }
+  - id: s13
+    hu: "– Anya az egészségügyi miniszter, mert orvos. Nagymama pedig az oktatási miniszter, mert tanár volt."
+    en: "\"Mum is the health minister, because she's a doctor. And Grandma is the education minister, because she was a teacher.\""
+    tokens:
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egészségügyi", g: "health", lemma: "egészségügyi" }
+      - { t: "miniszter", g: "minister", lemma: "miniszter" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "oktatási", g: "education", lemma: "oktatási" }
+      - { t: "miniszter", g: "minister", lemma: "miniszter" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s14
+    hu: "– És én? – kérdezi Marci. – Én is lehetek miniszter?"
+    en: "\"And me?\" asks Marci. \"Can I be a minister too?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "lehetek", g: "I can be", lemma: "lehet" }
+      - { t: "miniszter", g: "minister", lemma: "miniszter" }
+  - id: s15
+    hu: "– Te vagy a miniszter, aki mosogat."
+    en: "\"You're the minister who washes up.\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "miniszter", g: "minister", lemma: "miniszter" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "mosogat", g: "washes up", lemma: "mosogat" }
+  - id: s16
+    hu: "– Ilyen miniszter nincs! – kiabál Marci. – A kormány nem csinálhat azt, amit akar!"
+    en: "\"There's no such minister!\" shouts Marci. \"The government can't just do what it wants!\""
+    tokens:
+      - { t: "Ilyen", g: "such", lemma: "ilyen" }
+      - { t: "miniszter", g: "minister", lemma: "miniszter" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "kiabál", g: "shouts", lemma: "kiabál" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kormány", g: "government", lemma: "kormány" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "csinálhat", g: "can do", lemma: "csinál", parts: ["csinál", "hat"] }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "amit", g: "what (object)", lemma: "ami", parts: ["ami", "t"] }
+      - { t: "akar", g: "wants", lemma: "akar" }
+  - id: s17
+    hu: "– Ebben igaza van – mondja az apa. – A kormány az Országgyűlésnek felel. A törvény pedig a kormánynak is törvény."
+    en: "\"He's right about that,\" says Father. \"The government answers to Parliament. And the law is the law for the government too.\""
+    tokens:
+      - { t: "Ebben", g: "in this", lemma: "ez" }
+      - { t: "igaza", g: "right (his truth)", lemma: "igaz", parts: ["igaz", "a"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apa", g: "father", lemma: "apa" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kormány", g: "government", lemma: "kormány" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országgyűlésnek", g: "to Parliament", lemma: "országgyűlés", parts: ["Országgyűlés", "nek"] }
+      - { t: "felel", g: "answers", lemma: "felel" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kormánynak", g: "for the government", lemma: "kormány", parts: ["kormány", "nak"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+  - id: s18
+    hu: "– Akkor hozzunk egy törvényt! – mondja Marci. – A miniszterelnök is mosogat!"
+    en: "\"Then let's make a law!\" says Marci. \"The prime minister washes up too!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "hozzunk", g: "let's bring (make)", lemma: "hoz", parts: ["hoz", "z", "unk"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "törvényt", g: "law (object)", lemma: "törvény", parts: ["törvény", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "miniszterelnök", g: "prime minister", lemma: "miniszterelnök" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mosogat", g: "washes up", lemma: "mosogat" }
+  - id: s19
+    hu: "– Ki szavaz a törvény mellett? – kérdezi a nagymama."
+    en: "\"Who votes in favour of the law?\" asks Grandmother."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "szavaz", g: "votes", lemma: "szavaz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "mellett", g: "in favour of (beside)", lemma: "mellett" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+  - id: s20
+    hu: "Négy kéz. Csak Hanna keze nincs fent."
+    en: "Four hands. Only Hanna's hand is not up."
+    tokens:
+      - { t: "Négy", g: "four", lemma: "négy" }
+      - { t: "kéz", g: "hand", lemma: "kéz" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "Hanna", g: "Hanna", name: true }
+      - { t: "keze", g: "her hand", lemma: "kéz" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "fent", g: "up", lemma: "fent" }
+  - id: s21
+    hu: "– De én nem értek egyet! – mondja Hanna. – Nekem ma sok munkám van. Bírót kérek!"
+    en: "\"But I don't agree!\" says Hanna. \"I have a lot of work today. I want a judge!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értek", g: "I agree", lemma: "ért", parts: ["ért", "ek"] }
+      - { t: "egyet", g: "(completes the expression)", lemma: "egy" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Hanna", g: "Hanna", name: true }
+      - { t: "Nekem", g: "I (have)", lemma: "én" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "sok", g: "much", lemma: "sok" }
+      - { t: "munkám", g: "my work", lemma: "munka", parts: ["munká", "m"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Bírót", g: "judge (object)", lemma: "bíró", parts: ["Bíró", "t"] }
+      - { t: "kérek", g: "I ask for", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s22
+    hu: "– A bíró független – mondja az anya. – Senki sem mondhatja meg neki, mi legyen a döntés. Csak a törvényre figyel."
+    en: "\"A judge is independent,\" says Mother. \"Nobody can tell a judge what the decision should be. A judge pays attention only to the law.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bíró", g: "judge", lemma: "bíró" }
+      - { t: "független", g: "independent", lemma: "független" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anya", g: "mother", lemma: "anya" }
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "mondhatja", g: "can tell it", lemma: "mondhat" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "neki", g: "to him or her", lemma: "ő" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "legyen", g: "should be", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "döntés", g: "decision", lemma: "döntés" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvényre", g: "to the law", lemma: "törvény", parts: ["törvény", "re"] }
+      - { t: "figyel", g: "pays attention", lemma: "figyel" }
+  - id: s23
+    hu: "– Ki független ebben a családban?"
+    en: "\"Who is independent in this family?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "független", g: "independent", lemma: "független" }
+      - { t: "ebben", g: "in this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "családban", g: "in family", lemma: "család", parts: ["család", "ban"] }
+  - id: s24
+    hu: "Mindenki a kutyára néz. Bodri az ajtó előtt alszik, és nem érdekli a politika."
+    en: "Everybody looks at the dog. Bodri is asleep in front of the door, and politics does not interest him."
+    tokens:
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutyára", g: "at the dog", lemma: "kutya", parts: ["kutyá", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "érdekli", g: "interests (him)", lemma: "érdekel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "politika", g: "politics", lemma: "politika" }
+  - id: s25
+    hu: "– Bodri, kinek van igaza? – kérdezi Hanna."
+    en: "\"Bodri, who is right?\" asks Hanna."
+    tokens:
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "kinek", g: "who (to whom)", lemma: "ki", parts: ["ki", "nek"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "igaza", g: "right (his or her truth)", lemma: "igaz", parts: ["igaz", "a"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Hanna", g: "Hanna", name: true }
+  - id: s26
+    hu: "Bodri feláll, és a piszkos tányérokhoz megy. Az egyiken még van egy kis hús. Bodri megeszi, aztán a többi tányért is tisztára nyalja."
+    en: "Bodri gets up and goes to the dirty plates. On one of them there is still a little meat. Bodri eats it, and then licks the other plates clean too."
+    tokens:
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piszkos", g: "dirty", lemma: "piszkos" }
+      - { t: "tányérokhoz", g: "to the plates", lemma: "tányér", parts: ["tányér", "ok", "hoz"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyiken", g: "on one of them", lemma: "egyik", parts: ["egyik", "en"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "hús", g: "meat", lemma: "hús" }
+      - { t: "Bodri", g: "Bodri", name: true }
+      - { t: "megeszi", g: "eats it", lemma: "megeszik", parts: ["megesz", "i"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többi", g: "other", lemma: "többi" }
+      - { t: "tányért", g: "plate (object)", lemma: "tányér", parts: ["tányér", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tisztára", g: "(until) clean", lemma: "tiszta", parts: ["tisztá", "ra"] }
+      - { t: "nyalja", g: "licks", lemma: "nyal" }
+  - id: s27
+    hu: "– Kész – mondja Marci boldogan. – A bíró már döntött: ma ő mosogat! És nem is kér érte pénzt."
+    en: "\"Done,\" says Marci happily. \"The judge has decided: today it's the judge who washes up! And he isn't even asking for money for it.\""
+    tokens:
+      - { t: "Kész", g: "done", lemma: "kész", pos: "adj" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Marci", g: "Marci", name: true }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bíró", g: "judge", lemma: "bíró" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "döntött", g: "decided", lemma: "dönt", parts: ["dönt", "ött"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "mosogat", g: "washes up", lemma: "mosogat" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "kér", g: "asks for", lemma: "kér" }
+      - { t: "érte", g: "for it", lemma: "ő" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Kik vannak a kormányban?"
+      options: ["A miniszterelnök és a miniszterek", "A képviselők és a bírók", "Az elnök és a katonák"]
+      correctIndex: 0
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Ki választja a miniszterelnököt?"
+      options: ["A miniszterek", "A bírók", "Az Országgyűlés"]
+      correctIndex: 2
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A bíró csak a ___ figyel."
+      options: ["miniszterelnökre", "törvényre", "képviselőkre"]
+      correct: "törvényre"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Ki lett a család miniszterelnöke?"
+      options: ["Az apa", "Hanna", "A nagymama"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ez nem igazságos!", en: "That isn't fair!" }
+  - { n: 2, hu: "Ki mosogat ma?", en: "Who's washing up today?" }
+  - { n: 3, hu: "Ki szavaz Hannára?", en: "Who votes for Hanna?" }

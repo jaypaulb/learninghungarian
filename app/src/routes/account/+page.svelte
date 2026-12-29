@@ -91,6 +91,31 @@
     </div>
   </dl>
 
+  <section class="mt-8 rounded-xl bg-card p-6 shadow-md" data-testid="review-cap">
+    <h2 class="text-lg font-semibold text-text">Daily reviews</h2>
+    <p class="mt-1 text-sm text-text-muted">
+      The most review cards you are asked in one day. The longest overdue come first, and the rest wait.
+    </p>
+    <form method="POST" action="?/reviewCap" use:enhance={() => ({ update }) => update({ reset: false })} class="mt-4 flex flex-wrap items-end gap-3">
+      <label class="block text-sm font-semibold text-text">
+        Reviews a day
+        <input
+          name="cap"
+          type="number"
+          min="0"
+          max="500"
+          step="1"
+          required
+          defaultValue={data.reviewCap}
+          class="mt-1 block w-32 rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+        />
+      </label>
+      <button class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover">Save</button>
+    </form>
+    {#if form?.capSaved !== undefined}<p role="status" class="mt-2 text-sm text-success-strong">Saved: {form.capSaved} a day.</p>{/if}
+    {#if form?.capError}<p role="alert" class="mt-2 text-sm text-error">{form.capError}</p>{/if}
+  </section>
+
   {#if data.confirmed}
     <p bind:this={confirmedNote} tabindex="-1" role="status" class="mt-8 rounded-md bg-success-tint px-4 py-3 text-sm text-success-strong">
       Confirmed. You can change your passkeys and recovery codes for the next 10 minutes.
@@ -230,6 +255,36 @@
       {/if}
     {/if}
     {#if form?.codesError}<p role="alert" class="mt-3 text-sm text-error">{form.codesError}</p>{/if}
+  </section>
+
+  <section id="habit" class="mt-8 scroll-mt-4 rounded-xl bg-card p-6 shadow-md" data-testid="habit">
+    <h2 class="text-lg font-semibold text-text">Daily goal and reminder</h2>
+    <p class="mt-1 text-sm text-text-muted">
+      The Today page shows your minutes against the goal. <a href="/progress" class="text-action underline">Your progress</a>
+    </p>
+    <form method="POST" action="?/goal" use:enhance={() => async ({ update }) => update({ reset: false })} class="mt-4 flex flex-wrap items-end gap-3">
+      <label class="block text-sm font-semibold text-text">
+        Minutes a day
+        <select name="minutes" value={data.goal} class="mt-1 block min-h-11 rounded-md border border-line bg-card px-3 text-base font-normal">
+          {#each data.goals as minutes (minutes)}<option value={minutes} selected={minutes === data.goal}>{minutes}</option>{/each}
+        </select>
+      </label>
+      <button class="min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint">Save the goal</button>
+    </form>
+    <p role="status" class="mt-2 text-sm text-success-strong">{form?.goalSaved ? `Saved: ${form.goalSaved} minutes a day.` : ''}</p>
+
+    <form method="GET" action="/account/reminder" data-sveltekit-reload class="mt-4 flex flex-wrap items-end gap-3">
+      <label class="block text-sm font-semibold text-text">
+        Time of day
+        <input type="time" name="time" value="18:00" required class="mt-1 block min-h-11 rounded-md border border-line px-3 text-base font-normal" />
+      </label>
+      <button class="min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint"
+        >Add a daily study reminder to my calendar</button
+      >
+    </form>
+    <p class="mt-2 text-sm text-text-muted">
+      This downloads a calendar file. Open it with your calendar, which then reminds you: we send nothing.
+    </p>
   </section>
 
   <section class="mt-8 rounded-xl bg-card p-6 shadow-md">

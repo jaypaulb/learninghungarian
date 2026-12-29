@@ -24,9 +24,11 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { env } from '$env/dynamic/public';
+  import { savedHere } from '$lib/offline/status';
   import PlayIcon from './PlayIcon.svelte';
 
-  let { sentences, audio = $bindable(), ready }: { sentences: { sid: string; audioUrl: string | null }[]; audio: StoryAudio; ready: boolean } = $props();
+  // oneVoice: each line plays in its speaker's voice, whichever the visitor chose
+  let { sentences, audio = $bindable(), ready, oneVoice = false }: { sentences: { sid: string; audioUrl: string | null }[]; audio: StoryAudio; ready: boolean; oneVoice?: boolean } = $props();
 
   let player: HTMLAudioElement;
   let speed = $state(1);
@@ -59,9 +61,13 @@
     goTo(index);
     delete audio.failed[index];
     audio.playing = true;
-    inBothVoices = true;
+    inBothVoices = !oneVoice;
     load();
-    if (through && next >= 0) upcoming = new Audio(address(next));
+    if (through && next >= 0) {
+      upcoming = new Audio();
+      upcoming.crossOrigin = player.crossOrigin;
+      upcoming.src = address(next);
+    }
   }
 
   function load() {
@@ -128,7 +134,7 @@
   // The other voice says the current sentence from its start; between two sentences the next one has it anyway.
   const stopListening = voice.subscribe((v) => {
     chosen = v;
-    if (loaded < 0) return;
+    if (loaded < 0 || oneVoice) return;
     if (audio.playing) start(audio.current);
     else loaded = -1;
   });
@@ -143,6 +149,7 @@
 <!-- Headphones and media keys also play and pause. -->
 <audio
   bind:this={player}
+  crossorigin={$savedHere ? 'anonymous' : undefined}
   onplay={() => (loaded === audio.current ? (audio.playing = true) : resume())}
   onpause={() => player.paused && !player.ended && loaded === audio.current && (audio.playing = false)}
   onended={done}
@@ -192,7 +199,8 @@
     </div>
     {@render choice('Speed', SPEEDS.map((n) => ({ text: `${n}×`, on: speed === n, choose: () => (speed = player.playbackRate = n) })))}
     <!-- The header's switch again. A component for both would be one more file for every page to load. -->
-    {@render choice('Speaker voice', VOICES.map(([v, text]) => ({ text, name: `${text} voice`, on: $voice === v, choose: () => voice.set(v) })))}
+    {#if !oneVoice}{@render choice('Speaker voice', VOICES.map(([v, text]) => ({ text, name: `${text} voice`, on: $voice === v, choose: () => voice.set(v) })))}
+    {:else}<p class="text-xs text-text-muted">In a dialogue each speaker keeps their own voice.</p>{/if}
   </div>
   <!-- Names the sentence only while paused: at each one that plays it would talk over the story. -->
   <p role="status" class="sr-only">{audio.playing ? 'Playing' : audio.current >= 0 ? `Sentence ${audio.current + 1} of ${sentences.length}, paused` : ''}</p>

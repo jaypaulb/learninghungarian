@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { reviewRows, wordingHash } from '../../../../scripts/review-items.mjs';
+import { readUsual } from '../../../../scripts/dict/usual.mjs';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 
@@ -45,7 +46,15 @@ describe('review rows from the real content', () => {
     expect(lessons.some((r) => r.ref.includes('payload.words['))).toBe(false);
     // several tasks share one file: each keeps its own id and level
     expect(new Set(rowsOf('writing').map((r) => r.owner_id)).size).toBeGreaterThan(1);
-    expect(rowsOf('wordlists')).toEqual([]);
+  });
+
+  it('queues just the frequency choices, with a separate identity for each cell and order', () => {
+    const rows = rowsOf('wordlists');
+    const pairs = [...readUsual().values()].flat().filter((r) => r.source === 'frequency');
+    expect(rows).toHaveLength(pairs.length);
+    expect(rows.map((r) => r.hu).sort()).toEqual(pairs.map((r) => `${r.lemma}\n${r.forms.join(' → ')}`).sort());
+    expect(new Set(rows.map((r) => r.content_hash)).size).toBe(rows.length);
+    expect(rows.every((r) => r.kind === 'usual' && !r.on_page && !r.audio_url)).toBe(true);
   });
 
   it('confirms what is displayed together with its English, so that changing either asks again', () => {

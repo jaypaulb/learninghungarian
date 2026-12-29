@@ -1,0 +1,85 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: prefix-position
+title: "I won’t write it: when the prefix moves"
+summary: "The prefix stands before the verb, as in megírom, but nem, a question word or a command usually sends it behind: Nem írom meg."
+level: B2
+skill: verbal-prefix-position
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-verbal-prefixes, b2-academic-professional, b2-debate-argumentation]
+related: [verbal-prefixes, focus, negation, where-does-the-prefix-go]
+drill: drill-prefix-position
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Nem írom meg."
+  - "Elolvasom a könyvet"
+  - "Olvasd el!"
+  - "Szeretek korán felkelni"
+  - "Nem értek egyet"
+  - "Már elolvastam a könyvet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        In a plain positive statement the prefix usually stands directly before the verb, and the
+        two are one word: Elolvasom a könyvet (I'll read the book). It usually stays there in a
+        yes or no question.
+  - type: prose
+    payload:
+      text: >-
+        When nem, ne, a question word or something you single out stands before the verb, the
+        prefix usually goes behind it, as a separate word. In a positive command it usually goes
+        there too: Olvasd el! (Read it!)
+  - type: prose
+    payload:
+      text: >-
+        With akar, tud, fog, kell, lehet and a few more, the prefix usually jumps in front of
+        them. If nem or a question word already stands there, it stays on the -ni form. Szeret
+        (like) never takes the prefix in front of it: Szeretek korán felkelni (I like getting up
+        early).
+  - type: prose
+    payload:
+      text: >-
+        Some other words behave like a prefix: egyetértek (I agree), but Nem értek egyet (I do not
+        agree).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["When", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["plain statement", "Elolvasom a könyvet.", "I'll read the book."]
+        - ["nem", "Nem olvasom el a könyvet.", "I won't read the book."]
+        - ["question word", "Mikor olvasod el a könyvet?", "When will you read the book?"]
+        - ["singled out", "Anna olvassa el a könyvet.", "It is Anna who will read the book."]
+        - ["command", "Olvasd el a könyvet!", "Read the book!"]
+        - ["akar", "El akarom olvasni a könyvet.", "I want to read the book."]
+        - ["nem and akar", "Nem akarom elolvasni a könyvet.", "I don't want to read the book."]
+  - type: example
+    payload:
+      hungarian: "Sajnos nem értek egyet veled."
+      english: "Unfortunately I don't agree with you."
+  - type: example
+    payload:
+      hungarian: "Fel tudnál hívni holnap?"
+      english: "Could you call me tomorrow?"
+  - type: example
+    payload:
+      hungarian: "Szeretek korán felkelni."
+      english: "I like getting up early."
+  - type: callout
+    payload:
+      text: >-
+        Not every word before the verb moves the prefix. After már (already), is (also) and
+        mindenki (everybody) it usually stays: Már elolvastam a könyvet (I have already read the
+        book).

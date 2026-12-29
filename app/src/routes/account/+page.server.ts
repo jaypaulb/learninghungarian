@@ -6,6 +6,9 @@ import { verifyPassword } from '$lib/server/auth/password';
 import { listPasskeys, removePasskey } from '$lib/server/auth/passkeys';
 import { createRecoveryCodes, unusedRecoveryCodes } from '$lib/server/auth/recovery-codes';
 import { record, tooMany, unrecord } from '$lib/server/auth/rate-limit';
+import { GOALS, getGoal } from '$lib/server/habit/progress';
+import { setSetting } from '$lib/server/settings';
+import { getReviewCap, MAX_REVIEW_CAP, parseCap } from '$lib/server/progress/review-cap';
 
 const CONFIRM_AGAIN = 'That was a while ago. Confirm that it is you again.';
 
@@ -17,7 +20,10 @@ export const load: PageServerLoad = async ({ locals, cookies }) => {
     hasPassword: passwordHash !== null,
     confirmed: await hasProof('confirmed', cookies),
     passkeys: await listPasskeys(id),
-    codesLeft: await unusedRecoveryCodes(id)
+    codesLeft: await unusedRecoveryCodes(id),
+    reviewCap: await getReviewCap(id),
+    goals: GOALS,
+    goal: await getGoal(id)
   };
 };
 
@@ -28,6 +34,20 @@ export const actions: Actions = {
     await deleteUserById(locals.user.id); // sessions cascade
     endSessionCookie(cookies);
     throw redirect(303, '/');
+  },
+  reviewCap: async ({ locals, request }) => {
+    if (!locals.user) throw error(401, 'Not signed in');
+    const cap = parseCap((await request.formData()).get('cap'));
+    if (cap === null) return fail(400, { capError: `Give a whole number from 0 to ${MAX_REVIEW_CAP}.` });
+    await setSetting(locals.user.id, 'reviewCap', cap);
+    return { capSaved: cap };
+  },
+  goal: async ({ locals, request }) => {
+    if (!locals.user) throw error(401, 'Not signed in');
+    const minutes = Number((await request.formData()).get('minutes'));
+    if (!GOALS.includes(minutes)) return fail(400);
+    await setSetting(locals.user.id, 'dailyGoalMinutes', minutes);
+    return { goalSaved: minutes };
   },
   // Before any change to how the account signs in. A passkey does the same at /api/passkeys/confirm.
   confirm: async ({ locals, request, cookies, getClientAddress }) => {

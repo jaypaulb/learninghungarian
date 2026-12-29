@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: who-which-where
+title: "Who, which, where: aki, ami, ahol"
+summary: "Put a- before the question word: ki, aki (who), mi, ami (which), hol, ahol (where). A comma stands before the new part."
+level: B1
+skill: relative-clauses
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-relative-clauses]
+related: [question-words, that-clauses, participles]
+drill: drill-who-which-where
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A film, amit láttam, jó volt"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To say which person or thing you mean, Hungarian uses the question word with a- in
+        front: aki for people, ami for things, ahol for where, ahova for where to, amikor
+        for when. After a plural noun, aki becomes akik, ami becomes amik and amely becomes
+        amelyek: a nők, akik ott állnak (the women who are standing there). In writing,
+        commas separate this part from the rest of the sentence.
+  - type: prose
+    payload:
+      text: >-
+        The word takes the ending it needs in its own part. A film, amit láttam, jó volt
+        (The film I saw was good): the film is what I saw, so it is amit, with -t. In the
+        same way: akinek (to whom), akivel (with whom).
+  - type: prose
+    payload:
+      text: >-
+        After a noun, careful writing often has amely instead of ami: a ház, amely a sarkon
+        van (the house that is on the corner). After az, minden and valami, use ami for a
+        thing: minden, ami itt van (everything that is here).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["Word", "Example", "Meaning"]
+      handTyped: { why: "phrases of several words, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["who", "a nő, aki ott áll", "the woman who is standing there"]
+        - ["whom", "a nő, akit láttam", "the woman I saw"]
+        - ["with whom", "a kolléga, akivel dolgozom", "the colleague I work with"]
+        - ["which", "a ház, ami a sarkon van", "the house that is on the corner"]
+        - ["which, object", "a film, amit láttam", "the film I saw"]
+        - ["where", "a város, ahol élek", "the town where I live"]
+        - ["where to", "a bolt, ahova megyek", "the shop I am going to"]
+        - ["when", "a nap, amikor megérkeztünk", "the day when we arrived"]
+  - type: example
+    payload:
+      hungarian: "Ez az a kávézó, ahova minden reggel megyek."
+      english: "This is the café I go to every morning."
+  - type: example
+    payload:
+      hungarian: "Az, amit tegnap mondtál, nagyon fontos volt."
+      english: "What you said yesterday was very important."
+  - type: example
+    payload:
+      hungarian: "A nő, aki ott áll, a tanárom."
+      english: "The woman who is standing there is my teacher."
+  - type: callout
+    payload:
+      text: >-
+        English can leave the word out: the film I saw. Hungarian cannot: it is a film, amit
+        láttam, with the comma in writing.

@@ -8,10 +8,13 @@
   let busy = $state(false);
   let lost = $state(false);
 
-  const kind = $derived(data.onlyClips ? '&kind=audio' : '');
+  const kind = $derived(data.kind ? `&kind=${data.kind}` : '');
   const query = $derived(`${kind}${data.skip.length ? `&skip=${data.skip.join('.')}` : ''}`);
-  const start = $derived(data.onlyClips ? '/review-queue?kind=audio' : '/review-queue');
+  const start = $derived(data.kind ? `/review-queue?kind=${data.kind}` : '/review-queue');
+  const isUsual = $derived(data.item?.kind === 'usual');
   const isClip = $derived(data.item?.kind === 'audio');
+  // The answers of a usual-forms item: the English is what is stored, the Hungarian is what a reviewer reads first.
+  const USUAL: Record<string, string> = { 'Right order': 'Jó a sorrend', 'Other order': 'Fordítva', 'Both equally usual': 'Egyformán gyakori' };
   const action = $derived(`?/review${query}`);
 
   const send: SubmitFunction = () => {
@@ -43,12 +46,18 @@
     </p>
   </div>
 
-  <p class="mt-1 text-sm">
-    {#if data.onlyClips}
+  <p class="mt-1 flex flex-wrap items-center gap-x-4 text-sm">
+    {#if data.kind === 'usual'}
+      <span lang="hu">Csak szóalakok</span> (usual forms only).
+      <a href="/review-queue" class="inline-flex min-h-11 items-center text-action underline"><span lang="hu">Minden</span>&nbsp;(everything)</a>
+    {:else if data.kind === 'audio'}
       <span lang="hu">Csak hangfelvételek</span> (sound clips only).
       <a href="/review-queue" class="inline-flex min-h-11 items-center text-action underline"><span lang="hu">Minden</span>&nbsp;(everything)</a>
     {:else}
       <a href="/review-queue?kind=audio" class="inline-flex min-h-11 items-center text-action underline"><span lang="hu">Csak hangfelvételek</span>&nbsp;(sound clips only)</a>
+    {/if}
+    {#if !data.kind}
+      <a href="/review-queue?kind=usual" class="inline-flex min-h-11 items-center text-action underline"><span lang="hu">Csak szóalakok</span>&nbsp;(usual forms only)</a>
     {/if}
   </p>
 
@@ -72,6 +81,9 @@
   {#if data.item}
     {#key data.item.id}
       <div class="mt-4 rounded-xl bg-card p-5 shadow-md" data-testid="review-item">
+        {#if isUsual}
+          <p class="mb-2 font-semibold text-text-muted"><span lang="hu">Melyik alak a gyakoribb?</span> (Which form is more usual?)</p>
+        {/if}
         <p lang="hu" class="whitespace-pre-line break-words text-3xl font-semibold leading-snug text-text-strong" data-testid="hu">{data.item.hu}</p>
         {#if data.item.en}<p lang="en" class="mt-3 whitespace-pre-line text-lg text-text-muted">{data.item.en}</p>{/if}
         {#if data.item.audioUrl}
@@ -87,8 +99,13 @@
         <input type="hidden" name="item" value={data.item.id} />
         <input type="hidden" name="state" value={data.item.state} />
         <button name="verdict" value="ok" disabled={busy} class="{big} bg-success text-on-action hover:bg-success-strong">
-          {#if isClip}{@render label('Igen', 'Yes')}{:else}{@render label('Jó', 'Good')}{/if}
+          {#if isUsual}{@render label(USUAL['Right order'], 'Right order')}{:else if isClip}{@render label('Igen', 'Yes')}{:else}{@render label('Jó', 'Good')}{/if}
         </button>
+        {#if isUsual}
+          {#each ['Other order', 'Both equally usual'] as choice}
+            <button name="verdict" value={choice} disabled={busy} class="{big} mt-3 border-2 border-action-line bg-card text-action-hover">{@render label(USUAL[choice], choice)}</button>
+          {/each}
+        {/if}
       </form>
 
       {#if isClip}
@@ -103,7 +120,7 @@
           <textarea name="note" rows="2" maxlength="4000" class={field}></textarea>
         </label>
       </form>
-      {:else}
+      {:else if !isUsual}
 
       <details class="mt-3">
         <summary class="{big} cursor-pointer list-none border-2 border-action-line bg-card text-center text-action-hover">
@@ -144,7 +161,7 @@
     <form method="POST" action="?/undo{query}" use:enhance={send} class="mt-6 border-t border-line pt-3 text-sm">
       <input type="hidden" name="id" value={data.last.id} />
       <p class="text-text-muted">
-        <span lang="hu">Utolsó válasza</span> (your last answer): <span lang="hu">{data.last.verdict === 'ok' ? 'Jó' : 'Javítás kell'}</span>,
+        <span lang="hu">Utolsó válasza</span> (your last answer): {#if data.last.choice}<span lang="hu">{USUAL[data.last.choice]}</span> ({data.last.choice}){:else}<span lang="hu">{data.last.verdict === 'ok' ? 'Jó' : 'Javítás kell'}</span>{/if},
         <span lang="hu" class="break-words" data-testid="last">{data.last.hu}</span>
       </p>
       <button disabled={busy} class="mt-2 min-h-11 rounded-md border border-line bg-card px-4 font-semibold">

@@ -1,19 +1,20 @@
-import { redirect } from '@sveltejs/kit';
-import type { PageServerLoad } from './$types';
-import { dueSrsItems } from '$lib/server/progress/record-attempt';
+import { error, redirect } from '@sveltejs/kit';
+import type { Actions, PageServerLoad } from './$types';
+import { isSwitchedOff } from '$lib/features';
+import { bringBack, reviewQueue, setAsideWords } from '$lib/server/progress/review-queue';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
   if (!locals.user) throw redirect(303, '/login');
   // `?limit=12`: a Today session asks for as many as fit in it.
   const limit = Number(url.searchParams.get('limit'));
-  const due = await dueSrsItems(locals.user.id, Number.isInteger(limit) && limit > 0 ? limit : undefined);
-  return {
-    due: due.rows.map((r) => ({
-      srsItemId: r.srs_item_id as string,
-      skill: r.skill as string,
-      modality: r.modality as string,
-      direction: r.direction as string,
-      payload: r.payload as { front: string; back: string; audioUrl?: string }
-    }))
-  };
+  const { cards, today, waiting } = await reviewQueue(locals.user.id, Number.isInteger(limit) && limit > 0 ? limit : undefined);
+  return { due: cards, today, waiting, setAside: await setAsideWords(locals.user.id), dictionary: !isSwitchedOff('/dictionary') };
+};
+
+export const actions: Actions = {
+  retry: async ({ locals, request }) => {
+    if (!locals.user) throw error(401, 'Not signed in');
+    await bringBack(locals.user.id, String((await request.formData()).get('id') ?? ''));
+    throw redirect(303, '/review'); // the word is in the queue again
+  }
 };

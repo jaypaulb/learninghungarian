@@ -17,6 +17,8 @@ test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await expect(page.getByRole('row', { name: /Common Voice/ })).toContainText('CC0');
   const speech = page.getByRole('row', { name: /ElevenLabs/ });
   await expect(speech).toContainText('spoken replies');
+  await expect(page.getByText(/reserves all rights to the original course content/)).toContainText('must not use the ElevenLabs clips to train a model');
+  await shots(page, 'G16', 'credits');
   await shots(page, '336', 'credits', speech);
   await shots(page, 'G12', 'credits');
   await shots(page, 'S01', 'credits');

@@ -149,8 +149,8 @@ test('an adjective has the possessive table too, though the dictionary gives it 
 test('/conjugate is in the sitemap and keeps no copy of a signed-in learner’s page', async ({ request, baseURL }) => {
   expect(await (await request.get('/sitemap.xml')).text()).toContain(`<loc>${baseURL}/conjugate</loc>`);
   const headers = { 'X-Forwarded-User': `e2e-conjugate-${crypto.randomUUID()}@example.com` };
-  expect((await request.get('/conjugate', { headers })).headers()['cache-control']).toBe('private, no-store');
   expect((await request.get('/conjugate')).headers()['cache-control']).toBeUndefined();
+  expect((await request.get('/conjugate', { headers })).headers()['cache-control']).toBe('private, no-store');
 });
 
 test.describe('without scripts', () => {

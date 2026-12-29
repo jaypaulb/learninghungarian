@@ -10,6 +10,14 @@ describe('readEventOptions', () => {
     expect(readEventOptions({ eventId: null, accountId: null, occurredAt: null, answer: null, ms: null }, userId)).toEqual({});
   });
 
+  it('keeps accepting older event IDs and compact ISO offsets', () => {
+    const eventId = '12345678-1234-1234-1234-123456789abc';
+    expect(readEventOptions({ eventId, occurredAt: '2026-12-27T11:00+0100' }, userId)).toEqual({
+      eventId,
+      occurredAt: new Date('2026-12-27T10:00:00Z')
+    });
+  });
+
   it('reads every field', () => {
     const body = {
       eventId,

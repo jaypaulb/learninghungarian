@@ -6,10 +6,12 @@
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import AudioFailed from '$lib/engine/components/AudioFailed.svelte';
+  import { savedHere } from '$lib/offline/status';
   import { forVoice, voice, withBase } from '$lib/voice';
   import PlayIcon from './PlayIcon.svelte';
 
-  let { src, own = null, speed = $bindable(1) }: { src: string; own?: string | null; speed?: number } = $props();
+  // oneVoice: play this very clip, whichever voice the visitor chose
+  let { src, own = null, speed = $bindable(1), oneVoice = false }: { src: string; own?: string | null; speed?: number; oneVoice?: boolean } = $props();
 
   let player: HTMLAudioElement;
   let playing = $state(false);
@@ -30,7 +32,7 @@
     model = true;
     failed = false;
     playing = true;
-    load(withBase(stored ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL));
+    load(withBase(stored || oneVoice ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL));
   }
 
   function playOwn() {
@@ -55,7 +57,7 @@
   }
 
   function error() {
-    if (model && !stored && forVoice(src, $voice) !== src) {
+    if (model && !stored && !oneVoice && forVoice(src, $voice) !== src) {
       stored = true;
       return playModel(then);
     }
@@ -67,7 +69,7 @@
   const secondary = 'min-h-11 rounded-md border border-action-line bg-card px-4 text-sm font-semibold text-action hover:bg-action-tint';
 </script>
 
-<audio bind:this={player} onended={ended} onerror={error}></audio>
+<audio bind:this={player} crossorigin={$savedHere ? 'anonymous' : undefined} onended={ended} onerror={error}></audio>
 <div class="flex flex-wrap items-center gap-2">
   <button type="button" class={primary} onclick={() => (playing ? stop() : playModel(null))}>
     <PlayIcon name={playing ? 'pause' : 'play'} />

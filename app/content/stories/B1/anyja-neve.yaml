@@ -1,0 +1,469 @@
+id: story-anyja-neve
+title: "Anyja neve?"
+titleEn: "Your mother's name?"
+level: B1
+series: budapest
+position: 47
+version: 2
+status: reviewed
+minutes: 6
+newWords: ["bank", "ablak", "születik", "ügyfél", "aláír"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "David a bankban ül, és a számát nézi: százhuszonhét. Új kártyát szeretne."
+    en: "David is sitting in the bank, looking at his number: a hundred and twenty-seven. He would like a new card."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bankban", g: "in the bank", lemma: "bank", parts: ["bank", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "számát", g: "his number (object)", lemma: "szám", parts: ["szám", "á", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "százhuszonhét", g: "one hundred and twenty-seven", lemma: "százhuszonhét" }
+      - { t: "Új", g: "new", lemma: "új" }
+      - { t: "kártyát", g: "card (object)", lemma: "kártya", parts: ["kártyá", "t"] }
+      - { t: "szeretne", g: "he would like", lemma: "szeret", parts: ["szeret", "ne"] }
+  - id: s2
+    hu: "Sok ügyfél ül a teremben. David halkan gyakorolja a válaszokat."
+    en: "Many customers are sitting in the hall. David is quietly practising his answers."
+    tokens:
+      - { t: "Sok", g: "many", lemma: "sok" }
+      - { t: "ügyfél", g: "customer", lemma: "ügyfél" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "teremben", g: "in the hall", lemma: "terem", parts: ["terem", "ben"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "gyakorolja", g: "practises", lemma: "gyakorol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "válaszokat", g: "answers (object)", lemma: "válasz", parts: ["válasz", "ok", "at"] }
+  - id: s3
+    hu: "Otthon mindent megtanult: kártya, számla, cím. Még a születési dátumát is tudja magyarul."
+    en: "At home he learned everything: card, account, address. He even knows his date of birth in Hungarian."
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "megtanult", g: "he learned", lemma: "megtanul", parts: ["megtanul", "t"] }
+      - { t: "kártya", g: "card", lemma: "kártya" }
+      - { t: "számla", g: "account", lemma: "számla" }
+      - { t: "cím", g: "address", lemma: "cím" }
+      - { t: "Még", g: "even", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "születési", g: "of birth", lemma: "születési" }
+      - { t: "dátumát", g: "his date (object)", lemma: "dátum", parts: ["dátum", "á", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tudja", g: "knows", lemma: "tud" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+  - id: s4
+    hu: "– Ma semmi baj nem lehet! – mondta reggel Emmának, és egyedül jött."
+    en: "\"Nothing can go wrong today!\" he told Emma in the morning, and he came alone."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "semmi", g: "no (nothing)", lemma: "semmi", pos: "pron" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "can be", lemma: "lesz" }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Emmának", g: "to Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "jött", g: "he came", lemma: "jön" }
+  - id: s5
+    hu: "– Százhuszonhét! – David az ablakhoz megy. Egy komoly nő ül ott, nagy szemüvegben."
+    en: "\"A hundred and twenty-seven!\" David goes to the counter. A serious woman is sitting there, in big glasses."
+    tokens:
+      - { t: "Százhuszonhét", g: "one hundred and twenty-seven", lemma: "százhuszonhét" }
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakhoz", g: "to the window (counter)", lemma: "ablak", parts: ["ablak", "hoz"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "szemüvegben", g: "in glasses", lemma: "szemüveg", parts: ["szemüveg", "ben"] }
+  - id: s6
+    hu: "– Jó napot! Miben segíthetek? – Jó napot! Új kártyát szeretnék."
+    en: "\"Hello! How can I help you?\" \"Hello! I'd like a new card.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Miben", g: "in what", lemma: "mi", parts: ["Mi", "ben"] }
+      - { t: "segíthetek", g: "I can help", lemma: "segíthet" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Új", g: "new", lemma: "új" }
+      - { t: "kártyát", g: "card (object)", lemma: "kártya", parts: ["kártyá", "t"] }
+      - { t: "szeretnék", g: "I would like", lemma: "szeret", parts: ["szeret", "né", "k"] }
+  - id: s7
+    hu: "– Rendben. Neve? – David Miller. – Mikor született?"
+    en: "\"All right. Your name?\" \"David Miller.\" \"When were you born?\""
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rend", parts: ["Rend", "ben"] }
+      - { t: "Neve", g: "your name (polite)", lemma: "név" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Miller", g: "Miller", name: true }
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "született", g: "you were born (polite)", lemma: "születik", parts: ["szület", "ett"] }
+  - id: s8
+    hu: "David mindent tud, és nagyon büszke. Aztán a nő azt kérdezi: – Anyja neve?"
+    en: "David knows everything, and he is very proud. Then the woman asks, \"Mother's name?\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "tud", g: "knows", lemma: "tud" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "büszke", g: "proud", lemma: "büszke" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Anyja", g: "your mother (polite)", lemma: "anya" }
+      - { t: "neve", g: "her name", lemma: "név" }
+  - id: s9
+    hu: "– Tessék? – kérdezi David."
+    en: "\"Pardon?\" asks David."
+    tokens:
+      - { t: "Tessék", g: "pardon", lemma: "tessék" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+  - id: s10
+    hu: "– Az anyja neve – mondja a nő lassan."
+    en: "\"Your mother's name,\" says the woman slowly."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "your mother (polite)", lemma: "anya" }
+      - { t: "neve", g: "her name", lemma: "név" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+  - id: s11
+    hu: "David nem érti. Miért érdekli ez a bankot? Talán ismerik az anyját?"
+    en: "David does not understand. Why does this interest the bank? Do they know his mother, perhaps?"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "érti", g: "understands", lemma: "ért", parts: ["ért", "i"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "érdekli", g: "interests", lemma: "érdekel" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bankot", g: "bank (object)", lemma: "bank", parts: ["bank", "ot"] }
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "ismerik", g: "they know", lemma: "ismer", parts: ["ismer", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyját", g: "his mother (object)", lemma: "anya" }
+  - id: s12
+    hu: "– Jól van, köszönöm – mondja végül udvariasan. – Sokat kertészkedik."
+    en: "\"She's fine, thank you,\" he says politely in the end. \"She does a lot of gardening.\""
+    tokens:
+      - { t: "Jól", g: "well", lemma: "jól" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "köszönöm", g: "thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "udvariasan", g: "politely", lemma: "udvariasan" }
+      - { t: "Sokat", g: "a lot", lemma: "sok" }
+      - { t: "kertészkedik", g: "she gardens", lemma: "kertészkedik", parts: ["kertészked", "ik"] }
+  - id: s13
+    hu: "– Örülök neki – mondja a nő. – De hogy hívják?"
+    en: "\"I'm glad to hear it,\" says the woman. \"But what is she called?\""
+    tokens:
+      - { t: "Örülök", g: "I'm glad", lemma: "örül", parts: ["Örül", "ök"] }
+      - { t: "neki", g: "about it", lemma: "ő" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hogy", g: "how", lemma: "hogy" }
+      - { t: "hívják", g: "they call her", lemma: "hív" }
+  - id: s14
+    hu: "– Telefonon – válaszolja David. – Minden vasárnap."
+    en: "\"By phone,\" answers David. \"Every Sunday.\""
+    tokens:
+      - { t: "Telefonon", g: "by phone", lemma: "telefon", parts: ["Telefon", "on"] }
+      - { t: "válaszolja", g: "answers", lemma: "válaszol" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap" }
+  - id: s15
+    hu: "A nő leveszi a szemüvegét. David mögött egy másik ügyfél nevet."
+    en: "The woman takes off her glasses. Behind David another customer laughs."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "leveszi", g: "takes off", lemma: "levesz", parts: ["levesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szemüvegét", g: "her glasses (object)", lemma: "szemüveg", parts: ["szemüveg", "é", "t"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "ügyfél", g: "customer", lemma: "ügyfél" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+  - id: s16
+    hu: "– Nem telefonálunk – mondja a nő. – Csak egy nevet kérek. Az anyja nevét!"
+    en: "\"We're not phoning anybody,\" says the woman. \"I'm only asking for a name. Your mother's name!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "telefonálunk", g: "we phone", lemma: "telefonál", parts: ["telefonál", "unk"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nevet", g: "name (object)", lemma: "név", pos: "noun" }
+      - { t: "kérek", g: "I ask for", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "your mother (polite)", lemma: "anya" }
+      - { t: "nevét", g: "her name (object)", lemma: "név" }
+  - id: s17
+    hu: "David már nagyon ideges. Kiveszi a zsebéből a telefonját, és felhívja az anyját."
+    en: "David is very nervous by now. He takes his phone out of his pocket and calls his mother."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "ideges", g: "nervous", lemma: "ideges" }
+      - { t: "Kiveszi", g: "takes out", lemma: "kivesz", parts: ["Kivesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebéből", g: "from his pocket", lemma: "zseb", parts: ["zseb", "é", "ből"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonját", g: "his phone (object)", lemma: "telefon", parts: ["telefon", "já", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "felhívja", g: "calls", lemma: "felhív" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyját", g: "his mother (object)", lemma: "anya" }
+  - id: s18
+    hu: "– Szia, anya! A bankban vagyok. Téged keresnek!"
+    en: "\"Hi, Mum! I'm at the bank. They're looking for you!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "anya", g: "Mum", lemma: "anya" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bankban", g: "in the bank", lemma: "bank", parts: ["bank", "ban"] }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Téged", g: "you (object)", lemma: "te" }
+      - { t: "keresnek", g: "they are looking for", lemma: "keres", parts: ["keres", "nek"] }
+  - id: s19
+    hu: "– Engem? – kérdezi az anyja. – Minden rendben van? Ettél ma már?"
+    en: "\"For me?\" asks his mother. \"Is everything all right? Have you eaten today?\""
+    tokens:
+      - { t: "Engem", g: "me (object)", lemma: "én" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "Minden", g: "everything", lemma: "minden" }
+      - { t: "rendben", g: "in order", lemma: "rend", parts: ["rend", "ben"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Ettél", g: "you ate", lemma: "eszik", pos: "verb" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "már", g: "already", lemma: "már" }
+  - id: s20
+    hu: "A nő elveszi a telefont. – Jó napot, asszonyom! Csak a nevét szeretném tudni."
+    en: "The woman takes the phone. \"Hello, madam! I would only like to know your name.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "elveszi", g: "takes", lemma: "elvesz", parts: ["elvesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "asszonyom", g: "madam", lemma: "asszony", parts: ["asszony", "om"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nevét", g: "your name (object, polite)", lemma: "név" }
+      - { t: "szeretném", g: "I would like", lemma: "szeret", parts: ["szeret", "né", "m"] }
+      - { t: "tudni", g: "to know", lemma: "tud", parts: ["tud", "ni"] }
+  - id: s21
+    hu: "David anyja nem beszél magyarul, a nő pedig csak egy kicsit beszél angolul. Mégis tíz percig beszélgetnek."
+    en: "David's mother does not speak Hungarian, and the woman speaks only a little English. Still, they talk for ten minutes."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beszél", g: "speaks", lemma: "beszél" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "beszél", g: "speaks", lemma: "beszél" }
+      - { t: "angolul", g: "in English", lemma: "angol", parts: ["angol", "ul"] }
+      - { t: "Mégis", g: "still (even so)", lemma: "mégis" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "percig", g: "for minutes", lemma: "perc", parts: ["perc", "ig"] }
+      - { t: "beszélgetnek", g: "they talk", lemma: "beszélget", parts: ["beszélget", "nek"] }
+  - id: s22
+    hu: "A nő végül leírja a nevet: Margaret Brown. – Azt kérdezi, miért nincs magán sapka."
+    en: "At last the woman writes down the name: Margaret Brown. \"She asks why you aren't wearing a hat.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "leírja", g: "writes down", lemma: "leír" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nevet", g: "name (object)", lemma: "név", pos: "noun" }
+      - { t: "Margaret", g: "Margaret", name: true }
+      - { t: "Brown", g: "Brown", name: true }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "kérdezi", g: "she asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "magán", g: "on you (polite)", lemma: "maga" }
+      - { t: "sapka", g: "hat", lemma: "sapka" }
+  - id: s23
+    hu: "– De miért kell a neve? – kérdezi David halkan."
+    en: "\"But why do you need her name?\" asks David quietly."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "neve", g: "her name", lemma: "név" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s24
+    hu: "– Mert Magyarországon sok Kovács János van. De az anyjukat nem ugyanúgy hívják!"
+    en: "\"Because there are a lot of people called János Kovács in Hungary. But their mothers don't all have the same name!\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "Magyarországon", g: "in Hungary", name: true }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "Kovács", g: "Kovács", name: true }
+      - { t: "János", g: "János", name: true }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyjukat", g: "their mother (object)", lemma: "anya" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ugyanúgy", g: "the same way", lemma: "ugyanúgy" }
+      - { t: "hívják", g: "they call", lemma: "hív" }
+  - id: s25
+    hu: "David aláírja a papírt. Az ablaknál most mindenki mosolyog. Már minden ügyfél ismeri David anyját."
+    en: "David signs the paper. At the counter everybody is smiling now. By now every customer knows David's mother."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "aláírja", g: "signs", lemma: "aláír" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "at the window (counter)", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "ügyfél", g: "customer", lemma: "ügyfél" }
+      - { t: "ismeri", g: "knows", lemma: "ismer", parts: ["ismer", "i"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "anyját", g: "his mother (object)", lemma: "anya" }
+  - id: s26
+    hu: "Másnap David megint a bankban van, sapkában. Süteményt hoz a nőnek, mert az anyja azt mondta."
+    en: "The next day David is in the bank again, with a hat on. He is bringing the woman some cake, because his mother told him to."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "David", g: "David", name: true }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bankban", g: "in the bank", lemma: "bank", parts: ["bank", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "sapkában", g: "in a hat", lemma: "sapka", parts: ["sapká", "ban"] }
+      - { t: "Süteményt", g: "cake (object)", lemma: "sütemény", parts: ["Sütemény", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nőnek", g: "to the woman", lemma: "nő", parts: ["nő", "nek"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s27
+    hu: "Otthon a lépcsőn Kati nénivel találkozik. David nagyon komolyan néz rá. – Kati néni! Anyja neve?"
+    en: "At home he meets Auntie Kati on the stairs. David looks at her very seriously. \"Auntie Kati! Mother's name?\""
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "on the stairs", lemma: "lépcső", parts: ["lépcső", "n"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "nénivel", g: "with Auntie (to an older woman)", lemma: "néni", parts: ["néni", "vel"] }
+      - { t: "találkozik", g: "meets", lemma: "találkozik", parts: ["találkoz", "ik"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "komolyan", g: "seriously", lemma: "komolyan" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "rá", g: "at her", lemma: "ő" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "Anyja", g: "your mother (polite)", lemma: "anya" }
+      - { t: "neve", g: "her name", lemma: "név" }
+  - id: s28
+    hu: "Kati néni megijed. – Miért? Mit csináltam?"
+    en: "Auntie Kati gets a fright. \"Why? What have I done?\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "megijed", g: "gets frightened", lemma: "megijed" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "csináltam", g: "I did", lemma: "csinál", parts: ["csinál", "t", "am"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért megy David a bankba?"
+      options: ["Mert új kártyát szeretne.", "Mert az anyja ott dolgozik.", "Mert elveszett a kulcsa."]
+      correctIndex: 0
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit kérdez a nő az ablaknál?"
+      options: ["David feleségének a nevét", "David anyjának a nevét", "David macskájának a nevét"]
+      correctIndex: 1
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "David felhívja az ___."
+      options: ["anyját", "irodát", "orvost"]
+      correct: "anyját"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit visz David másnap a bankba?"
+      options: ["Egy levelet", "Egy új telefont", "Süteményt"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Miben segíthetek?", en: "How can I help you?" }
+  - { n: 2, hu: "Minden rendben van?", en: "Is everything all right?" }
+  - { n: 3, hu: "Anyja neve?", en: "Your mother's name?" }

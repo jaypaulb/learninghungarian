@@ -1,0 +1,466 @@
+id: story-hova-lett-a-penzem
+title: "Hova lett a pénzem?"
+titleEn: "Where did my money go?"
+level: B1
+series: hungary
+position: 14
+examTopic: rights-duties
+version: 2
+status: reviewed
+minutes: 6
+newWords: ["fizetés", "adó", "közös", "kötelesség", "törvény"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law): article O (everybody is responsible for themselves and must help with the tasks of the state and the community as far as they can), article R (the laws bind everybody), article XVI (parents must look after their children; grown-up children must look after parents in need), article XXI (whoever damages the environment must put it right or pay for it), article XXX (everybody contributes to common needs, as far as they can), article XXXI (every citizen must defend the country): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Vera ma kapta meg az első fizetését. Egész hónapban erre várt."
+    en: "Vera got her first pay today. She had been waiting for this all month."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "kapta", g: "received", lemma: "kap", parts: ["kap", "t", "a"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "fizetését", g: "her pay (object)", lemma: "fizetés", parts: ["fizetés", "é", "t"] }
+      - { t: "Egész", g: "whole", lemma: "egész" }
+      - { t: "hónapban", g: "in month", lemma: "hónap", parts: ["hónap", "ban"] }
+      - { t: "erre", g: "for this", lemma: "ez" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+  - id: s2
+    hu: "Megnézi a papírt, aztán leül, és még egyszer megnézi. – Itt valami hiba van!"
+    en: "She looks at the paper, then she sits down and looks at it once more. \"There's a mistake here!\""
+    tokens:
+      - { t: "Megnézi", g: "looks at", lemma: "megnéz", parts: ["Megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "megnézi", g: "looks at it", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "valami", g: "some", lemma: "valami" }
+      - { t: "hiba", g: "mistake", lemma: "hiba" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s3
+    hu: "– Mi a baj? – kérdezi a kollégája, Gábor, aki már tíz éve dolgozik itt."
+    en: "\"What's the matter?\" asks her colleague, Gábor, who has been working here for ten years."
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kollégája", g: "her colleague", lemma: "kolléga", parts: ["kollégá", "ja"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "éve", g: "for years", lemma: "év", parts: ["év", "e"] }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s4
+    hu: "– Az én fizetésem nem ennyi. Ki kapta a többit?"
+    en: "\"My pay isn't this little. Who got the rest?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "én", g: "I (my, stressed)", lemma: "én", pos: "pron" }
+      - { t: "fizetésem", g: "my pay", lemma: "fizetés", parts: ["fizetés", "em"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ennyi", g: "this much", lemma: "ennyi" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "kapta", g: "got", lemma: "kap", parts: ["kap", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többit", g: "rest (object)", lemma: "többi", parts: ["többi", "t"] }
+  - id: s5
+    hu: "Gábor nevet. – A többi nagy része adó. Gratulálok! Mostantól te is fizetsz a közös dolgokért."
+    en: "Gábor laughs. \"Most of the rest is tax. Congratulations! From now on you too pay for the things we share.\""
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "többi", g: "rest", lemma: "többi" }
+      - { t: "nagy", g: "large", lemma: "nagy" }
+      - { t: "része", g: "its part", lemma: "rész", parts: ["rész", "e"] }
+      - { t: "adó", g: "tax", lemma: "adó" }
+      - { t: "Gratulálok", g: "congratulations", lemma: "gratulál", parts: ["Gratulál", "ok"] }
+      - { t: "Mostantól", g: "from now on", lemma: "mostantól" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fizetsz", g: "you pay", lemma: "fizet", parts: ["fizet", "sz"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "közös", g: "common", lemma: "közös" }
+      - { t: "dolgokért", g: "for things", lemma: "dolog" }
+  - id: s6
+    hu: "– Milyen közös dolgokért? Én egyedül élek!"
+    en: "\"What do you mean, things we share? I live alone!\""
+    tokens:
+      - { t: "Milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "közös", g: "common", lemma: "közös" }
+      - { t: "dolgokért", g: "for things", lemma: "dolog" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "élek", g: "I live", lemma: "él", parts: ["él", "ek"] }
+  - id: s7
+    hu: "– Figyelj egy kicsit ma este, amikor hazamész – mondja Gábor."
+    en: "\"Pay a little attention this evening on your way home,\" says Gábor."
+    tokens:
+      - { t: "Figyelj", g: "pay attention!", lemma: "figyel", parts: ["Figyel", "j"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "hazamész", g: "you go home", lemma: "hazamegy" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Gábor", g: "Gábor", name: true }
+  - id: s8
+    hu: "Vera délután ötkor indul haza. Még mindig mérges. Egy szép új táskát akart venni."
+    en: "Vera sets off for home at five in the afternoon. She is still angry. She wanted to buy a nice new bag."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "ötkor", g: "at five", lemma: "öt", parts: ["öt", "kor"] }
+      - { t: "indul", g: "sets off", lemma: "indul" }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "nice", lemma: "szép" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "akart", g: "she wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "venni", g: "to buy", lemma: "vesz" }
+  - id: s9
+    hu: "Ma nem busszal megy, hanem sétál. A híd közepén megáll. Ezt a hidat valaki kifizette."
+    en: "Today she doesn't go by bus but walks. In the middle of the bridge she stops. Somebody paid for this bridge."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "busszal", g: "by bus", lemma: "busz" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "hanem", g: "but (instead)", lemma: "hanem" }
+      - { t: "sétál", g: "walks", lemma: "sétál" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "közepén", g: "in the middle of", lemma: "közép" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "Ezt", g: "this", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hidat", g: "bridge (object)", lemma: "híd" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kifizette", g: "paid for", lemma: "kifizet", parts: ["kifizet", "t", "e"] }
+  - id: s10
+    hu: "A folyó partján egy iskola van. Vera is oda járt, és soha nem fizetett érte."
+    en: "On the bank of the river there is a school. Vera went there too, and she never paid for it."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "folyó", g: "river", lemma: "folyó" }
+      - { t: "partján", g: "on its bank", lemma: "part", parts: ["part", "já", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "oda", g: "(to) there", lemma: "oda" }
+      - { t: "járt", g: "went", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fizetett", g: "she paid", lemma: "fizet", parts: ["fizet", "ett"] }
+      - { t: "érte", g: "for it", lemma: "ő" }
+  - id: s11
+    hu: "Egy mentőautó nagyon gyorsan elmegy mellette. Vera most először gondol arra, hogy azt is fizeti valaki."
+    en: "An ambulance goes past her very fast. For the first time Vera thinks that somebody pays for that too."
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "mentőautó", g: "ambulance", lemma: "mentőautó" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "elmegy", g: "goes past", lemma: "elmegy" }
+      - { t: "mellette", g: "beside her", lemma: "mellette" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "először", g: "for the first time", lemma: "először" }
+      - { t: "gondol", g: "thinks", lemma: "gondol" }
+      - { t: "arra", g: "of that", lemma: "az" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fizeti", g: "pays for", lemma: "fizet", parts: ["fizet", "i"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s12
+    hu: "– Jó, jó, értem már – mondja a mentőautónak."
+    en: "\"All right, all right, I get it,\" she says to the ambulance."
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "jó", g: "all right", lemma: "jó" }
+      - { t: "értem", g: "I understand", lemma: "ért" }
+      - { t: "már", g: "now", lemma: "már" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mentőautónak", g: "to the ambulance", lemma: "mentőautó", parts: ["mentőautó", "nak"] }
+  - id: s13
+    hu: "Otthon felhívja a nagyapját. – Nagyapa, te is fizettél adót?"
+    en: "At home she calls her grandfather. \"Grandpa, did you pay tax too?\""
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "felhívja", g: "calls", lemma: "felhív" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagyapját", g: "her grandfather (object)", lemma: "nagyapa" }
+      - { t: "Nagyapa", g: "Grandpa", lemma: "nagyapa" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fizettél", g: "you paid", lemma: "fizet", parts: ["fizet", "t", "él"] }
+      - { t: "adót", g: "tax (object)", lemma: "adó", parts: ["adó", "t"] }
+  - id: s14
+    hu: "– Negyven évig. Nem örültem neki, de a törvény mindenkire vonatkozik."
+    en: "\"For forty years. I wasn't happy about it, but the law applies to everybody.\""
+    tokens:
+      - { t: "Negyven", g: "forty", lemma: "negyven" }
+      - { t: "évig", g: "for years", lemma: "év", parts: ["év", "ig"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "örültem", g: "I was glad", lemma: "örül", parts: ["örül", "t", "em"] }
+      - { t: "neki", g: "about it", lemma: "ő" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "mindenkire", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "re"] }
+      - { t: "vonatkozik", g: "applies", lemma: "vonatkozik", parts: ["vonatkoz", "ik"] }
+  - id: s15
+    hu: "– És ez az egyetlen kötelességünk? – kérdezi Vera."
+    en: "\"And is this our only duty?\" asks Vera."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyetlen", g: "only", lemma: "egyetlen" }
+      - { t: "kötelességünk", g: "our duty", lemma: "kötelesség", parts: ["kötelesség", "ünk"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Vera", g: "Vera", name: true }
+  - id: s16
+    hu: "– Nem. A szülők kötelessége gondoskodni a gyerekükről, amíg fel nem nő. Később pedig a gyerek segít, ha a szüleinek szükségük van rá."
+    en: "\"No. It's parents' duty to look after their child until the child grows up. And later the child helps, if the parents need it.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szülők", g: "parents", lemma: "szülő", parts: ["szülő", "k"] }
+      - { t: "kötelessége", g: "their duty", lemma: "kötelesség", parts: ["kötelesség", "e"] }
+      - { t: "gondoskodni", g: "to look after", lemma: "gondoskodik", parts: ["gondoskod", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekükről", g: "(about) their child", lemma: "gyerek", parts: ["gyerek", "ük", "ről"] }
+      - { t: "amíg", g: "until", lemma: "amíg" }
+      - { t: "fel", g: "up", lemma: "fel" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "nő", g: "grows", lemma: "nő" }
+      - { t: "Később", g: "later", lemma: "későn" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerek", g: "child", lemma: "gyerek" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szüleinek", g: "his or her parents (have)", lemma: "szülő" }
+      - { t: "szükségük", g: "their need", lemma: "szükség", parts: ["szükség", "ük"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "rá", g: "of it", lemma: "ő" }
+  - id: s17
+    hu: "– A hazánkat is meg kell védeni. És aki kárt okoz a természetben, annak helyre kell hoznia, vagy ki kell fizetnie."
+    en: "\"We also have to defend our country. And anyone who does damage to nature has to put it right or pay for it.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hazánkat", g: "our country (object)", lemma: "haza", parts: ["hazá", "nk", "at"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "védeni", g: "to defend", lemma: "véd", parts: ["véd", "eni"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "kárt", g: "damage (object)", lemma: "kár", parts: ["kár", "t"] }
+      - { t: "okoz", g: "causes", lemma: "okoz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "természetben", g: "in nature", lemma: "természet", parts: ["természet", "ben"] }
+      - { t: "annak", g: "that person (has)", lemma: "az" }
+      - { t: "helyre", g: "right (into place)", lemma: "hely", parts: ["hely", "re"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "hoznia", g: "put it right (for him or her to bring)", lemma: "hoz", parts: ["hoz", "nia"] }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "ki", g: "(completes the verb)", lemma: "ki" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "fizetnie", g: "pay for it (for him or her to pay)", lemma: "fizet", parts: ["fizet", "nie"] }
+  - id: s18
+    hu: "– Ez elég sok munka – mondja Vera lassan."
+    en: "\"That's quite a lot of work,\" says Vera slowly."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "elég", g: "quite", lemma: "elég" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "munka", g: "work", lemma: "munka" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+  - id: s19
+    hu: "– Soknak tűnik, de nem lehetetlen. Mindenki annyit segít, amennyit tud."
+    en: "\"It seems a lot, but it isn't impossible. Everybody helps as much as they can.\""
+    tokens:
+      - { t: "Soknak", g: "a lot (to be)", lemma: "sok", parts: ["Sok", "nak"] }
+      - { t: "tűnik", g: "seems", lemma: "tűnik", parts: ["tűn", "ik"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehetetlen", g: "impossible", lemma: "lehetetlen" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "annyit", g: "that much (object)", lemma: "annyi", parts: ["annyi", "t"] }
+      - { t: "segít", g: "helps", lemma: "segít" }
+      - { t: "amennyit", g: "as much as (object)", lemma: "amennyi", parts: ["amennyi", "t"] }
+      - { t: "tud", g: "can", lemma: "tud" }
+  - id: s20
+    hu: "– És te mit tettél ma a közös dolgainkért, nagyapa?"
+    en: "\"And what did you do today for the things we share, Grandpa?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "tettél", g: "you did", lemma: "tesz" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "közös", g: "common", lemma: "közös" }
+      - { t: "dolgainkért", g: "for our things", lemma: "dolog" }
+      - { t: "nagyapa", g: "Grandpa", lemma: "nagyapa" }
+  - id: s21
+    hu: "– Ma? Ma a parkban ültem egy padon – mondja a nagyapa. – Az is közös. Valakinek azt is használni kell!"
+    en: "\"Today? Today I sat on a bench in the park,\" says Grandpa. \"That's something we share too. Somebody has to use it as well!\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parkban", g: "in the park", lemma: "park", parts: ["park", "ban"] }
+      - { t: "ültem", g: "I sat", lemma: "ül", parts: ["ül", "t", "em"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "padon", g: "on a bench", lemma: "pad", parts: ["pad", "on"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagyapa", g: "Grandpa", lemma: "nagyapa" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "közös", g: "common", lemma: "közös" }
+      - { t: "Valakinek", g: "somebody", lemma: "valaki", parts: ["Valaki", "nek"] }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "használni", g: "to use", lemma: "használ", parts: ["használ", "ni"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+  - id: s22
+    hu: "Vera nevet. A táskára most nincs elég pénze, de egy tortára van. A boltban megveszi a legnagyobbat."
+    en: "Vera laughs. She does not have enough money for the bag now, but she has enough for a cake. In the shop she buys the biggest one."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "táskára", g: "for the bag", lemma: "táska", parts: ["táská", "ra"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "nincs", g: "there is not", lemma: "nincs" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "pénze", g: "her money", lemma: "pénz", parts: ["pénz", "e"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tortára", g: "for a cake", lemma: "torta", parts: ["tortá", "ra"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "boltban", g: "in the shop", lemma: "bolt", parts: ["bolt", "ban"] }
+      - { t: "megveszi", g: "she buys", lemma: "megvesz", parts: ["megvesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legnagyobbat", g: "biggest (object)", lemma: "legnagyobb", parts: ["legnagyobb", "at"] }
+  - id: s23
+    hu: "Másnap reggel az irodában az asztal közepére teszi a tortát."
+    en: "The next morning, at the office, she puts the cake in the middle of the table."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "in the office", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "közepére", g: "into the middle of", lemma: "közép" }
+      - { t: "teszi", g: "puts", lemma: "tesz", parts: ["tesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+  - id: s24
+    hu: "– Az első fizetésemből – mondja. – Vigyázat, közös!"
+    en: "\"From my first pay,\" she says. \"Careful, it's to share!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "fizetésemből", g: "from my pay", lemma: "fizetés", parts: ["fizetés", "em", "ből"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Vigyázat", g: "careful", lemma: "vigyázat" }
+      - { t: "közös", g: "common", lemma: "közös" }
+  - id: s25
+    hu: "Gábor vesz egy szeletet, aztán még egyet."
+    en: "Gábor takes a slice, and then another one."
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "vesz", g: "takes", lemma: "vesz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szeletet", g: "slice (object)", lemma: "szelet", parts: ["szelet", "et"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", pos: "num", parts: ["egy", "et"] }
+  - id: s26
+    hu: "– Hé! – mondja Vera. – Az már adó!"
+    en: "\"Hey!\" says Vera. \"Now that's tax!\""
+    tokens:
+      - { t: "Hé", g: "hey", lemma: "hé" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "adó", g: "tax", lemma: "adó" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért mérges Vera, amikor megnézi a papírt?"
+      options: ["Mert elkésett.", "Mert kevesebb pénzt kapott, mint gondolta.", "Mert nincs munkája."]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mire kell az adó?"
+      options: ["Közös dolgokra", "Gábor nyaralására", "Csak a hidakra"]
+      correctIndex: 0
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A szülők kötelessége ___ a gyerekükről."
+      options: ["gondoskodni", "beszélni", "álmodni"]
+      correct: "gondoskodni"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit vesz Vera a pénzéből?"
+      options: ["Egy táskát", "Egy tortát", "Egy buszjegyet"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Itt valami hiba van!", en: "There's a mistake here!" }
+  - { n: 2, hu: "Ki kapta a többit?", en: "Who got the rest?" }
+  - { n: 3, hu: "Gratulálok!", en: "Congratulations!" }

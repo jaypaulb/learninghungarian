@@ -26,6 +26,9 @@ export const STATE_CHANGING = [
   '/session',
   '/?/minutes',
   '/account?/delete',
+  '/account?/reviewCap',
+  '/review?/retry',
+  '/account?/goal',
   '/account?/confirm',
   '/account?/recoveryCodes',
   '/account?/removePasskey',
@@ -59,5 +62,7 @@ export const STATE_CHANGING = [
   '/admin/reviewers?/remove',
   '/admin/reviews?/again',
   '/admin/reviews?/settle',
-  '/review-queue?/undo'
+  '/review-queue?/undo',
+  '/exams/plan?/save',
+  '/exams/plan?/remove'
 ];

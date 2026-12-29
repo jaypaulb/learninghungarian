@@ -206,6 +206,7 @@ async function oral() {
   return { c, attemptId };
 }
 
+const PLAN = { exam: 'ecl', level: 'B1', date: new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10) };
 const answer = { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' };
 
 /** Every form action and endpoint that changes something, and what a normal request to it looks like. */
@@ -218,6 +219,16 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       await own({ ...c, path: '/api/attempts', body: answer });
       const { srsItemId, skill, modality, direction } = (await exported(c.headers!)).srs[0];
       return { ...c, body: { srsItemId, skill, modality, direction, result: 'correct' } };
+    }
+  ],
+  ['/account?/reviewCap', () => learner('/account?/reviewCap', form({ cap: '12' }))],
+  [
+    '/review?/retry',
+    async () => {
+      const c = await learner('/review?/retry', form({ id: 'vocab:szia' }), 303);
+      await own({ ...c, path: '/api/attempts', body: answer });
+      await sql('UPDATE user_srs_state SET suspended_at = now() WHERE user_id = $1', [(await exported(c.headers!)).user.id]);
+      return c;
     }
   ],
   [
@@ -316,6 +327,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/session', () => learner('/session', { segments: [[Date.now() - 60_000, Date.now()]] })],
   ['/?/minutes', () => learner('/?/minutes', form({ minutes: '10' }))],
   ['/account?/delete', () => learner('/account?/delete', form({}), 303)],
+  ['/account?/goal', () => learner('/account?/goal', form({ minutes: '20' }), 200)],
   [
     '/account?/confirm',
     async () => {
@@ -529,6 +541,15 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
         ok: 303,
         state: () => sql('SELECT dismissed_at FROM content_reviews WHERE id = $1', [id])
       };
+    }
+  ],
+  ['/exams/plan?/save', () => learner('/exams/plan?/save', form(PLAN))],
+  [
+    '/exams/plan?/remove',
+    async () => {
+      const c = await learner('/exams/plan?/remove', form({}));
+      await own({ ...c, path: '/exams/plan?/save', body: form(PLAN) });
+      return c;
     }
   ]
 ];

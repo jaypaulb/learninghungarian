@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { getDb } from '$lib/server/db';
 import type { SelfGrade } from '$lib/engine/scheduler';
 import { attemptLog, users } from '$lib/server/db/schema';
+import { addToDay, answerMs } from '$lib/server/habit/activity';
 
 export type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
 type NewEvent = typeof attemptLog.$inferInsert;
@@ -26,6 +27,13 @@ export type EventOptions = {
 const MAX_AGE_MS = 30 * 864e5;
 const MAX_ANSWER = 500;
 
+// Older clients can omit seconds or the colon in an offset. Zod 4 requires both.
+const isoTime = z.iso.datetime({ offset: true });
+export const eventTime = z.string().refine((value) => {
+  const iso = value.replace(/(T\d\d:\d\d)(?=[Z+-])/, '$1:00').replace(/([+-]\d\d)(\d\d)$/, '$1:$2');
+  return isoTime.safeParse(iso).success && Number.isFinite(Date.parse(value));
+});
+
 /**
  * The optional event fields of a request body:
  * - `eventId`: made on the device, once per answer
@@ -36,14 +44,9 @@ const MAX_ANSWER = 500;
  * - `selfGraded`: `hard` or `easy`, for a card the learner knew
  */
 const wire = z.object({
-  eventId: z.string().uuid().nullish(),
-  accountId: z.string().uuid().nullish(),
-  // zod accepts offsets such as +99:99, which are not a time
-  occurredAt: z
-    .string()
-    .datetime({ offset: true })
-    .refine((s) => Number.isFinite(Date.parse(s)))
-    .nullish(),
+  eventId: z.guid().nullish(),
+  accountId: z.guid().nullish(),
+  occurredAt: eventTime.nullish(),
   answer: z.string().nullish(),
   ms: z.number().int().min(0).max(2147483647).nullish(), // a Postgres integer
   selfGraded: z.enum(['hard', 'easy']).nullish()
@@ -98,6 +101,7 @@ export async function logEvent(
     })
     .onConflictDoNothing({ target: [attemptLog.userId, attemptLog.eventId] })
     .returning({ eventId: attemptLog.eventId, occurredAt: attemptLog.occurredAt });
+  if (inserted[0]) await addToDay(tx, userId, inserted[0].occurredAt, { activeMs: answerMs(event.source) });
   return inserted[0] ?? null;
 }
 

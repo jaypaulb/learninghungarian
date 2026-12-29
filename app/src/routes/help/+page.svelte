@@ -3,7 +3,7 @@
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
-  import { isSwitchedOff, MENU } from '$lib/features';
+  import { isSwitchedOff, MENU, OFFLINE } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 
@@ -22,20 +22,24 @@
     ['lessons', 'Lessons'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
+    ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
+    ...(OFFLINE ? [['offline', 'Without a connection']] : []),
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
+    ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
+    ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -92,7 +96,7 @@
     </p>
     <p>Lessons, checkpoints and the can-do list are open to everyone. Review and the tutor need a free account.</p>
   {/snippet}
-  {@render section('menu', 'menu', 'The home page with the menu: Today, Learn, Review and Tutor.', menu)}
+  {@render section('menu', 'menu', 'The home page with the menu: Today, Learn, Read, Dictionary and More.', menu)}
 
   {#snippet lessons()}
     <p>
@@ -138,8 +142,8 @@
         box write the nine accented letters. Swear words and slurs are listed only when you type the word itself.
       </p>
       <p>
-        A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons and
-        grammar pages that use it. A word that is, for instance, both a noun and a verb has a section for each.
+        A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons{#if grammar} and
+        grammar pages{/if} that use it. A word that is, for instance, both a noun and a verb has a section for each.
         Where we have a clip, a play button beside the word and its first example says them; not every word has one.
         Signed in, you can add it to your review or mark it as known there.
       </p>
@@ -160,6 +164,9 @@
       <p>
         Where a cell has more than one form, a line below the table says that the more usual one comes first. A form
         with an asterisk belongs to a less common word that is spelled the same.
+        Some pairs are ordered by how often each form appears in film subtitles. Native speakers can check
+        these under “Usual forms only” in the review queue. They can confirm the order, reverse it or say
+        both forms are equally usual. Corrections appear after a maintainer updates the dictionary.
       </p>
       <p>
         Every form comes from the dictionary. A dash means that it has none, not that the word cannot have one. A
@@ -167,6 +174,18 @@
       </p>
     {/snippet}
     {@render section('forms', 'forms', 'The page of a verb: the rule, then the present tense with the indefinite and definite forms side by side.', forms)}
+  {/if}
+
+  {#if $page.data.dictionary}
+    {#snippet saveWord()}
+      <p>
+        Signed in, the box of a tapped word{#if dictionary} and a word’s page in the dictionary have{:else} has{/if} two
+        buttons. “Add to my review” makes the word a card in <a href="/review" class={link}>Review</a>, which shows the
+        Hungarian word and, turned over, its meaning. A word our dictionary has no meaning for cannot be added.
+      </p>
+      <p>“I know this word” records that you know it. Press it again to take that back.</p>
+    {/snippet}
+    {@render section('save-word', 'save-word', 'The box of a tapped word after both buttons were pressed: the word is in the review and marked as known.', saveWord)}
   {/if}
 
   {#snippet voice()}
@@ -191,6 +210,26 @@
   {/snippet}
   {@render section('visitor', 'visitor', 'The question after signing in: add this device’s progress to your account, or discard it.', visitor)}
 
+  {#if OFFLINE}
+  {#snippet offline()}
+    <p>
+      Press “Save for offline” on a lesson{#if read} or a story{/if} to keep it on this device, with its recordings in the voice you
+      have chosen. It then opens without a connection. Everything you have saved is under
+      <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it, and a real-life dialogue is kept in both voices.{/if}
+    </p>
+    <p>
+      Answers you give without a connection are kept on the device and sent when you are connected again. Review,
+      looking up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
+      any answers that have not been sent.
+    </p>
+    <p>
+      You can also install Magyarul, so that it opens like an app: use “Install” or “Add to Home Screen” in your
+      browser’s menu.
+    </p>
+  {/snippet}
+  {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
+  {/if}
+
   {#snippet today()}
     <p>
       Signed in, <a href="/" class={link}>Today</a> plans a session for you: the reviews that are due, the next part
@@ -199,8 +238,10 @@
     </p>
     <p>
       The times are estimates. To do only one thing, use the buttons below the plan. In a new account, it starts
-      with the first A1 lesson. Not a beginner? Choose any lesson under <a href="/learn" class={link}>Learn</a>, and
-      Today carries on from there.
+      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="/placement" class={link}>placement test</a>
+      while signed in, and Today starts at your level. It offers an earlier lesson only while you are in one you
+      opened yourself. If the suggested level is too hard, choose the level below on the result screen, and
+      Today starts there.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
     </p>
   {/snippet}
   {@render section('today', 'today', 'Today with a session of two steps, reviews and a lesson, a Start button and three lengths to choose from.', today)}
@@ -226,6 +267,25 @@
   {/snippet}
   {@render section('session-end', 'session-end', 'The summary of a session: 1 review, 4 exercises, 1 word met and 14 minutes of study.', sessionEnd)}
 
+  {#snippet progress()}
+    <p>
+      Today shows your minutes against your daily goal. Choose 5, 10, 20 or 30 minutes on your
+      <a href="/account#habit" class={link}>account page</a>. An answered exercise counts as a minute, a review as a
+      quarter of one and a finished story as its reading time; a session from Today counts the time you spend in it.
+      Days change at midnight UTC.
+    </p>
+    <p>
+      <a href="/progress" class={link}>Your progress</a> shows the words you know and are learning, lessons and stories,
+      minutes, your strongest grammar points and those worth practising, and what you have ticked as things you can do.
+      On the first day you come in a new week, Today also sums up the week before.
+    </p>
+    <p>
+      For a reminder, choose a time on your account page and add the calendar file to your own calendar. We send no
+      emails or notifications.
+    </p>
+  {/snippet}
+  {@render section('progress', 'progress', 'The progress page: how many words are known and being learned, stories read, minutes, and lessons completed at each level.', progress)}
+
   {#snippet review()}
     <p>
       Words from the exercises you answer come back in <a href="/review" class={link}>Review</a>, just before
@@ -237,7 +297,14 @@
       <li><strong>Knew it</strong>: the usual choice.</li>
       <li><strong>Easy</strong>: you knew it at once. It stays away longer.</li>
     </ul>
-    <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
+    <p>
+      Some cards are checked for you: a sentence with a word left out, where you type the word, and cards by ear,
+      where you choose the meaning or type what you hear.
+    </p>
+    <p>
+      You are asked at most 30 cards a day, a number you can change on your <a href="/account" class={link}>account page</a>.
+      A word you keep getting wrong is set aside and listed on the review page, with a button to try it again.
+    </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
 
@@ -267,6 +334,15 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet dialogues()}
+      <p>
+        The real-life dialogues are conversations between two people: at the market, at the doctor’s, at the bank. They
+        always play both voices, a woman for speaker A and a man for speaker B, whichever voice you chose. That is why the
+        bar has no voice switch there.
+      </p>
+    {/snippet}
+    {@render section('dialogues', 'dialogues', 'A dialogue with speakers A and B. The bar at the bottom has the play buttons, the speed and the words “In a dialogue each speaker keeps their own voice.” It has no voice switch, although Male is chosen at the top of the page.', dialogues)}
 
     {#snippet readingAloud()}
       <p>
@@ -336,6 +412,23 @@
       </p>
     {/snippet}
     {@render section('paste', 'paste', 'A pasted text with one word tapped: a box with its meaning, marked as worked out automatically.', pasteText)}
+  {/if}
+
+  {#if read}
+    {#snippet reviewQueue()}
+      <p>
+        Native Hungarian speakers can check the course’s Hungarian. No sentence counts as verified until one of them has
+        confirmed it. When an administrator has made your account a reviewer, “Review queue” appears under More.
+      </p>
+      <p>
+        Each screen shows one sentence. Press <span lang="hu">Jó</span> (good), or
+        <span lang="hu">Javítás kell</span> (needs a correction) and type the right sentence.
+        <span lang="hu">Kihagyom</span> (skip) passes over one, and <span lang="hu">Visszavonás</span> (undo) takes back
+        your last answer. For a sound clip the answers are <span lang="hu">Igen</span> (yes) and
+        <span lang="hu">Nem</span> (no).
+      </p>
+    {/snippet}
+    {@render section('review-queue', 'review-queue', 'The review queue on one sentence, with its English, a button to confirm it and one to correct it.', reviewQueue)}
   {/if}
 
   {#if practice}
@@ -419,6 +512,39 @@
   {/snippet}
   {#if !isSwitchedOff('/write')}
     {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+  {/if}
+
+  {#snippet examGuide()}
+    <p>
+      The <a href="/exams/about/which-exam" class={link}>exam pages</a> explain, in English, which exam each situation
+      leads to, and the cultural knowledge exam, ECL, Origó and the citizenship exam. Each links the official pages and
+      says when it was last checked. They are a study aid, not legal advice. You do not need an account to read them.
+    </p>
+  {/snippet}
+  {#snippet examPlan()}
+    <p>
+      Signed in, open the <a href="/exams/plan" class={link}>study plan</a>, choose an exam, the course level you want to
+      reach and your exam date, and save. The lessons, stories, grammar pages and mock exams that are left are spread
+      over the weeks until then, with the last two weeks kept for mocks while any is left (the date can be at most 1,095
+      days ahead), and the page says about how many minutes a day
+      that takes. After a placement test, only the lessons from your starting level on are counted. You can change or remove
+      the plan at any time.
+    </p>
+  {/snippet}
+  {#snippet examPace()}
+    <p>
+      While you have a plan, the Today page shows one line under the greeting, for example “On pace for 12 June”. It is
+      worked out once a week. If a placement test changes your starting level, the comparison starts again from that day.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
+    {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
+    <div class="mt-3 leading-relaxed">{@render examPace()}</div>
+    <picture>
+      <source media="(min-width: 768px)" srcset={screens['./screens/pace-line-1280.png']} width="1280" height="800" />
+      <img src={screens['./screens/pace-line-390.png']} alt="The Today page with a line under the greeting saying how the study plan is going." width="390" height="844" loading="lazy" class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full" />
+    </picture>
   {/if}
 
   {#snippet exams()}

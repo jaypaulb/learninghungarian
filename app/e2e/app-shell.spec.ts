@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 import { buildApp, copyApp, startApp } from './helpers/app';
@@ -34,6 +34,33 @@ test.describe('nothing switched on', () => {
       for (const href of new Set(hrefs)) expect((await request.get(site.url + href)).status(), href).toBe(200);
     }
     expect((await request.get(`${site.url}/read`)).status()).toBe(404);
+  });
+
+  test('saving for offline is off too: no list, no button on a lesson, no section in the manual', async ({ page, request }) => {
+    expect((await request.get(`${site.url}/offline`)).status()).toBe(404);
+    await page.goto(`${site.url}/learn/a1-smoke-test`);
+    await waitForHydration(page);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByTestId('save-offline')).toHaveCount(0);
+    await page.goto(`${site.url}/help`);
+    await expect(page.getByRole('heading', { name: 'Lessons', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Without a connection' })).toHaveCount(0);
+    await page.goto(`${site.url}/about`); // "also" would point at the paragraph on saved pages, which is not shown
+    await expect(page.getByText('Signed in, your browser keeps each answer')).toBeVisible();
+  });
+
+  test.describe('a browser that still has the worker from when saving was on', () => {
+    test.use({ serviceWorkers: 'allow' });
+
+    test('loses it on its next visit', async ({ page }) => {
+      const registered = () => page.evaluate(() => navigator.serviceWorker.getRegistration('/').then((r) => !!r));
+      await page.goto(`${site.url}/about`);
+      await waitForHydration(page);
+      await page.evaluate(() => navigator.serviceWorker.register('/service-worker.js').then(() => navigator.serviceWorker.ready));
+      expect(await registered()).toBe(true);
+      await page.reload();
+      await expect.poll(registered).toBe(false);
+    });
   });
 });
 

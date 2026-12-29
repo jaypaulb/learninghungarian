@@ -1,5 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
+  import { OFFLINE } from '$lib/features';
 </script>
 
 <Meta title="About, privacy and data · Magyarul" description="What Magyarul is, how its Hungarian lessons are checked, and what it stores about you." path="/about" />
@@ -45,15 +46,15 @@
       <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons, in practice drills, about stories and in a story’s dictation, where what you typed is kept too. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
-      <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
+      <li>Your review schedule for each word, and every review of it: when, and how well you knew it, and whether a word you keep getting wrong has been set aside.</li>
       <li>The words and phrases you have added to your review, the words you have marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
       <li>Not a text you paste to read. It is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged.</li>
       <li>Each story you open: whether you have finished it, how far you got, and when you first finished it.</li>
-      <li>For each day (in UTC) on which you do a session from the Today page: how many minutes you were at work in it, how many reviews, exercises and stories you did, and up to when that has been counted. While a session is open, your browser tab holds its plan and the times you were at work, until you close the tab.</li>
+      <li>Daily activity totals: for each day (in UTC) on which you do something here, how long you were at work (an answered exercise counts as a minute, a review as a quarter of one, a finished story as its reading time, and a session from the Today page as the time you spent in it), the lessons, stories and drill rounds you completed, and the reviews and exercises you did in sessions. From these your Today and progress pages are made, and the site’s owner sees counts over all learners, without names or addresses: how many signed up, how many came back, and how much was done. While a session is open, your browser tab holds its plan and the times you were at work, until you close the tab. A calendar reminder you download is made on request and not recorded.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result, including the AI’s corrections and scores for a written text if it marked it. For a speaking part also what you typed or corrected and what the AI examiner and other candidate said, as text, with the AI’s comments. While an AI is switched on, a recording you make there is turned into text on this site’s own server and not kept, and the text is sent to the AI model; with no AI, a recording never leaves your device. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
-      <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
+      <li>Any preferences you set for your account (your study plan’s exam, level and date among them), the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>If you are a reviewer: that you are one, and for each sentence you judged, the sentence, your verdict, any correction and note, and when. If you delete your account, your notes are deleted with it. Your verdicts and corrected sentences stay, without your name or account, because they are about the Hungarian; so write nothing about yourself in a corrected sentence.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
@@ -90,6 +91,24 @@
       account that signs in while there is a list, and whether it chose to add it. Only that account
       can receive the list. Signing out or deleting an account sets a cookie that tells your browser
       to clear the list; it is removed as soon as that is done, and lasts 30 days at most.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">What your device keeps for use without a connection</h2>
+    {#if OFFLINE}<p>
+      Your browser keeps this site’s own scripts, fonts and icons. It keeps a lesson or a story only if you press “Save for
+      offline”: the page as you saw it, which includes your email address if you were signed in, its recordings and pictures, and the
+      <a href="/offline" class="text-teal-700 underline">list of what you saved</a>. Pages saved in one account are never
+      shown to another, and are removed when another account signs in. What you save without an account becomes the
+      account’s that signs in next.
+    </p>{/if}
+    <p>
+      Signed in, your browser {#if OFFLINE}also {/if}keeps each answer, review and finished story until our server has confirmed it: what it was about,
+      the result, the time, the number of your account and a random number that stops it being counted twice. If your session ends
+      in the meantime, it is kept until you sign in again.
+      All of this is removed when you sign out{#if OFFLINE}, delete your account or press “Remove everything” on that list{:else} or delete your account{/if}.
+      Signing out sets a cookie for it, which is removed as soon as that is done.
     </p>
   </section>
 

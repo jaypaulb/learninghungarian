@@ -1,15 +1,14 @@
-import { and, asc, count, eq, gte, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, count, eq, isNull, ne, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { startHere } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
-import { attemptLog, contentBlocks, exerciseProgress, exercises, lessonProgress, lessons, modules } from '$lib/server/db/schema';
-import { dueSrsItems } from '$lib/server/progress/record-attempt';
+import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons } from '$lib/server/db/schema';
+import { dueToday } from '$lib/server/progress/review-cap';
 import { levelEstimate } from '$lib/server/progress/skills';
-import { getSetting } from '$lib/server/settings';
 import { speechAvailable } from '$lib/server/speech/stt';
 import { listStories } from '$lib/server/stories/stories';
 import type { Step } from '$lib/session/session';
-import { currentLesson } from './current-lesson';
+import { currentLesson, firstFromStart } from './current-lesson';
 
 // Estimates, in seconds.
 const REVIEW = 15;
@@ -17,18 +16,6 @@ const EXERCISE = 90;
 const BLOCK = 30; // one teaching block of a lesson
 const REVIEW_SHARE = 0.4;
 const MIN_EXERCISES = 3;
-/** Reviews a day, unless the learner's setting `reviewCap` (issue #153) says otherwise. */
-const REVIEW_CAP = 30;
-
-/** Those done since midnight UTC, in a session or not. */
-async function reviewsToday(userId: string): Promise<number> {
-  const [{ done }] = await getDb()
-    .select({ done: count() })
-    .from(attemptLog)
-    .where(and(eq(attemptLog.userId, userId), eq(attemptLog.source, 'review'), gte(attemptLog.occurredAt, new Date(new Date().setUTCHours(0, 0, 0, 0)))));
-  return done;
-}
-
 /** The live exercises of a lesson that this learner has not answered, with their number on the page. */
 async function unanswered(userId: string, lessonId: string, speech: boolean) {
   const rows = await getDb()
@@ -43,25 +30,18 @@ async function unanswered(userId: string, lessonId: string, speech: boolean) {
   };
 }
 
-/** The current lesson, or the first one in course order that has something left to answer. */
+/** The current lesson, or the first one from the starting point that has something left to answer. */
 async function lessonToDo(userId: string, speech: boolean) {
   const current = await currentLesson(getDb(), userId);
   if (!current) return null;
   const work = await unanswered(userId, current.id, speech);
   if (work.open.length) return { ...current, ...work };
-  const [next] = await getDb()
-    .select({ id: lessons.id, title: lessons.title })
-    .from(lessons)
-    .innerJoin(modules, eq(modules.id, lessons.moduleId))
-    .where(
-      and(
-        ne(lessons.status, 'draft'),
-        sql`EXISTS (SELECT 1 FROM exercises e WHERE e.lesson_id = ${lessons.id} AND e.retired_at IS NULL AND (${speech} OR e.type <> 'speaking')
-          AND NOT EXISTS (SELECT 1 FROM exercise_progress p WHERE p.exercise_id = e.id AND p.user_id = ${userId}))`
-      )
-    )
-    .orderBy(asc(modules.tier), asc(modules.position), asc(lessons.position))
-    .limit(1);
+  const next = await firstFromStart(
+    getDb(),
+    userId,
+    sql`EXISTS (SELECT 1 FROM exercises e WHERE e.lesson_id = ${lessons.id} AND e.retired_at IS NULL AND (${speech} OR e.type <> 'speaking')
+      AND NOT EXISTS (SELECT 1 FROM exercise_progress p WHERE p.exercise_id = e.id AND p.user_id = ${userId}))`
+  );
   return next ? { ...next, ...(await unanswered(userId, next.id, speech)) } : null;
 }
 
@@ -87,9 +67,12 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
   };
   const speech = speechAvailable();
 
-  const allowance = Math.max(0, (await getSetting(userId, 'reviewCap', REVIEW_CAP)) - (await reviewsToday(userId)));
-  const due = (await dueSrsItems(userId, Math.min(allowance, Math.floor((left * REVIEW_SHARE) / REVIEW)))).rows.length;
-  if (due) add(due * REVIEW, { kind: 'review', name: `${due} review${due === 1 ? '' : 's'}`, href: `/review?limit=${due}` });
+  const { today } = await dueToday(userId);
+  const due = Math.min(today, Math.floor((left * REVIEW_SHARE) / REVIEW));
+  if (due) {
+    const name = `${due} review${due === 1 ? '' : 's'}${due < today ? ' in this session' : ''}`;
+    add(due * REVIEW, { kind: 'review', name, href: `/review?limit=${due}` });
+  }
 
   const lesson = await lessonToDo(userId, speech);
   if (lesson) {

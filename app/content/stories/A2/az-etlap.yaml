@@ -1,0 +1,310 @@
+id: story-az-etlap
+title: "Az étlap"
+titleEn: "The menu"
+level: A2
+series: single
+position: 0
+version: 3
+status: reviewed
+minutes: 4
+newWords: [ "étvágy", "pincér" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Mark először járt Budapesten."
+    en: "Mark was in Budapest for the first time."
+    tokens:
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "először", g: "for the first time", lemma: "először" }
+      - { t: "járt", g: "was (visiting)", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+  - id: s2
+    hu: "Este bement egy kis étterembe, és leült az ablaknál."
+    en: "In the evening he went into a small restaurant and sat down by the window."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "étterembe", g: "restaurant + into", lemma: "étterem", parts: ["étterem", "be"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+  - id: s3
+    hu: "Az étlapon minden magyarul volt."
+    en: "Everything on the menu was in Hungarian."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "étlapon", g: "on the menu", lemma: "étlap", parts: ["étlap", "on"] }
+      - { t: "minden", g: "everything", lemma: "minden", pos: pron }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s4
+    hu: "Mark csak három magyar szót tudott: „kérek”, „egyet” és „köszönöm”."
+    en: "Mark knew only three Hungarian words: \"I'd like\", \"one\" and \"thank you\"."
+    tokens:
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "tudott", g: "knew", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+  - id: s5
+    hu: "– Jó estét! Mit kér? – kérdezte a pincér."
+    en: "\"Good evening! What would you like?\" asked the waiter."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "kér", g: "would you like (polite)", lemma: "kér" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pincér", g: "waiter", lemma: "pincér" }
+  - id: s6
+    hu: "Mark az étlapot nézte. Az első sor nagyon hosszú volt. Az utolsó sor rövid volt."
+    en: "Mark looked at the menu. The first line was very long. The last line was short."
+    tokens:
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "étlapot", g: "menu (object)", lemma: "étlap", parts: ["étlap", "ot"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "sor", g: "line", lemma: "sor" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "sor", g: "line", lemma: "sor" }
+      - { t: "rövid", g: "short", lemma: "rövid" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s7
+    hu: "Mark az utolsó sorra mutatott, és mosolygott."
+    en: "Mark pointed at the last line and smiled."
+    tokens:
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "sorra", g: "line + at", lemma: "sor", parts: ["sor", "ra"] }
+      - { t: "mutatott", g: "pointed", lemma: "mutat", parts: ["mutat", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+  - id: s8
+    hu: "– Kérek egyet! – mondta."
+    en: "\"I'd like one!\" he said."
+    tokens:
+      - { t: "Kérek", g: "I'd like", lemma: "kér", parts: ["Kér", "ek"] }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s9
+    hu: "A pincér az étlapra nézett. Az utolsó sorban ez állt: „Jó étvágyat!”"
+    en: "The waiter looked at the menu. The last line said: \"Enjoy your meal!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "pincér", g: "waiter", lemma: "pincér" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "étlapra", g: "menu + at", lemma: "étlap", parts: ["étlap", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "sorban", g: "line + in", lemma: "sor", parts: ["sor", "ban"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "állt", g: "stood (it said)", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
+  - id: s10
+    hu: "– Egy „Jó étvágyat”? – kérdezte."
+    en: "\"One enjoy-your-meal?\" he asked."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s11
+    hu: "– Kérek! Köszönöm! – mondta Mark boldogan."
+    en: "\"Yes, please! Thank you!\" said Mark happily."
+    tokens:
+      - { t: "Kérek", g: "yes, please", lemma: "kér", parts: ["Kér", "ek"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s12
+    hu: "A pincér nem nevetett. Bement a konyhába."
+    en: "The waiter didn't laugh. He went into the kitchen."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "pincér", g: "waiter", lemma: "pincér" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "Bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhába", g: "kitchen + into", lemma: "konyha", parts: ["konyhá", "ba"] }
+  - id: s13
+    hu: "– Egy „Jó étvágyat” az ablaknál! – mondta."
+    en: "\"One enjoy-your-meal by the window!\" he said."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s14
+    hu: "– Ilyet még nem főztem – mondta a szakács. Egy kicsit gondolkodott."
+    en: "\"I've never cooked one of those,\" said the cook. He thought for a moment."
+    tokens:
+      - { t: "Ilyet", g: "such a thing (object)", lemma: "ilyen" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "főztem", g: "I cooked", lemma: "főz", parts: ["főz", "t", "em"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szakács", g: "cook", lemma: "szakács" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "gondolkodott", g: "thought about it", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+  - id: s15
+    hu: "Aztán elővett egy nagy tányért. Tett rá húst, krumplit, káposztát, egy tojást és sok tejfölt."
+    en: "Then he took out a big plate. He put meat, potatoes, cabbage, an egg and a lot of sour cream on it."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "elővett", g: "took out", lemma: "elővesz", parts: ["előve", "tt"], checked: "past tense of elővesz: elő + vett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "tányért", g: "plate (object)", lemma: "tányér", parts: ["tányér", "t"] }
+      - { t: "Tett", g: "put", lemma: "tesz", parts: ["Te", "tt"] }
+      - { t: "rá", g: "onto it", lemma: "ő" }
+      - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+      - { t: "krumplit", g: "potato (object)", lemma: "krumpli", parts: ["krumpli", "t"] }
+      - { t: "káposztát", g: "cabbage (object)", lemma: "káposzta", parts: ["káposztá", "t"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "tojást", g: "egg (object)", lemma: "tojás", parts: ["tojás", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "tejfölt", g: "sour cream (object)", lemma: "tejföl", parts: ["tejföl", "t"] }
+  - id: s16
+    hu: "Mark mindent megevett."
+    en: "Mark ate everything."
+    tokens:
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "megevett", g: "ate", lemma: "megeszik", parts: ["megev", "ett"], tags: ["3sg", "indefinite", "past"] }
+  - id: s17
+    hu: "– Köszönöm! Köszönöm! Köszönöm! – mondta."
+    en: "\"Thank you! Thank you! Thank you!\" he said."
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s18
+    hu: "Másnap négy új vendég jött. Nem is nyitották ki az étlapot."
+    en: "The next day four new guests came. They didn't even open the menu."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "vendég", g: "guest", lemma: "vendég" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "nyitották", g: "opened (they)", lemma: "nyit", parts: ["nyit", "ott", "ák"] }
+      - { t: "ki", g: "(part of the verb: opened)", lemma: "ki", pos: prefix }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "étlapot", g: "menu (object)", lemma: "étlap", parts: ["étlap", "ot"] }
+  - id: s19
+    hu: "– Négy „Jó étvágyat” kérünk! – mondták."
+    en: "\"Four enjoy-your-meals, please!\" they said."
+    tokens:
+      - { t: "Négy", g: "four", lemma: "négy" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
+      - { t: "kérünk", g: "we'd like", lemma: "kér", parts: ["kér", "ünk"] }
+      - { t: "mondták", g: "said (they)", lemma: "mond", parts: ["mond", "t", "ák"] }
+  - id: s20
+    hu: "Ma már ez az első sor az étlapon: „Jó étvágyat” – hús, krumpli, káposzta, tojás, tejföl."
+    en: "The first line on the menu now reads: \"Enjoy your meal\" – meat, potatoes, cabbage, egg, sour cream."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "már", g: "by now", lemma: "már" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "sor", g: "line", lemma: "sor" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "étlapon", g: "on the menu", lemma: "étlap", parts: ["étlap", "on"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
+      - { t: "hús", g: "meat", lemma: "hús" }
+      - { t: "krumpli", g: "potato", lemma: "krumpli" }
+      - { t: "káposzta", g: "cabbage", lemma: "káposzta" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+      - { t: "tejföl", g: "sour cream", lemma: "tejföl" }
+  - id: s21
+    hu: "Az utolsó sorban pedig most ez áll: „Viszontlátásra!”"
+    en: "And the last line now says: \"Goodbye!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "sorban", g: "line + in", lemma: "sor", parts: ["sor", "ban"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "Viszontlátásra", g: "goodbye", lemma: "viszontlátásra" }
+  - id: s22
+    hu: "Tegnap egy vendég azt is kérte."
+    en: "Yesterday a guest ordered that too."
+    tokens:
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "vendég", g: "guest", lemma: "vendég" }
+      - { t: "azt", g: "that (object)", lemma: "az", pos: pron, parts: ["az", "t"] }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "kérte", g: "asked for", lemma: "kér", parts: ["kér", "t", "e"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány magyar szót tudott Mark?"
+      options: [ "Egyet", "Hármat", "Négyet" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik sorra mutatott Mark?"
+      options: [ "Az első sorra", "Az utolsó sorra", "A hosszú sorra" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált a szakács?"
+      options: [ "Húst és krumplit tett egy tányérra.", "Írt egy levelet.", "Nevetett." ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi van most az étlap utolsó sorában?"
+      options: [ "„Jó étvágyat!”", "„Köszönjük!”", "„Viszontlátásra!”" ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Jó étvágyat!", en: "Enjoy your meal!" }
+  - { n: 2, hu: "Mit kér?", en: "What would you like?" }
+  - { n: 3, hu: "Kérek egyet!", en: "I'd like one!" }
+  - { n: 4, hu: "Viszontlátásra!", en: "Goodbye!" }

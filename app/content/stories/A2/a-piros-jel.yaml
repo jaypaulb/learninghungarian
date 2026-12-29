@@ -1,0 +1,352 @@
+id: story-a-piros-jel
+title: "A piros jel"
+titleEn: "The red mark"
+level: A2
+series: budapest
+position: 26
+version: 2
+status: reviewed
+minutes: 4
+newWords: [ "jel", "gomba", "térkép" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Vasárnap szép idő volt. A család az erdőbe ment."
+    en: "The weather was nice on Sunday. The family went to the forest."
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "szép", g: "nice", lemma: "szép" }
+      - { t: "idő", g: "weather", lemma: "idő" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdőbe", g: "forest + into", lemma: "erdő", parts: ["erdő", "be"] }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+  - id: s2
+    hu: "David elővette a térképet."
+    en: "David took out the map."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "elővette", g: "took out", lemma: "elővesz", parts: ["előve", "tt", "e"], checked: "past tense of elővesz: elő + vette" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+  - id: s3
+    hu: "– Nem kell térkép, apa – mondta Lili. – Ott van egy piros jel!"
+    en: "\"We don't need a map, Dad,\" said Lili. \"There's a red mark!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+      - { t: "apa", g: "dad", lemma: "apa" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "jel", g: "mark", lemma: "jel" }
+  - id: s4
+    hu: "Az egyik fán volt egy kis piros jel."
+    en: "There was a little red mark on one of the trees."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one (of them)", lemma: "egyik" }
+      - { t: "fán", g: "tree + on", lemma: "fa", parts: ["fá", "n"] }
+      - { t: "volt", g: "there was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "jel", g: "mark", lemma: "jel" }
+  - id: s5
+    hu: "– A piros út a hegyre megy – mondta Lili. – Az iskolában tanultuk."
+    en: "\"The red path goes up the hill,\" said Lili. \"We learned it at school.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "út", g: "path", lemma: "út" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegyre", g: "hill + onto", lemma: "hegy", parts: ["hegy", "re"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "school + in", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "tanultuk", g: "we learned", lemma: "tanul", parts: ["tanul", "t", "uk"] }
+  - id: s6
+    hu: "– Jó – mondta David. – Akkor csak a piros jelet kell figyelni."
+    en: "\"Good,\" said David. \"Then we only have to watch for the red mark.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "jelet", g: "mark (object)", lemma: "jel", parts: ["jel", "et"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "figyelni", g: "to watch for", lemma: "figyel", parts: ["figyel", "ni"] }
+  - id: s7
+    hu: "Sokáig mentek az erdőben. Mindig láttak valami pirosat a fák között."
+    en: "They walked in the forest for a long time. They kept seeing something red between the trees."
+    tokens:
+      - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "mentek", g: "went (they)", lemma: "megy", parts: ["men", "t", "ek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdőben", g: "forest + in", lemma: "erdő", parts: ["erdő", "ben"] }
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "láttak", g: "saw (they)", lemma: "lát", parts: ["lát", "t", "ak"] }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "pirosat", g: "red (object)", lemma: "piros", parts: ["piros", "at"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fák", g: "trees", lemma: "fa", parts: ["fá", "k"] }
+      - { t: "között", g: "between", lemma: "között" }
+  - id: s8
+    hu: "– Ott a jel! – mondta David, és balra mutatott."
+    en: "\"There's the mark!\" said David, pointing left."
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jel", g: "mark", lemma: "jel" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "balra", g: "to the left", lemma: "bal", parts: ["bal", "ra"] }
+      - { t: "mutatott", g: "pointed", lemma: "mutat", parts: ["mutat", "ott"] }
+  - id: s9
+    hu: "Balra mentek, aztán jobbra, aztán megint balra. Átmentek egy kis folyón is."
+    en: "They went left, then right, then left again. They crossed a little river too."
+    tokens:
+      - { t: "Balra", g: "to the left", lemma: "bal", parts: ["Bal", "ra"] }
+      - { t: "mentek", g: "went (they)", lemma: "megy", parts: ["men", "t", "ek"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "jobbra", g: "to the right", lemma: "jobb", parts: ["jobb", "ra"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "balra", g: "to the left", lemma: "bal", parts: ["bal", "ra"] }
+      - { t: "Átmentek", g: "crossed (they)", lemma: "átmegy", parts: ["Átmen", "t", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "folyón", g: "river + across", lemma: "folyó", parts: ["folyó", "n"] }
+      - { t: "is", g: "too", lemma: "is" }
+  - id: s10
+    hu: "– Furcsa út ez – mondta Emma. Vizes volt a cipője."
+    en: "\"This is a strange path,\" said Emma. Her shoes were wet."
+    tokens:
+      - { t: "Furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "út", g: "path", lemma: "út" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Vizes", g: "wet", lemma: "vizes" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipője", g: "her shoes", lemma: "cipő", parts: ["cipő", "je"] }
+  - id: s11
+    hu: "– De ott a piros jel! – mondta David."
+    en: "\"But there's the red mark!\" said David."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "jel", g: "mark", lemma: "jel" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s12
+    hu: "Ekkor a piros jel leült."
+    en: "Then the red mark sat down."
+    tokens:
+      - { t: "Ekkor", g: "then, at that moment", lemma: "ekkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "jel", g: "mark", lemma: "jel" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+  - id: s13
+    hu: "– Apa... – mondta Lili. – A jel szendvicset eszik."
+    en: "\"Dad...\" said Lili. \"The mark is eating a sandwich.\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "jel", g: "mark", lemma: "jel" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s14
+    hu: "Egy idős férfi volt az. Piros kabát volt rajta."
+    en: "It was an old man. He was wearing a red coat."
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "old, elderly", lemma: "idős" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az", pos: pron }
+      - { t: "Piros", g: "red", lemma: "piros" }
+      - { t: "kabát", g: "coat", lemma: "kabát" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on him", lemma: "rajta" }
+  - id: s15
+    hu: "– Jó napot! – mondta David. – Ez az út a hegyre megy?"
+    en: "\"Hello!\" said David. \"Does this path go up the hill?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "út", g: "path", lemma: "út" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegyre", g: "hill + onto", lemma: "hegy", parts: ["hegy", "re"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+  - id: s16
+    hu: "– Milyen út? – kérdezte a férfi. – Itt nincs út. Itt gomba van!"
+    en: "\"What path?\" asked the man. \"There's no path here. There are mushrooms here!\""
+    tokens:
+      - { t: "Milyen", g: "what", lemma: "milyen" }
+      - { t: "út", g: "path", lemma: "út" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "út", g: "path", lemma: "út" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "gomba", g: "mushroom", lemma: "gomba" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s17
+    hu: "Emma leült egy kőre, és nagyon nevetett."
+    en: "Emma sat down on a stone and laughed hard."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kőre", g: "stone + onto", lemma: "kő", parts: ["kő", "re"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+  - id: s18
+    hu: "– És hol vagyunk most? – kérdezte."
+    en: "\"And where are we now?\" she asked."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s19
+    hu: "– Azt én sem tudom – mondta a férfi. – Én gombát keresek, nem utat."
+    en: "\"I don't know that either,\" said the man. \"I'm looking for mushrooms, not for a path.\""
+    tokens:
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "gombát", g: "mushroom (object)", lemma: "gomba", parts: ["gombá", "t"] }
+      - { t: "keresek", g: "I am looking for", lemma: "keres", parts: ["keres", "ek"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "utat", g: "path (object)", lemma: "út", parts: ["ut", "at"] }
+  - id: s20
+    hu: "David most nagyon boldog volt."
+    en: "David was very happy now."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s21
+    hu: "– Nálam van egy térkép! – mondta."
+    en: "\"I have a map with me!\" he said."
+    tokens:
+      - { t: "Nálam", g: "with me", lemma: "nála", parts: ["Nál", "am"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s22
+    hu: "Egy óra múlva mindenki a hegyen ült, és szendvicset evett."
+    en: "An hour later everybody was sitting on the hill, eating sandwiches."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegyen", g: "hill + on", lemma: "hegy", parts: ["hegy", "en"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "evett", g: "was eating", lemma: "eszik", parts: ["ev", "ett"] }
+  - id: s23
+    hu: "A férfi táskája tele volt. Tizenkét gomba volt benne!"
+    en: "The man's bag was full. There were twelve mushrooms in it!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "táskája", g: "his bag", lemma: "táska", parts: ["táská", "ja"] }
+      - { t: "tele", g: "full", lemma: "tele" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Tizenkét", g: "twelve", lemma: "tizenkettő" }
+      - { t: "gomba", g: "mushroom", lemma: "gomba" }
+      - { t: "volt", g: "there were", lemma: "van", parts: ["vol", "t"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s24
+    hu: "Hazafelé David ment elöl. A piros kabát pedig ment utána."
+    en: "On the way home David walked in front. And the red coat walked behind him."
+    tokens:
+      - { t: "Hazafelé", g: "on the way home", lemma: "hazafelé" }
+      - { t: "David", g: "David", name: true }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "elöl", g: "in front", lemma: "elöl" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "kabát", g: "coat", lemma: "kabát" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "utána", g: "behind him", lemma: "utána", parts: ["után", "a"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt a piros jel?"
+      options: [ "Egy kövön", "Egy fán", "Egy házon" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt vizes Emma cipője?"
+      options: [ "Mert esett az eső.", "Mert átmentek egy folyón.", "Mert leült egy kőre." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit keresett az idős férfi?"
+      options: [ "Gombát", "Az utat", "Egy piros kabátot" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kinél volt térkép?"
+      options: [ "Lilinél", "Az idős férfinál", "Davidnél" ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Hol vagyunk most?", en: "Where are we now?" }
+  - { n: 2, hu: "Nálam van egy térkép!", en: "I have a map with me!" }
+  - { n: 3, hu: "Azt én sem tudom.", en: "I don't know that either." }
+  - { n: 4, hu: "Ez az út a hegyre megy?", en: "Does this path go up the hill?" }

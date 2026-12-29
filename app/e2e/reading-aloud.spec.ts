@@ -9,7 +9,8 @@ import { shots } from './helpers/screens';
 const STORY = '/read/story-picture-test'; // four sentences, pictures above the first and the third
 const SNOW = 'Children building a snowman in front of a house in winter.';
 const READING = 'A woman reading a book in an armchair by a window with a cat beside her.';
-const CLIP = readFileSync(new URL('fixtures/clips/one.mp3', import.meta.url));
+// A minute long, so that it cannot end by itself before a test stops it.
+const CLIP = Buffer.concat(Array(100).fill(readFileSync(new URL('fixtures/clips/one.mp3', import.meta.url))));
 
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Reading aloud: Péter nem alszik.' });
 const open = (page: Page) => page.getByRole('button', { name: 'Reading aloud' }).click();
@@ -94,8 +95,6 @@ test('reading aloud plays the sentence on the screen, and turning the page stops
   await open(page);
   await press(page, 'Next');
   const audio = page.locator('audio');
-  // Slowed down, or the short clip could end before the page is turned.
-  await audio.evaluate((a: HTMLAudioElement) => a.addEventListener('playing', () => (a.playbackRate = 0.1)));
   await press(page, 'Play this sentence');
   await expect(dialog(page).getByRole('button', { name: 'Pause' })).toBeVisible();
   await press(page, 'Next');
@@ -114,12 +113,12 @@ for (const [name, leave] of [
     await open(page);
     for (const _ of [1, 2, 3]) await press(page, 'Next');
     const audio = page.locator('audio');
-    await audio.evaluate((a: HTMLAudioElement) => a.addEventListener('playing', () => (a.playbackRate = 0.1)));
     await press(page, 'Play this sentence');
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0);
     await leave(page);
     await expect(dialog(page)).toHaveCount(0);
-    expect(await audio.evaluate((a: HTMLAudioElement) => a.paused && !a.ended)).toBe(true);
+    // The dialog is gone a moment before its close event, which stops the sound.
+    await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.paused && !a.ended)).toBe(true);
   });
 }
 

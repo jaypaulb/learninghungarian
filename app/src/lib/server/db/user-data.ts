@@ -97,7 +97,8 @@ export const USER_DATA: UserDataEntry[] = [
     'difficulty',
     'fsrsState',
     'lastReviewAt',
-    'scheduler'
+    'scheduler',
+    'suspendedAt'
   ]),
   exported('reviewLog', reviewLog, [
     'srsItemId',
@@ -110,7 +111,7 @@ export const USER_DATA: UserDataEntry[] = [
     'elapsedDays',
     'scheduledDays'
   ]),
-  exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'markedKnownAt', 'updatedAt']),
+  exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'lastRevealId', 'markedKnownAt', 'updatedAt']),
   exported('stories', userStoryProgress, ['storyId', 'status', 'lastPosition', 'finishedAt', 'lastReadingId']),
   exported('skills', userSkillState, ['userId', 'tag', 'attempts', 'correct', 'score', 'updatedAt']),
   exported('feedback', feedback, [
@@ -143,7 +144,7 @@ export const USER_DATA: UserDataEntry[] = [
   } as UserDataEntry,
   exported('writing', writingSubmissions, ['id', 'userId', 'promptId', 'text', 'feedback', 'scores', 'createdAt']),
   exported('conversations', conversationSessions, ['id', 'userId', 'scenarioId', 'transcript', 'feedback', 'startedAt', 'finishedAt']),
-  exported('daily', userDaily, ['day', 'minutes', 'activeMs', 'reviews', 'exercises', 'stories', 'countedUntil']),
+  exported('daily', userDaily, ['day', 'minutes', 'activeMs', 'reviews', 'exercises', 'stories', 'lessons', 'drills', 'countedUntil']),
   exported('settings', userSettings, ['data']),
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens', 'jobs']),
   exported('speechDays', speechDays, ['day', 'characters']),

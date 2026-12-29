@@ -21,7 +21,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Browser tests | Playwright's Chromium and Firefox | `dev-setup.sh` installs them. If a browser reports missing system libraries: `cd app && sudo npx playwright install-deps` |
 | Scripts | git, python3, shellcheck, curl, `ss`, `flock` | `sudo apt-get install -y git python3 shellcheck curl iproute2 util-linux` |
 | Audio | ffmpeg | `sudo apt-get install -y ffmpeg` |
-| Audio generation only | An ElevenLabs key from the password store | See "Secrets" below |
+| Audio generation and the audio check (`audio:qa`) only | An ElevenLabs key from the password store | See "Secrets" below |
 | GitHub | `gh`, signed in, with rights to read the repository's Actions setting | `sudo apt-get install -y gh && gh auth login` |
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
 | Local speech packages only | The same Whisper image as production | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0` |
@@ -130,7 +130,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
   - `npx playwright test` skips all this. Use `npm run test:e2e -- <options>`.
 
   If the script prints that the machine does not allow a private network, the tests still run, but a container can fail them. Nothing is retried: a failed or flaky test is a failure.
-- **Firefox** runs only `story-audio.spec.ts`; everything else runs in Chromium (`projects` in `app/playwright.config.ts`). For one browser: `npm run test:e2e -- --project=firefox`.
+- **Firefox** runs only `story-audio.spec.ts` and `offline-audio.spec.ts`; everything else runs in Chromium (`projects` in `app/playwright.config.ts`). For one browser: `npm run test:e2e -- --project=firefox`.
 - **Six unit test workers** (`app/vite.config.ts`), for the same reason as the four browser workers below. If a unit test times out, look for a wait or for too much work; do not raise its limit.
 - **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`. For the same reason a test may take 60 seconds, and one `expect` 15.
 - **No sound, and no sound device.** Browsers in tests are muted: `--mute-audio` and `--disable-audio-output` for Chromium, and `media.volume_scale` set to `0.0` for Firefox, all in `app/playwright.config.ts`. In Firefox `e2e/helpers/test.ts` also mutes each audio element, because volume 0 still opens a device. The tests pass on a machine that has none. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
@@ -184,7 +184,7 @@ A table that stores anything about a user:
 
 A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
 
-An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. `sendAnswer` keeps it on the device until the server has answered, and `sendWaiting` sends what is left on the next page and when the connection returns, so send anything a learner answers through it. An event made in another account is refused with 409 and the code `wrong_account`, and the page that sent it drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
 
 `/api/attempts` takes an answer to an exercise (`exerciseId`) or to a drill item (`ref`). See [How an answer is recorded](content-authoring.md#how-an-answer-is-recorded). Whatever stores another kind of answer calls `logEvent`, then `updateSkills` with its skill tags and `reviewItems` with its cards, in one transaction, as `drills/record.ts` does.
 
@@ -193,6 +193,8 @@ Answers given without an account stay in the browser (`app/src/lib/guest-progres
 A review card is one row of `user_srs_state`: a learner, an item, a skill, a modality (`text` or `audio`) and a direction. Only `scheduleReview` in `app/src/lib/server/progress/schedule-review.ts` may move a due date. Call it after `logEvent`, in the same transaction; it also writes `review_log`. The dates come from FSRS-6 in `app/src/lib/engine/scheduler.ts`, where `PRACTISES` says which modality and direction each exercise type trains.
 
 Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first time it is reviewed, and keeps its old due date until then. Old rows all say `text`, although listening and speaking exercises wrote some of them. The two cannot be separated after the fact, so they stay as they are, and new audio answers get a row of their own. That happens only for items with audio to play: a grammar item in a listening exercise stays a `text` card.
+
+`scheduleReview` also sets a card aside (`suspended_at`) at a wrong answer from its eighth lapse on, and gives an item with audio a card by ear once its text card holds for a week. Whatever lists due cards must leave set-aside items out with `notSetAside`. A card by ear needs a recording of exactly its text (`heardAsWritten`), and the numbers Today and `/review` show come from `dueToday`.
 
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
@@ -225,7 +227,22 @@ If `app/drizzle/` conflicts:
 
 ## Pages and caching
 
-A page of a signed-in learner has their address in it (the root layout). `app/src/hooks.server.ts` therefore sends every HTML answer to a signed-in request with `Cache-Control: private, no-store`, unless the route sets that header itself. Do not set it page by page. An endpoint that answers with something about the learner sets it itself, as `/api/word` does.
+The root layout includes the learner's address. `app/src/hooks.server.ts` overrides route headers with
+`private, no-store` on signed-in responses and any response setting a cookie. Only successful visitor HTML
+for the lesson, story, dictionary and grammar routes in `PUBLIC_PAGES` gets shared caching, varying by cookie.
+Keep personalised routes out of that list. See the [runbook](runbooks/hal-deploy.md#caching-proxy-owner-step).
+
+## Without a connection
+
+`app/src/lib/offline/` and `app/src/service-worker.ts`, switched on by `offline` in `PUBLIC_FEATURES` (see "Switching on an area of the menu"). The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
+
+- **Saved pages** are in IndexedDB (`lh-offline`) with their owner, the account's marker or `none`, and the worker shows them only to that owner. It asks who is signed in last, just before it answers; where it cannot read cookies it sends `askPage` (`fallback.ts`), which holds nothing private and asks itself. Keep that order in anything you add. The page saves them, not the worker, because browsers stop a worker that takes long. Recordings and pictures are in the cache `lh-files`. To make another kind of page savable, put `SaveOffline` on it and add its content version to `/api/offline` (a page that goes with another, as a story's dictation does, only goes in that one's `also`): a saved page is saved again when that version or the build changes.
+- **Leaving nothing behind**: whatever ends a session calls `endSessionCookie`. The next page sees its cookie and removes saved pages, unsent answers and visitor progress (`swept` in `db.ts`). Anything new you keep on the device goes into `wipe` there, and on the About page. Work that takes long reads `generation` first and stores with `putPage`, so that nothing comes back after a wipe.
+- **Answers that wait** (`queue.ts`): only the addresses in `CAN_WAIT`, whose server side must count the same event once. One that can be neither sent nor kept stays in the open page, which says so (`$unsaved`). One tab sends at a time.
+- **`$offline`** (`status.ts`) is true when the browser says so and the site cannot be reached. Where a request can fail because of that, say `NEEDS_CONNECTION`. A page that is useless without the server goes in the list in `Offline.svelte`; do not promise there something that is switched off.
+- The worker may not import `$app/...` or `$env/dynamic/...`, also not through another module.
+- **Tests run without the worker** (`serviceWorkers: 'block'` in `app/playwright.config.ts`), so no test can pass because of a stored page. `offline.spec.ts`, `offline-audio.spec.ts` and one test of `help.spec.ts` allow it. `npm run dev` has none either. In Firefox `context.setOffline` does not reach the worker: stop the server instead.
+- A recording from another host (`PUBLIC_AUDIO_BASE_URL`) can be saved only if that host sends `Access-Control-Allow-Origin`. Firefox passes one to the worker only if the `<audio>` has `crossorigin`, so a new player sets it from `$savedHere`, as `AudioButton.svelte` does.
 
 ## Adding an endpoint
 
@@ -249,6 +266,12 @@ So:
 - **Then the whole page is loaded again**, which also ends anything the old page had queued, unless a text field has been changed. In that case the learner gets a notice first, and loads the page themselves. If a page holds something else that is lost on a reload, such as a conversation, put `data-unsaved` on its element while it does.
 
 The endpoint still checks `locals.user`. Answer events keep their `accountId`, because they can be stored and sent from a later page.
+
+## Temporary test files
+
+Use `mkdtempSync(join(tmpdir(), 'descriptive-name-'))` for a test's files. Vitest and Playwright share a setup script that gives each run its own `lh-tests-*` directory under the system temporary directory. They remove it after the workers finish, including on test failure. Keep failure reports outside that directory.
+
+`scripts/verify.sh` puts all steps under one `lh-verify-*` directory in `$TMPDIR` (normally `/tmp`). It counts entries in its private temporary directory before and after the tests, fails if any remain, and removes its directory on exit, including on interrupt. A forced kill can leave that run's directory behind.
 
 ## Adding a test
 
@@ -324,6 +347,8 @@ The package that builds an area:
 2. adds its name to `PUBLIC_FEATURES` in `scripts/dev-env.sh`, so that every worktree and test sees it;
 3. says in the release notes that `NYOLC_PUBLIC_FEATURES` in the production `.env` needs the name too.
 
+**One switch that is no area: `offline`.** Saving pages for use without a connection has no place in the menu, but `PUBLIC_FEATURES` switches it too (`OFFLINE` in `features.ts`). Without the name no service worker is registered, and one a browser still has is removed; no page offers "Save for offline"; `/offline` answers 404; the manual and the About page leave it out. `scripts/dev-env.sh` has it on, so tests see the feature. A registered worker stays in a visitor's browser, which is why it has its own switch: production gets `offline` in `NYOLC_PUBLIC_FEATURES` only once the app has been tried on the devices it is for (issue 349).
+
 The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
 
 The guard is `app/src/hooks.ts`, and works by address. It does not cover routes outside the area's own address, such as `/api/...`: an endpoint that must stay dark calls `isSwitchedOff('/read')` from `$lib/features` and answers 404.
@@ -356,7 +381,7 @@ The cards on the signed-in home page are files that the page finds by itself. Ad
 
 `composeSession` (`app/src/lib/server/today/compose.ts`) makes the plan on the home page: reviews, the next part of the current lesson, a story, a phrase to say. The session itself is in the browser tab (`app/src/lib/session/session.ts`), and its steps are ordinary pages with `?session=<id>` in their address. The root layout then shows `SessionBar.svelte` with "Next", so a page needs no code for it. A new kind of step needs only an address of its own: the bar finds the step by the page's path.
 
-`user_daily` holds one row per learner and day (UTC). `recordSession` (`app/src/lib/server/today/daily.ts`) is the only thing that writes it. The browser sends when the learner was at work, all stretches since the start. The server cuts them to the time since it started the session itself, which it knows from the signed `start` it gave out, adds only time after `counted_until`, and counts reviews, exercises and stories in its own tables, so a request sent twice or from two tabs adds nothing twice. `minutes` is computed by the database from `active_ms`: add to that one. A row with no minutes is a session that was started and left.
+`user_daily` holds one row per learner and day (UTC). What each answer, finished story, lesson and drill round adds to it is in `app/src/lib/server/habit/activity.ts` (`logEvent` calls it, so a new kind of answer is counted by itself). `recordSession` (`app/src/lib/server/today/daily.ts`) adds the time of a session beyond that. The browser sends when the learner was at work, all stretches since the start. The server cuts them to the time since it started the session itself, which it knows from the signed `start` it gave out, adds only time after `counted_until`, and counts reviews and exercises in its own tables, so a request sent twice or from two tabs adds nothing twice. `minutes` is computed by the database from `active_ms`: add to that one. A row with `active_ms` 0 is a session that was started and left.
 
 ## Public pages
 

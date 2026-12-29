@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { z } from 'zod';
 import { senseKey } from '$lib/engine/reader';
 import { liveWord, TooManyWords } from './state';
 
@@ -23,6 +24,14 @@ function senseKeyOf(value: unknown): string {
   return senseKey(value);
 }
 
+/** Made on the device, once for each thing the learner did. */
+function eventIdOf(value: unknown): string | undefined {
+  if (value === undefined) return undefined;
+  const { success, data } = z.guid().safeParse(value);
+  if (!success) error(400, '`eventId` is a UUID');
+  return data;
+}
+
 /** The JSON of a request, or null. The server's own size limit (BODY_SIZE_LIMIT, 512 kB) shows while reading: its 413 is kept. */
 export const jsonBody = (request: Request) =>
   request.json().catch((e) => {
@@ -35,7 +44,7 @@ export async function wordRequest(locals: App.Locals, request: Request) {
   if (!locals.user) error(401, 'Sign in to keep your words');
   const body = await jsonBody(request);
   const word = await wordOf(body?.entryId);
-  return { userId: locals.user.id, word, senseKey: senseKeyOf(body.senseKey), known: body.known as unknown };
+  return { userId: locals.user.id, word, senseKey: senseKeyOf(body.senseKey), known: body.known as unknown, eventId: eventIdOf(body.eventId) };
 }
 
 export async function bounded(write: Promise<void>): Promise<void> {
