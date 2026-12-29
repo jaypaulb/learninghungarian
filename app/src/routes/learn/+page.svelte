@@ -72,7 +72,7 @@
             {#each mod.lessons as lesson}
               <li class="flex items-center justify-between gap-3 py-3">
                 <span>
-                  <a href="/learn/{lesson.id}" lang={$t.of(lesson.textLang)} class="text-teal-700 hover:underline">{lesson.title}</a>
+                  <a href="/learn/{lesson.id}" lang={$t.of(lesson.textLang)} class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action hover:underline">{lesson.title}</a>
                   {#if lesson.progress === 'completed'}<span class="ml-1 text-success" title={$t('completed')}>✓<span class="sr-only">{$t('completed')}</span></span>
                   {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-warning-strong" title={$t('in progress')}>…<span class="sr-only">{$t('in progress')}</span></span>{/if}
                 </span>
