@@ -16,6 +16,8 @@ const fallbackMessages = Object.fromEntries(
   })
 );
 
+let workerEnvFound = false;
+
 export default defineConfig({
   plugins: [sveltekit({
     adapter: adapter(),
@@ -28,10 +30,18 @@ export default defineConfig({
     // Kit injects a module import even though this worker needs no public runtime settings.
     name: 'classic-service-worker',
     applyToEnvironment: (environment) => environment.name === 'serviceWorker',
+    buildStart() {
+      workerEnvFound = false;
+    },
     transform(code, id) {
-      if (id.endsWith('/env/service-worker.js')) {
-        return code.replace("import { env } from '/_app/env.js';", 'const env = {};');
-      }
+      if (!id.endsWith('/env/service-worker.js')) return;
+      const statement = "import { env } from '/_app/env.js';";
+      if (!code.includes(statement)) this.error('Classic service worker: Kit changed the runtime env import in ' + id);
+      workerEnvFound = true;
+      return code.replace(statement, 'const env = {};');
+    },
+    generateBundle() {
+      if (!workerEnvFound) this.error('Classic service worker: Kit did not supply the expected env/service-worker.js module');
     }
   }],
   define: { FALLBACK_MESSAGES: JSON.stringify(fallbackMessages) },
@@ -57,11 +67,13 @@ export default defineConfig({
             codeSplitting: {
               groups: [
                 // Kit sets the payload before dynamically importing the client runtime.
-                { name: 'payload', test: /@sveltejs\/kit\/src\/runtime\/client\/payload\.js$|vite\/preload-helper/, priority: 1 },
+                { name: 'payload', test: /@sveltejs\/kit\/src\/runtime\/client\/payload\.js$|vite\/preload-helper|rolldown\/runtime\.js$/, priority: 1 },
                 {
                   name: 'framework',
-                  test: /node_modules\/(svelte|esm-env)\/|env\/public|src\/lib\/(voice|features|i18n|translator|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/
+                  test: /node_modules\/(svelte|esm-env)\/|@sveltejs\/kit\/src\/runtime\/client\/client-entry\.js$|env\/public|src\/lib\/(voice|features|i18n|translator|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/
                 },
+                // A step name is always rendered with its formatter.
+                { name: 'session', test: /src\/lib\/session\/(session\.ts|StepName\.svelte)$/ },
                 {
                   name: 'hungarian',
                   test: /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence|entry)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio|speech\/record)/

@@ -9,7 +9,7 @@
 </script>
 
 {#snippet practise({ text, textLang }: { text: string; textLang?: string })}
-  {@const [before, after] = around($t, /* i18n */ 'practise {skill}', 'skill')}
+  {const [before, after] = $derived(around($t, /* i18n */ 'practise {skill}', 'skill'))}
   <!-- In the middle of a sentence English names are written small; German nouns are not. -->
   {before}<span lang={$t.of(textLang)}>{textLang ? text : text.toLowerCase()}</span>{after}
 {/snippet}

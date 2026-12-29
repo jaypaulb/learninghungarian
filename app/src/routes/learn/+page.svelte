@@ -43,8 +43,8 @@
   </p>
 
   {#each data.tiers as tier}
-    {@const all = tier.modules.flatMap((m) => m.lessons)}
-    {@const done = all.filter((l) => l.progress === 'completed').length}
+    {const all = $derived(tier.modules.flatMap((m) => m.lessons))}
+    {const done = $derived(all.filter((l) => l.progress === 'completed').length)}
     <section class="mt-8 scroll-mt-4" id={tier.tier}>
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text">{tier.tier}</h2>

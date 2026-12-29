@@ -102,8 +102,8 @@
 
   <ul class="mt-4 space-y-3" data-testid="verdicts">
     {#each data.scores.verdicts as v}
-      {@const ai = estimatesIn(v.id)}
-      {@const spoken = ai.some((s) => data.speaking[s.id]?.marks)}
+      {const ai = $derived(estimatesIn(v.id))}
+      {const spoken = $derived(ai.some((s) => data.speaking[s.id]?.marks))}
       <li class="rounded-lg p-4 {v.passed ? 'bg-success-tint text-success-strong' : 'bg-warning-tint text-warning-strong'}" data-verdict={v.id}>
         <!-- An AI's estimate never says "passed". -->
         <p class="font-bold">{spoken ? (v.passed ? 'Estimate: at or above this mark' : 'Estimate: below this mark') : v.passed ? 'Passed' : 'Not passed yet'}</p>
@@ -135,7 +135,7 @@
       {#if part.text}<p class="mt-3 whitespace-pre-line rounded-lg bg-card p-4" lang="hu">{part.text}</p>{/if}
       {#if part.audioText}<p class="mt-3 text-sm">The recording said: <q class="whitespace-pre-line" lang="hu">{part.audioText}</q></p>{/if}
       {#each part.items as item}
-        {@const score = data.scores.items[item.id]}
+        {const score = $derived(data.scores.items[item.id])}
         <article class="mt-3 rounded-lg border border-line bg-card p-4" data-review={item.id}>
           <p class="text-sm font-semibold {score.result === 'correct' ? 'text-success' : 'text-error'}">
             Question {item.n}: {score.result === 'correct' ? 'right' : score.result === 'accent' ? 'check the accents' : score.got ? 'partly right' : 'not right'}
@@ -166,8 +166,8 @@
       </p>
     {/if}
     {#each tasksOf(section) as task, t}
-      {@const { text, spelling } = data.texts[task.id]}
-      {@const mark = data.scores.writing?.[task.id]}
+      {const { text, spelling } = $derived(data.texts[task.id])}
+      {const mark = $derived(data.scores.writing?.[task.id])}
       <article class="mt-6" data-task={task.id}>
         <h3 class="text-lg font-semibold text-text-strong">Task {t + 1}: {task.prompt.en}</h3>
         <p lang="hu">{task.prompt.hu}</p>

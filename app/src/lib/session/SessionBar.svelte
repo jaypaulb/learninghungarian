@@ -74,7 +74,7 @@
 <svelte:document onvisibilitychange={visibility} />
 
 {#if session && index >= 0}
-  {@const next = session.steps[index + 1]}
+  {const next = $derived(session.steps[index + 1])}
   <nav aria-label={$t('Today’s session')} class="sticky bottom-14 z-10 mt-8 border-t border-action-line bg-action-tint md:bottom-0" data-session-bar data-testid="session-bar">
     <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-2 md:px-8">
       <p class="min-w-0 text-sm text-text-strong">

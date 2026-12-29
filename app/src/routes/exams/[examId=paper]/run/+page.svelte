@@ -45,7 +45,7 @@
     {/if}
     <div class="mt-4">
       {#key data.attempt.sectionId}
-        {@const running = data.attempt.running}
+        {const running = $derived(data.attempt.running)}
         {#if running.talk}
           <SpeakingSection
             examId={data.paper.id}

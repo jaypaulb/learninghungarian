@@ -115,7 +115,7 @@
     {#if failure}<p role="alert" class="mt-2 text-sm text-error">{failure}</p>{/if}
 
     {#if result}
-      {@const summary = result.analysed.summary}
+      {const summary = $derived(result.analysed.summary)}
       <section class="mt-6 rounded-xl bg-info-tint p-4 text-sm text-info-strong" aria-labelledby="summary" data-testid="summary">
         <h2 id="summary" class="font-semibold">{count(summary.words)} {summary.words === 1 ? 'word' : 'words'}</h2>
         <p class="mt-1">You know {summary.known}% of them.</p>

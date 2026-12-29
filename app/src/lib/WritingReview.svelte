@@ -27,7 +27,7 @@
 </script>
 
 {#snippet correction(i: number)}
-  {@const c = marking!.corrections[i]}
+  {const c = $derived(marking!.corrections[i])}
   <p><span lang="hu" class="line-through">{c.original}</span> → <strong lang="hu">{c.corrected}</strong></p>
   <p class="text-sm">{c.reason}</p>
 {/snippet}

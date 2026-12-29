@@ -13,13 +13,13 @@
 />
 
 {#snippet action({ action, course }: { action: string; course?: { text: string; lang?: string } })}
-  {@const at = course ? action.indexOf(course.text) : -1}
+  {const at = $derived(course ? action.indexOf(course.text) : -1)}
   {#if course && at >= 0}{action.slice(0, at)}<span lang={$t.of(course.lang)}>{course.text}</span>{action.slice(at + course.text.length)}{:else}{action}{/if}
 {/snippet}
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
   {#if data.today}
-    {@const { cards, steps, minutes, completed, total, doneFrom } = data.today}
+    {const { cards, steps, minutes, completed, total, doneFrom } = $derived(data.today)}
     <h1 class="text-3xl font-bold tracking-tight text-action"><span lang="hu">Szia!</span> {$t('Welcome back.')}</h1>
     {#if data.pace}
       <p class="mt-2 text-sm"><a href="/exams/plan" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline" data-testid="pace">{data.pace}</a></p>

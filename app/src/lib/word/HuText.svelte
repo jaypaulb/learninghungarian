@@ -132,7 +132,7 @@
       e.preventDefault();
       tap(word, 0);
     }}
-    >{#each pieces(text) as piece}{#if piece.word}{@const open = openKey === `${id}:${piece.at}`}<span
+    >{#each pieces(text) as piece}{#if piece.word}{const open = $derived(openKey === `${id}:${piece.at}`)}<span
           data-at={piece.at}
           data-open={open || undefined}
           data-speaking={(spoken && piece.at >= spoken[0] && piece.at < spoken[1]) || undefined}

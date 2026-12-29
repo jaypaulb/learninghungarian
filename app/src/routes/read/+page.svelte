@@ -81,7 +81,7 @@
         <div class="flex flex-wrap items-center gap-2 text-sm">
           <span class="w-14 text-text-muted">{row.label}</span>
           {#each [[null, 'All'] as const, ...row.choices] as [value, label] (label)}
-            {@const on = data.filters[row.key] === value}
+            {const on = $derived(data.filters[row.key] === value)}
             <a
               href={address({ ...data.filters, [row.key]: value })}
               aria-current={on ? 'true' : undefined}

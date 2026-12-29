@@ -1,5 +1,6 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { Script } from 'node:vm';
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
@@ -58,6 +59,13 @@ test.describe('nothing switched on', () => {
     await expect(page.getByRole('heading', { name: 'Without a connection' })).toHaveCount(0);
     await page.goto(`${site.url}/about`); // "also" would point at the paragraph on saved pages, which is not shown
     await expect(page.getByText('Signed in, your browser keeps each answer')).toBeVisible();
+  });
+
+  test('the built service worker parses as a classic script without module imports or exports', async ({ request }) => {
+    const response = await request.get(site.url + '/service-worker.js');
+    expect(response.ok()).toBe(true);
+    const code = await response.text();
+    expect(() => new Script(code, { filename: 'service-worker.js' })).not.toThrow();
   });
 
   test.describe('a browser that still has the worker from when saving was on', () => {

@@ -58,7 +58,7 @@
       <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
         <p class="min-w-0 break-words"><span lang="hu" class="text-lg text-text-strong">{#if tap}<HuText text={item.hu} />{:else}{item.hu}{/if}</span>{#if item.en}<span class="sr-only">: </span><span class="block text-sm text-text-muted">{item.en}</span>{/if}</p>
         {#if accountId && item.cardId}
-          {@const mine = has(item)}
+          {const mine = $derived(has(item))}
           <button type="button" class={button} disabled={!ready} aria-disabled={mine || busy} onclick={() => mine || add(item.cardId!)}
             >{mine ? '✓ In your review' : 'Add to my review'}<span class="sr-only">&nbsp;<span lang="hu">{item.hu}</span></span></button
           >

@@ -58,7 +58,7 @@
     {/if}
   </p>
   {#if !left}
-    <form method="POST" action="?/minutes" use:enhance class="mt-5">
+    <form method="POST" action="?/minutes" {@attach enhance()} class="mt-5">
       <fieldset class="flex flex-wrap items-center gap-2 text-sm">
         <legend class="mb-2 text-text-muted">{$t('Session length')}</legend>
         {#each LENGTHS as length}
