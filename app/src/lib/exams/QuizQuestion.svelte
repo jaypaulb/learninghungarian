@@ -4,6 +4,7 @@
   import { scoreItem, type Answer, type Item, type ItemScore } from '$lib/engine/exam-rules';
   import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
   import ExamItem from './ExamItem.svelte';
+  import Explanation from './Explanation.svelte';
 
   let {
     question,
@@ -53,10 +54,11 @@
           {score.result === 'correct' ? '✓ Right' : score.result === 'accent' ? 'Almost: check the accents' : score.got ? 'Partly right' : 'Not right'}
         </p>{' '}
         {#if score.result !== 'correct'}<p class="mt-1">Right answer: <span lang="hu" class="font-semibold">{score.right}</span></p>{' '}{/if}
-        <p class="mt-1">{question.explanation}</p>{' '}
+        <p class="mt-1"><Explanation text={question.explanation} /></p>{' '}
         <p class="mt-1 text-text-muted">
           Checked in:
-          {#each question.sources as source, i}{i ? ', ' : ' '}<a href={source.url} rel="external" class="text-action underline">{source.title}</a>{/each}
+          <!-- Orca announces the whole line. Suppress separate live updates for its links. -->
+          {#each question.sources as source, i}{i ? ', ' : ' '}<a href={source.url} rel="external" aria-live="off" class="text-action underline">{source.title}</a>{/each}
         </p>
       </div>
     {/if}
