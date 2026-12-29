@@ -191,6 +191,19 @@ Until the import finishes, lookups still use the previous tables.
 - the [pronunciation service](#pronunciation-service-off-until-the-owner-decides), installed, started and healthy before
   `NYOLC_PRON_BASE_URL` names it. Without that setting the release runs with the hints off, and needs only the new file.
 
+### Areas that wait for the owner
+
+An image can hold more than the site shows. These stay out of `NYOLC_PUBLIC_FEATURES` until the owner decides. Off, their pages answer 404 and
+no other page mentions them. Their tables come with the image all the same.
+
+| Name | What it switches on | Before it goes on |
+|---|---|---|
+| `offline-reviews` | Saving the cards due now, and grading them without a connection | `offline` must be on too |
+| `classes` | A teacher's classes, for ages 16 and up | The owner's decision |
+| `podcast` | The story podcast and its feeds | `read` must be on; the audio is built and mounted first ([how](../story-authoring.md#story-podcast-draft-off-by-default)); a listening check |
+
+The hints on sounds have [a setting of their own](#pronunciation-service-off-until-the-owner-decides), and so do [spoken replies](#spoken-replies).
+
 ### Going back
 
 Migrations only add, so an older image can usually run on the newer database and nobody loses an answer.
@@ -430,7 +443,8 @@ compose up -d nyolc-pron
   for example `e-é s-sz gy`. Empty means the lists at the top of `services/pron/app.py`; `none` means none. `a-á`, `gy`
   and `ny`, and `s-sz` in sentences, can be named but miss the bar in the findings. Recreate
   `nyolc-pron` after a change. The site notices within a minute.
-- **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory. This was measured on a desktop, not on hal.
+- **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory, measured on a desktop. On hal (29 December 2026,
+  processor only, the template's limits) it was healthy after 12 seconds, and once warm a word took 0.15 s and a sentence 0.3 s.
 - **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded, and 2.0 GB of memory is enough.
 - If the service stops, is busy or answers nonsense, the site goes on, and says that it could not check. The site works on four recordings at
   a time and so does the service. It keeps no access log.
@@ -744,17 +758,17 @@ Not loaded at container start either. The release that first ships them, or ship
 this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
 are not linked):
 
-**Revision 10 release prerequisite.** Rebuild the sentence
-corpus against `data-wiktionary-hu-2026-10-30` with importer 10 before release. See the
-[revision comparison](../word-engine/importer-revision-10-differences.md). After deploying the image,
-load that pinned dictionary, import the matching corpus and restart the app.
+**The release that carries importer revision 10** (issue #361) needs, in this order: the new image; the
+dictionary import of section 10 from the pinned copy; this corpus import; the restart
+(`docker restart nyolc`); then section 12. Between the two imports the word pages keep their examples, but every
+link is only a suggestion.
 
-The example below is the historical revision 9 corpus (`v9 sha256:d451d0aca42075ce`).
-It gives only suggested links on revision 10. Substitute the newly published asset and filename
-when the revision 10 corpus is ready.
+**The dictionary must be the pinned copy** of section 10 (`data-wiktionary-hu-2026-10-30`, revision
+`v10 sha256:d451d0aca42075ce`), not the download from kaikki.org: a link is certain only in the dictionary the
+corpus was built with.
 
 ```bash
-gh release download data-tatoeba-hu-en-2026-12-28-r9 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
+gh release download data-tatoeba-hu-en-2026-12-28-r10 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
 on "docker exec -i nyolc sh -c 'cat > /tmp/sentences.jsonl.gz'" < /tmp/sentences/tatoeba-hu-en-2026-12-28.jsonl.gz
 on 'docker exec nyolc node scripts/dict/import-sentences.mjs --file /tmp/sentences.jsonl.gz'
 ```
@@ -816,7 +830,9 @@ compose up -d uptime-kuma && {
 ```
 
 **If the administrator is not created, stop it at once** with `compose stop uptime-kuma`, and only then look for the cause: until it
-has an administrator, the first caller on the stack's network can take that role.
+has an administrator, the first caller on the stack's network can take that role. Then **move its new data folder aside**
+(`on 'mv appdata/nyolc-uptime-kuma "appdata/nyolc-uptime-kuma.$(date +%s)"'`) before you start it again: stopped in its first seconds, its database is half made,
+and every later start ends with an error such as `index monitor_time_index already exists`. Do this only with a new one that has no history yet.
 
 It must print `administrator created`, a line for each monitor, and then their states. It is safe to repeat with the
 same password: it adds only what is missing. A monitor of the same name with another address or keyword is printed as `DIFFERENT`,

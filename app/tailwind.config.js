@@ -39,7 +39,7 @@ export default {
         error: { DEFAULT: v('error'), tint: v('error-tint') },
         info: { strong: v('info-strong'), tint: v('info-tint') }
       },
-      fontFamily: { sans: ['Inter', ...defaultTheme.fontFamily.sans] }
+      fontFamily: { sans: ['Inter', 'Inter Arial', 'Inter Roboto', ...defaultTheme.fontFamily.sans] }
     }
   },
   // cards: a table too wide for its place, shown as cards (src/lib/content/table-width.ts)
