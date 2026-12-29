@@ -47,7 +47,14 @@ version: 1
 status: reviewed
 sources:
 - Published questions of the citizenship exam, pairs 17 and 18, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
-- docs/exams/citizenship.md (the sources of the facts)
+- "Goal 1 (literature): Janus Pannonius (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Janus_Pannonius"
+- "Goal 1 (literature): Bálint Balassi (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Balassi_B%C3%A1lint"
+- "Goal 1 (literature): Szigeti veszedelem (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Szigeti_veszedelem"
+- "Goal 1 (literature): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 31, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=31"
+- "Goal 2 (civic-rights): The Fundamental Law of Hungary, Articles I(3), II, VIII(1) and IX(1), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (literature): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 32, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=32"
+- "Goal 3: Romanticism (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Romantika"
+- "Goal 4 (civic-rights): The Fundamental Law of Hungary, Articles XVI(3), XXX(1) and XXXI(1), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
 provenance:
   authoredBy: claude-opus-5-6
   validatedBy: codex (OpenAI)

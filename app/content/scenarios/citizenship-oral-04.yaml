@@ -32,8 +32,8 @@ phrases:
   en: On 15 March 1848 a peaceful revolution broke out in Pest.
 - hu: A szabadságharcot a Habsburgok 1849-ben orosz segítséggel verték le.
   en: The Habsburgs put down the war of independence in 1849 with Russian help.
-- hu: A köztársasági elnököt az Országgyűlés öt évre választja, és egyszer lehet újraválasztani.
-  en: Parliament elects the president for five years, and the president can be re-elected once.
+- hu: A köztársasági elnököt az Országgyűlés főszabály szerint öt évre választja, és egyszer lehet újraválasztani.
+  en: Parliament normally elects the president for five years, and the president can be re-elected once.
 - hu: A köztársasági elnök kifejezi a nemzet egységét, és a Magyar Honvédség főparancsnoka.
   en: The president expresses the unity of the nation and is the commander-in-chief of the Hungarian Defence Forces.
 - hu: A megbízatása többek között lemondással is megszűnhet.
@@ -43,7 +43,13 @@ version: 1
 status: reviewed
 sources:
 - Published questions of the citizenship exam, pairs 7 and 8, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
-- docs/exams/citizenship.md (the sources of the facts)
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 14, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=14"
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 15, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=15"
+- "Goal 2 (state-institutions): The Fundamental Law of Hungary, Articles 15(3), 15(4), 18(3) and 32(2), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 15, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=15"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 20, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=20"
+- "Goal 3: Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 18, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=18"
+- "Goal 4 (state-institutions): The Fundamental Law of Hungary, Articles 9(1), 9(2), 10 and 12(3), and point 34 of the closing provisions, https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
 provenance:
   authoredBy: claude-opus-5-6
   validatedBy: codex (OpenAI)

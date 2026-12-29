@@ -43,7 +43,12 @@ version: 1
 status: reviewed
 sources:
 - Published questions of the citizenship exam, pairs 5 and 6, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
-- docs/exams/citizenship.md (the sources of the facts)
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 12, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12"
+- "Goal 1: Hungarian language (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Magyar_nyelv"
+- "Goal 2 (state-institutions): The Fundamental Law of Hungary, Article 6(1), 6(3) and 6(5), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 12, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 13, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=13"
+- "Goal 4 (state-institutions): The Fundamental Law of Hungary, Articles 15(1), 16(3) and 20(1), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
 provenance:
   authoredBy: claude-opus-5-6
   validatedBy: codex (OpenAI)

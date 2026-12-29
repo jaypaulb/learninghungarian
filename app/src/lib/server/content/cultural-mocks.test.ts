@@ -41,9 +41,28 @@ it('the oral practice covers both questions of all 20 published pairs', () => {
     .find((t) => t.name === 'scenarios')!
     .discover('content', { includeDrafts: false })
     .filter((s: { id: string }) => s.id.startsWith('citizenship-oral-'));
-  for (const { id, goals } of oral) expect(goals, id).toHaveLength(4);
   const pairs = oral.flatMap(({ sources }) => sources[0].match(/pairs (\d+) and (\d+)/)!.slice(1).map(Number));
   expect(pairs.sort((a, b) => a - b)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+
+  // The four goals are the parts a and b of the two pairs; the topic of each part is in docs/exams/citizenship.md.
+  const times = (n: number, topic: string) => Array<string>(n).fill(topic);
+  const topicOf = {
+    a: [...times(3, 'europe'), 'emblems', ...times(9, 'turning-points'), ...times(2, 'arts-sciences'), ...times(4, 'literature'), 'emblems'],
+    b: [...times(13, 'state-institutions'), ...times(2, 'administration'), ...times(3, 'civic-rights'), ...times(2, 'citizenship')]
+  };
+  for (const { id, goals, sources } of oral) {
+    expect(goals, id).toHaveLength(4);
+    const parts = sources[0].match(/pairs (\d+) and (\d+)/)!.slice(1).flatMap((n) => [topicOf.a[+n - 1], topicOf.b[+n - 1]]);
+    parts.forEach((topic, i) => {
+      const file = parse(readFileSync(`content/citizenship/${topic}.yaml`, 'utf8')) as { sources: Record<string, { url: string }> };
+      const known = Object.values(file.sources).map((s) => s.url);
+      const cited = sources.filter((s) => s.startsWith(`Goal ${i + 1} (${topic}): `)).map((s) => s.split(', ').at(-1)!);
+      expect(cited, `${id}, goal ${i + 1}: no source of the topic ${topic}`).not.toEqual([]);
+      expect(cited.filter((url) => !known.includes(url)), `${id}, goal ${i + 1}: not a source of ${topic}`).toEqual([]);
+    });
+    // Every other source says which goal it is for.
+    expect(sources.slice(1).filter((s) => !/^Goal [1-4]( \([a-z-]+\))?: .+, https:\/\/\S+$/.test(s)), id).toEqual([]);
+  }
 });
 
 describe('mocks', () => {
