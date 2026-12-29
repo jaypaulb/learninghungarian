@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { LEAD, spokenAt } from './timings';
+import { blocksOf, repeatedDash } from '$lib/engine/reader';
+import { LEAD, spokenAt, stretchOf } from './timings';
 
 // three words: 0.3-0.5 s, 0.6-0.9 s, and after a pause 2.0-2.4 s
 const TIMES = [300, 500, 600, 900, 2000, 2400];
@@ -21,5 +22,17 @@ describe('spokenAt', () => {
 
   it('is none without times', () => {
     expect(spokenAt(undefined, 1)).toBe(-1);
+  });
+});
+
+describe('stretchOf', () => {
+  it('lands on the right word of a sentence whose repeated dash is left out', () => {
+    const before = { hu: '– Jó napot, – mondta –, kérek egy kávét.', speaker: null };
+    const hu = '– Köszönöm szépen!';
+    const skip = repeatedDash({ hu, speaker: null }, before);
+    expect(skip).toBe(2);
+    const blocks = blocksOf(hu, [{ t: 'Köszönöm', g: '' }, { t: 'szépen', g: '' }]);
+    const shown = hu.slice(skip);
+    expect(blocks.map((b) => shown.slice(...stretchOf(b, skip)!))).toEqual(['Köszönöm', 'szépen']);
   });
 });

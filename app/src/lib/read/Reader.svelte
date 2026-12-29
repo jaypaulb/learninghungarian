@@ -23,6 +23,7 @@
   import PlayIcon from './PlayIcon.svelte';
   import ReadingAloud from './ReadingAloud.svelte';
   import StoryPlayer, { silent } from './StoryPlayer.svelte';
+  import { stretchOf } from './timings';
   import { changeVisitorCounts, HIDE_DEFAULT, hideAfter, setHideAfter, visitorCounts, type Counts } from './visitor';
 
   type Story = {
@@ -80,10 +81,7 @@
   const spoken = (index: number) => (audio.current === index ? audio.word : -1);
   /** The same as a stretch of its text, for the plain view. */
   // `skip`: how much of the sentence's start the shown text leaves out.
-  const spokenStretch = (index: number, skip = 0): [number, number] | undefined => {
-    const block = sentences[index].blocks[spoken(index)];
-    return block && [block.at - skip, block.at + block.token.t.length - skip];
-  };
+  const spokenStretch = (index: number, skip = 0) => stretchOf(sentences[index].blocks[spoken(index)], skip);
 
   /** Listen first: the text waits until its clip has been heard. */
   const covered = (index: number) => listenFirst && !!sentences[index].audioUrl && !audio.heard[index];

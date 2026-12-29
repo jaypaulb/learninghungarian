@@ -16,3 +16,7 @@ export function spokenAt(times: number[] | undefined, seconds: number) {
   while (times[2 * (word + 1)] <= at) word++;
   return word < 0 || at > times[2 * word + 1] + LINGER * 1000 ? -1 : word;
 }
+
+/** Where the word being said stands in the shown text, which leaves out the first `skip` characters of the sentence. */
+export const stretchOf = (block: { at: number; token: { t: string } } | undefined, skip = 0): [number, number] | undefined =>
+  block && [block.at - skip, block.at + block.token.t.length - skip];
