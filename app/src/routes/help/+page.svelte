@@ -58,6 +58,8 @@
   <section aria-labelledby={id} class="mt-10 border-t border-line pt-6">
     <h2 {id} class="scroll-mt-4 text-lg font-semibold text-text-strong">{contents.find(([key]) => key === id)![1]}</h2>
     <div class="mt-3 space-y-3 leading-relaxed">{@render text()}</div>
+    <!-- A section whose picture has not been taken yet shows its text alone. -->
+    {#if screens[`./screens/${picture}-390.png`]}
     <picture>
       <source media="(min-width: 768px)" srcset={screens[`./screens/${picture}-1280.png`]} width="1280" height="800" />
       <img
@@ -69,6 +71,7 @@
         class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full"
       />
     </picture>
+    {/if}
   </section>
 {/snippet}
 
