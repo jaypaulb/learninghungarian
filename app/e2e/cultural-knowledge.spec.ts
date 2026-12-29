@@ -5,6 +5,7 @@ import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
+import { PLAN_EXAMS, type PlanExam } from '../src/lib/exams/plan';
 import { shots } from './helpers/screens';
 
 const TOPIC = '/exams/cultural-knowledge/symbols';
@@ -45,12 +46,13 @@ test('Today leads a learner who plans for this exam to the next topic, and nobod
   const headers = { 'X-Forwarded-User': `e2e-cultural-plan-${crypto.randomUUID()}@example.com` };
   await context.setExtraHTTPHeaders(headers);
   const card = page.getByRole('link', { name: /Topic: / });
-  const plan = async (exam: string) => {
+  const plan = async (exam: PlanExam) => {
     await page.goto('/exams/plan');
     await page.getByLabel('Exam', { exact: true }).selectOption(exam);
     await page.getByLabel('Any date').fill(new Date(Date.now() + 200 * 864e5).toISOString().slice(0, 10));
     await page.getByRole('button', { name: 'Save the plan' }).click();
-    await expect(page.getByTestId('plan')).toBeVisible();
+    // The previous plan stays visible until the save finishes.
+    await expect(page.getByTestId('plan').getByRole('heading', { level: 2 })).toContainText(PLAN_EXAMS[exam].name);
     await page.goto('/');
   };
   await plan('ecl');
@@ -149,7 +151,11 @@ test('a visitor takes a quiz: the English at a tap, and each answer explained at
   await expect(box.getByTestId('feedback')).toContainText('Not right');
   await expect(box.getByTestId('feedback')).toContainText(right);
   await expect(box.getByTestId('feedback')).toContainText(first.explanation.replaceAll('`', ''));
-  await expect(box.getByTestId('feedback').getByRole('link')).toHaveCount(first.sources.length);
+  const status = box.getByRole('status');
+  await expect(status).toContainText('Checked in:');
+  const sources = status.getByRole('link');
+  await expect(sources).toHaveCount(first.sources.length);
+  for (const link of await sources.all()) await expect(link).toHaveAttribute('aria-live', 'off');
   await expect(page.getByTestId('exam-notice')).toContainText('study aid, not legal advice');
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);

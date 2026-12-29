@@ -57,7 +57,8 @@
         <p class="mt-1"><Explanation text={question.explanation} /></p>{' '}
         <p class="mt-1 text-text-muted">
           Checked in:
-          {#each question.sources as source, i}{i ? ', ' : ' '}<a href={source.url} rel="external" class="text-action underline">{source.title}</a>{/each}
+          <!-- Orca announces the whole line. Suppress separate live updates for its links. -->
+          {#each question.sources as source, i}{i ? ', ' : ' '}<a href={source.url} rel="external" aria-live="off" class="text-action underline">{source.title}</a>{/each}
         </p>
       </div>
     {/if}
