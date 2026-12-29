@@ -14,7 +14,7 @@ I have made a free website for learning Hungarian, from the first letters to B2:
 
 [Jaypaul: one sentence on who you are and why you are writing to this person]
 
-Please know this before you look. The material was drafted with AI and checked by machine: word forms against a dictionary, and a second AI model reading it over. It is labelled "AI-drafted, provisional", and no Hungarian speaker has checked any of it yet. You will probably find mistakes.
+Before you look, you should know how it was made. The material was drafted with AI and checked by machine: word forms against a dictionary, and a second AI model reading it over. It is labelled "AI-drafted, provisional", and no Hungarian speaker has checked any of it yet. You will probably find mistakes.
 
 Three things may be useful to you:
 

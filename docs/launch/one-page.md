@@ -12,11 +12,11 @@ A lesson explains one topic, then checks your answers. Signed in, you can save w
 
 Five facts:
 
-1. **58 lessons**, A1 to B2, with checked exercises and review.
-2. **212 stories and dialogues** with audio in two synthetic voices. Tap a word for its meaning.
-3. **A dictionary of 40,159 words**, with tables of their forms.
-4. **88 drills and 81 grammar pages** for practising one point at a time.
-5. **14 mock exam papers** for the cultural knowledge exam and in the ECL format. They are our own, not official.
+1. 58 lessons, A1 to B2, with checked exercises and review.
+2. 212 stories and dialogues with audio in two synthetic voices. Tap a word for its meaning.
+3. A dictionary of 40,159 words, with tables of their forms.
+4. 88 drills and 81 grammar pages for practising one point at a time.
+5. 14 mock exam papers for the cultural knowledge exam and in the ECL format. They are our own, not official.
 
 AI conversation and writing feedback are there too. What you type goes to an AI company, and speaking recordings go to a speech service.
 
