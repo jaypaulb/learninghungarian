@@ -13,6 +13,7 @@ source scripts/dev-env.sh
 # use the real one.
 nlp_url="${NLP_BASE_URL:-}"
 unset NLP_BASE_URL ELEVENLABS_API_KEY
+export PRON_BASE_URL=mock
 
 steps=(setup types unit content stack browser a11y)
 fast=0

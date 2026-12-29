@@ -17,6 +17,7 @@ const ENDPOINTS = routeIds(import.meta.glob('./routes/**/+server.{js,ts}'));
 const NOT_JSON: Record<string, string[]> = {
   '/logout': FORM,
   '/api/speech': [MULTIPART],
+  '/api/pronounce': [MULTIPART],
   '/api/conversation/transcribe': [MULTIPART],
   '/exams/[examId]/run/transcribe': [MULTIPART]
 };
@@ -54,7 +55,7 @@ function refuseCrossSite({ request, url, route }: RequestEvent): void {
 }
 
 const HELPERS = new Set([
-  '/api/conversation', '/api/conversation/transcribe', '/api/feedback', '/api/read/analyze',
+  '/api/conversation', '/api/conversation/transcribe', '/api/feedback', '/api/pronounce', '/api/read/analyze',
   '/api/speak', '/api/speech', '/api/tutor', '/api/tutor/explain', '/api/writing'
 ]);
 

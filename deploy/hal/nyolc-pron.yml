@@ -1,0 +1,28 @@
+# nyolc-pron — pronunciation service (two wav2vec2 models, on the processor) for the site. Template:
+# docs/runbooks/hal-deploy.md, "Pronunciation service". The image is built locally and copied over. Internal
+# network only: no host port, no route.
+
+services:
+  nyolc-pron:
+    image: nyolc-pron:${NYOLC_PRON_TAG:-latest}
+    pull_policy: never
+    container_name: nyolc-pron
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    profiles: ["apps", "all"]
+    networks: [default]
+    environment:
+      TZ: $TZ
+      # Which contrasts get a hint in single words, and in sentences: for example "e-é s-sz gy", or "none". Empty: the
+      # lists at the top of services/pron/app.py. Only those with a measured limit (services/pron/limits.json) can be
+      # named. Without s-sz in either list the second model is not loaded, which halves the memory.
+      PRON_WORDS: ${NYOLC_PRON_WORDS:-}
+      PRON_SENTENCES: ${NYOLC_PRON_SENTENCES:-}
+    mem_limit: 4g
+    cpus: 4
+    labels:
+      - "dashboard.enabled=true"
+      - "dashboard.port=8002"
+      - "dashboard.category=AI"
+      - "dashboard.description=Hints on Hungarian sounds — nyolc"
+    # DOCKER-LABELS-PLACEHOLDER

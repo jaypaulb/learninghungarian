@@ -11,6 +11,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
+import { fakePron, sayItDrill, sayWord } from './helpers/say-it';
 import { shots } from './helpers/screens';
 import { startedEarlier } from './helpers/session';
 import { rightAnswer } from './helpers/drill';
@@ -278,6 +279,26 @@ test('manual: practice', async ({ page }) => {
     await picture(page, 'by-ear', undefined, 'P06');
   } finally {
     app.kill();
+  }
+});
+
+test('manual: saying the words of a sound pair', async ({ page }) => {
+  const drill = await sayItDrill();
+  const pron = await fakePron({ other: true });
+  const { url, app } = await startApp({ PUBLIC_FEATURES: 'practice', PRON_BASE_URL: pron.url });
+  try {
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email('help-say-it') });
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Saying the words of a sound pair' })).toBeVisible();
+    await expect(page.getByText('It is a hint, not a mark.')).toBeVisible();
+    await expect(page.getByText('The only sounds it knows are e/é, s/sz.')).toBeVisible();
+    await sayWord(page, url + drill.path);
+    await expect(page.getByTestId('say-it-hint')).toContainText('This sounded like');
+    await picture(page, 'say-it', page.getByTestId('say-it'), 'Z03');
+  } finally {
+    app.kill();
+    pron.close();
+    await drill.remove();
   }
 });
 

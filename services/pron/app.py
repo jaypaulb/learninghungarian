@@ -1,0 +1,146 @@
+"""Pronunciation service: whether one sound of a recording was said as another. A recording is never stored or logged."""
+
+import io
+import json
+import logging
+import os
+import threading
+import wave
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated
+
+os.environ["CUDA_VISIBLE_DEVICES"] = ""  # before torch: this runs on the processor only
+import numpy as np
+import torch
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+
+import judge
+
+HERE = Path(__file__).parent
+MODELS = Path(os.environ.get("PRON_MODELS", HERE / "models"))
+LIMITS = json.loads((HERE / "limits.json").read_text())  # from tools/pron-lab: lab.py limits
+MAX_SECONDS = 22
+WAIT_SECONDS = 3  # for the recordings before this one; the caller gives up soon after
+
+
+def contrasts(name, default):
+    """The contrasts that get a remark: the default below, or the setting (`none` for none at all). Only those with
+    measured limits can be named."""
+    listed = os.environ.get(name) or default
+    chosen = [] if listed == "none" else [tuple(c.split("-")) for c in listed.split()]
+    unknown = [s for c in chosen for s in c if s not in LIMITS["limits"]]
+    if unknown:
+        raise RuntimeError(f"{name}: no measured limit for {', '.join(unknown)} (services/pron/limits.json)")
+    return chosen
+
+
+# The bar, for both sounds of a contrast, as this service really behaves: the 95% interval of wrong remarks on correct
+# speech stays under 5%, and at least 80% of wrong clips are caught. a-á, gy and ny have limits but miss it (LIMITS["findings"]).
+WORDS = contrasts("PRON_WORDS", "e-é s-sz")  # in single words
+SENTENCES = contrasts("PRON_SENTENCES", "e-é s-sz")  # in whole sentences
+IN_WORDS = {s for c in WORDS for s in c}
+
+heard_by = {}
+one_at_a_time = threading.Lock()
+
+
+def kind_of(sound):
+    return "phones" if sound in ("s", "sz") else "letters"
+
+
+def load(kind):
+    from transformers import Wav2Vec2ForCTC
+
+    return Wav2Vec2ForCTC.from_pretrained(MODELS / kind).eval(), json.loads((MODELS / kind / "vocab.json").read_text())
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # A list without s/sz does not need the phoneme model, which halves the memory.
+    for kind in sorted({kind_of(s) for c in WORDS + SENTENCES for s in c}):
+        heard_by[kind] = load(kind)
+    yield
+    heard_by.clear()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+# `async`, so that recordings queued on the lock cannot use up the threads /health would need.
+@app.get("/health")
+async def health():
+    """`judged`: each sound that is judged in single words, with what it can be mistaken for (`ly` is `j`).
+    `words` and `sentences`: the contrasts, to tell the learner."""
+    return {
+        "status": "ok",
+        "models": sorted(heard_by),
+        "judged": {s: [r for r in judge.RIVALS[s] if r != "ly"] for s in sorted(IN_WORDS)},
+        "words": ["/".join(c) for c in WORDS],
+        "sentences": ["/".join(c) for c in SENTENCES],
+    }
+
+
+async def recording(request: Request):
+    """The body: a WAV of 16 kHz, 16 bit, one channel, which is what the app makes of every upload."""
+    body = b""
+    async for part in request.stream():
+        body += part
+        if len(body) > MAX_SECONDS * 32_000 + 1000:
+            raise HTTPException(413, "the recording is too long")
+    try:
+        with wave.open(io.BytesIO(body)) as wav:
+            if (wav.getframerate(), wav.getsampwidth(), wav.getnchannels()) != (16_000, 2, 1):
+                raise ValueError
+            return np.frombuffer(wav.readframes(wav.getnframes()), "<i2").astype(np.float32) / 32768
+    except (wave.Error, EOFError, ValueError):
+        raise HTTPException(415, "not a 16 kHz mono WAV") from None
+
+
+def listen(audio, words, w, i):
+    """The sound said instead of words[w][i], or None."""
+    sound = words[w][i][0]
+    kind = kind_of(sound)
+    if len(audio) < 3200 or audio.std() < 1e-4:  # under 0.2 s, or nothing on the microphone
+        return None
+    if not one_at_a_time.acquire(timeout=WAIT_SECONDS):
+        raise HTTPException(503, "busy")
+    # The server would log the traceback, and an error's message can quote the text.
+    try:
+        model, vocab = heard_by[kind]
+        x = torch.from_numpy((audio - audio.mean()) / np.sqrt(audio.var() + 1e-7))[None]
+        with torch.inference_mode():
+            logp = torch.log_softmax(model(x).logits[0], -1).numpy()
+        return judge.heard_instead(logp, vocab, kind, words, w, i, LIMITS["limits"][sound], LIMITS["closeness"][kind])
+    except Exception as error:
+        logging.getLogger("uvicorn.error").error("judging failed: %s", type(error).__name__)
+        raise HTTPException(500, "judging failed") from None
+    finally:
+        one_at_a_time.release()
+
+
+Text = Annotated[str, Query(min_length=1, max_length=300)]
+Audio = Annotated[np.ndarray, Depends(recording)]
+
+
+# Plain `def`: FastAPI runs these in a thread pool.
+@app.post("/word")
+def word(expected: Text, other: Text, audio: Audio):
+    """Whether `other`, which differs from `expected` in one sound, was said instead."""
+    place = judge.place_in_word(expected, other)
+    if not place or place[0][0][place[1]][0] not in IN_WORDS:
+        raise HTTPException(422, "not a pair this service judges")
+    words, i, wanted = place
+    said = listen(audio, words, 0, i)
+    return {"other": said is not None and said.replace("ly", "j") == wanted.replace("ly", "j")}
+
+
+@app.post("/sentence")
+def sentence(text: Text, audio: Audio):
+    """The remark on the one sound that is judged in this sentence, or null."""
+    place = judge.place_in_sentence(text, SENTENCES)
+    said = place and listen(audio, *place)
+    if not said:
+        return {"remark": None}
+    words, w, i = place
+    return {"remark": {"word": "".join(s[0] + s if doubled else s for s, doubled in words[w]), "sound": words[w][i][0], "heard": said}}

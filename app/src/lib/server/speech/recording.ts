@@ -13,8 +13,8 @@ export function refuseLargeRecording(request: Request) {
 }
 
 /** Only call this once the caller has something open that can use the text. */
-export async function recordingForm(userId: string, request: Request) {
-  const key = `transcribe:${userId}`;
+export async function recordingForm(userId: string, request: Request, use = 'transcribe') {
+  const key = `${use}:${userId}`;
   if (tooMany(key, 20, 60_000)) throw error(429, 'Too many recordings. Wait a minute and try again.');
   record(key);
 
@@ -23,10 +23,15 @@ export async function recordingForm(userId: string, request: Request) {
   return form;
 }
 
-export async function checkRecording(userId: string, form: FormData, lesson = false) {
+export function recordingIn(form: FormData): Blob {
   const audio = form.get('audio');
   if (!(audio instanceof Blob)) throw error(400, 'expected multipart { audio }');
   if (audio.size === 0 || audio.size > MAX_AUDIO_BYTES) throw error(400, 'audio must be 1 byte - 2MB');
+  return audio;
+}
+
+export async function checkRecording(userId: string, form: FormData, lesson = false) {
+  const audio = recordingIn(form);
   const mock = form.get('mockTranscript');
   return transcribe(userId, audio, typeof mock === 'string' ? mock : undefined, lesson).catch((e) => {
     if (e instanceof DailySpeechLimit) {

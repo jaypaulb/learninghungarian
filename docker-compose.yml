@@ -42,5 +42,14 @@ services:
     profiles: [nlp]
     mem_limit: 3g
 
+  # Pronunciation service (hints on single sounds). Only with `--profile pron`, and no published port either.
+  pron:
+    build: ./services/pron
+    profiles: [pron]
+    environment:
+      PRON_WORDS: ${PRON_WORDS:-}
+      PRON_SENTENCES: ${PRON_SENTENCES:-}
+    mem_limit: 4g
+
 volumes:
   pgdata:

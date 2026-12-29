@@ -144,6 +144,9 @@
       {:else}
         Signed in, your recording is turned into text by a speech model running on this site’s own server.
         The recording is not kept; only the result is saved.
+      {/if} {#if data.pronunciation}When you say a word in the sound drills, or answer a speaking exercise, your recording
+        also goes to a second speech model on this site’s own server, which listens to one sound and may give you a hint. That
+        recording is not kept either, and neither is the hint.
       {/if} In conversation practice, your lines, as you send them, and the lines before
       them are sent to the same AI provider to play the other person and to write your feedback (the same
       goes for your lines in the speaking part of a mock exam), so

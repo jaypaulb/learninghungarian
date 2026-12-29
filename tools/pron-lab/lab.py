@@ -4,6 +4,8 @@
     python lab.py listen     run both models over them (the slow part)
     python lab.py score      judge every sound of interest
     python lab.py report     the tables of docs/pron-lab/
+    python lab.py limits     write services/pron/limits.json, what the site's service decides by
+    python lab.py site       how often the site's own rule is right, from the saved output
     python lab.py time       seconds per clip, one clip at a time
 
 Data is in $PRON_LAB (default ~/.cache/magyarul/z02), never in the repository.
@@ -302,13 +304,81 @@ def seconds():
                 print(f"{name}, {threads} thread(s), {kind}: median {np.median(took[1:]):.2f} s for clips of {np.median(lengths[1:]):.1f} s", flush=True)
 
 
+def limits():
+    """From correct human speech only: the threshold of each recommended sound, and how far the models' own reading of a
+    correct single word may be from the word (98% of the Commons recordings)."""
+    import report
+
+    rows = [r for r in read_lines(OUT / "scores.jsonl") if r["kind"] == "right" and r["set"] != "tts"]
+    methods = {s: "confidence" if s in ("s", "sz") else "letters" for s in report.RECOMMENDED}
+    out = {"findings": "docs/pron-lab/findings-2026-12-29.md", "limits": {}, "closeness": {}}
+    for s, method in methods.items():
+        out["limits"][s] = round(report.threshold([report.value(r, method) for r in rows if r["sound"] == s], method), 2) + 0.0
+    for name in MODELS:
+        vocab = read_json(LAB / "hf" / name / "vocab.json")
+        far = []
+        for clip in read_lines(OUT / "clips.jsonl"):
+            words = core.sounds(clip["text"])
+            if clip["set"] == "commons" and words and len(words[0]) > 1:
+                far.append(core.unlike(np.load(heard_path(name, clip)), [core.tokens(words, vocab, name)]))
+        out["closeness"][name] = round(float(np.quantile(far, 0.98)), 2)
+    (HERE.parent.parent / "services/pron/limits.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
+    print(out)
+
+
+def site():
+    """The decision exactly as the site's service makes it (services/pron), on the saved output of the models."""
+    from report import show
+
+    rule = read_json(HERE.parent.parent / "services/pron/limits.json")
+    vocab = {name: read_json(LAB / "hf" / name / "vocab.json") for name in MODELS}
+    clips = read_lines(OUT / "clips.jsonl")
+
+    def decide(clip, words, w, i):
+        sound = words[w][i][0]
+        kind = "phones" if sound in ("s", "sz") else "letters"
+        return core.heard_instead(np.load(heard_path(kind, clip)).astype(np.float32), vocab[kind], kind, words, w, i, rule["limits"][sound], rule["closeness"][kind])
+
+    print("Single words: a remark names the sound that was really said\n\n| Expected | Remark on correct human words | Remark on wrong clips | Remark on another word altogether |\n|---|---|---|---|")
+    single = [(c, core.sounds(c["text"])) for c in clips if c["set"] in ("commons", "tts") and " " not in c["text"]]
+    single = [(c, w) for c, w in single if w and len(w) == 1 and len(w[0]) > 1]
+    human = [(c, w) for c, w in single if c["set"] == "commons"]
+    shuffled = random.Random(189).sample(human, len(human))
+    said = {(c["speaker"], c["text"]): c for c, _ in single}
+    listed = {p for pair in pairs() for p in (pair, pair[::-1])}
+    for sound in rule["limits"]:
+        places = [(c, w, i) for c, w in human for _, i in core.scorable(w) if w[0][i][0] == sound]
+        right = [decide(c, w, 0, i) is not None for c, w, i in places]
+        # the clip of another word whose sound was not chosen by us: silence and nonsense are like this
+        other = [decide(shuffled[k % len(shuffled)][0], w, 0, i) is not None for k, (c, w, i) in enumerate(places) if shuffled[k % len(shuffled)][0]["text"] != c["text"]]
+        wrong = []
+        for expected, actual in sorted(listed):
+            place = core.place_in_word(expected, actual)
+            if place and place[0][0][place[1]][0] == sound and place[2] in core.RIVALS[sound]:
+                words, i, rival = place
+                wrong += [decide(c, words, 0, i) == rival for (voice, text), c in said.items() if text == actual and voice != "Panda10"]
+        print(f"| `{sound}` | {show((sum(right), len(right)), 1)} | {show((sum(wrong), len(wrong)), 1)} | {show((sum(other), len(other)), 1)} |")
+
+    print("\nSentences: the one sound the text itself chooses, both contrasts of the default list together\n")
+    asked, flagged = collections.Counter(), collections.Counter()
+    for clip in clips:
+        place = clip["set"] in ("cv", "fleurs") and core.place_in_sentence(clip["text"], [("e", "é"), ("s", "sz")])
+        if place:
+            words, w, i = place
+            asked[words[w][i][0]] += 1
+            flagged[words[w][i][0]] += decide(clip, words, w, i) is not None
+    for sound, n in sorted(asked.items()):
+        print(f"- `{sound}`: remark on correct speech {show((flagged[sound], n), 1)}")
+    print("- all:", show((flagged.total(), asked.total()), 1))
+
+
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "report":
         import report
 
         report.main(read_lines(OUT / "clips.jsonl"), read_lines(OUT / "scores.jsonl"))
-    elif command in ("choose", "listen", "score", "time"):
-        {"choose": choose, "listen": listen, "score": score, "time": seconds}[command]()
+    elif command in ("choose", "listen", "score", "limits", "site", "time"):
+        {"choose": choose, "listen": listen, "score": score, "limits": limits, "site": site, "time": seconds}[command]()
     else:
         sys.exit(__doc__)

@@ -59,6 +59,8 @@ services:
       STT_BASE_URL: ${NYOLC_STT_BASE_URL:-}
       # language service (nyolc-nlp.yml): http://nyolc-nlp:8001
       NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
+      # hints on single sounds (nyolc-pron.yml): http://nyolc-pron:8002; empty = off
+      PRON_BASE_URL: ${NYOLC_PRON_BASE_URL:-}
       # areas switched on in the menu, comma-separated (app/src/lib/features.ts)
       PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
       # spoken AI replies: characters a month that ElevenLabs may be sent; 0 = off (docs/ai-routing.md)

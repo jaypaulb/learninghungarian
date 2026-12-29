@@ -36,6 +36,7 @@
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
+    ...(practice && data.hints.words.length ? [['say-it', 'Saying the words of a sound pair']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
@@ -495,6 +496,30 @@
       </p>
     {/snippet}
     {@render section('by-ear', 'by-ear', 'A price heard and typed in digits, with the Hungarian words shown below it.', byEar)}
+
+    {#if data.hints.words.length}
+      {#snippet sayIt()}
+        <p>
+          In the drills on sounds, after you say which word you heard, you can say it yourself. Press “Record”, say the
+          word, and press “Stop”. If one sound came out as the other of the pair, you see which word it sounded like, and
+          can play both. You need an account and a microphone.
+        </p>
+        <p>
+          <strong>It is a hint, not a mark.</strong> A computer listens, and it can be wrong. No hint does not mean that
+          everything was right. The only sounds it knows are <span lang="hu">{data.hints.words.join(', ')}</span>. On other words
+          there is nothing to record. Nothing you say here is kept or counted.
+        </p>
+        {#if data.hints.sentences.length}
+          <p>
+            The speaking exercises in lessons can show such a hint too, for <span lang="hu">{data.hints.sentences.join(', ')}</span>.
+            Only one sound of the sentence is checked, always the same one. We tested this on recordings of Hungarian
+            speakers, by comparing correct speech with a wrong text. We have not yet tested it on learners’ own mistakes, so
+            it may miss some. It never changes the result of the exercise.
+          </p>
+        {/if}
+      {/snippet}
+      {@render section('say-it', 'say-it', 'A word said aloud, with a hint that it sounded like the other word of the pair, and both clips to compare.', sayIt)}
+    {/if}
   {/if}
 
   {#if grammar}

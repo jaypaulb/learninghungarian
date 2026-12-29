@@ -354,6 +354,29 @@ compose up -d nyolc-nlp
 Set `NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in the stack's `.env` and recreate the site
 (`compose up -d --pull never nyolc`).
 
+## Pronunciation service (off until the owner decides)
+
+`deploy/hal/nyolc-pron.yml` runs two speech models on the processor, on the internal network only. It gives a hint on
+one sound of a recording ([findings](../pron-lab/findings-2026-12-29.md)). **Leave it off until the listening check
+(issue 468) and the test with learners are decided.**
+
+```bash
+docker build -t nyolc-pron:latest services/pron
+docker save nyolc-pron:latest | on 'docker load'
+put deploy/hal/nyolc-pron.yml "$SERVICES/nyolc-pron.yml"
+on "bash -s -- '$COMPOSE_FILE' nyolc-pron" < deploy/hal/add-include.sh
+compose up -d nyolc-pron
+```
+
+- **The switch** is `NYOLC_PRON_BASE_URL=http://nyolc-pron:8002` in the stack's `.env`. Recreate the site
+  (`compose up -d --pull never nyolc`). Empty means off: no hint, no text about it on Help or About.
+- **Which contrasts are judged** is set by `NYOLC_PRON_WORDS` (single words) and `NYOLC_PRON_SENTENCES` in the same file,
+  for example `e-é s-sz gy`. Empty means the lists at the top of `services/pron/app.py`; `none` means none. `a-á`, `gy`
+  and `ny` can be named but miss the bar in the findings. Recreate
+  `nyolc-pron` after a change. The site notices within a minute.
+- **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded.
+- If the service stops, the site goes on without hints.
+
 ## Speech to text
 
 Use the stack's `.env` for the following switches. After each change, run the configuration check

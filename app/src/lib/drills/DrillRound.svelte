@@ -7,6 +7,7 @@
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import HuText from '$lib/word/HuText.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import SayIt from './SayIt.svelte';
   import type { DrillItem } from './types';
 
   let { drillId, items, onAgain }: { drillId: string; items: DrillItem[]; onAgain: () => Promise<unknown> } = $props();
@@ -98,6 +99,7 @@
       {/if}
     </div>
     {#if answered}
+      {#if item.say}{#key index}<SayIt {...item.say} />{/key}{/if}
       <button bind:this={next} onclick={goOn} class="{button} mt-4">{index + 1 < items.length ? 'Next' : 'See your score'}</button>
     {/if}
   </div>

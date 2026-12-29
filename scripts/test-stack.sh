@@ -6,8 +6,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck source=scripts/dev-env.sh
 source scripts/dev-env.sh
-# Tests use the mock, even when dev-env.sh found a running language service.
+# Tests use the mock, even when dev-env.sh found a running service.
 unset NLP_BASE_URL ELEVENLABS_API_KEY
+export PRON_BASE_URL=mock
 
 PID_FILE="$LH_ROOT/.lh-test-stack.pid"
 LOG_FILE="$LH_ROOT/.lh-test-stack.log"

@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { inArray, eq } from 'drizzle-orm';
+import { parse } from 'yaml';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { getDb } from '$lib/server/db';
 import { contentReviews, drillFrames, drills, reviewQueueItems } from '$lib/server/db/schema';
@@ -99,6 +101,44 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
     const ref = `drill:${id}:which:kor-kór-kór`;
     await recordDrillAnswer(userId, ref, 'wrong');
     for (let n = 0; n < 5; n++) expect((await buildRound(id, userId, 1)).map((i) => i.ref)).toEqual([ref]);
+  });
+
+  it('offers a word to say only where its sound is judged, with confirmed clips, and never when that is off', async () => {
+    const all = ok('f', 'm', 'f2');
+    const word = (hu: string) => ({ hu, en: `en ${hu}` });
+    const real = ['vowel-length', 'gy-ty-ny', 's-sz-zs-cs', 'consonant-length'].flatMap(
+      (name) => parse(readFileSync(`content/drills/sounds-${name}.yaml`, 'utf8')).frames[0].pairs as typeof pairs
+    );
+    const id = await drill(all, all);
+    for (const hu of new Set(real.flat().map((w) => w.hu)))
+      for (const voice of ['f', 'm', 'f2']) {
+        const [item] = await getDb().insert(reviewQueueItems).values({ kind: 'audio', ownerId: id, ref: `${voice}/${hu}`, hu, audioUrl: `/audio/${voice}/${hu}.mp3`, contentHash: randomUUID() }).returning();
+        await getDb().insert(contentReviews).values({ itemId: item.id, contentHash: item.contentHash, hu, verdict: 'ok' });
+      }
+    const said = async () =>
+      (await itemsOf(id, framesOf([...real, [word('kor'), word('kór')]] as typeof pairs))).flatMap(({ ref, say }) => {
+        if (say) {
+          expect(ref).toContain(':which:');
+          for (const w of [say.word, say.other]) expect(w.url).toMatch(new RegExp(`^/audio/(f|m|f2)/${w.hu}\\.mp3$`));
+        }
+        return say ? [`${say.word.hu}>${say.other.hu}`] : [];
+      });
+    vi.stubEnv('PRON_BASE_URL', '');
+    expect(await said()).toEqual([]);
+    vi.stubEnv('PRON_BASE_URL', 'mock');
+    const usual = await said();
+    // Eight pairs e/é and five s/sz, both ways round. Nothing else: no other vowel, no gy or ny, and s against sz only.
+    expect(usual).toHaveLength(2 * (8 + 5));
+    expect(usual).toEqual(expect.arrayContaining(['fel>fél', 'fél>fel', 'kés>kész', 'kész>kés']));
+    expect(usual.filter((o) => !/^(\S*)(?:[eé]|sz?)(\S*)>\1(?:[eé]|sz?)\2$/.test(o))).toEqual([]);
+
+    // The list is the service's: with gy in it, gy is offered against each of its rivals, and never the rival itself.
+    vi.stubEnv('PRON_BASE_URL', 'http://pron.test');
+    vi.stubGlobal('fetch', async () => Response.json({ judged: { gy: ['g', 'd', 'ty', 'ny', 'j'] } }));
+    const withGy = await said();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    expect(withGy.sort()).toEqual('agy>ad agya>anya agya>atya agyag>anyag gyár>nyár gyomor>nyomor gyújt>nyújt hegy>hely lágy>lány légy>lény vágy>vád'.split(' ').sort());
   });
 
   it('needs three confirmed voices for each word', async () => {
