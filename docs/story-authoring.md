@@ -177,6 +177,14 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `questions` | None, or 3 to 5: `id`, `type` (`mcq`, `dropdown` or `fill_blank`), `lang`, `payload` as in a lesson, optional `skills`. |
 | `phrases` | None, or 3 to 5 useful phrases, each `n`, `hu` and `en`. `n` is the number of the phrase's review card: [see below](#the-number-of-a-phrase). |
 
+For a word or phrase that needs more context than its gloss gives, add an optional `notes` list. Each note pairs Hungarian `hu` with a short English explanation `en`. The reader shows the notes below the text in both modes. The pair goes to native review together. Notes need no recording.
+
+```yaml
+notes:
+  - hu: néni
+    en: a polite word for an older woman
+```
+
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator), optionally an `image` ([a picture above it](#in-story-yaml)) and `tokens`: one per word, in order, without punctuation. A token has:
 
 | Field | What it is |
@@ -281,7 +289,7 @@ For a story that passes:
 - **What the author states** in `pos`, `tags`, `checked`, `name`, `sound` and `newWords`. The report lists `checked` and `tags` answers, names and sound words. Read those lists.
 - **What the language service chose**: `volt` (was) as past tense and not as a participle, and the endings of a word that the dictionary lacks. The report lists these under "Forms not proved". It never decides between the plain present and the command form: it takes `olvassa` for plain present even in `azt akarom, hogy olvassa` (I want him or her to read it).
 - **Two-ending words** such as `könyvemet` (my book, as an object) are mostly not in the dictionary itself. Where the look-up works one out (`composed`), the check accepts the word, judges its endings (a possessive with a case ending is B1) and lists it as not proved. Where it does not, the word needs `checked` and the language service reads its endings.
-- **The title, questions and phrases.** They have no tokens, so neither their words nor their grammar are checked.
+- **The title, notes, questions and phrases.** They have no tokens, so neither their words nor their grammar are checked.
 - **Whether the Hungarian is right, natural or suitable.** That is the review.
 - **The levels themselves.** They are this project's own estimate ([word lists](word-engine/README.md#level-word-lists)). The grammar levels follow the course: a form has the level of the lesson that brings it in.
 

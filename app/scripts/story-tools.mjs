@@ -191,7 +191,7 @@ ${story.register ? `register: ${story.register} (${story.register === 'formal' ?
 grammar above the level (on purpose): ${story.newGrammar.join(', ') || 'none'}
 
 ${sentences.join('\n\n')}
-${questions.length ? `\nQuestions:\n${questions.join('\n')}\n` : ''}${phrases.length ? `\nPhrases:\n${phrases.join('\n')}\n` : ''}END STORY`;
+${questions.length ? `\nQuestions:\n${questions.join('\n')}\n` : ''}${phrases.length ? `\nPhrases:\n${phrases.join('\n')}\n` : ''}${story.notes?.length ? `\nReader notes (check each explanation):\n${story.notes.map((n) => `${n.hu} = ${n.en}`).join('\n')}\n` : ''}END STORY`;
 }
 
 if (import.meta.main) {

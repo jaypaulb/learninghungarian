@@ -132,6 +132,7 @@ describe('stories:review-prompt', () => {
     expect(prompt).toContain('sentence id | severity | problem | correction');
     expect(prompt).not.toContain('picture: ');
     expect(prompt).not.toContain('register: ');
+    expect(reviewPrompt(readStory('content/stories/A1/reader-test.yaml'))).toContain('néni = a polite word for an older woman');
     expect(reviewPrompt({ ...story, register: 'formal' })).toContain('register: formal (ön) throughout');
     const picture = (alt: string) => ({ file: 'stories/x.webp', alt, prompt: 'p', seed: 0 });
     const pictured = reviewPrompt({ ...story, illustration: picture('The cover.'), sentences: [{ ...story.sentences[0], image: picture('A cat.') }] });
