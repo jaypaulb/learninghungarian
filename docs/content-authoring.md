@@ -81,6 +81,9 @@ Never present our cultural exam's question types or points per question as the o
 `content/cultural/<topic>.yaml`, one file for each of the exam's six topics, named after its `id` (`symbols`, `history`, `literature-music`, `institutions`, `rights-duties`, `everyday-life`). The schema is `culturalSchema`. The app reads the files when it is built and shows a topic on `/exams/cultural-knowledge/<topic>`, with the stories whose `examTopic` it is.
 
 - `words`: 30 to 50 pairs of `hu` and `en`, from the topic's readers and `docs/exams/cultural-knowledge-exam.md`. The importer makes each one a review card (`vocab:cultural:<hu>`) with this `en` on its back, so a word may be several words long and need not be in the dictionary. No word may be in two topics.
+- `sources`: by a short key, the `title` and `url` of each page or document the questions were checked in. For the official study guide add the page, `#page=12`.
+- `questions`: 20, with the ids `<topic>-01` to `<topic>-20`; learners' answers are kept by id, so a replacement asks about the same fact where it can. An item has the shape of a mock exam's (above) and also `sources`, the keys of its own sources, and `payload.translation`, the English of the question and its choices, shown at a tap. Questions 01 to 10 are only in the quiz; 11 to 20 are also in the mocks. In both halves the first five give 2 points and the other five 3.
+- Write our own questions from the facts. Never copy or closely rephrase the official samples or the study guide. Ask nothing that changes with an election, and open every source again before a fact changes. A question whose fact no source confirms is replaced.
 
 ## Writing tasks
 
@@ -188,7 +191,7 @@ frames:
 
 - **numbers and prices:** `1500`, `1 500`, `1.500`, `1,500`, `12 ezer`; for a price also with `Ft`, `HUF`, `forint`, `,-` or `,00`;
 - **times:** `7:30`, `19:30`, `7.30`, `7h30`, `730`, `7 30`, `7 óra 30 perc`, `fél 8`; for a full hour `8` or `8 óra`; for twelve also `dél` and `éjfél`. A clip says neither morning nor evening, so both are right;
-- **words, always accepted:** what was said, with or without spaces and hyphens, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording;
+- **words, always accepted:** what was said, with or without spaces and hyphens, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording. For a time with ten or more minutes, the two numbers alone also count, as in `nyolc ötvenöt` (8:55).
 - **`két` and `kettő`:** in a listening question either will do, anywhere. In a `write` question `két` is right only before a noun (`két forint`, where `kettő` may stand too); alone it is `kettő`;
 - words without their accents, or with a wrong one, are "check your accents", as everywhere;
 - in a `write` item the digits are the question, so only words count.

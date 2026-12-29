@@ -841,6 +841,8 @@ export const grammarLevelsSchema = z
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing: ${missing.join(', ') || 'none'}; not a tag: ${extra.join(', ') || 'none'}` });
   });
 
+const bankItem = examItem.and(z.object({ sources: z.array(z.string()).min(1) }));
+
 /** content/cultural/<topic>.yaml: one topic of the cultural knowledge exam (docs/content-authoring.md). */
 export const culturalSchema = z
   .object({
@@ -852,6 +854,20 @@ export const culturalSchema = z
     words: z
       .array(z.object({ hu: hungarian, en: z.string().min(1) }).strict())
       .min(30)
-      .max(50)
+      .max(50),
+    // By key: where the facts of the questions were checked. A question names its own.
+    sources: z.record(z.string(), z.object({ title: z.string().min(1), url: z.string().url().startsWith('https://') }).strict()),
+    questions: z.array(bankItem).length(20)
   })
-  .strict();
+  .strict()
+  .superRefine((t, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    t.questions.forEach((q, i) => {
+      // Learners' answers are kept by this id, and the mocks name it.
+      const id = `${t.id}-${String(i + 1).padStart(2, '0')}`;
+      if (q.id !== id) fail(`question ${i + 1} must have the id ${id}, not ${q.id}`);
+      if (!(/** @type {{ translation?: string }} */ (q.payload).translation)) fail(`${q.id}: no translation`);
+      for (const key of q.sources) if (!t.sources[key]) fail(`${q.id}: no source ${key}`);
+    });
+    for (const key of Object.keys(t.sources)) if (!t.questions.some((q) => q.sources.includes(key))) fail(`source ${key} is not used`);
+  });

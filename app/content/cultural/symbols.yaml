@@ -1,6 +1,6 @@
 id: symbols
 title: { en: "National symbols and holidays", hu: "Nemzeti jelképek és ünnepek" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -49,3 +49,235 @@ words:
   - { hu: "tűzijáték", en: "fireworks" }
   - { hu: "Országház", en: "the Parliament building" }
   - { hu: "szent", en: "saint; holy" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  guide-p5: { title: "Official study guide (Budapest Government Office, September 2026), page 5", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=5" }
+  guide-p4: { title: "Official study guide (Budapest Government Office, September 2026), page 4", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=4" }
+  guide-p8: { title: "Official study guide (Budapest Government Office, September 2026), page 8", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=8" }
+  guide-p9: { title: "Official study guide (Budapest Government Office, September 2026), page 9", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=9" }
+  labour-code: { title: "Labour Code (Act I of 2012)", url: "https://njt.jog.gov.hu/jogszabaly/2012-1-00-00" }
+  guide-p10: { title: "Official study guide (Budapest Government Office, September 2026), page 10", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=10" }
+  guide-p6: { title: "Official study guide (Budapest Government Office, September 2026), page 6", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=6" }
+  guide-p26: { title: "Official study guide (Budapest Government Office, September 2026), page 26", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=26" }
+  guide-p27: { title: "Official study guide (Budapest Government Office, September 2026), page 27", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=27" }
+  guide-p12: { title: "Official study guide (Budapest Government Office, September 2026), page 12", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12" }
+  guide-p18: { title: "Official study guide (Budapest Government Office, September 2026), page 18", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=18" }
+  wikipedia-kokarda: { title: "Wikipedia: Kokárda", url: "https://hu.wikipedia.org/wiki/Kok%C3%A1rda" }
+questions:
+  - id: symbols-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p5]
+    explanation: "Red stands for strength ('erő'), white for loyalty ('hűség') and green for hope ('remény')."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit jelképez a piros szín a magyar zászlón?"
+      translation: "What does the red stand for on the Hungarian flag? (loyalty / hope / strength / peace)"
+      options: ["a hűséget", "a reményt", "az erőt", "a békét"]
+      correctIndex: 2
+  - id: symbols-02
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law gives the order from the top: red, white, green."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen sorrendben vannak a színek a magyar zászlón felülről lefelé?"
+      translation: "In what order are the colours on the Hungarian flag, from top to bottom? (green, white, red / red, white, green / white, red, green)"
+      options: ["zöld, fehér, piros", "piros, fehér, zöld", "fehér, piros, zöld"]
+      correctIndex: 1
+  - id: symbols-03
+    type: dropdown
+    points: 2
+    sources: [fundamental-law, guide-p4]
+    explanation: "The Holy Crown rests on the shield."
+    payload:
+      prompt: "A magyar címer tetején ___ látható."
+      translation: "At the top of the Hungarian coat of arms you can see ___. (the Holy Crown / a sword / a golden star)"
+      options: ["a Szent Korona", "egy kard", "egy arany csillag"]
+      correct: "a Szent Korona"
+  - id: symbols-04
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p8, guide-p9]
+    explanation: "Ferenc Kölcsey wrote the poem in 1823. Mihály Vörösmarty wrote the other well-known patriotic poem, the 'Szózat'."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta a Himnusz szövegét?"
+      translation: "Who wrote the words of the national anthem? (János Arany / Mihály Vörösmarty / Ferenc Kölcsey / Sándor Petőfi)"
+      options: ["Arany János", "Vörösmarty Mihály", "Kölcsey Ferenc", "Petőfi Sándor"]
+      correctIndex: 2
+  - id: symbols-05
+    type: mcq
+    points: 2
+    sources: [fundamental-law, labour-code]
+    explanation: "The Fundamental Law names three national holidays: 15 March, 20 August and 23 October. 1 May is a day off work, but not a national holiday."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az alábbi napok közül melyik nem nemzeti ünnep Magyarországon?"
+      translation: "Which of these days is not a national holiday in Hungary? (20 August / 23 October / 1 May / 15 March)"
+      options: ["augusztus 20.", "október 23.", "május 1.", "március 15."]
+      correctIndex: 2
+  - id: symbols-06
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p10]
+    explanation: "15 March: 1848–49. 20 August: the founding of the state and King Saint Stephen. 23 October: 1956."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik nemzeti ünnep mire emlékeztet? Párosítsa össze!"
+      translation: "What does each national holiday commemorate? Match them. 15 March / 20 August / 23 October. Choices: the revolution and war of independence of 1848–49 / the founding of the state / the peace treaty of Trianon / the revolution and freedom fight of 1956."
+      left: ["március 15.", "augusztus 20.", "október 23."]
+      right: ["az 1848–49-es forradalom és szabadságharc", "az államalapítás", "a trianoni békeszerződés", "az 1956-os forradalom és szabadságharc"]
+      pairs: [[0, 0], [1, 1], [2, 3]]
+  - id: symbols-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p9]
+    explanation: "Mihály Vörösmarty wrote the poem in 1836, and Béni Egressy set it to music."
+    payload:
+      prompt: "A Szózat szövegét ___ írta 1836-ban."
+      translation: "The words of the 'Szózat' were written by ___ in 1836."
+      answer: "Vörösmarty Mihály"
+      accept: ["Vörösmarty", "Mihály Vörösmarty"]
+  - id: symbols-08
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p4]
+    explanation: "Seen from the front, the left half of the shield has red and silver stripes. On the right half a silver double cross rises from the middle of a green triple hill. The crown rests on top."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Hol vannak a magyar címer részei, ha szemben állunk vele? Párosítsa össze!"
+      translation: "Where are the parts of the Hungarian coat of arms when we stand facing it? Match them. the red and silver stripes / the double cross / the Holy Crown. Choices: on the left side of the shield / on top of the shield / in the middle of the triple hill / in the middle of the flag."
+      left: ["a piros és ezüst sávok", "a kettős kereszt", "a Szent Korona"]
+      right: ["a pajzs bal oldalán", "a pajzs tetején", "a hármas halom közepén", "a zászló közepén"]
+      pairs: [[0, 0], [1, 2], [2, 1]]
+  - id: symbols-09
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Of the three national holidays, 20 August is the official state holiday."
+    payload:
+      prompt: "Magyarország hivatalos állami ünnepe ___ 20-a. (Írja ki a hónap nevét!)"
+      translation: "The official state holiday of Hungary is 20 ___. (Write out the name of the month.)"
+      answer: "augusztus"
+  - id: symbols-10
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p8, guide-p9]
+    explanation: "The anthem is Kölcsey's poem with Erkel's music. Béni Egressy wrote the tune of the 'Szózat' that is sung today."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki mit alkotott? Párosítsa össze!"
+      translation: "Who created what? Match them. the words of the anthem / the music of the anthem / the tune of the 'Szózat' sung today. Choices: Béni Egressy / Ferenc Liszt / Ferenc Erkel / Ferenc Kölcsey."
+      left: ["a Himnusz szövege", "a Himnusz zenéje", "a Szózat ma énekelt dallama"]
+      right: ["Egressy Béni", "Liszt Ferenc", "Erkel Ferenc", "Kölcsey Ferenc"]
+      pairs: [[0, 3], [1, 2], [2, 0]]
+  - id: symbols-11
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p5]
+    explanation: "Green stands for hope ('remény')."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit jelképez a zöld szín a magyar zászlón?"
+      translation: "What does the green stand for on the Hungarian flag? (hope / wealth / strength / loyalty)"
+      options: ["a reményt", "a gazdagságot", "az erőt", "a hűséget"]
+      correctIndex: 0
+  - id: symbols-12
+    type: mcq
+    points: 2
+    sources: [guide-p6]
+    explanation: "The crown is on show in the Parliament building."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol látható ma a Szent Korona?"
+      translation: "Where can the Holy Crown be seen today? (in the Parliament building / in Matthias Church / in the Hungarian National Museum / in Buda Castle)"
+      options: ["az Országházban", "a Mátyás-templomban", "a Magyar Nemzeti Múzeumban", "a Budavári Palotában"]
+      correctIndex: 0
+  - id: symbols-13
+    type: dropdown
+    points: 2
+    sources: [fundamental-law, guide-p10]
+    explanation: "20 August is the day of the founding of the state and of its founder, King Saint Stephen."
+    payload:
+      prompt: "Augusztus 20-án ___ emlékére is ünnepelünk."
+      translation: "On 20 August we also celebrate in memory of ___. (King Matthias Hunyadi / King Saint Stephen / King Béla IV)"
+      options: ["Hunyadi Mátyás király", "Szent István király", "IV. Béla király"]
+      correct: "Szent István király"
+  - id: symbols-14
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The double cross on the coat of arms is silver. It stands on a green triple hill."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen kereszt van a magyar címeren?"
+      translation: "What kind of cross is on the Hungarian coat of arms? (a golden double cross / a silver double cross / a plain black cross)"
+      options: ["arany kettős kereszt", "ezüst kettős kereszt", "egyszerű fekete kereszt"]
+      correctIndex: 1
+  - id: symbols-15
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p8, guide-p9]
+    explanation: "Ferenc Erkel set Kölcsey's poem to music. Egressy wrote the music of the 'Szózat'."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta a Himnusz zenéjét?"
+      translation: "Who wrote the music of the national anthem? (Ferenc Liszt / Béla Bartók / Béni Egressy / Ferenc Erkel)"
+      options: ["Liszt Ferenc", "Bartók Béla", "Egressy Béni", "Erkel Ferenc"]
+      correctIndex: 3
+  - id: symbols-16
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law, guide-p26, guide-p27]
+    explanation: "The revolution broke out on 23 October 1956. Soviet troops put it down in November."
+    payload:
+      prompt: "Melyik évben tört ki az a forradalom, amelyre október 23-án emlékezünk? ___"
+      translation: "In which year did the revolution that we remember on 23 October break out? ___"
+      answer: "1956"
+      accept: ["1956-ban", "'56", "’56", "'56-ban", "’56-ban", "ezerkilencszázötvenhat", "ezerkilencszázötvenhatban"]
+  - id: symbols-17
+    type: match
+    points: 3
+    sources: [guide-p10, guide-p12, guide-p18, guide-p26]
+    explanation: "Petőfi was one of the young leaders of 15 March 1848. 20 August is Saint Stephen's day. Imre Nagy led the government of the 1956 revolution."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kihez kapcsolódnak leginkább ezek az ünnepek? Párosítsa össze!"
+      translation: "Who are these holidays most connected with? Match them. 15 March / 20 August / 23 October. Choices: the first Hungarian king / Imre Nagy / János Hunyadi / Sándor Petőfi and the youth of March."
+      left: ["március 15.", "augusztus 20.", "október 23."]
+      right: ["az első magyar király", "Nagy Imre", "Hunyadi János", "Petőfi Sándor és a márciusi ifjak"]
+      pairs: [[0, 3], [1, 0], [2, 1]]
+  - id: symbols-18
+    type: fill_blank
+    points: 3
+    sources: [guide-p9]
+    explanation: "The 'Szózat' is often sung beside the national anthem on national holidays."
+    payload:
+      prompt: "Melyik híres hazafias verset írta Vörösmarty Mihály, és zenésítette meg Egressy Béni? ___"
+      translation: "Which famous patriotic poem was written by Mihály Vörösmarty and set to music by Béni Egressy? ___"
+      answer: "Szózat"
+      accept: ["a Szózat", "a Szózatot", "Szózatot"]
+  - id: symbols-19
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p5]
+    explanation: "Red: strength. White: loyalty. Green: hope."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mit jelentenek a magyar zászló színei? Párosítsa össze!"
+      translation: "What do the colours of the Hungarian flag mean? Match them. red / white / green. Choices: loyalty / hope / strength / peace."
+      left: ["piros", "fehér", "zöld"]
+      right: ["hűség", "remény", "erő", "béke"]
+      pairs: [[0, 2], [1, 0], [2, 1]]
+  - id: symbols-20
+    type: fill_blank
+    points: 3
+    sources: [guide-p18, wikipedia-kokarda]
+    explanation: "The cockade ('kokárda') is a round ribbon in the national colours, a symbol of the revolution of 1848–49."
+    payload:
+      prompt: "Mi a neve annak a piros-fehér-zöld szalagdísznek, amelyet március 15-én a kabátunkra tűzünk? ___"
+      translation: "What is the name of the red, white and green ribbon decoration that we pin on our coats on 15 March? ___"
+      answer: "kokárda"
+      accept: ["a kokárda", "nemzeti kokárda", "a nemzeti kokárda", "szalagrózsa", "a szalagrózsa", "szalagcsillag", "a szalagcsillag", "háromszínű rózsa", "a háromszínű rózsa"]
