@@ -183,7 +183,8 @@ test('manual: Today, review, the can-do list and the tutor, signed in', async ({
 test('manual: the placement test', async ({ page }) => {
   await page.goto(`${site.url}/placement`);
   await page.getByRole('button', { name: 'Start the test' }).click();
-  for (let i = 1; i <= 3; i++) {
+  // The test starts at A2: three it does not know there, then three at A1.
+  for (let i = 1; i <= 6; i++) {
     await expect(page.getByRole('heading', { name: `Question ${i}` })).toBeVisible();
     await page.getByRole('button', { name: 'I don’t know' }).click();
   }
