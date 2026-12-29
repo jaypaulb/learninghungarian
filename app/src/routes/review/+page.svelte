@@ -3,7 +3,7 @@
   import { OFFLINE_REVIEWS } from '$lib/features';
   import SaveOffline from '$lib/offline/SaveOffline.svelte';
   import { waiting } from '$lib/offline/queue';
-  import { dueOffline } from '$lib/offline/reviews';
+  import { dueOffline } from '$lib/engine/offline-reviews';
   import { LEECH_LAPSES, ratingFor, schedule } from '$lib/engine/scheduler';
   import Meta from '$lib/seo/Meta.svelte';
   import SentenceCredit from '$lib/dictionary/SentenceCredit.svelte';

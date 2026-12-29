@@ -4,7 +4,7 @@ import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { reviewLog, userSrsState } from '$lib/server/db/schema';
 import { schedule, NEW_CARD } from '$lib/engine/scheduler';
-import { dueOffline } from '$lib/offline/reviews';
+import { dueOffline } from '$lib/engine/offline-reviews';
 import { POST } from '../../../routes/api/review/+server';
 import { reviewQueue } from './review-queue';
 

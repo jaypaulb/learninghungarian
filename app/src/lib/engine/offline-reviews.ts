@@ -1,6 +1,6 @@
 import { LEECH_LAPSES, ratingFor, schedule, type CardState, type SelfGrade } from '$lib/engine/scheduler';
 import type { AnswerClass } from '$lib/engine/validate';
-import type { Waiting } from './db';
+import type { Waiting } from '$lib/offline/db';
 
 type Card = { srsItemId: string; skill: string; modality: string; direction: string; state?: CardState };
 
