@@ -12,7 +12,8 @@ import { useOwnDatabase } from '$lib/server/db/own-database';
 import { GET as offlineVersions } from '../../../routes/api/offline/+server';
 import { recordDictation } from '$lib/server/stories/listening';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
-import { audioId, audioUrlFor } from '../../../../scripts/audio-lib.mjs';
+import { audioId } from '../../../../scripts/audio-lib.mjs';
+import { clipUrl } from '../../../../scripts/clip-url.mjs';
 import { hasVoice, loadManifest } from '../../../../scripts/audio-manifest.mjs';
 import { contentTypes, readStory } from '../../../../scripts/content-types.mjs';
 import { recordPass } from '../../../../scripts/pass.mjs';
@@ -39,6 +40,8 @@ vi.mock('../../../../scripts/audio-manifest.mjs', async (original) => {
   return { ...real, loadManifest };
 });
 
+const manifest = loadManifest();
+const audioUrlFor = (text: string, voice = 'f') => clipUrl(manifest, audioId(text), voice);
 const type = contentTypes.find((t) => t.name === 'stories')!;
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
@@ -368,7 +371,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   it('gives each line of a real-life dialogue, and the card of a phrase in it, the voice of its speaker', async () => {
     const hello = 'Jó napot kívánok!'; // has both voices
     const [woman, man] = ['három óra', 'kétszáz forint']; // each has one
-    const voices = (hu: string) => ['f', 'm', 'n'].filter((v) => hasVoice(loadManifest(), audioId(hu), v));
+    const voices = (hu: string) => ['f', 'm', 'n'].filter((v) => hasVoice(manifest, audioId(hu), v));
     expect([hello, woman, man].map(voices)).toEqual([['f', 'm'], ['n'], ['m']]);
     const line = (hu: string, speaker: string, i: number) => ({
       id: `s${i}`, hu, en: 'x', speaker, tokens: hu.replace(/[!.]/, '').split(' ').map((t) => ({ t, g: 'x', lemma: t.toLowerCase() }))

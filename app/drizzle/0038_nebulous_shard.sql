@@ -1,0 +1,6 @@
+CREATE INDEX "dict_entries_starters_idx" ON "dict_entries" USING btree ("level","freq_rank","lemma","id") WHERE "dict_entries"."retired_at" is null and "dict_entries"."form_of" is null and "dict_entries"."level" is not null;--> statement-breakpoint
+CREATE INDEX "exercise_srs_items_srs_item_id_index" ON "exercise_srs_items" USING btree ("srs_item_id");--> statement-breakpoint
+CREATE INDEX "exercises_lesson_id_position_index" ON "exercises" USING btree ("lesson_id","position") WHERE "exercises"."retired_at" is null and "exercises"."lesson_id" is not null;--> statement-breakpoint
+CREATE INDEX "exercises_story_id_position_index" ON "exercises" USING btree ("story_id","position") WHERE "exercises"."retired_at" is null and "exercises"."story_id" is not null;--> statement-breakpoint
+CREATE INDEX "srs_items_entry_id_index" ON "srs_items" USING btree ("entry_id");--> statement-breakpoint
+CREATE INDEX "srs_items_unlinked_front_idx" ON "srs_items" USING hash (rtrim("payload"->>'front', '?!.… ')) WHERE "srs_items"."entry_id" is null;
