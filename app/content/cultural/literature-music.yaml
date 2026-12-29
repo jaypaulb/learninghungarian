@@ -1,6 +1,6 @@
 id: literature-music
 title: { en: "Literature and music", hu: "Irodalom és zene" }
-version: 2
+version: 4
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -58,7 +58,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p32]
-    explanation: "Sándor Petőfi wrote it in March 1848."
+    explanation: "Sándor Petőfi wrote it."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Ki írta a Nemzeti dal című verset?"
@@ -101,7 +101,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p34]
-    explanation: "'Rómeó és Júlia' is by the English writer William Shakespeare."
+    explanation: "'`Rómeó és Júlia`' is by the English writer William Shakespeare."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Ki írta a Rómeó és Júlia című drámát?"
@@ -112,7 +112,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p30, guide-p34]
-    explanation: "Kodály: 'Háry János'. Bartók: 'A kékszakállú herceg vára' (Bluebeard's Castle). Liszt: 'Magyar rapszódiák' (Hungarian Rhapsodies). 'A varázsfuvola' (The Magic Flute) is by Mozart."
+    explanation: "Kodály: '`Háry János`'. Bartók: '`A kékszakállú herceg vára`' (Bluebeard's Castle). Liszt: '`Magyar rapszódiák`' (Hungarian Rhapsodies). '`A varázsfuvola`' (The Magic Flute) is by Mozart."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik zeneszerző melyik művet írta? Párosítsa össze!"
@@ -134,7 +134,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p32]
-    explanation: "Madách: 'Az ember tragédiája' (The Tragedy of Man). Vörösmarty: 'Szózat'. Kölcsey: 'Himnusz'."
+    explanation: "Madách: '`Az ember tragédiája`' (The Tragedy of Man). Vörösmarty: '`Szózat`'. Kölcsey: '`Himnusz`'."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Ki írta ezeket a műveket? Párosítsa össze!"
@@ -156,7 +156,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p33, guide-p34]
-    explanation: "Voltaire: 'Candide'. Goethe: 'Faust'. Shakespeare: 'Rómeó és Júlia'. 'Édes Anna' is a Hungarian novel by Dezső Kosztolányi."
+    explanation: "Voltaire: 'Candide'. Goethe: 'Faust'. Shakespeare: '`Rómeó és Júlia`'. '`Édes Anna`' is a Hungarian novel by Dezső Kosztolányi."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik európai író melyik művet írta? Párosítsa össze!"
@@ -179,7 +179,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p32]
-    explanation: "The 'Szózat' is by Vörösmarty, the 'Himnusz' by Kölcsey, and 'Az ember tragédiája' by Madách."
+    explanation: "The '`Szózat`' is by Vörösmarty, the '`Himnusz`' by Kölcsey, and '`Az ember tragédiája`' by Madách."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Melyik művet írta Petőfi Sándor?"
@@ -190,7 +190,7 @@ questions:
     type: dropdown
     points: 2
     sources: [guide-p31]
-    explanation: "Ferenc Kazinczy led the language reform ('nyelvújítás')."
+    explanation: "Ferenc Kazinczy led the language reform ('`nyelvújítás`')."
     payload:
       prompt: "A magyar nyelvújítók élén ___ állt."
       translation: "At the head of the Hungarian language reformers was ___. (Miklós Radnóti / Miklós Zrínyi / Ferenc Kazinczy)"
@@ -200,7 +200,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p30]
-    explanation: "The 'Magyar rapszódiák' are by Ferenc (Franz) Liszt."
+    explanation: "The '`Magyar rapszódiák`' are by Ferenc (Franz) Liszt."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Melyik zeneszerző írta a Magyar rapszódiákat?"
@@ -222,7 +222,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p32, guide-p33]
-    explanation: "All three are 20th-century poets. 'A walesi bárdok' is by János Arany, from the 19th century."
+    explanation: "All three are 20th-century poets. '`A walesi bárdok`' is by János Arany, from the 19th century."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik költő melyik verset írta? Párosítsa össze!"
@@ -234,7 +234,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p34]
-    explanation: "Wolfgang Amadeus Mozart composed the music of 'A varázsfuvola'."
+    explanation: "Wolfgang Amadeus Mozart composed the music of '`A varázsfuvola`'."
     payload:
       prompt: "A varázsfuvola című opera zenéjét ___ szerezte."
       translation: "The music of the opera The Magic Flute was composed by ___."
@@ -244,7 +244,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p30, guide-p34]
-    explanation: "Beethoven: the Ninth Symphony. Mozart: 'A varázsfuvola' (The Magic Flute). Tchaikovsky: 'A hattyúk tava' (Swan Lake). 'Háry János' is by Kodály."
+    explanation: "Beethoven: the Ninth Symphony. Mozart: '`A varázsfuvola`' (The Magic Flute). Tchaikovsky: '`A hattyúk tava`' (Swan Lake). '`Háry János`' is by Kodály."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik zeneszerző melyik művet írta? Párosítsa össze!"
@@ -256,7 +256,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p32]
-    explanation: "'Az ember tragédiája' is the best-known work of Imre Madách."
+    explanation: "'`Az ember tragédiája`' is the best-known work of Imre Madách."
     payload:
       prompt: "Az ember tragédiája című drámát ___ írta."
       translation: "The play The Tragedy of Man was written by ___."

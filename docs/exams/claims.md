@@ -1,6 +1,6 @@
 # What the site may say about exams, and what it may not
 
-Last checked: 2026-12-28
+Last checked: 2026-12-29
 
 Pages about exams use only statements from the first list. Copy the sense, keep the date where one is given, and link the source. Tags point to the source lists in `cultural-knowledge-exam.md` (C), `ecl.md` (E), `origo.md` (O) and `citizenship.md` (Z), where every address has the date it was read.
 
@@ -26,8 +26,8 @@ Every exam page also says: "This page is a study aid, not legal advice." Rules c
 ### Citizenship: the constitutional basics exam
 
 13. Ordinary naturalisation requires an exam in basic constitutional knowledge, taken in Hungarian, unless the law exempts you. [Z1]
-14. The exam has a written and an oral part. You must pass both. The examining board can excuse someone from one part because of a physical disability, on a medical certificate. [Z2, Z3]
-15. The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian. [Z1]
+14. The exam has a written and an oral part. You must pass both. The chair of the examining board can excuse someone from one part because of a physical disability, on a medical certificate. [Z2, Z3]
+15. The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian. At a partly Hungarian-medium institution, the qualification must be from a Hungarian-language class. [Z1, Z2]
 16. In 2026 the fee was 161,400 forints. It is half of the monthly minimum wage, so it changes. [Z2, Z3]
 17. This is a different exam from the cultural knowledge exam for residence cards. [C2, Z1]
 18. Simplified naturalisation, for example for people with an ancestor who was a Hungarian citizen, does not require this exam. It does require knowledge of Hungarian. [Z1]
@@ -54,12 +54,24 @@ Every exam page also says: "This page is a study aid, not legal advice." Rules c
 30. Origó's accredited levels in Hungarian are B1, B2 and C1. Its A2 exam is not accredited. [O1]
 31. Only people who are not Hungarian citizens can take it. The minimum age is turning 14 in the year of registration. [O1, O3]
 
+### Citizenship: the day, the topics and the oral questions
+
+Read again on 2026-12-29.
+
+32. The exam has nine topics, set by decree: Hungary's place in the region, Europe and international organisations; national symbols and holidays; turning points in Hungarian history; leading Hungarians in art, music and science; Hungarian literature; the main institutions of the Fundamental Law; public administration; basic rights and duties; Hungarian citizenship. [Z2]
+33. Both parts are on the same day: the written part from 9:00 to 10:00, then the oral exams. You get at least 30 minutes to prepare for the oral part. [Z2, Z3]
+34. The Budapest Government Office publishes 20 pairs of questions. [Z4]
+35. The decree, the notice and the list of questions do not say how the written part is built, how many points it has or what its pass mark is, or how the 20 pairs are given out. [Z2, Z3, Z4] (Beside any practice paper, say that its questions, points and pass mark are our own.)
+36. You apply to the Budapest Government Office for a date it has published. The form and the copies must arrive at least five working days before that date, and at most 25 people can sit the exam on one day. [Z3]
+37. If you fail only one part, you can repeat that part on another date for half the fee. [Z2, Z3]
+38. The office runs free one-day preparation sessions. You have to register for them. [Z3]
+
 ### Which exam do I need? The situations
 
 Describe the situation and link the official page. Never tell a person what they themselves must do.
 
 - "You are applying for a national or EU residence card": the cultural knowledge exam (1 to 12). Link C1.
-- "You are applying for citizenship by ordinary naturalisation": the constitutional basics exam (13 to 17). Link Z3.
+- "You are applying for citizenship by ordinary naturalisation": the constitutional basics exam (13 to 17, 32 to 38). Link Z3.
 - "You are applying for citizenship by simplified naturalisation, because an ancestor was a Hungarian citizen": no constitutional basics exam, but knowledge of Hungarian (18, 20). Link Z1.
 - "You are married to a Hungarian citizen": it depends on how long and on your case. After at least ten years of marriage, or five with a child born to you both, there is a route without the exam that asks for knowledge of Hungarian. The route after at least three years of valid marriage and three years of continuous residence in Hungary before applying includes the exam. Link Z1.
 - "You want a certificate of your Hungarian for work, study or yourself": ECL or Origó (22 to 31). Ask whoever wants the certificate which one, and which level, they accept.
@@ -76,6 +88,7 @@ Describe the situation and link the official page. Never tell a person what they
 | People over 65, or people married to a Hungarian, are exempt from the cultural knowledge exam. | The decree lists three exemptions, and these are not among them [C2]. The authority rules out age and family ties [C1] |
 | Passing the cultural knowledge exam counts for citizenship. | No source read says so. They are separate exams under separate laws [C2, Z1] |
 | Our mock exam uses the real question types, or real exam questions. | We found no official list of them [C3] |
+| Our citizenship mocks follow the official written part, or 60% passes it. | Only its length is published [Z2, Z3] |
 | Pass our mock and you will pass the exam. | Nothing supports it |
 | ECL always needs 60% in every module. | Not for the state-recognised certificate in Hungary [E6] |
 | You pass ECL with 40% in a module and 60% overall. | Not outside Hungary, and not for the international certificate [E5, E6] |

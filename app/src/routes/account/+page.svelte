@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isSwitchedOff } from '$lib/features';
   import { ACCOUNT_COOKIE } from '$lib/account-marker';
   import Meta from '$lib/seo/Meta.svelte';
   import { enhance } from '$app/forms';
@@ -90,6 +91,12 @@
       <dd class="text-text">{new Date(data.user.createdAt).toLocaleDateString()}</dd>
     </div>
   </dl>
+  {#if !isSwitchedOff('/classes')}
+    <div class="mt-3 flex flex-wrap gap-x-6 font-semibold text-action underline">
+      <a class="py-3" href="/classes#join">Join a class</a>
+      <a class="py-3" href="/classes#teach">Teach a class</a>
+    </div>
+  {/if}
 
   <section class="mt-8 rounded-xl bg-card p-6 shadow-md" data-testid="review-cap">
     <h2 class="text-lg font-semibold text-text">Daily reviews</h2>
@@ -290,7 +297,7 @@
   <section class="mt-8 rounded-xl bg-card p-6 shadow-md">
     <h2 class="text-lg font-semibold text-text">Your data</h2>
     <p class="mt-1 text-sm text-text-muted">
-      Download everything we store about you, or delete your account entirely.
+      Download everything we store about you, or delete your account. What you delete can remain in <a href="/about#backups" class="text-teal-700 underline">backup copies</a> for longer.
     </p>
     <div class="mt-4 flex flex-wrap items-start gap-3">
       <a

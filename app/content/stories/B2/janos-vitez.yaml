@@ -4,7 +4,7 @@ titleEn: "John the Valiant"
 level: B2
 series: classics
 position: 19
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["huszár"]
@@ -52,6 +52,7 @@ sentences:
   - id: s3
     hu: "A lány éppen a patakban mosott, amikor Jancsi leült mellé beszélgetni."
     en: "The girl was doing the washing in the stream when Jancsi sat down beside her to talk."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -94,6 +95,7 @@ sentences:
   - id: s6
     hu: "– Várj meg, Iluskám! – kérte Jancsi a kapuban. – Visszajövök érted, ha gazdag leszek."
     en: "\"Wait for me, my Iluska!\" asked Jancsi at the gate. \"I'll come back for you when I'm rich.\""
+    paragraph: true
     tokens:
       - { t: "Várj", g: "wait for", lemma: "vár", parts: ["Vár", "j"] }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
@@ -110,6 +112,7 @@ sentences:
   - id: s7
     hu: "Sokáig ment egyedül az éjszakában, és egyszer csak fényt látott az erdőben."
     en: "He walked alone through the night for a long time, and suddenly he saw a light in the forest."
+    paragraph: true
     tokens:
       - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
       - { t: "ment", g: "he went", lemma: "megy" }
@@ -189,6 +192,7 @@ sentences:
   - id: s12
     hu: "Néhány nap múlva huszárokkal találkozott, akik szép lovakon ültek."
     en: "A few days later he met hussars, who were sitting on beautiful horses."
+    paragraph: true
     tokens:
       - { t: "Néhány", g: "a few", lemma: "néhány" }
       - { t: "nap", g: "day", lemma: "nap" }
@@ -219,6 +223,7 @@ sentences:
   - id: s14
     hu: "Franciaországba értek, ahol éppen nagy volt a baj."
     en: "They reached France, where there was great trouble just then."
+    paragraph: true
     tokens:
       - { t: "Franciaországba", g: "to France", name: true }
       - { t: "értek", g: "they arrived", lemma: "ér", pos: "verb" }
@@ -271,6 +276,7 @@ sentences:
   - id: s18
     hu: "– Vedd el a lányomat, és legyen tiéd az országom! – mondta a király boldogan."
     en: "\"Marry my daughter, and let my country be yours!\" said the king happily."
+    paragraph: true
     tokens:
       - { t: "Vedd", g: "take in marriage", lemma: "vesz" }
       - { t: "el", g: "(completes the verb)", lemma: "el" }
@@ -288,6 +294,7 @@ sentences:
   - id: s19
     hu: "A királylány szép volt és kedves, és szívesen lett volna Jancsi felesége."
     en: "The princess was beautiful and kind, and she would gladly have been Jancsi's wife."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "királylány", g: "princess", lemma: "királylány", checked: "király (king) and lány (daughter), one word: princess" }
@@ -319,6 +326,7 @@ sentences:
   - id: s21
     hu: "A király megértette őt, és azt mondta, hogy mostantól János vitéz a neve."
     en: "The king understood him, and said that from now on his name was John the Valiant."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "király", g: "king", lemma: "király" }
@@ -351,6 +359,7 @@ sentences:
   - id: s23
     hu: "A tengeren azonban vihar jött, és a hajó az arannyal együtt a víz alá került."
     en: "At sea, however, a storm came, and the ship went under the water together with the gold."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tengeren", g: "at sea", lemma: "tenger", parts: ["tenger", "en"] }
@@ -380,6 +389,7 @@ sentences:
   - id: s25
     hu: "– Nem baj – gondolta. – Iluska szegényen is szeretni fog."
     en: "\"It doesn't matter,\" he thought. \"Iluska will love me even if I'm poor.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "baj", g: "trouble", lemma: "baj" }
@@ -392,6 +402,7 @@ sentences:
   - id: s26
     hu: "Hosszú út után végre meglátta a falu templomát, és futni kezdett."
     en: "After a long journey he saw the village church at last, and he began to run."
+    paragraph: true
     tokens:
       - { t: "Hosszú", g: "long", lemma: "hosszú" }
       - { t: "út", g: "journey", lemma: "út" }
@@ -419,6 +430,7 @@ sentences:
   - id: s28
     hu: "– Szegény Jancsi! – mondta, amikor megismerte. – Iluska már régen a temetőben van."
     en: "\"Poor Jancsi!\" she said when she recognised him. \"Iluska has been in the graveyard for a long time.\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "Jancsi", g: "Jancsi", name: true }
@@ -446,6 +458,7 @@ sentences:
   - id: s30
     hu: "János elment a temetőbe, és egész éjjel ott ült a sír mellett."
     en: "John went to the graveyard and sat there beside the grave all night."
+    paragraph: true
     tokens:
       - { t: "János", g: "János", name: true }
       - { t: "elment", g: "went", lemma: "elmegy" }
@@ -492,6 +505,7 @@ sentences:
   - id: s33
     hu: "Járt az óriások földjén, ahol legyőzte a királyukat, és az óriások neki szolgáltak."
     en: "He went to the land of the giants, where he defeated their king, and the giants served him."
+    paragraph: true
     tokens:
       - { t: "Járt", g: "he visited", lemma: "jár", pos: "verb", tags: ["3sg", "indefinite", "past"], parts: ["Jár", "t"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -534,6 +548,7 @@ sentences:
   - id: s36
     hu: "Végül a világ végén egy tengerhez ért, amelyen túl már semmi sem volt a térképen."
     en: "Finally, at the end of the world, he came to a sea beyond which there was nothing on the map."
+    paragraph: true
     tokens:
       - { t: "Végül", g: "finally", lemma: "végül" }
       - { t: "a", g: "the", lemma: "a" }
@@ -569,6 +584,7 @@ sentences:
   - id: s38
     hu: "A másik oldalon Tündérország volt, ahol sohasem jön el a tél, és senki sem sír."
     en: "On the other side was Fairyland, where winter never comes and nobody cries."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "másik", g: "other", lemma: "másik" }
@@ -599,6 +615,7 @@ sentences:
   - id: s40
     hu: "Az ország közepén volt egy csendes tó, és ő leült a partjára."
     en: "In the middle of the country there was a quiet lake, and he sat down on its shore."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ország", g: "country", lemma: "ország" }
@@ -615,6 +632,7 @@ sentences:
   - id: s41
     hu: "– Te a szerelmem sírján nőttél – mondta a rózsának. – Menj előre, én is jövök utánad."
     en: "\"You grew on my love's grave,\" he said to the rose. \"Go ahead, and I'll come after you.\""
+    paragraph: true
     tokens:
       - { t: "Te", g: "you (one person)", lemma: "te" }
       - { t: "a", g: "the", lemma: "a" }
@@ -633,6 +651,7 @@ sentences:
   - id: s42
     hu: "A vízbe dobta a virágot, és már éppen utána akart ugrani."
     en: "He threw the flower into the water, and he was just about to jump in after it."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "vízbe", g: "into the water", lemma: "víz", parts: ["víz", "be"] }
@@ -648,6 +667,7 @@ sentences:
   - id: s43
     hu: "Ekkor azonban csoda történt, mert ez volt az élet vize."
     en: "But then a miracle happened, for this was the water of life."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -697,6 +717,7 @@ sentences:
   - id: s46
     hu: "A tündérek olyan szép párnak találták őket, hogy királyt és királynőt csináltak belőlük."
     en: "The fairies found them such a beautiful couple that they made them king and queen."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tündérek", g: "fairies", lemma: "tündér", parts: ["tündér", "ek"] }

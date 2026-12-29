@@ -97,7 +97,7 @@ Plan about ten stories per batch, with at most eight in one pull request. Before
     npm run audio:qa
     ```
 
-    It transcribes the clips with ElevenLabs speech-to-text, so it needs `ELEVENLABS_API_KEY` and is billed: see "Checking the clips" under [Audio](content-authoring.md#audio). It exits successfully even when clips fail, so read `audio-qa-report.md` and find your story's clips. `flagged` means failed: `npm run audio:qa -- --regen --dry-run` shows what buying new takes would cost, and without `--dry-run` it buys up to 3 takes each. `listen` means a person has to hear it. List what is still `flagged` or `listen` in the pull request: a clip nobody has heard is not checked. The verdicts are only worth as much as the transcriber, which can mishear a good clip: listen before you pay for new takes. Then `npm run audio:push -- <batch-name>`, before the pull request. Never commit an MP3.
+    It transcribes the clips with ElevenLabs speech-to-text, so it needs `ELEVENLABS_API_KEY` and is billed: see "Checking the clips" under [Audio](content-authoring.md#audio). It exits successfully even when clips fail, so read `audio-qa-report.md` and find your story's clips. `flagged` means failed: `npm run audio:qa -- --regen --dry-run` shows what buying new takes would cost, and without `--dry-run` it buys up to 3 takes each. `listen` means a person has to hear it. List what is still `flagged` or `listen` in the pull request: a clip nobody has heard is not checked. The verdicts are only worth as much as the transcriber, which can mishear a good clip: listen before you pay for new takes. Then `npm run audio:push -- <batch-name>`, before the pull request. Never commit an MP3. Then time the words for read-along (`npm run audio:timings -- --story <id>`, [Word times](content-authoring.md#word-times-for-read-along)) and commit `app/audio-timings/`.
 
 13. **Mark it reviewed.** Set `status: reviewed` and fill `provenance`, for example:
 
@@ -167,7 +167,7 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `examTopic` | Only for a reader that prepares for the [cultural knowledge exam](exams/cultural-knowledge-exam.md#the-six-topics): its topic, one of `symbols` (national symbols and holidays), `history`, `literature-music`, `institutions`, `rights-duties`, `everyday-life` (Europe and Hungary in everyday life). List the source of every fact in `sources`. |
 | `register` | `formal` (`ön`) or `informal` (`te`): how the two speak to each other, all the way through. Required in `real-life` and refused elsewhere. The review prompt shows it; it is not stored. |
 | `version` | Raise it on any change a learner sees. The import stops on changed text with the same number (it does not compare `series`, `position`, `examTopic` or `minutes`). |
-| `status` | `draft` (never shipped), `reviewed` or `community_verified`, as for lessons. |
+| `status` | `draft` (never shipped), `reviewed` or `community_verified`, as for lessons. The site shows “verified by a native speaker” once every sentence of the story is confirmed. That belongs to the wording, so new paragraph marks keep it. |
 | `minutes` | Reading time. |
 | `illustration` | Optional, [as below](#in-story-yaml). It must be in the image manifest. |
 | `newWords` | Up to 8 dictionary forms the story introduces, either above the level or rare words on a theme list. Each must be the `lemma` of a token. |
@@ -184,6 +184,8 @@ notes:
   - hu: néni
     en: a polite word for an older woman
 ```
+
+In tap mode, set `paragraph: true` on a sentence to start a new paragraph there. Once you mark any sentence, mark every break you want, including changes of speaker. The first sentence and any sentence with a picture always start a paragraph. Mark just the first sentence to keep an unillustrated story in one paragraph. One entry holds one speaker's turn, with the narrator's tag that belongs to it: a mark can only stand at the start of an entry, so a reply gets an entry of its own. When one speech runs over several sentences, mark only the first of them, even if each starts with a dash. Tap mode then shows the dash only once; in the text it stays. Without marks each of them looks like another speaker, so such a story needs marks. With no marks (or only `false`), the reader uses speaker changes, dialogue dashes and groups of up to five narrator sentences. Interlinear mode still shows one sentence at a time. Changing breaks needs a version bump but no new level check.
 
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator), optionally an `image` ([a picture above it](#in-story-yaml)) and `tokens`: one per word, in order, without punctuation. A token has:
 
@@ -400,3 +402,58 @@ picture is not listed. The shape alone is `illustrationSchema` in
 ```bash
 uv run --no-project --with pillow --with pyyaml python -m unittest discover -s tools/illustrate
 ```
+
+## Story podcast (draft, off by default)
+
+Wait for release 6 (#186), the listening check and the owner’s approval before publishing. See [the terms and open questions](licences.md#podcast-feed). No directory submission is part of this build.
+
+### Test five stories on a phone
+
+Use a worktree with `scripts/dev-setup.sh` complete and access to the private audio bundles. From its root, fetch the recordings once if missing.
+
+```bash
+(cd app && npm run audio:pull)
+```
+
+Build the sample and start this worktree’s test stack. This replaces any test stack running in this worktree. Leave the production switches alone.
+
+```bash
+source scripts/dev-env.sh
+export PODCAST_DIR="$LH_ROOT/app/dist-audio/sample"
+(cd app && npm run podcast:build -- 5)
+PUBLIC_FEATURES=read,podcast scripts/test-stack.sh up
+```
+
+From another shell in the same worktree, print the two subscription URLs and check each returns five items. Keep the same `LH_PORT` override in both shells if you set one.
+
+```bash
+source scripts/dev-env.sh
+for feed in "$ORIGIN/podcast.xml" "$ORIGIN/podcast.xml?voice=m"; do
+  printf '%s\n' "$feed"
+  curl -fsS "$feed" | grep -c '<item>'
+done
+```
+
+The first URL is the female feed and the second is male. Paste either printed URL into the podcast app’s **Add by URL** field. Use a client that fetches HTTP feeds directly on the device. The test stack trusts a sign-in header, so keep it bound to loopback. On a USB-connected Android phone or local Android emulator, forward the same port before subscribing so the feed and all absolute enclosure links reach the host. With one connected device, in the second shell run
+
+```bash
+adb reverse "tcp:$LH_PORT" "tcp:$LH_PORT"
+```
+
+After testing, remove the forwarding if used and stop the stack.
+
+```bash
+adb reverse --remove "tcp:$LH_PORT"
+```
+
+```bash
+scripts/test-stack.sh down
+```
+
+### Release build
+
+For a complete build use `npm run podcast:build -- --all`. This offline build needs the imported database, ffmpeg and ffprobe. It reads sentence URLs in story order, verifies each clip against the audio manifest and inserts 400 ms between sentences. Dialogue speakers keep their original voices. The result is a separate `episodes.json` and checksum-named MP3s under `PODCAST_DIR` (default `dist-audio/podcast`). Each run replaces that directory’s episode list. Keep samples separate. The server reloads the list and reviewed story metadata when the modification time of `episodes.json` changes. Rebuild after importing, changing or retiring stories or replacing clips. A missing list returns 404 and logs the path once until recovery.
+
+For an approved release, mount the complete directory read-only at `/app/dist-audio/podcast` in the app container, outside static files. Add `podcast` to `NYOLC_PUBLIC_FEATURES` alongside `read` and restart. Without `read`, story links are omitted. Removing `podcast` and restarting hides the page, feeds and enclosures. Copies listeners already downloaded cannot be recalled.
+
+`/podcast.xml` defaults to the female voice. Use `?voice=m` for the male voice. Above 100 stories the subscription page also lists each level, for example `/podcast.xml?voice=m&level=A2`. Both all-level feeds remain available. Episodes use the review date because stories have no publication timestamp. Story IDs break ties. Retired, draft and stale versions are excluded.

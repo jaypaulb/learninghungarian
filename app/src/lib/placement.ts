@@ -1,6 +1,9 @@
 /** The stepping rule of the placement test. Pure and client-safe. */
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
 export type Level = (typeof LEVELS)[number];
+/** The levels with course lessons. C1 is an extra: no placement, stories or dictionary words. */
+export const COURSE_LEVELS = [...LEVELS, 'C1'] as const;
+export type CourseLevel = (typeof COURSE_LEVELS)[number];
 export const BLOCK = 3;
 const PASS = 2;
 const START = 1; // A2

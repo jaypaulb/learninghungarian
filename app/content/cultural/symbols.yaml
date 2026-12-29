@@ -1,6 +1,6 @@
 id: symbols
 title: { en: "National symbols and holidays", hu: "Nemzeti jelképek és ünnepek" }
-version: 2
+version: 4
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -68,7 +68,7 @@ questions:
     type: mcq
     points: 2
     sources: [fundamental-law, guide-p5]
-    explanation: "Red stands for strength ('erő'), white for loyalty ('hűség') and green for hope ('remény')."
+    explanation: "Red stands for strength ('`erő`'), white for loyalty ('`hűség`') and green for hope ('`remény`')."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Mit jelképez a piros szín a magyar zászlón?"
@@ -100,7 +100,7 @@ questions:
     type: mcq
     points: 2
     sources: [fundamental-law, guide-p8, guide-p9]
-    explanation: "Ferenc Kölcsey wrote the poem in 1823. Mihály Vörösmarty wrote the other well-known patriotic poem, the 'Szózat'."
+    explanation: "Ferenc Kölcsey wrote the poem in 1823. Mihály Vörösmarty wrote the other well-known patriotic poem, the '`Szózat`'."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Ki írta a Himnusz szövegét?"
@@ -165,7 +165,7 @@ questions:
     type: match
     points: 3
     sources: [fundamental-law, guide-p8, guide-p9]
-    explanation: "The anthem is Kölcsey's poem with Erkel's music. Béni Egressy wrote the tune of the 'Szózat' that is sung today."
+    explanation: "The anthem is Kölcsey's poem with Erkel's music. Béni Egressy wrote the tune of the '`Szózat`' that is sung today."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Ki mit alkotott? Párosítsa össze!"
@@ -177,7 +177,7 @@ questions:
     type: mcq
     points: 2
     sources: [fundamental-law, guide-p5]
-    explanation: "Green stands for hope ('remény')."
+    explanation: "Green stands for hope ('`remény`')."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Mit jelképez a zöld szín a magyar zászlón?"
@@ -220,7 +220,7 @@ questions:
     type: mcq
     points: 2
     sources: [fundamental-law, guide-p8, guide-p9]
-    explanation: "Ferenc Erkel set Kölcsey's poem to music. Egressy wrote the music of the 'Szózat'."
+    explanation: "Ferenc Erkel set Kölcsey's poem to music. Egressy wrote the music of the '`Szózat`'."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Ki írta a Himnusz zenéjét?"
@@ -253,7 +253,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p9]
-    explanation: "The 'Szózat' is often sung beside the national anthem on national holidays."
+    explanation: "The '`Szózat`' is often sung beside the national anthem on national holidays."
     payload:
       prompt: "Melyik híres hazafias verset írta Vörösmarty Mihály, és zenésítette meg Egressy Béni? ___"
       translation: "Which famous patriotic poem was written by Mihály Vörösmarty and set to music by Béni Egressy? ___"
@@ -275,9 +275,9 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p18, wikipedia-kokarda]
-    explanation: "The cockade ('kokárda') is a round ribbon in the national colours, a symbol of the revolution of 1848–49."
+    explanation: "The cockade ('`kokárda`') is a round ribbon in the national colours, a symbol of the revolution of 1848–49."
     payload:
-      prompt: "Mi a neve annak a piros-fehér-zöld szalagdísznek, amelyet március 15-én a kabátunkra tűzünk? ___"
-      translation: "What is the name of the red, white and green ribbon decoration that we pin on our coats on 15 March? ___"
+      prompt: "Mi a neve annak a kör alakú, piros-fehér-zöld szalagdísznek, amelyet március 15-én a kabátunkra tűzünk? ___"
+      translation: "What is the name of the round red, white and green ribbon decoration that we pin on our coats on 15 March? ___"
       answer: "kokárda"
-      accept: ["a kokárda", "nemzeti kokárda", "a nemzeti kokárda", "szalagrózsa", "a szalagrózsa", "szalagcsillag", "a szalagcsillag", "háromszínű rózsa", "a háromszínű rózsa"]
+      accept: ["a kokárda", "nemzeti kokárda", "a nemzeti kokárda", "szalagrózsa", "a szalagrózsa", "szalagcsillag", "a szalagcsillag", "háromszínű rózsa", "a háromszínű rózsa", "magyar kokárda", "a magyar kokárda"]

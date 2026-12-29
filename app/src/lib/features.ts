@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/public';
+import { hasOffline, offlineReviews } from './offline/enabled';
 
 /**
  * Every main area of the site, in menu order. `alwaysOn: false` areas appear only when their id is
@@ -15,8 +16,10 @@ const AREAS = [
   { id: 'speak', href: '/speak', label: 'Speak', hu: 'Beszéd', alwaysOn: false },
   { id: 'write', href: '/write', label: 'Write', hu: 'Írás', alwaysOn: false },
   { id: 'exams', href: '/exams', label: 'Exams', hu: 'Vizsgák', alwaysOn: false },
+  { id: 'podcast', href: '/podcast', label: 'Podcast', hu: '', alwaysOn: false, also: ['/podcast.xml'] },
   { id: 'review', href: '/review', label: 'Review', hu: 'Ismétlés', alwaysOn: true },
-  { id: 'tutor', href: '/tutor', label: 'Tutor', hu: 'AI-tanár', alwaysOn: true }
+  { id: 'tutor', href: '/tutor', label: 'Tutor', hu: 'AI-tanár', alwaysOn: true },
+  { id: 'classes', href: '/classes', label: 'Classes', hu: 'Osztályok', alwaysOn: false }
 ] as const;
 
 export type AreaId = (typeof AREAS)[number]['id'];
@@ -42,8 +45,9 @@ export const DESTINATIONS = destinationsFor(env.PUBLIC_FEATURES);
  * offers to save a page, and /offline answers 404. A registered worker stays in a visitor's browser, so this is
  * switched on only once the app has been tried on the devices it is for.
  */
-export const hasOffline = (publicFeatures = '') => publicFeatures.split(',').some((s) => s.trim().toLowerCase() === 'offline');
+export { hasOffline };
 export const OFFLINE = hasOffline(env.PUBLIC_FEATURES);
+export const OFFLINE_REVIEWS = offlineReviews();
 export const MENU = menuFor(DESTINATIONS);
 export const MORE = { href: '/more', label: 'More', hu: 'Továbbiak' };
 

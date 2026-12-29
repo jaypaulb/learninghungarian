@@ -10,14 +10,16 @@ export default defineConfig({
   // over 30 s in all and over 5 s for one answer. Only a failing test ever waits this long.
   timeout: 60_000,
   expect: { timeout: 15_000 },
-  // Every spec runs in Chromium. Firefox runs only what depends on how a browser plays sound.
+  // Every spec runs in Chromium. Firefox runs only what depends on how a browser plays sound, and tests
+  // of whose saved page is shown: a worker there once took the last account for the one signed in.
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
-    { name: 'firefox', use: { browserName: 'firefox' }, testMatch: ['story-audio.spec.ts', 'offline-audio.spec.ts'] }
+    { name: 'firefox', use: { browserName: 'firefox' }, testMatch: ['story-audio.spec.ts', 'offline-audio.spec.ts'] },
+    { name: 'firefox-account', use: { browserName: 'firefox' }, testMatch: 'offline.spec.ts', grep: /an account that signs in while the site is slow|a saved review and its queued grade/ }
   ],
   use: {
     baseURL: process.env.SMOKE_BASE_URL ?? 'http://localhost:3000',
-    // No service worker, so that no page of a test ever comes from a cache. The two offline specs
+    // No service worker, so that no page of a test ever comes from a cache. The offline specs
     // and one test of help.spec.ts allow it.
     serviceWorkers: 'block',
     // Tests must never play sound on the machine that runs them. Each browser ignores the other's setting.

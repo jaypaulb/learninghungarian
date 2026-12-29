@@ -1,6 +1,7 @@
 // Saving pages for use without a connection. The page does it, not the service worker: browsers stop a
 // worker that takes long, and a story's recordings on a slow connection do. The worker serves them.
 import { ACCOUNT_COOKIE, NOBODY, readCookie } from '$lib/account-marker';
+import { offlineReviews } from './enabled';
 import { withBase, type Voice } from '$lib/voice';
 import { placesOf, filesIn } from './audio';
 import { all, alone, FILES, generation, get, putPage, remove, SHELL, swept, Wiped, type SavedPage } from './db';
@@ -65,7 +66,7 @@ async function store(item: Item, since: string, base: string | undefined, renew:
     for (const place of placesOf(path, item.voice)) {
       const url = new URL(sound ? withBase(place, base) : place, location.origin).href;
       const held = renew ? undefined : await cache.match(url);
-      // no-cache: a new take keeps its address, and an older one may still be in the browser's own cache
+      // Pictures and recordings from older builds may have unversioned addresses.
       const res = held ?? (await fetch(url, { cache: renew ? 'no-cache' : 'default' }));
       if (res.status === 404) continue;
       if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -155,9 +156,13 @@ export async function refreshPages(owner: string, build: string, base?: string):
     if (!versions) return;
     for (const old of pages) {
       if (others.includes(old) || (owner === NOBODY && old.owner !== NOBODY)) continue;
+      if (old.path === '/review' && !offlineReviews()) {
+        await remove('pages', [key(old)]);
+        continue;
+      }
       const adopted = old.owner !== owner;
       const version = versions[old.of ?? old.path] ?? old.version;
-      if (!adopted && old.build === build && old.version === version) continue;
+      if (old.path !== '/review' && !adopted && old.build === build && old.version === version) continue;
       const has = adopted && (await all('pages')).some((p) => p.owner === owner && p.path === old.path);
       try {
         if (!has) await store({ ...old, owner, version }, since, base, old.version !== version);

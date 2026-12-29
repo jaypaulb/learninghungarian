@@ -4,7 +4,7 @@ titleEn: "New names on the door"
 level: B2
 series: budapest
 position: 72
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["kalitka", "csavar"]
@@ -50,6 +50,7 @@ sentences:
   - id: s3
     hu: "– Mindig azt mondtuk, hogy majd holnap kicseréljük – mondta Emma."
     en: "\"We always said that we'd change it tomorrow,\" said Emma."
+    paragraph: true
     tokens:
       - { t: "Mindig", g: "always", lemma: "mindig" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -63,6 +64,7 @@ sentences:
   - id: s4
     hu: "– Azt hiszem, ez a holnap ma van – felelte David."
     en: "\"I think that tomorrow is today,\" answered David."
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hiszem", g: "I believe", lemma: "hisz", parts: ["hisz", "em"] }
@@ -76,6 +78,7 @@ sentences:
   - id: s5
     hu: "A táblán három név állt, alattuk pedig, kisebb betűkkel, egy negyedik: Paprika."
     en: "There were three names on the plate, and below them, in smaller letters, a fourth: Paprika."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "táblán", g: "on the plate", lemma: "tábla", parts: ["táblá", "n"] }
@@ -92,6 +95,7 @@ sentences:
   - id: s6
     hu: "Éppen az utolsó csavar következett, amikor lentről furcsa hangok jöttek."
     en: "The last screw was just about to go in when strange sounds came from below."
+    paragraph: true
     tokens:
       - { t: "Éppen", g: "just", lemma: "éppen" }
       - { t: "az", g: "the", lemma: "az" }
@@ -123,6 +127,7 @@ sentences:
   - id: s8
     hu: "– Egy emelet – számolt lent egy gyerek. – Két emelet…"
     en: "\"One floor,\" counted a child below. \"Two floors…\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "emelet", g: "floor", lemma: "emelet" }
@@ -135,6 +140,7 @@ sentences:
   - id: s9
     hu: "Lili a szájához tette az ujját, és mind a hárman figyeltek."
     en: "Lili put her finger to her lips, and all three of them listened."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -150,6 +156,7 @@ sentences:
   - id: s10
     hu: "– Hol van a lift? – kérdezte valaki lassan, magyarul, mintha könyvből olvasná."
     en: "\"Where is the lift?\" asked somebody slowly, in Hungarian, as if reading it from a book."
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "van", g: "is", lemma: "van" }
@@ -165,6 +172,7 @@ sentences:
   - id: s11
     hu: "– Nincs lift! – kiáltotta le Lili boldogan."
     en: "\"There is no lift!\" Lili shouted down happily."
+    paragraph: true
     tokens:
       - { t: "Nincs", g: "there is no", lemma: "nincs" }
       - { t: "lift", g: "lift", lemma: "lift" }
@@ -175,6 +183,7 @@ sentences:
   - id: s12
     hu: "Lent csend lett, aztán valaki letett egy nagyon nehéz bőröndöt."
     en: "There was silence below, and then somebody put down a very heavy suitcase."
+    paragraph: true
     tokens:
       - { t: "Lent", g: "down below", lemma: "lent", pos: "adv" }
       - { t: "csend", g: "silence", lemma: "csend" }
@@ -189,6 +198,7 @@ sentences:
   - id: s13
     hu: "Három perccel később egy család állt a harmadik emeleten: egy nő, egy férfi és egy kisfiú."
     en: "Three minutes later a family was standing on the third floor: a woman, a man and a little boy."
+    paragraph: true
     tokens:
       - { t: "Három", g: "three", lemma: "három" }
       - { t: "perccel", g: "by ... minutes", lemma: "perc", parts: ["perc", "cel"] }
@@ -230,6 +240,7 @@ sentences:
   - id: s15
     hu: "– Jó napot kívánok! – mondta David. – Önök az új szomszédok?"
     en: "\"Good afternoon!\" said David. \"Are you the new neighbours?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -243,6 +254,7 @@ sentences:
   - id: s16
     hu: "A férfi sokáig kereste a szavakat, és végül kettőt is talált."
     en: "The man looked for words for a long time, and in the end he even found two."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "férfi", g: "man", lemma: "férfi" }
@@ -258,6 +270,7 @@ sentences:
   - id: s17
     hu: "– Fáradt vagyok – mondta."
     en: "\"I am tired,\" he said."
+    paragraph: true
     tokens:
       - { t: "Fáradt", g: "tired", lemma: "fáradt" }
       - { t: "vagyok", g: "I am", lemma: "van" }
@@ -265,6 +278,7 @@ sentences:
   - id: s18
     hu: "David nem hitt a fülének: három évvel azelőtt ő is ezzel a két szóval kezdte."
     en: "David could not believe his ears: three years before he, too, had begun with these two words."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -284,6 +298,7 @@ sentences:
   - id: s19
     hu: "Emma a falhoz fordult, hogy ne lássák, mennyire nevet."
     en: "Emma turned to the wall so that they would not see how much she was laughing."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -297,6 +312,7 @@ sentences:
   - id: s20
     hu: "– Fáradt? – kérdezte David komolyan. – Szép név! Egy ideig engem is így hívtak."
     en: "\"Tired?\" asked David seriously. \"That's a nice name! They called me that, too, for a while.\""
+    paragraph: true
     tokens:
       - { t: "Fáradt", g: "tired", lemma: "fáradt" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
@@ -313,6 +329,7 @@ sentences:
   - id: s21
     hu: "Ekkor kinyílt a szomszéd ajtó, és megjelent Kati néni egy tortával."
     en: "At this moment the door next to theirs opened, and Auntie Kati appeared with a cake."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "kinyílt", g: "opened", lemma: "kinyílik", checked: "ki (out) and nyílik (to open) together: to come open" }
@@ -328,6 +345,7 @@ sentences:
   - id: s22
     hu: "– Ezt a viccet én találtam ki – mondta, mintha haragudna. – De jól csinálod, fiam."
     en: "\"I was the one who thought up that joke,\" she said, as if she were angry. \"But you're doing it well, my boy.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -345,6 +363,7 @@ sentences:
   - id: s23
     hu: "Kiderült, hogy a család abba a lakásba költözik, amely a folyosó végén van."
     en: "It turned out that the family was moving into the flat that is at the end of the corridor."
+    paragraph: true
     tokens:
       - { t: "Kiderült", g: "it turned out", lemma: "kiderül", parts: ["Kiderül", "t"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -389,6 +408,7 @@ sentences:
   - id: s26
     hu: "– Egy kicsit fel kell emelni az ajtót, és közben balra fordítani a kulcsot – magyarázta Emma."
     en: "\"You have to lift the door a little and turn the key to the left meanwhile,\" explained Emma."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
@@ -408,6 +428,7 @@ sentences:
   - id: s27
     hu: "Közben a kezével is mutatta, mert jól emlékezett, milyen az, amikor az ember csak minden ötödik szót ért."
     en: "She showed it with her hands, too, because she remembered well what it is like to understand only every fifth word."
+    paragraph: true
     tokens:
       - { t: "Közben", g: "meanwhile", lemma: "közben" }
       - { t: "a", g: "the", lemma: "a" }
@@ -430,6 +451,7 @@ sentences:
   - id: s28
     hu: "Az ajtó kinyílt, és mögötte egy üres, világos szoba várta őket."
     en: "The door opened, and behind it an empty, bright room was waiting for them."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ajtó", g: "door", lemma: "ajtó" }
@@ -488,6 +510,7 @@ sentences:
   - id: s32
     hu: "Fél óra múlva már minden dobozon ült valaki, mert közben Péterék is megérkeztek, Ádám pedig a feleségével jött."
     en: "Half an hour later there was somebody sitting on every box, because meanwhile Péter and his family had arrived, and Ádám had come with his wife."
+    paragraph: true
     tokens:
       - { t: "Fél", g: "half", lemma: "fél" }
       - { t: "óra", g: "hour", lemma: "óra" }
@@ -510,6 +533,7 @@ sentences:
   - id: s33
     hu: "Tom nem szólt egy szót sem, csak a kalitkát szorította magához."
     en: "Tom did not say a word, but only hugged the cage to himself."
+    paragraph: true
     tokens:
       - { t: "Tom", g: "Tom", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -557,6 +581,7 @@ sentences:
   - id: s36
     hu: "– Ez én voltam – mondta lassan. – Igen, nem, köszönöm. Ennyi elég az első hétre."
     en: "\"This was me,\" she said slowly. \"Yes, no, thank you. That's enough for the first week.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "én", g: "I", lemma: "én" }
@@ -574,6 +599,7 @@ sentences:
   - id: s37
     hu: "Tom sokáig nézte a rajzot, aztán ceruzát kért, és szájat rajzolt a kislánynak."
     en: "Tom looked at the drawing for a long time, then asked for a pencil and drew a mouth for the little girl."
+    paragraph: true
     tokens:
       - { t: "Tom", g: "Tom", name: true }
       - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
@@ -591,6 +617,7 @@ sentences:
   - id: s38
     hu: "– Köszönöm – mondta Lili, és ezt a szót most egészen máshogy értette."
     en: "\"Thank you,\" said Lili, and this time she meant that word quite differently."
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -606,6 +633,7 @@ sentences:
   - id: s39
     hu: "A kalitkáról is kiderült, miért üres: a madár az út előtt elrepült."
     en: "It also turned out why the cage was empty: the bird had flown away before the journey."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kalitkáról", g: "about the cage", lemma: "kalitka", parts: ["kalitká", "ról"] }
@@ -622,6 +650,7 @@ sentences:
   - id: s40
     hu: "– Az udvaron sok madár van – vigasztalta Lili. – Holnap megmutatom, mit szeretnek."
     en: "\"There are lots of birds in the courtyard,\" Lili comforted him. \"Tomorrow I'll show you what they like.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "udvaron", g: "in the courtyard", lemma: "udvar", parts: ["udvar", "on"] }
@@ -637,6 +666,7 @@ sentences:
   - id: s41
     hu: "Paprika ekkor bejött, megnézte a kalitkát, és elégedetten belefeküdt az egyik dobozba."
     en: "At this point Paprika came in, looked at the cage and settled contentedly into one of the boxes."
+    paragraph: true
     tokens:
       - { t: "Paprika", g: "Paprika", name: true, checked: "The name of the family's cat since episode 18; as a common noun it means pepper" }
       - { t: "ekkor", g: "then", lemma: "ekkor" }
@@ -653,6 +683,7 @@ sentences:
   - id: s42
     hu: "Késő este lett, mire mindenki hazament."
     en: "It was late in the evening by the time everybody had gone home."
+    paragraph: true
     tokens:
       - { t: "Késő", g: "late", lemma: "késő" }
       - { t: "este", g: "evening", lemma: "este" }
@@ -713,6 +744,7 @@ sentences:
   - id: s46
     hu: "– Ez csak papír – mondta Emma, amikor meglátta."
     en: "\"That's only paper,\" said Emma when she saw it."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -724,6 +756,7 @@ sentences:
   - id: s47
     hu: "– Az elején elég – felelte David. – A csavar ráér."
     en: "\"It's enough at the beginning,\" answered David. \"The screw can wait.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "elején", g: "at the beginning", lemma: "eleje", parts: ["elejé", "n"] }
@@ -736,6 +769,7 @@ sentences:
   - id: s48
     hu: "Becsukták az ajtót, és a folyosó végén valaki már vizet tett fel teának."
     en: "They closed the door, and at the end of the corridor somebody was already putting the water on for tea."
+    paragraph: true
     tokens:
       - { t: "Becsukták", g: "they closed", lemma: "becsuk", parts: ["Becsuk", "t", "ák"] }
       - { t: "az", g: "the", lemma: "az" }

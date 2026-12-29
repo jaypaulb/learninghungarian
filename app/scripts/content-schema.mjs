@@ -143,6 +143,11 @@ export const srsItemSchema = z.object({
   lang: marks
 });
 
+// "Keep going" at the end of a lesson: what to read, look up, practise and act out next. checkLessonLinks
+// (content-types.mjs) finds out whether they exist.
+const linkIds = z.array(z.string().min(1)).min(1).refine((ids) => unique(ids), 'an id is listed twice').optional();
+export const lessonLinksSchema = z.object({ stories: linkIds, grammar: linkIds, drills: linkIds, scenarios: linkIds }).strict();
+
 export const lessonSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -159,7 +164,8 @@ export const lessonSchema = z.object({
   blocks: z.array(contentBlockSchema).default([]),
   hungarianInEnglish: z.array(z.string().min(1)).default([]),
   srsItems: z.array(srsItemSchema).default([]),
-  exercises: z.array(exerciseSchema).default([])
+  exercises: z.array(exerciseSchema).default([]),
+  links: lessonLinksSchema.default({})
 });
 
 export const assessmentSchema = z.object({
@@ -228,7 +234,10 @@ const oneGap = (/** @type {{ prompt: string }} */ p) => oneSlot(p.prompt);
 const itemBase = {
   id: examKey,
   points: z.number().positive(),
-  explanation: z.string().min(1), // shown only in the results
+  explanation: z
+    .string()
+    .min(1)
+    .regex(/^[^`]*(`[^`]+`[^`]*)*$/, 'a ` that marks Hungarian is unbalanced or marks nothing'), // shown only in the results
   lang: marks
 };
 
@@ -279,7 +288,8 @@ const sectionBase = {
 };
 const items = z.array(examItem).min(1);
 const sectionSchema = z.discriminatedUnion('kind', [
-  z.object({ ...sectionBase, kind: z.literal('quiz'), parts: z.array(z.object({ items }).strict()).min(1) }),
+  // `fromBank`: the ids of the exam topics' questions its one part was made of (content-types.mjs).
+  z.object({ ...sectionBase, kind: z.literal('quiz'), fromBank: z.array(z.string()).min(1).optional(), parts: z.array(z.object({ items }).strict()).min(1) }),
   z.object({ ...sectionBase, kind: z.literal('reading'), parts: z.array(z.object({ text: z.string().min(1).optional(), items }).strict()).min(1) }),
   z.object({
     ...sectionBase,
@@ -361,7 +371,7 @@ const passRule = z
 export const examSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
-    exam: z.enum(['cultural', 'ecl']),
+    exam: z.enum(['cultural', 'citizenship', 'ecl']),
     level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).optional(),
     title: z.string().min(1),
     description: z.string().optional(),
@@ -679,6 +689,8 @@ export const STORY_LEVELS = /** @type {const} */ (['A1', 'A2', 'B1', 'B2']);
 export const STORY_SERIES = /** @type {const} */ (['bedtime', 'budapest', 'real-life', 'hungary', 'classics', 'single']);
 /** The six topics of the cultural knowledge exam, in the official order (docs/exams/cultural-knowledge-exam.md, "The six topics"). */
 export const EXAM_TOPICS = /** @type {const} */ (['symbols', 'history', 'literature-music', 'institutions', 'rights-duties', 'everyday-life']);
+/** The nine topics of the citizenship exam, in the order of the decree (docs/exams/citizenship.md). No id is in both lists. */
+export const CITIZENSHIP_TOPICS = /** @type {const} */ (['europe', 'emblems', 'turning-points', 'arts-sciences', 'literature', 'state-institutions', 'administration', 'civic-rights', 'citizenship']);
 /** Not a dictionary tag: a possessive ending with a case ending after it, `könyvemet` (my book, as an object). */
 export const POSSESSIVE_WITH_CASE = 'possessive-with-case';
 /** Nor is this: `látható` (can be seen), which the dictionary tags potential and present-participle. */
@@ -737,6 +749,7 @@ const storySentence = z
     hu: hungarian.refine((s) => s.length <= 250, 'a sentence is at most 250 characters'),
     en: z.string().trim().min(1),
     speaker: z.enum(['a', 'b']).nullable().default(null),
+    paragraph: z.boolean().optional().transform((start) => start || undefined), // omit false from the content hash
     image: illustrationSchema.optional(), // the reader shows it above the sentence
     tokens: z.array(storyTokenSchema).min(1)
   })
@@ -840,10 +853,10 @@ export const grammarLevelsSchema = z
 
 const bankItem = examItem.and(z.object({ sources: z.array(z.string()).min(1) }));
 
-/** content/cultural/<topic>.yaml: one topic of the cultural knowledge exam (docs/content-authoring.md). */
+/** content/cultural/<topic>.yaml and content/citizenship/<topic>.yaml: one topic of an exam with a study track (docs/content-authoring.md). */
 export const culturalSchema = z
   .object({
-    id: z.enum(EXAM_TOPICS),
+    id: z.enum([...EXAM_TOPICS, ...CITIZENSHIP_TOPICS]),
     title: taskText,
     version: z.number().int().positive(),
     status: z.enum(['draft', 'reviewed', 'community_verified']),
@@ -852,6 +865,8 @@ export const culturalSchema = z
       .array(z.object({ hu: hungarian, en: z.string().min(1) }).strict())
       .min(30)
       .max(50),
+    // The ids of its stories, in the order to read them. A cultural knowledge topic has none: there a story names its `examTopic`.
+    readers: z.array(z.string().startsWith('story-')).min(1).optional(),
     // By key: where the facts of the questions were checked. A question names its own.
     sources: z.record(z.string(), z.object({ title: z.string().min(1), url: z.string().url().startsWith('https://') }).strict()),
     questions: z.array(bankItem).length(20)

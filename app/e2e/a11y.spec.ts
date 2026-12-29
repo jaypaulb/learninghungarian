@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { FLIP_EXERCISE } from './helpers/review';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { RUN_TEXT } from '../src/lib/exams/run-text';
 import { shots } from './helpers/screens';
 
 async function expectPhoneReflow(page: Page) {
@@ -15,9 +16,10 @@ async function expectPhoneReflow(page: Page) {
 const screens: Record<string, string> = { '/': 'home', '/learn/a1-smoke-test': 'lesson' };
 // The [area=unbuilt] fallback is shadowed by a concrete page for every current destination.
 const publicPages = [
-  '/', '/about', '/credits', '/help', '/more', '/offline', '/login', '/login/recovery', '/signup', '/forgot',
-  '/learn', '/learn/a1-smoke-test', '/learn/a1-alphabet', '/placement', '/dictionary', '/dictionary/ház',
-  '/conjugate?q=olvas', '/grammar', '/grammar/past-tense', '/read', '/practice', '/exams', '/exams/about/ecl', '/exams/sample-how-it-works'
+  '/', '/about', '/changelog', '/data', '/data/anki', '/credits', '/help', '/more', '/offline', '/login', '/login/recovery', '/signup', '/forgot',
+  '/learn', '/learn/a1-smoke-test', '/learn/a1-alphabet', '/learn/a1-accusative', '/placement', '/dictionary', '/dictionary/ház',
+  '/conjugate?q=olvas', '/grammar', '/grammar/past-tense', '/read', '/practice', '/exams', '/exams/about/ecl', '/exams/sample-how-it-works',
+  '/exams/cultural-knowledge'
 ];
 
 for (const path of publicPages) {
@@ -36,6 +38,12 @@ for (const path of publicPages) {
         expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
       }
     }
+    if (path === '/learn' || path === '/exams') {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const link = page.locator(path === '/learn' ? 'main a[href^="/learn/"]' : 'main a[href="/exams/plan"]').first();
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await shots(page, 'X07', path.slice(1) + '-links', link);
+    }
     if (path === '/credits') await expectPhoneReflow(page);
     if (screens[path]) await shots(page, 'G01', screens[path]);
   });
@@ -47,15 +55,120 @@ test.describe('signed-in pages', () => {
   for (const path of [
     '/', '/tutor', '/exams/plan', '/progress', '/account', '/assess/a1-assessment', '/can-do', '/session', '/practice/drill-inessive',
     '/read/paste', '/read/story-reader-test', '/read/story-reader-test/dictation', '/read/story-reader-test/shadow',
-    '/speak', '/speak/a1-coffee', '/write'
+    '/speak', '/speak/a1-coffee', '/write', '/exams/cultural-knowledge/symbols'
   ]) {
     test(`${path} has no serious accessibility violations`, { tag: '@a11y' }, async ({ page }) => {
       expect((await page.goto(path))?.status()).toBe(200);
       await expect(page).toHaveURL(path);
       if (path === '/tutor') await expectPhoneReflow(page);
+      if (path === '/exams/cultural-knowledge/symbols') {
+        await expectPhoneReflow(page);
+        const words = page.getByTestId('topic-words');
+        expect(await words.locator('li p').evaluateAll((ps) => ps.every((p) => p.scrollWidth <= p.clientWidth))).toBe(true);
+        await shots(page, 'X07', 'topic-words', words.locator('li').first());
+      }
       await expectNoA11yViolations(page);
     });
   }
+
+  test('cultural quiz with a translation and feedback', { tag: '@a11y' }, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/exams/cultural-knowledge/symbols/quiz');
+    const question = page.locator('[data-question]').first();
+    const status = question.getByRole('status');
+    await expect(status).toBeEmpty();
+    await expect(status).toHaveAttribute('aria-atomic', 'true');
+    await question.getByRole('radio').first().press('Space');
+    await question.locator('summary').press('Enter');
+    await question.getByRole('button', { name: 'Check' }).press('Space');
+    await expect(status.getByTestId('feedback')).toHaveCSS('animation-name', 'none');
+    await expect(status.getByText('Right answer:').locator('[lang="hu"]')).not.toBeEmpty();
+    await expectPhoneReflow(page);
+    await expectNoA11yViolations(page);
+  });
+
+  test('tap paragraphs and story notes', { tag: '@a11y' }, async ({ page }) => {
+    await page.goto('/read/story-reader-test');
+    await page.getByRole('button', { name: 'Tap for help' }).press('Space');
+    await expect(page.getByTestId('tap').locator('p')).toHaveCount(7);
+    await expect(page.getByTestId('tap').locator('p [id][lang="hu"]')).toHaveCount(10);
+    await expect(page.getByRole('complementary', { name: 'Story notes' }).locator('strong[lang="hu"]')).not.toBeEmpty();
+    await expectPhoneReflow(page);
+    await expectNoA11yViolations(page);
+  });
+
+  test('cultural mock keeps the time warnings separate from the ticking clock', { tag: '@a11y' }, async ({ page }) => {
+    const run = '/exams/cultural-mock-1/run';
+    const hu = RUN_TEXT.hu;
+    await page.clock.install();
+    await page.goto(run);
+    await page.getByRole('button', { name: 'Start the exam' }).press('Enter');
+    const timer = page.getByRole('timer', { name: hu.timeLeft });
+    await expect(timer).toBeVisible();
+    await page.goto(run + '?late');
+    await expect(page.locator('head title')).toHaveAttribute('lang', 'hu');
+    for (const selector of ['header', 'footer', 'nav[aria-label="Main"]:visible']) {
+      expect(await page.locator(selector).evaluate((e) => e.closest('[lang]')?.getAttribute('lang'))).toBe('en');
+    }
+    await expect(page.getByRole('main')).toHaveAttribute('lang', 'hu');
+    await expect(page.getByRole('main').getByRole('alert')).toHaveText(hu.late);
+    const warning = page.getByRole('main').getByRole('status');
+    await expect(warning).toBeEmpty();
+    expect(await timer.evaluate((e) => e.closest('[aria-live], [role=status]'))).toBeNull();
+    await expectPhoneReflow(page);
+    await expectNoA11yViolations(page);
+    for (const [seconds, message] of [[295, hu.fiveMinutes], [55, hu.oneMinute]] as const) {
+      const [m, s] = (await timer.innerText()).split(':').map(Number);
+      await page.clock.fastForward((m * 60 + s - seconds) * 1000);
+      await expect(warning).toHaveText(message);
+    }
+    await page.getByRole('radio').first().press('Space');
+    await page.getByRole('button', { name: hu.finish }).press('Enter');
+    await expect(page.getByRole('button', { name: hu.yesFinish })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(/\/results\//);
+    await waitForHydration(page);
+    await expect(page.locator('[data-review] > p[lang="hu"]')).toHaveCount(12);
+    await expect(page.locator('[data-review] dd[lang="hu"]')).toHaveCount(13);
+    await expectNoA11yViolations(page);
+  });
+
+  test('ECL writing, speaking and confirmation by keyboard', { tag: '@a11y' }, async ({ page }) => {
+    await page.goto('/exams/ecl-a2-paper-1/run');
+    for (const [index, name] of ['Start the exam', /^Start “Writing”/, /^Start “Listening”/, /^Start “Speaking”/].entries()) {
+      await page.getByRole('button', { name }).press('Enter');
+      await expect(page.getByTestId('clock')).toBeVisible();
+      await waitForHydration(page);
+      if (index === 1) {
+        await page.getByRole('group', { name: /letters for task 1/ }).getByRole('button').first().press('Space');
+        await expect(page.getByLabel('Your text for task 1')).toBeFocused();
+        await expectNoA11yViolations(page);
+      }
+      const finish = page.getByRole('button', { name: 'Finish section' });
+      if (index === 3) {
+        await page.getByRole('button', { name: /^Go on to stage 2/ }).press('Enter');
+        await expect(page.getByRole('heading', { name: /^Stage 2/ })).toBeFocused();
+        await expectPhoneReflow(page);
+        await expectNoA11yViolations(page);
+        await shots(page, 'X07', 'speaking-focus', page.locator('#stage'));
+        await finish.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Shift+Tab');
+        const record = page.getByRole('button', { name: /Speak your reply/ });
+        await expect(record).toBeFocused();
+        const clock = await page.getByTestId('clock').boundingBox();
+        expect((await record.boundingBox())!.y).toBeGreaterThanOrEqual(clock!.y + clock!.height);
+        await finish.press('Enter');
+        await expect(page.getByRole('button', { name: 'Yes, finish this section' })).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(finish).toBeFocused();
+      }
+      await finish.press('Enter');
+      await page.getByRole('button', { name: 'Yes, finish this section' }).press('Enter');
+    }
+    await page.waitForURL(/\/results\//);
+    await expect(page.locator('[data-section="writing"]')).toHaveAttribute('aria-live', 'polite');
+  });
 
   test('exam section and result', { tag: '@a11y' }, async ({ page }) => {
     await page.goto('/exams/sample-how-it-works/run');

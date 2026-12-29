@@ -96,7 +96,7 @@ test('a sentence card takes the word out, checks what is typed and credits the a
 });
 
 test('more than the day’s cap says how many are waiting, and the account page changes it', { tag: '@a11y' }, async ({ page }) => {
-  for (const exerciseId of ['a1-smoke-test-ex1', 'a1-alphabet-ex10'])
+  for (const exerciseId of [FLIP_EXERCISE, 'a1-adjectives-ex2']) // two grammar cards: never a sentence gap
     expect((await page.request.post('/api/attempts', { data: { exerciseId, result: 'wrong' } })).ok()).toBeTruthy();
   await page.goto('/account');
   await waitForHydration(page);

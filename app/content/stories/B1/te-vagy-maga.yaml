@@ -4,7 +4,7 @@ titleEn: "Informal or formal?"
 level: B1
 series: budapest
 position: 49
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["tegez", "magáz", "udvarias", "idős", "kalap"]
@@ -39,6 +39,7 @@ sentences:
   - id: s2
     hu: "– Szia! Hogy vagy? – kérdezi David kedvesen."
     en: "\"Hi! How are you?\" David asks kindly."
+    paragraph: true
     tokens:
       - { t: "Szia", g: "hi", lemma: "szia" }
       - { t: "Hogy", g: "how", lemma: "hogy" }
@@ -49,6 +50,7 @@ sentences:
   - id: s3
     hu: "A férfi megáll, és hosszan nézi Davidet. – Elnézést. Együtt jártunk iskolába?"
     en: "The man stops and takes a long look at David. \"Excuse me. Did we go to school together?\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "férfi", g: "man", lemma: "férfi" }
@@ -64,6 +66,7 @@ sentences:
   - id: s4
     hu: "– Nem hiszem – mondja David. – Én Angliában jártam iskolába."
     en: "\"I don't think so,\" says David. \"I went to school in England.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "hiszem", g: "I believe it", lemma: "hisz", parts: ["hisz", "em"] }
@@ -76,6 +79,7 @@ sentences:
   - id: s5
     hu: "– Akkor jó napot kívánok! – mondja a férfi, és megy tovább."
     en: "\"Then good day to you!\" says the man, and goes on his way."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -90,6 +94,7 @@ sentences:
   - id: s6
     hu: "Otthon Lili nevet. – Apa, őt nem tegezheted, őt magázni kell! Ő idős, és nem ismered. Tőle azt kérdezd: „Hogy van?”"
     en: "At home Lili laughs. \"Dad, you can't call him 'te', you have to call him 'maga'! He's elderly, and you don't know him. Ask him 'Hogy van?', the formal 'How are you?'\""
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "Lili", g: "Lili", name: true }
@@ -112,14 +117,20 @@ sentences:
       - { t: "Hogy", g: "how", lemma: "hogy" }
       - { t: "van", g: "you are (formal)", lemma: "van" }
   - id: s7
-    hu: "– És ki az a „maga”? – Az is te vagy, csak egy kicsit messzebbről."
-    en: "\"And who is this 'maga'?\" \"That's you as well, only from a little further away.\""
+    hu: "– És ki az a „maga”?"
+    en: "\"And who is this 'maga'?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
       - { t: "az", g: "that", lemma: "az" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "maga", g: "you (formal)", lemma: "maga", pos: "pron" }
+  - id: s25
+    hu: "– Az is te vagy, csak egy kicsit messzebbről."
+    en: "\"That's you as well, only from a little further away.\""
+    paragraph: true
+    tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "te", g: "you", lemma: "te" }
@@ -129,11 +140,17 @@ sentences:
       - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
       - { t: "messzebbről", g: "from further away", lemma: "messziről", pos: "adv" }
   - id: s8
-    hu: "– Kit tegezzek? – A családot, a barátokat, a gyerekeket és az állatokat. – És kit magázzak? – A felnőtteket, akiket nem ismersz, főleg az idős embereket."
-    en: "\"Who should I call 'te'?\" \"The family, friends, children and animals.\" \"And who should I call 'maga'?\" \"Adults you don't know, especially elderly people.\""
+    hu: "– Kit tegezzek?"
+    en: "\"Who should I call 'te'?\""
+    paragraph: true
     tokens:
       - { t: "Kit", g: "whom", lemma: "ki", parts: ["Ki", "t"] }
       - { t: "tegezzek", g: "I should call \"te\"", lemma: "tegez", parts: ["tegez", "z", "ek"] }
+  - id: s26
+    hu: "– A családot, a barátokat, a gyerekeket és az állatokat."
+    en: "\"The family, friends, children and animals.\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "családot", g: "family (object)", lemma: "család", parts: ["család", "ot"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -143,9 +160,19 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "állatokat", g: "animals (object)", lemma: "állat" }
+  - id: s27
+    hu: "– És kit magázzak?"
+    en: "\"And who should I call 'maga'?\""
+    paragraph: true
+    tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "kit", g: "whom", lemma: "ki", parts: ["ki", "t"] }
       - { t: "magázzak", g: "I should call \"maga\"", lemma: "magáz", parts: ["magáz", "z", "ak"] }
+  - id: s28
+    hu: "– A felnőtteket, akiket nem ismersz, főleg az idős embereket."
+    en: "\"Adults you don't know, especially elderly people.\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "felnőtteket", g: "adults (object)", lemma: "felnőtt", parts: ["felnőtt", "ek", "et"] }
       - { t: "akiket", g: "whom (several people)", lemma: "aki", parts: ["aki", "k", "et"] }
@@ -158,6 +185,7 @@ sentences:
   - id: s9
     hu: "David papírt vesz elő, és listát ír. Te: Emma, Lili, Ádám, Paprika. Maga: orvos, postás, az idős férfi a kalapban."
     en: "David takes out some paper and writes a list. Te: Emma, Lili, Ádám, Paprika. Maga: doctor, postman, the elderly man in the hat."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
@@ -180,13 +208,19 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kalapban", g: "in the hat", lemma: "kalap", parts: ["kalap", "ban"] }
   - id: s10
-    hu: "– És ha nem tudom? – Akkor inkább magázd! – mondja Lili. – Abból nincs baj."
-    en: "\"And if I don't know?\" \"Then you'd better use 'maga'!\" says Lili. \"That never does any harm.\""
+    hu: "– És ha nem tudom?"
+    en: "\"And if I don't know?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+  - id: s29
+    hu: "– Akkor inkább magázd! – mondja Lili. – Abból nincs baj."
+    en: "\"Then you'd better use 'maga'!\" says Lili. \"That never does any harm.\""
+    paragraph: true
+    tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "inkább", g: "rather", lemma: "inkább" }
       - { t: "magázd", g: "call them \"maga\"!", lemma: "magáz", parts: ["magáz", "d"] }
@@ -198,6 +232,7 @@ sentences:
   - id: s11
     hu: "David nem akar többet hibázni. Másnap ezért mindenkit magáz, reggeltől estig."
     en: "David does not want to make any more mistakes. So the next day he is formal with everybody, from morning to evening."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -213,6 +248,7 @@ sentences:
   - id: s12
     hu: "– Jó reggelt, uram! – mondja a pékség előtt egy kisfiúnak. – Hogy aludt?"
     en: "\"Good morning, sir!\" he says to a little boy in front of the bakery. \"How did you sleep?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
@@ -228,6 +264,7 @@ sentences:
   - id: s13
     hu: "– Elnézést, de maga az én székemen ül – mondja otthon a macskának."
     en: "\"Excuse me, but you are sitting on my chair,\" he says to the cat at home."
+    paragraph: true
     tokens:
       - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
       - { t: "de", g: "but", lemma: "de" }
@@ -243,6 +280,7 @@ sentences:
   - id: s14
     hu: "Délután Ádámmal találkozik. – Jó napot! Hogy van? – kérdezi David."
     en: "In the afternoon he meets Ádám. \"Good afternoon! How are you?\" asks David."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "Ádámmal", g: "with Ádám", name: true }
@@ -256,6 +294,7 @@ sentences:
   - id: s15
     hu: "Ádám szomorúan néz rá. – Haragszol rám? – kérdezi halkan."
     en: "Ádám looks at him sadly. \"Are you angry with me?\" he asks quietly."
+    paragraph: true
     tokens:
       - { t: "Ádám", g: "Ádám", name: true }
       - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
@@ -268,6 +307,7 @@ sentences:
   - id: s16
     hu: "– Dehogy! Csak udvarias vagyok. Lili azt mondta, hogy így kell."
     en: "\"Of course not! I'm only being polite. Lili said that's how to do it.\""
+    paragraph: true
     tokens:
       - { t: "Dehogy", g: "of course not", lemma: "dehogy" }
       - { t: "Csak", g: "only", lemma: "csak" }
@@ -282,6 +322,7 @@ sentences:
   - id: s17
     hu: "– De mi barátok vagyunk! Ha egy barátom hirtelen magáz, akkor azt hiszem, hogy haragszik."
     en: "\"But we're friends! If a friend is suddenly formal with me, I think that they are angry.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "mi", g: "we", lemma: "mi" }
@@ -300,6 +341,7 @@ sentences:
   - id: s18
     hu: "David leül a lépcsőre. – Ez a nyelv túl nehéz! Angolul mindenki „you”: a királynő is, a macska is."
     en: "David sits down on the stairs. \"This language is too difficult! In English everybody is 'you': the queen, and the cat too.\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "leül", g: "sits down", lemma: "leül" }
@@ -322,6 +364,7 @@ sentences:
   - id: s19
     hu: "– Milyen egyszerű! – mondja valaki mögöttük. Az idős férfi az, a második emeletről. – És milyen unalmas!"
     en: "\"How simple!\" says somebody behind them. It is the elderly man from the second floor. \"And how boring!\""
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "how", lemma: "milyen" }
       - { t: "egyszerű", g: "simple", lemma: "egyszerű" }
@@ -341,6 +384,7 @@ sentences:
   - id: s20
     hu: "– Jó napot kívánok! Hogy van? – kérdezi David gyorsan."
     en: "\"Good afternoon! How are you?\" asks David quickly."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -353,6 +397,7 @@ sentences:
   - id: s21
     hu: "A férfi mosolyog, és leveszi a kalapját. – Szervusz! Én vagyok az idősebb, tehát én mondhatom: tegeződjünk! László vagyok."
     en: "The man smiles and takes off his hat. \"Hello! I'm the older one, so it's my place to say it: let's call each other 'te'! I'm László.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "férfi", g: "man", lemma: "férfi" }
@@ -373,13 +418,19 @@ sentences:
       - { t: "László", g: "László", name: true }
       - { t: "vagyok", g: "I am", lemma: "van" }
   - id: s22
-    hu: "– David. És hogy vagy? – Nagyon jól. De kérek tőled valamit: taníts meg angolul!"
-    en: "\"David. And how are you?\" \"Very well. But I'd like to ask you for something: teach me English!\""
+    hu: "– David. És hogy vagy?"
+    en: "\"David. And how are you?\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hogy", g: "how", lemma: "hogy" }
       - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s30
+    hu: "– Nagyon jól. De kérek tőled valamit: taníts meg angolul!"
+    en: "\"Very well. But I'd like to ask you for something: teach me English!\""
+    paragraph: true
+    tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "jól", g: "well", lemma: "jól" }
       - { t: "De", g: "but", lemma: "de" }
@@ -392,6 +443,7 @@ sentences:
   - id: s23
     hu: "Így lesz Davidnek egy új barátja. Minden kedden együtt tanulnak, két pohár tea mellett."
     en: "That is how David makes a new friend. Every Tuesday they study together, over two glasses of tea."
+    paragraph: true
     tokens:
       - { t: "Így", g: "in this way", lemma: "így" }
       - { t: "lesz", g: "will be", lemma: "lesz" }
@@ -410,6 +462,7 @@ sentences:
   - id: s24
     hu: "– Látod? – mondja László. – Mégis együtt járunk iskolába!"
     en: "\"You see?\" says László. \"We do go to school together after all!\""
+    paragraph: true
     tokens:
       - { t: "Látod", g: "you see it", lemma: "lát", parts: ["Lát", "od"] }
       - { t: "mondja", g: "says", lemma: "mond" }

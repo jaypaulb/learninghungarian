@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, culturalSchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, culturalSchema, CITIZENSHIP_TOPICS, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm, fillSlot } from './drill-frames.mjs';
 import { audioId } from './audio-lib.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
@@ -276,6 +276,7 @@ const course = {
 
     for (const l of lessons) {
       // Skill tags change nothing the learner sees, so they stay out of the hash: tagging needs no version bump.
+      // `links` are out as well: a new story must not make every lesson that names it a new version.
       const hashed = l.exercises.map((/** @type {{ skills?: string[] }} */ { skills, ...ex }) => ex);
       const hash = contentHash({ blocks: l.blocks, exercises: hashed, srsItems: l.srsItems });
       const existing = await client.query(
@@ -290,16 +291,16 @@ const course = {
       const provenance = { ...l.provenance, contentHash: hash };
       await client.query(
         `INSERT INTO lessons (id, module_id, position, title, objectives, prerequisites, skill_tags,
-                              status, content_version, sources, provenance, estimated_minutes)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+                              status, content_version, sources, provenance, estimated_minutes, links)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
          ON CONFLICT (id) DO UPDATE SET module_id=$2, position=$3, title=$4, objectives=$5,
            prerequisites=$6, skill_tags=$7, status=$8, content_version=$9, sources=$10,
-           provenance=$11, estimated_minutes=$12`,
+           provenance=$11, estimated_minutes=$12, links=$13`,
         [
           l.id, l.moduleId, l.position, l.title,
           JSON.stringify(l.objectives), JSON.stringify(l.prerequisites), JSON.stringify(l.skills),
           l.status, l.version, JSON.stringify(l.sources), JSON.stringify(provenance),
-          l.minutes ?? null
+          l.minutes ?? null, JSON.stringify(l.links)
         ]
       );
 
@@ -436,6 +437,21 @@ const course = {
 
 const examParts = (/** @type {any} */ section) => section.parts ?? [];
 
+/** A paper's sections that name questions of the exam topics (`fromBank`), with those questions in them. */
+function fillFromBank(/** @type {string} */ contentDir, /** @type {string} */ file, /** @type {any} */ paper) {
+  if (!paper?.sections?.some?.((/** @type {any} */ s) => s.fromBank)) return paper;
+  const both = paper.sections.find((/** @type {any} */ s) => s.fromBank && s.parts);
+  if (both) throw new Error(`${file}: section ${both.id} has both fromBank and parts`);
+  const topics = cultural.discover(contentDir, { includeDrafts: true }).filter((/** @type {any} */ t) => t.exam === paper.exam);
+  const find = (/** @type {string} */ id) => {
+    const topic = topics.find((/** @type {any} */ t) => t.questions.some((/** @type {any} */ q) => q.id === id));
+    if (!topic) throw new Error(`${file}: no question ${id} in content/${paper.exam}`);
+    if (topic.status === 'draft' && paper.status !== 'draft') throw new Error(`${file}: ${id} is from a draft topic`);
+    return topic.questions.find((/** @type {any} */ q) => q.id === id);
+  };
+  return { ...paper, sections: paper.sections.map((/** @type {any} */ s) => (s.fromBank ? { ...s, parts: [{ items: s.fromBank.map(find) }] } : s)) };
+}
+
 /** @type {ContentType} */
 const exams = {
   name: 'exams',
@@ -452,7 +468,7 @@ const exams = {
       for (const f of readdirSync(dirPath).sort()) {
         if (!f.endsWith('.yaml')) continue;
         const file = join(dirPath, f);
-        const parsed = examSchema.safeParse(loadYaml(file));
+        const parsed = examSchema.safeParse(fillFromBank(contentDir, file, loadYaml(file)));
         if (!parsed.success) {
           throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
         }
@@ -486,7 +502,7 @@ const exams = {
       );
       await client.query('DELETE FROM exam_sections WHERE exam_id=$1', [p.id]);
       for (let i = 0; i < p.sections.length; i++) {
-        const { id, kind, title, minutes, points, ...payload } = p.sections[i];
+        const { id, kind, title, minutes, points, fromBank: _, ...payload } = p.sections[i];
         if (kind === 'listening') {
           payload.parts = payload.parts.map((/** @type {{ audioText: string, dialogue?: true }} */ part) => ({
             ...part,
@@ -516,6 +532,7 @@ const exams = {
       c.en(p.title, 'title');
       c.en(p.description, 'description');
       for (const s of p.sections) {
+        if (s.fromBank) continue; // read with its topic
         examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
           // The questions are about the text: their English belongs to it.
           c.unit(() => {
@@ -547,7 +564,7 @@ const exams = {
 
   items(papers) {
     return papers.flatMap((/** @type {any} */ p) =>
-      p.sections.flatMap((/** @type {any} */ s) =>
+      p.sections.filter((/** @type {any} */ s) => !s.fromBank).flatMap((/** @type {any} */ s) =>
         examParts(s).flatMap((/** @type {any} */ part) =>
           part.items.map((/** @type {any} */ i) => ({ file: p.file, at: `${s.id}[${i.id}]`, type: i.type, payload: i.payload }))
         )
@@ -560,46 +577,56 @@ const exams = {
 const culturalCard = (/** @type {{ hu: string, en: string }} */ w) => ({ id: `vocab:cultural:${w.hu}`, payload: { front: w.hu, back: w.en } });
 
 /**
- * The six topics of the cultural knowledge exam. The app reads the files when it is built
+ * The topics of the exams with a study track, a folder for each exam. The app reads the files when it is built
  * (src/lib/server/exams/cultural.ts), questions too; only the words' review cards are imported.
  * @type {ContentType}
  */
 const cultural = {
   name: 'cultural',
-  folders: ['cultural'],
+  folders: ['cultural', 'citizenship'],
 
   discover(contentDir, { includeDrafts }) {
-    const root = join(contentDir, 'cultural');
-    if (!existsSync(root)) return [];
     const found = [];
-    const words = new Map();
-    for (const f of readdirSync(root).sort()) {
+    const words = new Map(); // of all exams, by the word
+    const inExam = new Map(); // the file that has it, by the exam and the word
+    const files = this.folders
+      .filter((exam) => existsSync(join(contentDir, exam)))
+      .flatMap((exam) => readdirSync(join(contentDir, exam)).sort().map((f) => ({ exam, f })));
+    for (const { exam, f } of files) {
       if (!f.endsWith('.yaml')) continue;
-      const file = join(root, f);
+      const file = join(contentDir, exam, f);
       const parsed = culturalSchema.safeParse(loadYaml(file));
       if (!parsed.success) {
         throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
       }
       if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
-      for (const { hu } of parsed.data.words) {
-        if (words.has(hu)) throw new Error(`${file}: the word "${hu}" is in ${words.get(hu)} already`); // one card each
-        words.set(hu, file);
+      if (/** @type {readonly string[]} */ (CITIZENSHIP_TOPICS).includes(parsed.data.id) !== (exam === 'citizenship')) throw new Error(`${file}: ${parsed.data.id} is not a topic of this exam`);
+      for (const { hu, en } of parsed.data.words) {
+        const taken = inExam.get(`${exam}:${hu}`);
+        if (taken) throw new Error(`${file}: the word "${hu}" is in ${taken} already`);
+        inExam.set(`${exam}:${hu}`, file);
+        const other = words.get(hu);
+        // The two exams share a word's one card, so they must say the same on its back.
+        if (other && other.en !== en) throw new Error(`${file}: the word "${hu}" is "${other.en}" in ${other.file}`);
+        if (!other) words.set(hu, { en, file });
       }
       if (parsed.data.status === 'draft' && !includeDrafts) continue;
-      found.push({ ...parsed.data, file });
+      found.push({ ...parsed.data, exam, file });
     }
     return found;
   },
 
   async importAll(client, topics) {
-    const cards = topics.flatMap((/** @type {any} */ t) => t.words.map(culturalCard));
+    /** @type {ReturnType<typeof culturalCard>[]} */
+    const all = topics.flatMap((/** @type {any} */ t) => t.words.map(culturalCard));
+    const cards = [...new Map(all.map((c) => [c.id, c])).values()];
     for (const { id, payload } of cards) {
       await client.query(
         `INSERT INTO srs_items (id, kind, payload) VALUES ($1,'vocab',$2) ON CONFLICT (id) DO UPDATE SET payload=$2`, // the front is in the id, so the link to its dictionary word holds
         [id, JSON.stringify(payload)]
       );
     }
-    return `${topics.length} cultural knowledge topics, ${cards.length} words`;
+    return `${topics.length} exam topics, ${cards.length} words`;
   },
 
   audioStrings: () => [],
@@ -1024,8 +1051,8 @@ const stories = {
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
       await client.query(
-        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url, image)
-         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl', x->'image'
+        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url, image, paragraph)
+         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl', x->'image', coalesce((x->>'paragraph')::boolean, false)
          FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(x, ordinality)`,
         [s.id, JSON.stringify(sentences)]
       );
@@ -1524,6 +1551,27 @@ const writing = {
 
 /** @type {ContentType[]} */
 export const contentTypes = [course, cultural, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
+
+/**
+ * Throws on a lesson whose `links` name something that is not there, or, unless the lesson is a draft itself,
+ * something that is not published, or a drill of sound pairs. Checked on the files, so it also holds where drafts are not imported.
+ * @param {{ file: string, status: string, links: Record<string, string[]> }[]} lessons
+ * @param {Record<string, { id: string, status: string, retired?: boolean, frames?: { ask: string }[] }[]>} docs what each content type found, by its name
+ */
+export function checkLessonLinks(lessons, docs) {
+  for (const { file, status, links } of lessons) {
+    for (const [kind, ids] of Object.entries(links)) {
+      for (const id of ids) {
+        const target = docs[kind].find((d) => d.id === id);
+        if (!target) throw new Error(`${file}: links.${kind}: there is no "${id}"`);
+        if (status !== 'draft' && (target.status === 'draft' || target.retired))
+          throw new Error(`${file}: links.${kind}: "${id}" is not published (draft or retired)`);
+        if (target.frames?.some(hasPairs))
+          throw new Error(`${file}: links.${kind}: "${id}" is a drill of sound pairs, closed until native speakers have confirmed its clips`);
+      }
+    }
+  }
+}
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {

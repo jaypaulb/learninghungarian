@@ -4,7 +4,7 @@ titleEn: "Emma says nothing"
 level: B1
 series: budapest
 position: 60
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["hang", "hallgat", "megbeszélés", "titok", "bólint"]
@@ -34,6 +34,7 @@ sentences:
   - id: s2
     hu: "– Három napig egy szót se! – mondja az orvos. Emma bólint."
     en: "\"Not a word for three days!\" says the doctor. Emma nods."
+    paragraph: true
     tokens:
       - { t: "Három", g: "three", lemma: "három" }
       - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }
@@ -48,6 +49,7 @@ sentences:
   - id: s3
     hu: "Egy papírra ezt írja: „Nincs hangom.” De a papír otthon marad a konyhaasztalon."
     en: "She writes on a piece of paper: \"I have no voice.\" But the paper stays at home on the kitchen table."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "papírra", g: "on a piece of paper", lemma: "papír", parts: ["papír", "ra"] }
@@ -65,6 +67,7 @@ sentences:
   - id: s4
     hu: "Az irodában fontos megbeszélés van. Bíró úr házat akar. Nagyon gazdag, és nagyon sokat beszél."
     en: "There is an important meeting at the office. Mr Bíró wants a house. He is very rich, and he talks a lot."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
@@ -84,6 +87,7 @@ sentences:
   - id: s5
     hu: "– Húsz szobát kérek! – mondja. Szabó úr Emmára néz. Emma nem szól semmit."
     en: "\"I'd like twenty rooms!\" he says. Mr Szabó looks at Emma. Emma says nothing."
+    paragraph: true
     tokens:
       - { t: "Húsz", g: "twenty", lemma: "húsz" }
       - { t: "szobát", g: "rooms (object)", lemma: "szoba", parts: ["szobá", "t"] }
@@ -100,6 +104,7 @@ sentences:
   - id: s6
     hu: "– Jó, talán a húsz egy kicsit sok – mondja Bíró úr. – Legyen tíz! Emma hallgat."
     en: "\"All right, perhaps twenty is a bit much,\" says Mr Bíró. \"Make it ten!\" Emma is silent."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "all right", lemma: "jó" }
       - { t: "talán", g: "perhaps", lemma: "talán" }
@@ -118,6 +123,7 @@ sentences:
   - id: s7
     hu: "– Öt? – kérdezi Bíró úr. Emma köhög egy kicsit. – Igaza van – mondja Bíró úr. – A gyerekeim már nem laknak otthon. Három elég."
     en: "\"Five?\" asks Mr Bíró. Emma coughs a little. \"You're right,\" says Mr Bíró. \"My children don't live at home any more. Three is enough.\""
+    paragraph: true
     tokens:
       - { t: "Öt", g: "five", lemma: "öt" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
@@ -143,6 +149,7 @@ sentences:
   - id: s8
     hu: "Délután két kolléga vitatkozik. Az egyik ki akarja nyitni az ablakot, a másik nem. – Te mit gondolsz, Emma?"
     en: "In the afternoon two colleagues are arguing. One of them wants to open the window, but the other does not. \"What do you think, Emma?\""
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "két", g: "two", lemma: "két" }
@@ -165,6 +172,7 @@ sentences:
   - id: s9
     hu: "Emma nem szól semmit. Kinyitja az ablakot, és odaadja a sálját a másiknak."
     en: "Emma says nothing. She opens the window and gives her scarf to the other one."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -182,6 +190,7 @@ sentences:
   - id: s10
     hu: "Egy fiatal kolléganő Emma mellé ül, és a barátjáról beszél. Fél óráig mesél, és Emma csak bólint. – Köszönöm! – mondja végül a lány. – Te vagy az első, aki nem ad tanácsot."
     en: "A young colleague sits down beside Emma and talks about her boyfriend. She talks for half an hour, and Emma only nods. \"Thank you!\" says the girl in the end. \"You're the first one who doesn't give me advice.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "fiatal", g: "young", lemma: "fiatal" }
@@ -216,6 +225,7 @@ sentences:
   - id: s11
     hu: "Másnap már hárman várnak Emma asztala előtt. – Milyen okos! – mondja valaki a folyosón. – Keveset beszél, de mindent ért."
     en: "The next day three people are already waiting in front of Emma's desk. \"How clever she is!\" says somebody in the corridor. \"She doesn't say much, but she understands everything.\""
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "már", g: "already", lemma: "már" }
@@ -238,6 +248,7 @@ sentences:
   - id: s12
     hu: "Otthon Lili is örül. – Anya, ehetek még egy csokoládét? Nem mondasz nemet? Köszönöm!"
     en: "At home Lili is happy, too. \"Mum, can I have another chocolate? You're not saying no? Thank you!\""
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "Lili", g: "Lili", name: true }
@@ -253,8 +264,9 @@ sentences:
       - { t: "nemet", g: "no (object)", lemma: "nem", parts: ["nem", "et"] }
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
   - id: s13
-    hu: "David viszont szomorú. – Haragszol rám? – kérdezi. Emma ezt írja egy papírra: „NEM!” – Ilyen nagy betűkkel? Tehát haragszol!"
-    en: "David, however, is sad. \"Are you angry with me?\" he asks. Emma writes on a piece of paper: \"NO!\" \"In such big letters? So you are angry!\""
+    hu: "David viszont szomorú. – Haragszol rám? – kérdezi."
+    en: "David, however, is sad. \"Are you angry with me?\" he asks."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "viszont", g: "on the other hand", lemma: "viszont" }
@@ -262,12 +274,22 @@ sentences:
       - { t: "Haragszol", g: "you are angry", lemma: "haragszik", parts: ["Haragsz", "ol"] }
       - { t: "rám", g: "with me", lemma: "rá" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s20
+    hu: "Emma ezt írja egy papírra: „NEM!”"
+    en: "Emma writes on a piece of paper: \"NO!\""
+    paragraph: true
+    tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
       - { t: "írja", g: "writes", lemma: "ír" }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "papírra", g: "on a piece of paper", lemma: "papír", parts: ["papír", "ra"] }
       - { t: "NEM", g: "no", lemma: "nem", checked: "nem (no), written in capitals on the paper" }
+  - id: s21
+    hu: "– Ilyen nagy betűkkel? Tehát haragszol!"
+    en: "\"In such big letters? So you are angry!\""
+    paragraph: true
+    tokens:
       - { t: "Ilyen", g: "so", lemma: "ilyen" }
       - { t: "nagy", g: "big", lemma: "nagy" }
       - { t: "betűkkel", g: "with ... letters", lemma: "betű", parts: ["betű", "k", "kel"] }
@@ -276,6 +298,7 @@ sentences:
   - id: s14
     hu: "A negyedik nap reggelén Emmának végre megint van hangja."
     en: "On the morning of the fourth day Emma at last has a voice again."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "negyedik", g: "fourth", lemma: "negyedik" }
@@ -289,6 +312,7 @@ sentences:
   - id: s15
     hu: "Az irodában Szabó úr már várja. – Emma, Bíró úr minden megbeszélésre önt kéri. Mi a titka?"
     en: "At the office Mr Szabó is already waiting for her. \"Emma, Mr Bíró wants you at every meeting. What's your secret?\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
@@ -309,6 +333,7 @@ sentences:
   - id: s16
     hu: "– Nem volt hangom – mondja Emma. – Három napig egy szót sem tudtam mondani."
     en: "\"I had no voice,\" says Emma. \"For three days I couldn't say a word.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "volt", g: "there was (I had)", lemma: "van" }
@@ -325,6 +350,7 @@ sentences:
   - id: s17
     hu: "Szabó úr sokáig néz rá. – Ezt ne mondja el senkinek! – kéri halkan."
     en: "Mr Szabó looks at her for a long time. \"Please don't tell anybody!\" he asks quietly."
+    paragraph: true
     tokens:
       - { t: "Szabó", g: "Szabó", name: true }
       - { t: "úr", g: "Mr", lemma: "úr" }
@@ -341,6 +367,7 @@ sentences:
   - id: s18
     hu: "Hétfőn a főnök nem mond viccet. Csak ül a megbeszélésen, bólint, és nem szól semmit."
     en: "On Monday the boss does not tell a joke. He just sits at the meeting, nods and says nothing."
+    paragraph: true
     tokens:
       - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -360,6 +387,7 @@ sentences:
   - id: s19
     hu: "– Szegény Szabó úr! – mondják az emberek a folyosón. – Biztosan beteg."
     en: "\"Poor Mr Szabó!\" people say in the corridor. \"He must be ill.\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "Szabó", g: "Szabó", name: true }

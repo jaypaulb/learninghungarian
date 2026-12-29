@@ -63,10 +63,10 @@ describe('state-changing requests', () => {
     ['/login', FORM, 200],
     ['/login', JSON_TYPE, 415],
     // an endpoint outside /api, beside a page with form actions
-    ['/exams/[examId]/run/answer', JSON_TYPE, 200],
-    ['/exams/[examId]/run/answer', FORM, 415],
-    ['/exams/[examId]/run', FORM, 200],
-    ['/exams/[examId]/run', JSON_TYPE, 415],
+    ['/exams/[examId=paper]/run/answer', JSON_TYPE, 200],
+    ['/exams/[examId=paper]/run/answer', FORM, 415],
+    ['/exams/[examId=paper]/run', FORM, 200],
+    ['/exams/[examId=paper]/run', JSON_TYPE, 415],
     ['/about', FORM, 403],
     ['/no-such-route', JSON_TYPE, 403],
     [null, FORM, 404]

@@ -4,7 +4,7 @@ titleEn: "Without cars in the city centre"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["főtér"]
@@ -68,6 +68,7 @@ sentences:
   - id: s4
     hu: "Szabó Judit könyvesboltja éppen a főtér mellett áll."
     en: "Judit Szabó's bookshop stands right beside the main square."
+    paragraph: true
     tokens:
       - { t: "Szabó", g: "Szabó", name: true }
       - { t: "Judit", g: "Judit", name: true }
@@ -117,6 +118,7 @@ sentences:
   - id: s8
     hu: "Az első héten tényleg alig jött be valaki."
     en: "In the first week hardly anybody did come in."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -167,6 +169,7 @@ sentences:
   - id: s11
     hu: "Azóta a gyerekek az úton rajzolnak, este pedig a szomszédok is lejönnek beszélgetni."
     en: "Since then the children have been drawing on the road, and in the evening the neighbours come down to chat, too."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "a", g: "the", lemma: "a" }
@@ -204,6 +207,7 @@ sentences:
   - id: s13
     hu: "„Húsz éve dolgozom itt, de csak most ismertem meg az utcát” – mondja."
     en: "\"I've been working here for twenty years, but I've only now got to know the street,\" she says."
+    paragraph: true
     tokens:
       - { t: "Húsz", g: "twenty", lemma: "húsz" }
       - { t: "éve", g: "for ... years", lemma: "év", parts: ["év", "e"] }
@@ -237,6 +241,7 @@ sentences:
   - id: s15
     hu: "Nem minden üzletnek van ilyen szerencséje."
     en: "Not every shop is so lucky."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "minden", g: "every", lemma: "minden" }
@@ -263,6 +268,7 @@ sentences:
   - id: s17
     hu: "Kovács Lajos egészen mást lát, amikor a belvárosra gondol."
     en: "Lajos Kovács sees something quite different when he thinks of the town centre."
+    paragraph: true
     tokens:
       - { t: "Kovács", g: "Kovács", name: true }
       - { t: "Lajos", g: "Lajos", name: true }
@@ -311,6 +317,7 @@ sentences:
   - id: s20
     hu: "Múlt héten a negyedik emeleten dolgozott, és tíz percet kellett gyalogolnia a kocsijától a házig."
     en: "Last week he was working on the fourth floor, and he had to walk ten minutes from his car to the house."
+    paragraph: true
     tokens:
       - { t: "Múlt", g: "last", lemma: "múlt" }
       - { t: "héten", g: "in ... week", lemma: "hét", parts: ["hét", "en"] }
@@ -358,6 +365,7 @@ sentences:
   - id: s23
     hu: "De nem csak magára gondol."
     en: "But he is not only thinking of himself."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -399,6 +407,7 @@ sentences:
   - id: s26
     hu: "Szerinte a szép terveket olyan emberek rajzolják, akiknek egészséges a lábuk, és könnyű a táskájuk."
     en: "In his view, fine plans are drawn by people with healthy legs and light bags."
+    paragraph: true
     tokens:
       - { t: "Szerinte", g: "in his opinion", lemma: "szerinte" }
       - { t: "a", g: "the", lemma: "a" }
@@ -434,6 +443,7 @@ sentences:
   - id: s28
     hu: "Judit nem tud erre azonnal válaszolni."
     en: "Judit cannot answer this straight away."
+    paragraph: true
     tokens:
       - { t: "Judit", g: "Judit", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -465,6 +475,7 @@ sentences:
   - id: s30
     hu: "Lajos viszont azt ismeri be, hogy vasárnap ő is a főtéren sétált az unokájával."
     en: "Lajos, for his part, confesses that on Sunday he, too, was walking on the main square with his granddaughter."
+    paragraph: true
     tokens:
       - { t: "Lajos", g: "Lajos", name: true }
       - { t: "viszont", g: "however", lemma: "viszont" }
@@ -516,6 +527,7 @@ sentences:
   - id: s33
     hu: "A város most több megoldáson is gondolkodik."
     en: "The town is now thinking about several solutions."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "város", g: "town", lemma: "város" }
@@ -589,6 +601,7 @@ sentences:
   - id: s38
     hu: "Mi arra kértük Juditot és Lajost, hogy üljenek le egymással a könyvesbolt előtt."
     en: "We asked Judit and Lajos to sit down with each other in front of the bookshop."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "arra", g: "for that", lemma: "az" }
@@ -621,6 +634,7 @@ sentences:
   - id: s40
     hu: "Egy óra alatt megegyeztek abban, hogy az utca ne csak az autóké legyen, de ne is csak azoké, akik sétálnak."
     en: "Within an hour they had agreed that the street should not belong only to the cars, but not only to those who walk, either."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "óra", g: "hour", lemma: "óra" }
@@ -672,6 +686,7 @@ sentences:
   - id: s43
     hu: "Aztán Judit megkérdezte Lajost, hogy kifestené-e a boltját."
     en: "Then Judit asked Lajos whether he would paint her shop."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "Judit", g: "Judit", name: true }

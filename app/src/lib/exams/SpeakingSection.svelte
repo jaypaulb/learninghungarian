@@ -4,7 +4,7 @@
   // stages are self-practice: a recording that stays on this device, and a list to check it against.
   import { onDestroy, onMount, tick } from 'svelte';
   import { invalidateAll } from '$app/navigation';
-  import { startRecording, type Recording } from '$lib/speech/record';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
   import { voice as chosen } from '$lib/voice';
   import { HUNGARIAN_LETTERS, MAX_LEARNER_CHARS } from '$lib/conversation';
   import {
@@ -50,10 +50,16 @@
   let phase = $state<'idle' | 'starting' | 'recording' | 'transcribing'>('idle');
   let problem = $state('');
   let confirming = $state(false);
+  async function confirmFinish(show: boolean) {
+    confirming = show;
+    await tick();
+    form.querySelector('button')?.focus();
+  }
   let autoplay = $state(false);
   let takes = $state<Record<number, string>>({}); // by stage: the address of the recording, on this device only
   let box: HTMLTextAreaElement | undefined = $state();
   let form: HTMLFormElement;
+  let stageHeading: HTMLHeadingElement;
 
   const stage = $derived(section.stages[index]);
   const last = $derived(index === section.stages.length - 1);
@@ -170,6 +176,8 @@
       stageEnd = performance.now() + section.stages[to].minutes * 60_000;
       stageRemaining = Math.min(stageEnd, end) - performance.now();
       input = heard = '';
+      await tick();
+      stageHeading.focus();
     } catch (err) {
       problem = (err as Error).message;
     } finally {
@@ -183,6 +191,8 @@
   let take = 0;
 
   async function record() {
+    if (phase === 'recording') return recorder?.stop();
+    if (phase !== 'idle' || !ready || busy || stageOver) return;
     problem = '';
     phase = 'starting';
     const at = index;
@@ -211,6 +221,10 @@
   }
 
   async function transcribe(audio: Blob) {
+    if (audio.size > MAX_AUDIO_BYTES) {
+      problem = TOO_LARGE;
+      return void (phase = 'idle');
+    }
     phase = 'transcribing';
     const body = new FormData();
     body.append('audio', audio, 'speech.webm');
@@ -241,6 +255,22 @@
   const secondary = `${button} border border-action-line text-action hover:bg-action-tint`;
 </script>
 
+<svelte:window onkeydown={(e) => e.key === 'Escape' && confirming && confirmFinish(false)} />
+
+{#snippet microphone()}
+  {@const recording = phase === 'recording'}
+  <button
+    type="button"
+    class={recording ? `${button} bg-error text-on-action` : secondary}
+    aria-disabled={!recording && (!ready || busy || stageOver || phase !== 'idle')}
+    onclick={record}
+  >
+    <span aria-live="polite">
+      {recording ? '■ Stop recording' : phase === 'transcribing' ? 'Listening to you…' : phase === 'starting' ? 'Waiting for the microphone…' : talk.ai ? '🎤 Speak your reply' : '🎤 Record yourself'}
+    </span>
+  </button>
+{/snippet}
+
 <div class="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2">
   <h2 class="text-lg font-semibold text-text-strong">{section.title}</h2>
   <p class="text-lg font-bold tabular-nums {remaining <= 60_000 ? 'text-error' : 'text-text-strong'}" role="timer" aria-label="Time left" data-testid="clock">
@@ -258,7 +288,7 @@
 
 <section class="mt-4" aria-labelledby="stage" data-unsaved={input.trim() ? '' : undefined}>
   <div class="flex flex-wrap items-baseline justify-between gap-2">
-    <h3 id="stage" class="text-lg font-semibold text-text-strong">Stage {index + 1} of {section.stages.length}: {STAGES[stage.kind].name}</h3>
+    <h3 bind:this={stageHeading} tabindex="-1" id="stage" class="text-lg font-semibold text-text-strong">Stage {index + 1} of {section.stages.length}: {STAGES[stage.kind].name}</h3>
     <p class="font-bold tabular-nums" role="timer" aria-label="Time left in this stage" data-testid="stage-clock">{mmss(stageRemaining)}</p>
   </div>
   <p class="mt-1 text-sm">{STAGES[stage.kind].task}</p>
@@ -276,7 +306,7 @@
       {#each shown as line}
         <li class="flex {line.role === 'learner' ? 'justify-end' : 'justify-start'}" data-role={line.role}>
           <div class="max-w-[85%] rounded-xl px-3 py-2 {line.role === 'learner' ? 'bg-action text-on-action' : 'border border-line bg-card'}">
-            <span class="block text-xs font-semibold {line.role === 'learner' ? '' : 'text-text-muted'}">{SPEAKERS[line.role]}</span>
+            <span class="block text-xs font-semibold {line.role === 'learner' ? '' : 'text-text-muted'}">{SPEAKERS[line.role]}<span class="sr-only">: </span></span>
             <span lang="hu">{line.text}</span>
             {#if line.role !== 'learner'}
               <button type="button" class="ml-1 inline-flex min-h-9 min-w-9 items-center justify-center rounded-full border border-action-line align-middle hover:bg-action-tint" aria-label="Play: {line.text}" onclick={() => play(line)}>🔉</button>
@@ -334,24 +364,12 @@
       </div>
       <div class="mt-2 flex flex-wrap gap-2">
         <button type="submit" class={primary} disabled={!ready || busy || stageOver || phase !== 'idle' || !input.trim()}>Send</button>
-        {#if phase === 'recording'}
-          <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
-        {:else}
-          <button type="button" class={secondary} disabled={!ready || busy || stageOver || phase !== 'idle'} onclick={record}>
-            {phase === 'transcribing' ? 'Listening to you…' : phase === 'starting' ? 'Waiting for the microphone…' : '🎤 Speak your reply'}
-          </button>
-        {/if}
+        {@render microphone()}
       </div>
     </form>
   {:else}
     <div class="mt-3 flex flex-wrap items-center gap-2">
-      {#if phase === 'recording'}
-        <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
-      {:else}
-        <button type="button" class={secondary} disabled={!ready || busy || stageOver || phase !== 'idle'} onclick={record}>
-          {phase === 'starting' ? 'Waiting for the microphone…' : '🎤 Record yourself'}
-        </button>
-      {/if}
+      {@render microphone()}
     </div>
     {#if takes[index]}
       <audio class="mt-3 w-full" controls src={takes[index]} aria-label="Your recording" data-testid="take"></audio>
@@ -391,9 +409,9 @@
     <p class="mb-2 text-sm">A finished section cannot be opened again.</p>
     <div class="flex flex-wrap gap-3">
       <button class={primary}>Yes, finish this section</button>
-      <button type="button" onclick={() => (confirming = false)} class={secondary}>Keep working</button>
+      <button type="button" onclick={() => confirmFinish(false)} class={secondary}>Keep working</button>
     </div>
   {:else}
-    <button type="button" onclick={() => (confirming = true)} disabled={!ready} class={secondary}>Finish section</button>
+    <button type="button" onclick={() => confirmFinish(true)} disabled={!ready} class={secondary}>Finish section</button>
   {/if}
 </form>

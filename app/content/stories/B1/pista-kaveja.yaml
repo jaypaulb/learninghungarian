@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 9
 examTopic: literature-music
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["költő", "vers", "pohár", "költészet", "professzor"]
@@ -37,6 +37,7 @@ sentences:
   - id: s2
     hu: "– Jó reggelt! Egy kávét kérek, tejjel. Attila vagyok."
     en: "\"Good morning! A coffee, please, with milk. I'm Attila.\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
@@ -49,6 +50,7 @@ sentences:
   - id: s3
     hu: "A lány ír valamit a pohárra. Attila megnézi. A poháron ez áll: „Pista”."
     en: "The girl writes something on the cup. Attila looks at it. On the cup it says \"Pista\"."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -66,6 +68,7 @@ sentences:
   - id: s4
     hu: "– Elnézést, de ez nem az én nevem. Attila vagyok!"
     en: "\"Excuse me, but this isn't my name. I'm Attila!\""
+    paragraph: true
     tokens:
       - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
       - { t: "de", g: "but", lemma: "de" }
@@ -79,6 +82,7 @@ sentences:
   - id: s5
     hu: "– Tudom – mosolyog a lány. – De olyan név, hogy Attila, nincs."
     en: "\"I know,\" smiles the girl. \"But there is no such name as Attila.\""
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
@@ -93,6 +97,7 @@ sentences:
   - id: s6
     hu: "– Hogyhogy nincs? Itt állok!"
     en: "\"What do you mean, there isn't? I'm standing here!\""
+    paragraph: true
     tokens:
       - { t: "Hogyhogy", g: "how come", lemma: "hogyhogy" }
       - { t: "nincs", g: "there isn't", lemma: "nincs" }
@@ -101,6 +106,7 @@ sentences:
   - id: s7
     hu: "– Ezt nem én mondom. Ezt József Attilának, a költőnek mondták, amikor kisfiú volt."
     en: "\"I'm not the one who says so. It's what they told Attila József, the poet, when he was a little boy.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -155,6 +161,7 @@ sentences:
   - id: s10
     hu: "– Szegény gyerek! És aztán mi történt?"
     en: "\"Poor child! And then what happened?\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "gyerek", g: "child", lemma: "gyerek" }
@@ -165,6 +172,7 @@ sentences:
   - id: s11
     hu: "– Később történeteket olvasott Attila királyról. A neve tehát mégis létezik!"
     en: "\"Later he read stories about King Attila. So his name does exist after all!\""
+    paragraph: true
     tokens:
       - { t: "Később", g: "later", lemma: "későn" }
       - { t: "történeteket", g: "stories (object)", lemma: "történet", parts: ["történet", "ek", "et"] }
@@ -194,6 +202,7 @@ sentences:
   - id: s13
     hu: "Attila iszik egy kicsit a kávéból. – Én tanár szeretnék lenni – mondja."
     en: "Attila drinks a little of the coffee. \"I'd like to be a teacher,\" he says."
+    paragraph: true
     tokens:
       - { t: "Attila", g: "Attila", name: true }
       - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
@@ -209,6 +218,7 @@ sentences:
   - id: s14
     hu: "– Ő is tanár akart lenni. De az egyetemen írt egy verset, a címe Tiszta szívvel."
     en: "\"He wanted to be a teacher too. But at university he wrote a poem called With a Pure Heart.\""
+    paragraph: true
     tokens:
       - { t: "Ő", g: "he", lemma: "ő" }
       - { t: "is", g: "also", lemma: "is" }
@@ -250,6 +260,7 @@ sentences:
   - id: s16
     hu: "– Egy vers miatt?"
     en: "\"Because of a poem?\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "vers", g: "poem", lemma: "vers" }
@@ -257,6 +268,7 @@ sentences:
   - id: s17
     hu: "– Igen. Ma pedig ez az egyik leghíresebb verse."
     en: "\"Yes. Yet today it's one of his most famous poems.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Ma", g: "today", lemma: "ma" }
@@ -269,6 +281,7 @@ sentences:
   - id: s18
     hu: "– És mi történt a professzorral?"
     en: "\"And what happened to the professor?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -278,6 +291,7 @@ sentences:
   - id: s19
     hu: "– Nem tudom. De a verset ma is olvassuk."
     en: "\"I don't know. But we still read the poem today.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
@@ -290,6 +304,7 @@ sentences:
   - id: s20
     hu: "A lány arca most komoly lesz. – József Attila élete nehéz volt. Csak harminckét évet élt."
     en: "Now the girl's face turns serious. \"Attila József's life was hard. He lived only thirty-two years.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -326,6 +341,7 @@ sentences:
   - id: s22
     hu: "– Szép történet – mondja Attila. – Köszönöm! Mennyit fizetek?"
     en: "\"A nice story,\" says Attila. \"Thank you! How much do I owe?\""
+    paragraph: true
     tokens:
       - { t: "Szép", g: "beautiful", lemma: "szép" }
       - { t: "történet", g: "story", lemma: "történet" }
@@ -337,6 +353,7 @@ sentences:
   - id: s23
     hu: "– Ma semmit, ha elmond egy verset."
     en: "\"Nothing today, if you recite a poem.\""
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
@@ -347,6 +364,7 @@ sentences:
   - id: s24
     hu: "– Itt? Most? Mindenki előtt? – kérdezi Attila."
     en: "\"Here? Now? In front of everybody?\" asks Attila."
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "Most", g: "now", lemma: "most" }
@@ -357,6 +375,7 @@ sentences:
   - id: s25
     hu: "– Itt és most – mondja a lány. – Bármilyen vers jó. A költészet mindenkinek szól."
     en: "\"Here and now,\" says the girl. \"Any poem will do. Poetry is for everybody.\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "és", g: "and", lemma: "és" }
@@ -374,6 +393,7 @@ sentences:
   - id: s26
     hu: "A kávézóban mindenki őt nézi. Egy idős néni leteszi az újságját, és mosolyog."
     en: "Everybody in the café is looking at him. An elderly lady puts down her newspaper and smiles."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kávézóban", g: "in the café", lemma: "kávézó", parts: ["kávézó", "ban"] }
@@ -421,6 +441,7 @@ sentences:
   - id: s29
     hu: "A lány új poharat ad neki. Ezen már ez áll: „Attila, a költő”."
     en: "The girl gives him a new cup. This one says: \"Attila, the poet\"."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }

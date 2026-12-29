@@ -5,6 +5,7 @@ import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
 import { syncAccountMarker } from '$lib/server/auth/session';
+import { sweepRecordings } from '$lib/server/speech/audio';
 import { linkCourseWords } from '$lib/server/words/link';
 
 const MULTIPART = 'multipart/form-data';
@@ -17,8 +18,9 @@ const ENDPOINTS = routeIds(import.meta.glob('./routes/**/+server.{js,ts}'));
 const NOT_JSON: Record<string, string[]> = {
   '/logout': FORM,
   '/api/speech': [MULTIPART],
+  '/api/pronounce': [MULTIPART],
   '/api/conversation/transcribe': [MULTIPART],
-  '/exams/[examId]/run/transcribe': [MULTIPART]
+  '/exams/[examId=paper]/run/transcribe': [MULTIPART]
 };
 /** The only files that can hold form actions. */
 const PAGES_WITH_SERVER = routeIds(import.meta.glob('./routes/**/+page.server.{js,ts}'));
@@ -54,7 +56,7 @@ function refuseCrossSite({ request, url, route }: RequestEvent): void {
 }
 
 const HELPERS = new Set([
-  '/api/conversation', '/api/conversation/transcribe', '/api/feedback', '/api/read/analyze',
+  '/api/conversation', '/api/conversation/transcribe', '/api/feedback', '/api/pronounce', '/api/read/analyze',
   '/api/speak', '/api/speech', '/api/tutor', '/api/tutor/explain', '/api/writing'
 ]);
 
@@ -69,6 +71,7 @@ function apiLimited({ route: { id }, getClientAddress, locals }: RequestEvent): 
 }
 
 const PUBLIC_PAGES = new Set([
+  '/data', '/data/anki',
   '/learn', '/learn/[lessonId]', '/read', '/read/[storyId]',
   '/dictionary', '/dictionary/[lemma]', '/grammar', '/grammar/[slug]'
 ]);
@@ -125,6 +128,7 @@ async function compress(request: Request, response: Response): Promise<Response>
 // The content is imported before the app starts (docker-entrypoint.sh). Not awaited: pages do not wait.
 export const init: ServerInit = () => {
   linkCourseWords().catch((err) => console.error('linking course words to the dictionary failed:', err));
+  sweepRecordings().catch((err) => console.error('removing old recordings failed:', err.code ?? err.name));
 };
 
 export const handle: Handle = async ({ event, resolve }) => {

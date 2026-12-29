@@ -1,0 +1,269 @@
+id: citizenship
+title: { en: "Hungarian citizenship", hu: "A magyar állampolgárság" }
+version: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-a-papagaj-eskuje
+  - story-pali-bacsi-utlevele
+words:
+  - { hu: "állampolgár", en: "citizen" }
+  - { hu: "állampolgárság", en: "citizenship" }
+  - { hu: "kettős állampolgárság", en: "dual citizenship" }
+  - { hu: "születés", en: "birth" }
+  - { hu: "szülő", en: "parent" }
+  - { hu: "felmenő", en: "ancestor (parent, grandparent and so on)" }
+  - { hu: "házasság", en: "marriage" }
+  - { hu: "házastárs", en: "spouse, husband or wife" }
+  - { hu: "külföldi", en: "foreign; foreigner" }
+  - { hu: "hontalan", en: "stateless" }
+  - { hu: "menekült", en: "refugee" }
+  - { hu: "lakóhely", en: "place of residence" }
+  - { hu: "folyamatos", en: "continuous" }
+  - { hu: "megélhetés", en: "livelihood, means of living" }
+  - { hu: "büntetlen előélet", en: "clean criminal record" }
+  - { hu: "honosítás", en: "naturalisation (becoming a citizen)" }
+  - { hu: "visszahonosítás", en: "renaturalisation (naturalisation of a former citizen)" }
+  - { hu: "kedvezmény", en: "concession, discount" }
+  - { hu: "vizsga", en: "exam" }
+  - { hu: "nyelvtudás", en: "knowledge of a language" }
+  - { hu: "kérelmező", en: "applicant" }
+  - { hu: "nyilatkozat", en: "statement, declaration" }
+  - { hu: "eskü", en: "oath" }
+  - { hu: "fogadalom", en: "vow, pledge" }
+  - { hu: "okirat", en: "official document, deed" }
+  - { hu: "bizonyítvány", en: "certificate" }
+  - { hu: "személyi igazolvány", en: "identity card" }
+  - { hu: "útlevél", en: "passport" }
+  - { hu: "igazol", en: "to prove, to certify" }
+  - { hu: "érvényes", en: "valid" }
+  - { hu: "megszerez", en: "to obtain, to gain" }
+  - { hu: "megszűnik", en: "to cease, to come to an end" }
+  - { hu: "lemondás", en: "renunciation; resignation" }
+  - { hu: "visszavon", en: "to withdraw" }
+  - { hu: "megtagad", en: "to refuse, to deny" }
+  - { hu: "ünnepélyes", en: "ceremonial, solemn" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  citizenship-act: { title: "Act LV of 1993 on Hungarian citizenship", url: "https://njt.jog.gov.hu/jogszabaly/1993-55-00-00" }
+  citizenship-decree: { title: "Government Decree 125/1993 (IX. 22.) on the citizenship act, §3(6b)", url: "https://njt.jog.gov.hu/jogszabaly/1993-125-20-22" }
+questions:
+  - id: citizenship-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "One parent is enough, wherever the child is born."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki lesz a születésével magyar állampolgár?"
+      translation: "Who becomes a Hungarian citizen at birth? (a person whose parent is a Hungarian citizen / a person whose parents are on holiday in Hungary / a person who is given a Hungarian first name / a person whose grandfather once visited Hungary)"
+      options: ["akinek a szülője magyar állampolgár", "akinek a szülei Magyarországon nyaralnak", "aki magyar keresztnevet kap", "akinek a nagyapja járt Magyarországon"]
+      correctIndex: 0
+  - id: citizenship-02
+    type: mcq
+    points: 2
+    sources: [citizenship-act]
+    explanation: "The president decides on the proposal of the minister responsible for citizenship matters."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki dönt a honosítási kérelemről?"
+      translation: "Who decides on an application for naturalisation? (the president of the republic / the mayor / the Curia / the police)"
+      options: ["a köztársasági elnök", "a polgármester", "a Kúria", "a rendőrség"]
+      correctIndex: 0
+  - id: citizenship-03
+    type: dropdown
+    points: 2
+    sources: [citizenship-act]
+    explanation: "The decision on the application is not the last step. If the person dies before the oath, or can no longer take it because of their condition, citizenship begins on the day the certificate of naturalisation was issued."
+    payload:
+      prompt: "Aki honosításkor állampolgársági esküt tesz, az eskü ___ szerzi meg a magyar állampolgárságot."
+      translation: "A person who takes the citizenship oath when naturalised gains Hungarian citizenship ___ the oath. (one year after taking / one month before taking / on the day of taking)"
+      options: ["letétele után egy évvel", "letétele előtt egy hónappal", "letételének napján"]
+      correct: "letételének napján"
+  - id: citizenship-04
+    type: mcq
+    points: 2
+    sources: [citizenship-act]
+    explanation: "For some people a shorter time can be enough."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az általános szabály szerint hány évig kell folyamatosan Magyarországon laknia a kérelmezőnek a kérelem benyújtása előtt?"
+      translation: "Under the general rule, for how many years must the applicant have lived continuously in Hungary before applying? (for 1 year / for 2 years / for 8 years / for 20 years)"
+      options: ["1 évig", "2 évig", "8 évig", "20 évig"]
+      correctIndex: 2
+  - id: citizenship-05
+    type: mcq
+    points: 2
+    sources: [citizenship-act]
+    explanation: "A valid Hungarian identity card also proves it, and so does a valid certificate which states that the person is a Hungarian citizen."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mivel lehet igazolni a magyar állampolgárságot?"
+      translation: "With what can Hungarian citizenship be proved? (with a valid Hungarian passport / with a library card / with a Budapest travel pass / with a Hungarian bank card)"
+      options: ["érvényes magyar útlevéllel", "könyvtári olvasójeggyel", "budapesti bérlettel", "magyar bankkártyával"]
+      correctIndex: 0
+  - id: citizenship-06
+    type: match
+    points: 3
+    sources: [citizenship-act]
+    explanation: "A new passport does not change anybody's citizenship."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mit jelentenek ezek a szavak? Párosítsa össze!"
+      translation: "What do these words mean? Match them. naturalisation / renaturalisation / renunciation. Choices: Somebody gives up their citizenship of their own will. / A former Hungarian citizen becomes one again at their own request. / Somebody who has not been a Hungarian citizen before becomes one at their own request. / Somebody asks for a new passport because the old one has expired."
+      left: ["honosítás", "visszahonosítás", "lemondás"]
+      right: ["Valaki a saját akaratából adja fel az állampolgárságát.", "Egy volt magyar állampolgár a kérelmére újra magyar állampolgár lesz.", "Valaki, aki még nem volt magyar állampolgár, a kérelmére az lesz.", "Valaki új útlevelet kér, mert a régi lejárt."]
+      pairs: [[0, 2], [1, 1], [2, 0]]
+  - id: citizenship-07
+    type: fill_blank
+    points: 3
+    sources: [citizenship-act]
+    explanation: "The law asks for a successful exam in Hungarian, and names the people who do not have to take it."
+    payload:
+      prompt: "Az alkotmányos alapismeretek vizsgát ___ nyelven kell letenni."
+      translation: "The exam in basic constitutional knowledge must be taken in ___."
+      answer: "magyar"
+  - id: citizenship-08
+    type: match
+    points: 3
+    sources: [citizenship-act]
+    explanation: "The other conditions of the law must be met too. This is general information, not legal advice."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Az egyes kedvezményes szabályok szerint hány évig kell folyamatosan Magyarországon lakni? Párosítsa össze!"
+      translation: "Under each of these preferential rules, for how many years must one have lived continuously in Hungary? Match them. a person whose ancestor was a Hungarian citizen and who speaks Hungarian / a person who was born in Hungary / a person whose minor child is a Hungarian citizen. Choices: there is no such condition / for 3 years / for 20 years / for 5 years."
+      left: ["akinek a felmenője magyar állampolgár volt, és tud magyarul", "aki Magyarországon született", "akinek a kiskorú gyermeke magyar állampolgár"]
+      right: ["nincs ilyen feltétel", "3 évig", "20 évig", "5 évig"]
+      pairs: [[0, 0], [1, 3], [2, 1]]
+  - id: citizenship-09
+    type: fill_blank
+    points: 3
+    sources: [citizenship-act]
+    explanation: "The pledge says '`fogadom`' (I pledge) instead of '`esküszöm`' (I swear), and leaves out the last sentence, '`Isten engem úgy segéljen`' (so help me God)."
+    payload:
+      prompt: "Aki nem esküt szeretne tenni, állampolgársági ___ tehet. A kettő egyenértékű."
+      translation: "A person who does not want to take an oath can make a citizenship ___. The two are equal in value."
+      answer: "fogadalmat"
+  - id: citizenship-10
+    type: match
+    points: 3
+    sources: [citizenship-act, fundamental-law]
+    explanation: "Laws are adopted by Parliament. On request, the oath can also be taken before a central oath-taking office, if that office agrees."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kinek mi a szerepe a honosításban? Párosítsa össze!"
+      translation: "Who has which role in naturalisation? Match them. the district office / the president of the republic / the mayor. Choices: The oath can be taken before this person. / The application can be submitted here. / Issues the certificate of naturalisation. / Adopts the citizenship act."
+      left: ["a járási hivatal", "a köztársasági elnök", "a polgármester"]
+      right: ["Előtte le lehet tenni az esküt.", "Itt be lehet nyújtani a kérelmet.", "Kiadja a honosítási okiratot.", "Meghozza az állampolgársági törvényt."]
+      pairs: [[0, 1], [1, 2], [2, 0]]
+  - id: citizenship-11
+    type: mcq
+    points: 2
+    sources: [citizenship-act, citizenship-decree]
+    explanation: "People who gained a qualification at a school or university that teaches in Hungarian are also exempt, for example. At a partly Hungarian-medium institution, the qualification must be from a Hungarian-language class."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kinek nem kell letennie a vizsgát?"
+      translation: "Who does not have to take the exam? (a person who has already been to Budapest / a person who has many Hungarian friends / a person who has been learning Hungarian for only two years / a person who is already 60 when they apply)"
+      options: ["aki már járt Budapesten", "akinek sok magyar barátja van", "aki csak két éve tanul magyarul", "aki a kérelem benyújtásakor már betöltötte a 60. életévét"]
+      correctIndex: 3
+  - id: citizenship-12
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Nobody can be deprived of citizenship that arose by birth or was lawfully gained. In some cases the law allows the citizenship of people who are also citizens of another country to be suspended for a time."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Meg lehet-e fosztani valakit a születésével keletkezett magyar állampolgárságától?"
+      translation: "Can somebody be deprived of the Hungarian citizenship that they have had from birth? (No, the Fundamental Law forbids it. / Yes, if they do not vote in the election. / Yes, the mayor can do it at any time. / Yes, if they move abroad.)"
+      options: ["Nem, ezt az Alaptörvény tiltja.", "Igen, ha nem szavaz a választáson.", "Igen, a polgármester bármikor megteheti.", "Igen, ha külföldre költözik."]
+      correctIndex: 0
+  - id: citizenship-13
+    type: dropdown
+    points: 2
+    sources: [citizenship-act]
+    explanation: "This is the general rule. An act can say otherwise."
+    payload:
+      prompt: "Aki Magyarországnak és egy másik országnak is állampolgára, azt a magyar jog általában ___ tekinti."
+      translation: "A person who is a citizen of Hungary and of another country too is generally regarded by Hungarian law as ___. (a Hungarian citizen / a stateless person / only a foreigner)"
+      options: ["magyar állampolgárnak", "hontalannak", "csak külföldinek"]
+      correct: "magyar állampolgárnak"
+  - id: citizenship-14
+    type: mcq
+    points: 2
+    sources: [citizenship-act]
+    explanation: "The record is judged by Hungarian law. Under the general rule the applicant must also have a livelihood and a place to live in Hungary, among other conditions."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az általános szabály szerint mi a honosítás egyik feltétele?"
+      translation: "Under the general rule, what is one of the conditions of naturalisation? (a university degree / a Hungarian surname / a house of one's own / a clean criminal record)"
+      options: ["az egyetemi diploma", "a magyar családnév", "a saját ház", "a büntetlen előélet"]
+      correctIndex: 3
+  - id: citizenship-15
+    type: mcq
+    points: 2
+    sources: [citizenship-act]
+    explanation: "The person must have another citizenship or show that they are likely to gain one, and must also meet one of the law's conditions about living abroad or not being registered in Hungary."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik esetben teljesülnek a magyar állampolgárságról való lemondás feltételei?"
+      translation: "In which case are the conditions for renouncing Hungarian citizenship met? (if they have lost their passport but live in Hungary / if they have moved abroad for good and are a citizen of another country too / if they do not want to pay tax in Hungary / if they failed an exam)"
+      options: ["ha elveszítette az útlevelét, de Magyarországon él", "ha végleg külföldre költözött, és más ország állampolgára is", "ha nem akar adót fizetni Magyarországon", "ha megbukott egy vizsgán"]
+      correctIndex: 1
+  - id: citizenship-16
+    type: fill_blank
+    points: 3
+    sources: [citizenship-act]
+    explanation: "'`Haza`' is the homeland, '`hazámnak`' means 'as my homeland'."
+    payload:
+      prompt: "Az állampolgársági eskü így kezdődik: „Én, … esküszöm, hogy Magyarországot ___ tekintem.” Írja be a hiányzó szót!"
+      translation: "The citizenship oath begins like this: 'I, … swear that I regard Hungary as my ___.' Write in the missing word."
+      answer: "hazámnak"
+  - id: citizenship-17
+    type: match
+    points: 3
+    sources: [fundamental-law, citizenship-act]
+    explanation: "Citizenship gained by misleading the authority can be withdrawn within twenty years."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik esetben mi történik az állampolgársággal? Párosítsa össze!"
+      translation: "What happens to citizenship in which case? Match them. A child of unknown parents is found in Hungary. / A Hungarian citizen's renunciation is accepted. / Somebody gained citizenship with false data. Choices: They must be regarded as a Hungarian citizen until the opposite is proved. / Their citizenship ends. / They must take a new exam every year. / Their citizenship can be withdrawn."
+      left: ["Ismeretlen szülők gyermekét találják meg Magyarországon.", "Elfogadják egy magyar állampolgár lemondását.", "Valaki hamis adatokkal szerezte meg az állampolgárságot."]
+      right: ["Az ellenkező bizonyításáig magyar állampolgárnak kell tekinteni.", "Az állampolgársága megszűnik.", "Minden évben új vizsgát kell tennie.", "Az állampolgárságát visszavonhatják."]
+      pairs: [[0, 0], [1, 1], [2, 3]]
+  - id: citizenship-18
+    type: fill_blank
+    points: 3
+    sources: [citizenship-act]
+    explanation: "The certificate states whether somebody is a Hungarian citizen."
+    payload:
+      prompt: "Az állampolgársági bizonyítvány a kiállításától számított ___ évig érvényes."
+      translation: "The citizenship certificate is valid for ___ years from its issue."
+      answer: "három"
+      accept: ["3"]
+  - id: citizenship-19
+    type: match
+    points: 3
+    sources: [citizenship-act, fundamental-law]
+    explanation: "Refugees recognised by a Hungarian authority and stateless people can ask for naturalisation after three years of continuous residence, if they meet the other conditions."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki ő? Párosítsa össze!"
+      translation: "Who is this person? Match them. a stateless person / a dual citizen / a refugee. Choices: They are a citizen of two countries. / They seek protection in another country because of persecution or a well-founded fear of it. / They are not a citizen of any country. / They spend their summer holiday abroad."
+      left: ["a hontalan", "a kettős állampolgár", "a menekült"]
+      right: ["Két országnak is állampolgára.", "Üldözés vagy az attól való megalapozott félelem miatt más országban keres védelmet.", "Egyetlen országnak sem állampolgára.", "Külföldön tölti a nyári szabadságát."]
+      pairs: [[0, 2], [1, 0], [2, 1]]
+  - id: citizenship-20
+    type: fill_blank
+    points: 3
+    sources: [citizenship-act]
+    explanation: "The application must be in Hungarian, and the applicant must sign it."
+    payload:
+      prompt: "A felnőtt, cselekvőképes kérelmező a honosítási kérelmet nem meghatalmazott útján, hanem ___ nyújthatja be."
+      translation: "An adult applicant with full legal capacity must submit the application for naturalisation ___, not through an authorised representative."
+      answer: "személyesen"
+      accept: ["saját maga", "ő maga", "maga"]

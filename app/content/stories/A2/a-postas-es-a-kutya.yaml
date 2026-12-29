@@ -3,7 +3,7 @@ title: "A postás és a kutya"
 titleEn: "The postman and the dog"
 level: A2
 series: single
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "postás", "képeslap" ]
@@ -56,6 +56,7 @@ sentences:
   - id: s4
     hu: "– Jó reggelt, Bundás! – mondta a postás. – Ma is mérges vagy?"
     en: "\"Good morning, Bundás!\" said the postman. \"Are you angry today too?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
@@ -70,6 +71,7 @@ sentences:
   - id: s5
     hu: "Már tíz éve ez volt minden reggel."
     en: "It had been like this every morning for ten years."
+    paragraph: true
     tokens:
       - { t: "Már", g: "already", lemma: "már" }
       - { t: "tíz", g: "ten", lemma: "tíz" }
@@ -81,6 +83,7 @@ sentences:
   - id: s6
     hu: "Júliusban Feri bácsi két hétre a Balatonra ment."
     en: "In July Uncle Feri went to Lake Balaton for two weeks."
+    paragraph: true
     tokens:
       - { t: "Júliusban", g: "in July", lemma: "július", parts: ["Július", "ban"] }
       - { t: "Feri", g: "Feri", name: true }
@@ -114,6 +117,7 @@ sentences:
   - id: s9
     hu: "– Milyen jó kutya! – mondta a fiatal postás."
     en: "\"What a good dog!\" said the young postman."
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "what, how", lemma: "milyen" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -125,6 +129,7 @@ sentences:
   - id: s10
     hu: "– Ez nem jó – mondta Vera néni. – Bundás mindig ugat. Talán nincs jól."
     en: "\"This isn't good,\" said Auntie Vera. \"Bundás always barks. Maybe he isn't well.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -141,6 +146,7 @@ sentences:
   - id: s11
     hu: "Kedden Bundás nem evett. Szerdán nem játszott."
     en: "On Tuesday Bundás didn't eat. On Wednesday he didn't play."
+    paragraph: true
     tokens:
       - { t: "Kedden", g: "Tuesday + on", lemma: "kedd", parts: ["Kedd", "en"] }
       - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
@@ -165,6 +171,7 @@ sentences:
   - id: s13
     hu: "Pénteken jött egy képeslap. A Balaton volt rajta."
     en: "On Friday a postcard came. It had Lake Balaton on it."
+    paragraph: true
     tokens:
       - { t: "Pénteken", g: "Friday + on", lemma: "péntek", parts: ["Péntek", "en"] }
       - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
@@ -215,6 +222,7 @@ sentences:
   - id: s17
     hu: "Eltelt két hét. Hétfő reggel kilenc óra volt."
     en: "Two weeks passed. It was nine o'clock on Monday morning."
+    paragraph: true
     tokens:
       - { t: "Eltelt", g: "passed", lemma: "eltelik", parts: ["Eltel", "t"] }
       - { t: "két", g: "two", lemma: "két" }
@@ -246,6 +254,7 @@ sentences:
   - id: s20
     hu: "– Jó reggelt, Bundás! – mondta Feri bácsi boldogan. – Látom, ma is mérges vagy!"
     en: "\"Good morning, Bundás!\" said Uncle Feri happily. \"I see you're angry today too!\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
@@ -262,6 +271,7 @@ sentences:
   - id: s21
     hu: "Bundás ugatott és táncolt."
     en: "Bundás barked and danced."
+    paragraph: true
     tokens:
       - { t: "Bundás", g: "Bundás", name: true, checked: "The dog's name here; as a common noun it means a long-haired sheepdog" }
       - { t: "ugatott", g: "barked", lemma: "ugat", parts: ["ugat", "ott"] }
@@ -270,6 +280,7 @@ sentences:
   - id: s22
     hu: "– Végre! – mondta Vera néni. – Bundás már jól van."
     en: "\"At last!\" said Auntie Vera. \"Bundás is well again.\""
+    paragraph: true
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -282,6 +293,7 @@ sentences:
   - id: s23
     hu: "Feri bácsi is nagyon jól volt."
     en: "Uncle Feri was very well too."
+    paragraph: true
     tokens:
       - { t: "Feri", g: "Feri", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }

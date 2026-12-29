@@ -3,7 +3,7 @@ exam: ecl
 level: A2
 title: "ECL A2 mock exam 2"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, choose the heading that fits each short text (two headings are left over), then answer the questions about the article in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 2
+version: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -132,7 +132,7 @@ sections:
             payload: { prompt: "10. szöveg: ___", options: *headings, correct: Nyelvek }
       - text: |-
           OLVASÁS, 2. RÉSZ
-          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hány éves Ilona? – hatvannyolc
 
@@ -385,7 +385,7 @@ sections:
               correctIndex: 0
       - text: |-
           BESZÉDÉRTÉS, 2. RÉSZ
-          Egy rádióműsort fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Egy rádióműsort fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Milyen nap van ma? – kedd
         audioText: |-

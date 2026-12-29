@@ -1,6 +1,6 @@
 id: a1-vowel-harmony
 title: "Vowel harmony"
-version: 4
+version: 5
 position: 2
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Sort Hungarian vowels into back, front unrounded, and front rounded classes
   - Choose the right suffix form (-ban/-ben, -nak/-nek) by a word's vowel class
   - Understand why vowel harmony matters for every suffix you will ever learn
-skills: [reading, writing, listening]
+skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [a1-alphabet]
 sources:
@@ -120,3 +120,13 @@ exercises:
       mode: meaning
       options: ["in the house", "in the garden", "to the house"]
       correctIndex: 0
+  - id: ex9
+    type: speaking
+    payload:
+      promptText: "Londonban élek."
+      expected: "Londonban élek."
+      translation: "I live in London."
+links:
+  stories: [story-a-szemuveg, story-az-alma, story-feher-kave]
+  grammar: [vowel-harmony]
+  drills: [drill-vowel-harmony]

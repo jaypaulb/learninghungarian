@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { EXAM_TOPICS } from '../../../../scripts/content-schema.mjs';
+import { CITIZENSHIP_TOPICS, EXAM_TOPICS } from '../../../../scripts/content-schema.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 import { destinationsFor, isSwitchedOff } from '$lib/features';
 
@@ -31,17 +31,52 @@ const topic = (change: { id?: string } & Record<string, unknown> = {}) => ({
   ...change
 });
 /** What the type makes of these files (JSON is YAML too). */
-function discover(files: Record<string, object>, includeDrafts = true) {
+function discover(files: Record<string, object>, includeDrafts = true, citizenship: Record<string, object> = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'cultural-'));
-  mkdirSync(join(dir, 'cultural'));
-  for (const [name, doc] of Object.entries(files)) writeFileSync(join(dir, 'cultural', `${name}.yaml`), JSON.stringify(doc));
+  for (const [exam, docs] of Object.entries({ cultural: files, citizenship })) {
+    mkdirSync(join(dir, exam));
+    for (const [name, doc] of Object.entries(docs)) writeFileSync(join(dir, exam, `${name}.yaml`), JSON.stringify(doc));
+  }
   return type.discover(dir, { includeDrafts });
 }
 
-describe('the topics of the cultural knowledge exam', () => {
-  it('are all six there, checked', () => {
-    const topics = type.discover('content', { includeDrafts: false });
-    expect(topics.map((t: { id: string }) => t.id).sort()).toEqual([...EXAM_TOPICS].sort());
+describe('the topics of the exams with a study track', () => {
+  it('are all there, checked: six and nine', () => {
+    const ids = type.discover('content', { includeDrafts: false }).map((t: { id: string }) => t.id);
+    expect(ids.sort()).toEqual([...EXAM_TOPICS, ...CITIZENSHIP_TOPICS].sort());
+  });
+
+  it('name only published stories as readers', () => {
+    const stories = contentTypes.find((t) => t.name === 'stories')!.discover('content', { includeDrafts: false });
+    const published = new Set(stories.map((s: { id: string }) => s.id));
+    const readers = type.discover('content', { includeDrafts: false }).flatMap((t: { readers?: string[] }) => t.readers ?? []);
+    expect(readers.length).toBeGreaterThan(0);
+    expect(readers.filter((id: string) => !published.has(id))).toEqual([]);
+  });
+
+  // What is printed right beside a gap would come twice in the sentence: "a ___" with "a nép", "___-ben" with "1950-ben".
+  it('accept no answer to a citizenship question that repeats the word printed beside its gap', () => {
+    type Question = { id: string; payload: { prompt: string; answer?: string; accept?: string[]; correct?: string } };
+    const topics: { exam: string; questions: Question[] }[] = type.discover('content', { includeDrafts: false });
+    const repeats = topics
+      .filter((t) => t.exam === 'citizenship')
+      .flatMap((t) => t.questions)
+      .flatMap(({ id, payload: { prompt, answer, accept = [], correct } }) => {
+        const [before, after] = prompt.toLowerCase().split('___');
+        if (after === undefined) return [];
+        const words = (text: string) => text.match(/[\p{L}\p{N}]+/gu) ?? [];
+        const left = before.match(/([\p{L}\p{N}]+)[\s„"]*$/u)?.[1];
+        const right = after.match(/^\s*([\p{L}\p{N}]+)/u)?.[1];
+        const ending = after.match(/^-(\p{L}+)/u)?.[1];
+        return [answer, correct, ...accept]
+          .filter((given) => given !== undefined)
+          .filter((given) => {
+            const own = words(given.toLowerCase());
+            return own[0] === left || own.at(-1) === (ending ?? right) || (ending && own.at(-1)!.endsWith(ending));
+          })
+          .map((given) => `${id}: ${given}`);
+      });
+    expect(repeats).toEqual([]);
   });
 
   it.each([
@@ -54,8 +89,27 @@ describe('the topics of the cultural knowledge exam', () => {
     ['a question with a source that is not listed', { symbols: topic({ questions: questions('symbols', { sources: ['blog'] }) }) }, /symbols-01: no source blog/],
     ['a source no question uses', { symbols: topic({ sources: { law, blog: law } }) }, /source blog is not used/],
     ['a question without its English', { symbols: topic({ questions: questions('symbols', { payload: { prompt: 'Ez ___.', answer: 'az' } }) }) }, /symbols-01: no translation/],
+    ['an unbalanced Hungarian mark', { symbols: topic({ questions: questions('symbols', { explanation: 'It is the `Himnusz.' }) }) }, /unbalanced/],
+    ['an empty Hungarian mark', { symbols: topic({ questions: questions('symbols', { explanation: 'It is ``.' }) }) }, /marks nothing/],
     ['an unknown topic', { sport: topic({ id: 'sport' }) }, /id/]
   ])('are refused with %s', (_, files, message) => expect(() => discover(files)).toThrow(message));
+
+  it('of the two exams share a word if it means the same, and keep to their own folder', () => {
+    const europe = (words = topic().words) => ({ europe: topic({ id: 'europe', words, readers: ['story-x'] }) });
+    expect(discover({ symbols: topic() }, true, europe())).toHaveLength(2);
+    expect(() => discover({ symbols: topic() }, true, europe([{ hu: 'szó0', en: 'other' }, ...topic().words.slice(1)]))).toThrow(/"szó0" is "word 0" in/);
+    const again = { ...europe(), emblems: topic({ id: 'emblems' }) };
+    expect(() => discover({ symbols: topic() }, true, again)).toThrow(/"szó0" is in .*emblems.yaml already/);
+    expect(() => discover(europe())).toThrow(/europe is not a topic of this exam/);
+    expect(() => discover({}, true, { symbols: topic() })).toThrow(/symbols is not a topic of this exam/);
+  });
+
+  it('import a word of both exams as one card', async () => {
+    const ids: unknown[] = [];
+    const topics = discover({ symbols: topic() }, true, { europe: topic({ id: 'europe' }) });
+    await type.importAll({ query: async (_: string, [id]: unknown[]) => void ids.push(id) } as never, topics);
+    expect(ids).toHaveLength(30);
+  });
 
   it('leave drafts out of a production import', () => {
     const files = { symbols: topic({ status: 'draft' }) };

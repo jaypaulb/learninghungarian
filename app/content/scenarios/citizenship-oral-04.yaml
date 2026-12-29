@@ -1,0 +1,57 @@
+id: citizenship-oral-04
+title: 'Citizenship oral 4: King Mátyás to 1849, decrees, the president'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- talk about the age of King Mátyás and the time of Turkish rule
+- explain how the Government, the prime minister, ministers and local governments make decrees
+- talk about Habsburg rule and the revolution and war of independence of 1848–49
+- explain how the president is elected, how the president's term ends and what the president does
+opening:
+  hu: Jó napot kívánok! Az első kérdésem Mátyás király koráról és a török időkről szól. Milyen volt Magyarország Mátyás uralkodása alatt, és mi történt később, a török hódítás idején?
+  en: Good morning. My first question is about the age of King Mátyás and the Turkish period. What was Hungary like during his reign, and what happened later, at the time of the Turkish conquest?
+phrases:
+- hu: Mátyás király uralkodása alatt virágzott a reneszánsz kultúra Magyarországon.
+  en: During the reign of King Mátyás Renaissance culture flourished in Hungary.
+- hu: 1526-ban a magyar sereg súlyos vereséget szenvedett Mohácsnál.
+  en: In 1526 the Hungarian army suffered a heavy defeat at Mohács.
+- hu: Buda 1541-es elfoglalása után az ország három részre szakadt.
+  en: After Buda was taken in 1541, the country fell into three parts.
+- hu: A Kormány és a miniszterek rendeletei főszabály szerint nem lehetnek ellentétesek a törvényekkel.
+  en: As a general rule, the decrees of the Government and the ministers must not conflict with the laws.
+- hu: A miniszter törvényben vagy kormányrendeletben kapott felhatalmazás alapján alkot rendeletet.
+  en: A minister makes a decree when a law or a government decree gives them the power to do so.
+- hu: Az önkormányzat helyi ügyekben önkormányzati rendeletet alkothat.
+  en: The local government can make local decrees on local matters.
+- hu: II. Rákóczi Ferenc 1703-ban felkelést indított a Habsburg-uralom ellen.
+  en: In 1703 Ferenc Rákóczi II started an uprising against Habsburg rule.
+- hu: 1848. március 15-én békés forradalom tört ki Pesten.
+  en: On 15 March 1848 a peaceful revolution broke out in Pest.
+- hu: A szabadságharcot a Habsburgok 1849-ben orosz segítséggel verték le.
+  en: The Habsburgs put down the war of independence in 1849 with Russian help.
+- hu: A köztársasági elnököt az Országgyűlés főszabály szerint öt évre választja, és egyszer lehet újraválasztani.
+  en: Parliament normally elects the president for five years, and the president can be re-elected once.
+- hu: A köztársasági elnök kifejezi a nemzet egységét, és a Magyar Honvédség főparancsnoka.
+  en: The president expresses the unity of the nation and is the commander-in-chief of the Hungarian Defence Forces.
+- hu: A megbízatása többek között lemondással is megszűnhet.
+  en: The president's term can end by resignation, among other ways.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 7 and 8, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 14, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=14"
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 15, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=15"
+- "Goal 2 (state-institutions): The Fundamental Law of Hungary, Articles 15(3), 15(4), 18(3) and 32(2), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 15, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=15"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 20, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=20"
+- "Goal 3: Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 18, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=18"
+- "Goal 4 (state-institutions): The Fundamental Law of Hungary, Articles 9(1), 9(2), 10 and 12(3), and point 34 of the closing provisions, https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

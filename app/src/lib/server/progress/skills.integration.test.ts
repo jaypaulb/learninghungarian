@@ -94,5 +94,13 @@ describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
     expect(await levelEstimate(userId)).toBe('B1');
     await complete('B2', 0.5);
     expect(await levelEstimate(userId)).toBe('B2');
+
+    // Every level of the course has its checkpoint, so each one still counts from half its lessons on.
+    await getDb().execute(sql`DELETE FROM lesson_progress WHERE user_id = ${userId}`);
+    await getDb().execute(sql`DELETE FROM user_settings WHERE user_id = ${userId}`);
+    for (const tier of ['A1', 'A2', 'B1', 'B2']) {
+      await complete(tier, 0.5);
+      expect(await levelEstimate(userId)).toBe(tier);
+    }
   });
 });

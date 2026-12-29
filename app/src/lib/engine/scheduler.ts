@@ -9,6 +9,7 @@ import { Rating } from 'ts-fsrs';
 import { FSRS6_DEFAULT_WEIGHTS, FSRS6Model } from 'ts-fsrs/models/fsrs-6';
 import type { AnswerClass } from './validate';
 
+export const LEECH_LAPSES = 8;
 const DAY_MS = 864e5;
 const TARGET_RETENTION = 0.9;
 // Learners work towards an exam: a word not seen for years is as good as dropped.

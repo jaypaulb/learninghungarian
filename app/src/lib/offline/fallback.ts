@@ -50,15 +50,24 @@ ${styles.map((href) => `<link rel="stylesheet" href="${href}" />`).join('')}
 
 /** Only `askPage` sends it, and only the worker reads it: a request with it is answered with a saved page. */
 export const SAVED_FOR = 'x-saved-for';
+/** On every answer of the worker to that request, and on nothing else: `copy` of a saved page, or the `list` of them. */
+export const SAVED_ANSWER = 'x-saved-answer';
+
+const UNREACHABLE = `<main style="max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.6">
+<h1>This needs a connection</h1>
+<p>You are offline, and this page is not saved on this device.</p>
+<p><a href="">Try again</a></p>
+</main>`;
 
 /**
- * For a browser whose service worker cannot read cookies. It holds nothing private: it reads itself who is
+ * What the worker answers before any saved page. It holds nothing private: it reads itself who is
  * signed in, asks the worker for what that account may see at this address (SAVED_FOR), and looks
- * once more just before it shows it. If it cannot tell, it asks for no one's pages.
+ * once more just before it shows it. If it cannot tell, it asks for no one's pages. It writes only what the
+ * worker made. The list has no script of its own, so this one loads it again when the account changes.
  */
 export const askPage = () => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Magyarul</title></head>
-<body><script>
+<body><noscript>${UNREACHABLE}</noscript><template>${UNREACHABLE}</template><script>
 const owner = () => {
   try {
     const cookies = Object.fromEntries(document.cookie.split('; ').map((c) => c.split('=')));
@@ -68,12 +77,22 @@ const owner = () => {
   }
 };
 const before = owner();
-fetch(location.pathname, { headers: { '${SAVED_FOR}': before } })
-  .then((res) => res.text())
-  .then((page) => {
-    if (owner() !== before) return location.reload();
-    document.open();
-    document.write(page);
-    document.close();
-  });
+const again = () => {
+  if (document.visibilityState === 'visible' && owner() !== before) location.reload();
+};
+const show = async () => {
+  // Joined as text: a path that starts with // is another site for fetch, and for new URL.
+  const res = await fetch(location.origin + location.pathname, { redirect: 'error', headers: { '${SAVED_FOR}': before } });
+  const answer = res.headers.get('${SAVED_ANSWER}');
+  if (!answer) throw new Error('not from the worker');
+  const page = await res.text();
+  if (owner() !== before) return location.reload();
+  document.open();
+  document.write(page);
+  document.close();
+  if (answer !== 'list') return; // a saved copy has AccountCheck
+  for (const event of ['pageshow', 'focus']) addEventListener(event, again);
+  document.addEventListener('visibilitychange', again);
+};
+show().catch(() => document.body.append(document.querySelector('template').content));
 </script></body></html>`;
