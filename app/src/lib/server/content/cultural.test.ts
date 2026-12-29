@@ -71,6 +71,8 @@ describe('the topics of the exams with a study track', () => {
     const europe = (words = topic().words) => ({ europe: topic({ id: 'europe', words, readers: ['story-x'] }) });
     expect(discover({ symbols: topic() }, true, europe())).toHaveLength(2);
     expect(() => discover({ symbols: topic() }, true, europe([{ hu: 'szó0', en: 'other' }, ...topic().words.slice(1)]))).toThrow(/"szó0" is "word 0" in/);
+    const again = { ...europe(), emblems: topic({ id: 'emblems' }) };
+    expect(() => discover({ symbols: topic() }, true, again)).toThrow(/"szó0" is in .*emblems.yaml already/);
     expect(() => discover(europe())).toThrow(/europe is not a topic of this exam/);
     expect(() => discover({}, true, { symbols: topic() })).toThrow(/symbols is not a topic of this exam/);
   });

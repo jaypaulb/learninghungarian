@@ -1,7 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { EXAM_TOPICS } from '../../../../scripts/content-schema.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 
@@ -26,6 +27,21 @@ describe('the cultural knowledge mocks', () => {
   it('share no question', () => {
     const ids = mocks.flatMap((m) => items(m).map((i) => i.id));
     expect(new Set(ids).size).toBe(60);
+  });
+
+  it.each([
+    ['citizenship', 'symbols-11', 'cultural'],
+    ['cultural', 'europe-11', 'citizenship']
+  ])('of the %s exam are refused with the question %s of the other', (exam, question, other) => {
+    const dir = mkdtempSync(join(tmpdir(), 'mock-'));
+    mkdirSync(join(dir, `exams/${exam}`), { recursive: true });
+    mkdirSync(join(dir, other));
+    const id = question.slice(0, -3);
+    const topic = { ...parse(readFileSync('content/cultural/symbols.yaml', 'utf8')), id };
+    topic.questions = topic.questions.map((q: { id: string }) => ({ ...q, id: q.id.replace('symbols', id) }));
+    writeFileSync(join(dir, other, `${id}.yaml`), JSON.stringify(topic));
+    writeFileSync(join(dir, `exams/${exam}/x.yaml`), JSON.stringify({ exam, sections: [{ id: 'questions', fromBank: [question] }] }));
+    expect(() => type.discover(dir, { includeDrafts: true })).toThrow(`no question ${question} in content/${exam}`);
   });
 
   it('are refused with questions of their own beside those of the bank', () => {

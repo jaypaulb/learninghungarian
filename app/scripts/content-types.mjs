@@ -441,10 +441,10 @@ function fillFromBank(/** @type {string} */ contentDir, /** @type {string} */ fi
   if (!paper?.sections?.some?.((/** @type {any} */ s) => s.fromBank)) return paper;
   const both = paper.sections.find((/** @type {any} */ s) => s.fromBank && s.parts);
   if (both) throw new Error(`${file}: section ${both.id} has both fromBank and parts`);
-  const topics = cultural.discover(contentDir, { includeDrafts: true });
+  const topics = cultural.discover(contentDir, { includeDrafts: true }).filter((/** @type {any} */ t) => t.exam === paper.exam);
   const find = (/** @type {string} */ id) => {
     const topic = topics.find((/** @type {any} */ t) => t.questions.some((/** @type {any} */ q) => q.id === id));
-    if (!topic) throw new Error(`${file}: no question ${id} in content/cultural or content/citizenship`);
+    if (!topic) throw new Error(`${file}: no question ${id} in content/${paper.exam}`);
     if (topic.status === 'draft' && paper.status !== 'draft') throw new Error(`${file}: ${id} is from a draft topic`);
     return topic.questions.find((/** @type {any} */ q) => q.id === id);
   };
@@ -586,7 +586,8 @@ const cultural = {
 
   discover(contentDir, { includeDrafts }) {
     const found = [];
-    const words = new Map();
+    const words = new Map(); // of all exams, by the word
+    const inExam = new Map(); // the file that has it, by the exam and the word
     const files = this.folders
       .filter((exam) => existsSync(join(contentDir, exam)))
       .flatMap((exam) => readdirSync(join(contentDir, exam)).sort().map((f) => ({ exam, f })));
@@ -600,14 +601,16 @@ const cultural = {
       if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
       if (/** @type {readonly string[]} */ (CITIZENSHIP_TOPICS).includes(parsed.data.id) !== (exam === 'citizenship')) throw new Error(`${file}: ${parsed.data.id} is not a topic of this exam`);
       for (const { hu, en } of parsed.data.words) {
+        const taken = inExam.get(`${exam}:${hu}`);
+        if (taken) throw new Error(`${file}: the word "${hu}" is in ${taken} already`);
+        inExam.set(`${exam}:${hu}`, file);
         const other = words.get(hu);
-        if (other?.exam === exam) throw new Error(`${file}: the word "${hu}" is in ${other.file} already`);
         // The two exams share a word's one card, so they must say the same on its back.
         if (other && other.en !== en) throw new Error(`${file}: the word "${hu}" is "${other.en}" in ${other.file}`);
-        if (!other) words.set(hu, { exam, en, file });
+        if (!other) words.set(hu, { en, file });
       }
       if (parsed.data.status === 'draft' && !includeDrafts) continue;
-      found.push({ ...parsed.data, file });
+      found.push({ ...parsed.data, exam, file });
     }
     return found;
   },

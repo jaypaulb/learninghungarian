@@ -41,7 +41,7 @@ test('the exam page: what it is, the notice, and the six topics with three reade
   await expect(page).toHaveURL(TOPIC);
 });
 
-test('the citizenship exam has a track of its own: nine topics, a word list and a quiz', { tag: '@a11y' }, async ({ page, context, request }) => {
+test('the citizenship exam has a track of its own: nine topics, a word list and a quiz', { tag: '@a11y' }, async ({ page, context, request, baseURL }) => {
   await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-citizenship-${crypto.randomUUID()}@example.com` });
   await page.goto('/exams');
   await page.getByRole('link', { name: 'Study for the citizenship exam' }).click();
@@ -69,6 +69,9 @@ test('the citizenship exam has a track of its own: nine topics, a word list and 
   await shots(page, 'Z08', 'quiz', page.locator(`[data-question="${first.id}"]`));
   // The topics of one exam are not pages of the other.
   for (const path of ['citizenship/symbols', 'cultural-knowledge/europe']) expect((await request.get(`/exams/${path}`)).status(), path).toBe(404);
+  // Nor for a visitor: neither asks to sign in first, and the track's name is not taken for a paper's.
+  expect((await request.get('/exams/citizenship/results/x', { maxRedirects: 0 })).status()).toBe(404);
+  expect((await request.post('/exams/citizenship/symbols/review', { headers: { Origin: baseURL! }, data: {} })).status()).toBe(404);
 });
 
 test('Today leads a learner who plans for this exam to the next topic, and nobody else, while exams are on', async ({ page, context, request }) => {
