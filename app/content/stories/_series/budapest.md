@@ -100,7 +100,7 @@ Episodes 21 to 45 are kept for level A2.
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
-## A2 episodes (21 to 38)
+## A2 episodes (21 to 40)
 
 These episodes come after a second summer: the family has now been in Budapest for more than a year.
 
@@ -124,6 +124,8 @@ Facts:
 - Episode 36: David plays chess at the baths on Sundays with Gyula, an old man who only talks after he has lost. It was October when David won.
 - Episode 37: David and Emma went to the opera. It was sung in Italian, so nobody in the hall understood it.
 - Episode 38: David ran after a tram with three kilos of potatoes and got a medal as the hundredth runner in a race.
+- Episode 39: Paprika was fed on every floor and weighed eight kilos; after a month with a card on his collar he weighs five.
+- Episode 40: In November Kati néni knitted David a big green pullover. He washed it in hot water, and Paprika wears it now. David got a new one in December.
 
 Order:
 
@@ -145,6 +147,8 @@ Order:
 36. Chess at the baths (`A2/sakk-a-furdoben`).
 37. At the opera (`A2/az-operaban`).
 38. The medal (`A2/az-erem`).
+39. I have already eaten (`A2/mar-ettem`).
+40. The pullover (`A2/a-pulover`).
 
 ## Tone
 
