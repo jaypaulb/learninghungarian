@@ -5,6 +5,7 @@ import { getDb } from '$lib/server/db';
 import { lessons, contentBlocks, exerciseProgress, exercises, modules } from '$lib/server/db/schema';
 import { and, eq, asc, isNull } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
+import { contentTexts, courseTexts, lessonTitles } from '$lib/server/i18n';
 import { topicsForLesson } from '$lib/server/grammar/topics';
 import { isVerified } from '$lib/server/reviews/status';
 import { recordingSize } from '$lib/server/recording-size';
@@ -51,23 +52,31 @@ export const load: PageServerLoad = async ({ params, locals }) => {
         .where(and(eq(exerciseProgress.userId, locals.user.id), eq(exercises.lessonId, lesson.id)))
     : [];
 
+  const { lang } = locals;
+  const texts = await contentTexts(lang, 'lessons', lesson.id);
+  const course = await courseTexts(lang);
+  const titled = await lessonTitles(lang);
+
   return {
+    // Whether the lesson is in the learner's language, for TranslationNote.svelte, and what it is in if not.
+    translated: lang === 'en' || !!texts,
+    textLang: lang === 'en' || texts ? undefined : 'en',
     answered: answered.map((a) => a.id),
     lesson: {
       id: lesson.id,
-      title: lesson.title,
-      objectives: lesson.objectives,
+      title: titled(lesson).title,
+      objectives: lesson.objectives.map((o, i) => texts?.text(`objectives[${i}]`, o) ?? o),
       status: (await isVerified('lesson', lesson.id)) ? ('native_verified' as const) : lesson.status,
       minutes: lesson.estimatedMinutes,
       sources: lesson.sources
     },
-    module,
-    blocks,
-    exercises: exs,
+    module: { ...module, title: course(`modules[${lesson.moduleId}].title`, module.title) },
+    blocks: texts?.blocks(blocks) ?? blocks,
+    exercises: texts?.exercises(exs) ?? exs,
     offline: { version: lesson.contentVersion, bytes: await recordingSize([blocks, exs]) },
     grammar: isSwitchedOff('/grammar') ? [] : await topicsForLesson(lesson.id),
     explain: !!locals.user && (await aiAvailable('explain_mistake')),
-    prev,
-    next
+    prev: prev && titled(prev),
+    next: next && titled(next)
   };
 };

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
   import { keyboardWords, restoreKeyboardWords, setKeyboardWords } from './keyboard';
@@ -24,6 +25,6 @@
       disabled={!ready}
       onchange={(e) => setKeyboardWords(e.currentTarget.checked)}
     />
-    Look up words with the keyboard
+    {$t('Look up words with the keyboard')}
   </label>
 {/if}

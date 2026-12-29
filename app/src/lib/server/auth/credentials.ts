@@ -8,7 +8,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const cleanEmail = (v: FormDataEntryValue | null) => String(v ?? '').trim().toLowerCase();
 
 export function emailError(email: string): string | null {
-  return email.length <= 254 && EMAIL.test(email) ? null : 'Enter a valid email address.';
+  return email.length <= 254 && EMAIL.test(email) ? null : /* i18n */ 'Enter a valid email address.';
 }
 export function passwordError(pw: string): string | null {
   if (pw.length < PASSWORD_MIN) return `Use at least ${PASSWORD_MIN} characters.`;

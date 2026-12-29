@@ -1,3 +1,4 @@
+import type { Translate } from '$lib/i18n';
 import { getDb } from '$lib/server/db';
 import { DESTINATIONS, type AreaId, type Destination } from '$lib/features';
 
@@ -14,8 +15,8 @@ export type TodayCardSource = {
   area: AreaId;
   /** Lowest first. The first card shown gets the large button. */
   order: number;
-  /** Null when there is nothing for this learner to do. */
-  load: (db: ReturnType<typeof getDb>, userId: string) => Promise<TodayCard | null>;
+  /** Null when there is nothing for this learner to do. `t` puts the card's texts in the learner's language. */
+  load: (db: ReturnType<typeof getDb>, userId: string, t: Translate) => Promise<TodayCard | null>;
 };
 
 /** Cards by id, which is the file's name. Equal orders are settled by id. */
@@ -31,11 +32,11 @@ const SOURCES = Object.fromEntries(
   Object.entries(files).map(([path, source]) => [path.slice('./cards/'.length, -'.ts'.length), source])
 );
 
-export async function todayCards(userId: string) {
+export async function todayCards(userId: string, t: Translate) {
   const db = getDb();
   const cards = await Promise.all(
     pickSources(SOURCES).map(async ({ id, load }) => {
-      const card = await load(db, userId);
+      const card = await load(db, userId, t);
       return card && { id, ...card };
     })
   );

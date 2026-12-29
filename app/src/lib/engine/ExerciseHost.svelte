@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { page } from '$app/stores';
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from './send-answer';
@@ -58,7 +59,7 @@
 </script>
 
 <div class="rounded-lg border border-slate-100 p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
-  {#if done}<p class="mb-2 text-xs font-semibold text-success-strong" data-testid="done">✓ Done on this device</p>{/if}
+  {#if done}<p class="mb-2 text-xs font-semibold text-success-strong" data-testid="done">✓ {$t('Done on this device')}</p>{/if}
   {#if exercise.type === 'speaking'}
     <Speaking payload={exercise.payload as never} exerciseId={exercise.id} onResult={report} />
   {:else if Component}

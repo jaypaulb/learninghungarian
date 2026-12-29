@@ -1,6 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
-  import { OFFLINE } from '$lib/features';
+  import { LANGUAGES, OFFLINE } from '$lib/features';
   let { data } = $props();
 </script>
 
@@ -55,7 +55,7 @@
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result, including the AI’s corrections and scores for a written text if it marked it. For a speaking part also what you typed or corrected and what the AI examiner and other candidate said, as text, with the AI’s comments. While an AI is switched on, {#if data.recordingNotice}the text is sent to the AI model. {data.recordingNotice} With no AI, a recording never leaves your device.{:else}a recording you make there is turned into text on this site’s own server and not kept, and the text is sent to the AI model; with no AI, a recording never leaves your device.{/if} While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
-      <li>Any preferences you set for your account (your study plan’s exam, level and date among them), the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
+      <li>Any preferences you set for your account (your study plan’s exam, level and date{#if LANGUAGES} and the language of the explanations{/if} among them), the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>If you are a reviewer: that you are one, and for each sentence you judged, the sentence, your verdict, any correction and note, and when. If you delete your account, your notes are deleted with it. Your verdicts and corrected sentences stay, without your name or account, because they are about the Hungarian; so write nothing about yourself in a corrected sentence.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
@@ -156,13 +156,18 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">The voices</h2>
+    <h2 class="text-lg font-semibold text-slate-800">The voices{#if LANGUAGES} and the language of the explanations{/if}</h2>
     <p>
       The spoken audio is synthetic, made with ElevenLabs, and so are the replies you have read aloud in a
       conversation. You can switch between a female and a male
       voice in the header; your choice is remembered in this browser only. Synthetic voices can slip
       on stress or rhythm, so treat them as a guide, not a native speaker.
     </p>
+    {#if LANGUAGES}<p>
+      Explanations and menus can also be shown in German, which a machine translated and no native speaker has checked yet. A
+      cookie remembers the language you choose in this browser for a year, and your account does too if you have one.
+      “Explain this” then gets the exercise as you see it, and is asked to answer in that language.
+    </p>{/if}
     <p>
       The other sources the course is built on, and their licences, are on the
       <a href="/credits" class="text-teal-700 underline">credits page</a>.

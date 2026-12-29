@@ -1,0 +1,112 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Use the definite article a/az correctly
+    de: Den bestimmten Artikel a/az richtig verwenden
+  objectives[1]:
+    en: Use the indefinite article egy
+    de: Den unbestimmten Artikel egy verwenden
+  objectives[2]:
+    en: Form regular plurals with -k and a linking vowel
+    de: Den regelmäßigen Plural mit -k und einem Bindevokal bilden
+  blocks[0].text:
+    en: The definite article ('the') is 'a' before consonants and 'az' before vowels — exactly like English a/an,
+      but for 'the'. The indefinite article ('a/an') is 'egy', the same word as the number one.
+    de: Der bestimmte Artikel („der, die, das“) heißt „a“ vor Konsonanten und „az“ vor Vokalen — ganz wie englisch
+      a/an, nur eben beim bestimmten Artikel. Der unbestimmte Artikel („ein, eine“) ist „egy“, dasselbe Wort
+      wie die Zahl eins.
+  blocks[1].headers:
+    en:
+      - Hungarian
+      - English
+    de:
+      - Ungarisch
+      - Deutsch
+  blocks[1].rows:
+    en:
+      - - a ház
+        - the house
+      - - az alma
+        - the apple
+      - - az étterem
+        - the restaurant
+      - - egy kávé
+        - a coffee
+    de:
+      - - a ház
+        - das Haus
+      - - az alma
+        - der Apfel
+      - - az étterem
+        - das Restaurant
+      - - egy kávé
+        - ein Kaffee
+  blocks[2].text:
+    en: "Plural: add -k. If the word ends in a consonant, insert a linking vowel chosen by vowel harmony: házak
+      (houses), kertek (gardens), gyümölcsök (fruits). Words ending in -a/-e lengthen: alma → almák, körte →
+      körték."
+    de: "Plural: Häng -k an. Endet das Wort auf einen Konsonanten, kommt ein Bindevokal dazwischen, den die
+      Vokalharmonie bestimmt: házak (Häuser), kertek (Gärten), gyümölcsök (Früchte). Bei Wörtern auf -a/-e
+      wird der Endvokal lang: alma → almák, körte → körték."
+  blocks[3].text:
+    en: "After numbers and 'hány?' (how many?), Hungarian uses the SINGULAR: három ház (three houses — literally
+      'three house'). The plural is already expressed by the number."
+    de: "Nach Zahlen und nach „hány?“ (wie viele?) steht im Ungarischen der SINGULAR: három ház (drei Häuser —
+      wörtlich „drei Haus“). Dass es mehrere sind, sagt ja schon die Zahl."
+  exercises[ex1].prompt:
+    en: ___ étterem (the restaurant)
+    de: ___ étterem (das Restaurant)
+  exercises[ex2].prompt:
+    en: ___ ház (the house)
+    de: ___ ház (das Haus)
+  exercises[ex3].instruction:
+    en: Make it plural
+    de: Setze das Wort in den Plural
+  exercises[ex3].translation:
+    en: house -> houses (linking vowel by harmony)
+    de: Haus -> Häuser (Bindevokal nach der Vokalharmonie)
+  exercises[ex4].instruction:
+    en: Make it plural
+    de: Setze das Wort in den Plural
+  exercises[ex4].translation:
+    en: apple -> apples (final -a lengthens)
+    de: Apfel -> Äpfel (das -a am Ende wird lang)
+  exercises[ex5].prompt:
+    en: "'Three houses' in Hungarian:"
+    de: "„Drei Häuser“ auf Ungarisch:"
+  exercises[ex6].prompt:
+    en: Kérek ___ kávét. (I'd like a coffee.)
+    de: Kérek ___ kávét. (Ich hätte gern einen Kaffee.)
+  exercises[ex6].translation:
+    en: I'd like a coffee.
+    de: Ich hätte gern einen Kaffee.
+  exercises[ex7].back:
+    en: apple
+    de: Apfel
+  exercises[ex8].options:
+    en:
+      - the restaurant
+      - the apple
+      - the house
+    de:
+      - das Restaurant
+      - der Apfel
+      - das Haus
+  srsItems[vocab:alma].back:
+    en: apple
+    de: Apfel
+  srsItems[vocab:etterem].back:
+    en: restaurant
+    de: Restaurant
+  srsItems[grammar:a-vs-az].front:
+    en: the house / the apple
+    de: das Haus / der Apfel
+  srsItems[grammar:a-vs-az].back:
+    en: a ház / az alma — az before vowels
+    de: a ház / az alma — az vor Vokalen
+  srsItems[grammar:plural-after-numbers].front:
+    en: three houses (Hungarian)
+    de: drei Häuser (auf Ungarisch)
+  srsItems[grammar:plural-after-numbers].back:
+    en: három ház — singular after numbers!
+    de: három ház — nach Zahlen Singular!

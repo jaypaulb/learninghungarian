@@ -2,6 +2,7 @@
 // carry its id in their address. What the learner answers and reads is saved by those pages, as always.
 
 import { isSwitchedOff } from '$lib/features';
+import type { Translate } from '$lib/i18n';
 
 /** One step of the plan. `hu` and `en`: a Hungarian title after the name, and its meaning. */
 export type Step = { kind: 'review' | 'lesson' | 'story' | 'speaking'; name: string; hu?: string; en?: string; href: string; minutes: number };
@@ -106,4 +107,4 @@ export async function startSession(userId: string, steps: Step[]): Promise<Sessi
   return saveSession(session) ? session : null;
 }
 
-export const about = (minutes: number) => `about ${Math.max(1, Math.round(minutes))} min`;
+export const about = (minutes: number, t: Translate) => t('about {n} min', { n: Math.max(1, Math.round(minutes)) });

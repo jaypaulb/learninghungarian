@@ -18,7 +18,7 @@ export default defineConfig(({ isSsrBuild }) => ({
             // share, and the word list under a story and on an exam topic. The answer checker too: lessons and
             // the review page use it. The popover is left out: it loads at the first tap.
             manualChunks: (id: string) =>
-              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte/.test(id)
+              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|i18n|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte/.test(id)
                 ? 'framework'
                 : /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio)/.test(id)
                   ? 'hungarian'

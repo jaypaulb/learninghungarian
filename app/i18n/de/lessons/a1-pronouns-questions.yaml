@@ -1,0 +1,180 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Use the six personal pronouns (and know when to drop them)
+    de: Die sechs Personalpronomen verwenden (und wissen, wann man sie weglässt)
+  objectives[1]:
+    en: Address people politely with ön (and recognise maga)
+    de: Menschen höflich mit ön ansprechen (und maga erkennen)
+  objectives[2]:
+    en: Ask ki, mi, hol, mikor, miért, hogyan questions
+    de: Fragen mit ki, mi, hol, mikor, miért und hogyan stellen
+  blocks[0].headers:
+    en:
+      - Pronoun
+      - English
+      - Note
+    de:
+      - Pronomen
+      - Deutsch
+      - Hinweis
+  blocks[0].rows:
+    en:
+      - - én
+        - I
+        - ""
+      - - te
+        - you (sg. informal)
+        - ""
+      - - ő
+        - he / she
+        - no gender — one word for both!
+      - - mi
+        - we
+        - ""
+      - - ti
+        - you (pl. informal)
+        - ""
+      - - ők
+        - they
+        - ""
+      - - ön / önök
+        - you (formal sg./pl.)
+        - takes 3rd-person verb forms; maga/maguk is a familiar-formal variant, use ön when unsure
+    de:
+      - - én
+        - ich
+        - ""
+      - - te
+        - du
+        - ""
+      - - ő
+        - er / sie
+        - kein Geschlecht — ein Wort für beide!
+      - - mi
+        - wir
+        - ""
+      - - ti
+        - ihr
+        - ""
+      - - ők
+        - sie (Plural)
+        - ""
+      - - ön / önök
+        - Sie (zu einer Person / zu mehreren)
+        - steht mit den Verbformen der 3. Person; maga/maguk ist eine vertrautere Form des Siezens, nimm im
+          Zweifel ön
+  blocks[1].text:
+    en: "Hungarian usually DROPS the pronoun — the verb ending already says who. 'Tanár vagyok' (not 'Én tanár
+      vagyok') is the neutral way; adding 'én' adds emphasis: *I* am a teacher (as opposed to you)."
+    de: "Das Ungarische lässt das Pronomen meistens WEG — die Verbendung sagt schon, wer gemeint ist. „Tanár
+      vagyok“ (nicht „Én tanár vagyok“) ist die neutrale Form; mit „én“ betonst du: *Ich* bin Lehrer (und
+      nicht du)."
+  blocks[2].headers:
+    en:
+      - Question word
+      - Meaning
+      - Example
+    de:
+      - Fragewort
+      - Bedeutung
+      - Beispiel
+  blocks[2].rows:
+    en:
+      - - Ki?
+        - Who?
+        - Ki ez? (Who is this?)
+      - - Mi?
+        - What?
+        - Mi ez? (What is this?)
+      - - Hol?
+        - Where?
+        - Hol vagy? (Where are you?)
+      - - Mikor?
+        - When?
+        - Mikor jössz? (When are you coming?)
+      - - Miért?
+        - Why?
+        - Miért tanulsz magyarul? (Why are you learning Hungarian?)
+      - - Hogyan? / Hogy?
+        - How?
+        - Hogy vagy? (How are you?)
+    de:
+      - - Ki?
+        - Wer?
+        - Ki ez? (Wer ist das?)
+      - - Mi?
+        - Was?
+        - Mi ez? (Was ist das?)
+      - - Hol?
+        - Wo?
+        - Hol vagy? (Wo bist du?)
+      - - Mikor?
+        - Wann?
+        - Mikor jössz? (Wann kommst du?)
+      - - Miért?
+        - Warum?
+        - Miért tanulsz magyarul? (Warum lernst du Ungarisch?)
+      - - Hogyan? / Hogy?
+        - Wie?
+        - Hogy vagy? (Wie geht es dir?)
+  blocks[3].english:
+    en: Who is this? — She is Anna. She is a teacher.
+    de: Wer ist das? — Das ist Anna. Sie ist Lehrerin.
+  exercises[ex1].prompt:
+    en: Hungarian 'ő' means…
+    de: Das ungarische „ő“ bedeutet …
+  exercises[ex1].options:
+    en:
+      - he or she (no gender)
+      - only he
+      - only she
+    de:
+      - er oder sie (kein Geschlecht)
+      - nur er
+      - nur sie
+  exercises[ex2].prompt:
+    en: ___ van a bank? (Where is the bank?)
+    de: ___ van a bank? (Wo ist die Bank?)
+  exercises[ex3].prompt:
+    en: ___ ez? — Ő Péter. (Who is this? — He is Péter.)
+    de: ___ ez? — Ő Péter. (Wer ist das? — Das ist Péter.)
+  exercises[ex3].translation:
+    en: Who is this? — He is Péter.
+    de: Wer ist das? — Das ist Péter.
+  exercises[ex4].prompt:
+    en: "The NEUTRAL way to say 'I am a teacher':"
+    de: "So sagst du NEUTRAL „Ich bin Lehrer“:"
+  exercises[ex5].prompt:
+    en: Speaking formally to one stranger, which pronoun fits?
+    de: Du sprichst eine fremde Person formell an. Welches Pronomen passt?
+  exercises[ex6].translation:
+    en: Why are you learning Hungarian?
+    de: Warum lernst du Ungarisch?
+  exercises[ex7].back:
+    en: "what? — careful: 'mi' also means 'we'"
+    de: "was? — Vorsicht: „mi“ bedeutet auch „wir“"
+  exercises[ex8].options:
+    en:
+      - How are you?
+      - Where are you?
+      - Who are you?
+    de:
+      - Wie geht es dir?
+      - Wo bist du?
+      - Wer bist du?
+  srsItems[vocab:ki].back:
+    en: who?
+    de: wer?
+  srsItems[vocab:mi-what].back:
+    en: "what? (also: we)"
+    de: "was? (auch: wir)"
+  srsItems[vocab:hol].back:
+    en: where?
+    de: wo?
+  srsItems[grammar:pronoun-drop].front:
+    en: I am a teacher (neutral Hungarian)
+    de: Ich bin Lehrer (neutral, auf Ungarisch)
+  srsItems[grammar:pronoun-drop].back:
+    en: Tanár vagyok. — pronoun dropped; 'Én tanár vagyok' adds emphasis
+    de: Tanár vagyok. — ohne Pronomen; „Én tanár vagyok“ betont das Ich

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { page } from '$app/stores';
   import { invalidateAll } from '$app/navigation';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
@@ -69,7 +70,7 @@
       const res = await fetch('/api/speech', { method: 'POST', body: form });
       if (res.status === 401) return void (phase = 'signin');
       if (res.status === 429 || res.status === 503) {
-        unavailable = (await res.json().catch(() => null))?.message ?? 'Speech checking is unavailable right now.';
+        unavailable = (await res.json().catch(() => null))?.message ?? /* i18n */ 'Speech checking is unavailable right now.';
         return void (phase = 'unavailable');
       }
       if (res.status === 409) await invalidateAll(); // another account is signed in now
@@ -87,8 +88,8 @@
 
 <div>
   <div class="flex items-center gap-3">
-    {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label="Hear the model pronunciation" />{/if}
-    <p class="text-sm font-semibold text-slate-600">🎤 Say it out loud:</p>
+    {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label={$t('Hear the model pronunciation')} />{/if}
+    <p class="text-sm font-semibold text-slate-600">🎤 {$t('Say it out loud:')}</p>
   </div>
   <p class="mt-1 text-lg font-semibold text-slate-700" lang="hu">{payload.promptText}</p>
   {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
@@ -96,29 +97,29 @@
   <div class="mt-2 flex items-center gap-3">
     {#if phase === 'idle' || phase === 'done' || phase === 'unavailable' || phase === 'error'}
       <button onclick={start} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800" data-testid="record">
-        {phase === 'idle' ? '● Record' : '● Try again'}
+        ● {phase === 'idle' ? $t('Record') : $t('Try again')}
       </button>
     {:else if phase === 'recording'}
       <button onclick={stop} class="animate-pulse rounded-md bg-red-600 px-3 py-1 text-sm font-semibold text-white" data-testid="stop">
-        ■ Stop
+        ■ {$t('Stop')}
       </button>
     {:else if phase === 'uploading'}
-      <span class="text-sm text-slate-600">checking your pronunciation…</span>
+      <span class="text-sm text-slate-600">{$t('checking your pronunciation…')}</span>
     {/if}
-    {#if result && phase === 'done'}<span class="text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</span>{/if}
+    {#if result && phase === 'done'}<span class="text-sm" role="status" data-testid="feedback">{$t(FEEDBACK[result])}</span>{/if}
   </div>
 
   {#if phase === 'done' && transcript}
-    <p class="mt-2 text-sm text-slate-600">I heard: <span class="font-semibold text-slate-700">{transcript}</span></p>
+    <p class="mt-2 text-sm text-slate-600">{$t('I heard:')} <span class="font-semibold text-slate-700">{transcript}</span></p>
   {:else if phase === 'unsupported'}
-    <p class="mt-2 text-sm text-amber-700">Your browser doesn't support recording here.</p>
+    <p class="mt-2 text-sm text-amber-700">{$t('Your browser doesn\'t support recording here.')}</p>
   {:else if phase === 'denied'}
-    <p class="mt-2 text-sm text-amber-700">Microphone permission was blocked. Allow it in the address bar and try again.</p>
+    <p class="mt-2 text-sm text-amber-700">{$t('Microphone permission was blocked. Allow it in the address bar and try again.')}</p>
   {:else if phase === 'signin'}
-    <p class="mt-2 text-sm text-amber-800" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
+    <p class="mt-2 text-sm text-amber-800" role="status">{$t('Speaking is checked for signed-in learners.')} <a href="/signup" class="font-semibold underline">{$t('Create a free account')}</a>.</p>
   {:else if phase === 'unavailable'}
-    <p class="mt-2 text-sm text-warning-strong" role="status">{unavailable}</p>
+    <p class="mt-2 text-sm text-warning-strong" role="status">{$t(unavailable)}</p>
   {:else if phase === 'error'}
-    <p class="mt-2 text-sm text-red-600">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
+    <p class="mt-2 text-sm text-red-600">{$offline ? $t(NEEDS_CONNECTION) : $t("Couldn't check that. Try again!")}</p>
   {/if}
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import Meta from '$lib/seo/Meta.svelte';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
@@ -25,15 +26,15 @@
 
 <Meta
   title="{data.assessment.title} · Magyarul"
-  description={data.assessment.description ?? `${data.assessment.title}: a free Hungarian checkpoint.`}
+  description={data.assessment.description ?? $t('{title}: a free Hungarian checkpoint.', { title: data.assessment.title })}
   path="/assess/{data.assessment.id}"
 />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; Curriculum</a>
-  <h1 class="mt-2 text-2xl font-bold text-teal-700">{data.assessment.title}</h1>
-  {#if data.assessment.description}<p class="mt-1 text-slate-600">{data.assessment.description}</p>{/if}
-  <p class="mt-2 text-sm text-text-muted">{answered}/{data.exercises.length} answered. First attempt counts.</p>
+  <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; {$t('Curriculum')}</a>
+  <h1 lang={data.textLang} class="mt-2 text-2xl font-bold text-teal-700">{data.assessment.title}</h1>
+  {#if data.assessment.description}<p lang={data.textLang} class="mt-1 text-slate-600">{data.assessment.description}</p>{/if}
+  <p class="mt-2 text-sm text-text-muted">{$t('{n}/{total} answered. First attempt counts.', { n: answered, total: data.exercises.length })}</p>
   <KeyboardSwitch />
 
   <div class="mt-6 space-y-4">
@@ -50,12 +51,12 @@
         </div>
       {/if}
       <h2 class="text-lg font-bold {passed ? 'text-emerald-800' : 'text-amber-800'}">
-        {passed ? '🎉 Passed!' : 'Not yet. Keep practising!'}
+        {passed ? $t('🎉 Passed!') : $t('Not yet. Keep practising!')}
       </h2>
       <p class="mt-1 text-sm text-slate-700">
-        {correct}/{data.exercises.length} correct on first attempt{passed
-          ? `. Szép munka! The ${data.assessment.tier} level has stuck.`
-          : '. Revisit the lessons and try again (80% to pass).'}
+        {passed
+          ? $t('{n}/{total} correct on first attempt. Szép munka! The {level} level has stuck.', { n: correct, total: data.exercises.length, level: data.assessment.tier })
+          : $t('{n}/{total} correct on first attempt. Revisit the lessons and try again (80% to pass).', { n: correct, total: data.exercises.length })}
       </p>
     </div>
   {/if}

@@ -1,5 +1,6 @@
 <!-- “Save for offline” on a lesson or a story. Use it inside {#key path}. -->
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import { env } from '$env/dynamic/public';
@@ -43,10 +44,10 @@
     if (progress || done) return;
     failure = '';
     if ($offline) return void (failure = NEEDS_CONNECTION);
-    progress = 'Saving…';
+    progress = $t('Saving…');
     try {
       saved = await savePage({ owner, path, title, titleEn, version, voice: asked, oneVoice }, also, env.PUBLIC_AUDIO_BASE_URL, (n, of) => {
-        if (of) progress = `Saving… ${n} of ${of} files`;
+        if (of) progress = $t('Saving… {n} of {of} files', { n, of });
       });
       savedHere.set(true);
     } catch (e) {
@@ -54,8 +55,8 @@
         e instanceof NotSaved
           ? e.message
           : (e as Error).name === 'QuotaExceededError'
-            ? 'There is not enough room on this device. Remove a saved page first.'
-            : 'Couldn’t save this page. Check your connection and try again.';
+            ? /* i18n */ 'There is not enough room on this device. Remove a saved page first.'
+            : /* i18n */ 'Couldn’t save this page. Check your connection and try again.';
     }
     progress = '';
   }
@@ -69,12 +70,12 @@
       class="min-h-11 rounded-md border border-action px-3 font-semibold text-action hover:bg-action-tint disabled:opacity-60 aria-disabled:cursor-default aria-disabled:opacity-60"
       disabled={!ready}
       aria-disabled={!!progress || done}
-      onclick={save}>{done ? '✓ Saved for offline' : `Save for offline${size}`}</button
+      onclick={save}>{done ? `✓ ${$t('Saved for offline')}` : `${$t('Save for offline')}${size}`}</button
     >
-    {#if saved}<a href="/offline" class="inline-flex min-h-11 items-center font-semibold text-action underline">Your saved pages</a>{/if}
+    {#if saved}<a href="/offline" class="inline-flex min-h-11 items-center font-semibold text-action underline">{$t('Your saved pages')}</a>{/if}
     <p role="status" class="text-text-muted">
-      {progress}{#if !progress && done && saved?.missing}{saved.missing === 1 ? 'One recording' : `${saved.missing} recordings`} could not be found, so there is no sound for {saved.missing === 1 ? 'it' : 'them'}.{/if}
+      {progress}{#if !progress && done && saved?.missing}{saved.missing === 1 ? $t('One recording could not be found, so there is no sound for it.') : $t('{n} recordings could not be found, so there is no sound for them.', { n: saved.missing })}{/if}
     </p>
-    {#if failure}<p role="alert" class="w-full text-error">{failure}</p>{/if}
+    {#if failure}<p role="alert" class="w-full text-error">{$t(failure)}</p>{/if}
   </div>
 {/if}

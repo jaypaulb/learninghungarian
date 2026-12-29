@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { aiAvailable } from '$lib/server/ai/provider';
+import { contentTexts } from '$lib/server/i18n';
 import { getDb } from '$lib/server/db';
 import { assessments, exercises } from '$lib/server/db/schema';
 import { and, eq, asc, isNull } from 'drizzle-orm';
@@ -18,9 +19,19 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     .where(and(eq(exercises.assessmentId, assessment.id), isNull(exercises.retiredAt)))
     .orderBy(asc(exercises.position));
 
+  const texts = await contentTexts(locals.lang, 'assessments', assessment.id);
+  const text = (field: string, en: string) => texts?.text(field, en) ?? en;
   return {
-    assessment: { id: assessment.id, tier: assessment.tier, title: assessment.title, description: assessment.description },
-    exercises: exs,
+    // Whether it is in the learner's language, for TranslationNote.svelte, and what it is in if not.
+    translated: locals.lang === 'en' || !!texts,
+    textLang: locals.lang === 'en' || texts ? undefined : 'en',
+    assessment: {
+      id: assessment.id,
+      tier: assessment.tier,
+      title: text('title', assessment.title),
+      description: assessment.description && text('description', assessment.description)
+    },
+    exercises: texts?.exercises(exs) ?? exs,
     explain: !!locals.user && (await aiAvailable('explain_mistake'))
   };
 };

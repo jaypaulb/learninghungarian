@@ -13,6 +13,7 @@ export type SavedPage = {
   version: number; // of the content
   build: string; // of the app: the page's scripts are in that build's cache
   voice: 'f' | 'm';
+  lang?: string; // of the explanations; missing on what was saved before there was a choice
   oneVoice?: boolean; // a dialogue: each line in its speaker's voice, and `voice` is `f`
   bytes: number;
   missing: number; // recordings the site did not have

@@ -1,0 +1,49 @@
+reviews: []
+strings:
+  title:
+    en: A1 checkpoint — Foundation
+    de: A1-Zwischentest — Grundlagen
+  description:
+    en: Covers the alphabet, vowel harmony, the verb 'to be', and numbers. Pass this to know the Foundation module
+      has stuck.
+    de: "Es geht um das Alphabet, die Vokalharmonie, das Verb „sein“ und die Zahlen. Wenn du bestehst, weißt du:
+      Die Grundlagen sitzen."
+  exercises[q1].prompt:
+    en: Hungarian 'sz' sounds like…
+    de: Das ungarische „sz“ klingt wie …
+  exercises[q1].options:
+    en:
+      - English 's' in 'sun'
+      - English 'sh' in 'ship'
+      - English 'z' in 'zoo'
+    de:
+      - „ß“ in „Straße“
+      - „sch“ in „Schiff“
+      - das stimmhafte „s“ in „Rose“
+  exercises[q2].prompt:
+    en: a ház___ (in the house)
+    de: a ház___ (im Haus)
+  exercises[q3].prompt:
+    en: a kert___ (in the garden)
+    de: a kert___ (im Garten)
+  exercises[q4].prompt:
+    en: Én tanár ___. (I am a teacher.)
+    de: Én tanár ___. (Ich bin Lehrer.)
+  exercises[q4].translation:
+    en: I am a teacher.
+    de: Ich bin Lehrer.
+  exercises[q5].prompt:
+    en: How do you say 'She is a teacher'?
+    de: Wie sagst du „Sie ist Lehrerin“?
+  exercises[q6].instruction:
+    en: Write the number as a word
+    de: Schreib die Zahl als Wort
+  exercises[q6].translation:
+    en: 45, written as one word
+    de: 45, in einem Wort geschrieben
+  exercises[q7].prompt:
+    en: ___ kávét kérek. (I'd like two coffees — usual neutral form.)
+    de: ___ kávét kérek. (Ich hätte gern zwei Kaffee — übliche, neutrale Form.)
+  exercises[q8].translation:
+    en: I am 28 years old.
+    de: Ich bin 28 Jahre alt.

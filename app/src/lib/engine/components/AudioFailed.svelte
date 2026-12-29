@@ -1,1 +1,5 @@
-<span class="inline-flex h-8 items-center rounded-full border border-error/30 bg-error-tint px-2 text-xs text-error" title="Audio failed to play">⚠ audio</span>
+<script lang="ts">
+  import { t } from '$lib/i18n';
+</script>
+
+<span class="inline-flex h-8 items-center rounded-full border border-error/30 bg-error-tint px-2 text-xs text-error" title={$t('Audio failed to play')}>⚠ {$t('audio')}</span>

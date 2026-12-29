@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { onMount } from 'svelte';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
@@ -23,7 +24,7 @@
           onchange={onChange}
           disabled={!ready}
           class="mx-1 rounded-md border border-slate-300 px-2 py-1 disabled:opacity-60"
-          aria-label="choose"
+          aria-label={$t('choose')}
         >
           <option value="">…</option>
           {#each payload.options as option}<option value={option}>{option}</option>{/each}
@@ -31,5 +32,5 @@
     {/each}
   </p>
   {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
-  {#if result}<p class="mt-2 text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</p>{/if}
+  {#if result}<p class="mt-2 text-sm" role="status" data-testid="feedback">{$t(FEEDBACK[result])}</p>{/if}
 </div>

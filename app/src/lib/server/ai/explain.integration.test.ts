@@ -110,6 +110,16 @@ describe('explaining a mistake', () => {
     expect(user + system()).not.toContain('@example.com');
   });
 
+  it('explains in the learner’s language, about the exercise as it was shown in it', async () => {
+    const userId = await newUser();
+    await recordAttempt(userId, 'a1-alphabet-ex1', 'wrong');
+    const mistake = await findMistake(userId, 'a1-alphabet-ex1', 'wie deutsches „ß“', 'wrong', 'de');
+    expect(mistake?.expected).toBe('wie deutsches „sch“');
+    await explainMistake(userId, mistake!, 'de');
+    expect(system()).toContain('to a German speaker');
+    expect(system()).toContain('Explain in German.');
+  });
+
   it('refuses an over-long answer before any money is reserved', async () => {
     const userId = await newUser();
     await recordAttempt(userId, wrong.exerciseId, 'wrong');

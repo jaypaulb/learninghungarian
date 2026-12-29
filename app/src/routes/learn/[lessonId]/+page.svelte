@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { tick } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
@@ -16,7 +17,7 @@
 
   let { data } = $props();
   const description = $derived(
-    data.lesson.objectives[0] ?? `${data.lesson.title}: a free ${data.module.tier} Hungarian lesson.`
+    data.lesson.objectives[0] ?? $t('{title}: a free {level} Hungarian lesson.', { title: data.lesson.title, level: data.module.tier })
   );
 
   // Derived, so moving to another lesson starts a new count.
@@ -86,36 +87,36 @@
 />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
+  <nav aria-label={$t('Breadcrumb')} class="text-sm text-slate-600">
     <ol class="flex flex-wrap items-center gap-x-2">
-      <li><a href="/learn" class="text-teal-700 hover:underline">Curriculum</a></li>
+      <li><a href="/learn" class="text-teal-700 hover:underline">{$t('Curriculum')}</a></li>
       <li><span aria-hidden="true" class="mr-2">/</span><a href="/learn#{data.module.tier}" class="text-teal-700 hover:underline">{data.module.tier}</a></li>
       <li><span aria-hidden="true" class="mr-2">/</span>{data.module.title}</li>
     </ol>
   </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-    <h1 class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
+    <h1 lang={data.textLang} class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
     <StatusBadge status={data.lesson.status} />
-    {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
+    {#if data.lesson.minutes}<span class="text-sm text-slate-600">{$t('about {n} min', { n: data.lesson.minutes })}</span>{/if}
   </div>
 
   {#if data.lesson.status === 'native_verified'}
     <p class="mt-2 text-sm text-slate-600" data-testid="covers">
-      Covers every Hungarian sentence and exercise on this page; single words quoted in the explanations are not included.
-      <a href="/about#verified" class="text-teal-700 underline">What this means</a>
+      {$t('Covers every Hungarian sentence and exercise on this page; single words quoted in the explanations are not included.')}
+      <a href="/about#verified" class="text-teal-700 underline">{$t('What this means')}</a>
     </p>
   {/if}
 
   {#if !data.user}
     <p class="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
-      You are not signed in, so your answers are kept on this device only.
-      <a href="/signup" class="font-semibold underline">Create a free account</a> or
-      <a href="/login" class="font-semibold underline">sign in</a>.
+      {$t('You are not signed in, so your answers are kept on this device only.')}
+      <a href="/signup" class="font-semibold underline">{$t('Create a free account')}</a> {$t('or')}
+      <a href="/login" class="font-semibold underline">{$t('sign in')}</a>.
     </p>
   {/if}
 
   {#if data.lesson.objectives.length > 0}
-    <ul class="mt-2 list-inside list-disc text-sm text-slate-600">
+    <ul lang={data.textLang} class="mt-2 list-inside list-disc text-sm text-slate-600">
       {#each data.lesson.objectives as objective}<li><Endings text={objective} /></li>{/each}
     </ul>
   {/if}
@@ -126,7 +127,7 @@
 
   {#if data.grammar.length > 0}
     <p class="mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
-      <span class="text-text-muted">Grammar:</span>
+      <span class="text-text-muted">{$t('Grammar:')}</span>
       {#each data.grammar as topic (topic.id)}
         <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} /></a>
       {/each}
@@ -136,19 +137,19 @@
   {#if resume >= 0}
     <p class="mt-3">
       <a href="#continue" class="inline-flex min-h-11 items-center text-sm font-semibold text-action underline" data-testid="resume"
-        >Continue from exercise {resume + 1} of {data.exercises.length}</a
+        >{$t('Continue from exercise {n} of {total}', { n: resume + 1, total: data.exercises.length })}</a
       >
     </p>
   {/if}
 
   <div class="mt-4"><KeyboardSwitch /></div>
 
-  <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
+  <div lang={data.textLang} class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
     <Blocks blocks={data.blocks} />
   </div>
 
   {#if data.exercises.length > 0}
-    <h2 class="mt-8 text-lg font-semibold text-slate-700">Practice</h2>
+    <h2 class="mt-8 text-lg font-semibold text-slate-700">{$t('Practice')}</h2>
     <div class="mt-3 space-y-4">
       <!-- keyed by id: exercises must be destroyed/recreated across client-side
            navigations, or stale component instances crash on the next lesson's
@@ -156,8 +157,8 @@
       {#each data.exercises as exercise, i (exercise.id)}
         {#if i === resume}
           <p id="continue" tabindex="-1" class="flex scroll-mt-4 flex-wrap items-center gap-x-4 text-sm font-semibold text-text-strong">
-            Continue from exercise {i + 1} of {data.exercises.length}
-            <a href="#main" class="inline-flex min-h-11 items-center text-action underline">To the top of the lesson</a>
+            {$t('Continue from exercise {n} of {total}', { n: i + 1, total: data.exercises.length })}
+            <a href="#main" class="inline-flex min-h-11 items-center text-action underline">{$t('To the top of the lesson')}</a>
           </p>
         {/if}
         <div id={exercise.id} class="scroll-mt-4">
@@ -171,13 +172,13 @@
   <div role="status">
     {#if invite && !data.user}
       <p class="mt-4 flex items-center justify-between gap-3 rounded-md border border-action-line bg-action-tint px-4 py-2 text-sm text-text-strong" data-testid="invite">
-        <a href="/signup" class="font-semibold text-action-hover underline">Create a free account to keep your progress on every device.</a>
-        <button onclick={() => (invite = false)} aria-label="Dismiss" class="min-h-11 min-w-11 shrink-0 rounded-md text-lg text-text-muted hover:bg-card">×</button>
+        <a href="/signup" class="font-semibold text-action-hover underline">{$t('Create a free account to keep your progress on every device.')}</a>
+        <button onclick={() => (invite = false)} aria-label={$t('Dismiss')} class="min-h-11 min-w-11 shrink-0 rounded-md text-lg text-text-muted hover:bg-card">×</button>
       </p>
     {/if}
   </div>
 
-  <nav aria-label="Lessons" class="mt-8 flex items-center justify-between gap-4">
+  <nav aria-label={$t('Lessons')} class="mt-8 flex items-center justify-between gap-4">
     {#if data.prev}
       <a href="/learn/{data.prev.id}" class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50" data-testid="prev-lesson"
         >&larr; {data.prev.title}</a
@@ -189,7 +190,7 @@
       >
     {:else}
       <a href="/learn" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800" data-testid="next-lesson"
-        >Back to curriculum &rarr;</a
+        >{$t('Back to curriculum')} &rarr;</a
       >
     {/if}
   </nav>
@@ -198,7 +199,7 @@
 
   {#if data.lesson.sources.length > 0}
     <footer class="mt-8 border-t border-slate-200 pt-4">
-      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-600">Sources</h3>
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-600">{$t('Sources')}</h3>
       <ul class="mt-1 text-xs text-slate-600">
         {#each data.lesson.sources as source}<li>{source}</li>{/each}
       </ul>

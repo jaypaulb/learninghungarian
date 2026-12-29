@@ -1,0 +1,240 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Recognise all 40 letters of the Hungarian alphabet, including digraphs
+    de: Alle 40 Buchstaben des ungarischen Alphabets erkennen, auch die zweiteiligen
+  objectives[1]:
+    en: Distinguish short vs long vowels (a/á, e/é, o/ó, ö/ő, u/ú, ü/ű, i/í)
+    de: Kurze und lange Vokale unterscheiden (a/á, e/é, o/ó, ö/ő, u/ú, ü/ű, i/í)
+  objectives[2]:
+    en: Pronounce the tricky consonants (cs, gy, ly, ny, s, sz, ty, zs)
+    de: Die kniffligen Konsonanten aussprechen (cs, gy, ly, ny, s, sz, ty, zs)
+  blocks[0].text:
+    en: "Hungarian spelling is almost perfectly phonetic: once you know each letter's sound, you can pronounce any
+      written word. The native/basic alphabet has 40 letters — 14 vowels and 26 consonants — and the full
+      modern alphabet has 44. Several \"letters\" are digraphs (two characters written together, like sz) or
+      even a trigraph (dzs), but Hungarians treat each as a single letter with its own place in the alphabet.
+      The four extra letters (q, w, x, y) appear mainly in foreign words and names."
+    de: "Die ungarische Rechtschreibung ist fast vollkommen lautgetreu: Sobald du weißt, wie jeder Buchstabe
+      klingt, kannst du jedes geschriebene Wort aussprechen. Das eigentliche Grundalphabet hat 40 Buchstaben —
+      14 Vokale und 26 Konsonanten —, das vollständige moderne Alphabet hat 44. Mehrere „Buchstaben“ sind
+      Digraphen (zwei Zeichen, die zusammengehören, wie sz) oder sogar ein Trigraph (dzs), aber im Ungarischen
+      zählt jeder davon als ein einziger Buchstabe mit einem eigenen Platz im Alphabet. Die vier zusätzlichen
+      Buchstaben (q, w, x, y) kommen vor allem in Fremdwörtern und Namen vor."
+  blocks[1].headers:
+    en:
+      - Vowel pair
+      - Short — like in
+      - Long — like in
+    de:
+      - Vokalpaar
+      - Kurz — wie in
+      - Lang — wie in
+  blocks[1].rows:
+    en:
+      - - a / á
+        - "'a' in British 'hot' (rounded)"
+        - "'a' in 'father'"
+      - - e / é
+        - "'e' in 'bed'"
+        - "'ay' in 'say' (no glide)"
+      - - i / í
+        - "'i' in 'bit'"
+        - "'ee' in 'see'"
+      - - o / ó
+        - "'o' in 'for' (short)"
+        - "'o' in 'go' (no glide)"
+      - - ö / ő
+        - German 'ö', French 'eu'
+        - same sound, held longer
+      - - u / ú
+        - "'u' in 'put'"
+        - "'oo' in 'food'"
+      - - ü / ű
+        - German 'ü', French 'u'
+        - same sound, held longer
+    de:
+      - - a / á
+        - dunkles a mit gerundeten Lippen, zwischen „a“ und dem „o“ in „Sonne“
+        - „a“ in „Vater“
+      - - e / é
+        - „e“ in „Bett“
+        - „ee“ in „See“
+      - - i / í
+        - „i“ in „mit“
+        - „ie“ in „Liebe“
+      - - o / ó
+        - kurzes „o“ wie in „Motto“
+        - „oo“ in „Boot“
+      - - ö / ő
+        - „ö“ in „können“
+        - derselbe Laut, länger gehalten
+      - - u / ú
+        - „u“ in „Mutter“
+        - „u“ in „gut“
+      - - ü / ű
+        - „ü“ in „Hütte“
+        - derselbe Laut, länger gehalten
+  blocks[2].text:
+    en: The accent marks are not stress marks — they mark vowel LENGTH (and for a/á, e/é also a quality change).
+      Stress in Hungarian is always on the first syllable of the word.
+    de: Die Akzente sind keine Betonungszeichen — sie zeigen die LÄNGE des Vokals an (bei a/á und e/é ändert sich
+      auch der Klang). Betont wird im Ungarischen immer die erste Silbe des Wortes.
+  blocks[3].headers:
+    en:
+      - Letter
+      - Sounds like
+      - Example
+    de:
+      - Buchstabe
+      - Klingt wie
+      - Beispiel
+  blocks[3].rows:
+    en:
+      - - c
+        - "'ts' in 'cats'"
+        - cica (kitten)
+      - - cs
+        - "'ch' in 'church'"
+        - csók (kiss)
+      - - gy
+        - "'d' in British 'duke' (soft dy)"
+        - magyar (Hungarian)
+      - - ly
+        - "'y' in 'yes' (same as j today)"
+        - lyuk (hole)
+      - - ny
+        - "'ny' in 'canyon'"
+        - nyolc (eight)
+      - - s
+        - "'sh' in 'ship'"
+        - és (and)
+      - - sz
+        - "'s' in 'sun'"
+        - szia (hi)
+      - - ty
+        - "'t' in British 'tune' (soft ty)"
+        - tyúk (hen)
+      - - zs
+        - "'s' in 'pleasure'"
+        - zsák (sack)
+    de:
+      - - c
+        - „z“ in „Zeit“
+        - cica (Kätzchen)
+      - - cs
+        - „tsch“ in „deutsch“
+        - csók (Kuss)
+      - - gy
+        - weiches „dj“, zu einem einzigen Laut verschmolzen
+        - magyar (ungarisch)
+      - - ly
+        - „j“ in „ja“ (heute genau wie ungarisches j)
+        - lyuk (Loch)
+      - - ny
+        - „gn“ in „Champagner“
+        - nyolc (acht)
+      - - s
+        - „sch“ in „Schiff“
+        - és (und)
+      - - sz
+        - „ß“ in „Straße“ (immer stimmlos)
+        - szia (hallo)
+      - - ty
+        - weiches „tj“, zu einem einzigen Laut verschmolzen
+        - tyúk (Henne)
+      - - zs
+        - „g“ in „Garage“ (das zweite)
+        - zsák (Sack)
+  blocks[4].text:
+    en: 'The classic trap: Hungarian s = English "sh", and Hungarian sz = English "s". Budapest is really
+      pronounced "Budapesht".'
+    de: "Die klassische Falle: Das ungarische s ist das deutsche „sch“, und das ungarische sz ist das deutsche
+      „ß“. Budapest wird tatsächlich „Budapescht“ ausgesprochen."
+  exercises[ex1].prompt:
+    en: How is the 's' in 'Budapest' actually pronounced?
+    de: Wie wird das „s“ in „Budapest“ tatsächlich ausgesprochen?
+  exercises[ex1].options:
+    en:
+      - like English 'sh'
+      - like English 's'
+      - like English 'z'
+    de:
+      - wie deutsches „sch“
+      - wie deutsches „ß“
+      - wie das stimmhafte „s“ in „Rose“
+  exercises[ex2].prompt:
+    en: Which letter makes the sound of English 's' in 'sun'?
+    de: Welcher Buchstabe steht für den Laut „ß“ wie in „Straße“?
+  exercises[ex2].options:
+    en:
+      - sz
+      - s
+      - zs
+    de:
+      - sz
+      - s
+      - zs
+  exercises[ex3].prompt:
+    en: The word 'magyar' contains the soft consonant ___.
+    de: Das Wort „magyar“ enthält den weichen Konsonanten ___.
+  exercises[ex4].back:
+    en: eight (8) — pronounced 'nyolts'
+    de: acht (8) — gesprochen „njolz“
+  exercises[ex5].prompt:
+    en: What do the accent marks on Hungarian vowels indicate?
+    de: Was zeigen die Akzente auf ungarischen Vokalen an?
+  exercises[ex5].options:
+    en:
+      - vowel length
+      - word stress
+      - a question
+    de:
+      - die Länge des Vokals
+      - die Betonung des Wortes
+      - eine Frage
+  exercises[ex6].prompt:
+    en: kávé ___ tea (coffee and tea)
+    de: kávé ___ tea (Kaffee und Tee)
+  exercises[ex6].translation:
+    en: coffee and tea
+    de: Kaffee und Tee
+  exercises[ex7].prompt:
+    en: Where does word stress always fall in Hungarian?
+    de: Wo liegt die Betonung im Ungarischen immer?
+  exercises[ex7].options:
+    en:
+      - first syllable
+      - last syllable
+      - it varies
+    de:
+      - auf der ersten Silbe
+      - auf der letzten Silbe
+      - das ist unterschiedlich
+  exercises[ex8].hint:
+    en: "One word. Remember: ny is a single letter."
+    de: "Ein Wort. Denk daran: ny ist ein einziger Buchstabe."
+  exercises[ex8].translation:
+    en: eight
+    de: acht
+  exercises[ex9].options:
+    en:
+      - hi (informal)
+      - thank you
+      - goodbye (formal)
+    de:
+      - hallo (informell)
+      - danke
+      - auf Wiedersehen (formell)
+  exercises[ex10].translation:
+    en: Eight, nine, ten.
+    de: Acht, neun, zehn.
+  srsItems[vocab:nyolc].back:
+    en: eight (8)
+    de: acht (8)
+  srsItems[vocab:magyar].back:
+    en: Hungarian
+    de: ungarisch
+  srsItems[vocab:es].back:
+    en: and
+    de: und

@@ -7,14 +7,14 @@ import type { TodayCardSource } from '..';
 export default {
   area: 'exams',
   order: 25,
-  async load(_db, userId) {
+  async load(_db, userId, t) {
     const plan = await getPlan(userId);
     if (plan?.exam !== 'cultural' || plan.date < today()) return null;
     const readers = await topicReaders(userId);
     const next = TOPICS.find((t) => readers.get(t.id)?.some((r) => !r.read));
     return {
-      title: 'Your cultural knowledge exam',
-      action: next ? `Topic: ${next.title.en}` : 'Go over the six topics',
+      title: t('Your cultural knowledge exam'),
+      action: next ? t('Topic: {topic}', { topic: next.title.en }) : t('Go over the six topics'),
       href: `/exams/cultural-knowledge${next ? `/${next.id}` : ''}`
     };
   }

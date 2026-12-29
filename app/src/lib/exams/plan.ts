@@ -1,5 +1,7 @@
 /** The arithmetic of the study planner (/exams/plan). Dates are UTC days, as `2027-06-12`. */
 
+import { english } from '$lib/i18n';
+
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
 export type Level = (typeof LEVELS)[number];
 
@@ -46,9 +48,9 @@ export const daysBetween = (from: string, to: string) => Math.round((Date.parse(
 export const isDate = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && today(Date.parse(s)) === s;
 
 /** "12 June", with the year if it is not this year's or the next twelve months'. */
-export function dayName(date: string, from?: string) {
+export function dayName(date: string, from?: string, lang = 'en-GB') {
   const far = from !== undefined && daysBetween(from, date) > 365;
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ...(far && { year: 'numeric' }), timeZone: 'UTC' }).format(Date.parse(date));
+  return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', ...(far && { year: 'numeric' }), timeZone: 'UTC' }).format(Date.parse(date));
 }
 
 /**
@@ -97,12 +99,12 @@ export function schedule(counts: Counts, from: string, date: string) {
 }
 
 const NAMES: Record<Kind, [one: string, many: string]> = {
-  lessons: ['lesson', 'lessons'],
-  stories: ['story', 'stories'],
-  grammar: ['grammar page', 'grammar pages'],
-  mocks: ['mock exam', 'mock exams']
+  lessons: [/* i18n */ 'lesson', /* i18n */ 'lessons'],
+  stories: [/* i18n */ 'story', /* i18n */ 'stories'],
+  grammar: [/* i18n */ 'grammar page', /* i18n */ 'grammar pages'],
+  mocks: [/* i18n */ 'mock exam', /* i18n */ 'mock exams']
 };
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const WORDS = [/* i18n */ 'no', /* i18n */ 'one', /* i18n */ 'two', /* i18n */ 'three', /* i18n */ 'four', /* i18n */ 'five', /* i18n */ 'six', /* i18n */ 'seven', /* i18n */ 'eight', /* i18n */ 'nine', /* i18n */ 'ten'];
 export const named = (n: number, kind: Kind) => `${n} ${NAMES[kind][n === 1 ? 0 : 1]}`;
 
 /**
@@ -110,7 +112,7 @@ export const named = (n: number, kind: Kind) => `${n} ${NAMES[kind][n === 1 ? 0 
  * plan had in the weeks that are over since it was made. Of several kinds behind, the one with the most
  * minutes is named. Null from the day of the exam on.
  */
-export function paceLine(plan: ExamPlan, counts: Counts, now: string): string | null {
+export function paceLine(plan: ExamPlan, counts: Counts, now: string, t = english): string | null {
   const days = daysBetween(plan.start, plan.date);
   if (daysBetween(now, plan.date) <= 0) return null;
   const elapsed = daysBetween(plan.start, now);
@@ -130,8 +132,9 @@ export function paceLine(plan: ExamPlan, counts: Counts, now: string): string | 
     const minutes = behind * perItem(kind);
     if (behind > 0 && (!worst || minutes > worst.minutes)) worst = { kind, behind, minutes };
   }
-  const date = dayName(plan.date, now);
-  if (!worst) return `On pace for ${date}`;
+  const date = dayName(plan.date, now, t.lang === 'en' ? undefined : t.lang);
+  if (!worst) return t('On pace for {date}', { date });
   const { kind, behind } = worst;
-  return `About ${WORDS[behind] ?? behind} ${NAMES[kind][behind === 1 ? 0 : 1]} behind for ${date}`;
+  const number = WORDS[behind] ? t(WORDS[behind]) : behind;
+  return t('About {what} behind for {date}', { what: `${number} ${t(NAMES[kind][behind === 1 ? 0 : 1])}`, date });
 }

@@ -28,6 +28,7 @@
     "exams:level": "node scripts/exam-level.mjs",
     "grammar:check": "node scripts/grammar-check.mjs",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
+    "i18n:check": "node scripts/i18n-check.mjs",
     "content:qa": "node scripts/content-qa.mjs",
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:commons": "node scripts/commons-audio.mjs",

@@ -34,7 +34,7 @@ async function buildOf(html: string): Promise<string> {
     const found = await Promise.all(files.map((f) => shell.match(f, { ignoreVary: true })));
     if (files.length && found.every(Boolean)) return name.slice(SHELL.length);
   }
-  throw new NotSaved('The site has just been updated. Load this page again, then save it.');
+  throw new NotSaved(/* i18n */ 'The site has just been updated. Load this page again, then save it.');
 }
 
 type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'version' | 'voice' | 'oneVoice'>;
@@ -42,14 +42,14 @@ type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'ver
 /** `since`: the `generation` when this began. */
 async function store(item: Item, since: string, base: string | undefined, renew: boolean, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
   const stale = () => {
-    if (!signedInAs(item.owner)) throw new NotSaved('The account that is signed in has changed. Load this page again.');
+    if (!signedInAs(item.owner)) throw new NotSaved(/* i18n */ 'The account that is signed in has changed. Load this page again.');
   };
   stale();
   const res = await fetch(item.path, { cache: 'no-store' });
   if (!res.ok || res.redirected) throw new Error(`${item.path}: ${res.status}`);
   const html = await res.text();
   // Another tab may have signed in to another account just now: this must be the owner's page.
-  if (!html.includes(item.owner === NOBODY ? 'accountMarker:null' : `accountMarker:"${item.owner}"`)) throw new NotSaved('The account that is signed in has changed. Load this page again.');
+  if (!html.includes(item.owner === NOBODY ? 'accountMarker:null' : `accountMarker:"${item.owner}"`)) throw new NotSaved(/* i18n */ 'The account that is signed in has changed. Load this page again.');
   const build = await buildOf(html);
 
   const cache = await caches.open(FILES);
@@ -89,7 +89,7 @@ async function store(item: Item, since: string, base: string | undefined, renew:
   );
 
   stale();
-  const page = { ...item, build, bytes, missing, files, html };
+  const page = { ...item, lang: document.documentElement.lang, build, bytes, missing, files, html };
   await putPage(page, since); // last: a page is saved whole or not at all
   return page;
 }
@@ -111,7 +111,7 @@ export async function savePage(item: Item, also: string[], base?: string, onProg
   const since = await generation();
   // Undefined where the browser, or a test, does not allow one.
   const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js');
-  if (!worker) throw new NotSaved('This browser cannot save pages.');
+  if (!worker) throw new NotSaved(/* i18n */ 'This browser cannot save pages.');
   await navigator.serviceWorker.ready;
   void navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear it to make room
   return alone(LOCK, async () => {
@@ -122,7 +122,7 @@ export async function savePage(item: Item, also: string[], base?: string, onProg
       await store(listOf(item.owner), since, base, false);
       return page;
     } catch (e) {
-      if (e instanceof Wiped) throw new NotSaved('This page was not saved: what this device kept was removed in the meantime.');
+      if (e instanceof Wiped) throw new NotSaved(/* i18n */ 'This page was not saved: what this device kept was removed in the meantime.');
       throw e;
     } finally {
       await prune().catch(() => {});
@@ -137,8 +137,8 @@ export const removePage = (page: SavedPage) =>
   });
 
 /**
- * With a connection, after a page has loaded. Pages whose content has a new version, or that were made by
- * an earlier build of the site, are saved again. What a visitor saved becomes the account's that signs in;
+ * With a connection, after a page has loaded. Pages whose content has a new version, that were made by
+ * an earlier build of the site, or that are in another language than the one chosen now, are saved again. What a visitor saved becomes the account's that signs in;
  * another account's pages go. One that fails is tried again on the next page.
  */
 export async function refreshPages(owner: string, build: string, base?: string): Promise<void> {
@@ -157,7 +157,7 @@ export async function refreshPages(owner: string, build: string, base?: string):
       if (others.includes(old) || (owner === NOBODY && old.owner !== NOBODY)) continue;
       const adopted = old.owner !== owner;
       const version = versions[old.of ?? old.path] ?? old.version;
-      if (!adopted && old.build === build && old.version === version) continue;
+      if (!adopted && old.build === build && old.version === version && (old.lang ?? 'en') === document.documentElement.lang) continue;
       const has = adopted && (await all('pages')).some((p) => p.owner === owner && p.path === old.path);
       try {
         if (!has) await store({ ...old, owner, version }, since, base, old.version !== version);

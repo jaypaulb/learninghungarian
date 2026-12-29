@@ -24,9 +24,9 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 
   try {
     const userId = locals.user.id;
-    const mistake = await findMistake(userId, exerciseId, answer, result);
+    const mistake = await findMistake(userId, exerciseId, answer, result, locals.lang);
     if (!mistake) throw error(403, 'Answer the exercise first.');
-    const reply = await metered(userId, 'explain_mistake', () => explainMistake(userId, mistake));
+    const reply = await metered(userId, 'explain_mistake', () => explainMistake(userId, mistake, locals.lang));
     return json({ explanation: reply.text, followUp: await aiAvailable('tutor_chat') });
   } catch (e) {
     if (e instanceof QuotaError) throw error(429, e.message);

@@ -9,13 +9,13 @@ const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
 /** Before the body is read, and before anything else is looked up. The allowance is the multipart wrapping. */
 export function refuseLargeRecording(request: Request) {
   const length = Number(request.headers.get('content-length') ?? NaN);
-  if (!(length <= MAX_AUDIO_BYTES + 4096)) throw error(413, 'The recording is too large.');
+  if (!(length <= MAX_AUDIO_BYTES + 4096)) throw error(413, /* i18n */ 'The recording is too large.');
 }
 
 /** Only call this once the caller has something open that can use the text. */
 export async function recordingForm(userId: string, request: Request) {
   const key = `transcribe:${userId}`;
-  if (tooMany(key, 20, 60_000)) throw error(429, 'Too many recordings. Wait a minute and try again.');
+  if (tooMany(key, 20, 60_000)) throw error(429, /* i18n */ 'Too many recordings. Wait a minute and try again.');
   record(key);
 
   const form = await request.formData().catch(() => null);
@@ -34,7 +34,7 @@ export async function checkRecording(userId: string, form: FormData, lesson = fa
       throw error(429, lesson ? message : message + ' Type your reply instead.');
     }
     if (isHttpError(e, 415)) throw e;
-    throw error(503, lesson ? 'Speech checking is unavailable right now.' : 'Speech recognition is unavailable right now. Type your reply instead.');
+    throw error(503, lesson ? /* i18n */ 'Speech checking is unavailable right now.' : 'Speech recognition is unavailable right now. Type your reply instead.');
   });
 }
 

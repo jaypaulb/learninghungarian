@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
 
   let {
     lessonId,
     context = '',
-    label = '🖋 Suggest a correction or improvement',
+    label = `🖋 ${$t('Suggest a correction or improvement')}`,
     small = false
   }: {
     lessonId?: string;
@@ -37,7 +38,7 @@
       }
       status = 'sent';
     } catch {
-      errorText = $offline ? NEEDS_CONNECTION : 'network error';
+      errorText = $offline ? NEEDS_CONNECTION : /* i18n */ 'network error';
       status = 'error';
     }
   }
@@ -50,11 +51,11 @@
     </button>
   {:else if status === 'sent'}
     <p class="text-sm text-emerald-700" data-testid="feedback-sent">
-      Köszönjük! Your suggestion is queued for review. Every correction makes the course better.
+      {$t('Köszönjük! Your suggestion is queued for review. Every correction makes the course better.')}
     </p>
   {:else}
     <label class="block text-sm font-semibold text-slate-600" for="{id}-message">
-      What's wrong, or what could be better?
+      {$t('What\'s wrong, or what could be better?')}
     </label>
     <textarea
       id="{id}-message"
@@ -62,20 +63,20 @@
       maxlength={2000 - context.length}
       rows="3"
       class="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
-      placeholder="e.g. 'kertben' is right, but the example sentence sounds unnatural. A Hungarian would say…"
+      placeholder={$t("e.g. 'kertben' is right, but the example sentence sounds unnatural. A Hungarian would say…")}
     ></textarea>
     <label class="mt-2 flex items-center gap-2 text-xs text-slate-600">
       <input type="checkbox" bind:checked={consent} />
-      You may email me the outcome of this suggestion (uses your sign-in address).
+      {$t('You may email me the outcome of this suggestion (uses your sign-in address).')}
     </label>
     <div class="mt-2 flex items-center gap-3">
       <button
         onclick={submit}
         disabled={status === 'sending' || !message.trim()}
         class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-40"
-        >Send</button
+        >{$t('Send')}</button
       >
-      {#if status === 'error'}<span class="text-sm text-red-600">{errorText}</span>{/if}
+      {#if status === 'error'}<span class="text-sm text-red-600">{$t(errorText)}</span>{/if}
     </div>
   {/if}
 </section>

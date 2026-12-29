@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { modules, lessons, lessonProgress, assessments } from '$lib/server/db/schema';
 import { asc, eq } from 'drizzle-orm';
+import { courseTexts } from '$lib/server/i18n';
 import { verifiedOwners } from '$lib/server/reviews/status';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -25,9 +26,13 @@ export const load: PageServerLoad = async ({ locals }) => {
     })
     .from(lessons)
     .orderBy(asc(lessons.position));
+  const text = await courseTexts(locals.lang);
+  // What has no translation is marked as English.
+  const title = (path: string, en: string) => ({ title: text(path, en), lang: locals.lang !== 'en' && text(path, en) === en ? 'en' : undefined });
   const verified = await verifiedOwners('lesson');
   const less = lessRows.map((l) => ({
     ...l,
+    ...title(`lessons[${l.id}].title`, l.title),
     status: verified.has(l.id) ? ('native_verified' as const) : l.status,
     progress: progressById.get(l.id) ?? null
   }));
@@ -38,7 +43,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   // Group: tier -> modules -> lessons. Tiers with no modules simply don't
   // appear (C1/C2 stay invisible until content exists).
-  const tiers: { tier: string; assessmentId: string | null; modules: { id: string; title: string; description: string | null; lessons: typeof less }[] }[] = [];
+  const tiers: { tier: string; assessmentId: string | null; modules: { id: string; title: string; lang?: string; description: string | null; lessons: typeof less }[] }[] = [];
   for (const m of mods) {
     let tier = tiers.find((t) => t.tier === m.tier);
     if (!tier) {
@@ -47,8 +52,8 @@ export const load: PageServerLoad = async ({ locals }) => {
     }
     tier.modules.push({
       id: m.id,
-      title: m.title,
-      description: m.description,
+      ...title(`modules[${m.id}].title`, m.title),
+      description: m.description && text(`modules[${m.id}].description`, m.description),
       lessons: less.filter((l) => l.moduleId === m.id)
     });
   }

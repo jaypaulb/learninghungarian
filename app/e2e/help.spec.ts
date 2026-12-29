@@ -491,6 +491,23 @@ test('manual: a passkey and a recovery code sign in', async ({ page }) => {
   await page.waitForURL('**/account/password');
 });
 
+test('manual: explanations in another language', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'languages' });
+  try {
+    await page.goto(url + LESSON);
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' }).click();
+    await expect(page.getByTestId('translation-note')).toBeVisible();
+    await picture(page, 'language', exercise(page, 1), 'Z05');
+    await page.goto(`${url}/help`);
+    await expect(page.locator('h2#language')).toBeVisible();
+  } finally {
+    app.kill();
+  }
+  // As on the live site until it is switched on: the manual says nothing of it.
+  await page.goto(`${site.url}/help`);
+  await expect(page.locator('h2#language')).toHaveCount(0);
+});
+
 test.describe('with the service worker', () => {
   test.use({ serviceWorkers: 'allow' });
   test('manual: a lesson saved for offline is in the list and opens without a connection', async ({ page, context }) => {

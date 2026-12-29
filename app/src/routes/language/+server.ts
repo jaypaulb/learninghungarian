@@ -1,0 +1,21 @@
+import { error, redirect } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
+import { LANGUAGES } from '$lib/features';
+import { isLang, LANG_COOKIE, LANG_SETTING } from '$lib/server/i18n';
+import { setSetting } from '$lib/server/settings';
+
+const YEAR = 365 * 24 * 60 * 60;
+
+/** The language of the explanations, from LanguageChoice.svelte: kept in the account, and in this browser for when nobody is signed in. */
+export const POST: RequestHandler = async ({ request, url, locals, cookies }) => {
+  if (!LANGUAGES) throw error(404, 'Not found');
+  const form = await request.formData();
+  const lang = form.get('lang');
+  if (!isLang(lang)) throw error(400, 'There is no such language here.');
+  if (locals.user) await setSetting(locals.user.id, LANG_SETTING, lang);
+  cookies.set(LANG_COOKIE, lang, { path: '/', maxAge: YEAR, httpOnly: true, sameSite: 'lax' });
+  // Back to the page it was chosen on, never to another site.
+  const base = new URL('/', url);
+  const back = URL.canParse(String(form.get('back')), base) ? new URL(String(form.get('back')), base) : base;
+  throw redirect(303, back.origin === base.origin ? back.pathname + back.search : '/');
+};

@@ -1,6 +1,7 @@
 import { and, eq, lte, ne, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { doneOf, paceLine, today, type Counts, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
+import type { Translate } from '$lib/i18n';
 import { getDb } from '$lib/server/db';
 import { examAttempts, exams, examSections, grammarTopics, lessonProgress, lessons, modules, stories, userSettings, userStoryProgress } from '$lib/server/db/schema';
 import { getPlacement, type PlacementResult } from '$lib/server/placement';
@@ -105,8 +106,8 @@ export async function restartPlan(userId: string): Promise<void> {
 }
 
 /** The line of the Today page; null without a plan, after its date, or while the exams are switched off. */
-export async function todayPace(userId: string): Promise<string | null> {
+export async function todayPace(userId: string, t: Translate): Promise<string | null> {
   if (isSwitchedOff('/exams')) return null;
   const plan = await getPlan(userId);
-  return plan && paceLine(plan, await goalCounts(userId, plan.exam, plan.level), today());
+  return plan && paceLine(plan, await goalCounts(userId, plan.exam, plan.level), today(), t);
 }

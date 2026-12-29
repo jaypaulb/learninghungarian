@@ -1,0 +1,136 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Conjugate 'lenni' in the present tense for all six persons
+    de: „lenni“ im Präsens in allen sechs Personen konjugieren
+  objectives[1]:
+    en: Use the zero copula — why 'Ő tanár' has no verb
+    de: Sätze ohne Verb bilden — warum in „Ő tanár“ kein Verb steht
+  objectives[2]:
+    en: Introduce yourself with 'vagyok'
+    de: Dich mit „vagyok“ vorstellen
+  blocks[0].text:
+    en: "'Lenni' (to be) is the most important verb in Hungarian. Its present tense is irregular — and it hides
+      one big surprise: in the third person, when you say WHAT someone is (a teacher, tired, Hungarian), the
+      verb disappears entirely."
+    de: "„Lenni“ (sein) ist das wichtigste Verb im Ungarischen. Sein Präsens ist unregelmäßig — und es hat eine
+      große Überraschung: Wenn du in der dritten Person sagst, WAS oder WIE jemand ist (Lehrer, müde, Ungar),
+      fällt das Verb ganz weg."
+  blocks[1].headers:
+    en:
+      - Person
+      - Form
+      - Example
+    de:
+      - Person
+      - Form
+      - Beispiel
+  blocks[1].rows:
+    en:
+      - - én (I)
+        - vagyok
+        - Tanár vagyok. (I am a teacher.)
+      - - te (you sg.)
+        - vagy
+        - Hol vagy? (Where are you?)
+      - - ő (he/she)
+        - van / —
+        - Ő tanár. (He/she is a teacher.)
+      - - mi (we)
+        - vagyunk
+        - Itt vagyunk. (We are here.)
+      - - ti (you pl.)
+        - vagytok
+        - Hol vagytok? (Where are you all?)
+      - - ők (they)
+        - vannak / —
+        - Ők tanárok. (They are teachers.)
+    de:
+      - - én (ich)
+        - vagyok
+        - Tanár vagyok. (Ich bin Lehrer.)
+      - - te (du)
+        - vagy
+        - Hol vagy? (Wo bist du?)
+      - - ő (er/sie)
+        - van / —
+        - Ő tanár. (Er ist Lehrer. / Sie ist Lehrerin.)
+      - - mi (wir)
+        - vagyunk
+        - Itt vagyunk. (Wir sind hier.)
+      - - ti (ihr)
+        - vagytok
+        - Hol vagytok? (Wo seid ihr?)
+      - - ők (sie)
+        - vannak / —
+        - Ők tanárok. (Sie sind Lehrer.)
+  blocks[2].text:
+    en: "The zero copula rule: use van/vannak for location and existence ('Ő az irodában van' — she is in the
+      office) and adverbial states ('Ő jól van' — she is well), but drop it entirely when saying WHAT someone
+      is — noun or adjective predicates: 'Ő tanár' (she is a teacher), 'Ő fáradt' (she is tired); never 'Ő van
+      tanár'."
+    de: "Die Regel vom weggelassenen Verb: van/vannak benutzt du, wenn es darum geht, wo etwas ist oder ob es
+      etwas gibt („Ő az irodában van“ — sie ist im Büro), und bei Zuständen, die mit einem Adverb ausgedrückt
+      werden („Ő jól van“ — es geht ihr gut). Ganz weg fällt es, wenn du sagst, WAS oder WIE jemand ist, also
+      vor einem Substantiv oder Adjektiv: „Ő tanár“ (sie ist Lehrerin), „Ő fáradt“ (sie ist müde); niemals „Ő
+      van tanár“."
+  blocks[3].english:
+    en: Hi! I'm Anna. I'm English, and I'm a teacher.
+    de: Hallo! Ich bin Anna. Ich bin Engländerin, und ich bin Lehrerin.
+  exercises[ex1].prompt:
+    en: Én tanár ___. (I am a teacher.)
+    de: Én tanár ___. (Ich bin Lehrer.)
+  exercises[ex1].translation:
+    en: I am a teacher.
+    de: Ich bin Lehrer.
+  exercises[ex2].prompt:
+    en: Hol ___? (Where are you?)
+    de: Hol ___? (Wo bist du?)
+  exercises[ex2].translation:
+    en: Where are you? (sg.)
+    de: Wo bist du?
+  exercises[ex3].prompt:
+    en: How do you say 'She is a teacher'?
+    de: Wie sagst du „Sie ist Lehrerin“?
+  exercises[ex4].prompt:
+    en: Ő az irodában ___. (She is in the office.)
+    de: Ő az irodában ___. (Sie ist im Büro.)
+  exercises[ex4].hint:
+    en: Location -> van stays!
+    de: Ort -> van bleibt stehen!
+  exercises[ex5].translation:
+    en: We are here.
+    de: Wir sind hier.
+  exercises[ex6].instruction:
+    en: Change to plural (they)
+    de: Setze den Satz in den Plural (sie)
+  exercises[ex6].translation:
+    en: He is a teacher. -> They are teachers.
+    de: Er ist Lehrer. -> Sie sind Lehrer.
+  exercises[ex7].intro:
+    en: Introduce yourself.
+    de: Stell dich vor.
+  exercises[ex7].gaps[0].translation:
+    en: Hi! I'm Anna. And you?
+    de: Hallo! Ich bin Anna. Und du?
+  exercises[ex7].gaps[1].translation:
+    en: I'm Péter. Where are you?
+    de: Ich bin Péter. Wo bist du?
+  exercises[ex8].translation:
+    en: I am
+    de: ich bin
+  exercises[ex9].translation:
+    en: I am a teacher.
+    de: Ich bin Lehrer.
+  srsItems[vocab:vagyok].back:
+    en: I am
+    de: ich bin
+  srsItems[vocab:vagy].back:
+    en: you are (sg., informal)
+    de: du bist
+  srsItems[grammar:zero-copula].front:
+    en: He is a teacher (Hungarian)
+    de: Er ist Lehrer (auf Ungarisch)
+  srsItems[grammar:zero-copula].back:
+    en: Ő tanár. — no verb! van is dropped for WHAT someone is
+    de: Ő tanár. — kein Verb! van fällt weg, wenn du sagst, WAS jemand ist

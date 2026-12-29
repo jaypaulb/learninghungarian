@@ -5,6 +5,7 @@ import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
 import { syncAccountMarker } from '$lib/server/auth/session';
+import { chosenLanguage } from '$lib/server/i18n';
 import { linkCourseWords } from '$lib/server/words/link';
 
 const MULTIPART = 'multipart/form-data';
@@ -16,6 +17,7 @@ const routeIds = (files: Record<string, unknown>) =>
 const ENDPOINTS = routeIds(import.meta.glob('./routes/**/+server.{js,ts}'));
 const NOT_JSON: Record<string, string[]> = {
   '/logout': FORM,
+  '/language': FORM,
   '/api/speech': [MULTIPART],
   '/api/conversation/transcribe': [MULTIPART],
   '/exams/[examId]/run/transcribe': [MULTIPART]
@@ -74,7 +76,7 @@ const PUBLIC_PAGES = new Set([
 ]);
 
 function cachePolicy({ locals, request, route }: RequestEvent, { headers, status }: Response): void {
-  if (locals.user || headers.has('set-cookie')) {
+  if (locals.user || locals.lang !== 'en' || headers.has('set-cookie')) {
     headers.set('cache-control', 'private, no-store');
   } else if (status === 200 && ['GET', 'HEAD'].includes(request.method) && PUBLIC_PAGES.has(route.id ?? '')
     && /^text\/html\b/.test(headers.get('content-type') ?? '') && !headers.has('cache-control')) {
@@ -134,17 +136,20 @@ export const handle: Handle = async ({ event, resolve }) => {
   if (event.url.pathname !== '/health') {
     event.locals.user = await resolveUser(event);
     event.locals.accountMarker = await syncAccountMarker(event.cookies, event.locals.user?.id);
+    event.locals.lang = await chosenLanguage(event.locals.user?.id, event.cookies);
     await refuseOtherAccount(event.request, event.route.id, event.locals.accountMarker);
   } else {
     event.locals.user = null;
     event.locals.accountMarker = null;
+    event.locals.lang = 'en';
   }
   if (apiLimited(event)) {
     return json({ message: 'Too many requests. Try again in a minute.' }, {
       status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'private, no-store' }
     });
   }
-  const response = await resolve(event);
+  const { lang } = event.locals;
+  const response = await resolve(event, lang === 'en' ? {} : { transformPageChunk: ({ html }) => html.replace('<html lang="en"', `<html lang="${lang}"`) });
   cachePolicy(event, response);
   return compress(event.request, response);
 };

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { page } from '$app/stores';
   import type { AnswerClass } from '$lib/engine/validate';
   import type { SelfGrade } from '$lib/engine/scheduler';
@@ -20,9 +21,9 @@
 
 <div>
   <div class="flex items-center gap-2">
-    {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label="Hear the word" />{/if}
+    {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label={$t('Hear the word')} />{/if}
     <p class="text-sm font-semibold text-slate-600">
-      🃏 Flashcard: do you know what this means? Recall it, then tap the card to check.
+      🃏 {$t('Flashcard: do you know what this means? Recall it, then tap the card to check.')}
     </p>
   </div>
   {#if graded}
@@ -37,21 +38,21 @@
       onclick={() => (flipped = !flipped)}
       class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center hover:bg-slate-100"
     >
-      <span class="sr-only">flip card:</span>
+      <span class="sr-only">{$t('flip card:')}</span>
       {#if flipped}
         <span class="text-lg font-semibold text-slate-700">{payload.back}</span>
       {:else}
         <span class="text-lg font-semibold text-slate-700" lang="hu">{payload.front}</span>
-        <span class="mt-1 block text-xs font-normal text-slate-600">tap to reveal</span>
+        <span class="mt-1 block text-xs font-normal text-slate-600">{$t('tap to reveal')}</span>
       {/if}
     </button>
   {/if}
   {#if flipped && !graded}
-    <p class="mt-2 text-center text-xs text-slate-600">Be honest: this schedules when you'll see the word again.</p>
+    <p class="mt-2 text-center text-xs text-slate-600">{$t('Be honest: this schedules when you\'ll see the word again.')}</p>
     <div class="mt-1"><GradeButtons onGrade={grade} /></div>
   {:else if graded}
     <p class="mt-2 text-center text-sm text-slate-600" role="status" data-testid="feedback">
-      Saved! This word will come back for review at the right time.
+      {$t('Saved! This word will come back for review at the right time.')}
     </p>
   {/if}
 </div>

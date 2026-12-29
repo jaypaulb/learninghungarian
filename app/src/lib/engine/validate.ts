@@ -53,7 +53,7 @@ export function scrambledOrder(words: string[], answer: string): number[] {
 
 // Encouraging, bilingual-garnish tone (PRODUCT.md): errors redirect, never blame.
 export const FEEDBACK: Record<AnswerClass, string> = {
-  correct: '✔️ Helyes! Correct!',
-  accent: '🔶 Right word: check the accents!',
-  wrong: '✖️ Not quite: try again.'
+  correct: /* i18n */ '✔️ Helyes! Correct!',
+  accent: /* i18n */ '🔶 Right word: check the accents!',
+  wrong: /* i18n */ '✖️ Not quite: try again.'
 };
