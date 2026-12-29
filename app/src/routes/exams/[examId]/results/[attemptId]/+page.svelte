@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Explanation from '$lib/exams/Explanation.svelte';
   import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import LateNotice from '$lib/exams/LateNotice.svelte';
   import SpeakingResult from '$lib/exams/SpeakingResult.svelte';
@@ -147,7 +148,7 @@
             <dt class="mt-1 font-semibold">Right answer</dt>
             <dd lang={questionLang}>{score.right}</dd>
           </dl>
-          <p class="mt-2 text-sm text-text-muted">{item.explanation}</p>
+          <p class="mt-2 text-sm text-text-muted"><Explanation text={item.explanation} /></p>
         </article>
       {/each}
     {/each}

@@ -4,7 +4,7 @@ titleEn: "A walk in Lake Balaton"
 level: B1
 series: budapest
 position: 52
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["part", "úszik", "térd", "mély", "sekély"]
@@ -152,8 +152,8 @@ sentences:
       - { t: "térdéig", g: "up to his knee", lemma: "térd", parts: ["térd", "é", "ig"] }
       - { t: "ér", g: "reaches", lemma: "ér" }
   - id: s8
-    hu: "– Milyen a víz? – kiabál Emma a partról. – Sekély! – kiabál vissza David. – De ott kint biztosan mély!"
-    en: "\"What's the water like?\" shouts Emma from the shore. \"Shallow!\" David shouts back. \"But I'm sure it's deep out there!\""
+    hu: "– Milyen a víz? – kiabál Emma a partról."
+    en: "\"What's the water like?\" shouts Emma from the shore."
     paragraph: true
     tokens:
       - { t: "Milyen", g: "what kind", lemma: "milyen" }
@@ -163,6 +163,11 @@ sentences:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "partról", g: "from the shore", lemma: "part", parts: ["part", "ról"] }
+  - id: s23
+    hu: "– Sekély! – kiabál vissza David. – De ott kint biztosan mély!"
+    en: "\"Shallow!\" David shouts back. \"But I'm sure it's deep out there!\""
+    paragraph: true
+    tokens:
       - { t: "Sekély", g: "shallow", lemma: "sekély" }
       - { t: "kiabál", g: "shouts", lemma: "kiabál" }
       - { t: "vissza", g: "back", lemma: "vissza" }
@@ -196,8 +201,8 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "hallja", g: "hears it", lemma: "hall" }
   - id: s10
-    hu: "Egy kisfiú mellette sétál, kezében egy fagylalttal. – A bácsi hova megy? – Úszni – mondja David."
-    en: "A little boy is walking beside him, with an ice cream in his hand. \"Where are you going, mister?\" \"Swimming,\" says David."
+    hu: "Egy kisfiú mellette sétál, kezében egy fagylalttal. – A bácsi hova megy?"
+    en: "A little boy is walking beside him, with an ice cream in his hand. \"Where are you going, mister?\""
     paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
@@ -211,6 +216,11 @@ sentences:
       - { t: "bácsi", g: "mister", lemma: "bácsi" }
       - { t: "hova", g: "where", lemma: "hova" }
       - { t: "megy", g: "goes", lemma: "megy" }
+  - id: s24
+    hu: "– Úszni – mondja David."
+    en: "\"Swimming,\" says David."
+    paragraph: true
+    tokens:
       - { t: "Úszni", g: "to swim", lemma: "úszik", parts: ["Úsz", "ni"] }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "David", g: "David", name: true }
@@ -358,8 +368,8 @@ sentences:
       - { t: "méter", g: "metre", lemma: "méter" }
       - { t: "térd", g: "knee", lemma: "térd" }
   - id: s19
-    hu: "– Na, átúsztad a tavat? – kérdezi Lili. – Nem – mondja David. – De nagyon jót sétáltam benne."
-    en: "\"So, did you swim across the lake?\" asks Lili. \"No,\" says David. \"But I had a very nice walk in it.\""
+    hu: "– Na, átúsztad a tavat? – kérdezi Lili."
+    en: "\"So, did you swim across the lake?\" asks Lili."
     paragraph: true
     tokens:
       - { t: "Na", g: "well", lemma: "na" }
@@ -368,6 +378,11 @@ sentences:
       - { t: "tavat", g: "lake (object)", lemma: "tó" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "Lili", g: "Lili", name: true }
+  - id: s25
+    hu: "– Nem – mondja David. – De nagyon jót sétáltam benne."
+    en: "\"No,\" says David. \"But I had a very nice walk in it.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "David", g: "David", name: true }
@@ -418,8 +433,8 @@ sentences:
       - { t: "még", g: "still", lemma: "még" }
       - { t: "vizesek", g: "wet", lemma: "vizes", parts: ["vizes", "ek"] }
   - id: s22
-    hu: "– Milyen messze van a másik part? – kérdezi Emma. David mosolyog. – Körülbelül hat sakkjátszma."
-    en: "\"How far is the other shore?\" asks Emma. David smiles. \"About six games of chess.\""
+    hu: "– Milyen messze van a másik part? – kérdezi Emma."
+    en: "\"How far is the other shore?\" asks Emma."
     paragraph: true
     tokens:
       - { t: "Milyen", g: "how", lemma: "milyen" }
@@ -430,6 +445,11 @@ sentences:
       - { t: "part", g: "shore", lemma: "part" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "Emma", g: "Emma", name: true }
+  - id: s26
+    hu: "David mosolyog. – Körülbelül hat sakkjátszma."
+    en: "David smiles. \"About six games of chess.\""
+    paragraph: true
+    tokens:
       - { t: "David", g: "David", name: true }
       - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
       - { t: "Körülbelül", g: "about", lemma: "körülbelül" }

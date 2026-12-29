@@ -29,13 +29,13 @@
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ...(OFFLINE ? [['offline', 'Without a connection']] : []),
+    ...(OFFLINE_REVIEWS ? [['offline-reviews', 'Offline reviews']] : []),
     ...(data.placement ? [['placement', 'Placement test']] : []),
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(OFFLINE_REVIEWS ? [['offline-reviews', 'Offline reviews']] : []),
     ...(read ? [['read', 'Reading a story'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
@@ -149,7 +149,7 @@
       The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
     </p>
   {/snippet}
-  {@render section('downloads', '', '', downloads)}
+  {@render section('downloads', 'downloads', 'The Downloads page: a link to the Anki decks, then the files with words and example sentences and their licences.', downloads)}
 
   {#if $page.data.dictionary}
     {#snippet words()}
@@ -259,14 +259,33 @@
     </p>
     <p>
       Answers you give without a connection are kept on the device and sent when you are connected again. {OFFLINE_REVIEWS ? 'Looking' : 'Review, looking'} up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
-      any answers that have not been sent.
+      any answers that have not been sent.{#if read}{' '}On Wi-Fi without internet your browser may think it is online. Then “I have finished the story”
+      is not kept for later: the page tells you, and you can press it again once you are connected.{/if}
     </p>
     <p>
       You can also install Magyarul, so that it opens like an app: use “Install” or “Add to Home Screen” in your
-      browser’s menu.
+      browser’s menu. On an iPhone or iPad, “Add to Home Screen” is in Safari’s Share menu. Saving pages has been
+      checked in Chrome and Firefox, but not yet on a real iPhone or in Safari. If saved audio does not play there without a
+      connection, you can still read the {read ? 'story' : 'lesson'}.
     </p>
   {/snippet}
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
+  {/if}
+
+  {#if OFFLINE_REVIEWS}
+    <section aria-labelledby="offline-reviews" class="mt-10 border-t border-line pt-6">
+      <h2 id="offline-reviews" class="scroll-mt-4 text-lg font-semibold text-text-strong">Offline reviews</h2>
+      <p class="mt-3 leading-relaxed">
+        Before you leave, open <a href="/review" class={link}>Review</a> while signed in and press “Save for offline”.
+        That saves the cards due now, up to your daily limit, with their recordings. Open Review from
+        <a href="/offline" class={link}>Saved for offline</a> to practise without a connection.
+      </p>
+      <p class="mt-3 leading-relaxed">
+        Your device works out when each card comes back. Reconnect before signing out so your answers reach your account.
+        If you used two devices, the site puts both sets of answers in time order. Open Review online for the updated cards.
+        You need a connection to bring back a word that was set aside.
+      </p>
+    </section>
   {/if}
 
   {#snippet placement()}
@@ -365,21 +384,6 @@
     </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
-  {#if OFFLINE_REVIEWS}
-    <section aria-labelledby="offline-reviews" class="mt-10 border-t border-line pt-6">
-      <h2 id="offline-reviews" class="scroll-mt-4 text-lg font-semibold text-text-strong">Offline reviews</h2>
-      <p class="mt-3 leading-relaxed">
-        Before you leave, open <a href="/review" class={link}>Review</a> while signed in and press “Save for offline”.
-        That saves the cards due now, up to your daily limit, with their recordings. Open Review from
-        <a href="/offline" class={link}>Saved for offline</a> to practise without a connection.
-      </p>
-      <p class="mt-3 leading-relaxed">
-        Your device works out when each card comes back. Reconnect before signing out so your answers reach your account.
-        If you used two devices, the site puts both sets of answers in time order. Open Review online for the updated cards.
-        You need a connection to bring back a word that was set aside.
-      </p>
-    </section>
-  {/if}
 
   {#if read}
     {#snippet reading()}
@@ -765,7 +769,8 @@
     <p>
       At the end of <a href="/account" class={link}>your account</a> page, “Export my data” downloads what is
       stored about you as one file, without the secrets you sign in with. “Delete my account” asks once more,
-      then removes the account and all its data for good.
+      then removes the account and all its data from the site for good. It can remain in
+      <a href="/about#backups" class={link}>backup copies</a> for a year or longer.
     </p>
   {/snippet}
   {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}
