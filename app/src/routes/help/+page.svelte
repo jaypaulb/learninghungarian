@@ -40,7 +40,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-writing', 'Writing in a mock exam'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -568,7 +568,7 @@
       reach and your exam date, and save. The lessons, stories, grammar pages and mock exams that are left are spread
       over the weeks until then, with the last two weeks kept for mocks while any is left (the date can be at most 1,095
       days ahead), and the page says about how many minutes a day
-      that takes. After a placement test, only the lessons from your starting level on are counted. You can change or remove
+      that takes. If that is more than an hour a day, it names the first date that would do. After a placement test, only the lessons from your starting level on are counted. You can change or remove
       the plan at any time.
     </p>
   {/snippet}
@@ -593,8 +593,20 @@
     <p>
       <a href="/exams" class={link}>Mock exams</a> are timed practice papers, sat signed in. Each section has its
       own countdown, which keeps running if you close the page. Answers are saved as you give them, and at zero
-      the section is handed in as it stands.
+      the section is handed in as it stands. A finished section cannot be opened again.
     </p>
+    <p>
+      There are three papers each at A2, B1 and B2 in the format of the ECL exam, with reading, writing, listening and
+      speaking, and two short samples that show how it works. They are our own texts: Magyarul is not connected to ECL.
+      A recording plays only as often as it says beside it, and a short answer needs its accents right.
+    </p>
+    <p>
+      You see which answers were right only at the end. The result gives your points for each section, says whether each
+      pass rule is met, and explains every question. The exam’s own page keeps your past attempts. A result is practice, not proof of a
+      level.
+    </p>
+  {/snippet}
+  {#snippet examWriting()}
     <p>
       In a writing section, type each text under the list of points to cover; the letter buttons give the accents,
       and the word count shows how far you are. When AI marking is on, your texts are sent to an AI provider after
@@ -604,14 +616,15 @@
     </p>
   {/snippet}
   {#if !isSwitchedOff('/exams')}
-    {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
+    {@render section('exams', 'exam-hub', 'The exams page: links to the exam guide and the study plan, then the mock exams with their levels.', exams)}
+    {@render section('exam-writing', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', examWriting)}
   {/if}
 
   {#snippet speakingExam()}
     <p>
       A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
       and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
-      type; what was heard is put in the box for you to correct first. Only what you type, correct or confirm as what
+      type; what was heard is put in the box for you to correct first. {#if data.recordingNotice}{data.recordingNotice}{/if} Only what you type, correct or confirm as what
       you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
       your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
       When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself

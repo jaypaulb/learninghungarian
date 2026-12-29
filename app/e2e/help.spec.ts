@@ -329,6 +329,9 @@ test('manual: the exam pages and the study plan', async ({ page }) => {
   try {
     await page.goto(`${url}/exams/about/ecl`);
     await picture(page, 'exam-page', undefined, 'E09');
+    await page.goto(`${url}/exams`);
+    await expect(page.getByRole('link', { name: 'ECL A2 mock exam 1' })).toBeVisible();
+    await picture(page, 'exam-hub', undefined, 'L5');
     await page.goto(`${url}/signup`);
     await page.getByLabel('Email').fill(email('help-plan'));
     await page.getByLabel('Password').fill(PW);
