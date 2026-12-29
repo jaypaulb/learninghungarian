@@ -318,7 +318,7 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
     await expect(page.getByTestId('speaking-practice')).toBeVisible();
     await picture(page, 'exam-speaking', undefined, 'E08');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mock exams', exact: true })).toBeVisible();
   } finally {
     app.kill();
   }
@@ -361,7 +361,7 @@ test('manual: the cultural knowledge exam', async ({ page }) => {
     await page.goto(`${url}/exams/cultural-knowledge/symbols`);
     await picture(page, 'cultural-topic', undefined, 'E03');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam', exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
     await expect(page.locator('[data-topic]')).toHaveCount(6);
     await page.goto(`${url}/signup`);
@@ -370,7 +370,7 @@ test('manual: the cultural knowledge exam', async ({ page }) => {
     await page.getByRole('button', { name: 'Create an account' }).click();
     await page.waitForURL('**/learn');
     await page.goto(`${url}/help`);
-    await page.locator('#cultural-mock').getByRole('link', { name: 'mock exams' }).click();
+    await page.getByRole('region', { name: 'Mock exams for the cultural knowledge exam' }).getByRole('link', { name: 'mock exams' }).click();
     await page.getByRole('link', { name: 'Cultural knowledge mock exam 1' }).click();
     await page.goto(`${url}/exams/cultural-mock-1/run`);
     await page.getByRole('button', { name: 'Start the exam' }).click();

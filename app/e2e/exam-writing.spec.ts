@@ -289,6 +289,6 @@ test.describe('with the AI off', () => {
       );
     }
     await page.goto(`${site.url}/help`);
-    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mock exams', exact: true })).toBeVisible();
   });
 });
