@@ -4,7 +4,7 @@ titleEn: "The wardrobe on the stairs"
 level: B1
 series: budapest
 position: 53
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["szekrény", "megakad", "lekvár", "lépcső", "üres"]
@@ -41,6 +41,7 @@ sentences:
   - id: s2
     hu: "– Üres, és nem is nehéz – mondja Kati néni. – Ketten is le tudjátok vinni."
     en: "\"It's empty, and it isn't even heavy,\" says Auntie Kati. \"Just the two of you can take it down.\""
+    paragraph: true
     tokens:
       - { t: "Üres", g: "empty", lemma: "üres" }
       - { t: "és", g: "and", lemma: "és" }
@@ -58,6 +59,7 @@ sentences:
   - id: s3
     hu: "Ádám megy elöl, David hátul. A szekrény nagyon nehéz."
     en: "Ádám goes in front, David behind. The wardrobe is very heavy."
+    paragraph: true
     tokens:
       - { t: "Ádám", g: "Ádám", name: true }
       - { t: "megy", g: "goes", lemma: "megy" }
@@ -71,6 +73,7 @@ sentences:
   - id: s4
     hu: "– Biztos, hogy üres? – kérdezi David. – Majdnem – mondja Kati néni."
     en: "\"Are you sure it's empty?\" asks David. \"Almost,\" says Auntie Kati."
+    paragraph: true
     tokens:
       - { t: "Biztos", g: "sure", lemma: "biztos" }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -84,6 +87,7 @@ sentences:
   - id: s5
     hu: "A harmadik és a második emelet között a lépcső balra fordul. A szekrény nem."
     en: "Between the third and second floors the stairs turn left. The wardrobe does not."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "harmadik", g: "third", lemma: "harmadik" }
@@ -102,6 +106,7 @@ sentences:
   - id: s6
     hu: "– Egy kicsit jobbra! – kiabálja Ádám. – Most balra! David jobbra húzza a szekrényt, Ádám balra tolja. Aztán a szekrény megakad."
     en: "\"A little to the right!\" shouts Ádám. \"Now to the left!\" David pulls the wardrobe to the right while Ádám pushes it to the left. Then the wardrobe gets stuck."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
@@ -125,6 +130,7 @@ sentences:
   - id: s7
     hu: "Se fel, se le. Az egész lépcsőt elfoglalja: senki sem tud felmenni, és senki sem tud lemenni."
     en: "Neither up nor down. It takes up the whole staircase: nobody can go up, and nobody can go down."
+    paragraph: true
     tokens:
       - { t: "Se", g: "neither", lemma: "se" }
       - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
@@ -144,8 +150,9 @@ sentences:
       - { t: "tud", g: "can", lemma: "tud" }
       - { t: "lemenni", g: "to go down", lemma: "lemegy", parts: ["lemen", "ni"] }
   - id: s8
-    hu: "László kijön a lakásából, és leül a piros székre. – Fel kell emelni – mondja. – Az én ágyam is megakadt itt."
-    en: "László comes out of his flat and sits down on the red chair. \"You have to lift it,\" he says. \"My bed got stuck here, too.\""
+    hu: "László kijön a lakásából, és leül a piros székre. – Fel kell emelni – mondja. – Az én ágyam is így akadt meg."
+    en: "László comes out of his flat and sits down on the red chair. \"You have to lift it,\" he says. \"My bed got stuck like this, too.\""
+    paragraph: true
     tokens:
       - { t: "László", g: "László", name: true }
       - { t: "kijön", g: "comes out", lemma: "kijön" }
@@ -164,11 +171,13 @@ sentences:
       - { t: "én", g: "I (my)", lemma: "én" }
       - { t: "ágyam", g: "my bed", lemma: "ágy", parts: ["ágy", "am"] }
       - { t: "is", g: "also", lemma: "is" }
-      - { t: "megakadt", g: "got stuck", lemma: "megakad", parts: ["megakad", "t"], checked: "meg and akad (to get caught): to get stuck, third person singular past" }
-      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "így", g: "like this", lemma: "így" }
+      - { t: "akadt", g: "got stuck (with meg)", lemma: "akad", parts: ["akad", "t"] }
+      - { t: "meg", g: "(part of the verb: to get stuck)", lemma: "meg" }
   - id: s9
     hu: "Péter fentről néz le rájuk. – Nem emelni kell, hanem fordítani! De gyorsan, mert várnak a gyerekek az udvaron!"
     en: "Péter looks down at them from above. \"You need to turn it, not lift it! But be quick, because the children are waiting in the courtyard!\""
+    paragraph: true
     tokens:
       - { t: "Péter", g: "Péter", name: true }
       - { t: "fentről", g: "from above", lemma: "fent", parts: ["fent", "ről"] }
@@ -191,6 +200,7 @@ sentences:
   - id: s10
     hu: "Negyed óra múlva a fél ház ott áll. Mindenki tudja, mit kell csinálni, és mindenki mást tud."
     en: "A quarter of an hour later half the people in the building are standing there. Everybody knows what to do, and everybody knows something different."
+    paragraph: true
     tokens:
       - { t: "Negyed", g: "quarter", lemma: "negyed" }
       - { t: "óra", g: "hour", lemma: "óra" }
@@ -229,6 +239,7 @@ sentences:
   - id: s12
     hu: "– David, hol a vacsora? – kiabálja. – Fent! – És én? – Lent!"
     en: "\"David, where's dinner?\" she shouts. \"Up here!\" \"And me?\" \"Down there!\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -242,6 +253,7 @@ sentences:
   - id: s13
     hu: "Lili szendvicset hoz, és David a szekrény fölött leadja Emmának. Lentről valaki egy újságot ad fel Péternek."
     en: "Lili brings a sandwich, and David hands it down to Emma over the top of the wardrobe. From below somebody hands a newspaper up to Péter."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
@@ -263,6 +275,7 @@ sentences:
   - id: s14
     hu: "Lili egy ideig csak nézi a szekrényt. – Miért nem nyitjátok ki? – kérdezi."
     en: "For a while Lili just looks at the wardrobe. \"Why don't you open it?\" she asks."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -279,6 +292,7 @@ sentences:
   - id: s15
     hu: "– Mert üres – mondja Kati néni gyorsan. Ekkor a szekrény megszólal: – Miau!"
     en: "\"Because it's empty,\" says Auntie Kati quickly. At that moment the wardrobe speaks: \"Miaow!\""
+    paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "üres", g: "empty", lemma: "üres" }
@@ -294,6 +308,7 @@ sentences:
   - id: s16
     hu: "Csend lesz a lépcsőn. David kinyitja a szekrény ajtaját."
     en: "Silence falls on the stairs. David opens the wardrobe door."
+    paragraph: true
     tokens:
       - { t: "Csend", g: "silence", lemma: "csend" }
       - { t: "lesz", g: "becomes (falls)", lemma: "lesz" }
@@ -323,6 +338,7 @@ sentences:
   - id: s18
     hu: "– Ez csak egy kis lekvár télre – mondja Kati néni halkan. – Azt hittem, nem veszitek észre."
     en: "\"It's only a little jam for the winter,\" says Auntie Kati quietly. \"I thought you wouldn't notice.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -342,6 +358,7 @@ sentences:
   - id: s19
     hu: "Mindenki kap egy üveget a kezébe. A szekrény most már tényleg könnyű, és tíz perc múlva lent van az első emeleten."
     en: "Everybody gets a jar to hold. Now the wardrobe really is light, and ten minutes later it is down on the first floor."
+    paragraph: true
     tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "kap", g: "gets", lemma: "kap" }
@@ -386,6 +403,7 @@ sentences:
   - id: s21
     hu: "– Nem fér be – mondja. Senki sem szól semmit. David leül a lépcsőre."
     en: "\"It won't fit in,\" he says. Nobody says anything. David sits down on the stairs."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "fér", g: "fits", lemma: "fér" }
@@ -402,6 +420,7 @@ sentences:
   - id: s22
     hu: "Csak Kati néni mosolyog. – Nem baj, fiúk! Az új szekrényt úgysem szeretem. Vigyétek szépen vissza a régit!"
     en: "Only Auntie Kati smiles. \"Never mind, boys! I don't like the new wardrobe anyway. Just take the old one back up!\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "Kati", g: "Kati", name: true }
@@ -423,6 +442,7 @@ sentences:
   - id: s23
     hu: "– És a lekvár? – kérdezi David. – Azt is visszavigyük?"
     en: "\"And the jam?\" asks David. \"Should we take that back, too?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -435,6 +455,7 @@ sentences:
   - id: s24
     hu: "– Milyen lekvár? – kérdezi László. Az ő üvege már üres."
     en: "\"What jam?\" asks László. His jar is already empty."
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "what (kind of)", lemma: "milyen" }
       - { t: "lekvár", g: "jam", lemma: "lekvár" }

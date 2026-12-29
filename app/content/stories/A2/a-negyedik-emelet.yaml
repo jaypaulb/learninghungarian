@@ -1,0 +1,367 @@
+id: story-a-negyedik-emelet
+title: "A negyedik emelet"
+titleEn: "The fourth floor"
+level: A2
+series: budapest
+position: 41
+version: 3
+status: reviewed
+minutes: 4
+newWords: [ "leül" ]
+newGrammar: [ "allative" ]
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Este nyolc óra volt. Esett az eső, és David nagyon fáradt volt."
+    en: "It was eight o'clock in the evening. It was raining, and David was very tired."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Esett", g: "was falling", lemma: "esik", parts: ["Es", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "David", g: "David", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s2
+    hu: "Lassan ment a lépcsőn. – Első emelet... második emelet..."
+    en: "He went slowly up the stairs. \"First floor... second floor...\""
+    tokens:
+      - { t: "Lassan", g: "slowly", lemma: "lassan" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "stairs + on", lemma: "lépcső", parts: ["lépcső", "n"] }
+      - { t: "Első", g: "first", lemma: "első" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s3
+    hu: "Akkor csengett a telefon. A nagymama volt az."
+    en: "Then the phone rang. It was Grandma."
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "csengett", g: "rang", lemma: "cseng", parts: ["cseng", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az" }
+  - id: s4
+    hu: "David beszélt, és közben ment a lépcsőn."
+    en: "David talked, and went on up the stairs at the same time."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "közben", g: "meanwhile", lemma: "közben" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "stairs + on", lemma: "lépcső", parts: ["lépcső", "n"] }
+  - id: s5
+    hu: "Aztán eltette a telefont, és kinyitotta az ajtót."
+    en: "Then he put the phone away and opened the door."
+    paragraph: true
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "eltette", g: "put away", lemma: "eltesz", parts: ["elte", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s6
+    hu: "Levette a kabátot és a cipőt."
+    en: "He took off his coat and his shoes."
+    tokens:
+      - { t: "Levette", g: "took off", lemma: "levesz", parts: ["Leve", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipőt", g: "shoes (object)", lemma: "cipő", parts: ["cipő", "t"] }
+  - id: s7
+    hu: "– Szia! – mondta. – Nagyon éhes vagyok!"
+    en: "\"Hi!\" he said. \"I'm very hungry!\""
+    paragraph: true
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s8
+    hu: "– Mindjárt kész a vacsora! – mondta valaki a konyhában."
+    en: "\"Dinner's nearly ready!\" said somebody in the kitchen."
+    paragraph: true
+    tokens:
+      - { t: "Mindjárt", g: "in a moment, right away", lemma: "mindjárt" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+  - id: s9
+    hu: "David leült az asztalhoz."
+    en: "David sat down at the table."
+    paragraph: true
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalhoz", g: "to the table", lemma: "asztal", parts: ["asztal", "hoz"] }
+  - id: s10
+    hu: "– Ez egy új asztal? – gondolta. – És a kanapé kék!"
+    en: "\"Is this a new table?\" he thought. \"And the sofa is blue!\""
+    paragraph: true
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+  - id: s11
+    hu: "Két gyerek jött be, és ők is leültek."
+    en: "Two children came in, and they sat down too."
+    paragraph: true
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "gyerek", g: "children (after a number)", lemma: "gyerek" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "be", g: "(part of the verb: come in)", lemma: "be" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ők", g: "they", lemma: "ők" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "leültek", g: "sat down (they)", lemma: "leül", parts: ["leül", "t", "ek"] }
+  - id: s12
+    hu: "– Jó estét! – mondták."
+    en: "\"Good evening!\" they said."
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+  - id: s13
+    hu: "– Jó estét! – mondta David. – Lilit keresitek?"
+    en: "\"Good evening!\" said David. \"Are you looking for Lili?\""
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Lilit", g: "Lili (object)", name: true }
+      - { t: "keresitek", g: "you (several people) are looking for", lemma: "keres", parts: ["keres", "itek"] }
+  - id: s14
+    hu: "– Nem – mondta a kisfiú. – A vacsorát várjuk."
+    en: "\"No,\" said the little boy. \"We're waiting for dinner.\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vacsorát", g: "dinner (object)", lemma: "vacsora", parts: ["vacsorá", "t"] }
+      - { t: "várjuk", g: "we are waiting for (it)", lemma: "vár", parts: ["vár", "juk"], pos: verb, tags: [present, definite, 1pl] }
+  - id: s15
+    hu: "Akkor bejött Péter. Egy nagy tál tészta volt nála."
+    en: "Then Péter came in. He had a big bowl of pasta with him."
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "bejött", g: "came in", lemma: "bejön", parts: ["bejö", "tt"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "tál", g: "bowl", lemma: "tál" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with him", lemma: "nála" }
+  - id: s16
+    hu: "– Péter! – mondta David. – Te itt vacsorázol?"
+    en: "\"Péter!\" said David. \"Are you having dinner here?\""
+    paragraph: true
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vacsorázol", g: "are you having dinner", lemma: "vacsorázik", parts: ["vacsoráz", "ol"] }
+  - id: s17
+    hu: "– Igen – mondta Péter. – Minden este."
+    en: "\"Yes,\" said Péter. \"Every evening.\""
+    paragraph: true
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este", pos: noun }
+  - id: s18
+    hu: "David az asztalt nézte. Aztán a kék kanapét nézte."
+    en: "David looked at the table. Then he looked at the blue sofa."
+    paragraph: true
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalt", g: "table (object)", lemma: "asztal", parts: ["asztal", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "kanapét", g: "sofa (object)", lemma: "kanapé", parts: ["kanapé", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s19
+    hu: "– Hányadik emelet ez? – kérdezte lassan."
+    en: "\"Which floor is this?\" he asked slowly."
+    paragraph: true
+    tokens:
+      - { t: "Hányadik", g: "which (in order)", lemma: "hányadik" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+  - id: s20
+    hu: "– A negyedik – mondta Péter."
+    en: "\"The fourth,\" said Péter."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "negyedik", g: "fourth", lemma: "negyedik" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Péter", g: "Péter", name: true }
+  - id: s21
+    hu: "– Jaj, elnézést! – mondta David, és felállt. Az arca piros volt."
+    en: "\"Oh, I'm so sorry!\" said David, and stood up. His face was red."
+    paragraph: true
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "elnézést", g: "excuse me", lemma: "elnézés", parts: ["elnézés", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "felállt", g: "stood up", lemma: "feláll", parts: ["feláll", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s22
+    hu: "– De a tészta már kész – mondta Péter. – Kérsz egy kicsit?"
+    en: "\"But the pasta is ready now,\" said Péter. \"Would you like some?\""
+    paragraph: true
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s23
+    hu: "David nagyon szerette a tésztát. Megint leült."
+    en: "David loved pasta. He sat down again."
+    paragraph: true
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szerette", g: "liked, loved", lemma: "szeret", parts: ["szeret", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tésztát", g: "pasta (object)", lemma: "tészta", parts: ["tésztá", "t"] }
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+  - id: s24
+    hu: "Egy óra múlva lement a harmadik emeletre, és kinyitotta az ajtót."
+    en: "An hour later he went down to the third floor and opened the door."
+    paragraph: true
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "lement", g: "went down", lemma: "lemegy", parts: ["lemen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "emeletre", g: "to the floor", lemma: "emelet", parts: ["emelet", "re"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s25
+    hu: "– Végre! – mondta Emma. – Gyorsan, kész a vacsora! Ma tészta van!"
+    en: "\"At last!\" said Emma. \"Quick, dinner's ready! It's pasta today!\""
+    paragraph: true
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s26
+    hu: "– Nagyszerű! – mondta David, és leült."
+    en: "\"Great!\" said David, and sat down."
+    paragraph: true
+    tokens:
+      - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért ment David a negyedik emeletre?"
+      options: [ "Mert Pétert kereste.", "Mert fáradt volt, és telefonált.", "Mert ott volt Lili." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen volt Péter kanapéja?"
+      options: [ "Kék", "Zöld", "Piros" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány lakásban ült le David vacsorázni?"
+      options: [ "Egyben sem", "Egyben", "Kettőben" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt Emma vacsorája?"
+      options: [ "Leves", "Tészta", "Hal" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Nagyon éhes vagyok!", en: "I'm very hungry!" }
+  - { n: 2, hu: "Hányadik emelet ez?", en: "Which floor is this?" }
+  - { n: 3, hu: "Kérsz egy kicsit?", en: "Would you like some?" }
+  - { n: 4, hu: "Kész a vacsora!", en: "Dinner's ready!" }

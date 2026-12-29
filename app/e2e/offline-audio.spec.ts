@@ -27,6 +27,7 @@ test('recordings that another host serves are saved, and play when neither host 
     const kept = await page.evaluate(async () => (await (await caches.open('lh-files')).keys()).map((r) => r.url));
     expect(kept.length).toBeGreaterThan(0);
     expect(kept.every((file) => file.startsWith(`${host}/audio/f/`))).toBe(true);
+    expect(kept.every((file) => /\.mp3\?v=[a-f0-9]{12}-[a-f0-9]{12}$/.test(file))).toBe(true);
     // Really gone, because Playwright's offline mode does not reach Firefox's service worker.
     stop();
     await expect.poll(() => fetch(`${url}/health`).then(() => 'reached', () => 'gone')).toBe('gone');

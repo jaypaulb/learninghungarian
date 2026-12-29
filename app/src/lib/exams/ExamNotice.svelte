@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { CHECKED_NAME } from './labels';
+  import { CHECKED_NAME, CULTURAL_EXAM_LINK } from './labels';
   // What every mock exam page says (docs/exams/claims.md).
   const OFFICIAL = {
-    cultural: [['Official page: the cultural knowledge exam', 'https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam']],
+    cultural: [CULTURAL_EXAM_LINK],
     ecl: [
       ['Official page: ECL exam structure', 'https://eclexam.eu/exam-structure/'],
       ['Official page: passing ECL in Hungary', 'https://ecl.hu/a-sikeres-vizsga/']
@@ -18,7 +18,7 @@
   </p>
   <ul class="mt-2 space-y-1">
     {#each kinds.flatMap((k) => OFFICIAL[k]) as [label, url]}
-      <li><a href={url} rel="external" class="text-action underline">{label}</a></li>
+      <li><a href={url} rel="external" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">{label}</a></li>
     {/each}
   </ul>
 </aside>

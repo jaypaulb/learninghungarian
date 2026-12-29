@@ -16,10 +16,10 @@
     {@const { cards, steps, minutes, completed, total, doneFrom } = data.today}
     <h1 class="text-3xl font-bold tracking-tight text-action">Szia! Welcome back.</h1>
     {#if data.pace}
-      <p class="mt-2 text-sm"><a href="/exams/plan" class="text-action underline" data-testid="pace">{data.pace}</a></p>
+      <p class="mt-2 text-sm"><a href="/exams/plan" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline" data-testid="pace">{data.pace}</a></p>
     {/if}
     {#if data.latestRelease !== null}
-      <p class="mt-2 text-sm"><a href="/changelog#release-{data.latestRelease}" class="text-action underline">What's new</a></p>
+      <p class="mt-2 text-sm"><a href="/changelog#release-{data.latestRelease}" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">What's new</a></p>
     {/if}
     {#if data.habit}<HabitToday habit={data.habit} />{/if}
     {#if data.user && steps.length}<TodaySession userId={data.user.id} {steps} {minutes} />{/if}
@@ -70,7 +70,7 @@
         class="inline-block rounded-md bg-action px-6 py-3 text-base font-semibold text-on-action hover:bg-action-hover"
         >Create a free account &rarr;</a
       >
-      <a href="/learn" class="ml-3 text-sm font-semibold text-action hover:underline">or look around first</a>
+      <a href="/learn" class="max-md:inline-flex max-md:min-h-11 max-md:items-center ml-3 text-sm font-semibold text-action hover:underline">or look around first</a>
     </p>
     {#if data.placement}
       <p class="mt-3 text-sm text-text">

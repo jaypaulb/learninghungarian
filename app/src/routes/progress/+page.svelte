@@ -72,6 +72,6 @@
     {:else}
       <p class="mt-2 text-sm text-text-muted">You have ticked no statements yet.</p>
     {/each}
-    <p class="mt-3"><a href="/can-do" class="text-sm font-semibold text-action underline">The list of statements</a></p>
+    <p class="mt-3"><a href="/can-do" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-sm font-semibold text-action underline">The list of statements</a></p>
   </section>
 </main>

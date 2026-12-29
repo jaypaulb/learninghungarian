@@ -6,7 +6,10 @@ titleEn: "This coffee is really good!"
 level: A1
 series: classics
 position: 900
-version: 1
+version: 3
+notes:
+  - hu: néni
+    en: a polite word for an older woman
 status: draft
 minutes: 1
 sentences:
@@ -24,6 +27,7 @@ sentences:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "szépen", g: "nicely", lemma: "szépen" }
   - id: s2
+    paragraph: true
     hu: "Kérek egy kávét és két almát."
     en: "I'd like a coffee and two apples."
     speaker: b
@@ -35,6 +39,7 @@ sentences:
       - { t: "két", g: "two", lemma: "két" }
       - { t: "almát", g: "apple (object)", lemma: "alma", parts: ["almá", "t"] }
   - id: s3
+    paragraph: true
     hu: "Ez a kávé nagyon finom!"
     en: "This coffee is really good!"
     tokens:
@@ -44,6 +49,7 @@ sentences:
       - { t: "nagyon", g: "very", lemma: "nagyon" }
       - { t: "finom", g: "tasty", lemma: "finom" }
   - id: s4
+    paragraph: true
     hu: "Ki ez? — Ő Anna. Ő tanár."
     en: "Who is this? — She is Anna. She is a teacher."
     speaker: a
@@ -55,6 +61,7 @@ sentences:
       - { t: "Ő", g: "she", lemma: "ő" }
       - { t: "tanár", g: "teacher", lemma: "tanár" }
   - id: s5
+    paragraph: true
     hu: "Három kávét kérek."
     en: "Three coffees, please."
     speaker: b
@@ -63,6 +70,7 @@ sentences:
       - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
       - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
   - id: s6
+    paragraph: true
     hu: "Ez nagyon drága!"
     en: "This is very expensive!"
     tokens:
@@ -76,6 +84,7 @@ sentences:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "szépen", g: "nicely", lemma: "szépen" }
   - id: s8
+    paragraph: true
     hu: "Ez a kávé nagyon finom!"
     en: "This coffee is really good!"
     tokens:

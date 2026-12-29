@@ -1,0 +1,355 @@
+id: story-az-erem
+title: "Az érem"
+titleEn: "The medal"
+level: A2
+series: budapest
+position: 38
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "érem", "kilométer" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Vasárnap délelőtt David a piacon volt. Vett három kiló krumplit."
+    en: "On Sunday morning David was at the market. He bought three kilos of potatoes."
+    tokens:
+      - { t: "Vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "délelőtt", g: "in the morning", lemma: "délelőtt" }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piacon", g: "market + at", lemma: "piac", parts: ["piac", "on"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Vett", g: "bought", lemma: "vesz", parts: ["Ve", "tt"] }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "kiló", g: "kilo", lemma: "kiló" }
+      - { t: "krumplit", g: "potato (object)", lemma: "krumpli", parts: ["krumpli", "t"] }
+  - id: s2
+    hu: "A megállóban már ott állt a villamos. David futni kezdett."
+    en: "The tram was already at the stop. David started to run."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "megállóban", g: "stop + at", lemma: "megálló", parts: ["megálló", "ban"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+      - { t: "David", g: "David", name: true }
+      - { t: "futni", g: "to run", lemma: "fut", parts: ["fut", "ni"] }
+      - { t: "kezdett", g: "started", lemma: "kezd", parts: ["kezd", "ett"] }
+  - id: s3
+    hu: "Az utcán nagyon sok ember futott."
+    en: "A lot of people were running in the street."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "street + on", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "ember", g: "people (after a number word)", lemma: "ember" }
+      - { t: "futott", g: "was running", lemma: "fut", parts: ["fut", "ott"] }
+  - id: s4
+    hu: "– Mindenki a villamosra siet? – gondolta David."
+    en: "\"Is everybody hurrying for the tram?\" thought David."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villamosra", g: "tram + for", lemma: "villamos", parts: ["villamos", "ra"] }
+      - { t: "siet", g: "hurries", lemma: "siet" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s5
+    hu: "A villamos elment, de az emberek még futottak. David is."
+    en: "The tram left, but the people were still running. So was David."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+      - { t: "elment", g: "left, went away", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "futottak", g: "were running", lemma: "fut", parts: ["fut", "ott", "ak"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s6
+    hu: "– Talán még ott áll a következő megállóban – gondolta."
+    en: "\"Maybe it's still at the next stop,\" he thought."
+    tokens:
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "áll", g: "is standing", lemma: "áll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "következő", g: "next", lemma: "következő" }
+      - { t: "megállóban", g: "stop + at", lemma: "megálló", parts: ["megálló", "ban"] }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+  - id: s7
+    hu: "A járdán sok ember állt. – Hajrá! Hajrá! – mondták."
+    en: "A lot of people were standing on the pavement. \"Come on! Come on!\" they said."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "járdán", g: "pavement + on", lemma: "járda", parts: ["járdá", "n"] }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "ember", g: "people (after \"many\")", lemma: "ember" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Hajrá", g: "come on, go", lemma: "hajrá" }
+      - { t: "Hajrá", g: "come on, go", lemma: "hajrá" }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+  - id: s8
+    hu: "– Milyen kedves emberek! – gondolta David."
+    en: "\"What nice people!\" thought David."
+    tokens:
+      - { t: "Milyen", g: "what, how", lemma: "milyen" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s9
+    hu: "Egy nő egy pohár vizet hozott. – Tessék! – mondta."
+    en: "A woman brought a glass of water. \"Here you are!\" she said."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "pohár", g: "glass", lemma: "pohár" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s10
+    hu: "– Köszönöm! – mondta David. – Hol a megálló?"
+    en: "\"Thank you!\" said David. \"Where's the stop?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "megálló", g: "stop", lemma: "megálló" }
+  - id: s11
+    hu: "– Megálló? Most nem lehet megállni! – mondta a nő. – Már csak két kilométer!"
+    en: "\"Stop? You can't stop now!\" said the woman. \"Only two kilometres to go!\""
+    tokens:
+      - { t: "Megálló", g: "stop", lemma: "megálló" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "you can, may", lemma: "lehet" }
+      - { t: "megállni", g: "to stop", lemma: "megáll", parts: ["megáll", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "Már", g: "now, already", lemma: "már" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kilométer", g: "kilometre", lemma: "kilométer" }
+  - id: s12
+    hu: "– Két kilométer?!"
+    en: "\"Two kilometres?!\""
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "kilométer", g: "kilometre", lemma: "kilométer" }
+  - id: s13
+    hu: "Egy lány futott mellette, piros cipőben."
+    en: "A girl in red shoes was running beside him."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "futott", g: "was running", lemma: "fut", parts: ["fut", "ott"] }
+      - { t: "mellette", g: "next to him", lemma: "mellette", parts: ["mellett", "e"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "cipőben", g: "shoes + in", lemma: "cipő", parts: ["cipő", "ben"] }
+  - id: s14
+    hu: "– Mi van a táskában? – kérdezte."
+    en: "\"What's in the bag?\" she asked."
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s15
+    hu: "– Krumpli – mondta David."
+    en: "\"Potatoes,\" said David."
+    tokens:
+      - { t: "Krumpli", g: "potato", lemma: "krumpli" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s16
+    hu: "– De erős! – mondta a lány."
+    en: "\"You're so strong!\" said the girl."
+    tokens:
+      - { t: "De", g: "so, how (but)", lemma: "de" }
+      - { t: "erős", g: "strong", lemma: "erős" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s17
+    hu: "Végül egy nagy kapu előtt mindenki megállt. Szólt a zene."
+    en: "At last everybody stopped in front of a big gate. Music was playing."
+    tokens:
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kapu", g: "gate", lemma: "kapu" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "megállt", g: "stopped", lemma: "megáll", parts: ["megáll", "t"] }
+      - { t: "Szólt", g: "was playing", lemma: "szól", parts: ["Szól", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zene", g: "music", lemma: "zene" }
+  - id: s18
+    hu: "Egy férfi hozott egy szép nagy érmet."
+    en: "A man brought a beautiful big medal."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "érmet", g: "medal (object)", lemma: "érem", parts: ["érm", "et"] }
+  - id: s19
+    hu: "– Gratulálok! – mondta. – Ön a századik!"
+    en: "\"Congratulations!\" he said. \"You're the hundredth!\""
+    tokens:
+      - { t: "Gratulálok", g: "congratulations (I congratulate)", lemma: "gratulál", parts: ["Gratulál", "ok"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "századik", g: "hundredth", lemma: "századik" }
+  - id: s20
+    hu: "– A századik? A megállóban?"
+    en: "\"The hundredth? At the stop?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "századik", g: "hundredth", lemma: "századik" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "megállóban", g: "stop + at", lemma: "megálló", parts: ["megálló", "ban"] }
+  - id: s21
+    hu: "– Nem! A versenyen! – mondta a férfi."
+    en: "\"No! In the race!\" said the man."
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "versenyen", g: "race + in", lemma: "verseny", parts: ["verseny", "en"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s22
+    hu: "– Milyen versenyen? – kérdezte David."
+    en: "\"What race?\" asked David."
+    tokens:
+      - { t: "Milyen", g: "what, what kind of", lemma: "milyen" }
+      - { t: "versenyen", g: "race + in", lemma: "verseny", parts: ["verseny", "en"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s23
+    hu: "Otthon Emma az ajtóban várt. – Hol voltál? Már két óra van!"
+    en: "At home Emma was waiting in the doorway. \"Where were you? It's already two o'clock!\""
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "door + in", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "voltál", g: "you were", lemma: "van", parts: ["vol", "t", "ál"] }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s24
+    hu: "David az asztalra tette a krumplit és az érmet."
+    en: "David put the potatoes and the medal on the table."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalra", g: "on the table", lemma: "asztal", parts: ["asztal", "ra"] }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "krumplit", g: "potato (object)", lemma: "krumpli", parts: ["krumpli", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "érmet", g: "medal (object)", lemma: "érem", parts: ["érm", "et"] }
+  - id: s25
+    hu: "– Milyen érem ez? – kérdezte Emma."
+    en: "\"What medal is this?\" asked Emma."
+    tokens:
+      - { t: "Milyen", g: "what, what kind of", lemma: "milyen" }
+      - { t: "érem", g: "medal", lemma: "érem" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s26
+    hu: "– Versenyen voltam – mondta. – Futottam öt kilométert."
+    en: "\"I was at a race,\" he said. \"I ran five kilometres.\""
+    tokens:
+      - { t: "Versenyen", g: "race + at", lemma: "verseny", parts: ["Verseny", "en"] }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Futottam", g: "I ran", lemma: "fut", parts: ["Fut", "ott", "am"] }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "kilométert", g: "kilometres (object)", lemma: "kilométer", parts: ["kilométer", "t"] }
+  - id: s27
+    hu: "– De apa, te soha nem futsz! – mondta Lili."
+    en: "\"But Dad, you never run!\" said Lili."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "futsz", g: "you run", lemma: "fut", parts: ["fut", "sz"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s28
+    hu: "– Tudom – mondta David. – De elment a villamos."
+    en: "\"I know,\" said David. \"But the tram had gone.\""
+    tokens:
+      - { t: "Tudom", g: "I know it", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "elment", g: "left, went away", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért kezdett futni David?"
+      options: [ "Mert ott állt a villamos.", "Mert szeret futni.", "Mert késő este volt." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a táskában?"
+      options: [ "Víz", "Egy érem", "Krumpli" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kapott David?"
+      options: [ "Egy érmet", "Egy jegyet", "Piros cipőt" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol futott David?"
+      options: [ "Egy parkban", "Egy versenyen", "Az iskolában" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Milyen kedves emberek!", en: "What nice people!" }
+  - { n: 2, hu: "Most nem lehet megállni!", en: "You can't stop now!" }
+  - { n: 3, hu: "Már két óra van!", en: "It's already two o'clock!" }
+  - { n: 4, hu: "Te soha nem futsz!", en: "You never run!" }

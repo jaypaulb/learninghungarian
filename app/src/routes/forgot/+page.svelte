@@ -15,7 +15,7 @@
       Thanks. If an account exists for <strong>{form.email}</strong>, a new password will be sent to that address
       by email, usually within a day or two. This is a free, hand-run site, so please be patient.
     </p>
-    <p class="mt-4 text-sm"><a href="/login" class="text-action underline">Back to sign in</a></p>
+    <p class="mt-4 text-sm"><a href="/login" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Back to sign in</a></p>
   {:else}
     <p class="mt-2 text-sm text-text">
       Saved some recovery codes? <a href="/login/recovery" class="font-semibold text-action underline">Use a recovery code</a>

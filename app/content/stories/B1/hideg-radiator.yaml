@@ -1,0 +1,241 @@
+id: story-hideg-radiator
+title: "Hideg radiátor"
+titleEn: "A cold radiator"
+level: B1
+series: real-life
+register: formal
+position: 4
+version: 2
+status: reviewed
+minutes: 2
+newWords: [ "fűtés", "radiátor", "kellemetlen", "elektromos", "fűtőtest", "megkínál", "melegít", "szerelő" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Halló, jó estét kívánok! Tóth Eszter vagyok, a harmadik emeletről."
+    en: "Hello, good evening! This is Eszter Tóth from the third floor."
+    speaker: a
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "emeletről", g: "floor + from", lemma: "emelet", parts: ["emelet", "ről"] }
+  - id: s2
+    hu: "Jó estét! Miben segíthetek?"
+    en: "Good evening! How can I help you?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Miben", g: "what + in", lemma: "mi", parts: ["Mi", "ben"] }
+      - { t: "segíthetek", g: "I can help", lemma: "segít", parts: ["segít", "het", "ek"] }
+  - id: s3
+    hu: "Tegnap óta nem működik a fűtés a lakásban."
+    en: "The heating in the flat hasn't been working since yesterday."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "működik", g: "it works", lemma: "működik", parts: ["működ", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fűtés", g: "heating", lemma: "fűtés" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakásban", g: "flat + in", lemma: "lakás", parts: ["lakás", "ban"] }
+  - id: s4
+    hu: "Minden radiátor hideg, vagy csak az egyik?"
+    en: "Are all the radiators cold, or just one of them?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "radiátor", g: "radiator", lemma: "radiátor" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of them", lemma: "egyik" }
+  - id: s5
+    hu: "Mindegyik. Tizenöt fok van a nappaliban."
+    en: "All of them. It's fifteen degrees in the living room."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Mindegyik", g: "all of them", lemma: "mindegyik" }
+      - { t: "Tizenöt", g: "fifteen", lemma: "tizenöt" }
+      - { t: "fok", g: "degree", lemma: "fok" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nappaliban", g: "living room + in", lemma: "nappali", parts: ["nappali", "ban"], pos: "noun" }
+  - id: s6
+    hu: "Ez tényleg kellemetlen. Meleg víz van?"
+    en: "That really is unpleasant. Is there hot water?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "kellemetlen", g: "unpleasant", lemma: "kellemetlen" }
+      - { t: "Meleg", g: "hot", lemma: "meleg" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "van", g: "is there", lemma: "van" }
+  - id: s7
+    hu: "Az szerencsére van. De a gyerekek kabátban vacsoráztak."
+    en: "Luckily, there is. But the children had dinner in their coats."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "szerencsére", g: "luckily", lemma: "szerencsére" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "kabátban", g: "coat + in", lemma: "kabát", parts: ["kabát", "ban"] }
+      - { t: "vacsoráztak", g: "had dinner", lemma: "vacsorázik", parts: ["vacsoráz", "t", "ak"] }
+  - id: s8
+    hu: "Azonnal felhívom a szerelőt. Holnap reggel nyolckor otthon lesz valaki?"
+    en: "I'll call the repairman right away. Will anybody be at home at eight tomorrow morning?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Azonnal", g: "immediately", lemma: "azonnal" }
+      - { t: "felhívom", g: "I'll call", lemma: "felhív", parts: ["felhív", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelőt", g: "repairman (object)", lemma: "szerelő", parts: ["szerelő", "t"] }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "nyolckor", g: "eight o'clock + at", lemma: "nyolc", parts: ["nyolc", "kor"] }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s9
+    hu: "Igen, én itthon leszek. Addig mit tegyünk?"
+    en: "Yes, I'll be at home. What should we do until then?"
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "itthon", g: "at home (here)", lemma: "itthon" }
+      - { t: "leszek", g: "I'll be", lemma: "lesz", parts: ["lesz", "ek"] }
+      - { t: "Addig", g: "until then", lemma: "addig" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "tegyünk", g: "should we do", lemma: "tesz" }
+  - id: s10
+    hu: "Felviszek önöknek két elektromos fűtőtestet. Tíz perc, és ott vagyok."
+    en: "I'll bring two electric heaters up to you. I'll be there in ten minutes."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Felviszek", g: "I'll take up", lemma: "felvisz", parts: ["Felvisz", "ek"] }
+      - { t: "önöknek", g: "you + to (polite, plural)", lemma: "ön", parts: ["ön", "ök", "nek"] }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "elektromos", g: "electric", lemma: "elektromos" }
+      - { t: "fűtőtestet", g: "heater (object)", lemma: "fűtőtest", parts: ["fűtőtest", "et"] }
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s11
+    hu: "Nagyon kedves öntől! Megkínálhatom egy teával?"
+    en: "That's very kind of you! Can I offer you a cup of tea?"
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+      - { t: "öntől", g: "you + of (polite)", lemma: "ön", parts: ["ön", "től"] }
+      - { t: "Megkínálhatom", g: "may I offer you", lemma: "megkínál", parts: ["Megkínál", "hat", "om"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "teával", g: "tea + with", lemma: "tea", parts: ["teá", "val"] }
+  - id: s12
+    hu: "Köszönöm, elfogadom. Az igazság az, hogy nálam is hideg van."
+    en: "Yes, please. The truth is, it's cold at my place too."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "elfogadom", g: "I accept it", lemma: "elfogad", parts: ["elfogad", "om"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "igazság", g: "truth", lemma: "igazság" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "nálam", g: "at my place", lemma: "nála" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s13
+    hu: "Akkor vigyen haza egyet magának is!"
+    en: "Then take one home for yourself too!"
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "vigyen", g: "take (polite)", lemma: "visz" }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+      - { t: "magának", g: "yourself + for (polite)", lemma: "maga", parts: ["magá", "nak"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s14
+    hu: "Csak kettő van. De a tea is melegít!"
+    en: "There are only two. But tea warms you up too!"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tea", g: "tea", lemma: "tea" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "melegít", g: "warms", lemma: "melegít" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi a probléma a lakásban?"
+      options: [ "Nincs meleg víz.", "Nem működik a fűtés.", "Rossz a lift." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány órakor lesz otthon Eszter holnap reggel?"
+      options: [ "Hétkor", "Nyolckor", "Tízkor" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit visz fel a férfi?"
+      options: [ "Két kabátot", "Teát", "Két fűtőtestet" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért örül a férfi a teának?"
+      options: [ "Mert nála is hideg van.", "Mert beteg.", "Mert nem vacsorázott." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Nem működik a fűtés.", en: "The heating isn't working." }
+  - { n: 2, hu: "Minden radiátor hideg.", en: "All the radiators are cold." }
+  - { n: 3, hu: "Addig mit tegyünk?", en: "What should we do until then?" }
+  - { n: 4, hu: "Nagyon kedves öntől!", en: "That's very kind of you!" }
