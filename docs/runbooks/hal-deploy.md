@@ -757,17 +757,17 @@ Not loaded at container start either. The release that first ships them, or ship
 this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
 are not linked):
 
-**Revision 10 release prerequisite.** Rebuild the sentence
-corpus against `data-wiktionary-hu-2026-10-30` with importer 10 before release. See the
-[revision comparison](../word-engine/importer-revision-10-differences.md). After deploying the image,
-load that pinned dictionary, import the matching corpus and restart the app.
+**The release that carries importer revision 10** (issue #361) needs, in this order: the new image; the
+dictionary import of section 10 from the pinned copy; this corpus import; the restart
+(`docker restart nyolc`); then section 12. Between the two imports the word pages keep their examples, but every
+link is only a suggestion.
 
-The example below is the historical revision 9 corpus (`v9 sha256:d451d0aca42075ce`).
-It gives only suggested links on revision 10. Substitute the newly published asset and filename
-when the revision 10 corpus is ready.
+**The dictionary must be the pinned copy** of section 10 (`data-wiktionary-hu-2026-10-30`, revision
+`v10 sha256:d451d0aca42075ce`), not the download from kaikki.org: a link is certain only in the dictionary the
+corpus was built with.
 
 ```bash
-gh release download data-tatoeba-hu-en-2026-12-28-r9 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
+gh release download data-tatoeba-hu-en-2026-12-28-r10 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
 on "docker exec -i nyolc sh -c 'cat > /tmp/sentences.jsonl.gz'" < /tmp/sentences/tatoeba-hu-en-2026-12-28.jsonl.gz
 on 'docker exec nyolc node scripts/dict/import-sentences.mjs --file /tmp/sentences.jsonl.gz'
 ```
