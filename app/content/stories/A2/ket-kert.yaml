@@ -1,0 +1,335 @@
+id: story-ket-kert
+title: "Két kert"
+titleEn: "Two gardens"
+level: A2
+series: single
+version: 1
+status: reviewed
+minutes: 4
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Józsi bácsi és Pali bácsi szomszédok voltak."
+    en: "Uncle Józsi and Uncle Pali were neighbours."
+    tokens:
+      - { t: "Józsi", g: "Józsi", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "voltak", g: "were", lemma: "van", parts: ["vol", "t", "ak"] }
+  - id: s2
+    hu: "A két kert között egy alacsony kerítés állt."
+    en: "A low fence stood between the two gardens."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kert", g: "garden", lemma: "kert" }
+      - { t: "között", g: "between", lemma: "között" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "alacsony", g: "low", lemma: "alacsony" }
+      - { t: "kerítés", g: "fence", lemma: "kerítés" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s3
+    hu: "Nyáron egy este Józsi bácsi a kerítésnél állt, és a másik kertet nézte."
+    en: "One summer evening Uncle Józsi was standing at the fence, looking at the other garden."
+    tokens:
+      - { t: "Nyáron", g: "in summer", lemma: "nyár", parts: ["Nyár", "on"] }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "este", g: "evening", lemma: "este", pos: noun }
+      - { t: "Józsi", g: "Józsi", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerítésnél", g: "fence + at", lemma: "kerítés", parts: ["kerítés", "nél"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "kertet", g: "garden (object)", lemma: "kert", parts: ["kert", "et"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s4
+    hu: "– Szegény Pali! – gondolta. – Ott csak öt paradicsom van."
+    en: "\"Poor Pali!\" he thought. \"There are only five tomatoes there.\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "paradicsom", g: "tomato", lemma: "paradicsom" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s5
+    hu: "Éjjel átment a másik kertbe, és tíz szép paradicsomot tett az ajtó elé."
+    en: "At night he went over into the other garden and put ten beautiful tomatoes in front of the door."
+    tokens:
+      - { t: "Éjjel", g: "at night", lemma: "éjjel" }
+      - { t: "átment", g: "went over", lemma: "átmegy", parts: ["átmen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "kertbe", g: "garden + into", lemma: "kert", parts: ["kert", "be"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "paradicsomot", g: "tomatoes (object)", lemma: "paradicsom", parts: ["paradicsom", "ot"] }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "elé", g: "to the front of", lemma: "elé" }
+  - id: s6
+    hu: "Reggel Pali bácsi nem értette a dolgot."
+    en: "In the morning Uncle Pali was puzzled."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értette", g: "understood", lemma: "ért", parts: ["ért", "ett", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dolgot", g: "matter (object)", lemma: "dolog", parts: ["dolg", "ot"] }
+  - id: s7
+    hu: "– Tíz paradicsom! – mondta. – Milyen jó ez a kert!"
+    en: "\"Ten tomatoes!\" he said. \"What a good garden this is!\""
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "paradicsom", g: "tomato", lemma: "paradicsom" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Milyen", g: "what, how", lemma: "milyen" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kert", g: "garden", lemma: "kert" }
+  - id: s8
+    hu: "Aztán ő is megállt a kerítésnél."
+    en: "Then he stopped at the fence too."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megállt", g: "stopped", lemma: "megáll", parts: ["megáll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerítésnél", g: "fence + at", lemma: "kerítés", parts: ["kerítés", "nél"] }
+  - id: s9
+    hu: "– Szegény Józsi! – gondolta. – Tegnap még sok paradicsom volt ott."
+    en: "\"Poor Józsi!\" he thought. \"Yesterday there were still a lot of tomatoes there.\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "Józsi", g: "Józsi", name: true }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "paradicsom", g: "tomato", lemma: "paradicsom" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+  - id: s10
+    hu: "Éjjel ő is átment a másik kertbe, és húsz paradicsomot tett az ajtó elé."
+    en: "At night he went over into the other garden too, and put twenty tomatoes in front of the door."
+    tokens:
+      - { t: "Éjjel", g: "at night", lemma: "éjjel" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "átment", g: "went over", lemma: "átmegy", parts: ["átmen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "kertbe", g: "garden + into", lemma: "kert", parts: ["kert", "be"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "paradicsomot", g: "tomatoes (object)", lemma: "paradicsom", parts: ["paradicsom", "ot"] }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "elé", g: "to the front of", lemma: "elé" }
+  - id: s11
+    hu: "Így ment ez egész augusztusban."
+    en: "It went on like this all through August."
+    tokens:
+      - { t: "Így", g: "like this", lemma: "így" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "augusztusban", g: "in August", lemma: "augusztus", parts: ["augusztus", "ban"] }
+  - id: s12
+    hu: "Nappal csak ezt mondták:"
+    en: "During the day they only said this:"
+    tokens:
+      - { t: "Nappal", g: "during the day", lemma: "nappal", pos: adv }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+  - id: s13
+    hu: "– Szép idő van – mondta Józsi bácsi."
+    en: "\"Lovely weather,\" said Uncle Józsi."
+    tokens:
+      - { t: "Szép", g: "beautiful", lemma: "szép" }
+      - { t: "idő", g: "weather", lemma: "idő" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Józsi", g: "Józsi", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+  - id: s14
+    hu: "– Nagyon szép – mondta Pali bácsi."
+    en: "\"Very lovely,\" said Uncle Pali."
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+  - id: s15
+    hu: "Egy éjjel nagyon sötét volt."
+    en: "One night it was very dark."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "éjjel", g: "at night", lemma: "éjjel", pos: adv }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s16
+    hu: "Józsi bácsi átmászott a kerítésen. Pali bácsi is átmászott a kerítésen. Bumm!"
+    en: "Uncle Józsi climbed over the fence. Uncle Pali climbed over the fence too. Bang!"
+    tokens:
+      - { t: "Józsi", g: "Józsi", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "átmászott", g: "climbed over", lemma: "átmászik", parts: ["átmász", "ott"], checked: "át (over) and mászik (to climb) together: to climb over" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerítésen", g: "fence + over", lemma: "kerítés", parts: ["kerítés", "en"] }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "átmászott", g: "climbed over", lemma: "átmászik", parts: ["átmász", "ott"], checked: "át (over) and mászik (to climb) together: to climb over" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerítésen", g: "fence + over", lemma: "kerítés", parts: ["kerítés", "en"] }
+      - { t: "Bumm", g: "boom", sound: true }
+  - id: s17
+    hu: "– Jaj, a fejem! Ki az?"
+    en: "\"Ow, my head! Who's that?\""
+    tokens:
+      - { t: "Jaj", g: "ow", lemma: "jaj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fejem", g: "my head", lemma: "fej", parts: ["fej", "em"] }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az" }
+  - id: s18
+    hu: "– Én vagyok, Józsi! És te?"
+    en: "\"It's me, Józsi! And you?\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Józsi", g: "Józsi", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+  - id: s19
+    hu: "– Pali! Az én fejem is fáj!"
+    en: "\"Pali! My head hurts too!\""
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "én", g: "my (emphatic)", lemma: "én", pos: pron }
+      - { t: "fejem", g: "my head", lemma: "fej", parts: ["fej", "em"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+  - id: s20
+    hu: "A földön ötven paradicsom volt. A két bácsi sokáig nézte a paradicsomokat."
+    en: "There were fifty tomatoes on the ground. The two old men looked at the tomatoes for a long time."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "földön", g: "ground + on", lemma: "föld", parts: ["föld", "ön"] }
+      - { t: "ötven", g: "fifty", lemma: "ötven" }
+      - { t: "paradicsom", g: "tomato", lemma: "paradicsom" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "bácsi", g: "(old) man", lemma: "bácsi" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "paradicsomokat", g: "tomatoes (object)", lemma: "paradicsom", parts: ["paradicsom", "ok", "at"] }
+  - id: s21
+    hu: "Aztán nevetni kezdtek."
+    en: "Then they began to laugh."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
+      - { t: "kezdtek", g: "they started", lemma: "kezd", parts: ["kezd", "t", "ek"] }
+  - id: s22
+    hu: "– És most mit csinálunk? – kérdezte Pali bácsi."
+    en: "\"And what do we do now?\" asked Uncle Pali."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "csinálunk", g: "we do, we make", lemma: "csinál", parts: ["csinál", "unk"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+  - id: s23
+    hu: "– Levest – mondta Józsi bácsi."
+    en: "\"Soup,\" said Uncle Józsi."
+    tokens:
+      - { t: "Levest", g: "soup (object)", lemma: "leves", parts: ["Leves", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Józsi", g: "Józsi", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+  - id: s24
+    hu: "Azóta minden este együtt vacsoráznak."
+    en: "Since then they have had dinner together every evening."
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este", pos: noun }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "vacsoráznak", g: "they have dinner", lemma: "vacsorázik", parts: ["vacsoráz", "nak"] }
+  - id: s25
+    hu: "Kerítés már nincs, és senki feje sem fáj."
+    en: "There is no fence any more, and nobody's head hurts."
+    tokens:
+      - { t: "Kerítés", g: "fence", lemma: "kerítés" }
+      - { t: "már", g: "any more (with not)", lemma: "már" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "feje", g: "head (nobody's head)", lemma: "fej", parts: ["fej", "e"] }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a két kert között?"
+      options: [ "Egy ház", "Egy kerítés", "Egy út" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor ment át Józsi bácsi a másik kertbe?"
+      options: [ "Reggel", "Délben", "Éjjel" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a földön?"
+      options: [ "Ötven paradicsom", "Egy régi kalap", "Két kutya" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit akart főzni Józsi bácsi?"
+      options: [ "Salátát", "Levest", "Gulyást" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Milyen jó ez a kert!", en: "What a good garden this is!" }
+  - { n: 2, hu: "Szép idő van.", en: "Lovely weather." }
+  - { n: 3, hu: "Jaj, a fejem!", en: "Ow, my head!" }
+  - { n: 4, hu: "És most mit csinálunk?", en: "And what do we do now?" }
