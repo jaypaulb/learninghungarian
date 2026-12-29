@@ -58,10 +58,11 @@ const HELPERS = new Set([
   '/api/speak', '/api/speech', '/api/tutor', '/api/tutor/explain', '/api/writing'
 ]);
 
-function apiLimited({ route: { id }, getClientAddress }: RequestEvent): boolean {
+function apiLimited({ route: { id }, getClientAddress, locals }: RequestEvent): boolean {
   // Word look-ups also count actual NLP calls. Passkey sign-in counts failures with password sign-in.
   if (!id?.startsWith('/api/') || id === '/api/word' || id === '/api/passkeys/sign-in' || process.env.AUTH_RATE_LIMIT === 'off') return false;
-  const key = `api:${id}:${getClientAddress()}`;
+  // A signed-in learner has a count of their own: a class, or a whole mobile network, shares one address.
+  const key = `api:${id}:${locals.user ? `user:${locals.user.id}` : getClientAddress()}`;
   if (tooMany(key, HELPERS.has(id) ? 30 : 120, 60_000)) return true;
   record(key);
   return false;
@@ -129,11 +130,6 @@ export const init: ServerInit = () => {
 export const handle: Handle = async ({ event, resolve }) => {
   // Before the user lookup, which can create an account in test mode: a refused request changes nothing.
   refuseCrossSite(event);
-  if (apiLimited(event)) {
-    return json({ message: 'Too many requests. Try again in a minute.' }, {
-      status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'private, no-store' }
-    });
-  }
   // /health must stay dependency-free (no user lookup, no DB write).
   if (event.url.pathname !== '/health') {
     event.locals.user = await resolveUser(event);
@@ -142,6 +138,11 @@ export const handle: Handle = async ({ event, resolve }) => {
   } else {
     event.locals.user = null;
     event.locals.accountMarker = null;
+  }
+  if (apiLimited(event)) {
+    return json({ message: 'Too many requests. Try again in a minute.' }, {
+      status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'private, no-store' }
+    });
   }
   const response = await resolve(event);
   cachePolicy(event, response);

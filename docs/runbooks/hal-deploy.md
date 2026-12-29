@@ -610,13 +610,14 @@ health endpoint independently from outside the network.
 
 ## API limits
 
-Per client IP and matched route, rolling minute unless stated. Methods on one route share the
+Per matched route, rolling minute unless stated, counted per account for a signed-in learner and per
+client IP for a visitor (a class or a mobile network shares one address). Methods on one route share the
 allowance except passkey sign-in. Excess requests return 429. Counters live in the single app
 process and reset on restart. The test stack disables in-memory checks with `AUTH_RATE_LIMIT=off`.
 Keep it unset in production. Account quotas remain separate. AI calls share the configured daily
 limits (defaults 100 per learner and 2,000 site-wide) and monthly budget.
 
-| Address | Methods | IP limit | Additional limits |
+| Address | Methods | Limit | Additional limits |
 |---|---|---|---|
 | /api/attempts | POST | 120 | |
 | /api/can-do | POST | 120 | |
@@ -656,9 +657,10 @@ the existing one-hop depth may count the proxy instead. Verify two clients get s
    Respect origin browser TTL and edge TTL, bypass when the header is absent, and retain the full
    path and query in the cache key. Never force a TTL or strip cookies.
 2. Make only GET and HEAD eligible. Hashed `/_app/immutable/` assets already get one year immutable
-   from the Node adapter. Install the updated section 6.5 nginx configuration and reload nginx for
-   one year on `/audio/` and `/img/`. Keep range responses and CORS. Purge replaced files on release.
-   Browsers may retain a same-name replacement for a year, so use a new URL for urgent corrections.
+   from the Node adapter. `/audio/` and `/img/` get 30 days from nginx (section 6.5), not a year: a
+   clip's address comes from its text, so a clip made again keeps its address, and a browser would
+   hold the old one for as long as the header says. Keep range responses and CORS. Purge replaced
+   files on release. A year becomes safe once a clip's address carries its bytes (second pass).
 3. For HTML allow only the lists and detail pages under `/learn`, `/read`, `/dictionary` and `/grammar`
    with no cookies or Authorization. Respect `public, max-age=300, s-maxage=3600` (five minutes
    in a browser, one hour at the edge). The app also varies visitor HTML by Cookie. Explicitly

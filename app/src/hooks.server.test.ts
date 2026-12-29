@@ -15,7 +15,7 @@ const resolve = vi.fn(async () => new Response('reached'));
 /** The status the hook answers with; 200 means the endpoint was reached. */
 async function send(method: string, routeId: string | null, headers: Record<string, string>, pathname = routeId ?? '/x', address = 'test') {
   const url = new URL(pathname, SITE);
-  const event = { getClientAddress: () => address, request: new Request(url, { method, headers }), url, route: { id: routeId }, locals: {}, cookies: { get: () => undefined } };
+  const event = { getClientAddress: () => address, request: new Request(url, { method, headers }), url, route: { id: routeId }, locals: {}, cookies: { get: () => undefined, set: () => {} } };
   try {
     return (await handle({ event, resolve } as unknown as Parameters<typeof handle>[0])).status;
   } catch (e) {
@@ -139,7 +139,7 @@ describe('the list of what changes something', () => {
   });
 });
 
-describe('API limits by route and address', () => {
+describe('API limits by route, and by account or address', () => {
   const ordinary = ['attempts', 'can-do', 'dictionary', 'offline', 'passkeys', 'passkeys/confirm', 'placement',
     'progress/merge', 'review', 'words/deck', 'words/exposure', 'words/known', 'words/reveal'];
   const helpers = ['conversation', 'conversation/transcribe', 'feedback', 'read/analyze', 'speak', 'speech', 'tutor', 'tutor/explain', 'writing'];
@@ -158,6 +158,24 @@ describe('API limits by route and address', () => {
       expect(await send(method, route, headers, route, name)).toBe(200);
     });
   }
+
+  it('counts a signed-in learner by account: a class on one address is not one learner', async () => {
+    vi.stubEnv('AUTH_RATE_LIMIT', '');
+    const headers = { origin: SITE, 'content-type': JSON_TYPE };
+    const as = (id: string | null) => vi.mocked(resolveUser).mockResolvedValue((id && { id, email: `${id}@example.com` }) as never);
+    const answer = (address: string) => send('POST', '/api/attempts', headers, '/api/attempts', address);
+    try {
+      as('one');
+      for (let i = 0; i < 120; i++) expect(await answer('school')).toBe(200);
+      expect(await answer('home')).toBe(429); // the same learner from another address
+      as('two');
+      expect(await answer('school')).toBe(200); // a classmate on the same address
+      as(null);
+      expect(await answer('school')).toBe(200); // and a visitor there has the address's own count
+    } finally {
+      as(null);
+    }
+  });
 });
 
 describe('caching', () => {
