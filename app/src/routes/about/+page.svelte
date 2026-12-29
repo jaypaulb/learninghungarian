@@ -67,6 +67,16 @@
     </p>
   </section>
 
+  <section id="backups" class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">Backups</h2>
+    <p>
+      Every night we copy the database, so that a fault does not lose your progress. The copy is encrypted before it goes to
+      a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones, so what
+      you delete stays in a copy for about eight weeks. Copies on our own server, such as the one made before an update
+      of the site, can be kept longer. We use copies only to repair the site.
+    </p>
+  </section>
+
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">Without an account</h2>
     <p>

@@ -148,7 +148,7 @@
       The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
     </p>
   {/snippet}
-  {@render section('downloads', '', '', downloads)}
+  {@render section('downloads', 'downloads', 'The Downloads page: a link to the Anki decks, then the files with words and example sentences and their licences.', downloads)}
 
   {#if $page.data.dictionary}
     {#snippet words()}
@@ -263,7 +263,8 @@
     </p>
     <p>
       You can also install Magyarul, so that it opens like an app: use “Install” or “Add to Home Screen” in your
-      browser’s menu.
+      browser’s menu. On an iPhone or iPad, “Add to Home Screen” is in Safari’s Share menu. We have not yet tested saved
+      pages there.
     </p>
   {/snippet}
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
@@ -750,7 +751,8 @@
     <p>
       At the end of <a href="/account" class={link}>your account</a> page, “Export my data” downloads what is
       stored about you as one file, without the secrets you sign in with. “Delete my account” asks once more,
-      then removes the account and all its data for good.
+      then removes the account and all its data from the site for good. Backup copies keep it
+      <a href="/about#backups" class={link}>for some weeks more</a>.
     </p>
   {/snippet}
   {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}

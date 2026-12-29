@@ -418,8 +418,8 @@ Add this line to that operator's crontab, replacing the path, and route cron fai
 
 The job takes a full custom-format dump with built-in compression and checks its directory.
 It reads each upload back byte for byte before pruning dated dumps in that folder. Daily keeps the
-latest 14 successful dates, weekly the latest eight UTC Sundays. A second different dump on the
-same date fails rather than replacing the first. Investigate missing dates, mismatches and cron errors
+latest 14 successful dates, weekly the latest eight UTC Sundays. A second dump on
+the same date is refused before the upload, so the first one stays. Investigate missing dates, mismatches and cron errors
 before retrying. This covers the database including speech clips. Keep the existing deployment backup
 for images and configuration, and recover media from the asset bundles.
 
@@ -462,7 +462,11 @@ name, clean up in the same shell.
   docker exec postgresql sh -c 'dropdb -U "$POSTGRES_USER" "$1"' sh "$scratch"
 ```
 
-- Off-site drill date (UTC) ______, dump date ______, restored/live counts ______, explanation ______, result ______.
+Drill record (the counts stay in the private operations log):
+
+- 2026-12-29, rehearsal on a copy of the database, with a local folder as the storage: the off-site drill, the
+  local drill and starting the release on the restored database passed.
+- Production: date (UTC) ______, dump date ______, explanation of differences ______, result ______.
 
 **Disaster recovery requires owner approval.** Stop writes and keep the damaged database as in section 6.
 Use the drill download and restore into a fresh database as above. If the original is lost, recreate the
@@ -621,7 +625,8 @@ then deploy, copy the files (6.5), import (sections 10 and 11) and run the comma
 ## Watching
 
 Set `KUMA_LOOPBACK` to the IPv4 loopback address in the stack environment. Choose a free
-`KUMA_PORT` (default 3001). The dashboard is local to the host. Tunnel to that port over SSH,
+`KUMA_PORT` (default 3001). It keeps its data in SQLite, in `appdata/nyolc-uptime-kuma` of the stack folder.
+The dashboard is local to the host. Tunnel to that port over SSH,
 create the administrator on first access and keep the data directory on local persistent storage.
 
 ```bash
