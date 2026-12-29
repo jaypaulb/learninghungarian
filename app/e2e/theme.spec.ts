@@ -57,6 +57,10 @@ const pages = {
   recommendations: '/learn/a1-accusative',
   quiz: '/exams/cultural-knowledge/symbols/quiz',
   culture: '/exams/cultural-knowledge/symbols',
+  citizenship: '/exams/citizenship',
+  europe: '/exams/citizenship/europe/quiz',
+  reader: '/read/story-ket-tanacs',
+  mock: '/exams/citizenship-mock-1/run',
   error: '/learn/no-such-lesson',
   assessment: '/assess/a1-assessment',
   review: '/review',
@@ -84,11 +88,16 @@ for (const [name, path] of Object.entries(pages)) {
       await waitForHydration(page);
     }
     await expect(page.locator('main h1')).toBeVisible();
-    if (name === 'quiz') {
-      const question = page.locator('[data-question="symbols-01"]');
+    if (name === 'quiz' || name === 'europe') {
+      const question = page.locator(name === 'quiz' ? '[data-question="symbols-01"]' : '[data-question="europe-01"]');
       await question.getByRole('radio').first().check();
       await question.getByRole('button', { name: 'Check' }).click();
-      await expect(question.getByTestId('feedback').getByText(/Red stands for strength/).locator('span[lang="hu"]').first()).toBeVisible();
+      const feedback = question.getByTestId('feedback');
+      await expect(feedback.getByText(/Checked in:/)).toBeVisible();
+      if (name === 'quiz') await expect(feedback.getByText(/Red stands for strength/).locator('span[lang="hu"]').first()).toBeVisible();
+    }
+    if (name === 'mock') {
+      await page.locator('[data-item="europe-11"]').getByRole('radio').first().check();
     }
     if (name === 'along') {
       await page.getByRole('button', { name: 'Play sentence 1', exact: true }).click();
@@ -118,9 +127,19 @@ for (const [name, path] of Object.entries(pages)) {
       backups: page.locator('#backups'),
       help: page.locator('#downloads'),
       recommendations: page.getByTestId('keep-going'),
+      europe: page.getByTestId('feedback'),
       quiz: page.getByTestId('feedback')
     };
     await pictures(page, name, centres[name]);
+    if (name === 'mock') {
+      await page.getByRole('button', { name: 'Befejezem a vizsgát' }).click();
+      await page.getByRole('button', { name: 'Igen, befejezem' }).click();
+      await page.waitForURL(/\/results\//);
+      await waitForHydration(page);
+      await expect(page.locator('[data-section="questions"]')).toContainText('of 45 points');
+      await expectNoA11yViolations(page);
+      await pictures(page, 'mock-result');
+    }
   });
 }
 
