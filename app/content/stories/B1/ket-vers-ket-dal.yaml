@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 2
 examTopic: symbols
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["himnusz", "vers", "stadion", "harang", "költő"]
@@ -13,14 +13,14 @@ newGrammar: []
 sources:
   - "Original story written for Magyarul; the people in it are invented"
   - "Alaptörvény (Fundamental Law), article I) (3) (the national anthem, its poet and its composer): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
-  - "Institute for Musicology, A Hymnusz időrendje forrásokkal (chronology with sources: the prize of 20 gold coins, the anecdote about the bells, printed in 1910; 2 July 1844, 22 January as the Day of Hungarian Culture): https://zti.btk.mta.hu/files/mzt/hymnusz_segedanyag/downloads/hymnusz_idorend_forrasokkal.pdf"
-  - "Wikipedia, Magyarország himnusza (Kölcsey wrote it in 1823; the poem is a prayer): https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_himnusza"
+  - "Institute for Musicology, A Hymnusz időrendje forrásokkal (chronology with sources: the prize of 20 gold coins, the anecdote about the bells, printed in 1910; first performed in the National Theatre on 2 July 1844; 22 January as the Day of Hungarian Culture): https://zti.btk.mta.hu/files/mzt/hymnusz_segedanyag/downloads/hymnusz_idorend_forrasokkal.pdf"
+  - "Wikipedia, Magyarország himnusza (Kölcsey wrote it in 1823; the fair copy is dated 22 January; the poem is a prayer): https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_himnusza"
   - "Infostart/MTI, 200 éve született Egressy Béni (the Szózat competition of 1843, 20 gold coins; Egressy's entry for the Himnusz): https://infostart.hu/kultura/2014/04/19/200-eve-szuletett-egressy-beni-a-szozat-megzenesitoje-631506"
   - "Budapest Government Office, study guide of September 2026 (the Szózat, 1836; sung on national holidays beside the anthem): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
-  validatedOn: "2026-12-28"
+  validatedOn: "2026-12-29"
 sentences:
   - id: s1
     hu: "Mark Angliából jött, és két hónapja él Budapesten."
@@ -184,8 +184,8 @@ sentences:
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "Mark", g: "Mark", name: true }
   - id: s12
-    hu: "– Igen! Január 22. a magyar kultúra napja, mert a Himnusz ezen a napon készült el."
-    en: "\"Yes! 22 January is the Day of Hungarian Culture, because the Himnusz was finished on that day.\""
+    hu: "– Igen! Január 22. a magyar kultúra napja, mert a Himnusz kéziratán ez a dátum áll."
+    en: "\"Yes! 22 January is the Day of Hungarian Culture, because this is the date on the manuscript of the Himnusz.\""
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Január", g: "January", lemma: "január" }
@@ -197,11 +197,11 @@ sentences:
       - { t: "mert", g: "because", lemma: "mert" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "Himnusz", g: "Himnusz (national anthem)", name: true }
-      - { t: "ezen", g: "on this", lemma: "ez", parts: ["ez", "en"] }
+      - { t: "kéziratán", g: "on its manuscript", lemma: "kézirat", parts: ["kézirat", "á", "n"] }
+      - { t: "ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "napon", g: "on day", lemma: "nap", parts: ["nap", "on"] }
-      - { t: "készült", g: "was finished", lemma: "készül", parts: ["készül", "t"] }
-      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "dátum", g: "date", lemma: "dátum" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll", pos: "verb" }
   - id: s13
     hu: "– És ki írta a zenéjét?"
     en: "\"And who wrote its music?\""
@@ -348,16 +348,17 @@ sentences:
       - { t: "kapta", g: "got", lemma: "kap", parts: ["kap", "t", "a"] }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
   - id: s21
-    hu: "– 1844-ben a színházban énekelték először a dalt."
-    en: "\"The song was first sung in 1844, in the theatre.\""
+    hu: "– A dalt 1844-ben mutatták be a Nemzeti Színházban."
+    en: "\"The song was first performed in public in 1844, in the National Theatre.\""
     tokens:
-      - { t: "1844-ben", g: "in 1844", lemma: "1844", checked: "a number in figures with its case ending" }
-      - { t: "a", g: "the", lemma: "a" }
-      - { t: "színházban", g: "in the theatre", lemma: "színház", parts: ["színház", "ban"] }
-      - { t: "énekelték", g: "they sang", lemma: "énekel", parts: ["énekel", "t", "ék"] }
-      - { t: "először", g: "first", lemma: "először" }
-      - { t: "a", g: "the", lemma: "a" }
+      - { t: "A", g: "the", lemma: "a" }
       - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+      - { t: "1844-ben", g: "in 1844", lemma: "1844", checked: "a number in figures with its case ending" }
+      - { t: "mutatták", g: "they presented (with be: first performed)", lemma: "mutat", parts: ["mutat", "t", "ák"] }
+      - { t: "be", g: "(part of the verb: first performed)", lemma: "be" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Nemzeti", g: "National", lemma: "nemzeti" }
+      - { t: "Színházban", g: "in the Theatre", lemma: "színház", parts: ["Színház", "ban"] }
   - id: s22
     hu: "Néhány percig csendben sétálnak."
     en: "For a few minutes they walk in silence."

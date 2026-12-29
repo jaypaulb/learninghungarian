@@ -745,6 +745,29 @@ Run from `app/`:
 Use a new bundle name for each batch: a push replaces that release's archive.
 Push before you merge, or nobody else can get the clips. Never make a bundle public.
 
+**Merging audio from main.** From the repository root on your content branch,
+run `git fetch origin && git merge origin/main`. If Git stops on
+`app/audio-manifest.json`, leave the file unstaged and run:
+
+```bash
+(cd app && npm run audio:merge)
+```
+
+The command reads the three versions from Git and reports text, clip and
+clash counts. It keeps each voice with its bundle and honours a removal if
+the other side left that clip alone. If both sides changed the same text
+and voice differently, it lists the clashes and exits without writing.
+Stop and resolve those differences before staging anything.
+
+Review the result, resolve any other conflicts, then finish the merge and
+check the files:
+
+```bash
+git add app/audio-manifest.json
+git commit
+cd app && npm run audio:pull && npm run audio:verify
+```
+
 **Checking the clips.** Run `audio:qa` after every generation, before you push
 the bundle. It sends each clip to ElevenLabs speech-to-text (model `scribe_v3`,
 language `hu`) and needs only `ELEVENLABS_API_KEY`, the key `audio:generate`

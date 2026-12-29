@@ -92,6 +92,10 @@ test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page
   await page.goto(`${site.url}/credits`);
   await expect(page.getByRole('row', { name: /Wiktionary/ })).toBeVisible();
   await picture(page, 'credits');
+
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Changelog' }).click();
+  await expect(page.getByRole('heading', { name: 'Changelog' })).toBeVisible();
+  await picture(page, 'changelog', undefined, 'X08');
 });
 
 test('manual: a visitor’s answers and the account', async ({ page }) => {
