@@ -32,6 +32,7 @@ test('the exam page: what it is, the notice, and the six topics with three reade
   await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
   const topics = page.locator('[data-topic]');
   await expect(topics).toHaveCount(6);
+  for (let n = 1; n <= 5; n++) await expect(page.getByTestId('mocks').locator(`a[href="/exams/cultural-mock-${n}"]`)).toBeVisible();
   for (const topic of await topics.all()) await expect(topic.locator('a[href^="/read/"]')).toHaveCount(3);
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);

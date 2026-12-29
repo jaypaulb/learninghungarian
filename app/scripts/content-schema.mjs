@@ -279,7 +279,8 @@ const sectionBase = {
 };
 const items = z.array(examItem).min(1);
 const sectionSchema = z.discriminatedUnion('kind', [
-  z.object({ ...sectionBase, kind: z.literal('quiz'), parts: z.array(z.object({ items }).strict()).min(1) }),
+  // `fromBank`: the ids of the cultural topics' questions its one part was made of (content-types.mjs).
+  z.object({ ...sectionBase, kind: z.literal('quiz'), fromBank: z.array(z.string()).min(1).optional(), parts: z.array(z.object({ items }).strict()).min(1) }),
   z.object({ ...sectionBase, kind: z.literal('reading'), parts: z.array(z.object({ text: z.string().min(1).optional(), items }).strict()).min(1) }),
   z.object({
     ...sectionBase,

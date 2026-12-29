@@ -49,4 +49,17 @@
       </li>
     {/each}
   </ol>
+
+  {#if data.mocks.length}
+    <h2 id="mocks" class="mt-10 text-xl font-bold text-text-strong">Mock exams</h2>
+    <p class="mt-2">
+      Each has 12 questions, two on each topic, in Hungarian only: 60 minutes, 30 points, and 16 points pass. The official
+      question types and points per question are not published, so the ones here are our own. You need an account to sit one.
+    </p>
+    <ul class="mt-3 space-y-1" data-testid="mocks">
+      {#each data.mocks as mock (mock.id)}
+        <li><a href="/exams/{mock.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline">{mock.title}</a></li>
+      {/each}
+    </ul>
+  {/if}
 </main>
