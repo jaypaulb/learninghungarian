@@ -191,6 +191,19 @@ Until the import finishes, lookups still use the previous tables.
 - the [pronunciation service](#pronunciation-service-off-until-the-owner-decides), installed, started and healthy before
   `NYOLC_PRON_BASE_URL` names it. Without that setting the release runs with the hints off, and needs only the new file.
 
+### Areas that wait for the owner
+
+An image can hold more than the site shows. These stay out of `NYOLC_PUBLIC_FEATURES` until the owner decides. Off, their pages answer 404 and
+no other page mentions them. Their tables come with the image all the same.
+
+| Name | What it switches on | Before it goes on |
+|---|---|---|
+| `offline-reviews` | Saving the cards due now, and grading them without a connection | `offline` must be on too |
+| `classes` | A teacher's classes, for ages 16 and up | The owner's decision |
+| `podcast` | The story podcast and its feeds | `read` must be on; the audio is built and mounted first ([how](../story-authoring.md#story-podcast-draft-off-by-default)); a listening check |
+
+The hints on sounds have [a setting of their own](#pronunciation-service-off-until-the-owner-decides), and so do [spoken replies](#spoken-replies).
+
 ### Going back
 
 Migrations only add, so an older image can usually run on the newer database and nobody loses an answer.
@@ -816,7 +829,9 @@ compose up -d uptime-kuma && {
 ```
 
 **If the administrator is not created, stop it at once** with `compose stop uptime-kuma`, and only then look for the cause: until it
-has an administrator, the first caller on the stack's network can take that role.
+has an administrator, the first caller on the stack's network can take that role. Then **move its new data folder aside**
+(`on 'mv appdata/nyolc-uptime-kuma "appdata/nyolc-uptime-kuma.$(date +%s)"'`) before you start it again: stopped in its first seconds, its database is half made,
+and every later start ends with an error such as `index monitor_time_index already exists`. Do this only with a new one that has no history yet.
 
 It must print `administrator created`, a line for each monitor, and then their states. It is safe to repeat with the
 same password: it adds only what is missing. A monitor of the same name with another address or keyword is printed as `DIFFERENT`,
