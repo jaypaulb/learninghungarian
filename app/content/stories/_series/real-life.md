@@ -36,3 +36,9 @@ Short conversations that somebody living in Hungary really has: at the market, a
 10. Meeting a neighbour (`A1/uj-szomszed`).
 11. At the chemist (`A2/faj-a-torkom`).
 12. Making a doctor's appointment by phone (`A2/idopontot-kerek`).
+13. Collecting a parcel (`A2/csomag-a-postan`).
+14. Opening a bank account (`A2/uj-bankszamla`).
+15. Looking at a flat (`A2/csendes-haz`).
+16. Calling a plumber (`A2/folyik-a-viz`).
+17. Registering an address (`A2/uj-cim`).
+18. Enrolling a child at school (`A2/elso-osztaly`).
