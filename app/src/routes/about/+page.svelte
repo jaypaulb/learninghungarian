@@ -68,7 +68,7 @@
   </section>
 
   <section id="backups" class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">Backups</h2>
+    <h2 class="text-lg font-semibold text-heading">Backups</h2>
     <p>
       Every night we copy the database, so that a fault does not lose your progress. That copy is encrypted before it goes to
       a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones, and a copy we

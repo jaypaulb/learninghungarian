@@ -290,7 +290,7 @@
   <section class="mt-8 rounded-xl bg-card p-6 shadow-md">
     <h2 class="text-lg font-semibold text-text">Your data</h2>
     <p class="mt-1 text-sm text-text-muted">
-      Download everything we store about you, or delete your account. What you delete can remain in <a href="/about#backups" class="text-teal-700 underline">backup copies</a> for longer.
+      Download everything we store about you, or delete your account. What you delete can remain in <a href="/about#backups" class="text-action underline">backup copies</a> for longer.
     </p>
     <div class="mt-4 flex flex-wrap items-start gap-3">
       <a

@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { ADMIN_EMAIL } from './helpers/admin';
@@ -41,6 +42,13 @@ const pages = {
   offline: '/offline',
   more: '/more',
   changelog: '/changelog',
+  help: '/help',
+  credits: '/credits',
+  backups: '/about',
+  downloads: '/data',
+  anki: '/data/anki',
+  recommendations: '/learn/a1-accusative',
+  quiz: '/exams/cultural-knowledge/symbols/quiz',
   culture: '/exams/cultural-knowledge/symbols',
   error: '/learn/no-such-lesson',
   assessment: '/assess/a1-assessment',
@@ -69,6 +77,12 @@ for (const [name, path] of Object.entries(pages)) {
       await waitForHydration(page);
     }
     await expect(page.locator('main h1')).toBeVisible();
+    if (name === 'quiz') {
+      const question = page.locator('[data-question="symbols-01"]');
+      await question.getByRole('radio').first().check();
+      await question.getByRole('button', { name: 'Check' }).click();
+      await expect(question.getByTestId('feedback').getByText(/Red stands for strength/).locator('span[lang="hu"]').first()).toBeVisible();
+    }
     await page.emulateMedia({ colorScheme: 'dark' });
     await expectNoA11yViolations(page);
     // Keep test account addresses out of the public screenshots.
@@ -80,15 +94,21 @@ for (const [name, path] of Object.entries(pages)) {
       await expect(page.locator('[data-story-player]')).toBeVisible();
       await picture.scrollIntoViewIfNeeded();
     }
-    const centre = name === 'story' ? picture
-      : name === 'questions' ? page.getByLabel('Question 2: your answer')
-      : name === 'oral' ? page.getByLabel('Your reply in Hungarian')
-      : undefined;
+    const centres: Record<string, Locator> = {
+      story: picture,
+      questions: page.getByLabel('Question 2: your answer'),
+      oral: page.getByLabel('Your reply in Hungarian'),
+      account: page.locator('main a[href="/about#backups"]'),
+      backups: page.locator('#backups'),
+      help: page.locator('#downloads'),
+      recommendations: page.getByTestId('keep-going'),
+      quiz: page.getByTestId('feedback')
+    };
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
       await expect(page.locator('html')).toHaveCSS('color-scheme', colorScheme);
       if (name === 'story') await expect(picture).toHaveCSS('filter', 'none');
-      await shots(page, 'Z09', name + '-' + colorScheme, centre);
+      await shots(page, 'Z09', name + '-' + colorScheme, centres[name]);
     }
   });
 }
