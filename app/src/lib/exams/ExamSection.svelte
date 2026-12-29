@@ -201,12 +201,11 @@
 </div>
 <p class="sr-only" role="status">{warning}</p>
 
-{#if !ready}
-  <p class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong" role="status" data-testid="exam-loading">
-    Loading. You can answer in a moment; the clock is already running.
-    <noscript>Answering needs JavaScript: turn it on and reload the page.</noscript>
-  </p>
-{/if}
+<!-- Hidden, not removed: the questions below must not move once they can be answered. -->
+<p class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong {ready ? 'invisible' : ''}" role="status" data-testid="exam-loading">
+  Loading. You can answer in a moment; the clock is already running.
+  <noscript>Answering needs JavaScript: turn it on and reload the page.</noscript>
+</p>
 
 <fieldset class="mt-4 min-w-0 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
   {#each section.tasks as task, t (task.id)}
