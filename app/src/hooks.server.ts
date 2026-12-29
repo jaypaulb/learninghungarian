@@ -1,6 +1,7 @@
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
-import { error, type Handle, type RequestEvent, type ServerInit } from '@sveltejs/kit';
+import { error, json, type Handle, type RequestEvent, type ServerInit } from '@sveltejs/kit';
+import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
 import { syncAccountMarker } from '$lib/server/auth/session';
@@ -52,12 +53,34 @@ function refuseCrossSite({ request, url, route }: RequestEvent): void {
   if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
 }
 
-/**
- * The root layout puts the learner's address into every page of theirs, so no copy of one may be kept,
- * by a proxy or by the browser. A route that sets the header itself is left alone.
- */
-function keepPrivate(user: App.Locals['user'], { headers }: Response): void {
-  if (user && !headers.has('cache-control') && /^text\/html\b/.test(headers.get('content-type') ?? '')) headers.set('cache-control', 'private, no-store');
+const HELPERS = new Set([
+  '/api/conversation', '/api/conversation/transcribe', '/api/feedback', '/api/read/analyze',
+  '/api/speak', '/api/speech', '/api/tutor', '/api/tutor/explain', '/api/writing'
+]);
+
+function apiLimited({ route: { id }, getClientAddress, locals }: RequestEvent): boolean {
+  // Word look-ups also count actual NLP calls. Passkey sign-in counts failures with password sign-in.
+  if (!id?.startsWith('/api/') || id === '/api/word' || id === '/api/passkeys/sign-in' || process.env.AUTH_RATE_LIMIT === 'off') return false;
+  // A signed-in learner has a count of their own: a class, or a whole mobile network, shares one address.
+  const key = `api:${id}:${locals.user ? `user:${locals.user.id}` : getClientAddress()}`;
+  if (tooMany(key, HELPERS.has(id) ? 30 : 120, 60_000)) return true;
+  record(key);
+  return false;
+}
+
+const PUBLIC_PAGES = new Set([
+  '/learn', '/learn/[lessonId]', '/read', '/read/[storyId]',
+  '/dictionary', '/dictionary/[lemma]', '/grammar', '/grammar/[slug]'
+]);
+
+function cachePolicy({ locals, request, route }: RequestEvent, { headers, status }: Response): void {
+  if (locals.user || headers.has('set-cookie')) {
+    headers.set('cache-control', 'private, no-store');
+  } else if (status === 200 && ['GET', 'HEAD'].includes(request.method) && PUBLIC_PAGES.has(route.id ?? '')
+    && /^text\/html\b/.test(headers.get('content-type') ?? '') && !headers.has('cache-control')) {
+    headers.set('cache-control', 'public, max-age=300, s-maxage=3600');
+    headers.append('vary', 'Cookie');
+  }
 }
 
 /** Accept-Encoding, with its quality values: `gzip;q=0` is a refusal, and `*` stands for what is not named. */
@@ -116,7 +139,12 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.user = null;
     event.locals.accountMarker = null;
   }
+  if (apiLimited(event)) {
+    return json({ message: 'Too many requests. Try again in a minute.' }, {
+      status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'private, no-store' }
+    });
+  }
   const response = await resolve(event);
-  keepPrivate(event.locals.user, response);
+  cachePolicy(event, response);
   return compress(event.request, response);
 };

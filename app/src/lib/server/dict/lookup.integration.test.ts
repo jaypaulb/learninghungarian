@@ -461,6 +461,23 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
     }
   });
 
+  it('allows 30 new sentence analyses per address, then still serves cached look-ups', async () => {
+    delete process.env.AUTH_RATE_LIMIT;
+    const get = (n: number) => {
+      const url = new URL('http://x/api/word');
+      url.searchParams.set('form', 'várnak');
+      url.searchParams.set('context', `${n} várnak`);
+      return GET({ url, getClientAddress: () => 'analysis', locals: { user: null } } as never);
+    };
+    for (let n = 0; n < 30; n++) {
+      replies(`${n} várnak`, 'várnak', 'vár', 'NOUN', {});
+      expect((await get(n)).status).toBe(200);
+    }
+    await expect(get(30)).rejects.toMatchObject({ status: 429 });
+    expect((await get(0)).status).toBe(200);
+    expect(service).toHaveBeenCalledTimes(30);
+  });
+
   it('serves the reply over HTTP and limits each address to 120 a minute', async () => {
     delete process.env.AUTH_RATE_LIMIT;
     const get = async (query: string, address = '10.9.0.1') => {

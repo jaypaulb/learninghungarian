@@ -66,7 +66,8 @@ async function savedFor(whose: () => Promise<string | null>, path: string): Prom
 }
 
 async function page(request: Request, path: string): Promise<Response> {
-  const network = fetch(request).catch(() => null);
+  // A fresh visitor page in the HTTP cache may have been removed from the offline list.
+  const network = fetch(request, { cache: 'no-store' }).catch(() => null);
   const first = await Promise.race([network, new Promise<'late'>((resolve) => setTimeout(() => resolve('late'), PATIENCE))]);
   if (first instanceof Response) return first;
   if (!worker.cookieStore) {
