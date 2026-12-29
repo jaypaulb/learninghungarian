@@ -1,0 +1,85 @@
+id: drill-passive-meanings
+title: "It was built, it broke, it is closed"
+skill: passive-impersonal
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: castle-built
+    ask: choice
+    hu: "Ezt a várat ötszáz éve ___."
+    en: "This castle was built five hundred years ago."
+    options: ["építette", "épült", "építették"]
+    answer: "építették"
+    why: "Nobody is named and the castle has -t: the they form."
+  - id: film-starts
+    ask: choice
+    hu: "A film nyolckor ___."
+    en: "The film starts at eight."
+    options: ["kezdik", "kezdődik", "kezdi"]
+    answer: "kezdődik"
+    why: "The film is the subject, and nobody is said to start it: kezdődik."
+  - id: window-opened
+    ask: choice
+    hu: "Kinyitották ___."
+    en: "The window was opened."
+    options: ["az ablakot", "az ablak", "az ablaknak"]
+    answer: "az ablakot"
+    why: "With the they form the thing keeps its -t."
+  - id: glass-broke
+    ask: choice
+    hu: "Eltört ___."
+    en: "The glass broke."
+    options: ["a poharat", "a pohárnak", "a pohár"]
+    answer: "a pohár"
+    why: "No doer: the glass is the subject, without -t."
+  - id: shop-closed
+    ask: choice
+    hu: "A bolt vasárnap zárva ___."
+    en: "The shop is closed on Sundays."
+    options: ["nincs", "van", "vannak"]
+    answer: "van"
+    why: "A state: -va or -ve with van."
+  - id: english-spoken
+    ask: choice
+    hu: "Itt angolul is ___."
+    en: "English, too, is spoken here."
+    options: ["beszél", "beszélek", "beszélnek"]
+    answer: "beszélnek"
+    why: "People in general: the they form, and nobody is named."
+  - id: houses-epulnek
+    ask: choice
+    hu: "Itt új házak ___."
+    en: "New houses are being built here."
+    options: ["épülnek", "építenek", "építik"]
+    answer: "épülnek"
+    why: "Házak has no -t, so it is the subject: épül."
+  - id: houses-epitenek
+    ask: choice
+    hu: "Itt új házakat ___."
+    en: "New houses are being built here."
+    options: ["épülnek", "épül", "építenek"]
+    answer: "építenek"
+    why: "Házakat has -t, so it is the object: épít, in the they form."
+  - id: people-say
+    ask: choice
+    hu: "Azt ___, hogy holnap esni fog."
+    en: "People say that it is going to rain tomorrow."
+    options: ["mondják", "mondja", "mondanak"]
+    answer: "mondják"
+    why: "People in general: the they form, here definite because of azt."
+  - id: door-by-itself
+    ask: choice
+    hu: "Az ajtó magától ___."
+    en: "The door opened by itself."
+    options: ["kinyílt", "kinyitották", "kinyitotta"]
+    answer: "kinyílt"
+    why: "By itself, so there is no doer: kinyílik."

@@ -1,0 +1,78 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: nouns-from-verbs
+title: "Swimming, parking, the meeting: -ás and -és"
+summary: "With -ás or -és nearly every verb becomes a noun: olvas is read, olvasás is reading. It takes endings like any other noun."
+level: B2
+skill: meetings
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Nouns”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-academic-professional]
+related: [infinitives, possessive-endings]
+drill: drill-nouns-from-verbs
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A dohányzás káros"
+  - "Olvasni akarok"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Add -ás or -és to a verb to name the action: A dohányzás káros (Smoking is harmful). The
+        word is then a noun, and it takes endings like any other: szeretem az úszást (I like
+        swimming). A few verbs change on the way: eszik (eat) gives evés, and alszik (sleep) gives
+        alvás.
+  - type: prose
+    payload:
+      text: >-
+        The object of the verb becomes the owner: megírom a könyvet (I will write the book), but a
+        könyv megírása (the writing of the book). A prefix stays. Without an article, the two are
+        often one word: autóvezetés (driving a car).
+  - type: prose
+    payload:
+      text: >-
+        Meetings, news and official texts are full of these nouns: a döntés elhalasztása
+        (postponing the decision). In conversation a verb often sounds more natural. Some of them
+        now name a thing or an event: megbeszélés (meeting), előadás (lecture), lakás (flat).
+  - type: table
+    lang: [hu, en, hu, en]
+    payload:
+      headers: ["Verb", "Meaning", "Noun", "Meaning"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [verbal-noun]
+      audioColumns: [2]
+      rows:
+        - ["olvas", "read", "olvasás", "reading"]
+        - ["úszik", "swim", "úszás", "swimming"]
+        - ["főz", "cook", "főzés", "cooking"]
+        - ["vezet", "drive, lead", "vezetés", "driving, leading"]
+        - ["eszik", "eat", "evés", "eating"]
+        - ["alszik", "sleep", "alvás", "sleeping, sleep"]
+  - type: example
+    payload:
+      hungarian: "A dohányzás káros az egészségre."
+      english: "Smoking is harmful to your health."
+  - type: example
+    payload:
+      hungarian: "A megbeszélés tízkor kezdődik."
+      english: "The meeting starts at ten."
+  - type: example
+    payload:
+      hungarian: "A könyv megírása két évig tartott."
+      english: "Writing the book took two years."
+  - type: callout
+    payload:
+      text: >-
+        After akar (want), tud (can) and szeretne (would like), use the -ni form for what somebody
+        wants to do or can do: Olvasni akarok (I want to read), not olvasás.

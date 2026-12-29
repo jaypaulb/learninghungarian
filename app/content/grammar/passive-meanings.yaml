@@ -1,0 +1,76 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: passive-meanings
+title: "The window was opened: saying it without a who"
+summary: "Hungarian seldom uses a passive verb. It says they opened the window, Kinyitották az ablakot, or uses a verb that needs no doer."
+level: B2
+skill: passive-impersonal
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-passive-impersonal]
+related: [impersonal-forms, adverbial-participle, topic-and-comment, having-something-done]
+drill: drill-passive-meanings
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kinyitották az ablakot"
+  - "Kinyílt az ablak"
+  - "Az ablak nyitva van"
+  - "A házat a nagyapám építette"
+  - "Az ablak nyitva volt"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        When you do not say who did it, use the they form of the verb without naming a subject. If
+        the verb takes a direct object, the thing usually keeps its -t: Kinyitották az ablakot
+        (The window was opened). It need not mean several people.
+  - type: prose
+    payload:
+      text: >-
+        When something simply happens, many verbs have a partner that needs no doer: kinyit (open
+        something), but kinyílik (open, come open). The thing is now the subject, without -t:
+        Kinyílt az ablak (The window opened). Many partners end in -ódik, -ődik or in -ul, -ül:
+        kezd (start something), kezdődik (start); épít (build), épül (be built).
+  - type: prose
+    payload:
+      text: >-
+        For the state that results, use -va or -ve with van: Az ablak nyitva van (The window is
+        open). If you want to say who did it, make that person the subject: A házat a nagyapám
+        építette (The house was built by my grandfather).
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["Somebody did it", "It happened", "Meanings"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
+      rows:
+        - ["Kinyitották az ablakot.", "Kinyílt az ablak.", "The window was opened. The window opened."]
+        - ["Eltörték a poharat.", "Eltört a pohár.", "The glass was broken by somebody. The glass broke."]
+        - ["Bezárták az ajtót.", "Bezárult az ajtó.", "The door was closed. The door closed."]
+        - ["Megoldották a problémát.", "Megoldódott a probléma.", "Somebody solved the problem. The problem got solved."]
+        - ["Elkezdték a munkát.", "Elkezdődött a munka.", "The work was started. The work started."]
+  - type: example
+    payload:
+      hungarian: "Ezt a várat ötszáz éve építették."
+      english: "This castle was built five hundred years ago."
+  - type: example
+    payload:
+      hungarian: "Itt angolul is beszélnek."
+      english: "English, too, is spoken here."
+  - type: example
+    payload:
+      hungarian: "Itt új házak épülnek."
+      english: "New houses are being built here."
+  - type: callout
+    payload:
+      text: >-
+        Do not build was opened out of volt and another word. Az ablak nyitva volt (The window was
+        open) describes a state. For the action, say Kinyitották az ablakot.

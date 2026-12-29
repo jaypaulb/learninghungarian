@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: on-maga-tetszik
+title: "Te, Ön, maga, tetszik: how to say you"
+summary: "To say you to an adult you do not know, use Ön with the he or she form: Ön hol lakik? Children say tetszik to old people: Hogy tetszik lenni?"
+level: B2
+skill: formality
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-formal-informal]
+related: [polite-forms, personal-pronouns, commands-and-requests]
+drill: drill-on-maga-tetszik
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ön hol lakik?"
+  - "Hogy tetszik lenni?"
+  - "Ez az Ön táskája?"
+  - "Tegeződjünk!"
+  - "Várom Önt"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Te is for friends, family, children and many colleagues. Ön is the safe polite choice, and
+        it takes the he or she form. So does everything that belongs to the person: Ez az Ön
+        táskája? (Is this your bag?)
+  - type: prose
+    payload:
+      text: >-
+        Maga takes the same forms, but it is not as polite. Some adults who have known each other
+        for a long time use it. To a stranger it can sound rude, so understand it and say Ön.
+  - type: prose
+    payload:
+      text: >-
+        Children, and many adults talking to old people, use tetszik with a -ni form: Hogy tetszik
+        lenni? (How are you?) It is warm and respectful. The person is often called néni (auntie)
+        or bácsi (uncle).
+  - type: prose
+    payload:
+      text: >-
+        Changing to te is usually offered by the older person or the one with the higher position:
+        Tegeződjünk! (Let's say te to each other!) From then on, use the te forms to each other.
+  - type: table
+    lang: [en, hu, hu, hu]
+    payload:
+      headers: ["Meaning", "Te", "Ön", "Tetszik"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2, 3]
+      rows:
+        - ["How are you?", "Hogy vagy?", "Hogy van?", "Hogy tetszik lenni?"]
+        - ["What would you like?", "Mit kérsz?", "Mit kér?", "Mit tetszik kérni?"]
+        - ["Where are you going?", "Hová mész?", "Hová megy?", "Hová tetszik menni?"]
+        - ["Did you sleep well?", "Jól aludtál?", "Jól aludt?", "Jól tetszett aludni?"]
+        - ["Sit down!", "Ülj le!", "Üljön le!", "Tessék leülni!"]
+  - type: example
+    payload:
+      hungarian: "Elnézést, ez az Ön táskája?"
+      english: "Excuse me, is this your bag?"
+  - type: example
+    payload:
+      hungarian: "Csókolom, Éva néni! Hogy tetszik lenni?"
+      english: "Hello, Éva néni! How are you?"
+  - type: example
+    payload:
+      hungarian: "Tegeződjünk! Péter vagyok."
+      english: "Let's say te to each other! I'm Péter."
+  - type: callout
+    payload:
+      text: >-
+        Ön as an object is Önt, and the verb then has definite endings: Várom Önt (I am waiting
+        for you). To a friend it is one word: várlak.

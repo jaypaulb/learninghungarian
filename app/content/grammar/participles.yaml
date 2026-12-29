@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: participles
+title: "The crying child, the letter written yesterday"
+summary: "Verbs become adjectives with -ó, -ő (doing) or -t, -tt (done), and everything that goes with them stands in front of the noun."
+level: B2
+skill: passive-impersonal
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [who-which-where, adverbial-participle, adjectives]
+drill: drill-participles
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        With -ó or -ő a verb usually describes somebody or something that is doing it: síró gyerek
+        (a crying child). With -t or -tt it usually describes something that has been done, or a
+        change that has happened: a megírt levél (the written letter). This form usually looks
+        like the he or she form of the past with indefinite endings.
+  - type: prose
+    payload:
+      text: >-
+        English puts longer descriptions after the noun. Hungarian puts all of it in front: az
+        ablaknál ülő nő (the woman sitting by the window), a tegnap megírt levél (the letter
+        written yesterday). The person who did it can take által (by): az Anna által írt levél
+        (the letter written by Anna). In speech a clause with aki or ami is often easier.
+  - type: prose
+    payload:
+      text: >-
+        A third form, -andó or -endő, often says what is still to be done: megoldandó feladat (a
+        problem to be solved). It is formal, and only some verbs have it in common use.
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "Doing it", "Done"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [present-participle]
+          "3": [past-participle]
+      audioColumns: [2, 3]
+      rows:
+        - ["zár", "close", "záró", "zárt"]
+        - ["olvas", "read", "olvasó", "olvasott"]
+        - ["épít", "build", "építő", "épített"]
+        - ["fordít", "translate", "fordító", "fordított"]
+        - ["keres", "look for", "kereső", "keresett"]
+        - ["érkezik", "arrive", "érkező", "érkezett"]
+  - type: example
+    payload:
+      hungarian: "Az ablaknál ülő nő a főnököm."
+      english: "The woman sitting by the window is my boss."
+  - type: example
+    payload:
+      hungarian: "A tegnap megírt levél az asztalon van."
+      english: "The letter written yesterday is on the table."
+  - type: example
+    payload:
+      hungarian: "Van még két megoldandó feladat."
+      english: "There are two more problems to be solved."
+  - type: callout
+    payload:
+      text: >-
+        The -t form often needs a prefix, or another word, to sound complete: a megírt levél (the
+        written letter) or a kézzel írt levél (the handwritten letter), and seldom just írt levél.
