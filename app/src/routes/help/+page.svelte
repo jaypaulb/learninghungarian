@@ -263,8 +263,9 @@
     </p>
     <p>
       You can also install Magyarul, so that it opens like an app: use “Install” or “Add to Home Screen” in your
-      browser’s menu. On an iPhone or iPad, “Add to Home Screen” is in Safari’s Share menu. We have not yet tested saved
-      pages there.
+      browser’s menu. On an iPhone or iPad, “Add to Home Screen” is in Safari’s Share menu. Saving pages has been
+      checked in Chrome and Firefox, but not yet on a real iPhone or in Safari. If saved audio does not play there without a
+      connection, you can still read the {read ? 'story' : 'lesson'}.
     </p>
   {/snippet}
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}

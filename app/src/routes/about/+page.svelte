@@ -73,7 +73,7 @@
       Every night we copy the database, so that a fault does not lose your progress. The copy is encrypted before it goes to
       a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones. A copy
       we remove stays in the storage company’s trash for about a month before it is gone, so what you delete stays in a
-      copy for up to about twelve weeks. Copies on our own server, such as the one made before each update of the site,
+      copy for roughly twelve weeks, and longer if a nightly run was missed. Copies on our own server, such as the one made before each update of the site,
       have no fixed removal date; we remove them by hand. We use copies only to repair the site.
     </p>
   </section>
