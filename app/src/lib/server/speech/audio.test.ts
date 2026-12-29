@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MAX_SECONDS, toWav } from './audio';
+import { MAX_SECONDS, recordingSeconds, toWav } from './audio';
 
 /** A silent Ogg recording of this many seconds. */
 const silence = (seconds: number) =>
@@ -12,6 +12,8 @@ const silence = (seconds: number) =>
 describe('toWav', () => {
   it('decodes a recording, and cuts a long one', async () => {
     const short = (await toWav(silence(1)))!;
+    expect(recordingSeconds(short)).toBe(1);
+    expect(recordingSeconds((await toWav(silence(1.1)))!)).toBe(2);
     expect(short.type).toBe('audio/wav');
     expect(short.size).toBeLessThan(40_000);
     // 16 kHz, 16 bit, mono: 32,000 bytes a second.

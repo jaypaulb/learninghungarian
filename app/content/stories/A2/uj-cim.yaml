@@ -1,0 +1,192 @@
+id: story-uj-cim
+title: "Új cím"
+titleEn: "A new address"
+level: A2
+series: real-life
+register: formal
+position: 7
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "bejelent", "kitölt", "űrlap", "szállásadó", "tulajdonos", "aláír", "aláírás" ]
+newGrammar: [ "possessive-with-case" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Tessék!"
+    en: "Good afternoon! How can I help?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Tessék", g: "how can I help", lemma: "tessék" }
+  - id: s2
+    hu: "Jó napot! Új lakásom van. Itt kell bejelenteni a címet?"
+    en: "Good afternoon! I have a new flat. Is this where I register the address?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Új", g: "new", lemma: "új" }
+      - { t: "lakásom", g: "my flat", lemma: "lakás", parts: ["lakás", "om"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "bejelenteni", g: "to register", lemma: "bejelent", parts: ["bejelent", "eni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címet", g: "address (object)", lemma: "cím", parts: ["cím", "et"] }
+  - id: s3
+    hu: "Igen, itt. Kitöltötte az űrlapot?"
+    en: "Yes, it is. Have you filled in the form?"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Kitöltötte", g: "you filled it in (polite)", lemma: "kitölt", parts: ["Kitölt", "ött", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "űrlapot", g: "form (object)", lemma: "űrlap", parts: ["űrlap", "ot"] }
+  - id: s4
+    hu: "Igen, de van egy szó, amit nem értek. Mi az, hogy „szállásadó”?"
+    en: "Yes, but there's one word I don't understand. What does \"szállásadó\" mean?"
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "szó", g: "word", lemma: "szó" }
+      - { t: "amit", g: "that (object)", lemma: "ami", parts: ["ami", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értek", g: "I understand", lemma: "ért", parts: ["ért", "ek"], pos: "verb" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "szállásadó", g: "person who provides the accommodation", lemma: "szállásadó", checked: "szállás (accommodation) and adó (giver): the word printed on the address registration form" }
+  - id: s5
+    hu: "Itt a lakás tulajdonosát jelenti. Ő is aláírta?"
+    en: "Here it means the owner of the flat. Has the owner signed it too?"
+    speaker: a
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakás", g: "flat", lemma: "lakás" }
+      - { t: "tulajdonosát", g: "its owner (object)", lemma: "tulajdonos", parts: ["tulajdonos", "á", "t"] }
+      - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
+      - { t: "Ő", g: "he or she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "aláírta", g: "signed it", lemma: "aláír", parts: ["aláír", "t", "a"] }
+  - id: s6
+    hu: "Igen, itt az aláírása."
+    en: "Yes, here's the signature."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "aláírása", g: "his/her signature", lemma: "aláírás", parts: ["aláírás", "a"] }
+  - id: s7
+    hu: "Rendben. Mikor költözött be?"
+    en: "All right. When did you move in?"
+    speaker: a
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "költözött", g: "you moved (polite)", lemma: "költözik", parts: ["költöz", "ött"] }
+      - { t: "be", g: "(part of the verb: move in)", lemma: "be" }
+  - id: s8
+    hu: "A múlt héten, szombaton."
+    en: "Last week, on Saturday."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "múlt", g: "last", lemma: "múlt", pos: "adj" }
+      - { t: "héten", g: "week + on", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "szombaton", g: "Saturday + on", lemma: "szombat", parts: ["szombat", "on"] }
+  - id: s9
+    hu: "Ez már a harmadik új címe az idén! Miért költözik ilyen gyakran?"
+    en: "This is already your third new address this year! Why do you move so often?"
+    speaker: a
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "címe", g: "your address (polite)", lemma: "cím", parts: ["cím", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idén", g: "this year", lemma: "idén" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "költözik", g: "you move house (polite)", lemma: "költözik", parts: ["költöz", "ik"] }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "gyakran", g: "often", lemma: "gyakran" }
+  - id: s10
+    hu: "Mert a macskám nem szereti a szomszédokat."
+    en: "Because my cat doesn't like the neighbours."
+    speaker: b
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskám", g: "my cat", lemma: "macska", parts: ["macská", "m"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szereti", g: "likes", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédokat", g: "neighbours (object)", lemma: "szomszéd", parts: ["szomszéd", "ok", "at"] }
+  - id: s11
+    hu: "És az új házban milyenek a szomszédok?"
+    en: "And what are the neighbours like in the new building?"
+    speaker: a
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "házban", g: "building + in", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "milyenek", g: "what ... like (plural)", lemma: "milyen", parts: ["milyen", "ek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+  - id: s12
+    hu: "Nagyon jók. Nincsenek!"
+    en: "Very good. There aren't any!"
+    speaker: b
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jók", g: "good (plural)", lemma: "jó", parts: ["jó", "k"] }
+      - { t: "Nincsenek", g: "there are none", lemma: "nincs", parts: ["Nincsen", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kell bejelenteni?"
+      options: [ "Az új címet", "A macskát", "Az új telefont" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki itt a „szállásadó”?"
+      options: [ "A szomszéd", "A lakás tulajdonosa", "A macska" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor költözött be a férfi?"
+      options: [ "Tegnap", "Két éve", "A múlt héten" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért jó az új ház?"
+      options: [ "Mert nincsenek szomszédok.", "Mert olcsó.", "Mert van kertje." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Itt kell bejelenteni a címet?", en: "Is this where I register the address?" }
+  - { n: 2, hu: "Van egy szó, amit nem értek.", en: "There's one word I don't understand." }
+  - { n: 3, hu: "Kitöltötte az űrlapot?", en: "Have you filled in the form?" }
+  - { n: 4, hu: "Új lakásom van.", en: "I have a new flat." }

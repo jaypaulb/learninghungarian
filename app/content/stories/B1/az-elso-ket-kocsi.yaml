@@ -1,0 +1,445 @@
+id: story-az-elso-ket-kocsi
+title: "Az első két kocsi"
+titleEn: "The first two carriages"
+level: B1
+series: budapest
+position: 55
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["kocsi", "kalauz", "étkezőkocsi", "hangszóró"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Október van, és a család vonattal megy Egerbe. Emma, David és Lili az első kocsiban ül."
+    en: "It is October, and the family is going to Eger by train. Emma, David and Lili are sitting in the first carriage."
+    tokens:
+      - { t: "Október", g: "October", lemma: "október" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "vonattal", g: "by train", lemma: "vonat", parts: ["vonat", "tal"] }
+      - { t: "megy", g: "is going", lemma: "megy" }
+      - { t: "Egerbe", g: "to Eger", name: true }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "kocsiban", g: "in the carriage", lemma: "kocsi", parts: ["kocsi", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s2
+    hu: "– Veszek egy kávét – mondja David. – Öt perc múlva itt vagyok."
+    en: "\"I'm going to buy a coffee,\" says David. \"I'll be back in five minutes.\""
+    tokens:
+      - { t: "Veszek", g: "I'll buy", lemma: "vesz", parts: ["Vesz", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vagyok", g: "I'll be", lemma: "van" }
+  - id: s3
+    hu: "Az étkezőkocsi a vonat végén van. David átmegy hat kocsin, és ott végre kap egy jó forró kávét."
+    en: "The dining car is at the end of the train. David walks through six carriages, and there he finally gets a nice hot coffee."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "étkezőkocsi", g: "dining car", lemma: "étkezőkocsi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+      - { t: "végén", g: "at its end", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "David", g: "David", name: true }
+      - { t: "átmegy", g: "walks through", lemma: "átmegy" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "kocsin", g: "(through) carriages", lemma: "kocsi", parts: ["kocsi", "n"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "kap", g: "gets", lemma: "kap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "nice (and)", lemma: "jó" }
+      - { t: "forró", g: "hot", lemma: "forró" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+  - id: s4
+    hu: "Közben megszólal a hangszóró. De a kávégép nagyon hangos, és David csak a végét érti: „Jó utat kívánunk!”"
+    en: "Meanwhile an announcement comes over the loudspeaker. But the coffee machine is very loud, and David understands only the end: \"We wish you a pleasant journey!\""
+    tokens:
+      - { t: "Közben", g: "meanwhile", lemma: "közben" }
+      - { t: "megszólal", g: "comes on", lemma: "megszólal" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hangszóró", g: "loudspeaker", lemma: "hangszóró" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávégép", g: "coffee machine", lemma: "kávégép", checked: "kávé (coffee) and gép (machine), one word" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hangos", g: "loud", lemma: "hangos" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "David", g: "David", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "végét", g: "its end (object)", lemma: "vég", parts: ["vég", "é", "t"] }
+      - { t: "érti", g: "understands", lemma: "ért", parts: ["ért", "i"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "utat", g: "journey (object)", lemma: "út" }
+      - { t: "kívánunk", g: "we wish", lemma: "kíván", parts: ["kíván", "unk"] }
+  - id: s5
+    hu: "– Köszönöm! – mondja David udvariasan a hangszórónak. A vonat megáll egy állomáson, aztán továbbmegy."
+    en: "\"Thank you!\" says David politely to the loudspeaker. The train stops at a station, then goes on."
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "udvariasan", g: "politely", lemma: "udvariasan", parts: ["udvarias", "an"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hangszórónak", g: "to the loudspeaker", lemma: "hangszóró", parts: ["hangszóró", "nak"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "állomáson", g: "at a station", lemma: "állomás", parts: ["állomás", "on"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "továbbmegy", g: "goes on", lemma: "továbbmegy", checked: "tovább (further) and megy (to go): to go on" }
+  - id: s6
+    hu: "David elindul visszafelé a kávéval. Egy kocsi, két kocsi, három, négy. Aztán nincs több."
+    en: "David starts walking back with the coffee. One carriage, two carriages, three, four. Then there are no more."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "elindul", g: "sets off", lemma: "elindul" }
+      - { t: "visszafelé", g: "back (on the way back)", lemma: "visszafelé" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávéval", g: "with the coffee", lemma: "kávé", parts: ["kávé", "val"] }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kocsi", g: "carriage", lemma: "kocsi" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kocsi", g: "carriage", lemma: "kocsi" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "több", g: "more", lemma: "több" }
+  - id: s7
+    hu: "David kinéz az utolsó ajtó ablakán. A vonat eleje eltűnt!"
+    en: "David looks out through the window in the last door. The front of the train has disappeared!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "kinéz", g: "looks out", lemma: "kinéz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "ablakán", g: "(out of) its window", lemma: "ablak", parts: ["ablak", "á", "n"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+      - { t: "eleje", g: "its front", lemma: "eleje" }
+      - { t: "eltűnt", g: "disappeared", lemma: "eltűnik", parts: ["eltűn", "t"] }
+  - id: s8
+    hu: "– Elnézést – mondja egy idős férfinak. – Nem tudja, hol van az első két kocsi? – De, tudom. Úton van Egerbe."
+    en: "\"Excuse me,\" he says to an elderly man. \"Do you happen to know where the first two carriages are?\" \"Yes, I do. They're on their way to Eger.\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "elderly", lemma: "idős" }
+      - { t: "férfinak", g: "to a man", lemma: "férfi", parts: ["férfi", "nak"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudja", g: "do you know (formal)", lemma: "tud" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kocsi", g: "carriage", lemma: "kocsi" }
+      - { t: "De", g: "yes (I do)", lemma: "de" }
+      - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "Úton", g: "on its way", lemma: "út", parts: ["Út", "on"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Egerbe", g: "to Eger", name: true }
+  - id: s9
+    hu: "– És mi hova megyünk? – Mi Miskolcra – mondja a férfi nyugodtan. – Az előbb mondták be. Nem hallotta?"
+    en: "\"And where are we going?\" \"We're going to Miskolc,\" says the man calmly. \"They've just announced it. Didn't you hear?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "we", lemma: "mi", pos: "pron" }
+      - { t: "hova", g: "where to", lemma: "hova" }
+      - { t: "megyünk", g: "we go", lemma: "megy", parts: ["megy", "ünk"] }
+      - { t: "Mi", g: "we", lemma: "mi" }
+      - { t: "Miskolcra", g: "to Miskolc", name: true }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "nyugodtan", g: "calmly", lemma: "nyugodtan" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "előbb", g: "just now", lemma: "előbb" }
+      - { t: "mondták", g: "they said (with be: announced)", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "be", g: "(part of the verb: announced)", lemma: "be" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "hallotta", g: "did you hear (formal)", lemma: "hall", parts: ["hall", "ott", "a"] }
+  - id: s10
+    hu: "Megszólal David telefonja. – David, hol vagy? – kérdezi Emma. – A vonaton. – Mi is a vonaton vagyunk! – Igen – mondja David. – De nem ugyanazon."
+    en: "David's phone rings. \"David, where are you?\" asks Emma. \"On the train.\" \"We're on the train, too!\" \"Yes,\" says David. \"But not on the same one.\""
+    tokens:
+      - { t: "Megszólal", g: "rings", lemma: "megszólal" }
+      - { t: "David", g: "David", name: true }
+      - { t: "telefonja", g: "his phone", lemma: "telefon", parts: ["telefon", "ja"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "vagy", g: "are you", lemma: "van", pos: "verb" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vonaton", g: "on the train", lemma: "vonat", parts: ["vonat", "on"] }
+      - { t: "Mi", g: "we", lemma: "mi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonaton", g: "on the train", lemma: "vonat", parts: ["vonat", "on"] }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ugyanazon", g: "on the same one", lemma: "ugyanaz", parts: ["ugyanaz", "on"] }
+  - id: s11
+    hu: "– Apa! – nevet Lili. – A jegyed nálunk van, a pénzed is. Mi van nálad? – Egy kávé – mondja David szomorúan."
+    en: "\"Dad!\" laughs Lili. \"We've got your ticket, and your money, too. What have you got?\" \"A coffee,\" says David sadly."
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "jegyed", g: "your ticket", lemma: "jegy", parts: ["jegy", "ed"] }
+      - { t: "nálunk", g: "we (with us)", lemma: "mi", pos: "pron" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pénzed", g: "your money", lemma: "pénz", parts: ["pénz", "ed"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "nálad", g: "with you", lemma: "te" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+  - id: s12
+    hu: "Ekkor megérkezik a kalauz. David elmeséli neki az egész történetet."
+    en: "At that moment the conductor arrives. David tells him the whole story."
+    tokens:
+      - { t: "Ekkor", g: "then", lemma: "ekkor" }
+      - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalauz", g: "conductor", lemma: "kalauz" }
+      - { t: "David", g: "David", name: true }
+      - { t: "elmeséli", g: "tells", lemma: "elmesél", parts: ["elmesél", "i"], checked: "el and mesél (to tell a story), third person singular present, definite" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "történetet", g: "story (object)", lemma: "történet", parts: ["történet", "et"] }
+  - id: s13
+    hu: "– Uram – mondja a kalauz –, ma ön a harmadik. A másik kettő ott ül."
+    en: "\"Sir,\" says the conductor, \"you're the third one today. The other two are sitting over there.\""
+    tokens:
+      - { t: "Uram", g: "sir", lemma: "úr" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalauz", g: "conductor", lemma: "kalauz" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s14
+    hu: "Az ablaknál két férfi ül, egy-egy kávéval a kezében. Ők is nagyon szomorúak."
+    en: "Two men are sitting by the window, each with a coffee in his hand. They are very sad, too."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "at the window", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "egy-egy", g: "one each", lemma: "egy-egy", checked: "egy (one) twice with a hyphen: one each" }
+      - { t: "kávéval", g: "with the coffee", lemma: "kávé", parts: ["kávé", "val"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezében", g: "in his hand", lemma: "kéz" }
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szomorúak", g: "sad", lemma: "szomorú", parts: ["szomorú", "ak"] }
+  - id: s15
+    hu: "A következő állomáson mindhárman leszállnak. Visszafelé csak egy óra múlva megy vonat."
+    en: "At the next station all three of them get off. The next train back does not leave for another hour."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "következő", g: "next", lemma: "következő" }
+      - { t: "állomáson", g: "at the station", lemma: "állomás", parts: ["állomás", "on"] }
+      - { t: "mindhárman", g: "all three of them", lemma: "mindhárman", pos: "pron", checked: "mind (all) and hárman (three people), one word: all three of them" }
+      - { t: "leszállnak", g: "they get off", lemma: "leszáll", parts: ["leszáll", "nak"] }
+      - { t: "Visszafelé", g: "back (on the way back)", lemma: "visszafelé" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+  - id: s16
+    hu: "Mit lehet csinálni egy órán át pénz nélkül? Az egyik férfinál kártya van, a másiknál egy nagy kolbász. Leülnek egy padra, és játszani kezdenek."
+    en: "What can you do for an hour without money? One of the men has a pack of cards, the other a big sausage. They sit down on a bench and start to play."
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "lehet", g: "can (one)", lemma: "lehet" }
+      - { t: "csinálni", g: "to do", lemma: "csinál", parts: ["csinál", "ni"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "órán", g: "hour", lemma: "óra", parts: ["órá", "n"] }
+      - { t: "át", g: "for", lemma: "át" }
+      - { t: "pénz", g: "money", lemma: "pénz" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one", lemma: "egyik" }
+      - { t: "férfinál", g: "with (one) man", lemma: "férfi", parts: ["férfi", "nál"] }
+      - { t: "kártya", g: "cards", lemma: "kártya" }
+      - { t: "van", g: "is (he has)", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másiknál", g: "with the other one", lemma: "másik", parts: ["másik", "nál"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "Leülnek", g: "they sit down", lemma: "leül", parts: ["Leül", "nek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "padra", g: "on a bench", lemma: "pad", parts: ["pad", "ra"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "játszani", g: "to play", lemma: "játszik", parts: ["játsz", "ani"] }
+      - { t: "kezdenek", g: "they begin", lemma: "kezd", parts: ["kezd", "enek"] }
+  - id: s17
+    hu: "David délután háromkor végre megérkezik Egerbe. Emma és Lili az állomáson várja."
+    en: "At three in the afternoon David finally arrives in Eger. Emma and Lili are waiting for him at the station."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "háromkor", g: "at three", lemma: "három", parts: ["három", "kor"] }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
+      - { t: "Egerbe", g: "to Eger", name: true }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állomáson", g: "at the station", lemma: "állomás", parts: ["állomás", "on"] }
+      - { t: "várja", g: "are waiting for him", lemma: "vár" }
+  - id: s18
+    hu: "– Szegény David! – mondja Emma. – Nagyon rossz volt? – Nem! – mondja David. – Van két új barátom, és nyertem egy fél kolbászt."
+    en: "\"Poor David!\" says Emma. \"Was it very bad?\" \"No!\" says David. \"I have two new friends, and I won half a sausage.\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "David", g: "David", name: true }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Van", g: "there are (I have)", lemma: "van" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "barátom", g: "friends (my)", lemma: "barát", parts: ["barát", "om"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nyertem", g: "I won", lemma: "nyer", parts: ["nyer", "t", "em"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "kolbászt", g: "sausage (object)", lemma: "kolbász", parts: ["kolbász", "t"] }
+  - id: s19
+    hu: "Este David megáll a budapesti vonat ajtajában. – Ez a vonat egyben marad? – kérdezi a kalauztól."
+    en: "In the evening David stops in the doorway of the train to Budapest. \"Does this train stay in one piece?\" he asks the conductor."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "David", g: "David", name: true }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "budapesti", g: "to Budapest (adjective)", lemma: "budapesti" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+      - { t: "ajtajában", g: "in its doorway", lemma: "ajtó", parts: ["ajta", "já", "ban"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+      - { t: "egyben", g: "in one piece", lemma: "egyben" }
+      - { t: "marad", g: "stays", lemma: "marad" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalauztól", g: "(from) the conductor", lemma: "kalauz", parts: ["kalauz", "tól"] }
+  - id: s20
+    hu: "– Igen, uram. De étkezőkocsi nincs rajta. – Nagyon jó – mondja David."
+    en: "\"Yes, sir. But it has no dining car.\" \"Very good,\" says David."
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "uram", g: "sir", lemma: "úr" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "étkezőkocsi", g: "dining car", lemma: "étkezőkocsi" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+  - id: s21
+    hu: "Leül Emma és Lili közé, és Budapestig fel sem áll."
+    en: "He sits down between Emma and Lili, and he does not get up at all until Budapest."
+    tokens:
+      - { t: "Leül", g: "sits down", lemma: "leül" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "közé", g: "between", lemma: "közé" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Budapestig", g: "as far as Budapest", name: true }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért megy David a vonat végére?"
+      options: ["Mert kávét szeretne.", "Mert a jegyét keresi.", "Mert Lili ott ül."]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Az idős férfi szerint a vonatuk ___ megy."
+      options: ["Egerbe", "Miskolcra", "Budapestre"]
+      correct: "Miskolcra"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mi van Davidnél, amikor Lili telefonon beszél vele?"
+      options: ["A jegye", "A pénze", "Egy kávé"]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért örül David, hogy az esti vonaton nincs étkezőkocsi?"
+      options: ["Mert így nem megy el megint kávéért.", "Mert nem szereti a kávét.", "Mert már vacsorázott."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Öt perc múlva itt vagyok.", en: "I'll be back in five minutes." }
+  - { n: 2, hu: "Jó utat kívánunk!", en: "We wish you a pleasant journey!" }
+  - { n: 3, hu: "Ez a vonat egyben marad?", en: "Does this train stay in one piece?" }
