@@ -53,8 +53,8 @@ blocks:
         - ["1 1/2", "másfél kiló", "one and a half kilos"]
         - ["2/3", "a diákok két harmada", "two thirds of the students"]
         - ["20%", "húsz százalék kedvezmény", "a twenty per cent discount"]
-        - ["28 December", "december huszonnyolcadika", "the twenty-eighth of December"]
-        - ["on 28 December", "december huszonnyolcadikán", "on the twenty-eighth of December"]
+        - ["3 May", "május harmadika", "the third of May"]
+        - ["on 3 May", "május harmadikán", "on the third of May"]
   - type: example
     payload:
       hungarian: "A harmadik emeleten lakom."

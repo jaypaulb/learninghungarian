@@ -70604,6 +70604,23 @@
    }
   ]
  },
+ "5fe732c4d0ff089f2e8d": {
+  "text": "május harmadikán",
+  "chars": 16,
+  "bundle": "grammar-batch-3c",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "db2aa1bb703021baafc766c5b77ad232219d2d6d3931a948838263f33956e8fa",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dffb74db8f50131b37351d01cf99a8cb5b565b3ae15c37d23c942af1ed8978a4",
+    "qa": "pass"
+   }
+  ]
+ },
  "5fef37442c11a1c4a030": {
   "text": "hallgat",
   "chars": 7,
@@ -91671,23 +91688,6 @@
    }
   ]
  },
- "7f066d377a490e52d748": {
-  "text": "december huszonnyolcadikán",
-  "chars": 26,
-  "bundle": "grammar-batch-3c",
-  "files": [
-   {
-    "voice": "f",
-    "sha256": "4c4eea10fd8e011a9459c2920c420e45b21e0a009cb772fddb0f5af332223b94",
-    "qa": "pass"
-   },
-   {
-    "voice": "m",
-    "sha256": "a0778c88aed555f5a2d0de8975d03a5525846552cf972bbffb36946e1c37f3fe",
-    "qa": "pass"
-   }
-  ]
- },
  "7f0c3312e00af3a33806": {
   "text": "száz alma",
   "chars": 9,
@@ -109852,6 +109852,23 @@
    }
   ]
  },
+ "98912d16129bc53c678e": {
+  "text": "május harmadika",
+  "chars": 15,
+  "bundle": "grammar-batch-3c",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6aab51806d7a9f89034cbc4de5dbd5f9b1ad3e32d31f4f99f006bd7709dc4368",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0cb7e6745a22b9dd5509780f73a4d0b445443e6de0914038bb20bdc97d059155",
+    "qa": "pass"
+   }
+  ]
+ },
  "9894bc4727515a49c6d2": {
   "text": "szélhámos",
   "chars": 9,
@@ -112326,23 +112343,6 @@
    {
     "voice": "n",
     "sha256": "b48a4bd81c8817db4eb6cd40a0c1bf6b851ebf8a8c8a1cd9575081eb2c4c955e",
-    "qa": "pass"
-   }
-  ]
- },
- "9ceda630c2dcf807fcf7": {
-  "text": "december huszonnyolcadika",
-  "chars": 25,
-  "bundle": "grammar-batch-3c",
-  "files": [
-   {
-    "voice": "f",
-    "sha256": "18e3032aab22b66e3e6331b1a94d058ec62a1e548dd4be1d026aff61eb30548b",
-    "qa": "pass"
-   },
-   {
-    "voice": "m",
-    "sha256": "6c0f10623833b24057131f53f0fceca881cb5629fc27dcdbb040c10c2dafd340",
     "qa": "pass"
    }
   ]
