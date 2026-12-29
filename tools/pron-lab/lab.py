@@ -359,6 +359,29 @@ def site():
                 wrong += [decide(c, words, 0, i) == rival for (voice, text), c in said.items() if text == actual and voice != "Panda10"]
         print(f"| `{sound}` | {show((sum(right), len(right)), 1)} | {show((sum(wrong), len(wrong)), 1)} | {show((sum(other), len(other)), 1)} |")
 
+    print("\nHuman recordings alone, default list\n\n| Expected | Remark on correct words | ... on correct sentences | Caught: the other word said | Caught: correct words against a wrong text | Caught: correct sentences against a wrong text |\n|---|---|---|---|---|---|")
+    for contrast in (("e", "é"), ("s", "sz")):
+        spoken = {"words": [(c, w, 0, i) for c, w in human for _, i in core.scorable(w) if w[0][i][0] in contrast], "sentences": []}
+        for clip in clips:
+            if clip["set"] in ("cv", "fleurs") and (place := core.place_in_sentence(clip["text"], [contrast])):
+                spoken["sentences"].append((clip, *place))
+        for sound, other in (contrast, contrast[::-1]):
+            cells = []
+            for places in spoken.values():
+                mine = [decide(*p) is not None for p in places if p[1][p[2]][p[3]][0] == sound]
+                cells.append(show((sum(mine), len(mine)), 1))
+            pairs_said = []
+            for expected, actual in sorted(listed):
+                place = core.place_in_word(expected, actual)
+                if place and place[0][0][place[1]][0] == sound and place[2] == other and ("Panda10", actual) in said:
+                    pairs_said.append(decide(said["Panda10", actual], place[0], 0, place[1]) == other)
+            cells.append(show((sum(pairs_said), len(pairs_said)), 1))
+            for places in spoken.values():
+                # the recording is right and the text is wrong: `sound` is asked for where `other` was said
+                got = [decide(c, core.swap(words, w, i, sound), w, i) == other for c, words, w, i in places if words[w][i][0] == other]
+                cells.append(show((sum(got), len(got)), 1))
+            print(f"| `{sound}` | " + " | ".join(cells) + " |")
+
     print("\nSentences: the one sound the text itself chooses, both contrasts of the default list together\n")
     asked, flagged = collections.Counter(), collections.Counter()
     for clip in clips:
