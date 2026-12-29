@@ -45,6 +45,7 @@
   let failure = $state('');
   let style = $state('visibility:hidden');
   let request: AbortController | undefined;
+  let player: Element | null;
 
   async function look() {
     // A word of a learner's own text is never put into an address.
@@ -79,22 +80,30 @@
     if (at.bottom < 0 || at.top > window.innerHeight || at.right < 0 || at.left > window.innerWidth) return onclose(true);
     const width = Math.min(320, document.documentElement.clientWidth - 16);
     const left = Math.max(8, Math.min(at.left, document.documentElement.clientWidth - width - 8));
-    // On a phone the menu covers the bottom of the screen.
-    const floor = window.innerHeight - (window.innerWidth < 768 ? 72 : 8);
+    // Use the page's clearance for fixed bars, and measure the player in case its controls wrap.
+    const inset = getComputedStyle(document.documentElement);
+    const ceiling = parseFloat(inset.scrollPaddingTop) || 8;
+    const floor = Math.min(
+      window.innerHeight - (parseFloat(inset.scrollPaddingBottom) || 8),
+      player ? player.getBoundingClientRect().top - 8 : Infinity
+    );
     const below = floor - at.bottom - 4;
-    const above = at.top - 12;
-    const under = below >= Math.min(box.scrollHeight, 260) || below >= above;
-    const room = Math.max(under ? below : above, 120);
-    style = `left:${left}px;width:${width}px;max-height:${room}px;${under ? `top:${at.bottom + 4}px` : `bottom:${window.innerHeight - at.top + 4}px`}`;
+    const bottom = Math.min(at.top - 4, floor);
+    const above = bottom - ceiling;
+    const under = below >= box.scrollHeight || below >= above;
+    const room = under ? below : above;
+    style = `left:${left}px;width:${width}px;max-height:${room}px;${under ? `top:${at.bottom + 4}px` : `bottom:${window.innerHeight - bottom}px`}`;
   }
 
   onMount(() => {
+    player = document.querySelector('[data-story-player]');
     look();
     place();
     // It is hidden until placed, and a hidden element cannot take the focus.
     tick().then(() => box?.focus({ preventScroll: true }));
     const resize = new ResizeObserver(place);
     resize.observe(box!.firstElementChild!);
+    if (player) resize.observe(player);
     window.addEventListener('scroll', place, true);
     window.addEventListener('resize', place);
     return () => {

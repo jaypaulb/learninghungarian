@@ -68,6 +68,22 @@
     </p>
   </section>
 
+  <section id="backups" class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">Backups</h2>
+    <p>
+      Every night we copy the database, so that a fault does not lose your progress. That copy is encrypted before it goes to
+      a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones, and a copy we
+      remove stays in the storage company’s trash for about a month.
+    </p>
+    <p>
+      The server the site runs on is also backed up as a whole, with everything else on it: snapshots on the server, a
+      nightly copy on a second machine of the site’s owner, and nightly copies with the same storage company, some of them
+      not encrypted by us. A copy of the database is also made before each update of the site and kept the same way. These
+      routines keep data for months and have no removal date of their own for one account. So what you delete is gone from
+      the site at once, but can remain in a backup for a year or longer. We use copies only to repair the site.
+    </p>
+  </section>
+
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">Without an account</h2>
     <p>

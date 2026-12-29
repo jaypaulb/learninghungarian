@@ -4,7 +4,7 @@ titleEn: "As much as it takes"
 level: B1
 series: budapest
 position: 59
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["leves", "liszt", "só", "tészta", "recept"]
@@ -32,8 +32,8 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "ágyból", g: "out of bed", lemma: "ágy", parts: ["ágy", "ból"] }
   - id: s2
-    hu: "– Majd én főzök egy jó levest! – mondja David a telefonba. – Csak a receptet kérem. – Egyszerű – feleli Kati néni. – Vegyél egy kis húst!"
-    en: "\"I'll cook a good soup!\" says David into the phone. \"I only need the recipe.\" \"It's simple,\" answers Auntie Kati. \"Take a little meat!\""
+    hu: "– Majd én főzök egy jó levest! – mondja David a telefonba. – Csak a receptet kérem."
+    en: "\"I'll cook a good soup!\" says David into the phone. \"I only need the recipe.\""
     paragraph: true
     tokens:
       - { t: "Majd", g: "(shows the future)", lemma: "majd" }
@@ -50,6 +50,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "receptet", g: "recipe (object)", lemma: "recept", parts: ["recept", "et"] }
       - { t: "kérem", g: "I'm asking for", lemma: "kér", parts: ["kér", "em"] }
+  - id: s20
+    hu: "– Egyszerű – feleli Kati néni. – Vegyél egy kis húst!"
+    en: "\"It's simple,\" answers Auntie Kati. \"Take a little meat!\""
+    paragraph: true
+    tokens:
       - { t: "Egyszerű", g: "simple", lemma: "egyszerű" }
       - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }
       - { t: "Kati", g: "Kati", name: true }
@@ -59,17 +64,27 @@ sentences:
       - { t: "kis", g: "little", lemma: "kis" }
       - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
   - id: s3
-    hu: "– Mennyit? – Nem sokat, de ne is keveset. David ezt írja a papírra: „Hús: nem sok, nem kevés.”"
-    en: "\"How much?\" \"Not a lot, but not too little, either.\" David writes this on the paper: \"Meat: not too much, not too little.\""
+    hu: "– Mennyit?"
+    en: "\"How much?\""
     paragraph: true
     tokens:
       - { t: "Mennyit", g: "how much (object)", lemma: "mennyi", parts: ["Mennyi", "t"] }
+  - id: s21
+    hu: "– Nem sokat, de ne is keveset."
+    en: "\"Not a lot, but not too little, either.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "sokat", g: "a lot", lemma: "sok" }
       - { t: "de", g: "but", lemma: "de" }
       - { t: "ne", g: "don't", lemma: "ne" }
       - { t: "is", g: "either (also)", lemma: "is" }
       - { t: "keveset", g: "little", lemma: "kevés", parts: ["keves", "et"] }
+  - id: s22
+    hu: "David ezt írja a papírra: „Hús: nem sok, nem kevés.”"
+    en: "David writes this on the paper: \"Meat: not too much, not too little.\""
+    paragraph: true
+    tokens:
       - { t: "David", g: "David", name: true }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
       - { t: "írja", g: "writes", lemma: "ír" }
@@ -81,23 +96,38 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "kevés", g: "little", lemma: "kevés" }
   - id: s4
-    hu: "– És mennyi vizet? – Amennyi kell. – És mennyi kell? – Hát, látod!"
-    en: "\"And how much water?\" \"As much as it needs.\" \"And how much does it need?\" \"Well, you can see that!\""
+    hu: "– És mennyi vizet?"
+    en: "\"And how much water?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mennyi", g: "how much", lemma: "mennyi" }
       - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+  - id: s23
+    hu: "– Amennyi kell."
+    en: "\"As much as it needs.\""
+    paragraph: true
+    tokens:
       - { t: "Amennyi", g: "as much as", lemma: "amennyi" }
       - { t: "kell", g: "is needed", lemma: "kell" }
+  - id: s24
+    hu: "– És mennyi kell?"
+    en: "\"And how much does it need?\""
+    paragraph: true
+    tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mennyi", g: "how much", lemma: "mennyi" }
       - { t: "kell", g: "is needed", lemma: "kell" }
+  - id: s25
+    hu: "– Hát, látod!"
+    en: "\"Well, you can see that!\""
+    paragraph: true
+    tokens:
       - { t: "Hát", g: "well", lemma: "hát" }
       - { t: "látod", g: "you see", lemma: "lát", parts: ["lát", "od"] }
   - id: s5
-    hu: "– Én látom – mondja David –, de nem értem. Emma is bejön a konyhába. – Nincs recept az interneten? – kérdezi halkan."
-    en: "\"I can see it,\" says David, \"but I don't understand it.\" Emma comes into the kitchen, too. \"Isn't there a recipe on the internet?\" she asks quietly."
+    hu: "– Én látom – mondja David –, de nem értem."
+    en: "\"I can see it,\" says David, \"but I don't understand it.\""
     paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
@@ -107,6 +137,11 @@ sentences:
       - { t: "de", g: "but", lemma: "de" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "értem", g: "I understand", lemma: "ért" }
+  - id: s26
+    hu: "Emma is bejön a konyhába. – Nincs recept az interneten? – kérdezi halkan."
+    en: "Emma comes into the kitchen, too. \"Isn't there a recipe on the internet?\" she asks quietly."
+    paragraph: true
+    tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "bejön", g: "comes in", lemma: "bejön" }
@@ -143,26 +178,41 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "liszt", g: "flour", lemma: "liszt" }
   - id: s7
-    hu: "– Mennyi liszt? – kérdezi David. – Amennyit felvesz."
-    en: "\"How much flour?\" asks David. \"As much as it takes.\""
+    hu: "– Mennyi liszt? – kérdezi David."
+    en: "\"How much flour?\" asks David."
     paragraph: true
     tokens:
       - { t: "Mennyi", g: "how much", lemma: "mennyi" }
       - { t: "liszt", g: "flour", lemma: "liszt" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "David", g: "David", name: true }
+  - id: s27
+    hu: "– Amennyit felvesz."
+    en: "\"As much as it takes.\""
+    paragraph: true
+    tokens:
       - { t: "Amennyit", g: "as much as (object)", lemma: "amennyi", parts: ["Amennyi", "t"] }
       - { t: "felvesz", g: "takes up (absorbs)", lemma: "felvesz" }
   - id: s8
-    hu: "– Ki veszi fel? – A tészta! David ezt a szótárban is megnézi. Felvesz: kabátot, telefont, pénzt. Lisztről nem ír semmit."
-    en: "\"Who takes it?\" \"The dough!\" David looks this up in the dictionary, too. Felvesz: to put on a coat, to pick up the phone, to take out money. It says nothing about flour."
+    hu: "– Ki veszi fel?"
+    en: "\"Who takes it?\""
     paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "veszi", g: "takes", lemma: "vesz", parts: ["vesz", "i"] }
       - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+  - id: s28
+    hu: "– A tészta!"
+    en: "\"The dough!\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tészta", g: "dough", lemma: "tészta" }
+  - id: s29
+    hu: "David ezt a szótárban is megnézi. Felvesz: kabátot, telefont, pénzt. Lisztről nem ír semmit."
+    en: "David looks this up in the dictionary, too. Felvesz: to put on a coat, to pick up the phone, to take out money. It says nothing about flour."
+    paragraph: true
+    tokens:
       - { t: "David", g: "David", name: true }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -222,8 +272,8 @@ sentences:
       - { t: "is", g: "also", lemma: "is" }
       - { t: "fehér", g: "white", lemma: "fehér" }
   - id: s11
-    hu: "– Igen! – mondja boldogan. – És meddig főzzem a levest? – Amíg kész nem lesz. – És mikor lesz kész? – Amikor jó."
-    en: "\"Yes!\" he says happily. \"And how long should I cook the soup?\" \"Until it's ready.\" \"And when will it be ready?\" \"When it's good.\""
+    hu: "– Igen! – mondja boldogan. – És meddig főzzem a levest?"
+    en: "\"Yes!\" he says happily. \"And how long should I cook the soup?\""
     paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
@@ -234,14 +284,29 @@ sentences:
       - { t: "főzzem", g: "should I cook", lemma: "főz", parts: ["főz", "z", "em"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+  - id: s30
+    hu: "– Amíg kész nem lesz."
+    en: "\"Until it's ready.\""
+    paragraph: true
+    tokens:
       - { t: "Amíg", g: "until", lemma: "amíg" }
       - { t: "kész", g: "ready", lemma: "kész" }
       - { t: "nem", g: "(not, with amíg)", lemma: "nem" }
       - { t: "lesz", g: "is (will be)", lemma: "lesz" }
+  - id: s31
+    hu: "– És mikor lesz kész?"
+    en: "\"And when will it be ready?\""
+    paragraph: true
+    tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mikor", g: "when", lemma: "mikor" }
       - { t: "lesz", g: "is (will be)", lemma: "lesz" }
       - { t: "kész", g: "ready", lemma: "kész" }
+  - id: s32
+    hu: "– Amikor jó."
+    en: "\"When it's good.\""
+    paragraph: true
+    tokens:
       - { t: "Amikor", g: "when", lemma: "amikor" }
       - { t: "jó", g: "good", lemma: "jó" }
   - id: s12
@@ -369,8 +434,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "receptet", g: "recipe (object)", lemma: "recept", parts: ["recept", "et"] }
   - id: s18
-    hu: "– Persze – mondja David. – Egyszerű! Vegyél egy kis húst! – Mennyit? – kérdezi Péter."
-    en: "\"Of course,\" says David. \"It's simple! Take a little meat!\" \"How much?\" asks Péter."
+    hu: "– Persze – mondja David. – Egyszerű! Vegyél egy kis húst!"
+    en: "\"Of course,\" says David. \"It's simple! Take a little meat!\""
     paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
@@ -381,6 +446,11 @@ sentences:
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "kis", g: "little", lemma: "kis" }
       - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+  - id: s33
+    hu: "– Mennyit? – kérdezi Péter."
+    en: "\"How much?\" asks Péter."
+    paragraph: true
+    tokens:
       - { t: "Mennyit", g: "how much (object)", lemma: "mennyi", parts: ["Mennyi", "t"] }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "Péter", g: "Péter", name: true }

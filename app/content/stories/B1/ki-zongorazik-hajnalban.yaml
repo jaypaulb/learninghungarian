@@ -4,7 +4,7 @@ titleEn: "Who plays the piano at dawn?"
 level: B1
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["zongora", "zongorázik", "pályaudvar", "hajnal", "szellem", "dal"]
@@ -288,8 +288,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "munka", g: "job (work)", lemma: "munka" }
   - id: s14
-    hu: "– Hol tanult meg így játszani? – kérdezte Gyula. – Otthon zenetanár voltam. De itt még nem beszélek elég jól magyarul."
-    en: "\"Where did you learn to play like that?\" asked Gyula. \"Back home I was a music teacher. But here I don't speak Hungarian well enough yet.\""
+    hu: "– Hol tanult meg így játszani? – kérdezte Gyula."
+    en: "\"Where did you learn to play like that?\" asked Gyula."
     paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
@@ -299,6 +299,11 @@ sentences:
       - { t: "játszani", g: "to play", lemma: "játszik", parts: ["játsz", "ani"] }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "Gyula", g: "Gyula", name: true }
+  - id: s25
+    hu: "– Otthon zenetanár voltam. De itt még nem beszélek elég jól magyarul."
+    en: "\"Back home I was a music teacher. But here I don't speak Hungarian well enough yet.\""
+    paragraph: true
+    tokens:
       - { t: "Otthon", g: "back home (at home)", lemma: "otthon" }
       - { t: "zenetanár", g: "music teacher", lemma: "zenetanár", checked: "zene (music) and tanár (teacher), one word" }
       - { t: "voltam", g: "I was", lemma: "van" }
@@ -351,8 +356,8 @@ sentences:
       - { t: "legszebb", g: "most beautiful", lemma: "szép" }
       - { t: "félórája", g: "its half hour", lemma: "félóra", parts: ["félórá", "ja"], checked: "félóra (half hour, one word for a stretch of time), third person singular possessive" }
   - id: s17
-    hu: "– Mi ez a dal? – kérdezte egyszer Gyula. – Az anyám énekelte nekem minden este – felelte Olga. – Amikor játszom, egy kicsit otthon vagyok."
-    en: "\"What is this song?\" asked Gyula once. \"My mother used to sing it to me every evening,\" answered Olga. \"When I play, I feel a little bit at home.\""
+    hu: "– Mi ez a dal? – kérdezte egyszer Gyula."
+    en: "\"What is this song?\" asked Gyula once."
     paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
@@ -362,6 +367,11 @@ sentences:
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "egyszer", g: "once", lemma: "egyszer" }
       - { t: "Gyula", g: "Gyula", name: true }
+  - id: s26
+    hu: "– Az anyám énekelte nekem minden este – felelte Olga. – Amikor játszom, egy kicsit otthon vagyok."
+    en: "\"My mother used to sing it to me every evening,\" answered Olga. \"When I play, I feel a little bit at home.\""
+    paragraph: true
+    tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "anyám", g: "my mother", lemma: "anya", parts: ["anyá", "m"] }
       - { t: "énekelte", g: "sang it", lemma: "énekel", parts: ["énekel", "t", "e"] }
@@ -377,8 +387,8 @@ sentences:
       - { t: "otthon", g: "at home", lemma: "otthon" }
       - { t: "vagyok", g: "I am", lemma: "van" }
   - id: s18
-    hu: "Egy hideg reggelen az első vonat sokat késett. Harminc mérges ember várt a teremben. Gyula Olgára nézett. – Most? – kérdezte Olga. – Most – mondta Gyula."
-    en: "One cold morning the first train was very late. Thirty angry people were waiting in the hall. Gyula looked at Olga. \"Now?\" asked Olga. \"Now,\" said Gyula."
+    hu: "Egy hideg reggelen az első vonat sokat késett. Harminc mérges ember várt a teremben. Gyula Olgára nézett. – Most? – kérdezte Olga."
+    en: "One cold morning the first train was very late. Thirty angry people were waiting in the hall. Gyula looked at Olga. \"Now?\" asked Olga."
     paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
@@ -401,6 +411,11 @@ sentences:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "Olga", g: "Olga", name: true }
+  - id: s27
+    hu: "– Most – mondta Gyula."
+    en: "\"Now,\" said Gyula."
+    paragraph: true
+    tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Gyula", g: "Gyula", name: true }

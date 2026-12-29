@@ -1,6 +1,6 @@
 id: history
 title: { en: "Hungarian history", hu: "Magyarország történelme" }
-version: 3
+version: 4
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -71,7 +71,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p12]
-    explanation: "Seven tribes arrived in 895–896, led by Árpád. This is the 'honfoglalás'."
+    explanation: "Seven tribes arrived in 895–896, led by Árpád. This is the '`honfoglalás`'."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Ki vezette a magyar törzseket a Kárpát-medencébe a 9. század végén?"
@@ -159,7 +159,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p21]
-    explanation: "The 'kiegyezés' is the Compromise of 1867. It created Austria-Hungary, and Ferenc Deák had a key part in it."
+    explanation: "The '`kiegyezés`' is the Compromise of 1867. It created Austria-Hungary, and Ferenc Deák had a key part in it."
     payload:
       prompt: "Hogyan nevezzük Ausztria és Magyarország 1867-es megállapodását? ___"
       translation: "What do we call the agreement of 1867 between Austria and Hungary? ___"
@@ -257,7 +257,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p18]
-    explanation: "The list is called the Twelve Points ('tizenkét pont'). It was printed in Landerer's printing house on 15 March 1848."
+    explanation: "The list is called the Twelve Points ('`tizenkét pont`'). It was printed in Landerer's printing house on 15 March 1848."
     payload:
       prompt: "Hány pontból állt a márciusi ifjak követeléseinek listája 1848-ban? ___"
       translation: "How many points were there in the list of demands of the youth of March in 1848? ___"
@@ -279,7 +279,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p13, nori-muhi]
-    explanation: "The Mongols defeated the army of King Béla IV at Muhi. After the Mongol invasion of 1241–42, in Hungarian 'tatárjárás', the king rebuilt the country."
+    explanation: "The Mongols defeated the army of King Béla IV at Muhi. After the Mongol invasion of 1241–42, in Hungarian '`tatárjárás`', the king rebuilt the country."
     payload:
       prompt: "Melyik nép serege győzött 1241-ben a muhi csatában? ___"
       translation: "Which people's army won the battle of Muhi in 1241? ___"

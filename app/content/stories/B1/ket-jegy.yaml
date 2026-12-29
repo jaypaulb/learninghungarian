@@ -4,7 +4,7 @@ titleEn: "Two tickets"
 level: B1
 series: single
 position: 0
-version: 3
+version: 4
 status: reviewed
 minutes: 8
 newWords: ["bicikli", "színház", "serpenyő", "tolvaj", "jegy"]
@@ -31,8 +31,8 @@ sentences:
       - { t: "Ellopták", g: "they stole it", lemma: "ellop", parts: ["Ellop", "t", "ák"] }
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
   - id: s2
-    hu: "– Régi bicikli volt – mondta Júlia, a felesége. – Talán csak elvitte valaki egy kis időre. – Te mindenkiről csak jót gondolsz – felelte Miklós mérgesen."
-    en: "\"It was an old bicycle,\" said Júlia, his wife. \"Perhaps somebody only took it for a little while.\" \"You only ever think well of people,\" answered Miklós angrily."
+    hu: "– Régi bicikli volt – mondta Júlia, a felesége. – Talán csak elvitte valaki egy kis időre."
+    en: "\"It was an old bicycle,\" said Júlia, his wife. \"Perhaps somebody only took it for a little while.\""
     paragraph: true
     tokens:
       - { t: "Régi", g: "old", lemma: "régi" }
@@ -49,6 +49,11 @@ sentences:
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "kis", g: "little", lemma: "kis" }
       - { t: "időre", g: "for a (little) time", lemma: "idő", parts: ["idő", "re"] }
+  - id: s24
+    hu: "– Te mindenkiről csak jót gondolsz – felelte Miklós mérgesen."
+    en: "\"You only ever think well of people,\" answered Miklós angrily."
+    paragraph: true
+    tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "mindenkiről", g: "of everybody (about everybody)", lemma: "mindenki", parts: ["mindenki", "ről"] }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -287,8 +292,8 @@ sentences:
       - { t: "lámpa", g: "light (lamp)", lemma: "lámpa" }
       - { t: "van", g: "there is", lemma: "van" }
   - id: s13
-    hu: "A szomszéd telefonált is neki: – Miklós, nincs áram nálatok? – De, van – mondta Miklós halkan. – Csak gondolkodom."
-    en: "The neighbour even phoned him. \"Miklós, is your electricity off?\" \"No, it's on,\" said Miklós quietly. \"I'm just thinking.\""
+    hu: "A szomszéd telefonált is neki: – Miklós, nincs áram nálatok?"
+    en: "The neighbour even phoned him. \"Miklós, is your electricity off?\""
     paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
@@ -300,6 +305,11 @@ sentences:
       - { t: "nincs", g: "isn't there", lemma: "nincs" }
       - { t: "áram", g: "electricity", lemma: "áram" }
       - { t: "nálatok", g: "at your place (several people)", lemma: "ti" }
+  - id: s25
+    hu: "– De, van – mondta Miklós halkan. – Csak gondolkodom."
+    en: "\"No, it's on,\" said Miklós quietly. \"I'm just thinking.\""
+    paragraph: true
+    tokens:
       - { t: "De", g: "yes (contradicting no)", lemma: "de" }
       - { t: "van", g: "there is", lemma: "van" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -308,8 +318,8 @@ sentences:
       - { t: "Csak", g: "just", lemma: "csak" }
       - { t: "gondolkodom", g: "I'm thinking", lemma: "gondolkodik", parts: ["gondolkod", "om"] }
   - id: s14
-    hu: "A szünetben Júlia egy idős hölggyel beszélgetett. – A férje nem szereti a színházat? – kérdezte a hölgy. – De, szereti – mondta Júlia. – Csak ma este a tévére vigyáz."
-    en: "In the interval Júlia talked to an elderly lady. \"Doesn't your husband like the theatre?\" asked the lady. \"Yes, he does,\" said Júlia. \"It's just that he's looking after the TV this evening.\""
+    hu: "A szünetben Júlia egy idős hölggyel beszélgetett. – A férje nem szereti a színházat? – kérdezte a hölgy."
+    en: "In the interval Júlia talked to an elderly lady. \"Doesn't your husband like the theatre?\" asked the lady."
     paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
@@ -328,6 +338,11 @@ sentences:
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "hölgy", g: "lady", lemma: "hölgy" }
+  - id: s26
+    hu: "– De, szereti – mondta Júlia. – Csak ma este a tévére vigyáz."
+    en: "\"Yes, he does,\" said Júlia. \"It's just that he's looking after the TV this evening.\""
+    paragraph: true
+    tokens:
       - { t: "De", g: "yes (contradicting no)", lemma: "de" }
       - { t: "szereti", g: "he does like", lemma: "szeret", parts: ["szeret", "i"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -426,8 +441,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "színházban", g: "at the theatre", lemma: "színház", parts: ["színház", "ban"] }
   - id: s19
-    hu: "Miklós a háta mögé tette a serpenyőt. – Én éppen... főzök – mondta. – A sötétben? – kérdezte Ákos."
-    en: "Miklós put the frying pan behind his back. \"I'm just... cooking,\" he said. \"In the dark?\" asked Ákos."
+    hu: "Miklós a háta mögé tette a serpenyőt. – Én éppen... főzök – mondta."
+    en: "Miklós put the frying pan behind his back. \"I'm just... cooking,\" he said."
     paragraph: true
     tokens:
       - { t: "Miklós", g: "Miklós", name: true }
@@ -441,6 +456,11 @@ sentences:
       - { t: "éppen", g: "just (now)", lemma: "éppen" }
       - { t: "főzök", g: "I'm cooking", lemma: "főz", parts: ["főz", "ök"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s27
+    hu: "– A sötétben? – kérdezte Ákos."
+    en: "\"In the dark?\" asked Ákos."
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "sötétben", g: "in the dark", lemma: "sötét", parts: ["sötét", "ben"] }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
@@ -488,8 +508,8 @@ sentences:
       - { t: "jobban", g: "better", lemma: "jól" }
       - { t: "van", g: "is", lemma: "van" }
   - id: s22
-    hu: "– És milyen volt az előadás? – kérdezte Ákos. – Csodálatos! – felelte Júlia. – Egy emberről szólt, aki soha senkinek nem hitt."
-    en: "\"And how was the performance?\" asked Ákos. \"Wonderful!\" answered Júlia. \"It was about a man who never believed anybody.\""
+    hu: "– És milyen volt az előadás? – kérdezte Ákos."
+    en: "\"And how was the performance?\" asked Ákos."
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -499,6 +519,11 @@ sentences:
       - { t: "előadás", g: "performance", lemma: "előadás" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "Ákos", g: "Ákos", name: true }
+  - id: s28
+    hu: "– Csodálatos! – felelte Júlia. – Egy emberről szólt, aki soha senkinek nem hitt."
+    en: "\"Wonderful!\" answered Júlia. \"It was about a man who never believed anybody.\""
+    paragraph: true
+    tokens:
       - { t: "Csodálatos", g: "wonderful", lemma: "csodálatos" }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
       - { t: "Júlia", g: "Júlia", name: true }
@@ -511,8 +536,8 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "hitt", g: "believed", lemma: "hisz" }
   - id: s23
-    hu: "Miklós a serpenyőre nézett. – És mi lett vele a végén? – Szerencséje volt – mondta Júlia, és kivett egy harmadik villát a fiókból."
-    en: "Miklós looked at the frying pan. \"And what became of him in the end?\" \"He was lucky,\" said Júlia, and took a third fork out of the drawer."
+    hu: "Miklós a serpenyőre nézett. – És mi lett vele a végén?"
+    en: "Miklós looked at the frying pan. \"And what became of him in the end?\""
     paragraph: true
     tokens:
       - { t: "Miklós", g: "Miklós", name: true }
@@ -525,6 +550,11 @@ sentences:
       - { t: "vele", g: "of him (with him)", lemma: "vele" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "végén", g: "at the end", lemma: "vég", parts: ["vég", "é", "n"] }
+  - id: s29
+    hu: "– Szerencséje volt – mondta Júlia, és kivett egy harmadik villát a fiókból."
+    en: "\"He was lucky,\" said Júlia, and took a third fork out of the drawer."
+    paragraph: true
+    tokens:
       - { t: "Szerencséje", g: "luck (his)", lemma: "szerencse", parts: ["Szerencsé", "je"] }
       - { t: "volt", g: "there was (he had)", lemma: "van" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
