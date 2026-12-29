@@ -273,8 +273,12 @@ admin_sql <<SQL &&
 ALTER DATABASE nyolc RENAME TO "nyolc_damaged_$(date +%Y%m%d_%H%M%S)";
 CREATE DATABASE nyolc OWNER nyolc;
 SQL
-  on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
+  on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null" &&
+  on "docker exec postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc -c 'SET client_min_messages = error' -c ANALYZE"
 ```
+
+`ANALYZE` takes seconds. Without it the first start on a restored database takes over a minute, longer than the health
+check waits (measured in the rehearsal of release 7).
 
 Now start the old image as above. **If spoken replies are on**, reconcile the spending after that start. The hard stop
 is the credit limit of the server's own key at ElevenLabs. As well as that:
@@ -649,6 +653,7 @@ Drill record (the counts stay in the private operations log):
    ALTER DATABASE nyolc RENAME TO "nyolc_damaged_$(date +%Y%m%d_%H%M%S)";
    ALTER DATABASE "$SCRATCH" RENAME TO nyolc;
    SQL
+   on "docker exec postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc -c 'SET client_min_messages = error' -c ANALYZE"   # or the start takes over a minute
    ```
 
 5. Restore the matching media (section 6.5), configuration and image, start the site, and run section 5.
