@@ -1,0 +1,85 @@
+id: drill-impersonal-forms
+title: "Is it allowed? Can it be done?"
+skill: passive-impersonal
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: can-one-park
+    ask: choice
+    hu: "Elnézést, itt ___ parkolni?"
+    en: "Excuse me, can you park here?"
+    options: ["kell", "lehet", "lesz"]
+    answer: "lehet"
+    why: "Possible or allowed, for anybody: lehet."
+  - id: ticket-in-advance
+    ask: choice
+    hu: "A jegyet előre meg ___ venni."
+    en: "The ticket has to be bought in advance."
+    options: ["kell", "lehet", "szabad"]
+    answer: "kell"
+    why: "Necessary, for anybody: kell."
+  - id: no-photos
+    ask: choice
+    hu: "A múzeumban ___ fényképezni."
+    en: "It is forbidden to take photos in the museum."
+    options: ["érdemes", "tilos", "szabad"]
+    answer: "tilos"
+    why: "Forbidden: tilos."
+  - id: worth-seeing
+    ask: choice
+    hu: "Ez a film nagyon jó, ___ megnézni."
+    en: "This film is very good; it is worth watching."
+    options: ["lehetetlen", "érdemes", "tilos"]
+    answer: "érdemes"
+    why: "Worth it: érdemes."
+  - id: peter-gets-up
+    ask: choice
+    hu: "Péternek holnap korán kell ___."
+    en: "Péter has to get up early tomorrow."
+    options: ["felkelnünk", "felkelnie", "felkelnem"]
+    answer: "felkelnie"
+    why: "The -ni form takes the ending of the person: -nia or -nie for he and she."
+  - id: i-study-too
+    ask: choice
+    hu: "Nekem is ___ kell."
+    en: "I have to study too."
+    options: ["tanulnod", "tanulnia", "tanulnom"]
+    answer: "tanulnom"
+    why: "The -ni form takes the ending of the person: -nom, -nem or -nöm for I."
+  - id: mountain-visible
+    ask: choice
+    hu: "A hegy innen is ___."
+    en: "The mountain can be seen from here too."
+    options: ["látó", "látható", "látott"]
+    answer: "látható"
+    why: "Can be seen: -ható."
+  - id: mushroom
+    ask: choice
+    hu: "Ez a gomba nem ___."
+    en: "This mushroom is not edible."
+    options: ["evett", "ehető", "evő"]
+    answer: "ehető"
+    why: "Can be eaten: -hető."
+  - id: water
+    ask: choice
+    hu: "A víz itt nem ___."
+    en: "The water is not drinkable here."
+    options: ["ivó", "ivott", "iható"]
+    answer: "iható"
+    why: "Can be drunk: -ható."
+  - id: had-to-wait
+    ask: choice
+    hu: "Tegnap két órát ___ várni."
+    en: "Yesterday you had to wait for two hours."
+    options: ["kellene", "kellett", "kell"]
+    answer: "kellett"
+    why: "The past is shown on kell, not on várni."

@@ -335,10 +335,11 @@ const MAX_WAITING = 4;
 let waiting = 0;
 
 /** One service call per sentence, however many of its words are asked about. Null: no answer now. */
-async function analysisOf(context: string): Promise<Analysis | null> {
+async function analysisOf(context: string, beforeCall?: () => void): Promise<Analysis | null> {
   let pending = analyses.get(context);
   if (!pending) {
     if (waiting >= MAX_WAITING) return null;
+    beforeCall?.();
     waiting++;
     pending = remember(analyses, context, analyze(context).finally(() => waiting--), 500);
   }
@@ -384,7 +385,7 @@ function answer(
  * `certain` the first one is only the first, or the model's suggestion (`chosenByModel`).
  * @param offset where the form starts in the context, for a word that occurs twice
  */
-export async function resolve(form: string, context?: string, offset?: number): Promise<Resolution> {
+export async function resolve(form: string, context?: string, offset?: number, beforeCall?: () => void): Promise<Resolution> {
   const key = JSON.stringify([form, context, context === undefined ? undefined : offset]);
   const cached = results.get(key);
   if (cached) return remember(results, key, cached, 5000);
@@ -408,7 +409,7 @@ export async function resolve(form: string, context?: string, offset?: number): 
     return keep(reply);
   }
 
-  const analysis = await analysisOf(sentence!);
+  const analysis = await analysisOf(sentence!, beforeCall);
   // Not cached: the next request may get the service.
   if (!analysis) return answer(found, first);
   return keep(choose(found, analysis.sentences.flatMap((s) => s.tokens).find((t) => t.start <= at && at < t.end)));
