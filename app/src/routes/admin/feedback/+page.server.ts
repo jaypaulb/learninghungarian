@@ -1,11 +1,11 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
-import { getDb } from '$lib/server/db';
-import { feedback, users } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { feedback, users } from '#lib/server/db/schema.ts';
 import { eq, desc } from 'drizzle-orm';
-import { resolveFeedback } from '$lib/server/feedback/outcome';
+import { resolveFeedback } from '#lib/server/feedback/outcome.ts';
 
-import { isAdminEmail } from '$lib/server/feedback/admin';
+import { isAdminEmail } from '#lib/server/feedback/admin.ts';
 
 function requireAdmin(user: { email: string } | null) {
   if (!user || !isAdminEmail(user.email)) {

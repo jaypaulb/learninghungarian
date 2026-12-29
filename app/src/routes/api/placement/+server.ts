@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { LEVELS, type Level } from '$lib/placement';
-import { restartPlan } from '$lib/server/exams/plan';
-import { placementServed, savePlacement } from '$lib/server/placement';
+import { LEVELS, type Level } from '#lib/placement.ts';
+import { restartPlan } from '#lib/server/exams/plan.ts';
+import { placementServed, savePlacement } from '#lib/server/placement.ts';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!placementServed) error(404, 'Not found');

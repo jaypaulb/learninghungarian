@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 import { writingSchema } from '../../../../scripts/content-schema.mjs';
-import { countWords, MAX_CHARS } from '$lib/writing';
-import { MAX_PROMPT_BYTES, messagesFor } from '$lib/server/ai/writing';
+import { countWords, MAX_CHARS } from '#lib/writing.ts';
+import { MAX_PROMPT_BYTES, messagesFor } from '#lib/server/ai/writing.ts';
 
 const { prompts } = writingSchema.parse(parse(readFileSync('content/writing/prompts.yaml', 'utf8')));
 type Prompt = (typeof prompts)[number];

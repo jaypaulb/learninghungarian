@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { ABOUT_PAGES } from '$lib/exams/about';
-  import { CHECKED_NAME } from '$lib/exams/labels';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { ABOUT_PAGES } from '#lib/exams/about.ts';
+  import { CHECKED_NAME } from '#lib/exams/labels.ts';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   const about = $derived(data.about);

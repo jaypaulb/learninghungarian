@@ -1,6 +1,6 @@
 <!-- The two buttons of the popover and of a word's page, for a signed-in learner: add the word to review, mark it known. -->
 <script module lang="ts">
-  import type { WordState } from '$lib/server/words/state';
+  import type { WordState } from '#lib/server/words/state.ts';
 
   // By entry, so that two readings of one word show the same state, and a reopened popover the saved one.
   // The page's account only: a change of account loads the page anew.

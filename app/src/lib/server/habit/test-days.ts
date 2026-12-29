@@ -1,5 +1,5 @@
 /** For tests: days of activity, in seconds, written straight to the learner's totals. */
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 import { addToDay } from './activity';
 
 export const addDays = (userId: string, seconds: Record<string, number>, more: { stories?: number; lessons?: number; drills?: number } = {}) =>

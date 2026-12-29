@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
-  import { LANGUAGES, OFFLINE, OFFLINE_REVIEWS, isSwitchedOff } from '$lib/features';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { LANGUAGES, OFFLINE, OFFLINE_REVIEWS, isSwitchedOff } from '#lib/features.ts';
   let { data } = $props();
 </script>
 

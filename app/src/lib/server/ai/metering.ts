@@ -1,5 +1,5 @@
-import { getDb } from '$lib/server/db';
-import { aiUsage } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { aiUsage } from '#lib/server/db/schema.ts';
 import { and, eq, sql } from 'drizzle-orm';
 import type { ChatResult } from './provider';
 import type { Job } from './routes';

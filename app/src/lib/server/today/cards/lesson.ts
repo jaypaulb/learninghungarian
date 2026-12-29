@@ -1,5 +1,5 @@
 import type { TodayCardSource } from '..';
-import { lessonTitles } from '$lib/server/i18n';
+import { lessonTitles } from '#lib/server/i18n.ts';
 import { currentLesson } from '../current-lesson';
 
 export default {

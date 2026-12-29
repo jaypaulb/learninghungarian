@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { requireAdmin } from '$lib/server/reviews/access';
-import { answered, askAgain, coverage, estimate, flagged, settle, type Place } from '$lib/server/reviews/coverage';
+import { requireAdmin } from '#lib/server/reviews/access.ts';
+import { answered, askAgain, coverage, estimate, flagged, settle, type Place } from '#lib/server/reviews/coverage.ts';
 
 /** The page on the site that shows a place, if there is one. Stories get theirs with the reader. */
 function href({ kind, ownerId, file }: Place): string | null {

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
-  import StatusBadge from '$lib/content/StatusBadge.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import StatusBadge from '#lib/content/StatusBadge.svelte';
   let { data } = $props();
 </script>
 

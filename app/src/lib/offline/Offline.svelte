@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   // Everything about working without a connection that belongs to no page: the service worker, answers
   // that wait, saved pages that are out of date, and saying what is going on. In the root layout.
   import { onMount } from 'svelte';
@@ -7,9 +7,9 @@
   import { afterNavigate, invalidateAll } from '$app/navigation';
   import { page } from '$app/state';
   import * as env from '$app/env/public';
-  import { NOBODY } from '$lib/account-marker';
-  import { sendWaiting } from '$lib/engine/send-answer';
-  import { isCurrent, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
+  import { NOBODY } from '#lib/account-marker.ts';
+  import { sendWaiting } from '#lib/engine/send-answer.ts';
+  import { isCurrent, OFFLINE, OFFLINE_REVIEWS } from '#lib/features.ts';
   import { isSaved, refreshPages } from './pages';
   import { mayWait, waiting } from './queue';
   import { guestFull, NEEDS_CONNECTION, offline, refreshed, savedHere, unsaved } from './status';

@@ -1,6 +1,6 @@
 import { and, eq, isNull, type SQL } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms } from '#lib/server/db/schema.ts';
 
 // Read the dictionary through these: retired words stay in the tables but must not be found.
 // Only code that shows a word a learner already saved may read `dictEntries` by id directly.

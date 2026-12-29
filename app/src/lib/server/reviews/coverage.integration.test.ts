@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { contentReviews, reviewQueueItems } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { contentReviews, reviewQueueItems } from '#lib/server/db/schema.ts';
 import { coverage, estimate } from './coverage';
 
 // Counts every row, so no other test may add any.

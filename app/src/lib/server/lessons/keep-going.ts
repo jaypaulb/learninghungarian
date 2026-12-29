@@ -1,7 +1,7 @@
 import { and, eq, inArray, isNull } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
-import { getDb } from '$lib/server/db';
-import { drills, grammarTopics, scenarios, stories, type LessonLinks } from '$lib/server/db/schema';
+import { isSwitchedOff } from '#lib/features.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { drills, grammarTopics, scenarios, stories, type LessonLinks } from '#lib/server/db/schema.ts';
 
 type Item = { id: string; title: string; titleEn?: string };
 

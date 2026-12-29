@@ -1,10 +1,10 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { resolve } from '$lib/server/dict/lookup';
-import { wordMedia } from '$lib/server/dict/media';
-import { entryPath } from '$lib/word/entry';
-import { wordStates } from '$lib/server/words/state';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
+import { resolve } from '#lib/server/dict/lookup.ts';
+import { wordMedia } from '#lib/server/dict/media.ts';
+import { entryPath } from '#lib/word/entry.ts';
+import { wordStates } from '#lib/server/words/state.ts';
 
 export const _MAX_CONTEXT = 500;
 export const _PER_MINUTE = 120;

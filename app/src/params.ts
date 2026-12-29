@@ -1,6 +1,6 @@
 import { defineParams } from '@sveltejs/kit/params';
-import { isTrack } from '$lib/exams/is-track';
-import { DESTINATIONS } from '$lib/features';
+import { isTrack } from '#lib/exams/is-track.ts';
+import { DESTINATIONS } from '#lib/features.ts';
 
 // An area without a route of its own yet. A real route, such as src/routes/read/, wins over this
 // one, so nothing here needs removing when it is built. src/hooks.ts keeps switched-off areas dark.

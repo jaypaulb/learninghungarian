@@ -1,13 +1,13 @@
 <script lang="ts">
   import { invalidate } from '$app/navigation';
-  import PrintButton from '$lib/content/PrintButton.svelte';
-  import Worksheet from '$lib/content/Worksheet.svelte';
-  import Blocks from '$lib/content/Blocks.svelte';
-  import Endings from '$lib/content/Endings.svelte';
-  import DrillRound from '$lib/drills/DrillRound.svelte';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
+  import PrintButton from '#lib/content/PrintButton.svelte';
+  import Worksheet from '#lib/content/Worksheet.svelte';
+  import Blocks from '#lib/content/Blocks.svelte';
+  import Endings from '#lib/content/Endings.svelte';
+  import DrillRound from '#lib/drills/DrillRound.svelte';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import KeyboardSwitch from '#lib/word/KeyboardSwitch.svelte';
 
   let { data } = $props();
   const topic = $derived(data.topic);

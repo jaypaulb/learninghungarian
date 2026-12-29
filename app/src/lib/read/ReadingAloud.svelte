@@ -4,8 +4,8 @@
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { Block } from '$lib/engine/reader';
-  import type { StoryPicture } from '$lib/engine/story';
+  import type { Block } from '#lib/engine/reader.ts';
+  import type { StoryPicture } from '#lib/engine/story.ts';
   import PlayIcon from './PlayIcon.svelte';
 
   type Props = {

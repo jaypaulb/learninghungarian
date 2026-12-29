@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import Verdict from './Verdict.svelte';
   import { page } from '$app/state';
   import { invalidateAll } from '$app/navigation';
-  import type { AnswerClass } from '$lib/engine/validate';
-  import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
-  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
-  import { MAX_AUDIO_BYTES, TOO_LARGE } from '$lib/speech/record';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
+  import { newAnswerEvent, type AnswerEvent } from '#lib/engine/send-answer.ts';
+  import { NEEDS_CONNECTION, offline } from '#lib/offline/status.ts';
+  import { MAX_AUDIO_BYTES, TOO_LARGE } from '#lib/speech/record.ts';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = { promptText: string; expected: string; audioUrl?: string; translation?: string };

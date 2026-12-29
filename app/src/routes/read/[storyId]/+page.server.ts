@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { recordingSize } from '$lib/server/recording-size';
-import { isVerified } from '$lib/server/reviews/status';
-import { storyEnding } from '$lib/server/stories/ending';
-import { getStory, learnerWords, storyProgress } from '$lib/server/stories/stories';
+import { recordingSize } from '#lib/server/recording-size.ts';
+import { isVerified } from '#lib/server/reviews/status.ts';
+import { storyEnding } from '#lib/server/stories/ending.ts';
+import { getStory, learnerWords, storyProgress } from '#lib/server/stories/stories.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
   const story = await getStory(params.storyId);

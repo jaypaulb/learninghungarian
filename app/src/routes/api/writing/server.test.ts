@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { submitWriting } from '$lib/server/writing/submissions';
-import { MAX_CHARS } from '$lib/writing';
+import { submitWriting } from '#lib/server/writing/submissions.ts';
+import { MAX_CHARS } from '#lib/writing.ts';
 import { POST } from './+server';
 
-vi.mock('$lib/features', () => ({ isSwitchedOff: () => false }));
-vi.mock('$lib/server/writing/submissions', () => ({ SubmissionLimitError: class extends Error {}, submitWriting: vi.fn() }));
+vi.mock('#lib/features.ts', () => ({ isSwitchedOff: () => false }));
+vi.mock('#lib/server/writing/submissions.ts', () => ({ SubmissionLimitError: class extends Error {}, submitWriting: vi.fn() }));
 
 const post = (text: string) =>
   POST({

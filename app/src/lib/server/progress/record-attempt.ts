@@ -1,4 +1,4 @@
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 import {
   exercises,
   exerciseProgress,
@@ -7,12 +7,12 @@ import {
   exerciseSrsItems,
   lessons,
   srsItems
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, and, sql, isNull } from 'drizzle-orm';
-import type { AnswerClass } from '$lib/engine/validate';
-import { isSwitchedOff, OFFLINE_REVIEWS } from '$lib/features';
-import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
-import { addToDay } from '$lib/server/habit/activity';
+import type { AnswerClass } from '#lib/engine/validate.ts';
+import { isSwitchedOff, OFFLINE_REVIEWS } from '#lib/features.ts';
+import { PRACTISES, ratingFor, type SelfGrade } from '#lib/engine/scheduler.ts';
+import { addToDay } from '#lib/server/habit/activity.ts';
 import { updateSkills } from './skills';
 import { isLogged, logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
 import { heardAsWritten, notSetAside, scheduleReview } from './schedule-review';

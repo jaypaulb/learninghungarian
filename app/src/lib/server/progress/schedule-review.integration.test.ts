@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { asc, eq, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { exerciseSrsItems, reviewLog, userSrsState } from '$lib/server/db/schema';
-import { exportUserData } from '$lib/server/db/user-data';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getDb } from '#lib/server/db/index.ts';
+import { exerciseSrsItems, reviewLog, userSrsState } from '#lib/server/db/schema.ts';
+import { exportUserData } from '#lib/server/db/user-data.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import { dueSrsItems, recordAttempt } from './record-attempt';
 import { scheduleReview } from './schedule-review';
 import { POST } from '../../../routes/api/review/+server';

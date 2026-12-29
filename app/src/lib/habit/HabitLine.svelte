@@ -1,6 +1,6 @@
 <!-- What was done lately, in words. Nothing is said about days without. -->
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   let { lastSeven, run }: { lastSeven: number; run: number } = $props();
 </script>
 

@@ -1,10 +1,10 @@
 import { fail } from '@sveltejs/kit';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { Actions } from './$types';
-import { getDb } from '$lib/server/db';
-import { passwordResets } from '$lib/server/db/schema';
-import { cleanEmail, emailError } from '$lib/server/auth/credentials';
-import { tooMany, record } from '$lib/server/auth/rate-limit';
+import { getDb } from '#lib/server/db/index.ts';
+import { passwordResets } from '#lib/server/db/schema.ts';
+import { cleanEmail, emailError } from '#lib/server/auth/credentials.ts';
+import { tooMany, record } from '#lib/server/auth/rate-limit.ts';
 
 export const actions: Actions = {
   default: async ({ request, getClientAddress }) => {

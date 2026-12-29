@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   // Keeps a page from acting for an account that is no longer the one signed in, because someone
   // signed out or in in another tab. A loaded document belongs to one account until it is unloaded:
   // everything it sends says which, the server refuses it for any other (hooks.server.ts), and a
@@ -7,7 +7,7 @@
   // In the root layout, so no page needs its own check.
   import { onMount, untrack } from 'svelte';
   import { afterNavigate } from '$app/navigation';
-  import { ACCOUNT_COOKIE, ACCOUNT_HEADER, CHANGES_ACCOUNT, NOBODY, readCookie } from '$lib/account-marker';
+  import { ACCOUNT_COOKIE, ACCOUNT_HEADER, CHANGES_ACCOUNT, NOBODY, readCookie } from '#lib/account-marker.ts';
 
   /** `marker` and `email`: the account the data is for. */
   let { marker, email }: { marker: string | null; email?: string } = $props();

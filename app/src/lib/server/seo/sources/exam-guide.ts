@@ -1,4 +1,4 @@
-import { ABOUT_PAGES } from '$lib/exams/about';
+import { ABOUT_PAGES } from '#lib/exams/about.ts';
 import { registerSitemapSource } from '../sitemap';
 
 const pages = ABOUT_PAGES.map((p) => ({ path: `/exams/about/${p.slug}` }));

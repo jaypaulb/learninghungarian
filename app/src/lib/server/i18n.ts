@@ -1,9 +1,9 @@
 import type { Cookies, RequestEvent } from '@sveltejs/kit';
 import { parse } from 'yaml';
 import { blockFields, exerciseFields, translated, usable, type Entries, type Entry, type Field } from '../../../scripts/i18n.mjs';
-import { SHOWN_LANG_COOKIE } from '$lib/account-marker';
-import { LANGUAGES } from '$lib/features';
-import { english, translator, type Messages, type Translate } from '$lib/i18n';
+import { SHOWN_LANG_COOKIE } from '#lib/account-marker.ts';
+import { LANGUAGES } from '#lib/features.ts';
+import { english, translator, type Messages, type Translate } from '#lib/i18n.ts';
 import { getSetting } from './settings';
 
 /** `/app/i18n/<lang>/<file>.yaml`, read when first needed. */

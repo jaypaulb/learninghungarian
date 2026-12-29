@@ -2,9 +2,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import type { WordSection } from '$lib/server/dict/page';
-  import { entryPath, partOfSpeech } from '$lib/word/entry';
-  import WordActions from '$lib/word/WordActions.svelte';
+  import type { WordSection } from '#lib/server/dict/page.ts';
+  import { entryPath, partOfSpeech } from '#lib/word/entry.ts';
+  import WordActions from '#lib/word/WordActions.svelte';
   import Examples from './Examples.svelte';
   import Forms from './Forms.svelte';
   import HeadwordAudio from './HeadwordAudio.svelte';

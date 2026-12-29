@@ -1,7 +1,7 @@
 import { eq, isNull } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { drillFrames, drills } from '$lib/server/db/schema';
-import { licenceUrl } from '$lib/word/licence';
+import { getDb } from '#lib/server/db/index.ts';
+import { drillFrames, drills } from '#lib/server/db/schema.ts';
+import { licenceUrl } from '#lib/word/licence.ts';
 
 type Recordings = { author: string; licence: string; licenceUrl?: string; words: { hu: string; url: string }[] };
 

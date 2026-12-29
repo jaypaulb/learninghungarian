@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Cookies } from '@sveltejs/kit';
 import { exerciseFields, blockFields, interfaceTexts, mistakes, notes, translatable, translated, usable } from '../../../scripts/i18n.mjs';
 import { check, languages, wanted } from '../../../scripts/i18n-check.mjs';
-import { around, english, translator } from '$lib/i18n';
+import { around, english, translator } from '#lib/i18n.ts';
 import { passwordError } from './auth/credentials';
 import { PASSWORD_MIN } from './auth/password';
 import { chosenLanguage, contentTexts, courseTexts, languageChoice, pageLanguage, titlesOf, translatorFor } from './i18n';

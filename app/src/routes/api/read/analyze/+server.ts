@@ -1,9 +1,9 @@
 import { error, isHttpError, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { isSwitchedOff } from '$lib/features';
-import { PASTE_MAX, PASTES_PER_HOUR, TOO_LONG } from '$lib/read/paste';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { analyzeText, pasteAvailable } from '$lib/server/read/paste';
+import { isSwitchedOff } from '#lib/features.ts';
+import { PASTE_MAX, PASTES_PER_HOUR, TOO_LONG } from '#lib/read/paste.ts';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
+import { analyzeText, pasteAvailable } from '#lib/server/read/paste.ts';
 
 const UNAVAILABLE = 'Your text could not be read just now. It is still in the box: try again in a few minutes.';
 

@@ -1,12 +1,12 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { isSwitchedOff } from '$lib/features';
-import { storableAnswer } from '$lib/read/dictation';
-import { recordDrillAnswer } from '$lib/server/drills/record';
-import { isQuizRef, recordQuizAnswer } from '$lib/server/exams/cultural';
-import { recordDictation } from '$lib/server/stories/listening';
-import { recordAttempt } from '$lib/server/progress/record-attempt';
-import { readEventOptions } from '$lib/server/progress/attempt-log';
+import { isSwitchedOff } from '#lib/features.ts';
+import { storableAnswer } from '#lib/read/dictation.ts';
+import { recordDrillAnswer } from '#lib/server/drills/record.ts';
+import { isQuizRef, recordQuizAnswer } from '#lib/server/exams/cultural.ts';
+import { recordDictation } from '#lib/server/stories/listening.ts';
+import { recordAttempt } from '#lib/server/progress/record-attempt.ts';
+import { readEventOptions } from '#lib/server/progress/attempt-log.ts';
 
 const VALID = new Set(['correct', 'accent', 'wrong']);
 

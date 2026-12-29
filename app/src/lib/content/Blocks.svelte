@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   // The teaching blocks of a lesson or a grammar page. The caller spaces them.
-  import AudioButton from '$lib/engine/components/AudioButton.svelte';
-  import HuText from '$lib/word/HuText.svelte';
+  import AudioButton from '#lib/engine/components/AudioButton.svelte';
+  import HuText from '#lib/word/HuText.svelte';
   import Endings from './Endings.svelte';
   import InEnglish from './InEnglish.svelte';
   import Marked from './Marked.svelte';

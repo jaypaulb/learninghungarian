@@ -1,9 +1,9 @@
 import { and, eq, notLike, sql } from 'drizzle-orm';
 import pg from 'pg';
-import { getDb } from '$lib/server/db';
-import { srsItems } from '$lib/server/db/schema';
-import { certainEntry } from '$lib/server/dict/lookup';
-import { dictionaryLoaded } from '$lib/server/dict/loaded';
+import { getDb } from '#lib/server/db/index.ts';
+import { srsItems } from '#lib/server/db/schema.ts';
+import { certainEntry } from '#lib/server/dict/lookup.ts';
+import { dictionaryLoaded } from '#lib/server/dict/loaded.ts';
 import { takeImportTurn } from '../../../../scripts/import-lock.mjs';
 
 /**

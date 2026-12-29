@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { english, translator } from '$lib/i18n';
+import { english, translator } from '#lib/i18n.ts';
 import { extend, readSession, retitle, saveSession, stepAt, stepHref, stepName, type Segment, type Session, type StepName } from './session';
 
 const off = vi.hoisted(() => ({ area: '' }));
-vi.mock('$lib/features', () => ({ isSwitchedOff: (path: string) => !!off.area && path.startsWith(off.area) }));
+vi.mock('#lib/features.ts', () => ({ isSwitchedOff: (path: string) => !!off.area && path.startsWith(off.area) }));
 
 const MIN = 60_000;
 

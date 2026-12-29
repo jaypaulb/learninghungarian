@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { topicsOf } from '$lib/server/exams/cultural';
-import { contrasts, pronunciationOn } from '$lib/server/pron/client';
-import { pasteAvailable } from '$lib/server/read/paste';
+import { topicsOf } from '#lib/server/exams/cultural.ts';
+import { contrasts, pronunciationOn } from '#lib/server/pron/client.ts';
+import { pasteAvailable } from '#lib/server/read/paste.ts';
 
 export const load: PageServerLoad = async () => {
   const page = { paste: await pasteAvailable(), citizenship: topicsOf('citizenship').length > 0 };

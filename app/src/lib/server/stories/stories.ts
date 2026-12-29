@@ -1,12 +1,12 @@
 import { and, asc, eq, gt, isNull, ne, or, sql } from 'drizzle-orm';
-import { headword, senseKey, wordKey } from '$lib/engine/reader';
-import type { StoryToken } from '$lib/engine/story';
-import { inOrder } from '$lib/read/library';
-import { getDb } from '$lib/server/db';
-import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
-import { knownEntryIds, recordExposures, type Met } from '$lib/server/words/state';
-import { countStory } from '$lib/server/habit/activity';
-import { clampOccurredAt } from '$lib/server/progress/attempt-log';
+import { headword, senseKey, wordKey } from '#lib/engine/reader.ts';
+import type { StoryToken } from '#lib/engine/story.ts';
+import { inOrder } from '#lib/read/library.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '#lib/server/db/schema.ts';
+import { knownEntryIds, recordExposures, type Met } from '#lib/server/words/state.ts';
+import { countStory } from '#lib/server/habit/activity.ts';
+import { clampOccurredAt } from '#lib/server/progress/attempt-log.ts';
 import { loadTimings, withTimes, type Timings } from './timings';
 
 /**

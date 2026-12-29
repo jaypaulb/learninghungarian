@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data } = $props();
   const usd = (n: number) => `$${n.toFixed(4)}`;
 </script>

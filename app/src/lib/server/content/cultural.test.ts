@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CITIZENSHIP_TOPICS, EXAM_TOPICS } from '../../../../scripts/content-schema.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
-import { destinationsFor, isSwitchedOff } from '$lib/features';
+import { destinationsFor, isSwitchedOff } from '#lib/features.ts';
 
 const type = contentTypes.find((t) => t.name === 'cultural')!;
 const word = (n: number) => ({ hu: `szó${n}`, en: `word ${n}` });

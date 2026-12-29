@@ -1,7 +1,7 @@
 import { stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { placesOf, filesIn } from '$lib/offline/audio';
-import type { Voice } from '$lib/voice';
+import { placesOf, filesIn } from '#lib/offline/audio.ts';
+import type { Voice } from '#lib/voice.ts';
 
 const known = new Map<string, number>();
 

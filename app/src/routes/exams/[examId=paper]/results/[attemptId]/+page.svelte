@@ -1,15 +1,15 @@
 <script lang="ts">
-  import Explanation from '$lib/exams/Explanation.svelte';
-  import ExamNotice from '$lib/exams/ExamNotice.svelte';
-  import LateNotice from '$lib/exams/LateNotice.svelte';
-  import SpeakingResult from '$lib/exams/SpeakingResult.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import Explanation from '#lib/exams/Explanation.svelte';
+  import ExamNotice from '#lib/exams/ExamNotice.svelte';
+  import LateNotice from '#lib/exams/LateNotice.svelte';
+  import SpeakingResult from '#lib/exams/SpeakingResult.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   import { invalidateAll } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { itemsOf, points, tasksOf } from '$lib/engine/exam-rules';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import WritingReview from '$lib/WritingReview.svelte';
-  import { countWords } from '$lib/writing';
+  import { itemsOf, points, tasksOf } from '#lib/engine/exam-rules.ts';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import WritingReview from '#lib/WritingReview.svelte';
+  import { countWords } from '#lib/writing.ts';
 
   let { data, form } = $props();
   const share = (got: number, max: number) => Math.round((got / max) * 100);

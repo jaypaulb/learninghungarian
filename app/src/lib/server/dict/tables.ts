@@ -1,7 +1,7 @@
 // The tables of forms on a word's page. A cell holds what the dictionary lists under exactly its tags,
 // so archaic, regional and other marked forms stay out. Nothing is ever made from an ending.
-import { explainTags } from '$lib/engine/morph/labels';
-import { CASES, PERSONS } from '$lib/engine/morph/tags';
+import { explainTags } from '#lib/engine/morph/labels.ts';
+import { CASES, PERSONS } from '#lib/engine/morph/tags.ts';
 
 /**
  * The usual form first; `later` for the word's other ones, and only an import that knows the order sets it.

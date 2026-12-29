@@ -2,10 +2,10 @@ import { error } from '@sveltejs/kit';
 import { randomBytes } from 'node:crypto';
 import { desc, eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { getDb } from '$lib/server/db';
-import { passkeys, passwordResets, recoveryCodes, sessions, users, webauthnChallenges } from '$lib/server/db/schema';
-import { hashPassword } from '$lib/server/auth/password';
-import { isAdminEmail } from '$lib/server/feedback/admin';
+import { getDb } from '#lib/server/db/index.ts';
+import { passkeys, passwordResets, recoveryCodes, sessions, users, webauthnChallenges } from '#lib/server/db/schema.ts';
+import { hashPassword } from '#lib/server/auth/password.ts';
+import { isAdminEmail } from '#lib/server/feedback/admin.ts';
 
 function requireAdmin(user: { email: string } | null) {
   if (!user || !isAdminEmail(user.email)) throw error(403, 'Admins only');

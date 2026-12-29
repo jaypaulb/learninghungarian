@@ -1,8 +1,8 @@
 <!-- A headword's clip. A recording is credited wherever it plays (docs/licences.md). -->
 <script lang="ts">
-  import AudioButton from '$lib/engine/components/AudioButton.svelte';
-  import type { HeadwordClip } from '$lib/server/dict/media';
-  import { licenceUrl } from '$lib/word/licence';
+  import AudioButton from '#lib/engine/components/AudioButton.svelte';
+  import type { HeadwordClip } from '#lib/server/dict/media.ts';
+  import { licenceUrl } from '#lib/word/licence.ts';
 
   let { word, audio }: { word: string; audio: HeadwordClip } = $props();
 </script>

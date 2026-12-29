@@ -1,9 +1,9 @@
 // Answers given without an account, kept in this browser until the learner creates one or signs in.
 // The About page says what is stored here: change it together with this file.
-import { readCookie } from '$lib/account-marker';
-import type { AnswerClass } from '$lib/engine/validate';
-import type { SelfGrade } from '$lib/engine/scheduler';
-import { guestFull } from '$lib/offline/status';
+import { readCookie } from '#lib/account-marker.ts';
+import type { AnswerClass } from '#lib/engine/validate.ts';
+import type { SelfGrade } from '#lib/engine/scheduler.ts';
+import { guestFull } from '#lib/offline/status.ts';
 
 export const GUEST_KEY = 'lh.guest.v1';
 export const GUEST_CAP = 2000;

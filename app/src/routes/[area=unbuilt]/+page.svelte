@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   import { page } from '$app/state';
-  import { DESTINATIONS } from '$lib/features';
+  import { DESTINATIONS } from '#lib/features.ts';
   const area = $derived(DESTINATIONS.find((d) => d.href === page.url.pathname));
 </script>
 

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { submitFeedback, FeedbackError } from './submit';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
 import { sql } from 'drizzle-orm';
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres with content imported.

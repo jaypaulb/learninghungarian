@@ -1,7 +1,7 @@
 <!-- Words and phrases with their meaning, and the buttons that put them in the learner's review. -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { EndingItem } from '$lib/server/stories/ending';
+  import type { EndingItem } from '#lib/server/stories/ending.ts';
   import HuText from './HuText.svelte';
 
   let {

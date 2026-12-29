@@ -1,7 +1,7 @@
 <script lang="ts">
   // One written text and what was found in it: the writing lab's result, and a mock exam's.
   import type { Snippet } from 'svelte';
-  import { CRITERIA, segments, type WritingFeedback, type WritingScores } from '$lib/writing';
+  import { CRITERIA, segments, type WritingFeedback, type WritingScores } from '#lib/writing.ts';
 
   let {
     text,

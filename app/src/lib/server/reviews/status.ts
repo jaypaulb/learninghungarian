@@ -1,7 +1,7 @@
 // What native speakers have confirmed. The label is worked out from content_reviews every time:
 // the importer writes a lesson's status from YAML on each start, so it cannot be stored there.
 import { sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 
 /** Per owner: the distinct sentences its page shows, and how many have `ok` as their latest review. */
 async function shares(kind: string, ownerId?: string) {

@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
-import { PASTES_PER_HOUR } from '$lib/read/paste';
-import { useOwnDatabase } from '$lib/server/db/own-database';
+import { PASTES_PER_HOUR } from '#lib/read/paste.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
 import { POST } from '../../../routes/api/read/analyze/+server';
 
-vi.mock('$lib/features', () => ({ isSwitchedOff: () => false }));
+vi.mock('#lib/features.ts', () => ({ isSwitchedOff: () => false }));
 
 describe.skipIf(!process.env.DATABASE_URL)('reading a pasted text with an empty dictionary', () => {
   useOwnDatabase('paste_off');

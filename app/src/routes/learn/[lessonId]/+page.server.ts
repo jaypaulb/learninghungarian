@@ -1,16 +1,16 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { aiAvailable } from '$lib/server/ai/provider';
-import { getDb } from '$lib/server/db';
-import { lessons, contentBlocks, exerciseProgress, exercises, modules } from '$lib/server/db/schema';
+import { aiAvailable } from '#lib/server/ai/provider.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { lessons, contentBlocks, exerciseProgress, exercises, modules } from '#lib/server/db/schema.ts';
 import { and, eq, asc, isNull } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
-import { contentTexts, courseTexts, lessonTitles, pageLanguage } from '$lib/server/i18n';
-import { topicsForLesson } from '$lib/server/grammar/topics';
-import { keepGoing } from '$lib/server/lessons/keep-going';
-import { isVerified } from '$lib/server/reviews/status';
-import { recordingSize } from '$lib/server/recording-size';
-import { touchLesson } from '$lib/server/progress/record-attempt';
+import { isSwitchedOff } from '#lib/features.ts';
+import { contentTexts, courseTexts, lessonTitles, pageLanguage } from '#lib/server/i18n.ts';
+import { topicsForLesson } from '#lib/server/grammar/topics.ts';
+import { keepGoing } from '#lib/server/lessons/keep-going.ts';
+import { isVerified } from '#lib/server/reviews/status.ts';
+import { recordingSize } from '#lib/server/recording-size.ts';
+import { touchLesson } from '#lib/server/progress/record-attempt.ts';
 
 export const load: PageServerLoad = async (event) => {
   const { params, locals } = event;

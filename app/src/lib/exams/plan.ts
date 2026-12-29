@@ -1,6 +1,6 @@
 /** The arithmetic of the study planner (/exams/plan). Dates are UTC days, as `2027-06-12`. */
 
-import { english } from '$lib/translator';
+import { english } from '#lib/translator.ts';
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
 export type Level = (typeof LEVELS)[number];

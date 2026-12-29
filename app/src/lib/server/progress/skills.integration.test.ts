@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getDb } from '#lib/server/db/index.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import { recordAttempt } from './record-attempt';
 import { levelEstimate, weakest } from './skills';
 
@@ -14,7 +14,7 @@ const state = async (userId: string) =>
     )
   ).rows;
 
-import { setSetting } from '$lib/server/settings';
+import { setSetting } from '#lib/server/settings.ts';
 
 describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
   it('leaves no published exercise without a tag', async () => {

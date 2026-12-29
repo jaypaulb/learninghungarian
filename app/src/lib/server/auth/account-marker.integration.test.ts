@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
 import { describe, expect, it, vi } from 'vitest';
-import { ACCOUNT_COOKIE } from '$lib/account-marker';
+import { ACCOUNT_COOKIE } from '#lib/account-marker.ts';
 import { accountMarker, refuseOtherAccount } from './account-marker';
 import { COOKIE, createSession, destroySession, endSessionCookie, syncAccountMarker } from './session';
 import { deleteUserById, getOrCreateUserByEmail } from './user-repo';

@@ -2,11 +2,11 @@
   // One round of a drill, an item at a time. For another round pass new items inside a {#key} block.
   import { tick } from 'svelte';
   import { page } from '$app/state';
-  import { EVENTS, track } from '$lib/analytics';
-  import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
-  import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
-  import HuText from '$lib/word/HuText.svelte';
-  import type { AnswerClass } from '$lib/engine/validate';
+  import { EVENTS, track } from '#lib/analytics.ts';
+  import ExerciseHost from '#lib/engine/ExerciseHost.svelte';
+  import { sendAnswer, type AnswerEvent } from '#lib/engine/send-answer.ts';
+  import HuText from '#lib/word/HuText.svelte';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
   import type { SayItStep } from './say-it';
   import type { DrillItem } from './types';
 

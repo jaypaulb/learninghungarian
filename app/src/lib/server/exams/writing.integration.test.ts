@@ -1,17 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { aiAvailable, chat } from '$lib/server/ai/provider';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { examAttempts, users } from '$lib/server/db/schema';
-import { MAX_TEXT } from '$lib/engine/exam-rules';
+import { aiAvailable, chat } from '#lib/server/ai/provider.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { examAttempts, users } from '#lib/server/db/schema.ts';
+import { MAX_TEXT } from '#lib/engine/exam-rules.ts';
 import { changeAttempt, getAttempt, requirePaper, saveAnswers, startAttempt, startSection } from '.';
 import { markWriting, MAX_EXAM_PROMPT_BYTES, promptFor } from './writing';
-import { messagesFor } from '$lib/server/ai/writing';
+import { messagesFor } from '#lib/server/ai/writing.ts';
 
-vi.mock('$lib/server/ai/provider', async (original) => ({
-  ...(await original<typeof import('$lib/server/ai/provider')>()),
+vi.mock('#lib/server/ai/provider.ts', async (original) => ({
+  ...(await original<typeof import('#lib/server/ai/provider.ts')>()),
   aiAvailable: vi.fn(),
   chat: vi.fn()
 }));

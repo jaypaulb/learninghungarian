@@ -1,8 +1,8 @@
 /** A spoken reply as text, for the learner to correct. Nothing is graded and the recording is not kept. */
 import { error, isHttpError } from '@sveltejs/kit';
-import { MAX_LEARNER_CHARS } from '$lib/conversation';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { MAX_AUDIO_BYTES, MAX_BODY_BYTES, TOO_LARGE } from '$lib/speech/record';
+import { MAX_LEARNER_CHARS } from '#lib/conversation.ts';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
+import { MAX_AUDIO_BYTES, MAX_BODY_BYTES, TOO_LARGE } from '#lib/speech/record.ts';
 import { DailySpeechLimit, transcribe } from './stt';
 
 /** Before the body is read, and before anything else is looked up. */

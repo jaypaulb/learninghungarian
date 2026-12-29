@@ -1,14 +1,14 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
-import { deleteUserById } from '$lib/server/auth/user-repo';
-import { endSessionCookie, grantProof, hasProof } from '$lib/server/auth/session';
-import { verifyPassword } from '$lib/server/auth/password';
-import { listPasskeys, removePasskey } from '$lib/server/auth/passkeys';
-import { createRecoveryCodes, unusedRecoveryCodes } from '$lib/server/auth/recovery-codes';
-import { record, tooMany, unrecord } from '$lib/server/auth/rate-limit';
-import { GOALS, getGoal } from '$lib/server/habit/progress';
-import { setSetting } from '$lib/server/settings';
-import { getReviewCap, MAX_REVIEW_CAP, parseCap } from '$lib/server/progress/review-cap';
+import { deleteUserById } from '#lib/server/auth/user-repo.ts';
+import { endSessionCookie, grantProof, hasProof } from '#lib/server/auth/session.ts';
+import { verifyPassword } from '#lib/server/auth/password.ts';
+import { listPasskeys, removePasskey } from '#lib/server/auth/passkeys.ts';
+import { createRecoveryCodes, unusedRecoveryCodes } from '#lib/server/auth/recovery-codes.ts';
+import { record, tooMany, unrecord } from '#lib/server/auth/rate-limit.ts';
+import { GOALS, getGoal } from '#lib/server/habit/progress.ts';
+import { setSetting } from '#lib/server/settings.ts';
+import { getReviewCap, MAX_REVIEW_CAP, parseCap } from '#lib/server/progress/review-cap.ts';
 
 const CONFIRM_AGAIN = 'That was a while ago. Confirm that it is you again.';
 

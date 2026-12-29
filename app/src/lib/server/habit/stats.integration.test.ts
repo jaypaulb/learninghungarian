@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
-import { useOwnDatabase } from '$lib/server/db/own-database';
+import { getDb } from '#lib/server/db/index.ts';
+import { users } from '#lib/server/db/schema.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
 import { load } from '../../../routes/admin/stats/+page.server';
 import { addDays } from './test-days';
 import { ownerStats } from './stats';
 
-vi.mock('$lib/server/feedback/admin', () => ({ isAdminEmail: (email: string) => email === 'admin@example.com' }));
+vi.mock('#lib/server/feedback/admin.ts', () => ({ isAdminEmail: (email: string) => email === 'admin@example.com' }));
 
 describe.skipIf(!process.env.DATABASE_URL)('owner statistics', () => {
   useOwnDatabase('stats');

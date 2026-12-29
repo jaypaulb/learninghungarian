@@ -1,8 +1,8 @@
 <script lang="ts">
   import { invalidate } from '$app/navigation';
-  import Meta from '$lib/seo/Meta.svelte';
-  import DrillRound from '$lib/drills/DrillRound.svelte';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import DrillRound from '#lib/drills/DrillRound.svelte';
+  import KeyboardSwitch from '#lib/word/KeyboardSwitch.svelte';
   let { data } = $props();
 </script>
 

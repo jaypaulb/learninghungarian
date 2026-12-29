@@ -1,13 +1,13 @@
 import { and, count, desc, eq, gte } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { users, writingSubmissions } from '$lib/server/db/schema';
-import { aiAvailable, AiUnavailableError } from '$lib/server/ai/provider';
-import { QuotaError } from '$lib/server/ai/metering';
-import { review } from '$lib/server/ai/writing';
-import { spell } from '$lib/server/nlp/client';
-import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
-import { updateSkills } from '$lib/server/progress/skills';
-import { DAILY_SUBMISSIONS, type WritingFeedback, type WritingScores } from '$lib/writing';
+import { getDb } from '#lib/server/db/index.ts';
+import { users, writingSubmissions } from '#lib/server/db/schema.ts';
+import { aiAvailable, AiUnavailableError } from '#lib/server/ai/provider.ts';
+import { QuotaError } from '#lib/server/ai/metering.ts';
+import { review } from '#lib/server/ai/writing.ts';
+import { spell } from '#lib/server/nlp/client.ts';
+import { logEvent, type EventOptions } from '#lib/server/progress/attempt-log.ts';
+import { updateSkills } from '#lib/server/progress/skills.ts';
+import { DAILY_SUBMISSIONS, type WritingFeedback, type WritingScores } from '#lib/writing.ts';
 import type { WritingPrompt } from './prompts';
 
 export class SubmissionLimitError extends Error {}

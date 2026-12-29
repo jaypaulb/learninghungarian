@@ -1,10 +1,10 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { cleanEmail } from '$lib/server/auth/credentials';
-import { findByEmail } from '$lib/server/auth/credentials';
-import { verifyPassword } from '$lib/server/auth/password';
-import { createSession } from '$lib/server/auth/session';
-import { tooMany, record, unrecord } from '$lib/server/auth/rate-limit';
+import { cleanEmail } from '#lib/server/auth/credentials.ts';
+import { findByEmail } from '#lib/server/auth/credentials.ts';
+import { verifyPassword } from '#lib/server/auth/password.ts';
+import { createSession } from '#lib/server/auth/session.ts';
+import { tooMany, record, unrecord } from '#lib/server/auth/rate-limit.ts';
 
 export const load: PageServerLoad = ({ locals }) => {
   if (locals.user) throw redirect(303, '/learn');

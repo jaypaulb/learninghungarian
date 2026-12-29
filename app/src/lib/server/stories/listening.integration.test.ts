@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { attemptLog, lessonProgress, stories, storySentences } from '$lib/server/db/schema';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { attemptLog, lessonProgress, stories, storySentences } from '#lib/server/db/schema.ts';
 import { POST } from '../../../routes/api/attempts/+server';
 import { listeningStory, recordDictation } from './listening';
 

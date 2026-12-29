@@ -4,13 +4,13 @@
 
 ## Design
 
-- **`$lib/engine/validate.ts`** — pure functions, exhaustively unit-tested:
+- **`#lib/engine/validate.ts`** — pure functions, exhaustively unit-tested:
   `classifyAnswer(input, expected) → 'correct' | 'accent' | 'wrong'`.
   Normalization: trim, lowercase, collapse whitespace. `'accent'` = equal
   after stripping Hungarian diacritics (á é í ó ö ő ú ü ű) but not equal
   before — the learner has the right word, wrong orthography. Distinct
   feedback per class (spec §5).
-- **Components** (`$lib/engine/components/`): FillBlank, Mcq, Dropdown,
+- **Components** (`#lib/engine/components/`): FillBlank, Mcq, Dropdown,
   CardFlip (self-graded), SentenceBuild (click-to-place word tiles —
   keyboard-accessible, no drag-drop dependency), Transform, Dialogue
   (sequential gaps). Shared contract: `{ payload, onResult(outcome) }`;

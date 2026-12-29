@@ -1,4 +1,4 @@
-import { dueToday } from '$lib/server/progress/review-cap';
+import { dueToday } from '#lib/server/progress/review-cap.ts';
 import type { TodayCardSource } from '..';
 
 export default {

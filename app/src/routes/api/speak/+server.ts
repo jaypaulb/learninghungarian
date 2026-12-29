@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { DayLimitError, MAX_SPEAK_CHARS, speak } from '$lib/server/speech/tts';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
+import { DayLimitError, MAX_SPEAK_CHARS, speak } from '#lib/server/speech/tts.ts';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');

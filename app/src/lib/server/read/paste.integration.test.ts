@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PASTE_MAX, PASTES_PER_HOUR } from '$lib/read/paste';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { dictEntries, dictForms, userLemmaState, users } from '$lib/server/db/schema';
+import { PASTE_MAX, PASTES_PER_HOUR } from '#lib/read/paste.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { dictEntries, dictForms, userLemmaState, users } from '#lib/server/db/schema.ts';
 import { POST } from '../../../routes/api/read/analyze/+server';
 
-vi.mock('$lib/features', () => ({ isSwitchedOff: () => false }));
+vi.mock('#lib/features.ts', () => ({ isSwitchedOff: () => false }));
 
 /** Every row of every table, so that a changed row shows too. */
 async function everything() {

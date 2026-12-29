@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { isSwitchedOff } from '$lib/features';
-  import { ACCOUNT_COOKIE } from '$lib/account-marker';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { isSwitchedOff } from '#lib/features.ts';
+  import { ACCOUNT_COOKIE } from '#lib/account-marker.ts';
+  import Meta from '#lib/seo/Meta.svelte';
   import { enhance, type SubmitFunction } from '$app/forms';
   import { invalidateAll } from '$app/navigation';
   import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
   import { onMount, tick } from 'svelte';
-  import { addPasskey, passkeyProblem, usePasskey } from '$lib/passkeys';
+  import { addPasskey, passkeyProblem, usePasskey } from '#lib/passkeys.ts';
   let { data, form } = $props();
   let ready = $state(false);
 

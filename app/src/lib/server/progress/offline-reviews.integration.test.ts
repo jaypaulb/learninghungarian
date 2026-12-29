@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { reviewLog, userSrsState } from '$lib/server/db/schema';
-import { schedule, NEW_CARD } from '$lib/engine/scheduler';
-import { dueOffline } from '$lib/engine/offline-reviews';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { reviewLog, userSrsState } from '#lib/server/db/schema.ts';
+import { schedule, NEW_CARD } from '#lib/engine/scheduler.ts';
+import { dueOffline } from '#lib/engine/offline-reviews.ts';
 import { POST } from '../../../routes/api/review/+server';
 import { reviewQueue } from './review-queue';
 
-vi.mock('$lib/features', async (original) => ({ ...await original<typeof import('$lib/features')>(), OFFLINE_REVIEWS: true }));
+vi.mock('#lib/features.ts', async (original) => ({ ...await original<typeof import('#lib/features.ts')>(), OFFLINE_REVIEWS: true }));
 
 const day = 864e5;
 const key = { srsItemId: 'vocab:szia', skill: 'reading', modality: 'text', direction: 'production' };

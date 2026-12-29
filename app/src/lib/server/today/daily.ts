@@ -1,9 +1,9 @@
 import { eq, max, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { userDaily, users } from '$lib/server/db/schema';
-import { ANSWER_MS, REVIEW_MS } from '$lib/server/habit/activity';
-import type { Tx } from '$lib/server/progress/attempt-log';
-import type { Segment, Summary } from '$lib/session/session';
+import { getDb } from '#lib/server/db/index.ts';
+import { userDaily, users } from '#lib/server/db/schema.ts';
+import { ANSWER_MS, REVIEW_MS } from '#lib/server/habit/activity.ts';
+import type { Tx } from '#lib/server/progress/attempt-log.ts';
+import type { Segment, Summary } from '#lib/session/session.ts';
 
 const DAY_MS = 864e5;
 

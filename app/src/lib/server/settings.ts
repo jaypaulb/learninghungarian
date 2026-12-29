@@ -1,6 +1,6 @@
 import { eq, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { userSettings } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { userSettings } from '#lib/server/db/schema.ts';
 
 /** One preference of one learner, or `fallback` if it was never set. */
 export async function getSetting<T>(userId: string, key: string, fallback: T): Promise<T> {

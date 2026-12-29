@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import StatusBadge from '$lib/content/StatusBadge.svelte';
-  import { address, LENGTHS, SERIES, STRETCH_BELOW, type Filters } from '$lib/read/library';
-  import Meta from '$lib/seo/Meta.svelte';
+  import StatusBadge from '#lib/content/StatusBadge.svelte';
+  import { address, LENGTHS, SERIES, STRETCH_BELOW, type Filters } from '#lib/read/library.ts';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data } = $props();
 
   const STATE = { new: 'Not started', started: 'Started', finished: 'Finished' };

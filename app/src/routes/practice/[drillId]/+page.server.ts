@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getDrill } from '$lib/server/drills/hub';
-import { buildRound } from '$lib/server/drills/round';
+import { getDrill } from '#lib/server/drills/hub.ts';
+import { buildRound } from '#lib/server/drills/round.ts';
 
 export const load: PageServerLoad = async ({ params, locals, depends }) => {
   depends('drill:round');

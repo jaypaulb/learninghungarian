@@ -1,9 +1,9 @@
 import { eq, inArray, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { exerciseProgress, exercises } from '$lib/server/db/schema';
-import type { AnswerClass } from '$lib/engine/validate';
+import { getDb } from '#lib/server/db/index.ts';
+import { exerciseProgress, exercises } from '#lib/server/db/schema.ts';
+import type { AnswerClass } from '#lib/engine/validate.ts';
 import { recordAttemptIn } from './record-attempt';
-import type { SelfGrade } from '$lib/engine/scheduler';
+import type { SelfGrade } from '#lib/engine/scheduler.ts';
 
 export type MergeEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: Date; selfGraded?: SelfGrade };
 

@@ -1,6 +1,6 @@
-import { LEECH_LAPSES, ratingFor, schedule, type CardState, type SelfGrade } from '$lib/engine/scheduler';
-import type { AnswerClass } from '$lib/engine/validate';
-import type { Waiting } from '$lib/offline/db';
+import { LEECH_LAPSES, ratingFor, schedule, type CardState, type SelfGrade } from '#lib/engine/scheduler.ts';
+import type { AnswerClass } from '#lib/engine/validate.ts';
+import type { Waiting } from '#lib/offline/db.ts';
 
 export function gradeOffline(state: CardState, answer: AnswerClass, selfGraded: SelfGrade | undefined, at: Date) {
   const next = schedule(state, ratingFor(answer, selfGraded), at);

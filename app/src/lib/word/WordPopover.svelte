@@ -1,7 +1,7 @@
 <script module lang="ts">
-  import type { Candidate, Resolution } from '$lib/server/dict/lookup';
-  import type { WordState } from '$lib/server/words/state';
-  import type { WordMedia } from '$lib/server/dict/media';
+  import type { Candidate, Resolution } from '#lib/server/dict/lookup.ts';
+  import type { WordState } from '#lib/server/words/state.ts';
+  import type { WordMedia } from '#lib/server/dict/media.ts';
   import WordAudio from './WordAudio.svelte';
   // Not loaded on its own: a tap is one request.
   import WordActions, { remember } from './WordActions.svelte';
@@ -27,7 +27,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
-  import { isSwitchedOff } from '$lib/features';
+  import { isSwitchedOff } from '#lib/features.ts';
 
   let {
     word,

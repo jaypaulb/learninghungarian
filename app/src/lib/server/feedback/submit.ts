@@ -1,5 +1,5 @@
-import { getDb } from '$lib/server/db';
-import { feedback, lessons } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { feedback, lessons } from '#lib/server/db/schema.ts';
 import { eq, and, gte, sql } from 'drizzle-orm';
 
 const MAX_LENGTH = 2000;

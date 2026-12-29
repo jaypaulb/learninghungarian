@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { getSetting, setSetting } from './settings';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 
 describe.skipIf(!process.env.DATABASE_URL)('settings', () => {
   let userId: string;

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { NEW_CARD } from '$lib/engine/scheduler';
+import { NEW_CARD } from '#lib/engine/scheduler.ts';
 import { dueOffline } from './offline-reviews';
 
 const now = new Date('2026-01-03T09:00:00Z');

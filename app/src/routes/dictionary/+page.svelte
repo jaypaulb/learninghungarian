@@ -1,9 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { Snapshot } from './$types';
-  import SearchBox from '$lib/dictionary/SearchBox.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { entryPath } from '$lib/word/entry';
+  import SearchBox from '#lib/dictionary/SearchBox.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { entryPath } from '#lib/word/entry.ts';
 
   let { data } = $props();
   let query = $state(untrack(() => data.q));

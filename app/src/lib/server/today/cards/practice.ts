@@ -1,4 +1,4 @@
-import { suggestedDrills } from '$lib/server/drills/hub';
+import { suggestedDrills } from '#lib/server/drills/hub.ts';
 import type { TodayCardSource } from '..';
 
 export default {

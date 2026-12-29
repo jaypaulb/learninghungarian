@@ -1,10 +1,10 @@
 import type { LayoutServerLoad } from './$types';
-import { dictionaryLoaded } from '$lib/server/dict/loaded';
-import { placementServed } from '$lib/server/placement';
-import { canReview } from '$lib/server/reviews/access';
-import { languageChoice, messages } from '$lib/server/i18n';
-import { pronunciationOn } from '$lib/server/pron/client';
-import { recordingNotice } from '$lib/server/speech/stt';
+import { dictionaryLoaded } from '#lib/server/dict/loaded.ts';
+import { placementServed } from '#lib/server/placement.ts';
+import { canReview } from '#lib/server/reviews/access.ts';
+import { languageChoice, messages } from '#lib/server/i18n.ts';
+import { pronunciationOn } from '#lib/server/pron/client.ts';
+import { recordingNotice } from '#lib/server/speech/stt.ts';
 
 export const load: LayoutServerLoad = async ({ locals }) => ({
   user: locals.user ? { id: locals.user.id, email: locals.user.email, reviewer: canReview(locals.user) } : null,

@@ -1,6 +1,6 @@
 import { and, asc, count, eq, ne } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { grammarTopics } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { grammarTopics } from '#lib/server/db/schema.ts';
 import { registerSitemapSource } from '../sitemap';
 
 // The index, then every published page.

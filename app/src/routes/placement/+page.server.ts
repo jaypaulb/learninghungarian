@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getPlacement, PLACEMENT_ITEMS, placementServed, publishedLessons } from '$lib/server/placement';
+import { getPlacement, PLACEMENT_ITEMS, placementServed, publishedLessons } from '#lib/server/placement.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
   if (!placementServed) error(404, 'Not found');

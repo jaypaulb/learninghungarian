@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { download } from '$lib/server/exports';
+import { download } from '#lib/server/exports.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params }) => {

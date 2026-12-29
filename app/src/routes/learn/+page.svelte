@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { page } from '$app/state';
-  import InEnglish from '$lib/content/InEnglish.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import InEnglish from '#lib/content/InEnglish.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data } = $props();
   const statusLabel: Record<string, { text: string; cls: string }> = {
     draft: { text: /* i18n */ 'draft', cls: 'bg-warning-tint text-warning-strong' },

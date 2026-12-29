@@ -1,9 +1,9 @@
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
-import { isSwitchedOff } from '$lib/features';
-import { learnerTurns, MAX_LEARNER_CHARS } from '$lib/conversation';
-import { AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
+import { isSwitchedOff } from '#lib/features.ts';
+import { learnerTurns, MAX_LEARNER_CHARS } from '#lib/conversation.ts';
+import { AiReplyError, AiUnavailableError } from '#lib/server/ai/provider.ts';
 import {
   addWord,
   conversationAvailable,
@@ -13,9 +13,9 @@ import {
   finish,
   openSession,
   say
-} from '$lib/server/ai/conversation';
-import { QuotaError } from '$lib/server/ai/metering';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
+} from '#lib/server/ai/conversation.ts';
+import { QuotaError } from '#lib/server/ai/metering.ts';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
 
 const session = { sessionId: z.guid() };
 const wire = z.discriminatedUnion('action', [

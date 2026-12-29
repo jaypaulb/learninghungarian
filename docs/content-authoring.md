@@ -326,7 +326,7 @@ A new `ask` needs no table, page or endpoint, only:
 3. if it has audio: its strings in the `audioStrings` of `drills` (`app/scripts/content-types.mjs`), and the clip addresses added in `importAll`;
 4. a test of each, and a line here.
 
-To put a round on another page, load `buildRound(drillId, userId, size)` on the server and pass the items to `DrillRound` (`$lib/drills/DrillRound.svelte`), as `routes/practice/[drillId]` does.
+To put a round on another page, load `buildRound(drillId, userId, size)` on the server and pass the items to `DrillRound` (`#lib/drills/DrillRound.svelte`), as `routes/practice/[drillId]` does.
 
 ## Grammar guide pages
 

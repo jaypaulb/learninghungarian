@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { destinationsFor } from '$lib/features';
+import { destinationsFor } from '#lib/features.ts';
 import { pickSources, type TodayCardSource } from './index';
 
 const source = (area: TodayCardSource['area'], order: number): TodayCardSource => ({ area, order, load: async () => null });

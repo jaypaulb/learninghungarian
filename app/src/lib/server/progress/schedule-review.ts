@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { and, eq, isNotNull, sql, type SQLWrapper } from 'drizzle-orm';
-import { reviewLog, srsItems, userSrsState } from '$lib/server/db/schema';
-import { OFFLINE_REVIEWS } from '$lib/features';
-import { LEECH_LAPSES, convertFromSm2, NEW_CARD, schedule, type CardState, type ReviewRating } from '$lib/engine/scheduler';
+import { reviewLog, srsItems, userSrsState } from '#lib/server/db/schema.ts';
+import { OFFLINE_REVIEWS } from '#lib/features.ts';
+import { LEECH_LAPSES, convertFromSm2, NEW_CARD, schedule, type CardState, type ReviewRating } from '#lib/engine/scheduler.ts';
 import type { Tx } from './attempt-log';
 
 /** With the user and the item, this names one card. */

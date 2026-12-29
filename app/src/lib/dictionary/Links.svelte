@@ -1,6 +1,6 @@
 <!-- A titled list of links to other parts of the course; nothing when it is empty. -->
 <script lang="ts">
-  import Endings from '$lib/content/Endings.svelte';
+  import Endings from '#lib/content/Endings.svelte';
   let { id, title, links }: { id: string; title: string; links: { href: string; text: string }[] } = $props();
 </script>
 

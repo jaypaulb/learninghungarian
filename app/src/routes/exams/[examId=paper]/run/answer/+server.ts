@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { readEventOptions } from '$lib/server/progress/attempt-log';
-import { changeAttempt, requireRunning, saveAnswers } from '$lib/server/exams';
+import { readEventOptions } from '#lib/server/progress/attempt-log.ts';
+import { changeAttempt, requireRunning, saveAnswers } from '#lib/server/exams/index.ts';
 
 export const POST: RequestHandler = async ({ locals, params, request }) => {
   if (!locals.user) error(401, 'Not signed in');

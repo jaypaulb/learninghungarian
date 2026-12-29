@@ -1,11 +1,11 @@
 import { error, json } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
-import { getDb } from '$lib/server/db';
-import { exercises } from '$lib/server/db/schema';
-import { pronunciationOn, saidOther, sentenceHint } from '$lib/server/pron/client';
-import { toWav } from '$lib/server/speech/audio';
-import { recordingForm, recordingIn, refuseLargeRecording } from '$lib/server/speech/recording';
+import { getDb } from '#lib/server/db/index.ts';
+import { exercises } from '#lib/server/db/schema.ts';
+import { pronunciationOn, saidOther, sentenceHint } from '#lib/server/pron/client.ts';
+import { toWav } from '#lib/server/speech/audio.ts';
+import { recordingForm, recordingIn, refuseLargeRecording } from '#lib/server/speech/recording.ts';
 
 // Of this process: recordings being converted, or waiting for the service. One more gets no hint.
 const MOST_AT_ONCE = 4;

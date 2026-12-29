@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { changeAttempt, requireRunning } from '$lib/server/exams';
-import { speakingAvailable } from '$lib/server/exams/speaking';
-import { readRecording, refuseLargeRecording } from '$lib/server/speech/recording';
+import { changeAttempt, requireRunning } from '#lib/server/exams/index.ts';
+import { speakingAvailable } from '#lib/server/exams/speaking.ts';
+import { readRecording, refuseLargeRecording } from '#lib/server/speech/recording.ts';
 
 // A recording is read only while the learner is sitting a speaking section that can use it.
 export const POST: RequestHandler = async ({ locals, params, request, url }) => {

@@ -1,6 +1,6 @@
-import { ACCOUNT_COOKIE, NOBODY, SHOWN_LANG_COOKIE } from '$lib/account-marker';
-import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '$lib/guest-progress';
-import { translator, type Messages, type Translate } from '$lib/translator';
+import { ACCOUNT_COOKIE, NOBODY, SHOWN_LANG_COOKIE } from '#lib/account-marker.ts';
+import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '#lib/guest-progress.ts';
+import { translator, type Messages, type Translate } from '#lib/translator.ts';
 import type { SavedPage } from './db';
 
 /** The texts of this file in the other languages, put in by `vite.config.ts`: without a connection there is nobody to ask for them. */

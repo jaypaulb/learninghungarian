@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   // What happens to answers given before signing in. A new account, or one with no answers, gets
   // them at once. An account with answers of its own is asked first.
   import { afterNavigate, invalidateAll } from '$app/navigation';
-  import { allowGuestMerge, claimGuest, clearGuest, GUEST_BATCH, guestEvents, guestOwner, removeGuestEvents } from '$lib/guest-progress';
+  import { allowGuestMerge, claimGuest, clearGuest, GUEST_BATCH, guestEvents, guestOwner, removeGuestEvents } from '#lib/guest-progress.ts';
 
   let { userId }: { userId?: string } = $props();
 

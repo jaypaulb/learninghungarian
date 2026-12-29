@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { outline } from '$lib/engine/exam-rules';
-import { aiAvailable } from '$lib/server/ai/provider';
-import { attemptsFor, requirePaper } from '$lib/server/exams';
+import { outline } from '#lib/engine/exam-rules.ts';
+import { aiAvailable } from '#lib/server/ai/provider.ts';
+import { attemptsFor, requirePaper } from '#lib/server/exams/index.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   const paper = await requirePaper(params.examId);

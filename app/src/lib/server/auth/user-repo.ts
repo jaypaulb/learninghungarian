@@ -1,6 +1,6 @@
-import { getDb } from '$lib/server/db';
-import { users, type User } from '$lib/server/db/schema';
-import { USER_DATA } from '$lib/server/db/user-data';
+import { getDb } from '#lib/server/db/index.ts';
+import { users, type User } from '#lib/server/db/schema.ts';
+import { USER_DATA } from '#lib/server/db/user-data.ts';
 import { eq } from 'drizzle-orm';
 
 /**

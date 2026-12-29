@@ -1,6 +1,6 @@
 <script lang="ts">
-  import HabitLine from '$lib/habit/HabitLine.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import HabitLine from '#lib/habit/HabitLine.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data } = $props();
   const p = $derived(data.progress);
   const numbers = $derived([

@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { destroySession } from '$lib/server/auth/session';
+import { destroySession } from '#lib/server/auth/session.ts';
 
 export const POST: RequestHandler = async ({ cookies }) => {
   await destroySession(cookies);

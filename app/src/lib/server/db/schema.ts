@@ -345,7 +345,7 @@ export const attemptLog = pgTable(
   (t) => [unique().on(t.userId, t.eventId), index().on(t.userId, t.occurredAt)]
 );
 
-// Small per-learner preferences, read and written through $lib/server/settings.ts.
+// Small per-learner preferences, read and written through #lib/server/settings.ts.
 export const userSettings = pgTable('user_settings', {
   userId: uuid('user_id')
     .primaryKey()
@@ -353,8 +353,8 @@ export const userSettings = pgTable('user_settings', {
   data: jsonb('data').$type<Record<string, unknown>>().notNull().default({})
 });
 
-// What each learner did, per day (UTC). $lib/server/habit/activity.ts adds what every answer, finished
-// story, lesson and drill is worth; $lib/server/today/daily.ts adds the rest of the time of a Today
+// What each learner did, per day (UTC). #lib/server/habit/activity.ts adds what every answer, finished
+// story, lesson and drill is worth; #lib/server/today/daily.ts adds the rest of the time of a Today
 // session. `reviews` and `exercises` are those done in sessions only.
 // `minutes` comes from the milliseconds, so that many short stretches are not each rounded down.
 // `countedUntil`: time up to here has been counted. Only later time is added, so the same moment

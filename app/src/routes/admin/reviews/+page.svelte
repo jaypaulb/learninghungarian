@@ -1,6 +1,6 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data, form } = $props();
 
   const columns = ['items', 'confirmed', 'flagged', 'remaining'] as const;

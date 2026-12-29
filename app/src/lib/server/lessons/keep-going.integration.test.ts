@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
-import { getDb } from '$lib/server/db';
-import { drills } from '$lib/server/db/schema';
+import { isSwitchedOff } from '#lib/features.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { drills } from '#lib/server/db/schema.ts';
 import { keepGoing } from './keep-going';
 
-vi.mock('$lib/features', () => ({ isSwitchedOff: vi.fn(() => false) }));
+vi.mock('#lib/features.ts', () => ({ isSwitchedOff: vi.fn(() => false) }));
 afterEach(() => void vi.mocked(isSwitchedOff).mockReset().mockReturnValue(false));
 
 const links = {

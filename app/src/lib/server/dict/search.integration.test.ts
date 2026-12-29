@@ -1,17 +1,17 @@
 import { eq, sql } from 'drizzle-orm';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { dictEntries, dictForms, exercises, exerciseSrsItems, grammarTopics, lessons, modules, sentenceLemmas, sentences, srsItems } from '$lib/server/db/schema';
-import { stripDiacritics } from '$lib/engine/validate';
-import { sitemap } from '$lib/server/seo/sitemap';
-import '$lib/server/seo/sources/dictionary';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { dictEntries, dictForms, exercises, exerciseSrsItems, grammarTopics, lessons, modules, sentenceLemmas, sentences, srsItems } from '#lib/server/db/schema.ts';
+import { stripDiacritics } from '#lib/engine/validate.ts';
+import { sitemap } from '#lib/server/seo/sitemap.ts';
+import '#lib/server/seo/sources/dictionary.ts';
 import { GET } from '../../../routes/api/dictionary/+server';
 import { candidates, resolve } from './lookup';
 import { wordSections } from './page';
 import { MAX_QUERY, search, starterWords } from './search';
 
-vi.mock('$lib/features', () => ({ isSwitchedOff: () => false }));
+vi.mock('#lib/features.ts', () => ({ isSwitchedOff: () => false }));
 
 // A dictionary of a few words, so that ranks, order and counts are known.
 describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { timeout: 30_000 }, () => {

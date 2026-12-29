@@ -1,4 +1,4 @@
-import { isSwitchedOff } from '$lib/features';
+import { isSwitchedOff } from '#lib/features.ts';
 
 /** One public address. `path` starts with `/`; `lastmod` is a date such as 2026-12-31. */
 export type SitemapEntry = { path: string; lastmod?: string };

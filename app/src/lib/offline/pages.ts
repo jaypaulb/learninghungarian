@@ -1,8 +1,8 @@
 // Saving pages for use without a connection. The page does it, not the service worker: browsers stop a
 // worker that takes long, and a story's recordings on a slow connection do. The worker serves them.
-import { ACCOUNT_COOKIE, NOBODY, readCookie, SHOWN_LANG_COOKIE } from '$lib/account-marker';
+import { ACCOUNT_COOKIE, NOBODY, readCookie, SHOWN_LANG_COOKIE } from '#lib/account-marker.ts';
 import { offlineReviews } from './enabled';
-import { withBase, type Voice } from '$lib/voice';
+import { withBase, type Voice } from '#lib/voice.ts';
 import { placesOf, filesIn } from './audio';
 import { all, alone, FILES, generation, get, putPage, remove, SHELL, swept, Wiped, type SavedPage } from './db';
 

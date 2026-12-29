@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
-import { monthBudget } from '$lib/server/ai/budget';
-import { callsByJob } from '$lib/server/ai/metering';
-import { JOBS, routeFor } from '$lib/server/ai/routes';
-import { isAdminEmail } from '$lib/server/feedback/admin';
+import { monthBudget } from '#lib/server/ai/budget.ts';
+import { callsByJob } from '#lib/server/ai/metering.ts';
+import { JOBS, routeFor } from '#lib/server/ai/routes.ts';
+import { isAdminEmail } from '#lib/server/feedback/admin.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

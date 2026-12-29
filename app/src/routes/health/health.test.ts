@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db/index.ts', () => ({
   checkDbConnection: vi.fn()
 }));
 
-import { checkDbConnection } from '$lib/server/db';
+import { checkDbConnection } from '#lib/server/db/index.ts';
 import { GET } from './+server';
 
 describe('GET /health', () => {

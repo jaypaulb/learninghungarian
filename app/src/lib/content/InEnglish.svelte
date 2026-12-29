@@ -1,7 +1,7 @@
 <!-- Said at a part of a translated page that is in English, because it has no usable translation. A page that is all in English says so once, at its top (TranslationNote). -->
 <script lang="ts">
   import { page } from '$app/state';
-  import { isTranslated, t } from '$lib/i18n';
+  import { isTranslated, t } from '#lib/i18n.ts';
 
   let { textLang }: { textLang?: string } = $props();
 </script>

@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { eq, inArray } from 'drizzle-orm';
 import { afterAll, describe, expect, it } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms } from '#lib/server/db/schema.ts';
 import { liveEntries, liveForms } from './live';
 
 describe.skipIf(!process.env.DATABASE_URL)('live dictionary reads', () => {

@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { addToReview } from '$lib/server/stories/ending';
-import { bounded, jsonBody } from '$lib/server/words/request';
+import { addToReview } from '#lib/server/stories/ending.ts';
+import { bounded, jsonBody } from '#lib/server/words/request.ts';
 
 /** `{ cardId }` adds that word or phrase of the story to the learner's review; `{}` adds them all. */
 export const POST: RequestHandler = async ({ locals, params, request }) => {

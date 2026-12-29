@@ -1,6 +1,6 @@
 import { and, asc, count, isNull, ne } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { drills } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { drills } from '#lib/server/db/schema.ts';
 import { registerSitemapSource } from '../sitemap';
 
 // The hub, then every published drill.

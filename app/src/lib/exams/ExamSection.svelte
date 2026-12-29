@@ -1,7 +1,7 @@
 <script lang="ts">
   // The section being sat: its clock, its questions and the way out of it.
   import { onMount, tick } from 'svelte';
-  import { GRACE_MS, type Answer, type Answers, type publicSection } from '$lib/engine/exam-rules';
+  import { GRACE_MS, type Answer, type Answers, type publicSection } from '#lib/engine/exam-rules.ts';
   import ExamItem from './ExamItem.svelte';
   import ExamRecording from './ExamRecording.svelte';
   import { RUN_TEXT } from './run-text';

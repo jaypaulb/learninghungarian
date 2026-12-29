@@ -1,8 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { LANGUAGES } from '$lib/features';
-import { isLang, LANG_COOKIE, LANG_SETTING, syncShownLanguage, YEAR } from '$lib/server/i18n';
-import { setSetting } from '$lib/server/settings';
+import { LANGUAGES } from '#lib/features.ts';
+import { isLang, LANG_COOKIE, LANG_SETTING, syncShownLanguage, YEAR } from '#lib/server/i18n.ts';
+import { setSetting } from '#lib/server/settings.ts';
 
 /** The language of the explanations, from LanguageChoice.svelte: kept in the account, and in this browser for when nobody is signed in. */
 export const POST: RequestHandler = async ({ request, url, locals, cookies }) => {

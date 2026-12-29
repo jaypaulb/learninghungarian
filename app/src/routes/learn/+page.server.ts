@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
-import { getDb } from '$lib/server/db';
-import { modules, lessons, lessonProgress, assessments } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { modules, lessons, lessonProgress, assessments } from '#lib/server/db/schema.ts';
 import { asc, eq } from 'drizzle-orm';
-import { courseTexts, pageLanguage } from '$lib/server/i18n';
-import { verifiedOwners } from '$lib/server/reviews/status';
+import { courseTexts, pageLanguage } from '#lib/server/i18n.ts';
+import { verifiedOwners } from '#lib/server/reviews/status.ts';
 
 export const load: PageServerLoad = async (event) => {
   const { locals } = event;

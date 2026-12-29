@@ -253,7 +253,7 @@ Keep personalised routes out of that list. See the [runbook](runbooks/hal-deploy
 
 ## Without a connection
 
-`app/src/lib/offline/` and `app/src/service-worker.ts`, switched on by `offline` in `PUBLIC_FEATURES` (see "Switching on an area of the menu"). The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
+`app/src/lib/offline/` and `app/src/service-worker/index.ts`, switched on by `offline` in `PUBLIC_FEATURES` (see "Switching on an area of the menu"). The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
 
 - **Saved pages** are in IndexedDB (`lh-offline`) with their owner, the account's marker or `none`, and the worker shows them only to that owner. It never decides itself who that is: it sends `askPage` (`fallback.ts`), which holds nothing private, reads the cookie, asks the worker for that account's copy and looks once more before it shows it. It writes only an answer with the worker's own header (`SAVED_ANSWER`), never something from the network. Do not read cookies in the worker: Firefox gives it old values there. The page saves them, not the worker, because browsers stop a worker that takes long. Recordings and pictures are in the cache `lh-files`. To make another kind of page savable, put `SaveOffline` on it and add its content version to `/api/offline` (a page that goes with another, as a story's dictation does, only goes in that one's `also`): a saved page is saved again when that version or the build changes.
 - **A saved page also has a language**, that of the site when it was saved, and so has its title (`titleLang`). It is shown and listed whatever is chosen now; where the two differ, the worker writes above the page in which language it was saved, and the lists say it beside the title. `refreshPages` saves it again in the language chosen, with its title. What is chosen now is always the cookie `lh_lang` (`SHOWN_LANG_COOKIE`, which the server keeps right), never what an open tab shows; `askPage` sends it to the worker with the account.
@@ -374,13 +374,17 @@ The package that builds an area:
 
 The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
 
-The guard is `app/src/hooks.ts`, and works by address. It does not cover routes outside the area's own address, such as `/api/...`: an endpoint that must stay dark calls `isSwitchedOff('/read')` from `$lib/features` and answers 404.
+The guard is `app/src/hooks.ts`, and works by address. It does not cover routes outside the area's own address, such as `/api/...`: an endpoint that must stay dark calls `isSwitchedOff('/read')` from `#lib/features.ts` and answers 404.
+
+## Library imports
+
+Inside `app/`, use the `#lib/*` subpath defined in `app/package.json` for files under `app/src/lib/`. Include the file extension and name directory entry points explicitly, for example `#lib/server/db/index.ts`. Node scripts, SvelteKit and tests use the same mapping. Tools outside the package use relative paths.
 
 ## Text in another language
 
 The interface and the explanations of lessons can be shown in the languages that have a folder in `app/i18n/` (German at present). [content-authoring.md](content-authoring.md), "Other languages", says what the files look like. In code:
 
-- **Text of the interface goes through `$t` from `$lib/i18n`:** `$t('Show answer')`, `$t('Step {n} of {total}', { n, total })`. The English text is the key, so there is nothing to register, and a text without a translation appears in English. Write the text out in the call, never a variable or a ternary inside it (`done ? $t('Saved') : $t('Save')`), because `npm run i18n:check` finds the texts by reading the source. Where a text is defined away from its call, put the comment `/* i18n */` directly before it, as in `features.ts`.
+- **Text of the interface goes through `$t` from `#lib/i18n.ts`:** `$t('Show answer')`, `$t('Step {n} of {total}', { n, total })`. The English text is the key, so there is nothing to register, and a text without a translation appears in English. Write the text out in the call, never a variable or a ternary inside it (`done ? $t('Saved') : $t('Save')`), because `npm run i18n:check` finds the texts by reading the source. Where a text is defined away from its call, put the comment `/* i18n */` directly before it, as in `features.ts`.
 - **On the server** `await translatorFor(locals.lang)` gives the same function. Pass it on as `t`, as the Today cards do; a function with other callers takes `t = english`. What the browser keeps, such as the steps of a Today session, holds what a text is made from and never the text: the language can change before it is shown (`stepName` in `session.ts`).
 - **Every text says what language it is in.** `$t.own` is the `lang` for what `$t` gives inside something in another language: put it on the outermost element of a component that untranslated pages use too. `$t.of(textLang)` is the `lang` for a text of the course: the server gives a title, a teaching block or an exercise `textLang` when it is translated, and without it the text is English. `Marked.svelte` shows a text that can be Hungarian with notes in brackets, and `around()` splits a sentence of the interface that has a text in another language in it. All of them give nothing for a reader of English.
 - **A part in English on a translated page says so there** (`InEnglish.svelte`): blocks, exercises, titles with objectives, questions of a worksheet.
@@ -444,7 +448,7 @@ A public page is one a visitor can open without signing in and that search engin
 
    Both functions must use the same filter, and list published things only. `lastmod` (`2026-12-31`) is optional.
 
-2. **Title and description.** Put `Meta` (`$lib/seo/Meta.svelte`) in the page, once. Never write `<title>`, a description or `og:` tags yourself, and never in a layout:
+2. **Title and description.** Put `Meta` (`#lib/seo/Meta.svelte`) in the page, once. Never write `<title>`, a description or `og:` tags yourself, and never in a layout:
 
    ```svelte
    <Meta title="{data.story.title} · Magyarul" description={data.story.summary} path="/read/{data.story.id}" />

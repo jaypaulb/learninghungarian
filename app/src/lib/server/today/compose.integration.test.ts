@@ -1,15 +1,15 @@
-import { english } from '$lib/i18n';
-import { stepName, type StepName } from '$lib/session/session';
+import { english } from '#lib/i18n.ts';
+import { stepName, type StepName } from '#lib/session/session.ts';
 import { randomUUID } from 'node:crypto';
 import { eq, inArray } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { assessments, attemptLog, contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
-import { recordAttempt, touchLesson } from '$lib/server/progress/record-attempt';
-import { levelEstimate } from '$lib/server/progress/skills';
-import { setSetting } from '$lib/server/settings';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { assessments, attemptLog, contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '#lib/server/db/schema.ts';
+import { recordAttempt, touchLesson } from '#lib/server/progress/record-attempt.ts';
+import { levelEstimate } from '#lib/server/progress/skills.ts';
+import { setSetting } from '#lib/server/settings.ts';
 import { composeSession } from './compose';
 import { currentLesson } from './current-lesson';
 

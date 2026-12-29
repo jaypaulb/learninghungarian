@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { addTopicWords, findTopic } from '$lib/server/exams/cultural';
-import { bounded, jsonBody } from '$lib/server/words/request';
+import { addTopicWords, findTopic } from '#lib/server/exams/cultural.ts';
+import { bounded, jsonBody } from '#lib/server/words/request.ts';
 
 /** `{ cardId }` adds that word of the topic to the learner's review; `{}` adds them all. */
 export const POST: RequestHandler = async ({ locals, params, request }) => {

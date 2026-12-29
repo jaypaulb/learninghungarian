@@ -1,5 +1,5 @@
-import { getDb } from '$lib/server/db';
-import { feedback, users } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { feedback, users } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 
 /**

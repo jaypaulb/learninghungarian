@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, gte, isNotNull, ne, or, sql, type SQL } from 'drizzle-orm';
-import type { getDb } from '$lib/server/db';
-import { lessonProgress, lessons, modules } from '$lib/server/db/schema';
-import { getPlacement, type PlacementResult } from '$lib/server/placement';
+import type { getDb } from '#lib/server/db/index.ts';
+import { lessonProgress, lessons, modules } from '#lib/server/db/schema.ts';
+import { getPlacement, type PlacementResult } from '#lib/server/placement.ts';
 
 type Lesson = { id: string; title: string };
 

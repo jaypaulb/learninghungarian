@@ -5,13 +5,13 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import pg from 'pg';
 import { parse, stringify } from 'yaml';
-import { recordAttempt } from '$lib/server/progress/record-attempt';
-import { findMistake } from '$lib/server/ai/explain';
-import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
-import { useOwnDatabase } from '$lib/server/db/own-database';
+import { recordAttempt } from '#lib/server/progress/record-attempt.ts';
+import { findMistake } from '#lib/server/ai/explain.ts';
+import { getOrCreateUserByEmail, deleteUserById } from '#lib/server/auth/user-repo.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
 import { GET as offlineVersions } from '../../../routes/api/offline/+server';
-import { recordDictation } from '$lib/server/stories/listening';
-import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
+import { recordDictation } from '#lib/server/stories/listening.ts';
+import { getStory, listStories, saveReading, storyProgress } from '#lib/server/stories/stories.ts';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 import { clipUrl } from '../../../../scripts/clip-url.mjs';
 import { hasVoice, loadManifest } from '../../../../scripts/audio-manifest.mjs';
@@ -20,8 +20,8 @@ import { recordPass } from '../../../../scripts/pass.mjs';
 import { passHash, storyLists } from '../../../../scripts/story-pass.mjs';
 
 const features = vi.hoisted(() => ({ readIsOff: false }));
-vi.mock('$lib/features', async (original) => ({
-  ...(await original<typeof import('$lib/features')>()),
+vi.mock('#lib/features.ts', async (original) => ({
+  ...(await original<typeof import('#lib/features.ts')>()),
   isSwitchedOff: (path: string) => path === '/read' && features.readIsOff
 }));
 

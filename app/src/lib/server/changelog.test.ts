@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { isDate } from '$lib/exams/plan';
+import { isDate } from '#lib/exams/plan.ts';
 import { changelog, whatsNew } from './changelog';
 
 it('changelog.yaml has one dated entry per release, newest first', () => {

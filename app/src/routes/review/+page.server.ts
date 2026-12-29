@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { isSwitchedOff } from '$lib/features';
-import { bringBack, reviewQueue, setAsideWords } from '$lib/server/progress/review-queue';
+import { isSwitchedOff } from '#lib/features.ts';
+import { bringBack, reviewQueue, setAsideWords } from '#lib/server/progress/review-queue.ts';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
   if (!locals.user) throw redirect(303, '/login');

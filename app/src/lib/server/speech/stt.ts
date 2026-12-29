@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 import { scribe, validKey } from '../../../../scripts/voices.mjs';
 import { recordingSeconds, toWav } from './audio';
 import { error } from '@sveltejs/kit';

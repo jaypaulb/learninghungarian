@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   import interLicence from '../../fonts/OFL.txt?url';
   let { data } = $props();
   // A package that starts using an outside source adds a row here and in NOTICE.md (rules: docs/licences.md).

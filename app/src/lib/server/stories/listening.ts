@@ -1,10 +1,10 @@
 /** Dictation and shadowing: a story's sentences that have audio, and the record of a dictated one. */
 import { error } from '@sveltejs/kit';
 import { and, eq, isNotNull } from 'drizzle-orm';
-import type { AnswerClass } from '$lib/engine/validate';
-import { getDb } from '$lib/server/db';
-import { stories, storySentences } from '$lib/server/db/schema';
-import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
+import type { AnswerClass } from '#lib/engine/validate.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { stories, storySentences } from '#lib/server/db/schema.ts';
+import { logEvent, type EventOptions } from '#lib/server/progress/attempt-log.ts';
 import { getStory, live } from './stories';
 
 /** A 404 if there is no such story. Only its sentences with a clip are offered, which may be none. */

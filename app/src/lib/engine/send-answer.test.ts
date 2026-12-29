@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
-import { forget, keep, waiting } from '$lib/offline/queue';
-import type { Waiting } from '$lib/offline/db';
+import { forget, keep, waiting } from '#lib/offline/queue.ts';
+import type { Waiting } from '#lib/offline/db.ts';
 import { answersSent, newAnswerEvent, sendAnswer, sendWaiting } from './send-answer';
 import { invalidateAll } from '$app/navigation';
 import { get } from 'svelte/store';
-import { unsaved } from '$lib/offline/status';
+import { unsaved } from '#lib/offline/status.ts';
 
 vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn() }));
 
 // The device's store, as a list. The real one is tested in e2e/offline.spec.ts.
 let stored: Waiting[] = [];
-vi.mock('$lib/offline/queue', () => ({
+vi.mock('#lib/offline/queue.ts', () => ({
   keep: vi.fn(async (event: Waiting) => void stored.push(event)),
   forget: vi.fn(async (ids: string[]) => void (stored = stored.filter((e) => !ids.includes(e.eventId)))),
   waiting: vi.fn(async (accountId: string) => stored.filter((e) => e.accountId === accountId))

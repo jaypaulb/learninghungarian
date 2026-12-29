@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import Verdict from './Verdict.svelte';
-  import Marked from '$lib/content/Marked.svelte';
-  import { classifyQuantity, type QuantityKind } from '$lib/engine/numbers-hu';
-  import { classifyAny, normalize, type AnswerClass } from '$lib/engine/validate';
+  import Marked from '#lib/content/Marked.svelte';
+  import { classifyQuantity, type QuantityKind } from '#lib/engine/numbers-hu.ts';
+  import { classifyAny, normalize, type AnswerClass } from '#lib/engine/validate.ts';
 
   let { payload, langs = {}, help, onResult }: { payload: { prompt: string; answer: string; accept?: string[]; translation?: string; hint?: string; quantity?: { of: QuantityKind; value: string; said: string; wordsOnly: boolean }; wide?: boolean }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 

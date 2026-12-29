@@ -1,6 +1,6 @@
 <!-- The tables of a word's forms; for a verb, first the rule for choosing between its two conjugations. -->
 <script lang="ts">
-  import type { WordSection } from '$lib/server/dict/page';
+  import type { WordSection } from '#lib/server/dict/page.ts';
   import ConjugationRule from './ConjugationRule.svelte';
   import InflectionTable from './InflectionTable.svelte';
 

@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { aiAvailable } from '$lib/server/ai/provider';
-import { contentTexts, pageLanguage } from '$lib/server/i18n';
-import { getDb } from '$lib/server/db';
-import { assessments, exercises } from '$lib/server/db/schema';
+import { aiAvailable } from '#lib/server/ai/provider.ts';
+import { contentTexts, pageLanguage } from '#lib/server/i18n.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { assessments, exercises } from '#lib/server/db/schema.ts';
 import { and, eq, asc, isNull } from 'drizzle-orm';
 
 export const load: PageServerLoad = async (event) => {

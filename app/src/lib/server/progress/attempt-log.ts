@@ -2,10 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { error } from '@sveltejs/kit';
 import { eq, and } from 'drizzle-orm';
 import { z } from 'zod';
-import type { getDb } from '$lib/server/db';
-import type { SelfGrade } from '$lib/engine/scheduler';
-import { attemptLog, users } from '$lib/server/db/schema';
-import { addToDay, answerMs } from '$lib/server/habit/activity';
+import type { getDb } from '#lib/server/db/index.ts';
+import type { SelfGrade } from '#lib/engine/scheduler.ts';
+import { attemptLog, users } from '#lib/server/db/schema.ts';
+import { addToDay, answerMs } from '#lib/server/habit/activity.ts';
 
 export type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
 type NewEvent = typeof attemptLog.$inferInsert;

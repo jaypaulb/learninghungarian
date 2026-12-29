@@ -1,9 +1,9 @@
 <script lang="ts">
-  import ExamNotice from '$lib/exams/ExamNotice.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { points } from '$lib/engine/exam-rules';
-  import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '$lib/exams/labels';
-  import SectionList from '$lib/exams/SectionList.svelte';
+  import ExamNotice from '#lib/exams/ExamNotice.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { points } from '#lib/engine/exam-rules.ts';
+  import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '#lib/exams/labels.ts';
+  import SectionList from '#lib/exams/SectionList.svelte';
 
   let { data } = $props();
   const open = $derived(data.attempts.some((a) => !a.finished));

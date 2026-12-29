@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+  import { t } from '#lib/i18n.ts';
+  import { FEEDBACK, type AnswerClass } from '#lib/engine/validate.ts';
 
   let { result, id = 'feedback', class: spacing = '' }: { result: AnswerClass | null; id?: string; class?: string } = $props();
 </script>

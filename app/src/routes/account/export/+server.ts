@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { exportUserData } from '$lib/server/db/user-data';
+import { exportUserData } from '#lib/server/db/user-data.ts';
 
 /**
  * GDPR data portability: everything we hold about the requesting user,

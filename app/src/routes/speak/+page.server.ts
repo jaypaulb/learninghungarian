@@ -1,8 +1,8 @@
 import { and, asc, eq, isNotNull, ne, isNull } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
-import { getDb } from '$lib/server/db';
-import { conversationAvailable } from '$lib/server/ai/conversation';
-import { conversationSessions, exercises, lessons, modules, scenarios } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { conversationAvailable } from '#lib/server/ai/conversation.ts';
+import { conversationSessions, exercises, lessons, modules, scenarios } from '#lib/server/db/schema.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
   const db = getDb();

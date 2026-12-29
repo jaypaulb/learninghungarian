@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { isSwitchedOff } from '$lib/features';
-import { episodes, rss } from '$lib/server/podcast';
+import { isSwitchedOff } from '#lib/features.ts';
+import { episodes, rss } from '#lib/server/podcast.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url }) => {

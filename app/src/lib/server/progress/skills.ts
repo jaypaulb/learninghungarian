@@ -1,8 +1,8 @@
 import { and, asc, eq, gte, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { userSkillState } from '$lib/server/db/schema';
-import type { AnswerClass } from '$lib/engine/validate';
-import { getPlacement } from '$lib/server/placement';
+import { getDb } from '#lib/server/db/index.ts';
+import { userSkillState } from '#lib/server/db/schema.ts';
+import type { AnswerClass } from '#lib/engine/validate.ts';
+import { getPlacement } from '#lib/server/placement.ts';
 
 type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
 

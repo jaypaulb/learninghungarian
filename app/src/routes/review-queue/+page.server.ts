@@ -1,7 +1,7 @@
 import { error, fail, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { requireReviewer } from '$lib/server/reviews/access';
-import { confirmedToday, lastAnswer, nextItem, recordReview, undoReview } from '$lib/server/reviews/queue';
+import { requireReviewer } from '#lib/server/reviews/access.ts';
+import { confirmedToday, lastAnswer, nextItem, recordReview, undoReview } from '#lib/server/reviews/queue.ts';
 
 /** The ids passed over, from the address: nothing is stored about a skipped sentence. */
 const skipped = (url: URL) =>

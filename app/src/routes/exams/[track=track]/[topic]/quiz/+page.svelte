@@ -1,9 +1,9 @@
 <script lang="ts">
-  import ExamNotice from '$lib/exams/ExamNotice.svelte';
-  import { EXAM_NOTES, STATUS_LABELS } from '$lib/exams/labels';
-  import { TRACKS } from '$lib/exams/tracks';
-  import QuizQuestion from '$lib/exams/QuizQuestion.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import ExamNotice from '#lib/exams/ExamNotice.svelte';
+  import { EXAM_NOTES, STATUS_LABELS } from '#lib/exams/labels.ts';
+  import { TRACKS } from '#lib/exams/tracks.ts';
+  import QuizQuestion from '#lib/exams/QuizQuestion.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   const topic = $derived(data.topic);

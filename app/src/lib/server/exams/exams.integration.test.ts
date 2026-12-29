@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { attemptLog, examAttempts, users } from '$lib/server/db/schema';
-import { exportUserData } from '$lib/server/db/user-data';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getDb } from '#lib/server/db/index.ts';
+import { attemptLog, examAttempts, users } from '#lib/server/db/schema.ts';
+import { exportUserData } from '#lib/server/db/user-data.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import { changeAttempt, requirePaper, saveAnswers, startAttempt, startSection } from '.';
-import { GRACE_MS } from '$lib/engine/exam-rules';
+import { GRACE_MS } from '#lib/engine/exam-rules.ts';
 
 // Needs the imported fixture paper (drafts), which dev-setup.sh provides.
 describe.skipIf(!process.env.DATABASE_URL)('exam attempts', () => {

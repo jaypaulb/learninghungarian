@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { tick } from 'svelte';
   import { page } from '$app/state';
-  import type { AnswerClass } from '$lib/engine/validate';
-  import type { SelfGrade } from '$lib/engine/scheduler';
-  import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
+  import type { SelfGrade } from '#lib/engine/scheduler.ts';
+  import { newAnswerEvent, type AnswerEvent } from '#lib/engine/send-answer.ts';
   import AudioButton from './AudioButton.svelte';
-  import Marked from '$lib/content/Marked.svelte';
-  import HuText from '$lib/word/HuText.svelte';
+  import Marked from '#lib/content/Marked.svelte';
+  import HuText from '#lib/word/HuText.svelte';
   import GradeButtons from './GradeButtons.svelte';
 
   let { payload, langs = {}, help, onResult }: { payload: { front: string; back: string; audioUrl?: string }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();

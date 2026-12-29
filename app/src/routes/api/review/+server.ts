@@ -1,11 +1,11 @@
 import { and, eq, isNotNull } from 'drizzle-orm';
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getDb } from '$lib/server/db';
-import { userSrsState } from '$lib/server/db/schema';
-import { ratingFor } from '$lib/engine/scheduler';
-import { logEvent, readEventOptions } from '$lib/server/progress/attempt-log';
-import { cardWhere, scheduleReview } from '$lib/server/progress/schedule-review';
+import { getDb } from '#lib/server/db/index.ts';
+import { userSrsState } from '#lib/server/db/schema.ts';
+import { ratingFor } from '#lib/engine/scheduler.ts';
+import { logEvent, readEventOptions } from '#lib/server/progress/attempt-log.ts';
+import { cardWhere, scheduleReview } from '#lib/server/progress/schedule-review.ts';
 
 /**
  * Grade a due card from the review session: self-graded, or a typed or chosen answer the page checked.

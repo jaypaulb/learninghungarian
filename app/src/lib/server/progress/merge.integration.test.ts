@@ -1,10 +1,10 @@
 import { describe, it, expect, afterAll } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { hasProgress, mergeEvents, type MergeEvent } from './merge';
-import { GUEST_BATCH, GUEST_CAP } from '$lib/guest-progress';
-import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { assessments, exercises, stories } from '$lib/server/db/schema';
+import { GUEST_BATCH, GUEST_CAP } from '#lib/guest-progress.ts';
+import { getOrCreateUserByEmail, deleteUserById } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { assessments, exercises, stories } from '#lib/server/db/schema.ts';
 import { eq, sql } from 'drizzle-orm';
 
 const event = (exercise: string, result: MergeEvent['result'], minutesAgo: number): MergeEvent => ({

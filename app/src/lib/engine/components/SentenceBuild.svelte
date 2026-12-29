@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { tick } from 'svelte';
   import Verdict from './Verdict.svelte';
-  import { classifySequence, scrambledOrder, type AnswerClass } from '$lib/engine/validate';
+  import { classifySequence, scrambledOrder, type AnswerClass } from '#lib/engine/validate.ts';
 
   let { payload, langs = {}, help, onResult }: { payload: { words: string[]; answer: string; translation?: string }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 

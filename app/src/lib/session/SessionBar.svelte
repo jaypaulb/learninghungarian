@@ -4,11 +4,11 @@
   It also notes when the learner is at work: that is what the minutes are counted from.
 -->
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
-  import { answersSent } from '$lib/engine/send-answer';
+  import { answersSent } from '#lib/engine/send-answer.ts';
   import { extend, readSession, report, retitle, saveSession, stepAt, stepHref, type Session } from './session';
   import StepName from './StepName.svelte';
 

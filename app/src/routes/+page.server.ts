@@ -1,17 +1,17 @@
-import { today } from '$lib/exams/plan';
-import { changelog, whatsNew } from '$lib/server/changelog';
+import { today } from '#lib/exams/plan.ts';
+import { changelog, whatsNew } from '#lib/server/changelog.ts';
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { getDb } from '$lib/server/db';
-import { todayPace } from '$lib/server/exams/plan';
-import { lessonProgress, lessons } from '$lib/server/db/schema';
-import { courseTexts, pageLanguage, translatorFor } from '$lib/server/i18n';
-import { habitToday } from '$lib/server/habit/progress';
-import { getSetting, setSetting } from '$lib/server/settings';
-import { todayCards } from '$lib/server/today';
-import { composeSession } from '$lib/server/today/compose';
-import { getPlacement } from '$lib/server/placement';
-import { LENGTHS } from '$lib/session/session';
+import { getDb } from '#lib/server/db/index.ts';
+import { todayPace } from '#lib/server/exams/plan.ts';
+import { lessonProgress, lessons } from '#lib/server/db/schema.ts';
+import { courseTexts, pageLanguage, translatorFor } from '#lib/server/i18n.ts';
+import { habitToday } from '#lib/server/habit/progress.ts';
+import { getSetting, setSetting } from '#lib/server/settings.ts';
+import { todayCards } from '#lib/server/today/index.ts';
+import { composeSession } from '#lib/server/today/compose.ts';
+import { getPlacement } from '#lib/server/placement.ts';
+import { LENGTHS } from '#lib/session/session.ts';
 import { eq, and, sql } from 'drizzle-orm';
 
 export const load: PageServerLoad = async (event) => {

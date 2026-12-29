@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import Meta from '$lib/seo/Meta.svelte';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
-  import InEnglish from '$lib/content/InEnglish.svelte';
-  import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
-  import type { AnswerClass } from '$lib/engine/validate';
-  import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
-  import { addGuestEvent } from '$lib/guest-progress';
+  import { t } from '#lib/i18n.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import KeyboardSwitch from '#lib/word/KeyboardSwitch.svelte';
+  import InEnglish from '#lib/content/InEnglish.svelte';
+  import ExerciseHost from '#lib/engine/ExerciseHost.svelte';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
+  import { sendAnswer, type AnswerEvent } from '#lib/engine/send-answer.ts';
+  import { addGuestEvent } from '#lib/guest-progress.ts';
 
   let { data } = $props();
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   // One question of a topic quiz: its English at a tap, and the answer checked at once.
   import { onMount } from 'svelte';
-  import { scoreItem, type Answer, type Item, type ItemScore } from '$lib/engine/exam-rules';
-  import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
+  import { scoreItem, type Answer, type Item, type ItemScore } from '#lib/engine/exam-rules.ts';
+  import { newAnswerEvent, sendAnswer } from '#lib/engine/send-answer.ts';
   import type { TrackExam } from './tracks';
   import ExamItem from './ExamItem.svelte';
   import Explanation from './Explanation.svelte';

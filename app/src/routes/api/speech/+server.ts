@@ -1,12 +1,12 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getDb } from '$lib/server/db';
-import { exercises } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { exercises } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { checkRecording, recordingForm, refuseLargeRecording } from '$lib/server/speech/recording';
-import { classifyAnswer } from '$lib/engine/validate';
-import { recordAttempt } from '$lib/server/progress/record-attempt';
-import { readEventOptions } from '$lib/server/progress/attempt-log';
+import { checkRecording, recordingForm, refuseLargeRecording } from '#lib/server/speech/recording.ts';
+import { classifyAnswer } from '#lib/engine/validate.ts';
+import { recordAttempt } from '#lib/server/progress/record-attempt.ts';
+import { readEventOptions } from '#lib/server/progress/attempt-log.ts';
 
 // Punctuation is not spoken: Whisper adds or drops it as it likes. Typed answers are graded elsewhere.
 const spoken = (s: string) => s.replace(/[,.!?;:…"„“”«»()–—]+/g, ' ');

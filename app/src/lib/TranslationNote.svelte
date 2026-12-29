@@ -1,7 +1,7 @@
 <!-- For a learner who chose another language: that a machine translated what is in it, and what is still in English. In the root layout. -->
 <script lang="ts">
   import { page } from '$app/state';
-  import { isTranslated, t } from '$lib/i18n';
+  import { isTranslated, t } from '#lib/i18n.ts';
 
   // The menu and the controls are translated on every page, so the first line is always true.
   const said = $derived([

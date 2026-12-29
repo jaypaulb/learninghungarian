@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { t } from '#lib/i18n.ts';
+  import Meta from '#lib/seo/Meta.svelte';
   import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
   import { onMount } from 'svelte';
-  import { passkeyProblem, usePasskey } from '$lib/passkeys';
+  import { passkeyProblem, usePasskey } from '#lib/passkeys.ts';
   let { form } = $props();
   // Bound, so that an error page keeps the address without scripts, and one typed before they load is kept.
   // svelte-ignore state_referenced_locally

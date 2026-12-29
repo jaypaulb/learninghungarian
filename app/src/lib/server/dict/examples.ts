@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { clipUrl } from '../../../../scripts/clip-url.mjs';
 import { and, asc, eq, isNull, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { dictEntries, sentenceLemmas, sentences } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, sentenceLemmas, sentences } from '#lib/server/db/schema.ts';
 import { sentenceUrl } from '../../../../scripts/dict/sentence-licences.mjs';
 
 // Dictionary rows keep the file id. Read the release manifest once, only on the server.

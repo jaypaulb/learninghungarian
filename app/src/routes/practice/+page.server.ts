@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { listDrills, suggestedDrills } from '$lib/server/drills/hub';
+import { listDrills, suggestedDrills } from '#lib/server/drills/hub.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
   const userId = locals.user?.id ?? null;

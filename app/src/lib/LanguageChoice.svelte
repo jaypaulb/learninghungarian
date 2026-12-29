@@ -1,7 +1,7 @@
 <!-- The language of the explanations and the interface. A plain form, so that it works without scripts and loads the whole page again. -->
 <script lang="ts">
   import { page } from '$app/state';
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
 
   /** Where it is: a page can have it twice. */
   let { at }: { at: string } = $props();

@@ -5,14 +5,14 @@
 import { randomUUID } from 'node:crypto';
 import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { examAttempts } from '$lib/server/db/schema';
-import { aiAvailable, AiUnavailableError } from '$lib/server/ai/provider';
-import { QuotaError } from '$lib/server/ai/metering';
-import { review } from '$lib/server/ai/writing';
-import type { WritingPrompt } from '$lib/server/writing/prompts';
-import { applyMarks, tasksOf, type Paper, type Scores, type TaskMark, type WritingTask } from '$lib/engine/exam-rules';
-import { CRITERIA, type WritingScores } from '$lib/writing';
+import { getDb } from '#lib/server/db/index.ts';
+import { examAttempts } from '#lib/server/db/schema.ts';
+import { aiAvailable, AiUnavailableError } from '#lib/server/ai/provider.ts';
+import { QuotaError } from '#lib/server/ai/metering.ts';
+import { review } from '#lib/server/ai/writing.ts';
+import type { WritingPrompt } from '#lib/server/writing/prompts.ts';
+import { applyMarks, tasksOf, type Paper, type Scores, type TaskMark, type WritingTask } from '#lib/engine/exam-rules.ts';
+import { CRITERIA, type WritingScores } from '#lib/writing.ts';
 import { getAttempt, type Attempt } from '.';
 
 /**

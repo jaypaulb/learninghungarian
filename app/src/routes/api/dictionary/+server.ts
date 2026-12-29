@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { isSwitchedOff } from '$lib/features';
-import { MAX_QUERY, search } from '$lib/server/dict/search';
+import { isSwitchedOff } from '#lib/features.ts';
+import { MAX_QUERY, search } from '#lib/server/dict/search.ts';
 
 /** Public and read-only: `?q=<Hungarian or English>`, and `&pos=verb` for verbs only. A query that is too long is 400, an empty one finds nothing. */
 export const GET: RequestHandler = async ({ url }) => {

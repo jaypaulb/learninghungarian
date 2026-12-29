@@ -1,7 +1,7 @@
 <script lang="ts">
-  import AudioButton from '$lib/engine/components/AudioButton.svelte';
-  import type { WordMedia } from '$lib/server/dict/media';
-  import HeadwordAudio from '$lib/dictionary/HeadwordAudio.svelte';
+  import AudioButton from '#lib/engine/components/AudioButton.svelte';
+  import type { WordMedia } from '#lib/server/dict/media.ts';
+  import HeadwordAudio from '#lib/dictionary/HeadwordAudio.svelte';
 
   // A word's recording and first example, each with its credit wherever it plays (docs/licences.md).
   let { word, media }: { word: string; media: WordMedia } = $props();

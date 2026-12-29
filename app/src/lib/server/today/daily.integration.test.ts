@@ -1,16 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { asc, eq } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { sign } from '$lib/server/auth/signed-time';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { attemptLog, userDaily } from '$lib/server/db/schema';
-import { exportUserData } from '$lib/server/db/user-data';
-import { addToDay, answerMs } from '$lib/server/habit/activity';
-import { recordAttempt } from '$lib/server/progress/record-attempt';
+import { sign } from '#lib/server/auth/signed-time.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { attemptLog, userDaily } from '#lib/server/db/schema.ts';
+import { exportUserData } from '#lib/server/db/user-data.ts';
+import { addToDay, answerMs } from '#lib/server/habit/activity.ts';
+import { recordAttempt } from '#lib/server/progress/record-attempt.ts';
 import { POST } from '../../../routes/session/+server';
 import { recordSession as record, union } from './daily';
-import type { Segment } from '$lib/session/session';
+import type { Segment } from '#lib/session/session.ts';
 
 const MIN = 60_000;
 

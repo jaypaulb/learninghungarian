@@ -1,6 +1,6 @@
-import type { Translate } from '$lib/i18n';
-import { getDb } from '$lib/server/db';
-import { DESTINATIONS, type AreaId, type Destination } from '$lib/features';
+import type { Translate } from '#lib/i18n.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { DESTINATIONS, type AreaId, type Destination } from '#lib/features.ts';
 
 export type TodayCard = {
   title: string;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { form } = $props();
   // Bound, so that an error page keeps the address without scripts, and one typed before they load is kept.
   // svelte-ignore state_referenced_locally

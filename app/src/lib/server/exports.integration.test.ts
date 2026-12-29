@@ -1,7 +1,7 @@
 import { and, eq, isNull, ne } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { COURSE_LEVELS, LEVELS } from '$lib/placement';
-import { question } from '$lib/content/question';
+import { COURSE_LEVELS, LEVELS } from '#lib/placement.ts';
+import { question } from '#lib/content/question.ts';
 import { contentTypes } from '../../../scripts/content-types.mjs';
 import { getDb } from './db';
 import { dictEntries, exercises, lessons, sentenceLemmas } from './db/schema';

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import Verdict from './Verdict.svelte';
-  import HuText from '$lib/word/HuText.svelte';
+  import HuText from '#lib/word/HuText.svelte';
   import { dialogueSentence } from '../../../../scripts/dialogue.mjs';
-  import { classifyAnswer, normalize, type AnswerClass } from '$lib/engine/validate';
+  import { classifyAnswer, normalize, type AnswerClass } from '#lib/engine/validate.ts';
 
   type Gap = { before: string; answer: string; after: string; translation?: string };
   let { payload, langs = {}, help, onResult }: { payload: { intro?: string; gaps: Gap[] }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();

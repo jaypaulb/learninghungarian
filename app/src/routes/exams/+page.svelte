@@ -1,8 +1,8 @@
 <script lang="ts">
-  import ExamNotice from '$lib/exams/ExamNotice.svelte';
-  import { TRACKS } from '$lib/exams/tracks';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '$lib/exams/labels';
+  import ExamNotice from '#lib/exams/ExamNotice.svelte';
+  import { TRACKS } from '#lib/exams/tracks.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '#lib/exams/labels.ts';
 
   let { data } = $props();
   const kinds = $derived(

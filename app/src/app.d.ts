@@ -1,5 +1,5 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
-import type { User } from '$lib/server/db/schema';
+import type { User } from '#lib/server/db/schema.ts';
 
 declare global {
   namespace App {

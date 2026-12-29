@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data, form } = $props();
   const statusCls: Record<string, string> = {
     new: 'bg-warning-tint text-warning-strong',

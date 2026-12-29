@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { aiAvailable } from '$lib/server/ai/provider';
+import { aiAvailable } from '#lib/server/ai/provider.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

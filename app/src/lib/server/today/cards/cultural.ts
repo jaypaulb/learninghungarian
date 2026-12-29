@@ -1,7 +1,7 @@
-import { today } from '$lib/exams/plan';
-import { trackOf, type TrackSlug } from '$lib/exams/tracks';
-import { topicReaders, topicsOf } from '$lib/server/exams/cultural';
-import { getPlan } from '$lib/server/exams/plan';
+import { today } from '#lib/exams/plan.ts';
+import { trackOf, type TrackSlug } from '#lib/exams/tracks.ts';
+import { topicReaders, topicsOf } from '#lib/server/exams/cultural.ts';
+import { getPlan } from '#lib/server/exams/plan.ts';
 import type { TodayCardSource } from '..';
 
 const TITLES: Record<TrackSlug, string> = {

@@ -1,12 +1,12 @@
 import { createHash, randomBytes } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
 import { eq, and, gt } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { sessions, users, type User } from '$lib/server/db/schema';
-import { SIGNED_OUT_COOKIE } from '$lib/guest-progress';
-import { ACCOUNT_COOKIE } from '$lib/account-marker';
+import { getDb } from '#lib/server/db/index.ts';
+import { sessions, users, type User } from '#lib/server/db/schema.ts';
+import { SIGNED_OUT_COOKIE } from '#lib/guest-progress.ts';
+import { ACCOUNT_COOKIE } from '#lib/account-marker.ts';
 import { accountMarker, setAccountMarker } from './account-marker';
-import type { Tx } from '$lib/server/progress/attempt-log';
+import type { Tx } from '#lib/server/progress/attempt-log.ts';
 import { signedAge, signedTime } from './signed-time';
 
 export const COOKIE = 'session';

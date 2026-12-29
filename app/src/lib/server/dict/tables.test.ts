@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import rule from '$lib/dictionary/ConjugationRule.svelte?raw';
+import rule from '#lib/dictionary/ConjugationRule.svelte?raw';
 import { formTables } from './tables';
 
 const row = (form: string, tags: string, more = {}) => ({ form, tags: tags.split(' '), uncertain: false, position: 0, otherWord: false, ...more });

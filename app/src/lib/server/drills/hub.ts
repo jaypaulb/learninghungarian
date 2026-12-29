@@ -1,9 +1,9 @@
 import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 import { parse } from 'yaml';
 import skillsYaml from '../../../../content/skills.yaml?raw';
-import { getDb } from '$lib/server/db';
-import { drills, userSkillState } from '$lib/server/db/schema';
-import { weakest } from '$lib/server/progress/skills';
+import { getDb } from '#lib/server/db/index.ts';
+import { drills, userSkillState } from '#lib/server/db/schema.ts';
+import { weakest } from '#lib/server/progress/skills.ts';
 import { drillItems, SOUND_ASKS } from './items';
 
 const SKILL_NAMES = new Map((parse(skillsYaml) as { id: string; name: string }[]).map((s) => [s.id, s.name]));

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
-import { senseKey } from '$lib/engine/reader';
+import { senseKey } from '#lib/engine/reader.ts';
 import { liveWord, TooManyWords } from './state';
 
 export const MAX_SENSE_KEY = 200;

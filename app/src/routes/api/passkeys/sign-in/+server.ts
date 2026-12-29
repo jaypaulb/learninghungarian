@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { assertionOptions, hasPasskey, userIdForPasskey } from '$lib/server/auth/passkeys';
-import { record, tooMany, unrecord } from '$lib/server/auth/rate-limit';
-import { createSession } from '$lib/server/auth/session';
+import { assertionOptions, hasPasskey, userIdForPasskey } from '#lib/server/auth/passkeys.ts';
+import { record, tooMany, unrecord } from '#lib/server/auth/rate-limit.ts';
+import { createSession } from '#lib/server/auth/session.ts';
 
 const TOO_MANY = 'Too many attempts. Wait 15 minutes and try again.';
 

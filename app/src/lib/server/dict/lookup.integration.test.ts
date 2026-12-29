@@ -1,16 +1,16 @@
 import { eq, inArray } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms, dictMeta } from '$lib/server/db/schema';
-import { analyze, type Analysis } from '$lib/server/nlp/client';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms, dictMeta } from '#lib/server/db/schema.ts';
+import { analyze, type Analysis } from '#lib/server/nlp/client.ts';
 import { GET } from '../../../routes/api/word/+server';
 import { candidates, resolve } from './lookup';
-import type { Story } from '$lib/engine/story';
+import type { Story } from '#lib/engine/story.ts';
 import { readStory } from '../../../../scripts/content-types.mjs';
 import { checkStory } from '../../../../scripts/story-check.mjs';
 import { storyLists } from '../../../../scripts/story-pass.mjs';
 
-vi.mock('$lib/server/nlp/client', () => ({ analyze: vi.fn() }));
+vi.mock('#lib/server/nlp/client.ts', () => ({ analyze: vi.fn() }));
 const service = vi.mocked(analyze);
 
 /** The service's reply for one token of the sentence, as hu_core_news_lg tags it. */
