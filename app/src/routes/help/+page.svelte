@@ -752,8 +752,8 @@
     <p>
       At the end of <a href="/account" class={link}>your account</a> page, “Export my data” downloads what is
       stored about you as one file, without the secrets you sign in with. “Delete my account” asks once more,
-      then removes the account and all its data from the site for good. Backup copies keep it
-      <a href="/about#backups" class={link}>for some weeks more</a>.
+      then removes the account and all its data from the site for good. It can remain in
+      <a href="/about#backups" class={link}>backup copies</a> for a year or longer.
     </p>
   {/snippet}
   {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}
