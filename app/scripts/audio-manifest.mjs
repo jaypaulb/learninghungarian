@@ -31,7 +31,11 @@ export const BUNDLE_NAME = /^[a-z0-9][a-z0-9-]*$/;
  * @returns {Manifest}
  */
 export function loadManifest(path = MANIFEST_PATH) {
-  const manifest = /** @type {Manifest} */ (JSON.parse(readFileSync(path, 'utf8')));
+  return parseManifest(readFileSync(path, 'utf8'), path);
+}
+
+export function parseManifest(/** @type {string} */ json, /** @type {string} */ path) {
+  const manifest = /** @type {Manifest} */ (JSON.parse(json));
   for (const [id, entry] of Object.entries(manifest)) {
     const bad = (/** @type {string} */ what) => new Error(`${path}: ${what} in entry ${JSON.stringify(id)}`);
     if (!/^[0-9a-f]{20}$/.test(id)) throw bad('bad id');
