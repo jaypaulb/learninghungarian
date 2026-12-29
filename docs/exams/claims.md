@@ -26,8 +26,8 @@ Every exam page also says: "This page is a study aid, not legal advice." Rules c
 ### Citizenship: the constitutional basics exam
 
 13. Ordinary naturalisation requires an exam in basic constitutional knowledge, taken in Hungarian, unless the law exempts you. [Z1]
-14. The exam has a written and an oral part. You must pass both. The examining board can excuse someone from one part because of a physical disability, on a medical certificate. [Z2, Z3]
-15. The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian. [Z1]
+14. The exam has a written and an oral part. You must pass both. The chair of the examining board can excuse someone from one part because of a physical disability, on a medical certificate. [Z2, Z3]
+15. The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian. At a partly Hungarian-medium institution, the qualification must be from a Hungarian-language class. [Z1, Z2]
 16. In 2026 the fee was 161,400 forints. It is half of the monthly minimum wage, so it changes. [Z2, Z3]
 17. This is a different exam from the cultural knowledge exam for residence cards. [C2, Z1]
 18. Simplified naturalisation, for example for people with an ancestor who was a Hungarian citizen, does not require this exam. It does require knowledge of Hungarian. [Z1]

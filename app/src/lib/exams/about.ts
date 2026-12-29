@@ -155,14 +155,14 @@ export const ABOUT_PAGES: AboutPage[] = [
         heading: 'Who takes it',
         statements: [
           s('Ordinary naturalisation requires an exam in basic constitutional knowledge, taken in Hungarian, unless the law exempts you.', 13),
-          s('The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian.', 15),
+          s('The law exempts, among others, people aged 60 or over when they apply, and people who gained a qualification at a school or university that teaches in Hungarian. At a partly Hungarian-medium institution, the qualification must be from a Hungarian-language class.', 15),
           s('Simplified naturalisation, for example for people with an ancestor who was a Hungarian citizen, does not require this exam. It does require knowledge of Hungarian.', 18)
         ]
       },
       {
         heading: 'The exam',
         statements: [
-          s('It has a written and an oral part, and you must pass both. The examining board can excuse someone from one part because of a physical disability, on a medical certificate.', 14),
+          s('It has a written and an oral part, and you must pass both. The chair of the examining board can excuse someone from one part because of a physical disability, on a medical certificate.', 14),
           s('Both parts are on the same day: the written part from 9:00 to 10:00, then the oral exams. You get at least 30 minutes to prepare for the oral part.', 33),
           s('The nine topics are: Hungary’s place in the region, Europe and international organisations; national symbols and holidays; turning points in Hungarian history; leading Hungarians in art, music and science; Hungarian literature; the main institutions of the Fundamental Law; public administration; basic rights and duties; Hungarian citizenship.', 32),
           s('The Budapest Government Office publishes 20 pairs of questions. The official pages do not say how the written part is built or marked, or how the pairs are given out.', 34, 35),
