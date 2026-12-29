@@ -17,7 +17,11 @@ test('a word is found without its accents, by one of its forms and in English', 
 
   const sent: string[] = [];
   page.on('request', (r) => void (r.url().includes('/api/dictionary') && sent.push(r.url())));
-  await box(page).pressSequentially('haz', { delay: 20 });
+  // Keep the search debounce from expiring between keystrokes on a busy host.
+  await page.clock.install();
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 10_000);
+  await box(page).pressSequentially('haz');
+  await page.clock.resume();
   await expect(group(page, 'Words').getByRole('link').first()).toContainText('ház');
   await expect(page.getByRole('status')).toContainText('found for “haz”');
   expect(sent).toHaveLength(1); // one request after the last key, not one a key
