@@ -48,6 +48,7 @@ test('subscription links, story text, XML and both voices', async ({ page, reque
       const doc = new DOMParser().parseFromString(xml, 'application/xml');
       return {
         version: doc.documentElement.getAttribute('version'),
+        cover: doc.getElementsByTagName('itunes:image')[0]?.getAttribute('href'),
         rights: doc.querySelector('channel > copyright')?.textContent,
         items: [...doc.querySelectorAll('item')].map((item) => ({
           title: item.querySelector('title')?.textContent,
@@ -60,6 +61,10 @@ test('subscription links, story text, XML and both voices', async ({ page, reque
       };
     }, await response.text());
     expect(feed.version).toBe('2.0');
+    const cover = await request.get(feed.cover!);
+    expect(cover.headers()['content-type']).toBe('image/png');
+    const png = await cover.body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([3000, 3000]);
     expect(feed.rights).toContain('All rights reserved');
     expect(feed.items).toHaveLength(5);
     voices.add(feed.items[0].url);
@@ -82,4 +87,20 @@ test('subscription links, story text, XML and both voices', async ({ page, reque
 test('the subscription page is accessible', { tag: '@a11y' }, async ({ page }) => {
   await page.goto(site.url + '/podcast');
   await expectNoA11yViolations(page);
+});
+
+test('missing manifest returns 404 and logs its path once', async ({ request }) => {
+  const folder = join(dir, 'missing');
+  const empty = await startApp({ PUBLIC_FEATURES: 'podcast', PODCAST_DIR: folder }, undefined, 'pipe');
+  let log = '';
+  empty.app.stderr!.on('data', (chunk) => { log += chunk; });
+  try {
+    for (const path of ['/podcast.xml', '/podcast/' + 'a'.repeat(64) + '.mp3', '/podcast']) {
+      expect((await request.get(empty.url + path)).status()).toBe(404);
+    }
+    const warning = 'Missing podcast manifest: ' + join(folder, 'episodes.json');
+    await expect.poll(() => log.split(warning).length - 1).toBe(1);
+  } finally {
+    empty.app.kill();
+  }
 });

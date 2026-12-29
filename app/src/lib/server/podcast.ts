@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises';
+import { error } from '@sveltejs/kit';
+import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { and, eq, isNull } from 'drizzle-orm';
 import { getDb } from './db';
@@ -7,10 +8,34 @@ import { stories } from './db/schema';
 type Track = { file: string; bytes: number; seconds: number };
 export type Episode = { id: string; version: number; f: Track; m: Track };
 export const directory = process.env.PODCAST_DIR || 'dist-audio/podcast';
-export const rights = '© 2025–2026 Jaypaul Barrow. Stories and AI-generated audio. All rights reserved. No redistribution or model training.';
+const author = 'Jaypaul Barrow';
+export const rights = `© 2025–2026 ${author}. Stories and AI-generated audio. All rights reserved. No redistribution or model training.`;
+
+const manifest = join(directory, 'episodes.json');
+let cached: { mtime: number; list: ReturnType<typeof loadEpisodes> } | undefined;
+let missing = false;
 
 export async function episodes() {
-  const built: Episode[] = JSON.parse(await readFile(join(directory, 'episodes.json'), 'utf8'));
+  let current;
+  try {
+    const { mtimeMs } = await stat(manifest);
+    // Share the pending read and database query across simultaneous requests.
+    if (cached?.mtime !== mtimeMs) cached = { mtime: mtimeMs, list: loadEpisodes() };
+    current = cached;
+    const items = await current.list;
+    missing = false;
+    return items;
+  } catch (cause) {
+    if (!current || cached === current) cached = undefined;
+    if ((cause as NodeJS.ErrnoException).code !== 'ENOENT') throw cause;
+    if (!missing) console.warn(`Missing podcast manifest: ${manifest}`);
+    missing = true;
+    error(404, 'Podcast unavailable');
+  }
+}
+
+async function loadEpisodes() {
+  const built: Episode[] = JSON.parse(await readFile(manifest, 'utf8'));
   const byId = new Map(built.map((e) => [e.id, e]));
   const rows = await getDb().select({
     id: stories.id, title: stories.title, titleEn: stories.titleEn, level: stories.level,
@@ -46,16 +71,16 @@ export function rss(origin: string, items: Awaited<ReturnType<typeof episodes>>,
 <atom:link href="${site}${xml(feedPath(voice, level))}" rel="self" type="application/rss+xml"/>
 <description>Short Hungarian stories for learners, read by AI voices.</description>
 <language>hu</language>
-<copyright>${rights}</copyright>
-<itunes:author>Jaypaul Barrow</itunes:author>
+<copyright>${xml(rights)}</copyright>
+<itunes:author>${xml(author)}</itunes:author>
 <itunes:category text="Education"><itunes:category text="Language Learning"/></itunes:category>
 <itunes:explicit>false</itunes:explicit>
-<itunes:image href="${site}/icons/icon-512.png"/>
+<itunes:image href="${site}/icons/podcast.png"/>
 ${items.map((e) => {
     const track = e[voice];
     return `<item>
 <title>${e.level} · ${xml(e.title)} — ${xml(e.titleEn)}</title>
-<description>${e.level} · ${xml(e.titleEn)}. ${rights}</description>
+<description>${e.level} · ${xml(e.titleEn)}. ${xml(rights)}</description>
 ${read ? `<link>${site}/read/${e.id}</link>` : ''}
 <guid isPermaLink="false">magyarul-${e.id}-${voice}</guid>
 ${Number.isFinite(Date.parse(e.date)) ? `<pubDate>${new Date(e.date).toUTCString()}</pubDate>` : ''}

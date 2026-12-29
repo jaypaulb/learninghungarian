@@ -412,7 +412,7 @@ npm run audio:pull
 PODCAST_DIR=dist-audio/sample npm run podcast:build -- 5
 ```
 
-For a complete build use `npm run podcast:build -- --all`. This offline build needs the imported database, ffmpeg and ffprobe. It reads sentence URLs in story order, verifies each clip against the audio manifest and inserts 400 ms between sentences. Dialogue speakers keep their original voices. The result is a separate `episodes.json` and checksum-named MP3s under `PODCAST_DIR` (default `dist-audio/podcast`). Each run replaces that directory’s episode list. Keep samples separate. Rebuild after importing new stories or replacing clips.
+For a complete build use `npm run podcast:build -- --all`. This offline build needs the imported database, ffmpeg and ffprobe. It reads sentence URLs in story order, verifies each clip against the audio manifest and inserts 400 ms between sentences. Dialogue speakers keep their original voices. The result is a separate `episodes.json` and checksum-named MP3s under `PODCAST_DIR` (default `dist-audio/podcast`). Each run replaces that directory’s episode list. Keep samples separate. The server reloads the list and reviewed story metadata when the modification time of `episodes.json` changes. Rebuild after importing, changing or retiring stories or replacing clips. A missing list returns 404 and logs the path once until recovery.
 
 For an approved release, mount the complete directory read-only at `/app/dist-audio/podcast` in the app container, outside static files. Add `podcast` to `NYOLC_PUBLIC_FEATURES` alongside `read` and restart. Without `read`, story links are omitted. Removing `podcast` and restarting hides the page, feeds and enclosures. Copies listeners already downloaded cannot be recalled.
 
