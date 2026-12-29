@@ -82,7 +82,10 @@ test('Today leads a learner who plans for this exam to the next topic, and nobod
     await page.goto('/exams/plan');
     await page.getByLabel('Exam', { exact: true }).selectOption(exam);
     await page.getByLabel('Any date').fill(new Date(Date.now() + 200 * 864e5).toISOString().slice(0, 10));
+    // The plan saved before is already on the page, so only the answer says that this one is saved.
+    const saved = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().includes('/exams/plan') && r.ok());
     await page.getByRole('button', { name: 'Save the plan' }).click();
+    await saved;
     await expect(page.getByTestId('plan')).toBeVisible();
     await page.goto('/');
   };
