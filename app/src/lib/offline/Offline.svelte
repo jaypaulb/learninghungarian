@@ -39,7 +39,10 @@
     warned = false;
     // Asked with the switch off too: asking is what removes the pages of an account that signed out.
     isSaved(marker ?? NOBODY, location.pathname).then((is) => savedHere.set(OFFLINE && is), () => savedHere.set(false));
-    if (userId && (await sendWaiting(userId))) await invalidateAll(); // the page was made without them
+    if (userId && (await sendWaiting(userId))) {
+      if (OFFLINE_REVIEWS) void refresh();
+      await invalidateAll(); // the page was made without them
+    }
   });
 
   async function register() {
@@ -69,6 +72,19 @@
     const start = () => void register().catch(() => {});
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
+    if (OFFLINE_REVIEWS) {
+      // A quick run of grades needs only one download of the remaining batch.
+      let timer: ReturnType<typeof setTimeout>;
+      const updateReviews = () => {
+        clearTimeout(timer);
+        timer = setTimeout(refresh, 1000);
+      };
+      window.addEventListener('review-saved', updateReviews);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('review-saved', updateReviews);
+      };
+    }
   });
 
   function reload() {

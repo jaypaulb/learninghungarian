@@ -35,8 +35,9 @@ const send = ({ accountId, body }: ReturnType<typeof grade>) => POST({
 describe.skipIf(!process.env.DATABASE_URL)('offline reviews', () => {
   it.each(['offline', 'online'])('replays an offline grade before a later %s grade even when it arrives last, twice', async (mode) => {
     const id = await learner();
-    const first = grade(id, 'wrong', Date.now() - 3 * day);
-    const second = grade(id, 'correct', Date.now() - day);
+    const now = Date.now();
+    const first = grade(id, 'wrong', now - 3 * day);
+    const second = grade(id, 'correct', now - day);
     const phone = (await reviewQueue(id)).cards;
     const laptop = (await reviewQueue(id)).cards;
     expect(dueOffline(phone, [first], new Date(first.at))[0].state?.lapses).toBe(1);

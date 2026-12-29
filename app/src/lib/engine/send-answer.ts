@@ -2,7 +2,8 @@ import { invalidateAll } from '$app/navigation';
 import { GUEST_BATCH } from '$lib/guest-progress';
 import { alone, type Waiting } from '$lib/offline/db';
 import { forget, keep, waiting } from '$lib/offline/queue';
-import { unsaved } from '$lib/offline/status';
+import { get } from 'svelte/store';
+import { offline, unsaved } from '$lib/offline/status';
 import type { SelfGrade } from './scheduler';
 
 /**
@@ -73,7 +74,7 @@ async function deliver(url: string, body: AnswerEvent & Record<string, unknown>,
   // Not waited for: a browser that keeps nothing, or is slow about it, must not hold up the answer.
   const kept = event ? keep(event).then(() => true, () => false) : Promise.resolve(false);
   // Leave a disconnected review to the normal reconnect flush, including when it comes back immediately.
-  if (event && url === '/api/review' && !navigator.onLine && await kept) {
+  if (event && url === '/api/review' && get(offline) && await kept) {
     inFlight.delete(eventId);
     left = true;
     if (navigator.onLine) void sendWaiting(event.accountId);

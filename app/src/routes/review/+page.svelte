@@ -28,10 +28,11 @@
   let queue = $derived(data.due);
   const blocked = $derived($offline && !OFFLINE_REVIEWS);
   let restoring = $state(OFFLINE_REVIEWS);
+  let localSchedule = $state('');
   onMount(async () => {
     if (!OFFLINE_REVIEWS || !data.user) return;
     const pending = await waiting(data.user.id).catch(() => []);
-    if (pending.length) queue = dueOffline(data.due, pending, new Date());
+    if (pending.length) queue = dueOffline(data.due, pending, new Date(), data.remaining);
     restoring = false;
   });
   const current = $derived(queue[index] ?? null);
@@ -50,12 +51,17 @@
       queue = kept;
     }
     sendAnswer('/api/review', { srsItemId, skill, modality, direction, result: answer, selfGraded, ...event }, async (res) => {
+      if (OFFLINE_REVIEWS) window.dispatchEvent(new Event('review-saved'));
       if ((await res.json().catch(() => null))?.setAside) setAside();
     });
     if (state && $offline) {
       const { card } = schedule(state, ratingFor(answer, selfGraded), new Date(event.occurredAt));
+      localSchedule = card.intervalDays
+        ? `Next review in ${card.intervalDays} ${card.intervalDays === 1 ? 'day' : 'days'} on this device.`
+        : 'Due again when you reopen Review.';
       // Leave this card in place until next() has moved past it.
       if (answer === 'wrong' && card.lapses >= LEECH_LAPSES) {
+        localSchedule = 'Word set aside until you bring it back online.';
         queue = queue.filter((c, i) => i <= index || c.srsItemId !== srsItemId);
       }
     }
@@ -123,7 +129,7 @@
   {#if OFFLINE_REVIEWS}
     <SaveOffline path="/review" title="Review" version={1} bytes={{ f: null, m: null }} />
     {#if $offline}
-      <p role="status" class="mt-3 text-sm text-text-muted">Your answers will be sent when you reconnect. Open Review online to see the updated schedule.</p>
+      <p role="status" class="mt-3 text-sm text-text-muted">{localSchedule} Your answers will be sent when you reconnect. Open Review online to see the updated schedule.</p>
     {/if}
   {/if}
   {#if data.waiting}

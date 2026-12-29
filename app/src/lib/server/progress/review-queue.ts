@@ -10,7 +10,8 @@ import { cardState, type StoredCard } from './schedule-review';
 import { dueToday } from './review-cap';
 
 type Payload = { front: string; back: string; audioUrl?: string; oneVoice?: boolean };
-type Row = StoredCard & { srs_item_id: string; skill: string; modality: string; direction: string; payload: Payload; kind: string; entry_id: number | null };
+// Raw queries return timestamp strings, unlike Drizzle's typed selects.
+type Row = Omit<StoredCard, 'dueAt' | 'lastReviewAt'> & { dueAt: string; lastReviewAt: string | null } & { srs_item_id: string; skill: string; modality: string; direction: string; payload: Payload; kind: string; entry_id: number | null };
 
 /** The word's dictionary entry, if it is still there, with every spelling of it that can be trusted. */
 async function word(entryId: number) {
@@ -36,12 +37,15 @@ async function sentenceCard(entryId: number) {
  * session) and changes none of them. The card's type follows its modality and direction.
  */
 export async function reviewQueue(userId: string, limit?: number) {
-  const { rows, today, waiting } = await dueToday(userId);
+  const { rows, today, waiting, left } = await dueToday(userId);
   const due = rows as unknown as Row[];
   const meanings = due.filter((r) => r.kind !== 'grammar').map((r) => r.payload.back);
   const cards = await Promise.all(
     due.slice(0, Math.min(today, limit ?? today)).map(async (r) => {
-      const card = { state: OFFLINE_REVIEWS ? cardState(r) : undefined, srsItemId: r.srs_item_id, skill: r.skill, modality: r.modality, direction: r.direction, payload: r.payload };
+      const state = OFFLINE_REVIEWS
+        ? cardState({ ...r, dueAt: new Date(r.dueAt), lastReviewAt: r.lastReviewAt ? new Date(r.lastReviewAt) : null })
+        : undefined;
+      const card = { state, srsItemId: r.srs_item_id, skill: r.skill, modality: r.modality, direction: r.direction, payload: r.payload };
       if (r.modality === 'audio' && r.payload.audioUrl) {
         const options = r.direction === 'recognition' ? meaningOptions(r.payload.back, meanings) : null;
         return options ? { ...card, type: 'choice' as const, options } : { ...card, type: 'dictation' as const };
@@ -50,7 +54,7 @@ export async function reviewQueue(userId: string, limit?: number) {
       return gap ? { ...card, type: 'gap' as const, gap } : { ...card, type: 'flip' as const };
     })
   );
-  return { cards, today, waiting };
+  return { cards, today, waiting, remaining: OFFLINE_REVIEWS ? left : undefined };
 }
 
 /** The set-aside words, each with a sentence and its dictionary page where there is one. */
