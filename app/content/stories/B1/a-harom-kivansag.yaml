@@ -1,0 +1,529 @@
+id: story-a-harom-kivansag
+title: "A három kívánság"
+titleEn: "The three wishes"
+level: B1
+series: classics
+position: 3
+version: 1
+status: reviewed
+minutes: 7
+newWords: ["kívánság", "kolbász", "tündér", "orr", "tűz"]
+newGrammar: []
+sources:
+  - "Hungarian folk tale, retold in new sentences. Collected in Elek Benedek (1859–1929): Magyar mese- és mondavilág (The world of Hungarian tales and legends), 1894–1896, under the title Három kívánság (Three wishes)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Hol volt, hol nem volt, volt egyszer egy szegény ember és a felesége. Volt egy kis házuk, egy macskájuk, és más semmi."
+    en: "Once upon a time there was a poor man and his wife. They had a little house and a cat, and nothing else."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szegény", g: "poor", lemma: "szegény" }
+      - { t: "ember", g: "man (person)", lemma: "ember" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "felesége", g: "his wife", lemma: "feleség", parts: ["feleség", "e"] }
+      - { t: "Volt", g: "they had", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "házuk", g: "(their) house", lemma: "ház", parts: ["ház", "uk"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "macskájuk", g: "(their) cat", lemma: "macska", parts: ["macská", "juk"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "más", g: "else (other)", lemma: "más" }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+  - id: s2
+    hu: "Egy este az ember későn ért haza az erdőből. – Nem fogod elhinni, mi történt velem! – mondta."
+    en: "One evening the man got home late from the forest. \"You won't believe what happened to me!\" he said."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "későn", g: "late", lemma: "későn" }
+      - { t: "ért", g: "got (reached)", lemma: "ér", parts: ["ér", "t"] }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdőből", g: "from the forest", lemma: "erdő", parts: ["erdő", "ből"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "fogod", g: "you will", lemma: "fog", parts: ["fog", "od"] }
+      - { t: "elhinni", g: "to believe", lemma: "elhisz", parts: ["elhi", "nni"] }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "velem", g: "to me (with me)", lemma: "én" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s3
+    hu: "– Egy kis aranykocsi állt az úton, a sárban. Nem volt nagyobb egy kosárnál. Egy gyönyörű tündér ült benne, és segítséget kért."
+    en: "\"A little golden carriage was standing on the road in the mud. It was no bigger than a basket. A beautiful fairy was sitting in it, and she asked for help.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "aranykocsi", g: "golden carriage", lemma: "aranykocsi", pos: "!compound of arany (gold) and kocsi (carriage)", checked: "arany (gold) and kocsi (carriage), one word, like aranyóra (gold watch)" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "úton", g: "on the road", lemma: "út", parts: ["út", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sárban", g: "in the mud", lemma: "sár", parts: ["sár", "ban"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "nagyobb", g: "bigger", lemma: "nagy", parts: ["nagy", "obb"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kosárnál", g: "than a basket", lemma: "kosár", parts: ["kosár", "nál"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "tündér", g: "fairy", lemma: "tündér" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "segítséget", g: "help (object)", lemma: "segítség", parts: ["segítség", "et"] }
+      - { t: "kért", g: "asked for", lemma: "kér", parts: ["kér", "t"] }
+  - id: s4
+    hu: "– És te segítettél neki? – Persze. Kihúztam a kocsit a sárból. A tündér megkérdezte, szegények vagyunk-e. – És mit mondtál? – Azt, hogy nagyon."
+    en: "\"And did you help her?\" \"Of course. I pulled the carriage out of the mud. The fairy asked me if we were poor.\" \"And what did you say?\" \"That we were very poor.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "segítettél", g: "did you help", lemma: "segít", parts: ["segít", "ett", "él"] }
+      - { t: "neki", g: "her (to her)", lemma: "ő" }
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "Kihúztam", g: "I pulled out", lemma: "kihúz", parts: ["Kihúz", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kocsit", g: "carriage (object)", lemma: "kocsi", parts: ["kocsi", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sárból", g: "out of the mud", lemma: "sár", parts: ["sár", "ból"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tündér", g: "fairy", lemma: "tündér" }
+      - { t: "megkérdezte", g: "asked", lemma: "megkérdez", parts: ["megkérdez", "t", "e"] }
+      - { t: "szegények", g: "poor", lemma: "szegény", parts: ["szegény", "ek"] }
+      - { t: "vagyunk-e", g: "whether we are", lemma: "van", pos: "verb", checked: "vagyunk (we are) with the question particle -e: whether we are" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "mondtál", g: "did you say", lemma: "mond", parts: ["mond", "t", "ál"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+  - id: s5
+    hu: "– Akkor azt mondta, hogy három kívánságunk lehet. Csak ki kell mondanunk, mit kívánunk, és megkapjuk. De csak hármat!"
+    en: "\"Then she said that we could have three wishes. We only have to say what we wish for, and we'll get it. But only three!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "kívánságunk", g: "wishes (ours)", lemma: "kívánság", parts: ["kívánság", "unk"] }
+      - { t: "lehet", g: "can be", lemma: "lehet" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "ki", g: "out (part of the verb: say)", lemma: "ki" }
+      - { t: "kell", g: "(we) have to", lemma: "kell" }
+      - { t: "mondanunk", g: "to say (for us)", lemma: "mond", parts: ["mond", "an", "unk"] }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "kívánunk", g: "we wish", lemma: "kíván", parts: ["kíván", "unk"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megkapjuk", g: "we get it", lemma: "megkap", parts: ["megkap", "juk"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "hármat", g: "three (object)", lemma: "három" }
+  - id: s6
+    hu: "– Három kívánság! – mondta az asszony, és le kellett ülnie. – Kérhetünk földet, lovakat, egy nagy házat..."
+    en: "\"Three wishes!\" said the woman, and she had to sit down. \"We can ask for land, horses, a big house...\""
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "kívánság", g: "wishes", lemma: "kívánság" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "le", g: "down", lemma: "le" }
+      - { t: "kellett", g: "(she) had to", lemma: "kell", parts: ["kell", "ett"] }
+      - { t: "ülnie", g: "for her to sit down", lemma: "ül", parts: ["ül", "nie"] }
+      - { t: "Kérhetünk", g: "we can ask for", lemma: "kér", parts: ["Kér", "het", "ünk"] }
+      - { t: "földet", g: "land (object)", lemma: "föld", parts: ["föld", "et"] }
+      - { t: "lovakat", g: "horses (object)", lemma: "ló", parts: ["lov", "ak", "at"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "házat", g: "house (object)", lemma: "ház", parts: ["ház", "at"] }
+  - id: s7
+    hu: "– Ma ne kérjünk semmit! – mondta az ember. – Reggel okosabbak leszünk."
+    en: "\"Let's not ask for anything today!\" said the man. \"In the morning we'll be wiser.\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "kérjünk", g: "let's ask for", lemma: "kér", parts: ["kér", "j", "ünk"] }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "okosabbak", g: "wiser", lemma: "okosabb", parts: ["okosabb", "ak"] }
+      - { t: "leszünk", g: "we'll be", lemma: "lesz", parts: ["lesz", "ünk"] }
+  - id: s8
+    hu: "Az asszony tüzet rakott. Szép, meleg tűz volt, de nem volt mit sütni rajta. – De jó lenne most egy hosszú kolbász! – mondta."
+    en: "The woman made a fire. It was a lovely warm fire, but there was nothing to cook on it. \"A long sausage would be so nice now!\" she said."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "tüzet", g: "fire (object)", lemma: "tűz" }
+      - { t: "rakott", g: "made (put)", lemma: "rak", parts: ["rak", "ott"], pos: "verb" }
+      - { t: "Szép", g: "beautiful", lemma: "szép" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "tűz", g: "fire", lemma: "tűz" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "mit", g: "(not) anything (what, object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "sütni", g: "to cook (fry)", lemma: "süt", parts: ["süt", "ni"] }
+      - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+      - { t: "De", g: "(how)", lemma: "de" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "lenne", g: "it would be", lemma: "lesz" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s9
+    hu: "És abban a pillanatban már sült is a tűzön egy hosszú kolbász."
+    en: "And at that very moment a long sausage was already cooking on the fire."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "abban", g: "in that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pillanatban", g: "moment (in)", lemma: "pillanat", parts: ["pillanat", "ban"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "sült", g: "was cooking", lemma: "sül", parts: ["sül", "t"], pos: "verb" }
+      - { t: "is", g: "(emphasis: at once)", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűzön", g: "on the fire", lemma: "tűz", parts: ["tűz", "ön"], pos: "noun" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+  - id: s10
+    hu: "– Mit csináltál? – kiáltotta az ember. – Három kívánságunk volt, és te kolbászt kértél?"
+    en: "\"What have you done?\" cried the man. \"We had three wishes, and you asked for a sausage?\""
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "csináltál", g: "have you done", lemma: "csinál", parts: ["csinál", "t", "ál"] }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "kívánságunk", g: "wishes (ours)", lemma: "kívánság", parts: ["kívánság", "unk"] }
+      - { t: "volt", g: "there were (we had)", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "kolbászt", g: "sausage (object)", lemma: "kolbász", parts: ["kolbász", "t"] }
+      - { t: "kértél", g: "asked for", lemma: "kér", parts: ["kér", "t", "él"] }
+  - id: s11
+    hu: "– Nem baj, maradt még kettő – mondta az asszony. Az ember mérgesen leült a tűzhöz, és elővette a pipáját."
+    en: "\"Never mind, there are still two left,\" said the woman. The man sat down angrily by the fire and took out his pipe."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "baj", g: "problem", lemma: "baj" }
+      - { t: "maradt", g: "are left (remained)", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "mérgesen", g: "angrily", lemma: "mérges", parts: ["mérges", "en"] }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűzhöz", g: "to the fire", lemma: "tűz", parts: ["tűz", "höz"], pos: "noun" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővette", g: "took out", lemma: "elővesz", checked: "elő (out, forward) and vesz (to take): to take out" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pipáját", g: "his pipe (object)", lemma: "pipa", parts: ["pipá", "já", "t"] }
+  - id: s12
+    hu: "De nem figyelt, és a kolbász a földre esett. – Mindig ilyen ügyetlen vagy! – kiáltotta az asszony. – Nőjön az orrodra az a kolbász!"
+    en: "But he was not paying attention, and the sausage fell on the ground. \"You're always so clumsy!\" cried the woman. \"May that sausage grow on your nose!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "figyelt", g: "paid attention", lemma: "figyel", parts: ["figyel", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "földre", g: "onto the ground", lemma: "föld", parts: ["föld", "re"] }
+      - { t: "esett", g: "fell", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "ügyetlen", g: "clumsy", lemma: "ügyetlen" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "Nőjön", g: "may it grow", lemma: "nő", parts: ["Nő", "j", "ön"], pos: "verb" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orrodra", g: "onto your nose", lemma: "orr", parts: ["orr", "od", "ra"] }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+  - id: s13
+    hu: "És a kolbász már ott is volt az ember orrán."
+    en: "And at once the sausage was there, on the man's nose."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "is", g: "(emphasis: there it was)", lemma: "is" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "orrán", g: "on his nose", lemma: "orr", parts: ["orr", "á", "n"] }
+  - id: s14
+    hu: "Húzták jobbra, húzták balra, de hiába. Az asszony végül elővett egy nagy kést. – Azt ne! – kiáltotta az ember."
+    en: "They pulled it to the right, they pulled it to the left, but in vain. In the end the woman took out a big knife. \"Not that!\" cried the man."
+    tokens:
+      - { t: "Húzták", g: "they pulled", lemma: "húz", parts: ["Húz", "t", "ák"] }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+      - { t: "húzták", g: "they pulled", lemma: "húz", parts: ["húz", "t", "ák"] }
+      - { t: "balra", g: "to the left", lemma: "bal", parts: ["bal", "ra"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "hiába", g: "in vain", lemma: "hiába" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "elővett", g: "took out", lemma: "elővesz", checked: "elő (out, forward) and vesz (to take): to take out" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kést", g: "knife (object)", lemma: "kés", parts: ["kés", "t"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "ne", g: "no (don't)", lemma: "ne" }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+  - id: s15
+    hu: "– Még van egy kívánságunk – mondta az asszony. – Kérjünk sok pénzt! – És a kolbász? – Veszünk rá egy szép aranydobozt."
+    en: "\"We still have one wish,\" said the woman. \"Let's ask for a lot of money!\" \"And the sausage?\" \"We'll buy a nice gold box for it.\""
+    tokens:
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "van", g: "there is (we have)", lemma: "van" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "kívánságunk", g: "wish (ours)", lemma: "kívánság", parts: ["kívánság", "unk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "Kérjünk", g: "let's ask for", lemma: "kér", parts: ["Kér", "j", "ünk"] }
+      - { t: "sok", g: "much (a lot of)", lemma: "sok" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "Veszünk", g: "we'll buy", lemma: "vesz", parts: ["Vesz", "ünk"] }
+      - { t: "rá", g: "for it", lemma: "ő" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "aranydobozt", g: "gold box (object)", lemma: "aranydoboz", parts: ["aranydoboz", "t"], checked: "arany (gold) and doboz (box), one word" }
+  - id: s16
+    hu: "Az ember szomorúan nézett rá a kolbász mögül. A macska pedig az ember elé ült, és az orrát nézte."
+    en: "The man looked at her sadly from behind the sausage. And the cat sat down in front of the man and watched his nose."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "rá", g: "at her", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "mögül", g: "from behind", lemma: "mögül" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "elé", g: "in front of", lemma: "elé" }
+      - { t: "ült", g: "sat down", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orrát", g: "his nose (object)", lemma: "orr", parts: ["orr", "á", "t"] }
+      - { t: "nézte", g: "watched", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s17
+    hu: "Az asszony nevetni kezdett, és nem tudta abbahagyni. Akkor az ember is nevetett, és a kolbász is mozgott, fel és le, fel és le."
+    en: "The woman began to laugh, and she could not stop. Then the man laughed as well, and the sausage went up and down, up and down."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudta", g: "could", lemma: "tud", parts: ["tud", "t", "a"], pos: "verb" }
+      - { t: "abbahagyni", g: "to stop", lemma: "abbahagy", parts: ["abbahagy", "ni"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mozgott", g: "moved", lemma: "mozog", parts: ["mozg", "ott"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "le", g: "down", lemma: "le" }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "le", g: "down", lemma: "le" }
+  - id: s18
+    hu: "– Jól van – mondta az asszony. – Essen le a kolbász az orrodról! És a kolbász leesett."
+    en: "\"All right,\" said the woman. \"May the sausage fall off your nose!\" And the sausage fell off."
+    tokens:
+      - { t: "Jól", g: "all right (well)", lemma: "jól" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "Essen", g: "may it fall", lemma: "esik", parts: ["Es", "s", "en"] }
+      - { t: "le", g: "down", lemma: "le" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orrodról", g: "off your nose", lemma: "orr", parts: ["orr", "od", "ról"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "leesett", g: "fell off", lemma: "leesik", parts: ["lees", "ett"] }
+  - id: s19
+    hu: "Így ment el a harmadik kívánság is. Nem lett földjük, nem lettek lovaik, és nagy házuk sem lett."
+    en: "And that was how they used up the third wish, too. They got no land, they got no horses, and they got no big house, either."
+    tokens:
+      - { t: "Így", g: "like this", lemma: "így" }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "el", g: "away", lemma: "el" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "kívánság", g: "wish", lemma: "kívánság" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "lett", g: "came to be (they got)", lemma: "lesz" }
+      - { t: "földjük", g: "land (theirs)", lemma: "föld", parts: ["föld", "jük"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lettek", g: "came to be (they got)", lemma: "lesz", parts: ["le", "tt", "ek"] }
+      - { t: "lovaik", g: "horses (theirs)", lemma: "ló", parts: ["lov", "aik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "házuk", g: "(their) house", lemma: "ház", parts: ["ház", "uk"] }
+      - { t: "sem", g: "(not) either", lemma: "sem" }
+      - { t: "lett", g: "came to be (they got)", lemma: "lesz" }
+  - id: s20
+    hu: "De volt egy jó hosszú kolbászuk. A macska is kapott belőle, és nem maradt semmi."
+    en: "But they had a good long sausage. The cat got some of it, too, and there was nothing left."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "volt", g: "there was (they had)", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "nice and (good)", lemma: "jó" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "kolbászuk", g: "sausage (theirs)", lemma: "kolbász", parts: ["kolbász", "uk"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "belőle", g: "of it", lemma: "belőle" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "maradt", g: "was left (remained)", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+  - id: s21
+    hu: "– Finom volt – mondta az ember vacsora után. – De az a legjobb, hogy már nincs az orromon!"
+    en: "\"It was delicious,\" said the man after dinner. \"But the best thing is that it isn't on my nose any more!\""
+    tokens:
+      - { t: "Finom", g: "delicious", lemma: "finom" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legjobb", g: "best (thing)", lemma: "jó" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "már", g: "any more (with nincs)", lemma: "már" }
+      - { t: "nincs", g: "is not there", lemma: "nincs" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orromon", g: "on my nose", lemma: "orr", parts: ["orr", "om", "on"] }
+  - id: s22
+    hu: "Attól a naptól nem vitatkoztak többé. Sokat dolgoztak, és lassan lett földjük és lovuk is."
+    en: "From that day on they did not argue any more. They worked a lot, and slowly they got land and a horse, too."
+    tokens:
+      - { t: "Attól", g: "from that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "naptól", g: "day (from)", lemma: "nap", parts: ["nap", "tól"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vitatkoztak", g: "argued", lemma: "vitatkozik", parts: ["vitatkoz", "t", "ak"] }
+      - { t: "többé", g: "any more", lemma: "többé" }
+      - { t: "Sokat", g: "a lot", lemma: "sok" }
+      - { t: "dolgoztak", g: "they worked", lemma: "dolgozik", parts: ["dolgoz", "t", "ak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "lett", g: "came to be (they got)", lemma: "lesz" }
+      - { t: "földjük", g: "land (theirs)", lemma: "föld", parts: ["föld", "jük"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "lovuk", g: "horse (theirs)", lemma: "ló", parts: ["lov", "uk"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s23
+    hu: "És amikor kolbász volt vacsorára, mindig egymás orrát nézték."
+    en: "And whenever there was sausage for dinner, they always looked at each other's noses."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "vacsorára", g: "for dinner", lemma: "vacsora", parts: ["vacsorá", "ra"] }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "egymás", g: "each other's", lemma: "egymás" }
+      - { t: "orrát", g: "nose (object)", lemma: "orr", parts: ["orr", "á", "t"] }
+      - { t: "nézték", g: "they looked at", lemma: "néz", parts: ["néz", "t", "ék"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért kap a szegény ember három kívánságot?"
+      options: ["Mert segített egy tündérnek.", "Mert nagyon éhes volt.", "Mert talált egy aranykocsit."]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Az első kívánság egy ___."
+      options: ["nagy ház", "hosszú kolbász", "ló"]
+      correct: "hosszú kolbász"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Hova kerül a kolbász a második kívánság után?"
+      options: ["A macska elé", "A tűzbe", "Az ember orrára"]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mi a harmadik kívánság?"
+      options: ["Sok pénz", "Az, hogy a kolbász leessen az ember orráról.", "Az, hogy lovaik legyenek."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Nem fogod elhinni!", en: "You won't believe it!" }
+  - { n: 2, hu: "Reggel okosabbak leszünk.", en: "In the morning we'll be wiser." }
+  - { n: 3, hu: "Mindig ilyen ügyetlen vagy!", en: "You're always so clumsy!" }

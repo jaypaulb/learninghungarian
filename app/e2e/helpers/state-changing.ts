@@ -54,6 +54,7 @@ export const STATE_CHANGING = [
   '/exams/[examId]/results/[attemptId]/mark',
   '/read/[storyId]/progress',
   '/read/[storyId]/review',
+  '/exams/cultural-knowledge/[topic]/review',
   '/api/read/analyze',
   '/admin/resets?/reset',
   '/admin/resets?/dismiss',

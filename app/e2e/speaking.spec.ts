@@ -1,3 +1,5 @@
+import { startApp } from './helpers/app';
+import { shots } from './helpers/screens';
 import { test, expect } from './helpers/test';
 
 // Fake mic (silence) + mock STT on the local stack. The mock provider
@@ -62,4 +64,59 @@ test('speech api ignores punctuation the transcript adds inside a sentence', asy
   const body = await res.json();
   expect(body.result).toBe('correct');
   expect(body.transcript).toBe('Három, kávét kérek!'); // shown to the learner as heard
+});
+
+for (const provider of ['whisper', 'elevenlabs']) {
+  test(`recording privacy on About and Help with ${provider}`, async ({ page }) => {
+    const { app, url } = await startApp({
+      STT_PROVIDER: provider, STT_BASE_URL: 'http://localhost', ELEVENLABS_API_KEY: 'test-only', STT_MONTHLY_SECONDS: '1'
+    });
+    try {
+      for (const path of ['about', 'help']) {
+        await page.goto(`${url}/${path}`);
+        const notice = page.getByText('We send your recording to ElevenLabs to turn it into text and do not keep it.');
+        if (provider === 'elevenlabs') {
+          await expect(notice).toHaveCount(path === 'about' ? 2 : 1);
+          await expect(notice.first()).toBeVisible();
+          await expect(page.getByText('text on this site’s own server')).toHaveCount(0);
+          if (path === 'help') await shots(page, '419', 'privacy', notice);
+        } else {
+          await expect(notice).toHaveCount(0);
+          if (path === 'about') {
+            await expect(page.getByText('text on this site’s own server')).toBeVisible();
+            await expect(page.getByText('speech model running on this site’s own server')).toBeVisible();
+          }
+        }
+      }
+    } finally {
+      app.kill();
+    }
+  });
+}
+
+test('no seconds left for speech checking', async ({ page }) => {
+  const { app, url } = await startApp({ STT_PROVIDER: 'elevenlabs', ELEVENLABS_API_KEY: 'test-only', STT_MONTHLY_SECONDS: '0' });
+  try {
+    await page.addInitScript(() => {
+      const start = MediaRecorder.prototype.start;
+      MediaRecorder.prototype.start = function () {
+        this.addEventListener('dataavailable', (event) => {
+          if (event.data.size) document.body.dataset.recorded = 'yes';
+        });
+        start.call(this, 100);
+      };
+    });
+    await page.goto(`${url}/learn/a1-alphabet`);
+    const ex = page.locator('[data-exercise-id="a1-alphabet-ex10"]');
+    await ex.getByTestId('record').click();
+    await expect(page.locator('body')).toHaveAttribute('data-recorded', 'yes');
+    const response = page.waitForResponse((r) => r.url().endsWith('/api/speech'));
+    await ex.getByTestId('stop').click();
+    expect((await response).status()).toBe(503);
+    const unavailable = ex.getByText('Speech checking is unavailable right now.');
+    await expect(unavailable).toBeVisible();
+    await shots(page, '419', 'limit', unavailable);
+  } finally {
+    app.kill();
+  }
 });
