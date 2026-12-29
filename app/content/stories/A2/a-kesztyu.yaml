@@ -1,0 +1,328 @@
+id: story-a-kesztyu
+title: "A kesztyű"
+titleEn: "The glove"
+level: A2
+series: single
+version: 1
+status: reviewed
+minutes: 4
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Hétfő reggel esett a hó. Ildikó a parkban sétált."
+    en: "On Monday morning it was snowing. Ildikó was walking in the park."
+    tokens:
+      - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "esett", g: "was falling", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+      - { t: "Ildikó", g: "Ildikó", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parkban", g: "park + in", lemma: "park", parts: ["park", "ban"] }
+      - { t: "sétált", g: "was walking", lemma: "sétál", parts: ["sétál", "t"] }
+  - id: s2
+    hu: "A földön egy piros kesztyű volt. Csak egy."
+    en: "There was a red glove on the ground. Only one."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "földön", g: "ground + on", lemma: "föld", parts: ["föld", "ön"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+  - id: s3
+    hu: "– Szegény! – mondta Ildikó. – Hol a másik?"
+    en: "\"Poor thing!\" said Ildikó. \"Where's the other one?\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ildikó", g: "Ildikó", name: true }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+  - id: s4
+    hu: "A kerítésre tette a kesztyűt, és elment dolgozni."
+    en: "She put the glove on the fence and went to work."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kerítésre", g: "fence + onto", lemma: "kerítés", parts: ["kerítés", "re"] }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kesztyűt", g: "glove (object)", lemma: "kesztyű", parts: ["kesztyű", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elment", g: "went away, left", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "dolgozni", g: "to work", lemma: "dolgozik", parts: ["dolgoz", "ni"] }
+  - id: s5
+    hu: "Este a kesztyű még ott volt. Mellette volt egy kis papír."
+    en: "In the evening the glove was still there. There was a little note beside it."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Mellette", g: "next to it", lemma: "mellette" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "papír", g: "note, paper", lemma: "papír" }
+  - id: s6
+    hu: "„Nem az én kesztyűm, de nagyon szép. Béla”"
+    en: "\"Not my glove, but very nice. Béla\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "my (emphatic)", lemma: "én", pos: pron }
+      - { t: "kesztyűm", g: "my glove", lemma: "kesztyű", parts: ["kesztyű", "m"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "Béla", g: "Béla", name: true }
+  - id: s7
+    hu: "Ildikó mosolygott, és ő is írt egy üzenetet."
+    en: "Ildikó smiled and wrote a note too."
+    tokens:
+      - { t: "Ildikó", g: "Ildikó", name: true }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "üzenetet", g: "message, note (object)", lemma: "üzenet", parts: ["üzenet", "et"] }
+  - id: s8
+    hu: "„Egyedül van. Ki ismeri a másikat? Ildikó”"
+    en: "\"It's alone. Who knows the other one? Ildikó\""
+    tokens:
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "ismeri", g: "knows (it)", lemma: "ismer", parts: ["ismer", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másikat", g: "the other (object)", lemma: "másik", parts: ["másik", "at"] }
+      - { t: "Ildikó", g: "Ildikó", name: true }
+  - id: s9
+    hu: "Kedden már két kesztyű volt a kerítésen: egy piros és egy kék."
+    en: "On Tuesday there were already two gloves on the fence: a red one and a blue one."
+    tokens:
+      - { t: "Kedden", g: "Tuesday + on", lemma: "kedd", parts: ["Kedd", "en"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerítésen", g: "fence + on", lemma: "kerítés", parts: ["kerítés", "en"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+  - id: s10
+    hu: "„Ő sem ismeri, de most már ketten vannak. Panni, hétéves”"
+    en: "\"This one doesn't know it either, but now there are two of them. Panni, aged seven\""
+    tokens:
+      - { t: "Ő", g: "this one (he, she)", lemma: "ő" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "ismeri", g: "knows (it)", lemma: "ismer", parts: ["ismer", "i"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "ketten", g: "two of them", lemma: "ketten" }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "hétéves", g: "seven years old", lemma: "hétéves", checked: "hét (seven) and éves (years old) together" }
+  - id: s11
+    hu: "Szerdán hat kesztyű volt ott, és egy zöld zokni."
+    en: "On Wednesday there were six gloves there, and a green sock."
+    tokens:
+      - { t: "Szerdán", g: "Wednesday + on", lemma: "szerda", parts: ["Szerdá", "n"] }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+  - id: s12
+    hu: "„Ki hozta a zoknit?” – írta valaki."
+    en: "\"Who brought the sock?\" somebody wrote."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "hozta", g: "brought", lemma: "hoz", parts: ["hoz", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zoknit", g: "sock (object)", lemma: "zokni", parts: ["zokni", "t"] }
+      - { t: "írta", g: "wrote (it)", lemma: "ír", parts: ["ír", "t", "a"], pos: verb }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s13
+    hu: "„Én – írta Béla. – Az is egyedül volt.”"
+    en: "\"I did,\" wrote Béla. \"It was alone too.\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "írta", g: "wrote (it)", lemma: "ír", parts: ["ír", "t", "a"], pos: verb }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "Az", g: "that one, it", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s14
+    hu: "Pénteken az egész park a kerítést nézte."
+    en: "On Friday the whole park was looking at the fence."
+    tokens:
+      - { t: "Pénteken", g: "Friday + on", lemma: "péntek", parts: ["Péntek", "en"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "park", g: "park", lemma: "park" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerítést", g: "fence (object)", lemma: "kerítés", parts: ["kerítés", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s15
+    hu: "Szombaton egy magas férfi állt a kerítésnél."
+    en: "On Saturday a tall man was standing at the fence."
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerítésnél", g: "fence + at", lemma: "kerítés", parts: ["kerítés", "nél"] }
+  - id: s16
+    hu: "Csak egy kesztyű volt rajta. Piros!"
+    en: "He was wearing only one glove. A red one!"
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on him", lemma: "rajta" }
+      - { t: "Piros", g: "red", lemma: "piros" }
+  - id: s17
+    hu: "– Ez az ön kesztyűje? – kérdezte Ildikó."
+    en: "\"Is this your glove?\" asked Ildikó."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ön", g: "your (you, polite)", lemma: "ön" }
+      - { t: "kesztyűje", g: "your glove (polite)", lemma: "kesztyű", parts: ["kesztyű", "je"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Ildikó", g: "Ildikó", name: true }
+  - id: s18
+    hu: "– Igen! – mondta a férfi. – Egész héten kerestem."
+    en: "\"Yes!\" said the man. \"I've been looking for it all week.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Egész", g: "all, whole", lemma: "egész" }
+      - { t: "héten", g: "week + during", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "kerestem", g: "I looked for", lemma: "keres", parts: ["keres", "t", "em"] }
+  - id: s19
+    hu: "– Ő is kereste önt – mondta Ildikó."
+    en: "\"It was looking for you too,\" said Ildikó."
+    tokens:
+      - { t: "Ő", g: "it (he, she)", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kereste", g: "was looking for", lemma: "keres", parts: ["keres", "t", "e"] }
+      - { t: "önt", g: "you (polite, object)", lemma: "ön", parts: ["ön", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ildikó", g: "Ildikó", name: true }
+  - id: s20
+    hu: "A férfi megnézte a papírokat, és sokáig nevetett."
+    en: "The man looked at the notes and laughed for a long time."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "megnézte", g: "looked at", lemma: "megnéz", parts: ["megnéz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papírokat", g: "papers, notes (object)", lemma: "papír", parts: ["papír", "ok", "at"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+  - id: s21
+    hu: "Aztán ő is írt egyet: „Köszönöm! Ki kér egy forró teát? Itt várok. Gábor”"
+    en: "Then he wrote one too: \"Thank you! Who would like a hot tea? I'm waiting here. Gábor\""
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "kér", g: "would like", lemma: "kér" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "forró", g: "hot", lemma: "forró" }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "várok", g: "I am waiting", lemma: "vár", parts: ["vár", "ok"], pos: verb }
+      - { t: "Gábor", g: "Gábor", name: true }
+  - id: s22
+    hu: "A kerítésre tette, és Ildikóra nézett."
+    en: "He put it on the fence and looked at Ildikó."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kerítésre", g: "fence + onto", lemma: "kerítés", parts: ["kerítés", "re"] }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Ildikóra", g: "at Ildikó", name: true }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s23
+    hu: "Ildikó elővett egy tollat."
+    en: "Ildikó took out a pen."
+    tokens:
+      - { t: "Ildikó", g: "Ildikó", name: true }
+      - { t: "elővett", g: "took out", lemma: "elővesz", parts: ["előve", "tt"], checked: "past tense of elővesz: elő + vett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tollat", g: "pen (object)", lemma: "toll", parts: ["toll", "at"] }
+  - id: s24
+    hu: "„Én” – írta."
+    en: "\"I would,\" she wrote."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "írta", g: "wrote (it)", lemma: "ír", parts: ["ír", "t", "a"], pos: verb }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hova tette Ildikó a kesztyűt?"
+      options: [ "A kerítésre", "A táskába", "A földre" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért hozta Béla a zoknit?"
+      options: [ "Mert hideg volt.", "Mert új volt.", "Mert az is egyedül volt." ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a magas férfi?"
+      options: [ "Béla", "Gábor", "Panni apja" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit ír Ildikó a végén?"
+      options: [ "Azt, hogy elmegy.", "Azt, hogy kér teát.", "Azt, hogy szereti a zoknit." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Hol a másik?", en: "Where's the other one?" }
+  - { n: 2, hu: "Egész héten kerestem.", en: "I've been looking for it all week." }
+  - { n: 3, hu: "Az is egyedül volt.", en: "It was alone too." }
+  - { n: 4, hu: "Ez az ön kesztyűje?", en: "Is this your glove?" }

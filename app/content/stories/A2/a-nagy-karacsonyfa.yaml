@@ -1,0 +1,328 @@
+id: story-a-nagy-karacsonyfa
+title: "A nagy karácsonyfa"
+titleEn: "The big Christmas tree"
+level: A2
+series: budapest
+position: 43
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "karácsonyfa", "csillag" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Karácsony előtt David a piacon volt. Egy karácsonyfát keresett."
+    en: "Before Christmas David was at the market. He was looking for a Christmas tree."
+    tokens:
+      - { t: "Karácsony", g: "Christmas", lemma: "karácsony" }
+      - { t: "előtt", g: "before", lemma: "előtt" }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piacon", g: "market + at", lemma: "piac", parts: ["piac", "on"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "karácsonyfát", g: "Christmas tree (object)", lemma: "karácsonyfa", parts: ["karácsonyfá", "t"] }
+      - { t: "keresett", g: "was looking for", lemma: "keres", parts: ["keres", "ett"] }
+  - id: s2
+    hu: "– Egy kis fát kérek – mondta."
+    en: "\"A small tree, please,\" he said."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "fát", g: "tree (object)", lemma: "fa", parts: ["fá", "t"] }
+      - { t: "kérek", g: "I would like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s3
+    hu: "– Ez kicsi – mondta egy férfi, és egy fára nézett."
+    en: "\"This one is small,\" said a man, and looked at a tree."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fára", g: "tree + at", lemma: "fa", parts: ["fá", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s4
+    hu: "– Biztos? – kérdezte David."
+    en: "\"Are you sure?\" asked David."
+    tokens:
+      - { t: "Biztos", g: "sure, certain", lemma: "biztos" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s5
+    hu: "– Persze! – mondta a férfi. – Nagyon kicsi!"
+    en: "\"Of course!\" said the man. \"Very small!\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+  - id: s6
+    hu: "A férfi két méter magas volt."
+    en: "The man was two metres tall."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "méter", g: "metre", lemma: "méter" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s7
+    hu: "Délután David, Ádám és Péter hazavitték a fát. Nagyon lassan mentek."
+    en: "In the afternoon David, Ádám and Péter took the tree home. They went very slowly."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "hazavitték", g: "took home (they)", lemma: "hazavisz", parts: ["hazavi", "tt", "ék"], checked: "haza (home) and visz (to take) together: to take home" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fát", g: "tree (object)", lemma: "fa", parts: ["fá", "t"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "mentek", g: "went (they)", lemma: "megy", parts: ["men", "t", "ek"] }
+  - id: s8
+    hu: "Emma az ablaknál állt. – David, ez nem kicsi!"
+    en: "Emma was standing at the window. \"David, this isn't small!\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+  - id: s9
+    hu: "– A piacon még kicsi volt – mondta David."
+    en: "\"It was still small at the market,\" said David."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "piacon", g: "market + at", lemma: "piac", parts: ["piac", "on"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s10
+    hu: "– És hány méter magas?"
+    en: "\"And how many metres tall is it?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hány", g: "how many", lemma: "hány" }
+      - { t: "méter", g: "metres", lemma: "méter" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+  - id: s11
+    hu: "David nem válaszolt."
+    en: "David didn't answer."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "válaszolt", g: "answered", lemma: "válaszol", parts: ["válaszol", "t"] }
+  - id: s12
+    hu: "– A lakásban nincs hely – mondta Emma."
+    en: "\"There's no room in the flat,\" said Emma."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lakásban", g: "flat + in", lemma: "lakás", parts: ["lakás", "ban"] }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "hely", g: "room, space", lemma: "hely" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s13
+    hu: "– De az udvaron van! – mondta Lili."
+    en: "\"But there is in the courtyard!\" said Lili."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "in the courtyard", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s14
+    hu: "Így a fa az udvaron állt, és minden szomszéd hozott valamit."
+    en: "So the tree stood in the courtyard, and every neighbour brought something."
+    tokens:
+      - { t: "Így", g: "so", lemma: "így" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "in the courtyard", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "állt", g: "stood", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+  - id: s15
+    hu: "Az első emeleten Ádám kis lámpákat tett a fára."
+    en: "On the first floor Ádám put little lamps on the tree."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "emeleten", g: "floor + on", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "lámpákat", g: "lamps (object)", lemma: "lámpa", parts: ["lámpá", "k", "at"] }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fára", g: "tree + onto", lemma: "fa", parts: ["fá", "ra"] }
+  - id: s16
+    hu: "A második emeleten Kati néni süteményt tett rá."
+    en: "On the second floor Auntie Kati put cakes on it."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "emeleten", g: "floor + on", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "süteményt", g: "cakes (object)", lemma: "sütemény", parts: ["sütemény", "t"] }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "rá", g: "onto it", lemma: "rá" }
+  - id: s17
+    hu: "Paprika is ott ült, és a süteményt nézte."
+    en: "Paprika sat there too and looked at the cakes."
+    tokens:
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "süteményt", g: "cakes (object)", lemma: "sütemény", parts: ["sütemény", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s18
+    hu: "– És a csillag? – kérdezte Emma. – A fa nagyon magas!"
+    en: "\"And the star?\" asked Emma. \"The tree is very tall!\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csillag", g: "star", lemma: "csillag" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+  - id: s19
+    hu: "– Semmi baj – mondta Lili. Elvette a csillagot, és felment a harmadik emeletre."
+    en: "\"No problem,\" said Lili. She took the star and went up to the third floor."
+    tokens:
+      - { t: "Semmi", g: "no", lemma: "semmi" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Elvette", g: "took", lemma: "elvesz", parts: ["Elve", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csillagot", g: "star (object)", lemma: "csillag", parts: ["csillag", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "felment", g: "went up", lemma: "felmegy", parts: ["felmen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "emeletre", g: "to the floor", lemma: "emelet", parts: ["emelet", "re"] }
+  - id: s20
+    hu: "Ott volt a fa teteje, az ajtó előtt."
+    en: "The top of the tree was there, in front of the door."
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "teteje", g: "its top", lemma: "tető", parts: ["tete", "je"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s21
+    hu: "Lili rátette a csillagot, és nevetett. – Itt tényleg nagyon kicsi!"
+    en: "Lili put the star on it and laughed. \"It really is very small here!\""
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "rátette", g: "put on it", lemma: "rátesz", parts: ["ráte", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csillagot", g: "star (object)", lemma: "csillag", parts: ["csillag", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+  - id: s22
+    hu: "Este az egész ház az udvaron énekelt."
+    en: "In the evening the whole building sang in the courtyard."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "in the courtyard", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "énekelt", g: "sang", lemma: "énekel", parts: ["énekel", "t"] }
+  - id: s23
+    hu: "A magas férfi is ott volt. Sokáig nézte a fát."
+    en: "The tall man was there too. He looked at the tree for a long time."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fát", g: "tree (object)", lemma: "fa", parts: ["fá", "t"] }
+  - id: s24
+    hu: "– Nagyon szép – mondta. – Kicsi, de szép."
+    en: "\"Very nice,\" he said. \"Small, but nice.\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "nice, beautiful", lemma: "szép" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kicsi", g: "small", lemma: "kicsi" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "szép", g: "nice, beautiful", lemma: "szép" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit keresett David a piacon?"
+      options: [ "Egy csillagot", "Egy karácsonyfát", "Egy lámpát" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért állt a fa az udvaron?"
+      options: [ "Mert a lakásban nem volt hely.", "Mert Paprika nem szerette a fát.", "Mert az udvaron meleg volt." ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki tette a csillagot a fára?"
+      options: [ "Ádám", "Kati néni", "Lili" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol énekeltek este?"
+      options: [ "A piacon", "Az udvaron", "A harmadik emeleten" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Biztos?", en: "Are you sure?" }
+  - { n: 2, hu: "Semmi baj.", en: "No problem." }
+  - { n: 3, hu: "A lakásban nincs hely.", en: "There's no room in the flat." }
+  - { n: 4, hu: "Hány méter magas?", en: "How many metres tall is it?" }
