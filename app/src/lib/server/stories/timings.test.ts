@@ -24,6 +24,11 @@ describe('withTimes', () => {
     expect(withTimes([sentence], timings)[0].times).not.toHaveProperty('m');
   });
 
+  it('finds the clip in an address that also names its bytes', () => {
+    const versioned = { ...sentence, audioUrl: `${sentence.audioUrl}?v=0123456789ab-ba9876543210` };
+    expect(withTimes([versioned], timings)[0].times).toEqual({ f: good.ms });
+  });
+
   it('leaves a sentence alone when its words are not those that were timed, or it has no clip', () => {
     const fewer = { ...sentence, tokens: [sentence.tokens[0]] };
     const silent = { ...sentence, audioUrl: null };

@@ -36,7 +36,7 @@ export function loadTimings(dir = 'audio-timings', manifestPath = 'audio-manifes
 /** Each sentence with `times` for those of its voices that have them, one start and end for each token. */
 export function withTimes<S extends { audioUrl: string | null; tokens: unknown[] }>(sentences: S[], timings: Timings): (S & { times?: Times })[] {
   return sentences.map((s) => {
-    const id = s.audioUrl?.match(/([0-9a-f]{20})\.mp3$/)?.[1];
+    const id = s.audioUrl?.match(/([0-9a-f]{20})\.mp3(?=\?|$)/)?.[1];
     const found = (['f', 'm', 'n'] as const).flatMap((voice) => {
       const ms = timings.get(`${voice}/${id}`);
       return ms && validTimes(ms, s.tokens.length) ? [[voice, ms]] : [];
