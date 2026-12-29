@@ -1,6 +1,6 @@
 id: civic-rights
 title: { en: "Basic rights and duties of citizens", hu: "Alapvető állampolgári jogok és kötelezettségek" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -80,7 +80,7 @@ questions:
     type: dropdown
     points: 2
     sources: [fundamental-law]
-    explanation: "People contribute according to their means or their part in the economy. For those who bring up children, the costs of this must be taken into account."
+    explanation: "People contribute according to their means and their part in the economy. For those who bring up children, the costs of this must be taken into account."
     payload:
       prompt: "A közös kiadásokhoz mindenki ___ járul hozzá."
       translation: "Everyone contributes to the common costs ___. (only if they want to / according to what they can afford / with exactly the same amount)"
@@ -129,7 +129,6 @@ questions:
       prompt: "Az Emberi Jogok Európai Egyezménye ___-ben született."
       translation: "The European Convention on Human Rights dates from ___."
       answer: "1950"
-      accept: ["1950-ben", "ezerkilencszázötven", "ezerkilencszázötvenben"]
   - id: civic-rights-08
     type: match
     points: 3
@@ -226,7 +225,7 @@ questions:
       prompt: "A Magyarországon élő nemzetiségeknek joguk van a saját kultúrájuk ápolásához és ___ használatához."
       translation: "The nationalities living in Hungary have the right to maintain their own culture and to use their ___."
       answer: "anyanyelvük"
-      accept: ["az anyanyelvük", "anyanyelv", "az anyanyelv", "saját nyelvük", "a saját nyelvük", "nyelvük", "a nyelvük"]
+      accept: ["az anyanyelvük", "az anyanyelv", "saját nyelvük", "a saját nyelvük", "nyelvük", "a nyelvük"]
   - id: civic-rights-17
     type: match
     points: 3
@@ -248,7 +247,6 @@ questions:
       prompt: "Hadiállapot idején a magyarországi lakóhellyel rendelkező, nagykorú, magyar állampolgárságú ___ katonai szolgálatot teljesítenek."
       translation: "In a state of war, adult ___ of Hungarian citizenship with a residence in Hungary do military service."
       answer: "férfiak"
-      accept: ["a férfiak", "férfi"]
   - id: civic-rights-19
     type: match
     points: 3
@@ -270,4 +268,3 @@ questions:
       prompt: "Senki nem tekinthető ___, amíg a bíróság jogerősen meg nem állapította a büntetőjogi felelősségét."
       translation: "Nobody can be considered ___ until a court has established their criminal responsibility in a final decision."
       answer: "bűnösnek"
-      accept: ["bűnös"]

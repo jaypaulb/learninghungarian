@@ -54,6 +54,30 @@ describe('the topics of the exams with a study track', () => {
     expect(readers.filter((id: string) => !published.has(id))).toEqual([]);
   });
 
+  // What is printed right beside a gap would come twice in the sentence: "a ___" with "a nép", "___-ben" with "1950-ben".
+  it('accept no answer to a citizenship question that repeats the word printed beside its gap', () => {
+    const repeats = type
+      .discover('content', { includeDrafts: false })
+      .filter((t: { exam: string }) => t.exam === 'citizenship')
+      .flatMap((t: { questions: { id: string; payload: { prompt: string; answer?: string; accept?: string[]; correct?: string } }[] }) => t.questions)
+      .flatMap(({ id, payload: { prompt, answer, accept = [], correct } }) => {
+        const [before, after] = prompt.toLowerCase().split('___');
+        if (after === undefined) return [];
+        const words = (text: string) => text.match(/[\p{L}\p{N}]+/gu) ?? [];
+        const left = before.match(/([\p{L}\p{N}]+)[\s„"]*$/u)?.[1];
+        const right = after.match(/^\s*([\p{L}\p{N}]+)/u)?.[1];
+        const ending = after.match(/^-(\p{L}+)/u)?.[1];
+        return [answer, correct, ...accept]
+          .filter((given) => given !== undefined)
+          .filter((given) => {
+            const own = words(given.toLowerCase());
+            return own[0] === left || own.at(-1) === (ending ?? right) || (ending && own.at(-1)!.endsWith(ending));
+          })
+          .map((given) => `${id}: ${given}`);
+      });
+    expect(repeats).toEqual([]);
+  });
+
   it.each([
     ['too few words', { symbols: topic({ words: [word(1)] }) }, /30/],
     ['a wrong file name', { history: topic() }, /must be named symbols.yaml/],
