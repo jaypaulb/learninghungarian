@@ -3,7 +3,7 @@
 import { inArray } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { dictAudio } from '$lib/server/db/schema';
-import { examplesFor } from './examples';
+import { dictionaryClip, examplesFor } from './examples';
 
 export type HeadwordClip = { src: string; credit: { author: string; licence: string; sourceUrl: string } | null };
 export type WordMedia = { audio?: HeadwordClip; example?: Awaited<ReturnType<typeof examplesFor>>[number] };
@@ -15,7 +15,7 @@ export async function headwordAudio(entryIds: number[]): Promise<Record<number, 
   return Object.fromEntries(
     clips.map((c) => [
       c.entryId,
-      { src: `/audio/${c.audioId}.mp3`, credit: c.source === 'commons' ? { author: c.author!, licence: c.licence!, sourceUrl: c.sourceUrl! } : null }
+      { src: dictionaryClip(c.audioId), credit: c.source === 'commons' ? { author: c.author!, licence: c.licence!, sourceUrl: c.sourceUrl! } : null }
     ])
   );
 }

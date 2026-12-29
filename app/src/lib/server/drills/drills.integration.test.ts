@@ -63,6 +63,8 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
         const [item] = await itemsOf('t', [frame(pos, word, [...tags]) as never]);
         expect(item.exercise.payload).toMatchObject({ answer: form });
       }
+      const mixed = await itemsOf('t', [frame('verb', 'vár', ['1sg', 'indefinite', 'present']), frame('noun', 'vár', ['inessive', 'sg'])] as never);
+      expect(mixed.map((item) => item.exercise.payload)).toMatchObject([{ answer: 'várok' }, { answer: 'várban' }]);
       await expect(run([doc({}, { frames: [frame('noun', 'vár', ['1sg', 'indefinite', 'present'])] })])).rejects.toThrow('"vár" has no such form');
       expect(await itemsOf('t', [frame('noun', 'vár', ['1sg', 'indefinite', 'present']) as never])).toEqual([]);
     });
@@ -239,7 +241,7 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
       const [heard, written] = items;
       expect(heard).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:1:00', sentence: 'egy óra', translation: '1:00' });
       expect(heard.exercise).toMatchObject({ type: 'listening', payload: { mode: 'transcribe', quantity: { of: 'time', value: '1:00' } } });
-      expect((heard.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/n\/\w+\.mp3$/);
+      expect((heard.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/n\/\w+\.mp3\?v=[a-f0-9]{12}$/);
       expect(written).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:write-1:00', exercise: { type: 'fill_blank' } });
       // The second voice has an address of its own, which the voice switch leaves alone.
       expect((items[2].exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/m\//);

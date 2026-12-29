@@ -7,7 +7,7 @@ import type { z } from 'zod';
 import type { DrillItem } from '$lib/drills/types';
 import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, drillFrames, drills } from '$lib/server/db/schema';
-import { liveForms } from '$lib/server/dict/live';
+import { liveEntries, liveForms } from '$lib/server/dict/live';
 import { confirmedClips } from '$lib/server/reviews/status';
 import { linked } from './credits';
 import type { drillFrameSchema } from '../../../../scripts/content-schema.mjs';
@@ -181,10 +181,13 @@ export async function answeredType(ref: string): Promise<string | undefined> {
 
 /** The items of these frames, with the forms the dictionary has now. */
 export async function itemsOf(drillId: string, frames: DrillFrame[]): Promise<DrillItem[]> {
-  const wanted = frames.flatMap((f) =>
-    f.ask === 'form' ? [and(inArray(dictEntries.lemma, Object.keys(f.fillers)), arrayContains(dictForms.tags, f.tags))] : []
-  );
-  const forms = wanted.length ? (await liveForms(or(...wanted)!)).map((r) => ({ ...r, lemma: r.entry.lemma, pos: r.entry.pos })) : [];
+  // Give Postgres the entry IDs up front. Joining on the frame alternatives scanned every dictionary form.
+  const wanted = frames.filter((f) => f.ask === 'form');
+  const words = [...new Set(wanted.flatMap((f) => Object.keys(f.fillers)))];
+  const entries = words.length ? await liveEntries(inArray(dictEntries.lemma, words)) : [];
+  const tags = or(...wanted.map((f) => arrayContains(dictForms.tags, f.tags)));
+  const rows = entries.length ? await liveForms(and(inArray(dictForms.entryId, entries.map((e) => e.id)), tags)!) : [];
+  const forms = rows.map((r) => ({ ...r, lemma: r.entry.lemma, pos: r.entry.pos }));
   const clips = frames.some((f) => SOUND_ASKS.includes(f.ask)) ? await confirmedClips(drillId) : [];
   return frames.flatMap((frame) => {
     const make = ITEMS[frame.ask] as (frame: DrillFrame, forms: FormRow[], clips: Clip[]) => NewItem[];
