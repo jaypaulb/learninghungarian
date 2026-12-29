@@ -16,7 +16,7 @@ const screens: Record<string, string> = { '/': 'home', '/learn/a1-smoke-test': '
 const publicPages = [
   '/', '/about', '/credits', '/help', '/more', '/offline', '/login', '/login/recovery', '/signup', '/forgot',
   '/learn', '/learn/a1-smoke-test', '/learn/a1-alphabet', '/placement', '/dictionary', '/dictionary/ház',
-  '/conjugate?q=olvas', '/grammar', '/grammar/past-tense', '/read', '/practice', '/exams', '/exams/sample-how-it-works'
+  '/conjugate?q=olvas', '/grammar', '/grammar/past-tense', '/read', '/practice', '/exams', '/exams/about/ecl', '/exams/sample-how-it-works'
 ];
 
 for (const path of publicPages) {
@@ -33,7 +33,7 @@ test.describe('signed-in pages', () => {
   test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-a11y-${crypto.randomUUID()}@example.com` } });
 
   for (const path of [
-    '/', '/tutor', '/progress', '/account', '/assess/a1-assessment', '/can-do', '/session', '/practice/drill-inessive',
+    '/', '/tutor', '/exams/plan', '/progress', '/account', '/assess/a1-assessment', '/can-do', '/session', '/practice/drill-inessive',
     '/read/paste', '/read/story-reader-test', '/read/story-reader-test/dictation', '/read/story-reader-test/shadow',
     '/speak', '/speak/a1-coffee', '/write'
   ]) {

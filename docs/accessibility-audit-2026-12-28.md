@@ -4,7 +4,7 @@ First light-theme pass for #184. I used the [WCAG 2.1 quick reference](https://w
 
 ## Page inventory
 
-I walked the SvelteKit routes at d6518a15 and checked the two extra routes present after merging fea50795. The automated examples are in [a11y.spec.ts](../app/e2e/a11y.spec.ts). A successful response and final address guard against testing the login page by mistake.
+I walked the SvelteKit routes at d6518a15 and checked the two extra routes present after merging fea50795. The final merge of 8a70dbe4 added two more routes, covered by axe only. The automated examples are in [a11y.spec.ts](../app/e2e/a11y.spec.ts). A successful response and final address guard against testing the login page by mistake.
 
 - Public and navigation — `/` as a visitor and a learner, `/about`, `/credits`, `/help`, `/more`, `/offline`, and the 404 page.
 - Identity — `/signup`, `/login`, `/login/recovery`, `/forgot`, `/account`, and `/account/password` after redeeming a new recovery code.
@@ -12,7 +12,7 @@ I walked the SvelteKit routes at d6518a15 and checked the two extra routes prese
 - Reference and practice — `/dictionary`, `/dictionary/[lemma]`, `/conjugate`, `/grammar`, `/grammar/[slug]`, `/practice`, `/practice/[drillId]`, `/speak`, and `/speak/[id]`.
 - Reading — `/read`, `/read/paste`, `/read/[storyId]` and its `/dictation` and `/shadow` pages.
 - Writing — `/write`, `/write/[promptId]`, and its `/[submissionId]` result with a correction expanded.
-- Exams — `/exams`, `/exams/[examId]`, its `/run` page and `/results/[attemptId]` after handing in both sample sections.
+- Exams — `/exams`, `/exams/about/[page]`, `/exams/plan`, `/exams/[examId]`, its `/run` page and `/results/[attemptId]` after handing in both sample sections.
 - Staff — `/admin/ai`, `/admin/feedback`, `/admin/resets`, `/admin/reviewers`, `/admin/reviews`, `/admin/stats`, and `/review-queue`.
 - The generic `[area=unbuilt]` placeholder has no reachable example. Every destination in the feature list has its own page. Server endpoints do not render pages.
 
