@@ -474,6 +474,12 @@ test('manual: dictation and shadowing', async ({ page }) => {
   }
 });
 
+test('manual: the end of a lesson', async ({ page }) => {
+  await page.goto('/learn/a1-accusative');
+  await expect(page.getByTestId('keep-going')).toBeVisible();
+  await picture(page, 'keep-going', page.getByTestId('keep-going'), 'X06');
+});
+
 test('manual: grammar', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice,grammar' });
   try {
