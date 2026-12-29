@@ -267,6 +267,12 @@ So:
 
 The endpoint still checks `locals.user`. Answer events keep their `accountId`, because they can be stored and sent from a later page.
 
+## Temporary test files
+
+Use `mkdtempSync(join(tmpdir(), 'descriptive-name-'))` for a test's files. Vitest and Playwright share a setup script that gives each run its own `lh-tests-*` directory under the system temporary directory. They remove it after the workers finish, including on test failure. Keep failure reports outside that directory.
+
+`scripts/verify.sh` puts all steps under one `lh-verify-*` directory in `$TMPDIR` (normally `/tmp`). It counts entries in its private temporary directory before and after the tests, fails if any remain, and removes its directory on exit, including on interrupt. A forced kill can leave that run's directory behind.
+
 ## Adding a test
 
 New logic gets a test.
