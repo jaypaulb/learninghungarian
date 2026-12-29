@@ -174,6 +174,65 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     await importDictionary(client, source);
     expect(await marked()).toEqual(first);
   }, 120_000);
+
+  const verb = (word: string, extra: object = {}) => JSON.stringify({ lang_code: 'hu', pos: 'verb', word, ...extra });
+  const table = (args: Record<string, string>) => ({ inflection_templates: [{ name: 'hu-conj', args }] });
+  const page = (word: string, lemma: string, tags: string[]) =>
+    verb(word, { senses: [{ form_of: [{ word: lemma }], tags: ['form-of', ...tags] }] });
+  const liveWords = async () =>
+    (await client.query('SELECT lemma, pos, form_of FROM dict_entries WHERE retired_at IS NULL ORDER BY lemma COLLATE "C"')).rows;
+
+  it('skips technical language ranges, preserving unrelated slash titles', async () => {
+    await importDictionary(client, ['i/languages A to L', 'x/languages M to Z', 'x/y'].map((word) => verb(word, { pos: 'character' })));
+    expect((await liveWords()).map((e) => e.lemma)).toEqual(['x/y']);
+  });
+
+  it('keeps the fixed interjection out of the command even when its form page comes first', async () => {
+    await importDictionary(client, [
+      page('gyerünk', 'jön', ['first-person', 'plural', 'subjunctive', 'present', 'indefinite']),
+      verb('jön', table({ 50: 'jöjjünk or\n gyerünk' }))
+    ]);
+    expect(await liveWords()).toContainEqual({ lemma: 'gyerünk', pos: 'intj', form_of: null });
+    expect(await forms('gyerünk', 'jön')).toEqual([]);
+    expect(await forms('jöjjünk', 'jön')).toEqual([['1pl', 'indefinite', 'present', 'subjunctive']]);
+  });
+
+  it('keeps the perish variant and its commands with the verb it points to', async () => {
+    await importDictionary(client, [
+      verb('vesz', { senses: [{ glosses: ['alternative form of vész and veszik'] }], ...table({ 9: 'vesz', 45: 'vesszek' }) }),
+      verb('vesz', { senses: [{ glosses: ['to buy'] }], ...table({ 45: 'vegyek' }) }),
+      verb('vész', { senses: [{ glosses: ['to perish'] }], ...table({ 9: 'vész', 45: 'vesszek' }) })
+    ]);
+    const command = [['1sg', 'indefinite', 'present', 'subjunctive']];
+    expect(await forms('vegyek', 'vesz')).toEqual(command);
+    expect(await forms('vesszek', 'vesz')).toEqual([]);
+    expect(await forms('vesszek', 'vész')).toEqual(command);
+    expect(await forms('vesz', 'vész')).toEqual([['3sg', 'indefinite', 'present']]);
+    expect(await forms('vegyek', 'vész')).toEqual([]);
+  });
+
+  it('recovers missing prefixed verbs only with a matching middle-voice reference', async () => {
+    const links = ['kinyílik', 'felnyílik', 'megnyílik'].map((word) => ({ sense: 'With verbal prefixes', word }));
+    const examples = ['kinyílik', 'megnyílik'].map((word) => ({ text: 'Middle-voice counterpart: ' + word }));
+    await importDictionary(client, [
+      verb('kinyit', { senses: [{ examples }] }),
+      verb('nyílik', { derived: links }),
+      verb('megnyílik', { senses: [{ glosses: ['existing'] }] })
+    ]);
+    expect((await liveWords()).map((e) => e.lemma)).toEqual(['kinyit', 'kinyílik', 'megnyílik', 'nyílik']);
+    expect((await client.query("SELECT glosses FROM dict_entries WHERE lemma = 'megnyílik'")).rows[0].glosses).toEqual(['existing']);
+  });
+
+  it('keeps both readings of the short form and the separate written adjective', async () => {
+    await importDictionary(client, [
+      verb('ír', table({ 2: 'írt', '2-alt': 'írott', 22: 'írt' })),
+      page('írott', 'ír', ['past', 'participle']),
+      verb('írott', { pos: 'adj', senses: [{ glosses: ['written'] }] })
+    ]);
+    expect(await forms('írt', 'ír')).toEqual(expect.arrayContaining([['past-participle'], ['3sg', 'indefinite', 'past']]));
+    expect(await forms('írott', 'ír')).toEqual([]);
+    expect(await liveWords()).toContainEqual({ lemma: 'írott', pos: 'adj', form_of: null });
+  });
 });
 
 // The command a person runs.

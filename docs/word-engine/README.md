@@ -23,15 +23,19 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 
 ## The imported data
 
+The pinned file gives `v10 sha256:d451d0aca42075ce` with importer revision 10.
+See the [revision 10 comparison and content inventory](importer-revision-10-differences.md).
+The [coverage report](coverage.md) and the published sentence corpus still describe revision 9.
+
 | | |
 |---|---|
 | Release asset (private `learninghungarian-assets`) | `data-wiktionary-hu-2026-10-30` |
 | Contents | the lines of the raw extract with `lang_code` `hu`, unchanged |
 | Extracted | 2026-10-30, from the enwiktionary dump of 2026-10-01 |
 | Entries in the file | 78,895 |
-| Rows after import | 46,912 words, 2,252,131 forms (30,268 pages for a single inflected form left out) |
-| Forms flagged `uncertain` | 2,870 |
-| Forms with an unmapped tag | 226 |
+| Rows after import | 46,914 words, 2,251,981 forms (30,266 pages for a single inflected form left out) |
+| Forms flagged `uncertain` | 2,868 |
+| Forms with an unmapped tag | 224 |
 
 ## What later packages can rely on
 
@@ -39,9 +43,19 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
   `freq_rank` and `level`. A word that left the source is not deleted: `retired_at` is set (and cleared
   if it returns). Store references to `id`; hide retired words from search and drills, but keep showing
   them where a learner already has them.
-- **Words spelled alike with the same part of speech are one entry** (`vesz` is both "take" and "be
-  lost"; their meanings and forms are together). Anything that needs one particular sense must wait
-  for a sense-level key.
+- **Words spelled alike with the same part of speech normally share one entry.** A source variant can
+  belong to a different headword. The second `vesz` (perish) table belongs to `vész` (perish), which
+  the source names as its target. Searching the spelling finds both verbs. The original `vesz`
+  (buy, take) keeps its id. There is no general sense-level key.
+- **Technical split titles** containing `/languages ` are skipped. The level list is a separate historical
+  input. Its unmatched rows give no rank or level to a live entry.
+- **A missing prefixed verb** gets a headword when a base lists it under “With verbal prefixes”
+  and a verb example independently names it as its middle-voice counterpart. This recovers
+  `kinyílik` (open by itself). The source link leads to the base. Neither reference provides a table,
+  so the importer adds no inferred forms.
+- **Two corrections cover both tables and separate form pages.** `gyerünk` (let’s go) is an interjection.
+  The command of `jön` (come) keeps `jöjjünk` (let us come). For `ír` (write), `írt` (wrote, written)
+  remains both past and participle. `írott` (written) keeps its adjective entry.
 - **The forms of an entry of several words are told apart by `dict_forms.other_word`**: set on the forms
   of a less common word (`szélek`, edges, beside `szelek`, winds). The commonest word lacks such a form, or has it as a
   rare one, in a row of its own: `szók` is a plural of `szó` (the note sol) and a rare one of `szó` (word). The commonest is the
@@ -103,10 +117,10 @@ npm run dict:review-export -- /tmp/proposed-usual-forms.tsv
 
 The command refuses to overwrite an existing file. It takes the latest active verdict for each current
 pair, marks corrections as `review` and adds a header comment with the cell, review ID and decision.
-The ID links to the reviewer in the database without publishing account details. Revision 9 has no
+The ID links to the reviewer in the database without publishing account details. The file has no
 tie marker, so the comment preserves the distinction. Compare the proposal with the tracked file.
-Commit the corrected file with the next importer revision (#361) and renew the grammar and story
-checks together. Saving a verdict or exporting a proposal leaves the live dictionary unchanged.
+Commit any corrections with an importer revision bump and renew the grammar and story
+checks together. The revision 10 export from a fresh review queue produced no changes. Saving a verdict or exporting a proposal leaves the live dictionary unchanged.
 
 **Limits.** Until a native speaker checks a pair, its order is provisional. The frequency
 numbers are from film subtitles, which favour speech over writing, and a cell without numbers of its own follows the sum of
@@ -319,7 +333,7 @@ re-import), nothing is `certain`: the pages of inflected forms are not marked ye
 
 1. forms the dictionary lists, in ordinary use;
 2. forms worked out from a possessive (`composed`, below);
-3. listed forms with a `usage` (`archaic`, `rare`, `dialectal`), then forms' pages and `uncertain` ones.
+3. listed forms with a `usage` (`archaic`, `dated`, `rare`, `dialectal`), then forms' pages and `uncertain` ones.
 
 Within a group they go by frequency rank, then word, part of speech and tags. `halászának` shows why
 group 3 is last: the dictionary lists only the archaic verb "they fished", but in modern text it is "to
@@ -360,7 +374,7 @@ compound of `kor` (age) that the dictionary lacks is still read as `-kor` (`sork
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.
 
-**Inflected-form pages.** The importer leaves out 30,278 of Wiktionary's pages such as `házakban`
+**Inflected-form pages.** The importer leaves out 30,266 of Wiktionary's pages such as `házakban`
 ("inessive plural of ház"). About 6,800 stay as entries: those with a table of their own (most are
 possessives such as `könyvem`) or whose word is missing. The importer marks them in
 `dict_entries.form_of` (`pageOf`: the source's `form_of`, else the wording of the meaning; a comparative
