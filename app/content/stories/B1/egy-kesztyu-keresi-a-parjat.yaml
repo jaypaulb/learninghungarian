@@ -1,0 +1,442 @@
+id: story-egy-kesztyu-keresi-a-parjat
+title: "Egy kesztyű keresi a párját"
+titleEn: "A glove is looking for its other half"
+level: B1
+series: budapest
+position: 57
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["kesztyű", "hirdetés", "puha", "torta"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "December van, és nagyon hideg. Lili a kapuban egy piros kesztyűt talál."
+    en: "It is December, and it is very cold. Lili finds a red glove at the gate."
+    tokens:
+      - { t: "December", g: "December", lemma: "december" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapuban", g: "at the gate (in the gateway)", lemma: "kapu", parts: ["kapu", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "kesztyűt", g: "glove (object)", lemma: "kesztyű", parts: ["kesztyű", "t"] }
+      - { t: "talál", g: "finds", lemma: "talál" }
+  - id: s2
+    hu: "– Szegény! – mondja. – Biztosan keresi a párját."
+    en: "\"Poor thing!\" she says. \"It must be looking for its other half.\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "keresi", g: "is looking for", lemma: "keres", parts: ["keres", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "párját", g: "its other half (object)", lemma: "pár", parts: ["pár", "já", "t"], pos: "noun" }
+  - id: s3
+    hu: "Otthon ír egy hirdetést, és kiteszi a kapura: „Piros kesztyű vagyok. Szép és puha. Egyedül élek, és keresem a páromat. Kérem, hívjon!” Az apja telefonszámát is odaírja."
+    en: "At home she writes a notice and puts it up on the gate: \"I'm a red glove. Beautiful and soft. I live alone, and I'm looking for my other half. Please call!\" She adds her father's phone number, too."
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "ír", g: "writes", lemma: "ír" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hirdetést", g: "notice (object)", lemma: "hirdetés", parts: ["hirdetés", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kiteszi", g: "puts up (puts out)", lemma: "kitesz", parts: ["kitesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapura", g: "onto the gate", lemma: "kapu", parts: ["kapu", "ra"] }
+      - { t: "Piros", g: "red", lemma: "piros" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Szép", g: "beautiful", lemma: "szép" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "puha", g: "soft", lemma: "puha" }
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "élek", g: "I live", lemma: "él", parts: ["él", "ek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "keresem", g: "I'm looking for", lemma: "keres", parts: ["keres", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "páromat", g: "my other half (object)", lemma: "pár", parts: ["pár", "om", "at"], pos: "noun" }
+      - { t: "Kérem", g: "please", lemma: "kér", parts: ["Kér", "em"] }
+      - { t: "hívjon", g: "call! (formal)", lemma: "hív", parts: ["hív", "j", "on"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+      - { t: "telefonszámát", g: "his phone number (object)", lemma: "telefonszám", parts: ["telefonszám", "á", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "odaírja", g: "adds (writes there)", lemma: "odaír", parts: ["odaír", "ja"], checked: "oda (there) and ír (to write), third person singular present, definite" }
+  - id: s4
+    hu: "Éjjel esik a hó, és reggel a hirdetés első sorát már nem lehet látni."
+    en: "In the night it snows, and in the morning the first line of the notice can no longer be seen."
+    tokens:
+      - { t: "Éjjel", g: "in the night", lemma: "éjjel" }
+      - { t: "esik", g: "is falling", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hirdetés", g: "notice", lemma: "hirdetés", pos: "noun" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "sorát", g: "its line (object)", lemma: "sor", parts: ["sor", "á", "t"], pos: "noun" }
+      - { t: "már", g: "any more (with nem)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "it is possible", lemma: "lehet" }
+      - { t: "látni", g: "to see", lemma: "lát", parts: ["lát", "ni"] }
+  - id: s5
+    hu: "Tízkor megszólal David telefonja. – Jó napot! A hirdetést olvastam – mondja egy férfi. – Imre vagyok, hetvenéves."
+    en: "At ten David's phone rings. \"Hello! I've read the notice,\" says a man. \"I'm Imre, and I'm seventy.\""
+    tokens:
+      - { t: "Tízkor", g: "at ten", lemma: "tíz", parts: ["Tíz", "kor"] }
+      - { t: "megszólal", g: "rings", lemma: "megszólal" }
+      - { t: "David", g: "David", name: true }
+      - { t: "telefonja", g: "his phone", lemma: "telefon", parts: ["telefon", "ja"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hirdetést", g: "notice (object)", lemma: "hirdetés", parts: ["hirdetés", "t"] }
+      - { t: "olvastam", g: "I've read", lemma: "olvas", parts: ["olvas", "t", "am"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "hetvenéves", g: "seventy years old", lemma: "hetvenéves", checked: "hetven (seventy) and éves (years old), one word" }
+  - id: s6
+    hu: "– Nagyszerű! – mondja David. – Önnél van a másik? – Milyen másik? – Hát a párja! – Nincs párom – feleli a férfi. – Azért telefonálok."
+    en: "\"Great!\" says David. \"Do you have the other one?\" \"What other one?\" \"Well, the other half!\" \"I have no other half,\" answers the man. \"That's why I'm calling.\""
+    tokens:
+      - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Önnél", g: "with you (formal)", lemma: "ön", parts: ["Ön", "nél"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "Milyen", g: "what (kind of)", lemma: "milyen" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "párja", g: "other half (partner)", lemma: "pár", parts: ["pár", "ja"] }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "párom", g: "other half (partner, mine)", lemma: "pár", parts: ["pár", "om"], pos: "noun" }
+      - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Azért", g: "that is why", lemma: "azért" }
+      - { t: "telefonálok", g: "I'm calling", lemma: "telefonál", parts: ["telefonál", "ok"] }
+  - id: s7
+    hu: "David nem érti. – És milyen színű? – kérdezi. – A hajam? Már fehér."
+    en: "David does not understand. \"And what colour is it?\" he asks. \"My hair? It's white now.\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "érti", g: "understands", lemma: "ért", parts: ["ért", "i"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "milyen", g: "what", lemma: "milyen" }
+      - { t: "színű", g: "coloured (what colour)", lemma: "színű" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hajam", g: "my hair", lemma: "haj", parts: ["haj", "am"] }
+      - { t: "Már", g: "(by now)", lemma: "már" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+  - id: s8
+    hu: "– Jöjjön el délután négykor! – mondja végül David. – Majd együtt megnézzük."
+    en: "\"Come at four in the afternoon!\" says David in the end. \"We'll have a look at it together.\""
+    tokens:
+      - { t: "Jöjjön", g: "come (polite)", lemma: "jön" }
+      - { t: "el", g: "over (part of the verb: come over)", lemma: "el" }
+      - { t: "délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "négykor", g: "at four", lemma: "négy", parts: ["négy", "kor"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Majd", g: "(shows the future)", lemma: "majd" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "megnézzük", g: "we will look at", lemma: "megnéz", parts: ["megnéz", "zük"] }
+  - id: s9
+    hu: "Tíz perc múlva egy nő telefonál. Margitnak hívják, és kedves hangja van. – Ön tényleg szép és puha? – kérdezi."
+    en: "Ten minutes later a woman calls. Her name is Margit, and she has a kind voice. \"Are you really beautiful and soft?\" she asks."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "telefonál", g: "phones", lemma: "telefonál" }
+      - { t: "Margitnak", g: "Margit (her name)", name: true }
+      - { t: "hívják", g: "they call (her)", lemma: "hív" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+      - { t: "hangja", g: "her voice", lemma: "hang", parts: ["hang", "ja"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "puha", g: "soft", lemma: "puha" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s10
+    hu: "David egy ideig hallgat. – Nem én – mondja aztán –, hanem a kesztyű! De Margit ezt már nem hallja. – Délután ott leszek! – mondja, és leteszi."
+    en: "David is silent for a while. \"Not me,\" he then says, \"the glove!\" But Margit does not hear that. \"I'll be there this afternoon!\" she says, and hangs up."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "ideig", g: "(for a) while", lemma: "idő" }
+      - { t: "hallgat", g: "is silent", lemma: "hallgat" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "én", g: "I (me)", lemma: "én", pos: "pron" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "hanem", g: "but", lemma: "hanem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hallja", g: "hears it", lemma: "hall" }
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "leszek", g: "I will be", lemma: "lesz", parts: ["lesz", "ek"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leteszi", g: "hangs up (puts down)", lemma: "letesz", parts: ["letesz", "i"] }
+  - id: s11
+    hu: "Négykor csengetnek. Az ajtó előtt egy idős férfi áll virággal, mellette egy idős hölgy tortával."
+    en: "At four the bell rings. In front of the door stands an elderly man with flowers, and beside him an elderly lady with a cake."
+    tokens:
+      - { t: "Négykor", g: "at four", lemma: "négy", parts: ["Négy", "kor"] }
+      - { t: "csengetnek", g: "(somebody) rings", lemma: "csenget", parts: ["csenget", "nek"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "elderly", lemma: "idős" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "virággal", g: "with flowers", lemma: "virág", parts: ["virág", "gal"] }
+      - { t: "mellette", g: "beside him", lemma: "mellette" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "elderly", lemma: "idős" }
+      - { t: "hölgy", g: "lady", lemma: "hölgy" }
+      - { t: "tortával", g: "with a cake", lemma: "torta", parts: ["tortá", "val"] }
+  - id: s12
+    hu: "– Hol van? – kérdezik egyszerre. Lili hozza a piros kesztyűt. – Itt! – mondja büszkén."
+    en: "\"Where's the red glove?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "kérdezik", g: "they ask", lemma: "kérdez", parts: ["kérdez", "ik"] }
+      - { t: "egyszerre", g: "at the same time", lemma: "egyszerre" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "hozza", g: "brings", lemma: "hoz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "kesztyűt", g: "glove (object)", lemma: "kesztyű", parts: ["kesztyű", "t"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "büszkén", g: "proudly", lemma: "büszke", parts: ["büszké", "n"] }
+  - id: s13
+    hu: "Nagy csend lesz. Imre a kesztyűt nézi, Margit Davidet, David pedig a cipőjét."
+    en: "Everyone goes silent. Imre looks at the glove, Margit at David, and David at his shoes."
+    tokens:
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "lesz", g: "becomes (falls)", lemma: "lesz" }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kesztyűt", g: "glove (object)", lemma: "kesztyű", parts: ["kesztyű", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "Davidet", g: "David (object)", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipőjét", g: "his shoes (object)", lemma: "cipő", parts: ["cipő", "jé", "t"] }
+  - id: s14
+    hu: "– Lili – kérdezi Emma –, mit írtál pontosan a hirdetésbe? Lili elmondja. Az első sort is."
+    en: "\"Lili,\" asks Emma, \"what exactly did you write in the notice?\" Lili tells them. The first line, too."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "írtál", g: "did you write", lemma: "ír", parts: ["ír", "t", "ál"], pos: "verb" }
+      - { t: "pontosan", g: "exactly", lemma: "pontosan" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hirdetésbe", g: "into the notice", lemma: "hirdetés", parts: ["hirdetés", "be"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "elmondja", g: "tells", lemma: "elmond" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s15
+    hu: "Margit nevetni kezd. Nagyon szépen nevet, és Imre már nem a kesztyűt nézi."
+    en: "Margit begins to laugh. She has a very beautiful laugh, and Imre is no longer looking at the glove."
+    tokens:
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szépen", g: "beautifully", lemma: "szép", parts: ["szép", "en"] }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "már", g: "any more (with nem)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kesztyűt", g: "glove (object)", lemma: "kesztyű", parts: ["kesztyű", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+  - id: s16
+    hu: "– Ezt a szép tortát meg kell enni – mondja Emma. – Főzök hozzá teát."
+    en: "\"This lovely cake must be eaten,\" says Emma. \"I'll make some tea to go with it.\""
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "meg", g: "up (completes the verb)", lemma: "meg" }
+      - { t: "kell", g: "must (be done)", lemma: "kell" }
+      - { t: "enni", g: "to eat", lemma: "eszik" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Főzök", g: "I'll make", lemma: "főz", parts: ["Főz", "ök"] }
+      - { t: "hozzá", g: "to go with it", lemma: "hozzá" }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+  - id: s17
+    hu: "Két óra múlva Imre és Margit még mindig a konyhában ül. Imre a fiatalkoráról mesél, Margit pedig mosolyog."
+    en: "Two hours later Imre and Margit are still sitting in the kitchen. Imre is talking about when he was young, and Margit is smiling."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hours", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiatalkoráról", g: "about his youth", lemma: "fiatalkor", parts: ["fiatalkor", "á", "ról"] }
+      - { t: "mesél", g: "is talking (telling stories)", lemma: "mesél" }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+  - id: s18
+    hu: "Este együtt indulnak haza. – Vigyázzon, csúszik a lépcső! – mondja Imre, és Margit megfogja a kezét."
+    en: "In the evening they set off home together. \"Be careful, the stairs are slippery!\" says Imre, and Margit takes his hand."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "indulnak", g: "they set off", lemma: "indul", parts: ["indul", "nak"] }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "Vigyázzon", g: "be careful! (formal)", lemma: "vigyáz", parts: ["Vigyáz", "z", "on"] }
+      - { t: "csúszik", g: "is slippery", lemma: "csúszik" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcső", g: "stairs", lemma: "lépcső" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "megfogja", g: "takes hold of", lemma: "megfog", parts: ["megfog", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezét", g: "his hand (object)", lemma: "kéz" }
+  - id: s19
+    hu: "– És a kesztyű? – kérdezi Lili. – Ő még mindig egyedül van!"
+    en: "\"And the glove?\" asks Lili. \"It's still alone!\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Ő", g: "it (he or she)", lemma: "ő" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s20
+    hu: "Ekkor átjön Kati néni. – Nem láttátok a piros kesztyűmet? Az egyiken Paprika alszik, a másikat pedig elvesztettem."
+    en: "At that moment Auntie Kati comes over. \"Have you seen my red glove? Paprika is sleeping on one of them, and I've lost the other.\""
+    tokens:
+      - { t: "Ekkor", g: "then", lemma: "ekkor" }
+      - { t: "átjön", g: "comes over", lemma: "átjön", checked: "át (over) and jön (to come): to come over" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "láttátok", g: "have you seen (several people)", lemma: "lát", parts: ["lát", "t", "átok"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "kesztyűmet", g: "my glove (object)", lemma: "kesztyű", parts: ["kesztyű", "m", "et"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyiken", g: "on one of them", lemma: "egyik", parts: ["egyik", "en"] }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the name of the cat" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másikat", g: "the other (object)", lemma: "másik", parts: ["másik", "at"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "elvesztettem", g: "I lost", lemma: "elveszt", parts: ["elveszt", "ett", "em"] }
+  - id: s21
+    hu: "Lili boldogan odaadja neki. – Tessék, Kati néni! Ma ez már a második pár."
+    en: "Lili happily gives it to her. \"Here you are, Auntie Kati! That's the second pair today.\""
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "odaadja", g: "gives (it)", lemma: "odaad", parts: ["odaad", "ja"] }
+      - { t: "neki", g: "to her", lemma: "ő" }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "pár", g: "pair", lemma: "pár" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Hol találja Lili a kesztyűt?"
+      options: ["A kapuban", "A lépcsőn", "Az iskolában"]
+      correctIndex: 0
+  - id: "q2"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért nem látják az emberek a hirdetés első sorát?"
+      options: ["Mert Lili nem írta oda.", "Mert hó van rajta.", "Mert túl kicsik a betűk."]
+      correctIndex: 1
+  - id: "q3"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Imre és Margit ___ visz magával."
+      options: ["egy piros kesztyűt", "virágot és tortát", "egy macskát"]
+      correct: "virágot és tortát"
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Ki vesztette el a piros kesztyűt?"
+      options: ["Margit", "Emma", "Kati néni"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Milyen színű?", en: "What colour is it?" }
+  - { n: 2, hu: "Délután ott leszek!", en: "I'll be there this afternoon!" }
+  - { n: 3, hu: "Tessék, Kati néni!", en: "Here you are, Auntie Kati!" }
