@@ -2,7 +2,7 @@ id: drill-myself-and-each-other
 title: "Myself, yourself, each other"
 skill: pronouns
 level: B1
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
@@ -72,7 +72,7 @@ frames:
     ask: choice
     hu: "Ez a ___ szobám."
     en: "This is my own room."
-    options: ["magam", "saját", "egymás"]
+    options: ["magamat", "saját", "egymás"]
     answer: "saját"
     why: "Own: saját."
   - id: enjoy-yourselves

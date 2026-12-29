@@ -4,7 +4,7 @@ title: "She said that: reporting what people say"
 summary: "Hungarian usually keeps the tense of the original words: Anna azt mondta, hogy fáradt is Anna said that she was tired."
 level: B1
 skill: complex-sentences
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
@@ -23,6 +23,7 @@ hungarianInEnglish:
   - "Anna azt mondta, hogy fáradt"
   - "Megkérdezte, hogy hol lakom"
   - "Megkérdezte, hogy otthon vagyok-e"
+  - "Nem tudom, eljött volna-e"
   - "Azt mondta, hogy várjak"
   - "Anna azt mondta, hogy beteg volt"
 blocks:
@@ -41,6 +42,8 @@ blocks:
         yes or no question, whether is -e, joined with a hyphen to the conjugated verb, or
         to the word that says what somebody is when there is no verb, as in beteg-e (whether
         she is ill): Megkérdezte, hogy otthon vagyok-e (She asked whether I was at home).
+        With volna (would have), -e usually comes after it: Nem tudom, eljött volna-e (I don't
+        know whether she would have come).
   - type: prose
     payload:
       text: >-

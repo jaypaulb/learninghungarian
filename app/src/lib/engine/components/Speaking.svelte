@@ -14,14 +14,15 @@
     onResult
   }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent, answer?: string) => void } = $props();
 
-  let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'error'>('idle');
+  let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'unavailable' | 'error'>('idle');
+  let unavailable = $state('');
   let transcript = $state('');
   let result = $state<AnswerClass | null>(null);
   let recorder: MediaRecorder | null = null;
   let chunks: BlobPart[] = [];
 
   async function start() {
-    if (!['idle', 'done', 'error'].includes(phase)) return;
+    if (!['idle', 'done', 'unavailable', 'error'].includes(phase)) return;
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
       phase = 'unsupported';
       return;
@@ -69,6 +70,10 @@
       form.append('accountId', accountId);
       const res = await fetch('/api/speech', { method: 'POST', body: form });
       if (res.status === 401) return void (phase = 'signin');
+      if (res.status === 429 || res.status === 503) {
+        unavailable = (await res.json().catch(() => null))?.message ?? 'Speech checking is unavailable right now.';
+        return void (phase = 'unavailable');
+      }
       if (res.status === 409) await invalidateAll(); // another account is signed in now
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
@@ -113,6 +118,8 @@
       <p class="mt-2 text-sm text-warning-strong">Microphone permission was blocked. Allow it in the address bar and try again.</p>
     {:else if phase === 'signin'}
       <p class="mt-2 text-sm text-amber-800" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
+    {:else if phase === 'unavailable'}
+      <p class="mt-2 text-sm text-warning-strong">{unavailable}</p>
     {:else if phase === 'error'}
       <p class="mt-2 text-sm text-error">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
     {/if}

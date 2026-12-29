@@ -52,7 +52,10 @@ services:
       # visit counting (umami.yml); off unless both are set
       PUBLIC_UMAMI_URL: ${NYOLC_UMAMI_URL:-}
       PUBLIC_UMAMI_SITE_ID: ${NYOLC_UMAMI_SITE_ID:-}
-      # speech to text (whisper.yml): http://whisper:9000
+      # Empty provider uses Whisper when a URL is set. Only ElevenLabs uses the seconds limit.
+      STT_PROVIDER: ${NYOLC_STT_PROVIDER:-}
+      STT_MONTHLY_SECONDS: ${NYOLC_STT_MONTHLY_SECONDS:-0}
+      STT_DAILY_SECONDS_PER_LEARNER: ${NYOLC_STT_DAILY_SECONDS_PER_LEARNER:-600}
       STT_BASE_URL: ${NYOLC_STT_BASE_URL:-}
       # language service (nyolc-nlp.yml): http://nyolc-nlp:8001
       NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
