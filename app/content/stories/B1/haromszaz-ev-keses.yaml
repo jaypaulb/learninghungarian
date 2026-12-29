@@ -56,6 +56,7 @@ sentences:
   - id: s3
     hu: "– Jó napot kívánok! Visszahoztam ezt a könyvet – mondja. – Egy kicsit elkéstem."
     en: "\"Good afternoon! I've brought this book back,\" he says. \"I'm a little late.\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -71,6 +72,7 @@ sentences:
   - id: s4
     hu: "Judit néni, a könyvtáros, megnézi a dátumot. – Két év? Az semmi! Hallottál már Mátyás király könyvtáráról?"
     en: "Judit, the librarian, looks at the date. \"Two years? That's nothing! Have you ever heard of King Matthias's library?\""
+    paragraph: true
     tokens:
       - { t: "Judit", g: "Judit", name: true }
       - { t: "néni", g: "(respectful title for an older woman)", lemma: "néni" }
@@ -91,6 +93,7 @@ sentences:
   - id: s5
     hu: "– Mátyás királyt a mesékből ismerem. Ő volt az igazságos király."
     en: "\"I know King Matthias from the folk tales. He was the just king.\""
+    paragraph: true
     tokens:
       - { t: "Mátyás", g: "Mátyás", name: true }
       - { t: "királyt", g: "king (object)", lemma: "király", parts: ["király", "t"] }
@@ -105,6 +108,7 @@ sentences:
   - id: s6
     hu: "– A mesékben igen. De az igazi Mátyás a könyveket is szerette. Harminckét évig volt király. Budán hatalmas könyvtára volt."
     en: "\"In the tales, yes. But the real Matthias loved books as well. He was king for thirty-two years. He had a huge library in Buda.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "mesékben", g: "in the tales", lemma: "mese", parts: ["mesé", "k", "ben"] }
@@ -128,6 +132,7 @@ sentences:
   - id: s7
     hu: "– Hány könyve volt?"
     en: "\"How many books did he have?\""
+    paragraph: true
     tokens:
       - { t: "Hány", g: "how many", lemma: "hány" }
       - { t: "könyve", g: "his book", lemma: "könyv", parts: ["könyv", "e"] }
@@ -135,6 +140,7 @@ sentences:
   - id: s8
     hu: "– Talán kétezer-ötszáz. Nagyon szép és nagyon drága könyvek voltak."
     en: "\"Perhaps two thousand five hundred. They were very beautiful and very expensive books.\""
+    paragraph: true
     tokens:
       - { t: "Talán", g: "perhaps", lemma: "talán" }
       - { t: "kétezer-ötszáz", g: "two thousand five hundred", lemma: "kétezer-ötszáz" }
@@ -148,6 +154,7 @@ sentences:
   - id: s9
     hu: "– És hol vannak most?"
     en: "\"And where are they now?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -156,6 +163,7 @@ sentences:
   - id: s10
     hu: "– Ez hosszú történet. Mátyás halála után nehéz idők jöttek. 1526-ban a török sereg Mohácsnál legyőzte a magyarokat."
     en: "\"That's a long story. After Matthias died, hard times came. In 1526 the Turkish army defeated the Hungarians at Mohács.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "hosszú", g: "long", lemma: "hosszú" }
@@ -192,6 +200,7 @@ sentences:
   - id: s12
     hu: "– És senki sem harcolt ellenük?"
     en: "\"And did nobody fight against them?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "senki", g: "nobody", lemma: "senki" }
@@ -201,6 +210,7 @@ sentences:
   - id: s13
     hu: "– De igen! 1552-ben Eger várában körülbelül kétezer ember harcolt egy óriási sereg ellen, és ők győztek."
     en: "\"Of course they did! In 1552 about two thousand people in the castle of Eger fought against an enormous army, and they won.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but (yes, they did)", lemma: "de" }
       - { t: "igen", g: "yes", lemma: "igen" }
@@ -240,6 +250,7 @@ sentences:
   - id: s15
     hu: "– Elégtek? – kérdezi Máté."
     en: "\"Did they burn?\" asks Máté."
+    paragraph: true
     tokens:
       - { t: "Elégtek", g: "did they burn", lemma: "elég", pos: "verb" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
@@ -247,6 +258,7 @@ sentences:
   - id: s16
     hu: "– Sok könyv eltűnt. Másokat a törökök már 1526-ban magukkal vittek a szultán palotájába."
     en: "\"Many books disappeared. The Turks took others with them to the sultan's palace as early as 1526.\""
+    paragraph: true
     tokens:
       - { t: "Sok", g: "many", lemma: "sok" }
       - { t: "könyv", g: "book", lemma: "könyv" }
@@ -279,6 +291,7 @@ sentences:
   - id: s18
     hu: "Máté gyorsan számol. – Az több mint háromszáz év!"
     en: "Máté quickly does the sum. \"That's more than three hundred years!\""
+    paragraph: true
     tokens:
       - { t: "Máté", g: "Máté", name: true }
       - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
@@ -291,6 +304,7 @@ sentences:
   - id: s19
     hu: "– Bizony. Aztán 1877-ben a szultán harmincöt régi könyvet küldött ajándékba. Ezek közül tizennégy Mátyás könyve volt."
     en: "\"It certainly is. Then in 1877 the sultan sent thirty-five old books as a gift. Fourteen of them had been Matthias's.\""
+    paragraph: true
     tokens:
       - { t: "Bizony", g: "indeed", lemma: "bizony" }
       - { t: "Aztán", g: "then", lemma: "aztán" }
@@ -311,6 +325,7 @@ sentences:
   - id: s20
     hu: "– És mennyit kellett fizetnie, mert ilyen sokat késett?"
     en: "\"And how much did he have to pay for being so late?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mennyit", g: "how much (object)", lemma: "mennyi", parts: ["mennyi", "t"] }
@@ -323,6 +338,7 @@ sentences:
   - id: s21
     hu: "– Semmit. Egy szultántól nem kérünk pénzt."
     en: "\"Nothing. We don't ask a sultan for money.\""
+    paragraph: true
     tokens:
       - { t: "Semmit", g: "nothing (object)", lemma: "semmi", parts: ["Semmi", "t"] }
       - { t: "Egy", g: "a", lemma: "egy" }
@@ -333,6 +349,7 @@ sentences:
   - id: s22
     hu: "Máté mosolyog. – És tőlem?"
     en: "Máté smiles. \"And from me?\""
+    paragraph: true
     tokens:
       - { t: "Máté", g: "Máté", name: true }
       - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
@@ -341,6 +358,7 @@ sentences:
   - id: s23
     hu: "Judit néni is mosolyog. – Te nem vagy szultán. Kétszáz forintot kérek."
     en: "Judit smiles too. \"You are not a sultan. Two hundred forints, please.\""
+    paragraph: true
     tokens:
       - { t: "Judit", g: "Judit", name: true }
       - { t: "néni", g: "(respectful title for an older woman)", lemma: "néni" }
@@ -356,6 +374,7 @@ sentences:
   - id: s24
     hu: "Máté fizet, aztán a könyvtáros mutat neki valamit a számítógépen: Mátyás egyik könyvét."
     en: "Máté pays, and then the librarian shows him something on the computer: one of Matthias's books."
+    paragraph: true
     tokens:
       - { t: "Máté", g: "Máté", name: true }
       - { t: "fizet", g: "pays", lemma: "fizet" }
@@ -386,6 +405,7 @@ sentences:
   - id: s26
     hu: "– Ez egy holló – mondja Judit néni. – Mátyás családjának a címerében is ott van."
     en: "\"That is a raven,\" says Judit. \"It's in the coat of arms of Matthias's family too.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -403,6 +423,7 @@ sentences:
   - id: s27
     hu: "Máté sokáig nézi a képet. – Gyönyörű. Én ezt sosem adnám vissza."
     en: "Máté looks at the picture for a long time. \"It's beautiful. I would never give this back.\""
+    paragraph: true
     tokens:
       - { t: "Máté", g: "Máté", name: true }
       - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
@@ -418,6 +439,7 @@ sentences:
   - id: s28
     hu: "– Tudom – feleli Judit néni, és gyorsan kikapcsolja a számítógépet."
     en: "\"I know,\" answers Judit, and quickly switches off the computer."
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }

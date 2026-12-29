@@ -61,6 +61,7 @@ sentences:
   - id: s4
     hu: "Végül felhívja a szomszédját, Erzsit. – Nagy baj van – mondja. – Már nem vagyok magyar."
     en: "Finally he rings his neighbour, Erzsi. \"I'm in big trouble,\" he says. \"I'm not Hungarian any more.\""
+    paragraph: true
     tokens:
       - { t: "Végül", g: "finally", lemma: "végül" }
       - { t: "felhívja", g: "calls", lemma: "felhív" }
@@ -78,6 +79,7 @@ sentences:
   - id: s5
     hu: "– Micsoda? Mi történt? – Elveszett az útlevelem."
     en: "\"What? What happened?\" \"My passport is lost.\""
+    paragraph: true
     tokens:
       - { t: "Micsoda", g: "what", lemma: "micsoda" }
       - { t: "Mi", g: "what", lemma: "mi" }
@@ -88,6 +90,7 @@ sentences:
   - id: s6
     hu: "Erzsi öt perc múlva ott van. Régen egy hivatalban dolgozott, és jól ismeri a törvényeket."
     en: "Erzsi is there five minutes later. She used to work in a government office, and she knows the laws well."
+    paragraph: true
     tokens:
       - { t: "Erzsi", g: "Erzsi", name: true }
       - { t: "öt", g: "five", lemma: "öt" }
@@ -107,6 +110,7 @@ sentences:
   - id: s7
     hu: "– Az útlevél csak igazolja, hogy magyar állampolgár vagy – mondja. – De nem attól vagy az."
     en: "\"A passport only proves that you are a Hungarian citizen,\" she says. \"But it isn't what makes you one.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "útlevél", g: "passport", lemma: "útlevél" }
@@ -141,6 +145,7 @@ sentences:
   - id: s9
     hu: "– És nem vehetik el tőlem? – Nem. Ezt az Alaptörvény mondja ki."
     en: "\"And they can't take it away from me?\" \"No. The Fundamental Law says so.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -156,6 +161,7 @@ sentences:
   - id: s10
     hu: "– Én meg egész délelőtt sírtam!"
     en: "\"And I've been crying all morning!\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "meg", g: "and (while)", lemma: "meg", pos: "conj" }
@@ -165,6 +171,7 @@ sentences:
   - id: s11
     hu: "– Lemondani lehet róla – mondja Erzsi. – Például akkor, ha külföldre költöztél, és egy másik ország állampolgára is vagy."
     en: "\"You can give it up,\" says Erzsi. \"For example, if you have moved abroad and are a citizen of another country too.\""
+    paragraph: true
     tokens:
       - { t: "Lemondani", g: "to give up", lemma: "lemond", parts: ["Lemond", "ani"] }
       - { t: "lehet", g: "it is possible", lemma: "lehet" }
@@ -197,6 +204,7 @@ sentences:
   - id: s13
     hu: "– Nem írok én senkinek! – kiált Pali bácsi. – Jó nekem így!"
     en: "\"I'm not writing to anybody!\" shouts Uncle Pali. \"I'm fine as I am!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "írok", g: "I write", lemma: "ír", parts: ["ír", "ok"] }
@@ -211,6 +219,7 @@ sentences:
   - id: s14
     hu: "– Van érvényes személyi igazolványod? – Persze, itt van a zsebemben."
     en: "\"Have you got a valid identity card?\" \"Of course, it's here in my pocket.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "have you got (is there)", lemma: "van" }
       - { t: "érvényes", g: "valid", lemma: "érvényes" }
@@ -224,6 +233,7 @@ sentences:
   - id: s15
     hu: "– Akkor miért keresed az útleveledet? Bécsbe a személyi igazolvány is elég. Az is igazolja az állampolgárságodat."
     en: "\"Then why are you looking for your passport? An identity card is enough for Vienna. That proves your citizenship too.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "miért", g: "why", lemma: "miért" }
@@ -244,6 +254,7 @@ sentences:
   - id: s16
     hu: "Pali bácsi megcsókolja az igazolványt. – Erzsi, te egy csoda vagy! Kérsz egy kávét?"
     en: "Uncle Pali kisses the card. \"Erzsi, you're a wonder! Would you like a coffee?\""
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -261,6 +272,7 @@ sentences:
   - id: s17
     hu: "Másnap délben leszáll a vonatról Bécsben. A lánya, Anna már várja."
     en: "The next day at noon he gets off the train in Vienna. His daughter, Anna, is already waiting for him."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "délben", g: "at noon", lemma: "dél", parts: ["dél", "ben"] }
@@ -276,6 +288,7 @@ sentences:
   - id: s18
     hu: "– Apa, de jó, hogy itt vagy! Nálam van valami, ami a tiéd."
     en: "\"Dad, it's so good that you're here! I have something that's yours.\""
+    paragraph: true
     tokens:
       - { t: "Apa", g: "Dad", lemma: "apa" }
       - { t: "de", g: "so (how)", lemma: "de" }
@@ -292,6 +305,7 @@ sentences:
   - id: s19
     hu: "Anna egy útlevelet vesz elő a táskájából. – Karácsonykor itt felejtetted."
     en: "Anna takes a passport out of her bag. \"You left it here at Christmas.\""
+    paragraph: true
     tokens:
       - { t: "Anna", g: "Anna", name: true }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -306,6 +320,7 @@ sentences:
   - id: s20
     hu: "– Karácsonykor? És akkor hogyan mentem haza?"
     en: "\"At Christmas? And how did I get home then?\""
+    paragraph: true
     tokens:
       - { t: "Karácsonykor", g: "at Christmas", lemma: "karácsony", parts: ["Karácsony", "kor"] }
       - { t: "És", g: "and", lemma: "és" }
@@ -316,6 +331,7 @@ sentences:
   - id: s21
     hu: "– A személyi igazolványoddal, apa. Mint mindig."
     en: "\"With your identity card, Dad. As always.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "személyi", g: "identity (personal)", lemma: "személyi" }
@@ -326,6 +342,7 @@ sentences:
   - id: s22
     hu: "Pali bácsi felhívja Erzsit. – Megvan az útlevelem! Újra magyar vagyok!"
     en: "Uncle Pali rings Erzsi. \"I've found my passport! I'm Hungarian again!\""
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -340,6 +357,7 @@ sentences:
   - id: s23
     hu: "– Gratulálok – nevet Erzsi. – És hol van a személyi igazolványod?"
     en: "\"Congratulations,\" laughs Erzsi. \"And where is your identity card?\""
+    paragraph: true
     tokens:
       - { t: "Gratulálok", g: "congratulations (I congratulate)", lemma: "gratulál", parts: ["Gratulál", "ok"] }
       - { t: "nevet", g: "laughs", lemma: "nevet" }
@@ -353,6 +371,7 @@ sentences:
   - id: s24
     hu: "Pali bácsi a zsebébe nyúl. A zsebe üres."
     en: "Uncle Pali reaches into his pocket. His pocket is empty."
+    paragraph: true
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -365,6 +384,7 @@ sentences:
   - id: s25
     hu: "– Erzsi – mondja halkan –, nagy baj van."
     en: "\"Erzsi,\" he says quietly, \"I'm in big trouble.\""
+    paragraph: true
     tokens:
       - { t: "Erzsi", g: "Erzsi", name: true }
       - { t: "mondja", g: "says", lemma: "mond" }
