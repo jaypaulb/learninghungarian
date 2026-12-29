@@ -4,7 +4,7 @@ titleEn: "A chair on the second floor"
 level: B1
 series: budapest
 position: 51
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["lakó", "gyűlés", "lift", "szavaz", "udvar"]
@@ -73,14 +73,19 @@ sentences:
       - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
       - { t: "Ádám", g: "Ádám", name: true }
   - id: s4
-    hu: "– Hol vannak a többiek? – Nincs baj, hatra hívtak minket. Tehát fél hétkor kezdünk."
-    en: "\"Where are the others?\" \"Don't worry, they asked us to come at six. So we'll start at half past six.\""
+    hu: "– Hol vannak a többiek?"
+    en: "\"Where are the others?\""
     paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "többiek", g: "others", lemma: "többi", parts: ["többi", "ek"] }
+  - id: s24
+    hu: "– Nincs baj, hatra hívtak minket. Tehát fél hétkor kezdünk."
+    en: "\"Don't worry, they asked us to come at six. So we'll start at half past six.\""
+    paragraph: true
+    tokens:
       - { t: "Nincs", g: "there is no", lemma: "nincs" }
       - { t: "baj", g: "trouble", lemma: "baj" }
       - { t: "hatra", g: "for six", lemma: "hat" }

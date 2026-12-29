@@ -4,7 +4,7 @@ titleEn: "The third line"
 level: B1
 series: budapest
 position: 50
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["vers", "sor", "színpad", "felhő", "közönség"]
@@ -168,8 +168,8 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "újra", g: "again", lemma: "újra" }
   - id: s9
-    hu: "– De te ne mondd a színpadon, apa! – kéri Lili. – Dehogy! Én csak ülök majd, és figyelek."
-    en: "\"But don't you say it on the stage, Dad!\" asks Lili. \"Of course not! I'll just sit and listen.\""
+    hu: "– De te ne mondd a színpadon, apa! – kéri Lili."
+    en: "\"But don't you say it on the stage, Dad!\" asks Lili."
     paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
@@ -181,6 +181,11 @@ sentences:
       - { t: "apa", g: "Dad", lemma: "apa" }
       - { t: "kéri", g: "asks", lemma: "kér", parts: ["kér", "i"] }
       - { t: "Lili", g: "Lili", name: true }
+  - id: s24
+    hu: "– Dehogy! Én csak ülök majd, és figyelek."
+    en: "\"Of course not! I'll just sit and listen.\""
+    paragraph: true
+    tokens:
       - { t: "Dehogy", g: "of course not", lemma: "dehogy" }
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "csak", g: "only", lemma: "csak" }

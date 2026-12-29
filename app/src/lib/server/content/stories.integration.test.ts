@@ -9,6 +9,7 @@ import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { useOwnDatabase } from '$lib/server/db/own-database';
+import { recordDictation } from '$lib/server/stories/listening';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
 import { audioId, audioUrlFor } from '../../../../scripts/audio-lib.mjs';
 import { hasVoice, loadManifest } from '../../../../scripts/audio-manifest.mjs';
@@ -125,6 +126,29 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       s.sentences[1].paragraph = true;
     });
     expect((await getStory(ID))!.sentences.map((s) => s.paragraph)).toEqual([false, true]);
+  });
+
+  it('splits a sentence in two: its id, its dictation and the readers\' places stay', async () => {
+    await load((s) => s.sentences.reverse());
+    const me = await getOrCreateUserByEmail(`story-${randomUUID()}@example.com`);
+    const done = await getOrCreateUserByEmail(`story-${randomUUID()}@example.com`);
+    await saveReading(me.id, ID, { position: 1 });
+    await saveReading(done.id, ID, { position: 1, finish: { readingId: randomUUID(), met: {} } });
+    expect(await recordDictation(me.id, `story:${ID}:s2`, 'correct')).toBe(true);
+
+    await load((s) => {
+      const [last, first] = s.sentences;
+      const tokens = ['Köszönöm', 'szépen'].map((t) => ({ t, g: 'x', lemma: t.toLowerCase() }));
+      s.version++;
+      s.sentences = [first, { ...first, id: 's3', hu: 'Köszönöm szépen!', tokens }, last];
+    });
+    expect((await getStory(ID))!.sentences.map((s) => s.sid)).toEqual(['s2', 's3', 's1']);
+    // The place is a number, so it is now one sentence earlier: nothing unread is skipped.
+    expect(await storyProgress(me.id, ID)).toEqual({ status: 'started', lastPosition: 1 });
+    expect(await storyProgress(done.id, ID)).toEqual({ status: 'finished', lastPosition: 1 });
+    expect(await rows("SELECT ref FROM attempt_log WHERE user_id=$1 AND source='story'", [me.id])).toEqual([{ ref: `story:${ID}:s2` }]);
+    for (const sid of ['s2', 's3']) expect(await recordDictation(me.id, `story:${ID}:${sid}`, 'correct')).toBe(true);
+    for (const user of [me, done]) await deleteUserById(user.id);
   });
 
   it('stores the exam topic, and takes it away when it leaves the file', async () => {

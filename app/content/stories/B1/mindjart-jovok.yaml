@@ -4,7 +4,7 @@ titleEn: "I'll be right there!"
 level: B1
 series: budapest
 position: 46
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["mindjárt", "fűtés", "szerelő", "takaró", "radiátor"]
@@ -117,8 +117,8 @@ sentences:
       - { t: "szerelő", g: "repairman", lemma: "szerelő" }
       - { t: "vidáman", g: "cheerfully", lemma: "vidáman" }
   - id: s7
-    hu: "– Most én beszélek vele! – mondja Emma, és elveszi a telefont. – Persze, asszonyom, mindjárt jövök! – mondja a szerelő neki is."
-    en: "\"Now I'll talk to him!\" says Emma, and takes the phone. \"Of course, madam, I'll be right there!\" the repairman says to her too."
+    hu: "– Most én beszélek vele! – mondja Emma, és elveszi a telefont."
+    en: "\"Now I'll talk to him!\" says Emma, and takes the phone."
     paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
@@ -131,6 +131,11 @@ sentences:
       - { t: "elveszi", g: "takes", lemma: "elvesz", parts: ["elvesz", "i"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+  - id: s26
+    hu: "– Persze, asszonyom, mindjárt jövök! – mondja a szerelő neki is."
+    en: "\"Of course, madam, I'll be right there!\" the repairman says to her too."
+    paragraph: true
+    tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "asszonyom", g: "madam", lemma: "asszony", parts: ["asszony", "om"] }
       - { t: "mindjárt", g: "right away", lemma: "mindjárt" }
@@ -283,8 +288,8 @@ sentences:
       - { t: "ma", g: "today", lemma: "ma" }
       - { t: "jön", g: "comes", lemma: "jön" }
   - id: s17
-    hu: "– És ha azt mondja, hogy „mindjárt”? – Az azt jelenti, hogy „nem most”."
-    en: "\"And if he says 'right away'?\" \"That means 'not now'.\""
+    hu: "– És ha azt mondja, hogy „mindjárt”?"
+    en: "\"And if he says 'right away'?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -293,6 +298,11 @@ sentences:
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "hogy", g: "that", lemma: "hogy" }
       - { t: "mindjárt", g: "right away", lemma: "mindjárt" }
+  - id: s27
+    hu: "– Az azt jelenti, hogy „nem most”."
+    en: "\"That means 'not now'.\""
+    paragraph: true
+    tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
       - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
