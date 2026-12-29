@@ -27,6 +27,10 @@ describe('check-config.mjs', () => {
     const { status, stdout } = check(paid);
     expect(status, stdout).toBe(0);
     expect(stdout).not.toContain('test-only');
+    expect(check({ ...paid, STT_DAILY_SECONDS_PER_LEARNER: '1' }).status).toBe(0);
+    for (const value of ['0', '-1', '1.5', 'bad']) {
+      expect(check({ ...paid, STT_DAILY_SECONDS_PER_LEARNER: value }).status).toBe(1);
+    }
     expect(check({ ...paid, STT_MONTHLY_SECONDS: '0' }).status).toBe(0);
     expect(check({ ...paid, STT_MONTHLY_SECONDS: '-1' }).status).toBe(1);
     expect(check({ ...paid, ELEVENLABS_API_KEY: '' }).status).toBe(1);

@@ -10,7 +10,9 @@ const { image, environment: env = {}, labels = {}, pull_policy } = JSON.parse(aw
 const canonical = (address) => URL.canParse(address ?? '') && new URL(address).protocol === 'https:' && new URL(address).origin === address;
 const host = URL.canParse(site) ? new URL(site).hostname : '';
 const seconds = Number(env.STT_MONTHLY_SECONDS || 0);
+const dailySeconds = Number(env.STT_DAILY_SECONDS_PER_LEARNER ?? 600);
 const checks = {
+  'STT_DAILY_SECONDS_PER_LEARNER is a positive whole number': Number.isSafeInteger(dailySeconds) && dailySeconds > 0,
   'STT_PROVIDER is empty, whisper or elevenlabs': ['', 'whisper', 'elevenlabs'].includes(env.STT_PROVIDER ?? ''),
   'explicit Whisper has STT_BASE_URL': env.STT_PROVIDER !== 'whisper' || Boolean(env.STT_BASE_URL),
   'ElevenLabs transcription has ELEVENLABS_API_KEY': env.STT_PROVIDER !== 'elevenlabs' || /^[\x21-\x7e]+$/.test(env.ELEVENLABS_API_KEY ?? ''),
