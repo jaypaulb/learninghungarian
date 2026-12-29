@@ -1,0 +1,192 @@
+id: story-tiz-tojas
+title: "Tíz tojás"
+titleEn: "Ten eggs"
+level: A1
+series: real-life
+register: formal
+position: 2
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "tessék", "kiló" ]
+newGrammar: [ "poss-3sg" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Jó reggelt! Mit kér?"
+    en: "Good morning! What would you like?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "kér", g: "you ask for (polite)", lemma: "kér" }
+  - id: s2
+    hu: "Jó reggelt! Van alma?"
+    en: "Good morning! Do you have any apples?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+  - id: s3
+    hu: "Igen, van piros alma és zöld alma is."
+    en: "Yes, there are red apples and green apples too."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s4
+    hu: "Édes a piros alma?"
+    en: "Are the red apples sweet?"
+    speaker: b
+    tokens:
+      - { t: "Édes", g: "sweet", lemma: "édes" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+  - id: s5
+    hu: "Nagyon édes! Tessék, itt egy."
+    en: "Very sweet! Here, have one."
+    speaker: a
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "édes", g: "sweet", lemma: "édes" }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "one", lemma: "egy" }
+  - id: s6
+    hu: "Köszönöm! Igen, ez nagyon finom. Két kiló almát kérek."
+    en: "Thank you! Yes, this is very tasty. Two kilos of apples, please."
+    speaker: b
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "kiló", g: "kilo", lemma: "kiló" }
+      - { t: "almát", g: "apple (object)", lemma: "alma", parts: ["almá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s7
+    hu: "Tessék. Még valamit?"
+    en: "Here you are. Anything else?"
+    speaker: a
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "Még", g: "else", lemma: "még" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+  - id: s8
+    hu: "Igen, tíz tojást kérek."
+    en: "Yes, ten eggs, please."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "tojást", g: "egg (object)", lemma: "tojás", parts: ["tojás", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s9
+    hu: "Tessék, tíz tojás. Van táskája?"
+    en: "Here you are, ten eggs. Do you have a bag?"
+    speaker: a
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "táskája", g: "your bag (polite)", lemma: "táska", parts: ["táská", "ja"] }
+  - id: s10
+    hu: "Igen, itt van. Köszönöm!"
+    en: "Yes, here it is. Thank you!"
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s11
+    hu: "És a tojás hol van?"
+    en: "And where are the eggs?"
+    speaker: a
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s12
+    hu: "A táskában, az alma alatt."
+    en: "In the bag, under the apples."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+  - id: s13
+    hu: "Az alma alatt? Jaj!"
+    en: "Under the apples? Oh no!"
+    speaker: a
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+  - id: s14
+    hu: "Miért? Ó... Még tíz tojást kérek!"
+    en: "Why? Oh... Ten more eggs, please!"
+    speaker: b
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "tojást", g: "egg (object)", lemma: "tojás", parts: ["tojás", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which apples does the man taste?"
+      options: [ "The red ones", "The green ones", "The small ones" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What else does he buy?"
+      options: [ "Bread", "Eggs", "Cheese" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where in the bag are the eggs?"
+      options: [ "On top of the apples", "Next to the apples", "Under the apples" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does he ask for ten more eggs?"
+      options: [ "The first ones are probably broken.", "He is very hungry.", "They are cheap today." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Két kiló almát kérek.", en: "Two kilos of apples, please." }
+  - { n: 2, hu: "Még valamit?", en: "Anything else?" }
+  - { n: 3, hu: "Van alma?", en: "Do you have any apples?" }
+  - { n: 4, hu: "Tessék, itt egy.", en: "Here, have one." }

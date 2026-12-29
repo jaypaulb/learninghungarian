@@ -1,0 +1,76 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: impersonal-forms
+title: "You can, you must, it can be seen: lehet, kell, -ható"
+summary: "Lehet, kell and tilos with a -ni form say what is possible, necessary or forbidden for anybody: Itt tilos parkolni, No parking here."
+level: B2
+skill: passive-impersonal
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-passive-impersonal]
+related: [can-want-must, may-and-can, passive-meanings, infinitives]
+drill: drill-impersonal-forms
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Itt tilos parkolni"
+  - "Itt lehet parkolni"
+  - "Annának tanulnia kell"
+  - "Tilos volt bemenni"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English often says you when it means anybody. Hungarian uses lehet (it is possible), kell
+        (it is necessary), szabad (it is allowed), tilos (it is forbidden) or érdemes (it is worth
+        it) with a -ni form, and names nobody: Itt lehet parkolni (You can park here).
+  - type: prose
+    payload:
+      text: >-
+        With kell you can say who has to do it. The person takes -nak or -nek, and the -ni form
+        usually takes an ending for that person: Annának tanulnia kell (Anna has to study).
+  - type: prose
+    payload:
+      text: >-
+        The ending -ható, -hető makes an adjective that says what can be done: lát (see), látható
+        (visible); eszik (eat), ehető (edible). It is common on signs and in announcements. The
+        opposite often ends in -hatatlan, -hetetlen: olvashatatlan (illegible).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["What it says", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["possible, allowed", "Itt lehet parkolni.", "You can park here."]
+        - ["not allowed", "Itt nem lehet dohányozni.", "Smoking is not allowed here."]
+        - ["necessary", "Jegyet kell venni.", "You have to buy a ticket."]
+        - ["forbidden", "Itt tilos parkolni.", "No parking here."]
+        - ["worth it", "Érdemes korán jönni.", "It is worth coming early."]
+        - ["can be done", "A torony innen is látható.", "The tower can be seen from here too."]
+        - ["cannot be done", "Ez a levél olvashatatlan.", "This letter is illegible."]
+  - type: example
+    payload:
+      hungarian: "Annának ma tanulnia kell."
+      english: "Anna has to study today."
+  - type: example
+    payload:
+      hungarian: "Jegyek a pénztárban kaphatók."
+      english: "Tickets are on sale at the box office."
+  - type: example
+    payload:
+      hungarian: "Tegnap két órát kellett várni."
+      english: "Yesterday you had to wait for two hours."
+  - type: callout
+    payload:
+      text: >-
+        The time is shown on the helper and not on the -ni form: lehetett (it was possible),
+        kellett (it was necessary). Tilos, szabad and érdemes take volt: Tilos volt bemenni (It
+        was forbidden to go in).

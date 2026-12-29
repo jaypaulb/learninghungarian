@@ -1,0 +1,294 @@
+id: story-nyertunk
+title: "Nyertünk!"
+titleEn: "We won!"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "nyer", "lottó" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Laci és Ildi minden héten játszottak a lottón."
+    en: "Laci and Ildi played the lottery every week."
+    tokens:
+      - { t: "Laci", g: "Laci", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Ildi", g: "Ildi", name: true }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "héten", g: "week + on", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "játszottak", g: "played", lemma: "játszik", parts: ["játsz", "ott", "ak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lottón", g: "lottery + on", lemma: "lottó", parts: ["lottó", "n"] }
+  - id: s2
+    hu: "Szombat este Ildi a konyhában főzött. Laci a szobában tévét nézett."
+    en: "On Saturday evening Ildi was cooking in the kitchen. Laci was watching TV in the living room."
+    tokens:
+      - { t: "Szombat", g: "Saturday", lemma: "szombat" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "Ildi", g: "Ildi", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "főzött", g: "was cooking", lemma: "főz", parts: ["főz", "ött"] }
+      - { t: "Laci", g: "Laci", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szobában", g: "room + in", lemma: "szoba", parts: ["szobá", "ban"] }
+      - { t: "tévét", g: "TV (object)", lemma: "tévé", parts: ["tévé", "t"] }
+      - { t: "nézett", g: "was watching", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s3
+    hu: "– Nyertünk! – mondta Laci nagyon hangosan. – Nyertünk!"
+    en: "\"We won!\" said Laci very loudly. \"We won!\""
+    tokens:
+      - { t: "Nyertünk", g: "we won", lemma: "nyer", parts: ["Nyer", "t", "ünk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Laci", g: "Laci", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "Nyertünk", g: "we won", lemma: "nyer", parts: ["Nyer", "t", "ünk"] }
+  - id: s4
+    hu: "– A lottó! – gondolta Ildi, és letette a kést."
+    en: "\"The lottery!\" thought Ildi, and put down the knife."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lottó", g: "lottery", lemma: "lottó" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Ildi", g: "Ildi", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "letette", g: "put down", lemma: "letesz", parts: ["lete", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kést", g: "knife (object)", lemma: "kés", parts: ["kés", "t"] }
+  - id: s5
+    hu: "Azonnal felhívta a főnököt."
+    en: "She phoned her boss at once."
+    tokens:
+      - { t: "Azonnal", g: "at once", lemma: "azonnal" }
+      - { t: "felhívta", g: "phoned", lemma: "felhív", parts: ["felhív", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnököt", g: "boss (object)", lemma: "főnök", parts: ["főnök", "öt"] }
+  - id: s6
+    hu: "– Jó estét! Hétfőn nem megyek dolgozni – mondta. – És kedden sem. Soha!"
+    en: "\"Good evening! I'm not coming to work on Monday,\" she said. \"Or on Tuesday. Never!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "megyek", g: "I am going", lemma: "megy", parts: ["megy", "ek"] }
+      - { t: "dolgozni", g: "to work", lemma: "dolgozik", parts: ["dolgoz", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "kedden", g: "Tuesday + on", lemma: "kedd", parts: ["kedd", "en"] }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "Soha", g: "never", lemma: "soha" }
+  - id: s7
+    hu: "Aztán felhívta Zsuzsát."
+    en: "Then she phoned Zsuzsa."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "felhívta", g: "phoned", lemma: "felhív", parts: ["felhív", "t", "a"] }
+      - { t: "Zsuzsát", g: "Zsuzsa (object)", name: true }
+  - id: s8
+    hu: "– Nyertünk! Veszünk egy nagy házat a tengernél! – mondta."
+    en: "\"We won! We're buying a big house by the sea!\" she said."
+    tokens:
+      - { t: "Nyertünk", g: "we won", lemma: "nyer", parts: ["Nyer", "t", "ünk"] }
+      - { t: "Veszünk", g: "we are buying", lemma: "vesz", parts: ["Vesz", "ünk"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "házat", g: "house (object)", lemma: "ház", parts: ["ház", "at"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tengernél", g: "by the sea", lemma: "tenger", parts: ["tenger", "nél"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s9
+    hu: "– Gratulálok! – mondta Zsuzsa. – Én is megyek!"
+    en: "\"Congratulations!\" said Zsuzsa. \"I'm coming too!\""
+    tokens:
+      - { t: "Gratulálok", g: "congratulations (I congratulate)", lemma: "gratulál", parts: ["Gratulál", "ok"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Zsuzsa", g: "Zsuzsa", name: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "megyek", g: "I am going", lemma: "megy", parts: ["megy", "ek"] }
+  - id: s10
+    hu: "Ildi bement a szobába. Laci a kanapén ült, és énekelt."
+    en: "Ildi went into the living room. Laci was sitting on the sofa, singing."
+    tokens:
+      - { t: "Ildi", g: "Ildi", name: true }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szobába", g: "room + into", lemma: "szoba", parts: ["szobá", "ba"] }
+      - { t: "Laci", g: "Laci", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapén", g: "sofa + on", lemma: "kanapé", parts: ["kanapé", "n"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "énekelt", g: "was singing", lemma: "énekel", parts: ["énekel", "t"] }
+  - id: s11
+    hu: "– Mennyi? – kérdezte Ildi."
+    en: "\"How much?\" asked Ildi."
+    tokens:
+      - { t: "Mennyi", g: "how much", lemma: "mennyi" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Ildi", g: "Ildi", name: true }
+  - id: s12
+    hu: "– Három... – mondta Laci."
+    en: "\"Three...\" said Laci."
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Laci", g: "Laci", name: true }
+  - id: s13
+    hu: "– Hárommillió?!"
+    en: "\"Three million?!\""
+    tokens:
+      - { t: "Hárommillió", g: "three million", lemma: "hárommillió" }
+  - id: s14
+    hu: "– Három nulla! – mondta Laci boldogan."
+    en: "\"Three nil!\" said Laci happily."
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "nulla", g: "zero, nil", lemma: "nulla" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Laci", g: "Laci", name: true }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s15
+    hu: "Ildi a tévére nézett. Huszonkét férfit látott, és egy labdát."
+    en: "Ildi looked at the TV. She saw twenty-two men – and a ball."
+    tokens:
+      - { t: "Ildi", g: "Ildi", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tévére", g: "TV + at", lemma: "tévé", parts: ["tévé", "re"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Huszonkét", g: "twenty-two", lemma: "huszonkét" }
+      - { t: "férfit", g: "man (object)", lemma: "férfi", parts: ["férfi", "t"] }
+      - { t: "látott", g: "saw", lemma: "lát", parts: ["lát", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "labdát", g: "ball (object)", lemma: "labda", parts: ["labdá", "t"] }
+  - id: s16
+    hu: "– Laci – mondta lassan. – Ki nyert?"
+    en: "\"Laci,\" she said slowly. \"Who won?\""
+    tokens:
+      - { t: "Laci", g: "Laci", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "nyert", g: "won", lemma: "nyer", parts: ["nyer", "t"] }
+  - id: s17
+    hu: "– Mi, magyarok! – mondta Laci."
+    en: "\"We Hungarians!\" said Laci."
+    tokens:
+      - { t: "Mi", g: "we", lemma: "mi", pos: pron }
+      - { t: "magyarok", g: "Hungarians", lemma: "magyar", parts: ["magyar", "ok"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Laci", g: "Laci", name: true }
+  - id: s18
+    hu: "– És a lottó? – kérdezte Ildi."
+    en: "\"And the lottery?\" asked Ildi."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lottó", g: "lottery", lemma: "lottó" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Ildi", g: "Ildi", name: true }
+  - id: s19
+    hu: "– A lottó? Azt nem néztem – mondta Laci."
+    en: "\"The lottery? I didn't watch that,\" said Laci."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lottó", g: "lottery", lemma: "lottó" }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "néztem", g: "I watched", lemma: "néz", parts: ["néz", "t", "em"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Laci", g: "Laci", name: true }
+  - id: s20
+    hu: "Ildi leült, és nem mondott semmit."
+    en: "Ildi sat down and didn't say anything."
+    tokens:
+      - { t: "Ildi", g: "Ildi", name: true }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "semmit", g: "nothing, anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s21
+    hu: "Akkor csengett a telefon. A főnök volt az."
+    en: "Then the phone rang. It was her boss."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "csengett", g: "rang", lemma: "cseng", parts: ["cseng", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az", pos: pron }
+  - id: s22
+    hu: "– Ildi, én is néztem a meccset! – mondta. – Nyertünk! Hétfőn senki sem dolgozik!"
+    en: "\"Ildi, I watched the match too!\" the boss said. \"We won! Nobody's working on Monday!\""
+    tokens:
+      - { t: "Ildi", g: "Ildi", name: true }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "néztem", g: "watched (I)", lemma: "néz", parts: ["néz", "t", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "meccset", g: "match (object)", lemma: "meccs", parts: ["meccs", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Nyertünk", g: "we won", lemma: "nyer", parts: ["Nyer", "t", "ünk"] }
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+  - id: s23
+    hu: "Zsuzsa pedig már egy nagy táskát keresett."
+    en: "And Zsuzsa was already looking for a big bag."
+    tokens:
+      - { t: "Zsuzsa", g: "Zsuzsa", name: true }
+      - { t: "pedig", g: "meanwhile", lemma: "pedig" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "keresett", g: "was looking for", lemma: "keres", parts: ["keres", "ett"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit nézett Laci?"
+      options: [ "Egy meccset", "Egy filmet", "A lottót" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit gondolt Ildi először?"
+      options: [ "Nyert a csapat.", "Nyertek a lottón.", "Csengett a telefon." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit akart Ildi venni?"
+      options: [ "Egy nagy táskát", "Egy új tévét", "Egy házat a tengernél" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem dolgozik senki hétfőn?"
+      options: [ "Mert nyert a magyar csapat.", "Mert a főnök beteg.", "Mert Ildi nyert a lottón." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Nyertünk!", en: "We won!" }
+  - { n: 2, hu: "Ki nyert?", en: "Who won?" }
+  - { n: 3, hu: "Én is megyek!", en: "I'm coming too!" }
+  - { n: 4, hu: "Én is néztem a meccset!", en: "I watched the match too!" }

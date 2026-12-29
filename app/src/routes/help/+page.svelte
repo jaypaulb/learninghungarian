@@ -298,7 +298,14 @@
       <li><strong>Knew it</strong>: the usual choice.</li>
       <li><strong>Easy</strong>: you knew it at once. It stays away longer.</li>
     </ul>
-    <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
+    <p>
+      Some cards are checked for you: a sentence with a word left out, where you type the word, and cards by ear,
+      where you choose the meaning or type what you hear.
+    </p>
+    <p>
+      You are asked at most 30 cards a day, a number you can change on your <a href="/account" class={link}>account page</a>.
+      A word you keep getting wrong is set aside and listed on the review page, with a button to try it again.
+    </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
 

@@ -6,14 +6,10 @@
   import type { WordSection } from '$lib/server/dict/page';
   import { entryPath } from '$lib/word/entry';
   import HuText from '$lib/word/HuText.svelte';
+  import SentenceCredit from './SentenceCredit.svelte';
 
   let { examples, lemma }: { examples: WordSection['examples']; lemma: string } = $props();
 </script>
-
-{#snippet credit(what: string, author: string, source: string, licence: string, licenceUrl: string)}
-  {what} by <a href={source} class="text-action underline">{author}</a>,
-  <a href={licenceUrl} rel="license" class="whitespace-nowrap text-action underline">{licence}</a>
-{/snippet}
 
 {#if examples.some((e) => !e.certain)}
   <p class="mt-1 text-sm text-text-muted" data-testid="suggested">
@@ -26,10 +22,7 @@
       <p lang="hu" class="font-semibold text-text-strong"><HuText text={example.hu} /></p>
       <p class="italic text-text">{example.en}</p>
       {#if i === 0 && example.audio}<p class="mt-1"><AudioButton src={example.audio} label="Hear the example" /></p>{/if}
-      <p class="mt-1 text-xs text-text-muted">
-        {@render credit('Sentence', example.author, example.sourceUrl, example.licence, example.licenceUrl)} ·
-        {@render credit('translation', example.enAuthor, example.enSourceUrl, example.enLicence, example.enLicenceUrl)}
-      </p>
+      <SentenceCredit {example} />
       {#if $page.data.user}
         <FeedbackForm small label="Report this sentence" context="About the example {example.sourceUrl} on {entryPath(lemma)}: " />
       {/if}
