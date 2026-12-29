@@ -16,6 +16,10 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Mock exams <span lang="hu" class="font-normal">· Vizsgák</span></h1>
   <p class="mt-2">Practise against the clock, then see every answer explained.</p>
+  <ul class="mt-3 space-y-1">
+    <li><a href="/exams/about/which-exam" class="text-action underline">Which exam do I need?</a></li>
+    <li><a href="/exams/plan" class="text-action underline">Plan for your exam date</a> (signed in)</li>
+  </ul>
 
   {#each kinds as { kind, papers }}
     <section class="mt-8">

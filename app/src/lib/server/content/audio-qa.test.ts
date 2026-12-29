@@ -193,7 +193,7 @@ describe('audio:qa', () => {
     expect(run.requests[0]).toMatchObject({
       url: 'https://api.elevenlabs.io/v1/speech-to-text',
       headers: { 'xi-api-key': 'sk-test-secret' },
-      fields: { model_id: 'scribe_v1', language_code: 'hu', tag_audio_events: 'false' }
+      fields: { model_id: 'scribe_v3', language_code: 'hu', tag_audio_events: 'false' }
     });
     expect(run.requests[0].bytes).toBeGreaterThan(1000);
     expect(run.output).toContain('To transcribe: 2 clips, 0.0 minutes of audio.');

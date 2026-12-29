@@ -427,7 +427,10 @@ export const userSrsState = pgTable(
     difficulty: real('difficulty'),
     fsrsState: smallint('fsrs_state'), // 0 new, 2 reviewed
     lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
-    scheduler: text('scheduler', { enum: ['sm2', 'fsrs'] }).notNull().default('sm2')
+    scheduler: text('scheduler', { enum: ['sm2', 'fsrs'] }).notNull().default('sm2'),
+    // Set when a card has failed too often (schedule-review.ts): the item leaves review until the
+    // learner asks for it again.
+    suspendedAt: timestamp('suspended_at', { withTimezone: true })
   },
   (t) => [primaryKey({ columns: [t.userId, t.srsItemId, t.skill, t.modality, t.direction] })]
 );

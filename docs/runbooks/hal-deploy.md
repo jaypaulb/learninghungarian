@@ -363,7 +363,76 @@ This is the backup of section 6, step 2. It never overwrites an older one.
 
 The stack also dumps every database each night.
 
+### Nightly off-site copy
+
+The release operator installs `deploy/hal/backup-nyolc.sh` as an executable in the stack folder.
+Run as the stack operator with Docker access, GNU date and rclone. Configure an encrypted rclone remote
+on independent storage. Keep its credentials and encryption keys separately available for disaster recovery.
+Set `BACKUP_REMOTE='<remote>:<dedicated-folder>'` in `secrets/backup.env` (mode 600, shell syntax).
+Test the destination with that account. Allow temporary space for a full compressed database dump.
+Add this line to that operator's crontab, replacing the path, and route cron failures to the owner.
+
+```cron
+15 2 * * * cd '<stack-folder>' && . ./secrets/backup.env && export BACKUP_REMOTE && flock -n .backup-nyolc.lock ./backup-nyolc.sh
+```
+
+The job takes a full custom-format dump with built-in compression and checks its directory.
+It reads each upload back byte for byte before pruning dated dumps in that folder. Daily keeps the
+latest 14 successful dates, weekly the latest eight UTC Sundays. A second different dump on the
+same date fails rather than replacing the first. Investigate missing dates, mismatches and cron errors
+before retrying. This covers the database including speech clips. Keep the existing deployment backup
+for images and configuration, and recover media from the asset bundles.
+
 ## 8. Restore drill
+
+### Off-site drill
+
+On the stack host as the backup operator, from the stack folder, run in a fresh Bash shell.
+Check the printed date against the last scheduled run. The scratch name is unique and creation
+must succeed before any restore. A failed restore leaves the scratch database for inspection.
+
+```bash
+set -euo pipefail
+umask 077
+. ./secrets/backup.env
+daily="${BACKUP_REMOTE:?}/daily"
+latest=$(rclone lsf --files-only --max-depth 1 "$daily" | grep -Ex 'nyolc-[0-9]{4}-[0-9]{2}-[0-9]{2}\.dump' | LC_ALL=C sort | tail -1)
+scratch="nyolc_drill_$(date -u +%Y%m%d_%H%M%S)"
+echo "$latest -> $scratch"
+dump=$(mktemp)
+trap 'rm -f "$dump"' EXIT
+rclone copyto "$daily/$latest" "$dump"
+docker exec -i postgresql pg_restore --list <"$dump" >/dev/null
+docker exec postgresql sh -c 'createdb -U "$POSTGRES_USER" -O nyolc "$1"' sh "$scratch"
+docker exec -i postgresql pg_restore --exit-on-error --no-owner -U nyolc -d "$scratch" <"$dump"
+for db in "$scratch" nyolc; do
+  docker exec postgresql psql -X -v ON_ERROR_STOP=1 -U nyolc -d "$db" -c '
+    SELECT current_database(), (SELECT count(*) FROM users) AS users,
+      (SELECT count(*) FROM attempt_log) AS attempt_log,
+      (SELECT count(*) FROM user_srs_state) AS user_srs_state'
+done
+```
+
+Record both sets of counts in the private operations log. Explain differences from activity or deletions
+since the dump. Investigate unexplained differences before marking a pass. After checking the scratch
+name, clean up in the same shell.
+
+```bash
+[[ $scratch =~ ^nyolc_drill_[0-9]{8}_[0-9]{6}$ ]] &&
+  docker exec postgresql sh -c 'dropdb -U "$POSTGRES_USER" "$1"' sh "$scratch"
+```
+
+- Off-site drill date (UTC) ______, dump date ______, restored/live counts ______, explanation ______, result ______.
+
+**Disaster recovery requires owner approval.** Stop writes and keep the damaged database as in section 6.
+Use the drill download and restore into a fresh database as above. If the original is lost, recreate the
+role first (section 2) and compare with the last recorded counts. With the app stopped and connections
+closed, use `admin_sql` to rename the damaged database as in section 6 if present, then
+`ALTER DATABASE "<verified-scratch-name>" RENAME TO nyolc;` instead of creating an empty database.
+Skip scratch cleanup. Restore the matching app release and configuration, reconcile speech spending
+(section 6), start the app and run section 5. Changes since the snapshot may be lost.
+
+### Local deployment backup drill
 
 Loads a dump into a database of its own and removes it again. The live database is not touched.
 
@@ -508,3 +577,97 @@ It prints how many words and sentences have audio, in one transaction. No restar
 the site is released with it, make the missing clips on the workstation (`docs/word-engine/README.md`,
 "Audio and coverage": `dict:audio` with a new bundle name, `audio:qa`, `audio:push`, commit the manifest),
 then deploy, copy the files (6.5), import (sections 10 and 11) and run the command above.
+
+## Watching
+
+Set `KUMA_LOOPBACK` to the IPv4 loopback address in the stack environment. Choose a free
+`KUMA_PORT` (default 3001). The dashboard is local to the host. Tunnel to that port over SSH,
+create the administrator on first access and keep the data directory on local persistent storage.
+
+```bash
+put deploy/hal/uptime-kuma.yml "$SERVICES/uptime-kuma.yml"
+on "bash -s -- '$COMPOSE_FILE' uptime-kuma" < deploy/hal/add-include.sh
+compose up -d uptime-kuma
+```
+
+In Uptime Kuma create HTTP GET monitors every minute with two retries. Require 200 and check
+the expected body. Replace placeholders with published paths and configured internal service URLs.
+
+- `$SITE/health` with `"db":"ok"`, and `$SITE/` with the site title.
+- `$SITE/learn/<lesson-id>` and `$SITE/read/<story-id>` with their titles.
+- `$SITE/audio/f/<filename>.mp3` with a nonempty audio response.
+- `$SITE/sitemap.xml` with `<urlset` or `<sitemapindex` as appropriate.
+- Language service `<internal-language-url>/health` with `"status":"ok"`.
+- Speech recognition `<internal-speech-url>/openapi.json` with `/asr`. The pinned service has
+  [no dedicated health route](https://github.com/ahmetoner/whisper-asr-webservice/blob/v1.10.0/app/webservice.py).
+  This checks HTTP availability only. Do not send recordings.
+- Visit counter `<internal-counter-url>/api/heartbeat` with `"ok":true`. Enable each helper check
+  when that service is installed. Keep internal checks off the public router.
+
+Attach `<owner-chosen-notification-channel>` to every monitor and test failure and recovery.
+A monitor on this host cannot report its own power or uplink loss. For that, also watch the public
+health endpoint independently from outside the network.
+
+## API limits
+
+Per matched route, rolling minute unless stated, counted per account for a signed-in learner and per
+client IP for a visitor (a class or a mobile network shares one address). Methods on one route share the
+allowance except passkey sign-in. Excess requests return 429. Counters live in the single app
+process and reset on restart. The test stack disables in-memory checks with `AUTH_RATE_LIMIT=off`.
+Keep it unset in production. Account quotas remain separate. AI calls share the configured daily
+limits (defaults 100 per learner and 2,000 site-wide) and monthly budget.
+
+| Address | Methods | Limit | Additional limits |
+|---|---|---|---|
+| /api/attempts | POST | 120 | |
+| /api/can-do | POST | 120 | |
+| /api/conversation | POST | 30 | 30 model requests/min per account, AI quotas |
+| /api/conversation/transcribe | POST | 30 | 20 recordings/min per account shared with exams |
+| /api/dictionary | GET | 120 | |
+| /api/feedback | POST | 30 | 5/hour per account |
+| /api/offline | GET | 120 | |
+| /api/passkeys | POST, PUT | 120 | |
+| /api/passkeys/confirm | POST, PUT | 120 | |
+| /api/passkeys/sign-in | POST | 30/15 min | Challenges |
+| /api/passkeys/sign-in | PUT | 8/15 min | Failed or pending, shared with password login |
+| /api/placement | POST | 120 | |
+| /api/progress/merge | GET, POST | 120 | One merge at a time per account |
+| /api/read/analyze | POST | 30 | 30 texts/hour per account |
+| /api/review | POST | 120 | |
+| /api/speak | POST | 30 | 60/min per account and speech character budgets |
+| /api/speech | POST | 30 | |
+| /api/tutor | POST | 30 | AI quotas |
+| /api/tutor/explain | POST | 30 | AI quotas |
+| /api/word | GET | 120 | 30 new language-service calls/min per IP |
+| /api/words/deck | POST | 120 | |
+| /api/words/exposure | POST | 120 | |
+| /api/words/known | POST | 120 | |
+| /api/words/reveal | POST | 120 | |
+| /api/writing | POST | 30 | 5 submissions/day per account, AI quotas for feedback |
+
+## Caching proxy (owner step)
+
+Only the owner switches the site's DNS record to Proxied in Cloudflare. Keep the hostname and
+`ORIGIN` unchanged. First verify the origin certificate and select Full (strict). Restrict origin
+ingress to trusted proxy networks, configure Traefik to trust forwarded headers only from those peers,
+and set the adapter's client address from the validated visitor IP. With an additional proxy,
+the existing one-hop depth may count the proxy instead. Verify two clients get separate limits.
+
+1. Keep [origin cache control](https://developers.cloudflare.com/cache/concepts/cache-control/) enabled.
+   Respect origin browser TTL and edge TTL, bypass when the header is absent, and retain the full
+   path and query in the cache key. Never force a TTL or strip cookies.
+2. Make only GET and HEAD eligible. Hashed `/_app/immutable/` assets already get one year immutable
+   from the Node adapter. `/audio/` and `/img/` get 30 days from nginx (section 6.5), not a year: a
+   clip's address comes from its text, so a clip made again keeps its address, and a browser would
+   hold the old one for as long as the header says. Keep range responses and CORS. Purge replaced
+   files on release. A year becomes safe once a clip's address carries its bytes (second pass).
+3. For HTML allow only the lists and detail pages under `/learn`, `/read`, `/dictionary` and `/grammar`
+   with no cookies or Authorization. Respect `public, max-age=300, s-maxage=3600` (five minutes
+   in a browser, one hour at the edge). The app also varies visitor HTML by Cookie. Explicitly
+   bypass cookie-bearing and authenticated page requests before cache lookup, even on a warm cache.
+   Bypass everything else including API, data requests, service worker, version metadata and all
+   responses with Set-Cookie or `private, no-store`. Purge HTML after publishing.
+4. Fetch a visitor lesson twice and confirm a Cloudflare HIT on the second request. Repeat signed
+   in and check for BYPASS or DYNAMIC, `private, no-store` and the correct account. Sign out and
+   check the visitor copy again. Save a lesson, disconnect, open it and play a clip. Revert to DNS
+   only and restore the previous ingress and address settings if these checks fail.

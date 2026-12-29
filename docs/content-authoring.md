@@ -753,7 +753,7 @@ Use a new bundle name for each batch: a push replaces that release's archive.
 Push before you merge, or nobody else can get the clips. Never make a bundle public.
 
 **Checking the clips.** Run `audio:qa` after every generation, before you push
-the bundle. It sends each clip to ElevenLabs speech-to-text (model `scribe_v1`,
+the bundle. It sends each clip to ElevenLabs speech-to-text (model `scribe_v3`,
 language `hu`) and needs only `ELEVENLABS_API_KEY`, the key `audio:generate`
 uses, and ffmpeg. No service runs on your machine.
 
@@ -767,8 +767,8 @@ rate of the plan, which those pages do not state. Before the first clip is sent,
 `-- --dry-run` prints that and sends no audio; with a key set and a take to
 buy, it reads the allowance once, at no charge, to say whether the takes would
 fit. Each take that `--regen` buys is
-transcribed as well. ElevenLabs lists `scribe_v1` as deprecated, without a
-removal date.
+transcribed as well. Verdicts given before the move to `scribe_v3` came from
+`scribe_v1` (or, earlier still, Whisper) and were not judged again.
 
 An error from ElevenLabs (a refused key, too many requests) or an answer without
 a transcript stops the run: the clip is not judged and nothing is bought for it.

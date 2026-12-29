@@ -1,6 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
+import { todayPace } from '$lib/server/exams/plan';
 import { lessonProgress, lessons } from '$lib/server/db/schema';
 import { habitToday } from '$lib/server/habit/progress';
 import { getSetting, setSetting } from '$lib/server/settings';
@@ -11,7 +12,7 @@ import { LENGTHS } from '$lib/session/session';
 import { eq, and, sql } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  if (!locals.user) return { today: null, habit: null };
+  if (!locals.user) return { today: null, pace: null, habit: null };
   const db = getDb();
 
   const [{ completed }] = await db
@@ -27,6 +28,7 @@ export const load: PageServerLoad = async ({ locals }) => {
   // No lesson to go on with, for a placed learner: everything from that level on is finished.
   const doneFrom = cards.some((card) => card.id === 'lesson') ? undefined : (await getPlacement(locals.user.id))?.level;
   return {
+    pace: await todayPace(locals.user.id),
     habit,
     today: { cards, steps, minutes, completed: Number(completed), total: Number(total), doneFrom }
   };

@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
+  globalSetup: './scripts/test-temp.mjs',
   testDir: './e2e',
   // Playwright's default, half the cores, makes tests time out when several worktrees run at once.
   // More than 4 saves no time even on an idle 24-core machine.

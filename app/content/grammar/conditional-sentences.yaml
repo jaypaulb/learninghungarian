@@ -1,0 +1,77 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: conditional-sentences
+title: "If it rains, if I had time, if you had told me"
+summary: "In an unreal sentence with ha (if), both halves usually have the conditional: Ha lenne időm, segítenék, If I had time, I would help."
+level: B2
+skill: conditional
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-conditional, b2-complex-sentences]
+related: [would-present, would-have, pointing-words-and-clauses]
+drill: drill-conditional-sentences
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ha lenne időm, segítenék"
+  - "Ha holnap süt a nap, kirándulunk"
+  - "Ha szóltál volna, segítettem volna"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        If something is always so or may really happen, usually use the ordinary verb after ha
+        (if): Ha holnap süt a nap, kirándulunk (If the sun shines tomorrow, we'll go on a trip).
+        The other half can be a statement or a command.
+  - type: prose
+    payload:
+      text: >-
+        If it is not so now, or you only imagine it, both halves usually have the conditional: Ha
+        lenne időm, segítenék (If I had time, I would help).
+  - type: prose
+    payload:
+      text: >-
+        If it is too late, because it did not happen, both halves usually have the past with
+        volna: Ha szóltál volna, segítettem volna (If you had told me, I would have helped). The
+        halves can also differ, when the result is about now.
+  - type: prose
+    payload:
+      text: >-
+        Akkor (then) can open the second half when ha comes first. Unless is hacsak nem.
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["When you use it", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["always so", "Ha esik az eső, busszal megyek.", "If it rains, I go by bus."]
+        - ["it may happen", "Ha holnap süt a nap, kirándulunk.", "If the sun shines tomorrow, we'll go on a trip."]
+        - ["with a command", "Ha ráérsz, gyere át!", "If you're free, come over!"]
+        - ["not so now", "Ha lenne időm, segítenék.", "If I had time, I would help."]
+        - ["it did not happen", "Ha szóltál volna, segítettem volna.", "If you had told me, I would have helped."]
+        - ["it did not happen; result now", "Ha tegnap elindultunk volna, már ott lennénk.", "If we had set off yesterday, we would be there by now."]
+  - type: example
+    payload:
+      hungarian: "Ha autóm lenne, minden hétvégén kirándulnék."
+      english: "If I had a car, I would go on a trip every weekend."
+  - type: example
+    payload:
+      hungarian: "Mit csinálnál, ha nyernél?"
+      english: "What would you do if you won?"
+  - type: example
+    payload:
+      hungarian: "Hacsak nem esik az eső, gyalog megyek."
+      english: "Unless it rains, I'll walk."
+  - type: callout
+    payload:
+      text: >-
+        In If I had time, I would help, only one half has would. Hungarian marks both: lenne and
+        segítenék.
