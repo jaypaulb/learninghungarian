@@ -574,11 +574,11 @@ sentences:
       - { t: "tartozik", g: "she owes", lemma: "tartozik", parts: ["tartoz", "ik"] }
       - { t: "semmivel", g: "with nothing", lemma: "semmi", parts: ["semmi", "vel"] }
   - id: s41
-    hu: "A bírák egymásra néztek, és egyikük sem tudott megszólalni."
+    hu: "A bírók egymásra néztek, és egyikük sem tudott megszólalni."
     en: "The judges looked at one another, and none of them could speak."
     tokens:
       - { t: "A", g: "the", lemma: "a" }
-      - { t: "bírák", g: "judges", lemma: "bíró", parts: ["bírá", "k"] }
+      - { t: "bírók", g: "judges", lemma: "bíró", parts: ["bíró", "k"] }
       - { t: "egymásra", g: "at one another", lemma: "egymás", parts: ["egymás", "ra"] }
       - { t: "néztek", g: "looked", lemma: "néz" }
       - { t: "és", g: "and", lemma: "és" }
