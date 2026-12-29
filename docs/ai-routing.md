@@ -86,6 +86,12 @@ Selecting `elevenlabs` with `STT_PROVIDER` sends the recording to ElevenLabs Scr
 It requires `ELEVENLABS_API_KEY` and a positive `STT_MONTHLY_SECONDS`. A missing key or a missing,
 invalid or zero limit turns checking off, even with a Whisper URL. The site does not keep recordings.
 
+Each learner can send 600 seconds a day to ElevenLabs across all three activities. Set
+`STT_DAILY_SECONDS_PER_LEARNER` to a positive whole number to change it. Missing or invalid
+values, including zero, use 600. A recording that would exceed the allowance gets HTTP 429
+before any monthly seconds are taken. A monthly refusal also costs the learner nothing.
+The daily counts live in one server process and reset at midnight UTC or on restart.
+
 [ElevenLabs API pricing](https://elevenlabs.io/pricing/api), read 2026-12-29, lists Scribe v3 at
 US$0.20 per hour, about US$0.0000556 per second. The site decodes up to 21 seconds per recording
 and rounds each duration up to whole seconds. Before sending, it reserves those seconds atomically
