@@ -1,9 +1,9 @@
-import { MAX_DECK_WORDS } from '$lib/server/words/state';
+import { addCard, MAX_DECK_WORDS } from '$lib/server/words/state';
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { and, eq, like } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { aiUsage, userSkillState, userSrsState, srsItems } from '$lib/server/db/schema';
+import { aiUsage, dictEntries, userSkillState, userSrsState, srsItems } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Line } from '$lib/conversation';
 import { POST } from '../../../routes/api/conversation/+server';
@@ -119,6 +119,29 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
     await addWord(userId, session, feedback.words[0].itemId!);
     expect(await getDb().select().from(userSrsState).where(eq(userSrsState.userId, userId))).toHaveLength(1);
     await expect(addWord(userId, session, 'vocab:other')).rejects.toThrow('not in this conversation');
+  });
+
+  it('gives no second card for a word that is in the review from an exam topic', async () => {
+    const id = randomUUID();
+    model('Rendben.', feedbackJson());
+    await line(id, 0);
+    const feedback = await finish(userId, coffee, (await findSession(userId, id))!);
+    const session = (await findSession(userId, id))!;
+    const lemma = `zz${id}`;
+    const [entry] = await getDb().insert(dictEntries).values({ lemma, lemmaPlain: lemma, pos: 'noun', glosses: ['x'], glossesText: 'x', sourceUrl: 'x' }).returning();
+    const [topic, course] = [`vocab:cultural:${lemma}`, `vocab:${lemma}`];
+    const item = { kind: 'vocab', payload: { front: lemma, back: 'x' }, entryId: entry.id };
+    await getDb().insert(srsItems).values([{ ...item, id: topic }, { ...item, id: course }]);
+    try {
+      await getDb().transaction((tx) => addCard(tx, userId, topic));
+      await addWord(userId, { ...session, feedback: { ...feedback, words: [{ hu: lemma, en: 'x', itemId: course }] } }, course);
+      const held = await getDb().select().from(userSrsState).where(eq(userSrsState.userId, userId));
+      expect(held.map((r) => r.srsItemId)).toEqual([topic]);
+    } finally {
+      await getDb().delete(userSrsState).where(eq(userSrsState.userId, userId));
+      await getDb().delete(srsItems).where(eq(srsItems.entryId, entry.id));
+      await getDb().delete(dictEntries).where(eq(dictEntries.id, entry.id));
+    }
   });
 
   it('holds a dictionary card added from a conversation to the deck’s limit', async () => {

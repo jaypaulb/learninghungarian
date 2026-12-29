@@ -151,17 +151,23 @@ export async function deckItem(word: Word, db: Tx | ReturnType<typeof getDb> = g
 }
 
 /** Cards of dictionary words: ours, and those conversations made before them. */
-export const isDictionaryCard = (srsItemId: string) => /^(vocab:)?dict:/.test(srsItemId);
+const isDictionaryCard = (srsItemId: string) => /^(vocab:)?dict:/.test(srsItemId);
 
 /**
  * Give the learner a card, due now: the only way one of a dictionary word is added, so that
- * MAX_DECK_WORDS holds. Calling it again changes nothing. Other cards (a story's phrases) are not
+ * MAX_DECK_WORDS holds. If the learner has it, or another card of the same dictionary word, nothing changes. Other cards (a story's phrases) are not
  * counted: there are only as many as the content has.
  */
 export async function addCard(tx: Tx, userId: string, srsItemId: string): Promise<void> {
   await lockUser(tx, userId);
-  const mine = and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, srsItemId));
-  if ((await tx.select({ id: userSrsState.srsItemId }).from(userSrsState).where(mine)).length) return;
+  // Asked under the lock: another tab may have just added the same word from another list.
+  const sameWord = eq(srsItems.entryId, sql`(SELECT entry_id FROM srs_items WHERE id = ${srsItemId})`);
+  const held = await tx
+    .select({ id: srsItems.id })
+    .from(userSrsState)
+    .innerJoin(srsItems, eq(srsItems.id, userSrsState.srsItemId))
+    .where(and(eq(userSrsState.userId, userId), or(eq(srsItems.id, srsItemId), sameWord)));
+  if (held.length) return;
   if (isDictionaryCard(srsItemId)) {
     const [{ n }] = await tx
       .select({ n: count() })

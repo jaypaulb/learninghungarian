@@ -1,0 +1,186 @@
+id: story-uj-bankszamla
+title: "Új bankszámla"
+titleEn: "A new bank account"
+level: A2
+series: real-life
+register: formal
+position: 4
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "bankszámla", "számla", "útlevél", "bankkártya", "szerződés", "aláír", "személyi", "igazolvány" ]
+newGrammar: [ "conditional", "potential" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Bankszámlát szeretnék nyitni."
+    en: "Good afternoon! I'd like to open a bank account."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Bankszámlát", g: "bank account (object)", lemma: "bankszámla", parts: ["Bankszámlá", "t"] }
+      - { t: "szeretnék", g: "I'd like", lemma: "szeret", parts: ["szeret", "né", "k"] }
+      - { t: "nyitni", g: "to open", lemma: "nyit", parts: ["nyit", "ni"] }
+  - id: s2
+    hu: "Jó napot! Tessék leülni! Van már számlája nálunk?"
+    en: "Good afternoon! Please sit down. Do you already have an account with us?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Tessék", g: "please", lemma: "tessék" }
+      - { t: "leülni", g: "to sit down", lemma: "leül", parts: ["leül", "ni"] }
+      - { t: "Van", g: "have", lemma: "van" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "számlája", g: "your account (polite)", lemma: "számla", parts: ["számlá", "ja"] }
+      - { t: "nálunk", g: "at our place (this bank)", lemma: "mi" }
+  - id: s3
+    hu: "Nincs, ez lesz az első."
+    en: "No, this will be the first one."
+    speaker: a
+    tokens:
+      - { t: "Nincs", g: "I have none", lemma: "nincs" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első", pos: "adj" }
+  - id: s4
+    hu: "Rendben. Van útlevele vagy személyi igazolványa?"
+    en: "All right. Do you have a passport or an identity card?"
+    speaker: b
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "Van", g: "have", lemma: "van" }
+      - { t: "útlevele", g: "your passport (polite)", lemma: "útlevél", parts: ["útlevel", "e"] }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "személyi", g: "personal", lemma: "személyi" }
+      - { t: "igazolványa", g: "your ID (polite)", lemma: "igazolvány", parts: ["igazolvány", "a"] }
+  - id: s5
+    hu: "Igen, itt az útlevelem."
+    en: "Yes, here's my passport."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "útlevelem", g: "my passport", lemma: "útlevél", parts: ["útlevel", "em"] }
+  - id: s6
+    hu: "Köszönöm. Magyarországon lakik?"
+    en: "Thank you. Do you live in Hungary?"
+    speaker: b
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Magyarországon", g: "Hungary + in", name: true }
+      - { t: "lakik", g: "you live (polite)", lemma: "lakik", parts: ["lak", "ik"] }
+  - id: s7
+    hu: "Igen, Győrben lakom."
+    en: "Yes, I live in Győr."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Győrben", g: "Győr + in", name: true }
+      - { t: "lakom", g: "I live", lemma: "lakik", parts: ["lak", "om"] }
+  - id: s8
+    hu: "Bankkártyát is kér?"
+    en: "Would you like a bank card too?"
+    speaker: b
+    tokens:
+      - { t: "Bankkártyát", g: "bank card (object)", lemma: "bankkártya", parts: ["Bankkártyá", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kér", g: "would you like (polite)", lemma: "kér" }
+  - id: s9
+    hu: "Igen, kérek. Mikor lesz kész?"
+    en: "Yes, please. When will it be ready?"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+  - id: s10
+    hu: "A jövő héten. Ezt a szerződést el kell olvasni, és itt kell aláírni."
+    en: "Next week. You need to read this contract and sign here."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "jövő", g: "next", lemma: "jövő", pos: "adj" }
+      - { t: "héten", g: "week + on", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerződést", g: "contract (object)", lemma: "szerződés", parts: ["szerződés", "t"] }
+      - { t: "el", g: "(part of the verb: read through)", lemma: "el" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "olvasni", g: "to read", lemma: "olvas", parts: ["olvas", "ni"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "aláírni", g: "to sign", lemma: "aláír", parts: ["aláír", "ni"] }
+  - id: s11
+    hu: "Ez húsz oldal! Kaphatok egy kávét is?"
+    en: "This is twenty pages! Could I have a coffee too?"
+    speaker: a
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "oldal", g: "page", lemma: "oldal" }
+      - { t: "Kaphatok", g: "could I have", lemma: "kap", parts: ["Kap", "hat", "ok"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s12
+    hu: "Persze, már hozom! Tudja, ma ön az első, aki mindent elolvas."
+    en: "Of course, I'll bring it right away! You know, you're the first person today to read everything."
+    speaker: b
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "már", g: "already (right away)", lemma: "már" }
+      - { t: "hozom", g: "I'll bring it", lemma: "hoz", parts: ["hoz", "om"] }
+      - { t: "Tudja", g: "you know (polite)", lemma: "tud", tags: [3sg, definite, present] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első", pos: "adj" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "elolvas", g: "reads through", lemma: "elolvas" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit szeretne a nő?"
+      options: [ "Pénzt", "Új bankszámlát", "Új útlevelet" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol lakik a nő?"
+      options: [ "Győrben", "Budapesten", "Szegeden" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor lesz kész a bankkártya?"
+      options: [ "Ma", "Holnap", "A jövő héten" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért kér a nő kávét?"
+      options: [ "Mert fáradt.", "Mert sokat kell olvasni.", "Mert hideg van a bankban." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Bankszámlát szeretnék nyitni.", en: "I'd like to open a bank account." }
+  - { n: 2, hu: "Itt az útlevelem.", en: "Here's my passport." }
+  - { n: 3, hu: "Mikor lesz kész?", en: "When will it be ready?" }
+  - { n: 4, hu: "Itt kell aláírni.", en: "You need to sign here." }

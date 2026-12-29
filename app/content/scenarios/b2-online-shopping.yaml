@@ -8,7 +8,7 @@ learnerRole: a passer-by with experience of both kinds of shopping
 goals:
   - say how you prefer to shop and give a reason
   - give one example from your own experience (it can be invented)
-  - "respond to one of the reporter's objections with a reason or an example"
+  - "give a reason or an example for your view, and answer the reporter's objection if there is one"
   - say what you think will happen to small shops
 opening:
   hu: Jó napot kívánok! A vásárlási szokásokról készítünk riportot. Ön inkább az interneten vagy üzletben vásárol?
@@ -25,7 +25,7 @@ phrases:
   - { hu: Szerintem egyre több kisbolt fog bezárni., en: I think more and more small shops will close. }
   - { hu: "Nem hiszem, hogy az üzletek teljesen eltűnnek.", en: "I don't believe shops will disappear completely." }
 maxTurns: 12
-version: 1
+version: 2
 status: reviewed
 sources:
   - "This course, lesson b2-debate-argumentation (Giving and defending an opinion)"
