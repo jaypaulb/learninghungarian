@@ -108,6 +108,14 @@ test('more than the day’s cap says how many are waiting, and the account page 
   await reload(page);
   await expect(page.getByTestId('review-cap-note')).toContainText('1 today, 1 more waiting');
   await shots(page, 'P09', 'review-cap');
+
+  const saved = graded(page);
+  await page.getByRole('button', { name: 'flip review card' }).click();
+  await page.getByRole('button', { name: 'Knew it' }).click();
+  await saved;
+  await page.goto('/');
+  await expect(page.getByText('Today’s reviews are done, 1 more waiting')).toBeVisible();
+  await shots(page, 'P09', 'review-done-today', page.getByText('Today’s reviews are done, 1 more waiting'));
 });
 
 test('a word that keeps failing is set aside, listed, and can be tried again', { tag: '@a11y' }, async ({ page }) => {

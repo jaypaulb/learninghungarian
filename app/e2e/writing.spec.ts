@@ -1,7 +1,5 @@
 // The writing lab. With the mock AI on the test stack; with the AI off, as on the live site, on a
-// copy of the app of its own, which also takes the manual's picture.
-import { copyFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+// copy of the app of its own.
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { sameDay } from './helpers/fixed-date';
@@ -86,7 +84,7 @@ test.describe('with the AI off', () => {
   test.beforeAll(async () => void (site = await startApp({ AI_ROUTES: '{"writing_feedback":"none"}' })));
   test.afterAll(() => void site?.app.kill());
 
-  test('a text is saved and can be checked by hand, and the manual shows it', async ({ page }) => {
+  test('a text is saved and can be checked by hand, and the manual describes it', async ({ page }) => {
     await page.goto(site.url + TASK);
     await waitForHydration(page);
     await expect(page.getByTestId('writing-ai-off')).toBeVisible();
@@ -100,13 +98,6 @@ test.describe('with the AI off', () => {
     await expect(page.getByTestId('model-answer')).toContainText('Kedves Balázs');
     await shots(page, 'S05', 'result-ai-off', page.getByTestId('self-check'));
     await expectNoA11yViolations(page);
-    for (const width of [390, 1280]) {
-      const file = `result-ai-off-${width}.png`;
-      copyFileSync(
-        fileURLToPath(new URL(`../../docs/screens/S05/${file}`, import.meta.url)),
-        fileURLToPath(new URL(`../src/routes/help/screens/write-${width}.png`, import.meta.url))
-      );
-    }
     await page.goto(`${site.url}/help`);
     await expect(page.getByRole('heading', { name: 'Writing' })).toBeVisible();
   });
