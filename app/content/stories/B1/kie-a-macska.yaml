@@ -39,6 +39,7 @@ sentences:
   - id: s2
     hu: "– Kié ez a macska? – kérdezi a kollégáit. Senki sem tudja."
     en: "\"Whose cat is this?\" she asks her colleagues. Nobody knows."
+    paragraph: true
     tokens:
       - { t: "Kié", g: "whose", lemma: "ki", parts: ["Ki", "é"] }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -53,6 +54,7 @@ sentences:
   - id: s3
     hu: "A macska ásít egyet, és elalszik a nyomtatón."
     en: "The cat yawns and falls asleep on the printer."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "macska", g: "cat", lemma: "macska" }
@@ -65,6 +67,7 @@ sentences:
   - id: s4
     hu: "Olga felmegy a polgármesterhez. – Polgármester úr, van egy macskánk."
     en: "Olga goes up to the mayor. \"Mr Mayor, we have a cat.\""
+    paragraph: true
     tokens:
       - { t: "Olga", g: "Olga", name: true }
       - { t: "felmegy", g: "goes up", lemma: "felmegy" }
@@ -78,6 +81,7 @@ sentences:
   - id: s5
     hu: "– Engem az emberek választottak meg, nem a macskák – feleli a polgármester."
     en: "\"I was elected by the people, not by the cats,\" answers the mayor."
+    paragraph: true
     tokens:
       - { t: "Engem", g: "me", lemma: "én" }
       - { t: "az", g: "the", lemma: "az" }
@@ -105,6 +109,7 @@ sentences:
   - id: s7
     hu: "A jegyző komoly nő, és nagyon szereti a szabályokat."
     en: "The notary is a serious woman, and she is very fond of rules."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "jegyző", g: "notary (head of the office)", lemma: "jegyző" }
@@ -118,6 +123,7 @@ sentences:
   - id: s8
     hu: "– Van a macskának valamilyen papírja? – kérdezi. – Nincs – feleli Olga. – Csak bajusza van."
     en: "\"Has the cat got any papers?\" she asks. \"No,\" answers Olga. \"It's only got whiskers.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "is there", lemma: "van" }
       - { t: "a", g: "the", lemma: "a" }
@@ -134,6 +140,7 @@ sentences:
   - id: s9
     hu: "– Akkor én sem tudok segíteni. Hívja fel a kormányhivatalt!"
     en: "\"Then I can't help either. Ring the government office!\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "én", g: "I", lemma: "én" }
@@ -147,6 +154,7 @@ sentences:
   - id: s10
     hu: "Olga telefonál. – Mi itt a megyében a kormányt képviseljük – mondja egy hang. – Ebben az ügyben sajnos nem tudunk segíteni."
     en: "Olga makes a call. \"We represent the government here in the county,\" says a voice. \"I'm afraid we can't help with this matter.\""
+    paragraph: true
     tokens:
       - { t: "Olga", g: "Olga", name: true }
       - { t: "telefonál", g: "makes a call", lemma: "telefonál" }
@@ -170,6 +178,7 @@ sentences:
   - id: s11
     hu: "Délután ülésezik a képviselő-testület. A képviselőket is az emberek választották meg."
     en: "In the afternoon the town council meets. The councillors were elected by the people too."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "ülésezik", g: "meets", lemma: "ülésezik", parts: ["ülésez", "ik"] }
@@ -215,6 +224,7 @@ sentences:
   - id: s14
     hu: "– Vigyük el innen! – mondja egy képviselő. – Egy hivatalban nincs szükség macskára."
     en: "\"Let's take it away from here!\" says one councillor. \"An office doesn't need a cat.\""
+    paragraph: true
     tokens:
       - { t: "Vigyük", g: "let us take", lemma: "visz" }
       - { t: "el", g: "away", lemma: "el" }
@@ -230,6 +240,7 @@ sentences:
   - id: s15
     hu: "– Tegnap egeret láttam a régi papírok között – mondja halkan a jegyző."
     en: "\"Yesterday I saw a mouse among the old papers,\" says the notary quietly."
+    paragraph: true
     tokens:
       - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
       - { t: "egeret", g: "mouse (object)", lemma: "egér", parts: ["eger", "et"] }
@@ -245,6 +256,7 @@ sentences:
   - id: s16
     hu: "Nagy csend lesz. Aztán minden képviselő a macskára szavaz."
     en: "There is a great silence. Then every councillor votes for the cat."
+    paragraph: true
     tokens:
       - { t: "Nagy", g: "big", lemma: "nagy" }
       - { t: "csend", g: "silence", lemma: "csend" }
@@ -258,6 +270,7 @@ sentences:
   - id: s17
     hu: "– A macska marad – mondja a polgármester. – De legyen neve!"
     en: "\"The cat stays,\" says the mayor. \"But it should have a name!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "macska", g: "cat", lemma: "macska" }
@@ -271,6 +284,7 @@ sentences:
   - id: s18
     hu: "Másnap reggel hosszú sor áll a hivatal előtt. Az emberek csendben várnak."
     en: "The next morning there is a long queue in front of the office. People are waiting quietly."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -287,6 +301,7 @@ sentences:
   - id: s19
     hu: "– Miért nem megyünk be? – kérdezi egy férfi."
     en: "\"Why aren't we going in?\" asks a man."
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -298,6 +313,7 @@ sentences:
   - id: s20
     hu: "– Mert kint van egy tábla – mondja egy néni. – Az áll rajta: „Csend! Bent alszik Ügyfél.”"
     en: "\"Because there's a sign outside,\" says an old lady. \"It says: Quiet! Client is asleep inside.\""
+    paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "kint", g: "outside", lemma: "kint" }
@@ -317,6 +333,7 @@ sentences:
   - id: s21
     hu: "A férfi benéz az ablakon. Bent csak egy fekete macska fekszik a széken."
     en: "The man looks in through the window. Inside there is only a black cat lying on the chair."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "férfi", g: "man", lemma: "férfi" }
@@ -334,6 +351,7 @@ sentences:
   - id: s22
     hu: "– De hát ez egy macska!"
     en: "\"But that's a cat!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "hát", g: "well", lemma: "hát", pos: "intj" }
@@ -343,6 +361,7 @@ sentences:
   - id: s23
     hu: "Olga kinyitja az ajtót. – Igen, Ügyfélnek hívják. Jöjjenek be nyugodtan!"
     en: "Olga opens the door. \"Yes, the cat is called Client. Do come in!\""
+    paragraph: true
     tokens:
       - { t: "Olga", g: "Olga", name: true }
       - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
@@ -357,6 +376,7 @@ sentences:
   - id: s24
     hu: "– És ki a következő? – kérdezi a férfi."
     en: "\"And who's next?\" asks the man."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -368,6 +388,7 @@ sentences:
   - id: s25
     hu: "A macska kinyitja az egyik szemét. – Még mindig ő – mondja Olga."
     en: "The cat opens one eye. \"Still the cat,\" says Olga."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "macska", g: "cat", lemma: "macska" }

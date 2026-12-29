@@ -69,6 +69,7 @@ sentences:
   - id: s4
     hu: "– Voltál már Brüsszelben, Feri bácsi? – kérdezi Nóra."
     en: "\"Have you ever been to Brussels, Uncle Feri?\" asks Nóra."
+    paragraph: true
     tokens:
       - { t: "Voltál", g: "have you been", lemma: "van" }
       - { t: "már", g: "ever (already)", lemma: "már" }
@@ -80,6 +81,7 @@ sentences:
   - id: s5
     hu: "– Még nem. De Európát jól ismerem. Magyarország 2004 óta az Európai Unió tagja, azóta könnyebb utazni."
     en: "\"Not yet. But I know Europe well. Hungary has been a member of the European Union since 2004, and travelling has been easier since then.\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "yet (with nem: not yet)", lemma: "még" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -100,6 +102,7 @@ sentences:
   - id: s6
     hu: "– És a többi szervezetet is ismered?"
     en: "\"And do you know the other organisations too?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -110,6 +113,7 @@ sentences:
   - id: s7
     hu: "– Persze! Az ENSZ a világbékéért dolgozik, és mi 1955 óta vagyunk a tagjai."
     en: "\"Of course! The UN works for world peace, and we have been members since 1955.\""
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "Az", g: "the", lemma: "az" }
@@ -142,6 +146,7 @@ sentences:
   - id: s9
     hu: "Nóra meglepődik. Feri bácsi tényleg sokat tud."
     en: "Nóra is surprised. Uncle Feri really does know a lot."
+    paragraph: true
     tokens:
       - { t: "Nóra", g: "Nóra", name: true }
       - { t: "meglepődik", g: "is surprised", lemma: "meglepődik", parts: ["meglepőd", "ik"] }
@@ -153,6 +158,7 @@ sentences:
   - id: s10
     hu: "Csütörtök este megérkeznek Brüsszelbe. Feri bácsi megáll egy nagy, modern épület előtt."
     en: "On Thursday evening they arrive in Brussels. Uncle Feri stops in front of a big, modern building."
+    paragraph: true
     tokens:
       - { t: "Csütörtök", g: "Thursday", lemma: "csütörtök" }
       - { t: "este", g: "in the evening", lemma: "este" }
@@ -169,6 +175,7 @@ sentences:
   - id: s11
     hu: "– Jó estét! Itt a zongora – mondja a portásnak. – Ez a tanács, ugye?"
     en: "\"Good evening! Here is the piano,\" he says to the porter. \"This is the council, isn't it?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -185,6 +192,7 @@ sentences:
   - id: s12
     hu: "– Igen, ez az Európai Tanács – feleli a portás. – De mi nem vártunk zongorát."
     en: "\"Yes, this is the European Council,\" the porter answers. \"But we weren't expecting a piano.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -218,6 +226,7 @@ sentences:
   - id: s14
     hu: "Nóra még egyszer megnézi a papírt. – Feri bácsi! Mi nem az Európai Tanácshoz megyünk, hanem az Európa Tanácshoz!"
     en: "Nóra looks at the paper once more. \"Uncle Feri! We're not going to the European Council, we're going to the Council of Europe!\""
+    paragraph: true
     tokens:
       - { t: "Nóra", g: "Nóra", name: true }
       - { t: "még", g: "(one) more", lemma: "még" }
@@ -240,6 +249,7 @@ sentences:
   - id: s15
     hu: "– És mi a különbség? Egy betű?"
     en: "\"And what's the difference? One letter?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -250,6 +260,7 @@ sentences:
   - id: s16
     hu: "– Egy betű és több száz kilométer – mondja a portás. – Az Európa Tanács Strasbourgban van."
     en: "\"One letter and several hundred kilometres,\" says the porter. \"The Council of Europe is in Strasbourg.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "betű", g: "letter", lemma: "betű" }
@@ -268,6 +279,7 @@ sentences:
   - id: s17
     hu: "– Az nem az unió része? – kérdezi Feri bácsi halkan."
     en: "\"Isn't that part of the EU?\" asks Uncle Feri quietly."
+    paragraph: true
     tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -281,6 +293,7 @@ sentences:
   - id: s18
     hu: "– Nem. Az egy másik szervezet: az emberi jogokat védi. Olyan országok is a tagjai, amelyek nincsenek az unióban."
     en: "\"No. It's a different organisation: it protects human rights. It also has member countries that are not in the EU.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "Az", g: "that", lemma: "az" }
@@ -303,6 +316,7 @@ sentences:
   - id: s19
     hu: "– Magyarország 1990 óta tag – teszi hozzá Nóra. Most ő tud többet."
     en: "\"Hungary has been a member since 1990,\" adds Nóra. Now she's the one who knows more."
+    paragraph: true
     tokens:
       - { t: "Magyarország", g: "Hungary", name: true }
       - { t: "1990", g: "1990", lemma: "1990" }
@@ -318,6 +332,7 @@ sentences:
   - id: s20
     hu: "Feri bácsi leül a lépcsőre. Nagyon fáradt, és egy kicsit szégyelli magát."
     en: "Uncle Feri sits down on the steps. He is very tired and a little ashamed of himself."
+    paragraph: true
     tokens:
       - { t: "Feri", g: "Feri", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -334,6 +349,7 @@ sentences:
   - id: s21
     hu: "A portás kedves ember. Hoz két kávét, és kinyitja a kaput."
     en: "The porter is a kind man. He brings two coffees and opens the gate."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "portás", g: "porter", lemma: "portás" }
@@ -349,6 +365,7 @@ sentences:
   - id: s22
     hu: "– Csak holnap este lesz a koncert, ugye? Akkor van idejük. Játszana nekünk valamit?"
     en: "\"The concert isn't until tomorrow evening, is it? Then you have time. Would you play something for us?\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "holnap", g: "tomorrow", lemma: "holnap" }
@@ -366,6 +383,7 @@ sentences:
   - id: s23
     hu: "Kinyitják a teherautót, és Nóra leül a zongorához. Egy régi magyar dalt játszik."
     en: "They open the lorry, and Nóra sits down at the piano. She plays an old Hungarian song."
+    paragraph: true
     tokens:
       - { t: "Kinyitják", g: "they open", lemma: "kinyit", parts: ["Kinyit", "ják"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -400,6 +418,7 @@ sentences:
   - id: s25
     hu: "Reggel Feri bácsi új címet ír a telefonjába: Strasbourg."
     en: "In the morning Uncle Feri types a new address into his phone: Strasbourg."
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "Feri", g: "Feri", name: true }
@@ -413,6 +432,7 @@ sentences:
   - id: s26
     hu: "– Most már biztosan jó helyre megyünk – mondja. – De kérlek, nézd meg a másik papírt is!"
     en: "\"Now we're definitely going to the right place,\" he says. \"But please look at the other paper too!\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "now (with most: now at last)", lemma: "már" }

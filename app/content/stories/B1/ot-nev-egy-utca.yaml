@@ -54,6 +54,7 @@ sentences:
   - id: s3
     hu: "– Tudod, hogy ez a metró még nálam is idősebb? – kérdezi. – 1896-ban nyitották meg. Európában csak a londoni régebbi."
     en: "\"Do you know that this metro line is even older than I am?\" she asks. \"It was opened in 1896. In Europe only the one in London is older.\""
+    paragraph: true
     tokens:
       - { t: "Tudod", g: "you know", lemma: "tud", parts: ["Tud", "od"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -76,6 +77,7 @@ sentences:
   - id: s4
     hu: "– Milyen volt akkor az ország? – kérdezi Dóri."
     en: "\"What was the country like then?\" asks Dóri."
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "what (was it) like", lemma: "milyen" }
       - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
@@ -87,6 +89,7 @@ sentences:
   - id: s5
     hu: "– 1867-ben Magyarország és Ausztria megegyezett. Néhány ügyet együtt intéztek, de mindkét országnak saját kormánya volt. Az ország akkoriban gyorsan fejlődött."
     en: "\"In 1867 Hungary and Austria came to an agreement. They managed some affairs together, but each country had its own government. The country was developing fast in those days.\""
+    paragraph: true
     tokens:
       - { t: "1867-ben", g: "in 1867", lemma: "1867", checked: "a number in figures with its case ending" }
       - { t: "Magyarország", g: "Hungary", name: true }
@@ -128,6 +131,7 @@ sentences:
   - id: s7
     hu: "A metró megáll, aztán megy tovább. Fölöttük az Andrássy út van."
     en: "The train stops, then moves on. Above them is Andrássy Avenue."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "metró", g: "underground train", lemma: "metró" }
@@ -143,6 +147,7 @@ sentences:
   - id: s8
     hu: "– Én itt születtem, ebben az utcában – mondja Margit néni. – A második világháborúban hetekig a pincében laktunk."
     en: "\"I was born here, in this street,\" says Aunt Margit. \"In the Second World War we lived in the cellar for weeks.\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -213,6 +218,7 @@ sentences:
   - id: s12
     hu: "– Ez szép név! – mondja Dóri."
     en: "\"That's a beautiful name!\" says Dóri."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "szép", g: "beautiful", lemma: "szép" }
@@ -222,6 +228,7 @@ sentences:
   - id: s13
     hu: "– Szép volt, de rövid ideig élt. Novemberben a szovjet hadsereg leverte a forradalmat."
     en: "\"It was beautiful, but it didn't last long. In November the Soviet army crushed the revolution.\""
+    paragraph: true
     tokens:
       - { t: "Szép", g: "beautiful", lemma: "szép" }
       - { t: "volt", g: "it was", lemma: "van", parts: ["vol", "t"] }
@@ -263,6 +270,7 @@ sentences:
   - id: s15
     hu: "– És mikor lett Andrássy út?"
     en: "\"And when did it become Andrássy Avenue?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mikor", g: "when", lemma: "mikor" }
@@ -272,6 +280,7 @@ sentences:
   - id: s16
     hu: "– Már régen is az volt, mielőtt Sztálin út lett. 1990-ben visszakapta a régi nevét. Abban az évben végre szabadon választhattunk."
     en: "\"That's what it was long ago too, before it became Stalin Avenue. In 1990 it got its old name back. That year we could vote freely at last.\""
+    paragraph: true
     tokens:
       - { t: "Már", g: "already", lemma: "már" }
       - { t: "régen", g: "long ago", lemma: "régen" }
@@ -296,6 +305,7 @@ sentences:
   - id: s17
     hu: "Dóri az ujjain számol. – Andrássy, Sztálin, Magyar Ifjúság, Népköztársaság. Ez négy név."
     en: "Dóri counts on her fingers. \"Andrássy, Stalin, Hungarian Youth, People's Republic. That's four names.\""
+    paragraph: true
     tokens:
       - { t: "Dóri", g: "Dóri", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -312,6 +322,7 @@ sentences:
   - id: s18
     hu: "– Öt! A legelső neve egyszerűen Sugárút volt. De azt már én sem láttam."
     en: "\"Five! Its very first name was simply Sugárút, the Avenue. But even I never saw that.\""
+    paragraph: true
     tokens:
       - { t: "Öt", g: "five", lemma: "öt" }
       - { t: "A", g: "the", lemma: "a" }
@@ -351,6 +362,7 @@ sentences:
   - id: s20
     hu: "Dóri nevet. – És te mit írtál neki?"
     en: "Dóri laughs. \"And what did you write to her?\""
+    paragraph: true
     tokens:
       - { t: "Dóri", g: "Dóri", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet" }
@@ -362,6 +374,7 @@ sentences:
   - id: s21
     hu: "– Azt, hogy én egész életemben ugyanabban a házban laktam. Csak az utca költözött."
     en: "\"That I had lived in the same house all my life. It was only the street that moved.\""
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -379,6 +392,7 @@ sentences:
   - id: s22
     hu: "A metró megint megáll. Dóri segít a nagymamájának felmenni a lépcsőn."
     en: "The train stops again. Dóri helps her grandmother up the stairs."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "metró", g: "underground train", lemma: "metró" }
@@ -409,6 +423,7 @@ sentences:
   - id: s24
     hu: "– És te hogy hívtad ezt az utcát, nagymama? – kérdezi Dóri."
     en: "\"And what did you call this street, Grandma?\" asks Dóri."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you", lemma: "te" }
@@ -423,6 +438,7 @@ sentences:
   - id: s25
     hu: "– Én? Mindig ugyanúgy – feleli Margit néni. – Otthon."
     en: "\"Me? Always the same thing,\" answers Aunt Margit. \"Home.\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "Mindig", g: "always", lemma: "mindig" }

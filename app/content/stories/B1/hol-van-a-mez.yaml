@@ -42,6 +42,7 @@ sentences:
   - id: s2
     hu: "– Kérem, nézzenek fel! – mondja. – Ez az épület régen bank volt, a Postatakarékpénztár."
     en: "\"Please look up!\" she says. \"This building used to be a bank, the Post Office Savings Bank.\""
+    paragraph: true
     tokens:
       - { t: "Kérem", g: "please", lemma: "kér", parts: ["Kér", "em"] }
       - { t: "nézzenek", g: "look (polite, plural)", lemma: "néz", parts: ["néz", "z", "enek"] }
@@ -58,6 +59,7 @@ sentences:
   - id: s3
     hu: "Senki sem néz fel. Mindenki a telefonját nézi."
     en: "Nobody looks up. Everyone is looking at their phone."
+    paragraph: true
     tokens:
       - { t: "Senki", g: "nobody", lemma: "senki" }
       - { t: "sem", g: "(with senki: nobody)", lemma: "sem" }
@@ -70,6 +72,7 @@ sentences:
   - id: s4
     hu: "Csak egy kisfiú, Vince emeli fel a fejét. – Miért laknak méhek a bank tetején?"
     en: "Only a little boy, Vince, raises his head. \"Why do bees live on the roof of the bank?\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -88,6 +91,7 @@ sentences:
   - id: s5
     hu: "– Nagyon jó kérdés! – örül Hanna. – Azok ott a tető alatt méhkasok. De csak díszítik az épületet."
     en: "\"Very good question!\" says Hanna, delighted. \"Those things under the roof are beehives. But they are only there to decorate the building.\""
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -128,6 +132,7 @@ sentences:
   - id: s7
     hu: "– És van bennük méz? – kérdezi Vince."
     en: "\"And is there honey in them?\" asks Vince."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "van", g: "is there", lemma: "van" }
@@ -138,6 +143,7 @@ sentences:
   - id: s8
     hu: "– Sajnos nincs – nevet Hanna."
     en: "\"I'm afraid not,\" laughs Hanna."
+    paragraph: true
     tokens:
       - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
       - { t: "nincs", g: "there is no", lemma: "nincs" }
@@ -190,6 +196,7 @@ sentences:
   - id: s12
     hu: "– Biztosan nagyon drága volt – mondja Vince anyja."
     en: "\"It must have been very expensive,\" says Vince's mother."
+    paragraph: true
     tokens:
       - { t: "Biztosan", g: "surely", lemma: "biztosan" }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
@@ -201,6 +208,7 @@ sentences:
   - id: s13
     hu: "– Nem! Akkoriban ez az egyik legolcsóbb ilyen épület volt."
     en: "\"No! In those days it was one of the cheapest buildings of its kind.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Akkoriban", g: "in those days", lemma: "akkoriban" }
@@ -214,6 +222,7 @@ sentences:
   - id: s14
     hu: "– És mindenkinek tetszett?"
     en: "\"And did everyone like it?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
@@ -221,6 +230,7 @@ sentences:
   - id: s15
     hu: "– Nem mindenkinek. A művészek aranyérmet adtak érte, de egy miniszter a parlamentben azt mondta, hogy túl sok pénzt költöttek rá."
     en: "\"Not everyone. The artists awarded a gold medal for it, but a minister said in Parliament that too much money had been spent on it.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
@@ -245,6 +255,7 @@ sentences:
   - id: s16
     hu: "Lassan a többiek is felnéznek. Egy néni fényképezni kezd."
     en: "Slowly the others look up too. An elderly lady starts taking photos."
+    paragraph: true
     tokens:
       - { t: "Lassan", g: "slowly", lemma: "lassan" }
       - { t: "a", g: "the", lemma: "a" }
@@ -258,6 +269,7 @@ sentences:
   - id: s17
     hu: "– Más híres magyar művészek is éltek a 19. században? – kérdezi egy férfi."
     en: "\"Were there other famous Hungarian artists in the 19th century?\" asks a man."
+    paragraph: true
     tokens:
       - { t: "Más", g: "other", lemma: "más" }
       - { t: "híres", g: "famous", lemma: "híres" }
@@ -274,6 +286,7 @@ sentences:
   - id: s18
     hu: "– Hogyne! Munkácsy Mihály csodálatos képeket festett. Liszt Ferenc zongorázott, és zenét írt. Őt egész Európa ismerte."
     en: "\"Of course! Mihály Munkácsy painted wonderful pictures. Ferenc Liszt played the piano and wrote music. All Europe knew him.\""
+    paragraph: true
     tokens:
       - { t: "Hogyne", g: "of course", lemma: "hogyne" }
       - { t: "Munkácsy", g: "Munkácsy", name: true }
@@ -294,6 +307,7 @@ sentences:
   - id: s19
     hu: "– És mi van most ebben a házban? – kérdezi Vince."
     en: "\"And what is in this building now?\" asks Vince."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -307,6 +321,7 @@ sentences:
   - id: s20
     hu: "– Ma itt kezelik az állam pénzét."
     en: "\"Today the state's money is managed here.\""
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -317,6 +332,7 @@ sentences:
   - id: s21
     hu: "– Akkor mégis van benne méz! – mondja Vince, és mindenki nevet."
     en: "\"So there is honey in it after all!\" says Vince, and everyone laughs."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "mégis", g: "after all", lemma: "mégis" }
@@ -331,6 +347,7 @@ sentences:
   - id: s22
     hu: "A csoport továbbmegy, de Vince még mindig a házat nézi."
     en: "The group moves on, but Vince is still looking at the building."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "csoport", g: "group", lemma: "csoport" }
@@ -345,6 +362,7 @@ sentences:
   - id: s23
     hu: "– Mit keresel? – kérdezi az anyja. – A méheket – feleli Vince."
     en: "\"What are you looking for?\" asks his mother. \"The bees,\" answers Vince."
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "keresel", g: "are you looking for", lemma: "keres", parts: ["keres", "el"] }
@@ -358,6 +376,7 @@ sentences:
   - id: s24
     hu: "– De hiszen itt nincsenek igazi méhek!"
     en: "\"But there are no real bees here!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "hiszen", g: "(but) after all", lemma: "hiszen" }
@@ -368,6 +387,7 @@ sentences:
   - id: s25
     hu: "– De vannak! – mondja Vince, és a kapura mutat."
     en: "\"Oh yes, there are!\" says Vince, and points to the gate."
+    paragraph: true
     tokens:
       - { t: "De", g: "but (yes)", lemma: "de" }
       - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
@@ -380,6 +400,7 @@ sentences:
   - id: s26
     hu: "Pontosan öt óra van. Vége a munkának, és az emberek sorban jönnek ki az épületből."
     en: "It is exactly five o'clock. Work is over, and the people are coming out of the building one after another."
+    paragraph: true
     tokens:
       - { t: "Pontosan", g: "exactly", lemma: "pontosan" }
       - { t: "öt", g: "five", lemma: "öt" }

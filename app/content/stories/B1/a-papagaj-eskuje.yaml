@@ -59,6 +59,7 @@ sentences:
   - id: s3
     hu: "– Akkor most már magyar vagy? – kérdezi Máté."
     en: "\"So are you Hungarian now?\" asks Máté."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "so (then)", lemma: "akkor" }
       - { t: "most", g: "now", lemma: "most" }
@@ -70,6 +71,7 @@ sentences:
   - id: s4
     hu: "– Még nem. Előbb esküt kell tennem a polgármester előtt. Azon a napon leszek magyar állampolgár."
     en: "\"Not yet. First I have to take an oath before the mayor. On that day I'll become a Hungarian citizen.\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "yet (with nem: not yet)", lemma: "még" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -89,6 +91,7 @@ sentences:
   - id: s5
     hu: "– Nekem is kell esküdnöm?"
     en: "\"Do I have to swear an oath too?\""
+    paragraph: true
     tokens:
       - { t: "Nekem", g: "for me", lemma: "én" }
       - { t: "is", g: "also", lemma: "is" }
@@ -97,6 +100,7 @@ sentences:
   - id: s6
     hu: "– Neked nem. Apa magyar állampolgár, ezért te is az vagy születésed óta."
     en: "\"Not you. Dad is a Hungarian citizen, so you are one too, and have been since you were born.\""
+    paragraph: true
     tokens:
       - { t: "Neked", g: "for you", lemma: "te" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -113,6 +117,7 @@ sentences:
   - id: s7
     hu: "Daniela minden este a konyhában gyakorol."
     en: "Daniela practises in the kitchen every evening."
+    paragraph: true
     tokens:
       - { t: "Daniela", g: "Daniela", name: true }
       - { t: "minden", g: "every", lemma: "minden" }
@@ -123,6 +128,7 @@ sentences:
   - id: s8
     hu: "– Én, Daniela, esküszöm, hogy Magyarországot hazámnak tekintem…"
     en: "\"I, Daniela, swear that I regard Hungary as my homeland…\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "Daniela", g: "Daniela", name: true }
@@ -134,6 +140,7 @@ sentences:
   - id: s9
     hu: "A szöveg nem hosszú, de egy szónál mindig megáll."
     en: "The text isn't long, but she always stops at one word."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szöveg", g: "text", lemma: "szöveg" }
@@ -147,6 +154,7 @@ sentences:
   - id: s10
     hu: "– Az Alap… az Alap… – mondja. – Az Alaptörvényt! – kiabálja Rió."
     en: "\"The Funda… the Funda…\" she says. \"The Fundamental Law!\" shouts Rió."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "Alap", g: "Funda-", name: true, checked: "the first half of the title Alaptörvény (Fundamental Law), broken off" }
@@ -160,6 +168,7 @@ sentences:
   - id: s11
     hu: "Máté nevet. – Rió már jobban tudja, mint te!"
     en: "Máté laughs. \"Rió already knows it better than you!\""
+    paragraph: true
     tokens:
       - { t: "Máté", g: "Máté", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet" }
@@ -172,6 +181,7 @@ sentences:
   - id: s12
     hu: "Két hét múlva a papagáj már kívülről tudja az egész esküt. Reggel hatkor kezdi."
     en: "Two weeks later the parrot already knows the whole oath by heart. It starts at six in the morning."
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "hét", g: "week", lemma: "hét" }
@@ -190,6 +200,7 @@ sentences:
   - id: s13
     hu: "– Esküszöm! – kiabálja olyan hangosan, hogy a szomszédok is felébrednek."
     en: "\"I swear!\" it shouts so loudly that the neighbours wake up too."
+    paragraph: true
     tokens:
       - { t: "Esküszöm", g: "I swear", lemma: "esküszik", parts: ["Esküsz", "öm"] }
       - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
@@ -203,6 +214,7 @@ sentences:
   - id: s14
     hu: "Az eskü napján Daniela piros ruhát vesz fel. A férje virágot hoz, Máté pedig egy nagy dobozt."
     en: "On the day of the oath Daniela puts on a red dress. Her husband brings flowers, and Máté a big box."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "eskü", g: "oath", lemma: "eskü" }
@@ -224,6 +236,7 @@ sentences:
   - id: s15
     hu: "– Mi van a dobozban? – Meglepetés – feleli a kisfiú."
     en: "\"What's in the box?\" \"A surprise,\" answers the little boy."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "van", g: "is", lemma: "van" }
@@ -236,6 +249,7 @@ sentences:
   - id: s16
     hu: "A városházán a polgármester kedvesen fogadja őket."
     en: "The mayor welcomes them warmly at the town hall."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "városházán", g: "at the town hall", lemma: "városháza", parts: ["városházá", "n"] }
@@ -281,6 +295,7 @@ sentences:
   - id: s19
     hu: "– Az Alaptörvényt! – kiabálja valaki a dobozból."
     en: "\"The Fundamental Law!\" shouts someone from the box."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "Alaptörvényt", g: "Fundamental Law (object)", name: true }
@@ -291,6 +306,7 @@ sentences:
   - id: s20
     hu: "Az egész terem nevet. Daniela is nevet, és már egyáltalán nem fél. Szépen végigmondja az esküt."
     en: "The whole room laughs. Daniela laughs too, and she isn't afraid at all any more. She recites the rest of the oath beautifully."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "egész", g: "whole", lemma: "egész" }
@@ -311,6 +327,7 @@ sentences:
   - id: s21
     hu: "– Gratulálok! – mondja a polgármester. – Ön mától magyar állampolgár."
     en: "\"Congratulations!\" says the mayor. \"From today you are a Hungarian citizen.\""
+    paragraph: true
     tokens:
       - { t: "Gratulálok", g: "congratulations (I congratulate)", lemma: "gratulál", parts: ["Gratulál", "ok"] }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -323,6 +340,7 @@ sentences:
   - id: s22
     hu: "Aztán a dobozra néz. – És ez az úr? Ő is szeretne az lenni?"
     en: "Then he looks at the box. \"And this gentleman? Would he like to be one too?\""
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "a", g: "the", lemma: "a" }
@@ -340,6 +358,7 @@ sentences:
   - id: s23
     hu: "– Ő még csak két éve lakik itt – mondja Máté. – Általában nyolc év kell hozzá."
     en: "\"He's only lived here for two years,\" says Máté. \"Usually you need eight.\""
+    paragraph: true
     tokens:
       - { t: "Ő", g: "he", lemma: "ő" }
       - { t: "még", g: "yet (with csak: only ... so far)", lemma: "még" }
@@ -358,6 +377,7 @@ sentences:
   - id: s24
     hu: "– Addig tanulhat a vizsgára – mondja a polgármester."
     en: "\"He can study for the exam until then,\" says the mayor."
+    paragraph: true
     tokens:
       - { t: "Addig", g: "until then", lemma: "addig" }
       - { t: "tanulhat", g: "he can study", lemma: "tanul", parts: ["tanul", "hat"] }
@@ -369,6 +389,7 @@ sentences:
   - id: s25
     hu: "– Esküszöm! – feleli Rió."
     en: "\"I swear!\" answers Rió."
+    paragraph: true
     tokens:
       - { t: "Esküszöm", g: "I swear", lemma: "esküszik", parts: ["Esküsz", "öm"] }
       - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }

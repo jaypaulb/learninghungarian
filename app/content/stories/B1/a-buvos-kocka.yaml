@@ -42,6 +42,7 @@ sentences:
   - id: s2
     hu: "– Van itt valami jobb – mondja nagyapa, és egy régi, színes kockát vesz elő a táskájából."
     en: "\"I have something better here,\" says Grandpa, and takes an old, coloured cube out of his bag."
+    paragraph: true
     tokens:
       - { t: "Van", g: "is", lemma: "van" }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -74,6 +75,7 @@ sentences:
   - id: s4
     hu: "Bence forgatni kezdi. Öt perc múlva minden oldala tele van különböző színekkel."
     en: "Bence starts to turn it. Five minutes later every side is full of different colours."
+    paragraph: true
     tokens:
       - { t: "Bence", g: "Bence", name: true }
       - { t: "forgatni", g: "to turn", lemma: "forgat", parts: ["forgat", "ni"] }
@@ -90,6 +92,7 @@ sentences:
   - id: s5
     hu: "– Ki találta ki ezt? – kérdezi mérgesen."
     en: "\"Who invented this?\" he asks angrily."
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "találta", g: "thought up (with ki: invented)", lemma: "talál", parts: ["talál", "t", "a"] }
@@ -100,6 +103,7 @@ sentences:
   - id: s6
     hu: "– Rubik Ernő, 1974-ben. Neki sem volt könnyű dolga."
     en: "\"Ernő Rubik, in 1974. It wasn't easy for him either.\""
+    paragraph: true
     tokens:
       - { t: "Rubik", g: "Rubik", name: true }
       - { t: "Ernő", g: "Ernő", name: true }
@@ -134,6 +138,7 @@ sentences:
   - id: s8
     hu: "– És mit csinált?"
     en: "\"And what did he do?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
@@ -141,6 +146,7 @@ sentences:
   - id: s9
     hu: "– A kis kockáknak olyan formát adott, hogy összetartsák egymást. Nézd, ebben nincs sem gumi, sem mágnes!"
     en: "\"He gave the little cubes a shape that makes them hold each other together. Look, there's no rubber band in this and no magnet!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kis", g: "little", lemma: "kis" }
@@ -202,6 +208,7 @@ sentences:
   - id: s12
     hu: "Bence tovább forgatja a kockát. Az egyik oldala már majdnem kész."
     en: "Bence goes on turning the cube. One side is already almost done."
+    paragraph: true
     tokens:
       - { t: "Bence", g: "Bence", name: true }
       - { t: "tovább", g: "further (goes on turning)", lemma: "tovább", pos: "adv" }
@@ -217,6 +224,7 @@ sentences:
   - id: s13
     hu: "Velük szemben egy nő mosolyog. – Tudod, hogy húsz forgatás mindig elég?"
     en: "Opposite them a woman smiles. \"Do you know that twenty turns are always enough?\""
+    paragraph: true
     tokens:
       - { t: "Velük", g: "them (with szemben: opposite them)", lemma: "vele" }
       - { t: "szemben", g: "opposite", lemma: "szemben" }
@@ -232,6 +240,7 @@ sentences:
   - id: s14
     hu: "– Húsz? Én már kétszázat csináltam!"
     en: "\"Twenty? I've already done two hundred!\""
+    paragraph: true
     tokens:
       - { t: "Húsz", g: "twenty", lemma: "húsz" }
       - { t: "Én", g: "I", lemma: "én" }
@@ -241,6 +250,7 @@ sentences:
   - id: s15
     hu: "– Matematikát tanítok Szegeden – mondja a nő. – Ne csak egy színt nézz, hanem az egész kockát!"
     en: "\"I teach mathematics in Szeged,\" says the woman. \"Don't look at just one colour. Look at the whole cube!\""
+    paragraph: true
     tokens:
       - { t: "Matematikát", g: "mathematics (object)", lemma: "matematika", parts: ["Matematiká", "t"] }
       - { t: "tanítok", g: "I teach", lemma: "tanít", parts: ["tanít", "ok"] }
@@ -260,6 +270,7 @@ sentences:
   - id: s16
     hu: "– Szegeden sok okos ember él – mondja nagyapa. – Szent-Györgyi Albert is ott dolgozott, amikor 1937-ben Nobel-díjat kapott."
     en: "\"A lot of clever people live in Szeged,\" says Grandpa. \"Albert Szent-Györgyi was working there too when he won the Nobel Prize in 1937.\""
+    paragraph: true
     tokens:
       - { t: "Szegeden", g: "in Szeged", name: true }
       - { t: "sok", g: "many", lemma: "sok" }
@@ -280,6 +291,7 @@ sentences:
   - id: s17
     hu: "– És Karikó Katalin is a szegedi egyetem professzora – teszi hozzá a nő. – Ő 2023-ban kapott Nobel-díjat."
     en: "\"And Katalin Karikó is a professor at the university in Szeged too,\" adds the woman. \"She won a Nobel Prize in 2023.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "Karikó", g: "Karikó", name: true }
@@ -300,6 +312,7 @@ sentences:
   - id: s18
     hu: "– Ők biztosan ki tudnák rakni – mondja Bence."
     en: "\"I'm sure they could solve it,\" says Bence."
+    paragraph: true
     tokens:
       - { t: "Ők", g: "they", lemma: "ők" }
       - { t: "biztosan", g: "surely", lemma: "biztosan" }
@@ -311,6 +324,7 @@ sentences:
   - id: s19
     hu: "– Ne add fel! Ők sem egy nap alatt lettek híresek."
     en: "\"Don't give up! They didn't become famous in a day either.\""
+    paragraph: true
     tokens:
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "add", g: "give (with fel: give up)", lemma: "ad", parts: ["ad", "d"] }
@@ -325,6 +339,7 @@ sentences:
   - id: s20
     hu: "Kecskeméten már két oldal kész. Szegeden mindenki leszáll, csak Bence ül még a helyén."
     en: "By Kecskemét two sides are already done. At Szeged everyone gets off; only Bence is still in his seat."
+    paragraph: true
     tokens:
       - { t: "Kecskeméten", g: "in Kecskemét", name: true }
       - { t: "már", g: "already", lemma: "már" }
@@ -343,6 +358,7 @@ sentences:
   - id: s21
     hu: "– Még egy perc! – kéri. – Már csak három kis kocka van rossz helyen!"
     en: "\"One more minute!\" he asks. \"There are only three little cubes in the wrong place now!\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "(one) more", lemma: "még" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -359,6 +375,7 @@ sentences:
   - id: s22
     hu: "– Majd a buszon befejezed – mondja nagyapa."
     en: "\"You can finish it on the bus,\" says Grandpa."
+    paragraph: true
     tokens:
       - { t: "Majd", g: "then (in the future)", lemma: "majd" }
       - { t: "a", g: "the", lemma: "a" }
@@ -369,6 +386,7 @@ sentences:
   - id: s23
     hu: "A buszon Bence végre boldog. – Kész! Nézd, nagyapa! Te hány nap alatt raktad ki először?"
     en: "On the bus Bence is happy at last. \"Done! Look, Grandpa! How many days did it take you to solve it the first time?\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "buszon", g: "on the bus", lemma: "busz", parts: ["busz", "on"] }
@@ -388,6 +406,7 @@ sentences:
   - id: s24
     hu: "Nagyapa az ablakon néz ki. – Én egy este alatt."
     en: "Grandpa looks out of the window. \"Me? One evening.\""
+    paragraph: true
     tokens:
       - { t: "Nagyapa", g: "Grandpa", lemma: "nagyapa" }
       - { t: "az", g: "the", lemma: "az" }
@@ -401,6 +420,7 @@ sentences:
   - id: s25
     hu: "– Egy este alatt? Hogyan?"
     en: "\"In one evening? How?\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "este", g: "evening", lemma: "este" }
@@ -409,6 +429,7 @@ sentences:
   - id: s26
     hu: "– Egyszerűen – feleli nagyapa. – Levettem róla a színes matricákat, és színek szerint ragasztottam vissza őket."
     en: "\"Easily,\" answers Grandpa. \"I took the coloured stickers off and stuck them back on by colour.\""
+    paragraph: true
     tokens:
       - { t: "Egyszerűen", g: "simply", lemma: "egyszerűen" }
       - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }

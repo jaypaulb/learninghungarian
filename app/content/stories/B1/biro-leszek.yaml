@@ -34,6 +34,7 @@ sentences:
   - id: s2
     hu: "– Csak éppen sípja nincs – mondja Marci mindig az iskolában."
     en: "\"Except that she hasn't got a whistle,\" Marci always says at school."
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "éppen", g: "just", lemma: "éppen" }
@@ -47,6 +48,7 @@ sentences:
   - id: s3
     hu: "Ma nyílt nap van a bíróságon. A gyerekek is bemehetnek, és mindent megnézhetnek."
     en: "Today is open day at the court. Children can go in too and look at everything."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "nyílt", g: "open", lemma: "nyílt" }
@@ -93,6 +95,7 @@ sentences:
   - id: s6
     hu: "– Anya, itt kinek adsz piros lapot? – kérdezi Marci."
     en: "\"Mum, who do you give a red card to here?\" asks Marci."
+    paragraph: true
     tokens:
       - { t: "Anya", g: "Mum", lemma: "anya" }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -105,6 +108,7 @@ sentences:
   - id: s7
     hu: "– Senkinek – nevet az anyja. – Itt én döntöm el, hogy valaki bűnös-e. De előbb mindenkit meghallgatok."
     en: "\"Nobody,\" laughs his mother. \"Here I decide whether someone is guilty. But first I listen to everybody.\""
+    paragraph: true
     tokens:
       - { t: "Senkinek", g: "to nobody", lemma: "senki", parts: ["Senki", "nek"] }
       - { t: "nevet", g: "laughs", lemma: "nevet" }
@@ -155,6 +159,7 @@ sentences:
   - id: s10
     hu: "– És ha az ügyész nagyon hangosan beszél? – Az sem segít neki."
     en: "\"And if the prosecutor talks very loudly?\" \"That doesn't help him either.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -188,6 +193,7 @@ sentences:
   - id: s12
     hu: "Marci gondolkodik. – És neked ki parancsol? A miniszter?"
     en: "Marci thinks. \"And who gives you orders? The minister?\""
+    paragraph: true
     tokens:
       - { t: "Marci", g: "Marci", name: true }
       - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
@@ -200,6 +206,7 @@ sentences:
   - id: s13
     hu: "– Senki. A bíró független. Csak a törvényt kell követnie."
     en: "\"Nobody. A judge is independent. She only has to follow the law.\""
+    paragraph: true
     tokens:
       - { t: "Senki", g: "nobody", lemma: "senki" }
       - { t: "A", g: "the", lemma: "a" }
@@ -213,6 +220,7 @@ sentences:
   - id: s14
     hu: "– Ez sokkal jobb, mint a foci! Ott mindig kiabálnak a bíróval."
     en: "\"That's much better than football! There they always shout at the referee.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "sokkal", g: "much", lemma: "sokkal" }
@@ -228,6 +236,7 @@ sentences:
   - id: s15
     hu: "– És döntő is van? – Döntő nincs, de van Kúria. Az a legfőbb bíróság."
     en: "\"And is there a final too?\" \"There's no final, but there is the Kúria. That's the highest court.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "döntő", g: "final", lemma: "döntő" }
@@ -264,6 +273,7 @@ sentences:
   - id: s17
     hu: "– Ott hány bíró van? – Tizenöt."
     en: "\"How many judges are there?\" \"Fifteen.\""
+    paragraph: true
     tokens:
       - { t: "Ott", g: "there", lemma: "ott" }
       - { t: "hány", g: "how many", lemma: "hány" }
@@ -273,6 +283,7 @@ sentences:
   - id: s18
     hu: "– Értem – bólint Marci. – Tizenegy játékos és négy csere."
     en: "\"I see,\" nods Marci. \"Eleven players and four substitutes.\""
+    paragraph: true
     tokens:
       - { t: "Értem", g: "I understand", lemma: "ért" }
       - { t: "bólint", g: "nods", lemma: "bólint" }
@@ -285,6 +296,7 @@ sentences:
   - id: s19
     hu: "Hazafelé Marci nagyon komoly. – Anya, én is bíró leszek!"
     en: "On the way home Marci is very serious. \"Mum, I'm going to be a judge too!\""
+    paragraph: true
     tokens:
       - { t: "Hazafelé", g: "on the way home", lemma: "hazafelé" }
       - { t: "Marci", g: "Marci", name: true }
@@ -298,6 +310,7 @@ sentences:
   - id: s20
     hu: "– Ahhoz legalább harmincöt évesnek kell lenned. – Nem baj. Addig focizom."
     en: "\"You have to be at least thirty-five for that.\" \"That's all right. I'll play football until then.\""
+    paragraph: true
     tokens:
       - { t: "Ahhoz", g: "for that", lemma: "az" }
       - { t: "legalább", g: "at least", lemma: "legalább" }
@@ -312,6 +325,7 @@ sentences:
   - id: s21
     hu: "Este az anyja kinyitja a hűtőt. A csokoládétorta fele hiányzik."
     en: "In the evening his mother opens the fridge. Half the chocolate cake is missing."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "az", g: "the", lemma: "az" }
@@ -326,6 +340,7 @@ sentences:
   - id: s22
     hu: "– Marci! Ki ette meg a torta felét?"
     en: "\"Marci! Who ate half the cake?\""
+    paragraph: true
     tokens:
       - { t: "Marci", g: "Marci", name: true }
       - { t: "Ki", g: "who", lemma: "ki" }
@@ -337,6 +352,7 @@ sentences:
   - id: s23
     hu: "Marci az ajtóban áll. Csokoládés az egész arca."
     en: "Marci is standing in the doorway. His whole face is covered in chocolate."
+    paragraph: true
     tokens:
       - { t: "Marci", g: "Marci", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -349,6 +365,7 @@ sentences:
   - id: s24
     hu: "– Senkit sem szabad bűnösnek tekinteni a bíróság végső döntése előtt – feleli."
     en: "\"Nobody may be considered guilty before the court's final decision,\" he answers."
+    paragraph: true
     tokens:
       - { t: "Senkit", g: "nobody (object)", lemma: "senki", parts: ["Senki", "t"] }
       - { t: "sem", g: "(with senkit: nobody)", lemma: "sem" }
@@ -364,6 +381,7 @@ sentences:
   - id: s25
     hu: "– Rendben. Akkor mondd el, mi történt! Van ügyvéded?"
     en: "\"All right. Then tell me what happened. Have you got a lawyer?\""
+    paragraph: true
     tokens:
       - { t: "Rendben", g: "all right", lemma: "rendben" }
       - { t: "Akkor", g: "then", lemma: "akkor" }
@@ -376,6 +394,7 @@ sentences:
   - id: s26
     hu: "Marci a kutyára néz. A kutya feláll, és kimegy a konyhából."
     en: "Marci looks at the dog. The dog gets up and walks out of the kitchen."
+    paragraph: true
     tokens:
       - { t: "Marci", g: "Marci", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -391,6 +410,7 @@ sentences:
   - id: s27
     hu: "Marci végül előveszi a piros lapot, felmutatja magának, és bemegy a szobájába."
     en: "In the end Marci takes out the red card, shows it to himself, and goes to his room."
+    paragraph: true
     tokens:
       - { t: "Marci", g: "Marci", name: true }
       - { t: "végül", g: "in the end", lemma: "végül" }
