@@ -39,6 +39,37 @@ const lookups = (page: Page) => {
   return sent;
 };
 
+test.describe('above the bottom bars', () => {
+  test.use({ hasTouch: true });
+
+  for (const width of [390, 1280]) {
+    test(`a tapped word stays clear of the player and menu at ${width}px`, async ({ page }) => {
+      const height = width === 390 ? 844 : 800;
+      await page.setViewportSize({ width, height });
+      for (const story of [true, false]) {
+        for (const position of [0.1, 0.5, 0.9]) {
+          await page.goto(story ? '/read/story-a-kulcs' : '/learn/a1-vowel-harmony');
+          if (story) await page.getByRole('button', { name: 'Tap for help' }).click();
+          const button = word(page, story ? 'kulcs' : 'házban');
+          const bar = page.locator(story ? '[data-story-player]' : 'nav[aria-label="Main"]:visible');
+          const floor = story || width === 390 ? await bar.evaluate((e) => e.getBoundingClientRect().top) : height;
+          await button.evaluate((e, y) => window.scrollBy(0, e.getBoundingClientRect().top - y), floor * position);
+          await button.tap();
+          const box = popover(page);
+          const link = box.getByRole('link', { name: 'Dictionary page' }).first();
+          await expect(link).toBeVisible();
+          await expect(box).toBeFocused();
+          const bounds = await box.evaluate((e) => e.getBoundingClientRect().toJSON());
+          expect(bounds.top).toBeGreaterThanOrEqual(0);
+          expect(bounds.bottom).toBeLessThanOrEqual(floor);
+          await link.tap();
+          await expect(page).toHaveURL(/\/dictionary\//);
+        }
+      }
+    });
+  }
+});
+
 test('a tapped word shows its meaning, endings and level; Escape closes it', { tag: '@a11y' }, async ({ page }) => {
   const sent = lookups(page);
   await page.goto('/learn/a1-vowel-harmony');
@@ -519,7 +550,9 @@ test.describe('with an empty dictionary, as the live site has', () => {
   });
 
   // Plain text is what a lesson page was before words could be tapped, so it is the measure.
-  test('with the switch off, a lesson tabs and reads as plain text, but for the switch', { tag: '@a11y' }, async ({ page }) => {
+  test('with the switch off, a lesson tabs and reads as plain text, but for the switch', { tag: '@a11y' }, async ({ page, context }) => {
+    // Earlier dialogue answers would add a resume link only in the populated database.
+    await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-word-${crypto.randomUUID()}@example.com` });
     for (const lesson of ['a1-greetings', 'a1-pronouns-questions']) {
       await page.goto(`${site.url}/learn/${lesson}`);
       await saveReady(page);
