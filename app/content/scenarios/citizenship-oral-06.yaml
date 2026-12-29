@@ -1,0 +1,51 @@
+id: citizenship-oral-06
+title: 'Citizenship oral 6: 1939 to 1956, public money, army and police'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- talk about the Second World War, the two sides, Hungary's part in it and what followed
+- say what the State Audit Office, the National Bank and the Fiscal Council do
+- talk about the Rákosi years and the revolution and war of independence of 1956
+- explain the tasks of the armed forces, the police and the national security services
+opening:
+  hu: Jó napot kívánok! Az első téma a második világháború. Hogyan vett részt benne Magyarország, és milyen következményei voltak?
+  en: Good morning. The first topic is the Second World War. How did Hungary take part in it, and what were the consequences?
+phrases:
+- hu: Magyarország 1941-ben lépett be a háborúba a tengelyhatalmak oldalán.
+  en: Hungary entered the war in 1941 on the side of the Axis powers.
+- hu: Németország 1944. március 19-én megszállta Magyarországot.
+  en: Germany occupied Hungary on 19 March 1944.
+- hu: A holokausztnak több százezer magyarországi áldozata volt.
+  en: Several hundred thousand people from Hungary were killed in the Holocaust.
+- hu: Az Állami Számvevőszék ellenőrzi, hogyan használják fel a közpénzt.
+  en: The State Audit Office checks how public money is used.
+- hu: A Magyar Nemzeti Bank az ország központi bankja, és felelős a monetáris politikáért.
+  en: The National Bank of Hungary is the country's central bank and is responsible for monetary policy.
+- hu: A Költségvetési Tanács azt vizsgálja, hogy megalapozott-e a központi költségvetés.
+  en: The Fiscal Council examines whether the central budget is well founded.
+- hu: Rákosi Mátyás idején kommunista egypártrendszer volt, és sok embert üldöztek a nézetei miatt.
+  en: In the time of Mátyás Rákosi there was a communist one-party system, and many people were persecuted for their views.
+- hu: Az 1956-os forradalom október 23-án diákok békés tüntetésével kezdődött.
+  en: The revolution of 1956 began on 23 October with a peaceful demonstration by students.
+- hu: November 4-én a szovjet csapatok újabb támadást indítottak a forradalom leverésére.
+  en: On 4 November the Soviet troops launched a new attack to put down the revolution.
+- hu: A Magyar Honvédség alapvető feladata az ország katonai védelme.
+  en: The basic task of the Hungarian Defence Forces is the military defence of the country.
+- hu: A rendőrség megakadályozza és felderíti a bűncselekményeket, és védi a közrendet.
+  en: The police prevent and investigate crimes and protect public order.
+- hu: A nemzetbiztonsági szolgálatok az ország függetlenségét és törvényes rendjét védik.
+  en: The national security services protect the country's independence and lawful order.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 11 and 12, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- docs/exams/citizenship.md (the sources of the facts)
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

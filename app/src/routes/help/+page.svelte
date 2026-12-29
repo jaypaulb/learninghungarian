@@ -609,6 +609,7 @@
     {#if data.citizenship}
       <p>
         <a href="/exams/citizenship" class={link}>Study for the citizenship exam</a> works in the same way, with that exam’s nine topics.
+        {#if speaking}Its page also lists ten practice conversations for the oral part, which cover all 20 published pairs of questions.{/if}
       </p>
     {/if}
   {/snippet}

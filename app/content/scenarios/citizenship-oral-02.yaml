@@ -1,0 +1,51 @@
+id: citizenship-oral-02
+title: 'Citizenship oral 2: The country, referendums, national symbols, Parliament'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- describe where Hungary is, its form of state, its currency and how it is divided
+- explain national and local referendums (county and capital too) and who can start a national one
+- present the national symbols and the three national holidays
+- describe Parliament's tasks, organisation and procedures, and the legal status of its members
+opening:
+  hu: Jó napot kívánok! Először az országról kérdezem. Hol fekszik Magyarország, mi az államformája és a pénzneme, és hogyan tagozódik a területe?
+  en: Good morning. First I'd like to ask you about the country. Where is Hungary, what form of state and what currency does it have, and how is its territory divided?
+phrases:
+- hu: Magyarország Közép-Európában, a Kárpát-medencében fekszik, és hét szomszédos országa van.
+  en: Hungary lies in Central Europe, in the Carpathian Basin, and has seven neighbouring countries.
+- hu: Az ország államformája köztársaság, a hivatalos pénzneme a forint.
+  en: The country is a republic, and its official currency is the forint.
+- hu: Az ország területe fővárosra, megyékre, városokra és községekre tagozódik.
+  en: The territory of the country is divided into the capital, counties, towns and villages.
+- hu: Legalább kétszázezer választópolgár kezdeményezésére az Országgyűlésnek el kell rendelnie az országos népszavazást.
+  en: If at least 200,000 voters ask for a national referendum, Parliament must order it.
+- hu: Az országos népszavazás akkor érvényes, ha az összes választópolgár több mint fele érvényesen szavazott.
+  en: A national referendum is valid if more than half of all voters cast a valid vote.
+- hu: Helyi népszavazást a képviselő-testület hatáskörébe tartozó ügyekről lehet tartani, megyei és fővárosi szinten is.
+  en: A local referendum can be held on matters within the powers of the council of representatives, at county and capital level too.
+- hu: 'A magyar zászló három vízszintes sávból áll: a piros az erő, a fehér a hűség, a zöld a remény jelképe.'
+  en: 'The Hungarian flag has three horizontal bands: red stands for strength, white for loyalty and green for hope.'
+- hu: A címeren szemből nézve balra vörös és ezüst sávok, jobbra hármas halom és kettős kereszt látható.
+  en: Seen from the front, the coat of arms has red and silver bands on the left and three hills and a double cross on the right.
+- hu: A három nemzeti ünnep március 15., augusztus 20. és október 23.
+  en: The three national holidays are 15 March, 20 August and 23 October.
+- hu: Az Országgyűlés Magyarország legfőbb népképviseleti szerve.
+  en: Parliament is Hungary's supreme body of popular representation.
+- hu: Törvényeket alkot, elfogadja a költségvetést, és megválasztja a miniszterelnököt.
+  en: It makes laws, adopts the budget and elects the prime minister.
+- hu: Az ülések általában nyilvánosak, és a képviselők állandó bizottságokban is dolgoznak.
+  en: The sittings are normally public, and the members also work in standing committees.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 3 and 4, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- docs/exams/citizenship.md (the sources of the facts)
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

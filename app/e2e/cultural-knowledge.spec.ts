@@ -51,9 +51,19 @@ test('the citizenship exam has a track of its own: nine topics, a word list and 
   const topics = page.locator('[data-topic]');
   await expect(topics).toHaveCount(9);
   for (const topic of await topics.all()) await expect(topic.locator('a[href^="/read/"]').first()).toBeVisible();
+  for (let n = 1; n <= 5; n++) await expect(page.getByTestId('mocks').locator(`a[href="/exams/citizenship-mock-${n}"]`)).toBeVisible();
+  const oral = page.getByTestId('oral').getByRole('link');
+  await expect(oral).toHaveCount(10);
+  await expect(oral.first()).toHaveAttribute('href', '/speak/citizenship-oral-01');
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);
   await shots(page, 'Z08', 'track');
+  await shots(page, 'Z08', 'oral-and-mocks', page.locator('#oral'));
+
+  await oral.first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Citizenship oral 1');
+  await shots(page, 'Z08', 'oral');
+  await page.goBack();
 
   await topics.first().getByRole('link', { name: /words/ }).click();
   await expect(page).toHaveURL('/exams/citizenship/europe');

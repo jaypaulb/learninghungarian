@@ -1,0 +1,42 @@
+id: citizenship-mock-3
+exam: citizenship
+title: Citizenship mock exam 3
+description: This paper has the official 60 minutes. The number of questions, their types, the points and the pass mark are our own, because the official ones are not published.
+version: 1
+status: reviewed
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes
+sources:
+- docs/exams/citizenship.md
+passRule:
+- id: pass
+  label: At least 27 of 45 points
+  minPoints: 27
+sections:
+- id: questions
+  kind: quiz
+  title: Questions
+  minutes: 60
+  points: 45
+  fromBank:
+  - europe-13
+  - europe-18
+  - emblems-13
+  - emblems-18
+  - turning-points-13
+  - turning-points-18
+  - arts-sciences-13
+  - arts-sciences-18
+  - literature-13
+  - literature-18
+  - state-institutions-13
+  - state-institutions-18
+  - administration-13
+  - administration-18
+  - civic-rights-13
+  - civic-rights-18
+  - citizenship-13
+  - citizenship-18

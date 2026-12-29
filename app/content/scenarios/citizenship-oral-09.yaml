@@ -1,0 +1,55 @@
+id: citizenship-oral-09
+title: 'Citizenship oral 9: Literature to Romanticism, basic rights, duties'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- present Janus Pannonius, Balassi, Zrínyi, Kazinczy and Csokonai, and the periods they belong to
+- describe four basic rights from the Fundamental Law in more detail
+- talk about Hungarian Romanticism and its main writers and poets
+- list the basic duties in the Fundamental Law with examples
+opening:
+  hu: Jó napot kívánok! Az első kérdés az irodalomról szól. Mit tud a reneszánsz, a barokk, a felvilágosodás és a klasszicizmus magyar íróiról és költőiről?
+  en: Good morning. The first question is about literature. What do you know about the Hungarian writers and poets of the Renaissance, the Baroque, the Enlightenment and Classicism?
+phrases:
+- hu: Janus Pannonius latinul, Balassi Bálint pedig már magyarul írta a leghíresebb verseit.
+  en: Janus Pannonius wrote his most famous poems in Latin, while Bálint Balassi wrote his in Hungarian.
+- hu: Zrínyi Miklós eposza, a Szigeti veszedelem, Szigetvár 1566-os ostromáról szól.
+  en: Miklós Zrínyi's epic, The Siege of Sziget, is about the siege of Szigetvár in 1566.
+- hu: Kazinczy Ferenc a magyar nyelvújítás vezéralakja volt.
+  en: Ferenc Kazinczy was the leading figure of the Hungarian language reform.
+- hu: Csokonai Vitéz Mihály a felvilágosodás korának egyik legjelentősebb költője, híres verse A reményhez.
+  en: Mihály Csokonai Vitéz is one of the most important poets of the Enlightenment; To Hope is a famous poem of his.
+- hu: Mindenkinek joga van az élethez és az emberi méltósághoz.
+  en: Everyone has the right to life and to human dignity.
+- hu: A véleménynyilvánítás szabadsága azt jelenti, hogy szabadon elmondhatom, mit gondolok.
+  en: Freedom of expression means that I can freely say what I think.
+- hu: Mindenkinek joga van ahhoz, hogy másokkal együtt békésen gyülekezzen.
+  en: Everyone has the right to assemble peacefully with others.
+- hu: Alapjog csak más alapjog érvényesülése vagy alkotmányos érték védelme érdekében, a feltétlenül szükséges mértékben, a céllal arányosan, lényeges tartalmának tiszteletben tartásával korlátozható.
+  en: A basic right can only be limited for the sake of another basic right or a constitutional value, as far as strictly necessary, in proportion to the aim, and with respect for its essential content.
+- hu: A romantika a 19. század egyik fontos stílusirányzata volt, és sokat foglalkozott a nemzeti múlttal.
+  en: Romanticism was an important movement of the 19th century and dealt a great deal with the nation's past.
+- hu: Petőfi Sándor írta a Nemzeti dalt, Vörösmarty Mihály pedig a Szózatot.
+  en: Sándor Petőfi wrote the National Song and Mihály Vörösmarty wrote the Szózat (Appeal).
+- hu: Jókai Mór leghíresebb regényei közé tartozik A kőszívű ember fiai.
+  en: The Sons of the Stone-Hearted Man is one of Mór Jókai's most famous novels.
+- hu: Mindenki a teherbíró képességének és a gazdaságban való részvételének megfelelően járul hozzá a közös kiadásokhoz.
+  en: Everyone contributes to common expenses according to their means and their part in the economy.
+- hu: Minden magyar állampolgár köteles a haza védelmére.
+  en: Every Hungarian citizen has a duty to defend the country.
+- hu: A szülők kötelesek gondoskodni a kiskorú gyermekükről és a taníttatásáról.
+  en: Parents have a duty to look after their under-age child and to see that the child is educated.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 17 and 18, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- docs/exams/citizenship.md (the sources of the facts)
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes
