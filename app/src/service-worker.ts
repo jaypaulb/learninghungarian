@@ -76,6 +76,8 @@ worker.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // Podcast apps need the original network response, including byte ranges.
+  if (url.pathname === '/podcast.xml' || url.pathname.startsWith('/podcast/')) return;
   // Saving a page fetches recordings and pictures too, and must get them from the site: `destination` is empty then.
   if (request.destination === 'audio') {
     event.respondWith(savedFile(request).then((file) => (file ? part(file, request.headers.get('range')) : fetch(request))));

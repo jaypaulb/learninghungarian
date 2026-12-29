@@ -43,6 +43,8 @@ test.describe('nothing switched on', () => {
       expect((await request.get(site.url + path)).status()).toBe(404);
     }
     expect(await (await request.get(site.url + '/sitemap.xml')).text()).not.toContain('/podcast');
+    await page.goto(site.url + '/help');
+    await expect(page.getByRole('main')).not.toContainText(/podcast/i);
   });
 
   test('saving for offline is off too: no list, no button on a lesson, no section in the manual', async ({ page, request }) => {

@@ -407,14 +407,55 @@ uv run --no-project --with pillow --with pyyaml python -m unittest discover -s t
 
 Wait for release 6 (#186), the listening check and the owner’s approval before publishing. See [the terms and open questions](licences.md#podcast-feed). No directory submission is part of this build.
 
-After the reviewed stories have been imported, from the checkout root, build a **local sample** in a fresh directory.
+### Test five stories on a phone
+
+Use a worktree with `scripts/dev-setup.sh` complete and access to the private audio bundles. From its root, fetch the recordings once if missing.
+
+```bash
+(cd app && npm run audio:pull)
+```
+
+On the shared development host, build the sample and start this worktree’s test stack through the gate. This replaces any test stack running in this worktree. Leave the production switches alone.
+
+```bash
+gate="$HOME/Documents/magyarul-expansion-epic/queue-and-follow.sh"
+log=$(mktemp /tmp/podcast-sample.XXXXXXXX)
+HOST_LOW=1 "$gate" start "$log" bash -ec '
+  source scripts/dev-env.sh
+  export PODCAST_DIR="$LH_ROOT/app/dist-audio/sample"
+  (cd app && npm run podcast:build -- 5)
+  PUBLIC_FEATURES=read,podcast scripts/test-stack.sh up
+'
+"$gate" wait "$log"
+```
+
+If still queued, repeat `"$gate" wait "$log"` until the last line says `GATE EXIT 0`. From another shell in the same worktree, print the two subscription URLs and check each returns five items. Keep the same `LH_PORT` override in both shells if you set one.
 
 ```bash
 source scripts/dev-env.sh
-cd app
-npm run audio:pull
-PODCAST_DIR=dist-audio/sample npm run podcast:build -- 5
+for feed in "$ORIGIN/podcast.xml" "$ORIGIN/podcast.xml?voice=m"; do
+  printf '%s\n' "$feed"
+  curl -fsS "$feed" | grep -c '<item>'
+done
 ```
+
+The first URL is the female feed and the second is male. Paste either printed URL into the podcast app’s **Add by URL** field. Use a client that fetches HTTP feeds directly on the device. The test stack trusts a sign-in header, so keep it bound to loopback. On a USB-connected Android phone or local Android emulator, forward the same port before subscribing so the feed and all absolute enclosure links reach the host. With one connected device, in the second shell run
+
+```bash
+adb reverse "tcp:$LH_PORT" "tcp:$LH_PORT"
+```
+
+After testing, remove the forwarding if used and stop the stack.
+
+```bash
+adb reverse --remove "tcp:$LH_PORT"
+```
+
+```bash
+scripts/test-stack.sh down
+```
+
+### Release build
 
 For a complete build use `npm run podcast:build -- --all`. This offline build needs the imported database, ffmpeg and ffprobe. It reads sentence URLs in story order, verifies each clip against the audio manifest and inserts 400 ms between sentences. Dialogue speakers keep their original voices. The result is a separate `episodes.json` and checksum-named MP3s under `PODCAST_DIR` (default `dist-audio/podcast`). Each run replaces that directory’s episode list. Keep samples separate. The server reloads the list and reviewed story metadata when the modification time of `episodes.json` changes. Rebuild after importing, changing or retiring stories or replacing clips. A missing list returns 404 and logs the path once until recovery.
 

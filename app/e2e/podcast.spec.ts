@@ -26,7 +26,7 @@ test.beforeAll(async () => {
   }
   const f = track('f'), m = track('m');
   writeFileSync(join(dir, 'episodes.json'), JSON.stringify(rows.map((r) => ({ ...r, f, m }))));
-  site = await startApp({ PUBLIC_FEATURES: 'read,podcast', PODCAST_DIR: dir });
+  site = await startApp({ PUBLIC_FEATURES: 'read,podcast,offline', PODCAST_DIR: dir });
 });
 test.afterAll(() => {
   site?.app.kill();
@@ -83,6 +83,8 @@ test('subscription links, story text, XML and both voices', async ({ page, reque
       const digest = createHash('sha256').update(bytes).digest('hex');
       expect(item.url).toBe(`${site.url}/podcast/${digest}.mp3?v=${digest.slice(0, 12)}`);
     }
+    const old = await request.head(feed.items[0].url.split('?')[0]);
+    expect(old.headers()['cache-control']).toBe('public, max-age=2592000');
     const sample = await request.get(feed.items[0].url, { headers: { Range: 'bytes=0-9' } });
     expect(sample.status()).toBe(206);
     expect((await sample.body()).length).toBe(10);
@@ -109,4 +111,31 @@ test('missing manifest returns 404 and logs its path once', async ({ request }) 
   } finally {
     empty.app.kill();
   }
+});
+
+test.describe('with the offline worker', () => {
+  test.use({ serviceWorkers: 'allow' });
+
+  test('feeds and episode ranges bypass saved copies', async ({ page }) => {
+    await page.goto(site.url + '/podcast');
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    const url = await page.evaluate(async () => {
+      const feed = await fetch('/podcast.xml', { headers: { 'x-saved-for': 'visitor' } });
+      const xml = new DOMParser().parseFromString(await feed.text(), 'application/xml');
+      const url = xml.querySelector('enclosure')!.getAttribute('url')!;
+      await (await caches.open('lh-files')).put(url, new Response('stale'));
+      return url;
+    });
+    const response = page.waitForResponse(url);
+    await page.evaluate((src) => {
+      const audio = document.createElement('audio');
+      audio.preload = 'metadata';
+      audio.src = src;
+      document.body.append(audio);
+    }, url);
+    const audio = await response;
+    expect(audio.fromServiceWorker()).toBe(false);
+    expect(audio.status()).toBe(206);
+    expect(audio.headers()['content-range']).toMatch(/^bytes 0-/);
+  });
 });

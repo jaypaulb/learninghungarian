@@ -10,7 +10,9 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
   const audio = await openAsBlob(join(directory, file));
   const size = audio.size;
   const headers = new Headers({ 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes' });
-  if (url.searchParams.get('v') === file.slice(0, 12)) headers.set('cache-control', 'public, max-age=31536000, immutable');
+  headers.set('cache-control', url.searchParams.get('v') === file.slice(0, 12)
+    ? 'public, max-age=31536000, immutable'
+    : 'public, max-age=2592000');
   const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') ?? '');
   let start = 0, end = size - 1;
   if (range) {
