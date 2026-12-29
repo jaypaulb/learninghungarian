@@ -1,0 +1,193 @@
+id: story-uj-szomszed
+title: "Új szomszéd"
+titleEn: "A new neighbour"
+level: A1
+series: real-life
+register: informal
+position: 10
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "szomszéd", "egyedül" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Szia! Te vagy az új szomszéd?"
+    en: "Hi! Are you the new neighbour?"
+    speaker: a
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+  - id: s2
+    hu: "Szia! Igen, Péter vagyok."
+    en: "Hi! Yes, I'm Péter."
+    speaker: b
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s3
+    hu: "Örülök! Én Kata vagyok. Egyedül laksz itt?"
+    en: "Nice to meet you! I'm Kata. Do you live here alone?"
+    speaker: a
+    tokens:
+      - { t: "Örülök", g: "nice to meet you", lemma: "örül", parts: ["Örül", "ök"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "Kata", g: "Kata", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "laksz", g: "you live", lemma: "lakik", parts: ["lak", "sz"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s4
+    hu: "Nem, egy macska is lakik itt."
+    en: "No, a cat lives here too."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s5
+    hu: "Egy macska! Milyen?"
+    en: "A cat! What's it like?"
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "Milyen", g: "what ... like", lemma: "milyen" }
+  - id: s6
+    hu: "Nagy, fekete, és mindig eszik."
+    en: "Big, black, and always eating."
+    speaker: b
+    tokens:
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s7
+    hu: "Én is mindig eszem! Kérsz egy kávét?"
+    en: "I'm always eating too! Would you like a coffee?"
+    speaker: a
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "eszem", g: "I eat", lemma: "eszik", parts: ["esz", "em"], tags: [1sg, indefinite, present] }
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+  - id: s8
+    hu: "Igen, köszönöm!"
+    en: "Yes, thank you!"
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+  - id: s9
+    hu: "Tejet vagy cukrot kérsz?"
+    en: "Would you like milk or sugar?"
+    speaker: a
+    tokens:
+      - { t: "Tejet", g: "milk (object)", lemma: "tej", parts: ["Tej", "et"] }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "cukrot", g: "sugar (object)", lemma: "cukor", parts: ["cukr", "ot"] }
+      - { t: "kérsz", g: "would you like", lemma: "kér", parts: ["kér", "sz"] }
+  - id: s10
+    hu: "Tejet kérek, cukrot nem."
+    en: "Milk, please, no sugar."
+    speaker: b
+    tokens:
+      - { t: "Tejet", g: "milk (object)", lemma: "tej", parts: ["Tej", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "cukrot", g: "sugar (object)", lemma: "cukor", parts: ["cukr", "ot"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+  - id: s11
+    hu: "Jó, itt a tej. Jé! Egy macska van a konyhában!"
+    en: "OK, here's the milk. Oh! There's a cat in the kitchen!"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tej", g: "milk", lemma: "tej" }
+      - { t: "Jé", g: "oh", sound: true }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+  - id: s12
+    hu: "Nagy és fekete?"
+    en: "Big and black?"
+    speaker: b
+    tokens:
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+  - id: s13
+    hu: "Igen! És tejet iszik!"
+    en: "Yes! And it's drinking milk!"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "tejet", g: "milk (object)", lemma: "tej", parts: ["tej", "et"] }
+      - { t: "iszik", g: "it drinks", lemma: "iszik", parts: ["isz", "ik"] }
+  - id: s14
+    hu: "Akkor ő a másik új szomszéd!"
+    en: "Then that's the other new neighbour!"
+    speaker: b
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ő", g: "he or she", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who lives with Péter?"
+      options: [ "A dog", "A cat", "His brother" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Péter want in his coffee?"
+      options: [ "Milk, but no sugar", "Sugar, but no milk", "Milk and sugar" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the cat?"
+      options: [ "In the bedroom", "In the street", "In the kitchen" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the cat doing?"
+      options: [ "It is sleeping.", "It is drinking milk.", "It is playing." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Te vagy az új szomszéd?", en: "Are you the new neighbour?" }
+  - { n: 2, hu: "Egyedül laksz itt?", en: "Do you live here alone?" }
+  - { n: 3, hu: "Kérsz egy kávét?", en: "Would you like a coffee?" }
+  - { n: 4, hu: "Tejet kérek, cukrot nem.", en: "Milk, please, no sugar." }
