@@ -5,6 +5,7 @@
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
+  import { MAX_AUDIO_BYTES, TOO_LARGE } from '$lib/speech/record';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = { promptText: string; expected: string; audioUrl?: string; translation?: string };
@@ -63,6 +64,10 @@
   }
 
   async function upload(blob: Blob, accountId: string) {
+    if (blob.size > MAX_AUDIO_BYTES) {
+      unavailable = TOO_LARGE;
+      return void (phase = 'unavailable');
+    }
     if ($page.data.pronunciation) {
       said = blob;
       import('./SoundHint.svelte').then((m) => (SoundHint = m.default), () => {});

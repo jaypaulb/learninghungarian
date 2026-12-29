@@ -419,8 +419,23 @@ compose up -d nyolc-pron
   `nyolc-pron` after a change. The site notices within a minute.
 - **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory. This was measured on a desktop, not on hal.
 - **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded, and 2.0 GB of memory is enough.
-- If the service stops, is busy or answers nonsense, the site goes on without hints. The site works on four recordings at
+- If the service stops, is busy or answers nonsense, the site goes on, and says that it could not check. The site works on four recordings at
   a time and so does the service. It keeps no access log.
+
+## Where recordings are converted
+
+A learner's recording is turned into a WAV before a speech service gets it: in lessons with ElevenLabs, for replies spoken
+in a conversation or a mock exam, and for the hints on sounds. `nyolc.yml` gives the site a small file system in memory
+for that, `/run/speech` (64 MB, `noexec`), and names it in `SPEECH_TMPDIR`. So no recording is written to the disk. Keep the two together: with the setting alone, recordings
+fail; without either, they go through the container's `/tmp`, which is on the disk. After an upgrade that changes the file,
+check it:
+
+```bash
+on 'docker exec nyolc sh -c "echo \$SPEECH_TMPDIR; grep /run/speech /proc/mounts"'   # /run/speech, and a line with tmpfs
+```
+
+A conversion removes its files when it ends. When the site starts, it removes what a killed one left, if it is older
+than five minutes. Memory can be swapped out: if hal has swap, a recording could reach the disk that way.
 
 ## Speech to text
 

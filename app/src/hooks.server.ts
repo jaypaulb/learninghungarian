@@ -5,6 +5,7 @@ import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
 import { syncAccountMarker } from '$lib/server/auth/session';
+import { sweepRecordings } from '$lib/server/speech/audio';
 import { linkCourseWords } from '$lib/server/words/link';
 
 const MULTIPART = 'multipart/form-data';
@@ -127,6 +128,7 @@ async function compress(request: Request, response: Response): Promise<Response>
 // The content is imported before the app starts (docker-entrypoint.sh). Not awaited: pages do not wait.
 export const init: ServerInit = () => {
   linkCourseWords().catch((err) => console.error('linking course words to the dictionary failed:', err));
+  sweepRecordings().catch((err) => console.error('removing old recordings failed:', err.code ?? err.name));
 };
 
 export const handle: Handle = async ({ event, resolve }) => {

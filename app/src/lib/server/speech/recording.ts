@@ -2,14 +2,13 @@
 import { error, isHttpError } from '@sveltejs/kit';
 import { MAX_LEARNER_CHARS } from '$lib/conversation';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
+import { MAX_AUDIO_BYTES, MAX_BODY_BYTES, TOO_LARGE } from '$lib/speech/record';
 import { DailySpeechLimit, transcribe } from './stt';
 
-const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
-
-/** Before the body is read, and before anything else is looked up. The allowance is the multipart wrapping. */
+/** Before the body is read, and before anything else is looked up. */
 export function refuseLargeRecording(request: Request) {
   const length = Number(request.headers.get('content-length') ?? NaN);
-  if (!(length <= MAX_AUDIO_BYTES + 4096)) throw error(413, 'The recording is too large.');
+  if (!(length <= MAX_BODY_BYTES)) throw error(413, TOO_LARGE);
 }
 
 /** Only call this once the caller has something open that can use the text. */
@@ -26,7 +25,8 @@ export async function recordingForm(userId: string, request: Request, use = 'tra
 export function recordingIn(form: FormData): Blob {
   const audio = form.get('audio');
   if (!(audio instanceof Blob)) throw error(400, 'expected multipart { audio }');
-  if (audio.size === 0 || audio.size > MAX_AUDIO_BYTES) throw error(400, 'audio must be 1 byte - 2MB');
+  if (audio.size === 0) throw error(400, 'the recording is empty');
+  if (audio.size > MAX_AUDIO_BYTES) throw error(413, TOO_LARGE);
   return audio;
 }
 

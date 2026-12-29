@@ -3,7 +3,7 @@
   import { invalidateAll } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
   import { voice } from '$lib/voice';
-  import { startRecording, type Recording } from '$lib/speech/record';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
   import {
     HUNGARIAN_LETTERS,
     isOver,
@@ -187,6 +187,10 @@
   }
 
   async function transcribe(audio: Blob) {
+    if (audio.size > MAX_AUDIO_BYTES) {
+      problem = TOO_LARGE;
+      return void (phase = 'idle');
+    }
     phase = 'transcribing';
     const form = new FormData();
     form.append('audio', audio, 'speech.webm');
