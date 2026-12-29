@@ -612,7 +612,10 @@ Drill record (the counts stay in the private operations log):
 
 - 2026-12-29, rehearsal on a copy of the database, with a local folder as the storage: the off-site drill, the
   local drill and starting the release on the restored database passed.
-- Production: date (UTC) ______, dump date ______, explanation of differences ______, result ______.
+- Production: date (UTC) 2026-12-29, dump date 2026-12-29 (the first off-site copy, made by hand a minute before,
+  after release 6 went live), explanation of differences none (users, answers and cards counted the same in the
+  restored copy and on the live database), result passed. The local drill passed too, on the backup taken right
+  before the switch. Both scratch databases were removed.
 
 **Disaster recovery requires owner approval.** Changes since the snapshot are lost. In this order:
 
