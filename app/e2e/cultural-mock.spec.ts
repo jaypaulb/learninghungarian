@@ -34,6 +34,16 @@ async function finish(page: Page) {
   await page.waitForURL(/\/results\//);
 }
 
+/** The text of the page inside `main`, also what only a screen reader says. The site's own frame around it stays in English. */
+async function expectOnlyHungarian(page: Page) {
+  const texts = await page.locator('main').evaluate((main) => [
+    main.textContent ?? '',
+    ...[...main.querySelectorAll('*')].flatMap((e) => ['aria-label', 'aria-description', 'title', 'alt', 'placeholder'].flatMap((a) => e.getAttribute(a) ?? []))
+  ]);
+  for (const text of texts)
+    expect(text).not.toMatch(/\b(the|this|you|your|and|of|for|with|not|was|were|exam|mock|questions?|points?|answers?|choose|sections?|finish|left|time|late|minutes?|saved?|about|loading|keep|yes)\b/i);
+}
+
 test('a mock is sat in Hungarian without feedback, and 16 of 30 points pass', { tag: '@a11y' }, async ({ page }) => {
   await start(page);
   await expect(page.locator('[data-item]')).toHaveCount(12);
@@ -42,11 +52,17 @@ test('a mock is sat in Hungarian without feedback, and 16 of 30 points pass', { 
 
   // Nothing in English, and nothing that gives an answer away: not on the page and not in what it was sent.
   await expect(page.getByTestId('feedback')).toHaveCount(0);
-  await expect(page.locator('main')).not.toContainText(/question|point|answer|choose|section|finish/i);
+  await expect(page).toHaveTitle('Kulturális ismereti próbavizsga · Magyarul');
+  await expectOnlyHungarian(page);
   const sent = await page.content();
   for (const q of QUESTIONS) for (const text of [q.payload.translation, q.explanation]) expect(sent).not.toContain(text);
   await expectNoA11yViolations(page);
   await shots(page, 'E03', 'mock');
+
+  await page.goto(`${MOCK}/run?late`);
+  await expect(page.locator('main').getByRole('alert')).toContainText('a vizsga lezárása után');
+  await expectOnlyHungarian(page);
+  await waitForHydration(page);
 
   await finish(page);
   await expect(page.locator('[data-section="questions"]')).toContainText('16 of 30 points');

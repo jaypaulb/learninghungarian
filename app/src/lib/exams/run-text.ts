@@ -4,6 +4,7 @@ const count = (n: string, one: string, many: string) => `${n} ${n === '1' ? one 
 export const RUN_TEXT = {
   en: {
     title: '', // the section's own
+    late: 'The section had already closed, so your last answers arrived too late and were not counted.',
     question: (n: number) => `Question ${n}`,
     points: (p: string) => count(p, 'point', 'points'),
     choose: 'choose',
@@ -26,6 +27,7 @@ export const RUN_TEXT = {
   },
   hu: {
     title: 'Kérdések',
+    late: 'Az utolsó válaszai a vizsga lezárása után érkeztek, ezért nem számítottuk be őket.',
     question: (n: number) => `${n}. kérdés`,
     points: (p: string) => `${p} pont`,
     choose: 'válasszon',

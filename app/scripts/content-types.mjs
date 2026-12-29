@@ -439,6 +439,8 @@ const examParts = (/** @type {any} */ section) => section.parts ?? [];
 /** A paper's sections that name questions of the exam topics (`fromBank`), with those questions in them. */
 function fillFromBank(/** @type {string} */ contentDir, /** @type {string} */ file, /** @type {any} */ paper) {
   if (!paper?.sections?.some?.((/** @type {any} */ s) => s.fromBank)) return paper;
+  const both = paper.sections.find((/** @type {any} */ s) => s.fromBank && s.parts);
+  if (both) throw new Error(`${file}: section ${both.id} has both fromBank and parts`);
   const topics = cultural.discover(contentDir, { includeDrafts: true });
   const find = (/** @type {string} */ id) => {
     const topic = topics.find((/** @type {any} */ t) => t.questions.some((/** @type {any} */ q) => q.id === id));

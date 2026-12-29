@@ -69,6 +69,22 @@ test('Today leads a learner who plans for this exam to the next topic, and nobod
   await card.click();
   await expect(page).toHaveURL(TOPIC);
 
+  // With every reader read, it leads to the mocks.
+  await page.goto('/exams/cultural-knowledge');
+  const readers = await page.locator('[data-topic] a[href^="/read/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
+  expect(readers).toHaveLength(18);
+  const finish = { position: 0, met: {}, readingId: crypto.randomUUID() };
+  const replies = await page.evaluate(
+    ([paths, body]) => Promise.all(paths.map((p) => fetch(`${p}/progress`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).then((r) => r.status))),
+    [readers, JSON.stringify(finish)] as const
+  );
+  expect(new Set(replies)).toEqual(new Set([200]));
+  await page.goto('/');
+  await page.getByRole('link', { name: /Sit a mock exam/ }).click();
+  await expect(page).toHaveURL('/exams/cultural-knowledge#mocks');
+  await expect(page.locator('#mocks')).toBeInViewport();
+  await expect(page.locator('#mocks')).toHaveText('Mock exams');
+
   const { url, app } = await startApp({ PUBLIC_FEATURES: 'read' });
   try {
     for (const path of ['/exams/cultural-knowledge', TOPIC, `${TOPIC}/quiz`]) expect((await request.get(url + path)).status(), path).toBe(404);

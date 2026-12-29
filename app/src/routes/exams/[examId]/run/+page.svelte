@@ -6,6 +6,7 @@
   import { minutesLabel } from '$lib/engine/exam-rules';
   import { EXAM_NOTES } from '$lib/exams/labels';
   import ExamSection from '$lib/exams/ExamSection.svelte';
+  import { RUN_TEXT } from '$lib/exams/run-text';
   import SectionList from '$lib/exams/SectionList.svelte';
   import { TRACKS, trackOf } from '$lib/exams/tracks';
   import SpeakingSection from '$lib/exams/SpeakingSection.svelte';
@@ -14,17 +15,18 @@
   // The exams with a track are only in Hungarian, so their mocks are too while they are sat.
   const track = $derived(trackOf(data.paper.exam));
   const hungarian = $derived(!!track && !!data.attempt?.running);
+  const title = $derived(track && hungarian ? TRACKS[track].mockHu : data.paper.title);
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
   const hasWriting = $derived(data.sections.some((s) => s.kind === 'writing'));
 </script>
 
-<Meta title="{data.paper.title}: exam · Magyarul" description="A timed mock exam." path="/exams/{data.paper.id}/run" noindex />
+<Meta title="{hungarian ? title : `${title}: exam`} · Magyarul" description={hungarian ? 'Próbavizsga időkorláttal.' : 'A timed mock exam.'} path="/exams/{data.paper.id}/run" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline" lang={hungarian ? 'hu' : undefined}>&larr; {hungarian ? 'A vizsgáról' : 'About this exam'}</a>
-  <h1 class="mt-2 text-2xl font-bold text-action" lang={hungarian ? 'hu' : undefined}>{track && hungarian ? TRACKS[track].mockHu : data.paper.title}</h1>
+  <h1 class="mt-2 text-2xl font-bold text-action" lang={hungarian ? 'hu' : undefined}>{title}</h1>
 
-  <LateNotice />
+  <div lang={hungarian ? 'hu' : undefined}><LateNotice text={RUN_TEXT[hungarian ? 'hu' : 'en']} /></div>
 
   {#if data.attempt?.running}
     {#if next?.kind === 'writing'}

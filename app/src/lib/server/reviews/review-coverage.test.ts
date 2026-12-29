@@ -58,7 +58,7 @@ function documents(name: string): Doc[] {
   const found = type(name).discover('content', { includeDrafts: true }) as any;
   if (name === 'course') return [...found.lessons, ...found.assessments];
   // The questions a paper takes from the cultural topics (`fromBank`) are queued with their topic.
-  if (name === 'exams') return found.filter((paper: Doc) => !paper.sections.some((s: Doc) => s.fromBank));
+  if (name === 'exams') return found.map((paper: Doc) => ({ ...paper, sections: paper.sections.filter((s: Doc) => !s.fromBank) }));
   return name === 'placement' ? [found] : found;
 }
 
