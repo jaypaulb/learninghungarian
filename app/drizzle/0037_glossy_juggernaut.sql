@@ -1,0 +1,1 @@
+ALTER TABLE "lessons" ADD COLUMN "links" jsonb DEFAULT '{}'::jsonb NOT NULL;

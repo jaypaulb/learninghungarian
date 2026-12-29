@@ -70,6 +70,7 @@ function apiLimited({ route: { id }, getClientAddress, locals }: RequestEvent): 
 }
 
 const PUBLIC_PAGES = new Set([
+  '/data', '/data/anki',
   '/learn', '/learn/[lessonId]', '/read', '/read/[storyId]',
   '/dictionary', '/dictionary/[lemma]', '/grammar', '/grammar/[slug]'
 ]);
