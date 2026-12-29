@@ -62,6 +62,8 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
         const [item] = await itemsOf('t', [frame(pos, word, [...tags]) as never]);
         expect(item.exercise.payload).toMatchObject({ answer: form });
       }
+      const mixed = await itemsOf('t', [frame('verb', 'vár', ['1sg', 'indefinite', 'present']), frame('noun', 'vár', ['inessive', 'sg'])] as never);
+      expect(mixed.map((item) => item.exercise.payload)).toMatchObject([{ answer: 'várok' }, { answer: 'várban' }]);
       await expect(run([doc({}, { frames: [frame('noun', 'vár', ['1sg', 'indefinite', 'present'])] })])).rejects.toThrow('"vár" has no such form');
       expect(await itemsOf('t', [frame('noun', 'vár', ['1sg', 'indefinite', 'present']) as never])).toEqual([]);
     });
