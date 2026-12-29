@@ -2,12 +2,13 @@
 # Run nightly on the stack host. BACKUP_REMOTE is a folder on an rclone crypt remote, such as vault:nyolc-site.
 set -euo pipefail
 umask 077
+unset DOCKER_HOST # a login shell may set it for the stack's containers
 stage=start day='' reason='' work='' unfinished=''
 finish() {
   local status=$?
   [[ -z $unfinished ]] || rclone deletefile "$unfinished" 2>/dev/null || true
   [[ -z $work ]] || rm -rf "$work"
-  ((status == 0)) || echo "backup-nyolc $day: failed at $stage${reason:+: $reason}" >&2
+  ((status == 0)) || echo "backup-nyolc $day: failed at $stage: ${reason:-exit status $status}" >&2
 }
 trap finish EXIT
 trap 'reason=stopped; exit 143' HUP INT TERM
@@ -31,6 +32,7 @@ rclone listremotes --long >"$work/remotes"
 awk -v name="$name:" '$1 == name && $2 == "crypt" { found = 1 } END { exit !found }' "$work/remotes" || fail "$name is not an rclone crypt remote"
 plain=$(rclone config show "$name" | sed -n 's/^no_data_encryption *= *//p')
 [[ -z $plain || $plain == false ]] || fail "$name does not encrypt (no_data_encryption)"
+remote="$name,no_data_encryption=false:${remote#*:}" # wins over any RCLONE_… variable that says otherwise
 
 list() { rclone lsf --files-only --max-depth 1 "${remote%/}/$1" >"$work/$1"; }
 has() { grep -Fxq "$file" "$work/$1"; }
@@ -44,9 +46,14 @@ publish() {
   stage="$kind verify"
   # A crypt remote need not expose checksums.
   rclone cat "$unfinished" | cmp "$work/$file" - || fail 'the stored copy is not the same as the dump'
+  # Renaming would replace a copy that has come in the meantime.
+  stage="$kind list"
+  list "$kind"
+  if has "$kind"; then fail "$kind/$file exists already: not replaced"; fi
   stage="$kind rename"
   rclone moveto "$unfinished" "$folder/$file"
   unfinished=''
+  stage="$kind list"
   list "$kind"
   has "$kind" || fail "$file is not in the list after the upload"
 
@@ -73,21 +80,12 @@ if [[ $weekday == 7 ]]; then
   list weekly
 fi
 
-if has daily; then
-  # Run again on a Sunday whose weekly copy failed: today's daily copy fills the gap.
-  stage='daily check'
-  if [[ $weekday != 7 ]] || has weekly; then fail "daily/$file exists already: not replaced"; fi
-  stage='daily read-back'
-  rclone copyto "${remote%/}/daily/$file" "$work/$file"
-  docker exec -i postgresql pg_restore --list <"$work/$file" >/dev/null
-else
-  stage=dump
-  docker exec postgresql pg_dump -U nyolc -Fc -Z 6 nyolc >"$work/$file"
-  docker exec -i postgresql pg_restore --list <"$work/$file" >/dev/null
-  publish daily 14
-fi
-if [[ $weekday == 7 ]]; then
-  stage='weekly check'
-  if has weekly; then fail "weekly/$file exists already: not replaced"; fi
-  publish weekly 8
-fi
+stage=check
+# Run again on a Sunday whose weekly copy failed, it makes that copy from a dump of its own.
+if has daily && { [[ $weekday != 7 ]] || has weekly; }; then fail "daily/$file exists already: not replaced"; fi
+
+stage=dump
+docker exec postgresql pg_dump -U nyolc -Fc -Z 6 nyolc >"$work/$file"
+docker exec -i postgresql pg_restore --list <"$work/$file" >/dev/null
+has daily || publish daily 14
+if [[ $weekday == 7 ]]; then has weekly || publish weekly 8; fi

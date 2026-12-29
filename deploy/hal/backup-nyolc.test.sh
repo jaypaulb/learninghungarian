@@ -4,7 +4,7 @@ set -euo pipefail
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp "${SCRIPT:-$(dirname "$0")/backup-nyolc.sh}" "$work/backup-nyolc.sh" # its lock file lies beside it
-export RCLONE_CONFIG="$work/rclone.conf" BACKUP_REMOTE=vault:site
+export work RCLONE_CONFIG="$work/rclone.conf" BACKUP_REMOTE=vault:site
 cat >"$RCLONE_CONFIG" <<CONF
 [store]
 type = alias
@@ -29,6 +29,15 @@ docker() {
 }
 # FAIL="<rclone command> <daily|weekly>" breaks that step in that folder; a broken `cat` gives back other bytes.
 rclone() {
+  local kind
+  # HIDE=<daily|weekly>: the first list of that folder lacks today's copy, as if it came a moment later.
+  if [[ $1 == lsf && -n ${HIDE:-} && "$*" == *"/$HIDE" && ! -e $work/hidden ]]; then
+    touch "$work/hidden"; command rclone "$@" | grep -v nyolc-2025-01-19; return
+  fi
+  # LIST=<daily|weekly>: the second list of that folder, the one before the rename, fails.
+  if [[ $1 == lsf && -n ${LIST:-} && "$*" == *"/$LIST" ]]; then
+    kind=$(cat "$work/lists" 2>/dev/null || true); echo "x$kind" >"$work/lists"; [[ $kind != x ]] || return 7
+  fi
   if [[ -n ${FAIL:-} && $1 == "${FAIL% *}" && "$*" == *"/${FAIL#* }/uploading-"* ]]; then
     [[ $1 == cat ]] && echo damaged && return
     return 1
@@ -45,7 +54,9 @@ fresh() { # more than both limits already there, and names that are not copies o
 names() { command rclone lsf "vault:site/$1"; }
 count() { names "$1" | grep -c '^nyolc-2025' || true; }
 is() { [[ $(command rclone cat "vault:site/$1/nyolc-2025-01-19.dump") == "$2" ]]; }
-absent() { ! names "$1" | grep -q "$2"; }
+# Not `names | grep -q`: grep stops reading at once, and the broken pipe would count as an answer.
+there() { grep -Fxq "$2" <<<"$(names "$1")"; }
+absent() { ! grep -Fq "$2" <<<"$(names "$1")"; }
 check() { local what=$1; shift; "$@" || { echo "FAILED: $what" >&2; exit 1; }; }
 refused() { # [words in the message]: the run fails and says so in one line of its own, with the date
   if bash "$work/backup-nyolc.sh" 2>"$work/err"; then echo "FAILED: ended well, expected: ${1:-a refusal}" >&2; exit 1; fi
@@ -56,12 +67,11 @@ fresh
 bash "$work/backup-nyolc.sh"
 check '14 daily copies' test "$(count daily)" = 14
 check '8 weekly copies' test "$(count weekly)" = 8
-check 'the oldest daily copy' eval 'names daily | grep -qx nyolc-2025-01-04.dump'
-check 'the oldest weekly copy' eval 'names weekly | grep -qx nyolc-2025-01-10.dump'
-for kept in other nyolc-2099-01-01 nyolc-2024-02-30; do check "$kept is left alone" eval "names daily | grep -qx $kept.dump"; done
+check 'the oldest daily copy' there daily nyolc-2025-01-04.dump
+check 'the oldest weekly copy' there weekly nyolc-2025-01-10.dump
+for kept in other nyolc-2099-01-01 nyolc-2024-02-30; do check "$kept is left alone" there daily "$kept.dump"; done
 check 'what a killed run left is gone' absent daily uploading-
-# shellcheck disable=SC2016 # eval expands it
-check 'the storage holds no readable name' eval '! find "$work/store" -name "*nyolc*" | grep -q .'
+check 'the storage holds no readable name' test -z "$(find "$work/store" -name '*nyolc*')"
 check 'the weekly copy' is weekly dump
 
 # A second dump on the same date is refused, and the first one stays as it is.
@@ -78,22 +88,43 @@ for step in 'copyto upload' 'cat verify' 'moveto rename'; do
   check "a run after a failed ${step#* }" is weekly dump
 done
 
-# The weekly copy failed on a Sunday: the next run fills it from the daily copy and makes no new dump.
+# The weekly copy failed on a Sunday: the next run makes it from a dump of its own.
 fresh
 FAIL='copyto weekly' refused 'weekly upload'
 check 'the daily copy is there' is daily dump
 check 'weekly copies are untouched' test "$(count weekly)" = 16
 DUMP=dump2 bash "$work/backup-nyolc.sh"
-check 'the weekly copy is the daily one' is weekly dump
+check 'the weekly copy is a fresh dump' is weekly dump2
 check 'the daily copy stays' is daily dump
 check '8 weekly copies' test "$(count weekly)" = 8
 
 # A weekly copy that is there already is not replaced.
 fresh
 echo other >"$work/other"; command rclone copyto "$work/other" vault:site/weekly/nyolc-2025-01-19.dump
-refused 'weekly/nyolc-2025-01-19.dump exists already'
+bash "$work/backup-nyolc.sh"
 check 'the weekly copy stays' is weekly other
 check 'the daily copy was made' is daily dump
+DUMP=dump2 refused 'daily/nyolc-2025-01-19.dump exists already'
+
+# A copy that appears after the first list is not replaced by the rename, and a failed list is called one.
+for kind in daily weekly; do
+  fresh; rm -f "$work/hidden"
+  command rclone copyto "$work/other" "vault:site/$kind/nyolc-2025-01-19.dump"
+  HIDE=$kind refused "$kind list: $kind/nyolc-2025-01-19.dump exists already"
+  check "the $kind copy that came first" is "$kind" other
+  check "no rest in $kind" absent "$kind" uploading-nyolc-2025-01-19
+done
+fresh; rm -f "$work/lists"
+LIST=daily refused 'daily list: exit status 7'
+check 'daily copies after a failed list' test "$(count daily)" = 16
+
+# No setting from outside switches the encryption off.
+for name in RCLONE_CONFIG_VAULT_NO_DATA_ENCRYPTION RCLONE_CRYPT_NO_DATA_ENCRYPTION; do
+  fresh
+  DUMP='dump readable-words' env "$name=true" bash "$work/backup-nyolc.sh"
+  check "$name: the stored bytes are not readable" test -z "$(grep -rl readable-words "$work/store")"
+  check "$name: the copy can be read back" is daily 'dump readable-words'
+done
 
 # On another day there is no weekly copy.
 fresh

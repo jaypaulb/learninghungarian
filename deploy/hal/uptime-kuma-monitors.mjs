@@ -34,9 +34,16 @@ if (await ask('needSetup')) {
 }
 await ask('login', { username: KUMA_USER, password: KUMA_PASSWORD, token: '' });
 await ask('getMonitorList');
-const there = new Set(Object.values(list).map((m) => m.name));
+const there = new Map(Object.values(list).map((m) => [m.name, m]));
+let different = false;
 for (const { name, url, keyword, invert = false } of wanted) {
-  if (there.has(name)) { console.log(`there already  ${name}`); continue; }
+  const old = there.get(name);
+  if (old) {
+    const same = old.url === url && (old.keyword || null) === (keyword ?? null);
+    different ||= !same;
+    console.log(same ? `there already  ${name}` : `DIFFERENT      ${name}: has ${old.url} ${old.keyword ?? ''}, wanted ${url} ${keyword ?? ''}; not changed`);
+    continue;
+  }
   await ask('add', {
     type: keyword ? 'keyword' : 'http', name, url, keyword: keyword ?? null, invertKeyword: invert, method: 'GET',
     interval: 60, retryInterval: 60, resendInterval: 0, maxretries: 2, timeout: 30, maxredirects: 5, active: true,
@@ -54,4 +61,4 @@ for (const m of Object.values(list)) {
   const last = beats[m.id] ?? (await ask('getMonitorBeats', m.id, 1)).data.at(-1);
   console.log(['DOWN', 'UP', 'PENDING'][last?.status] ?? 'no check yet', ' ', m.name, last?.status === 1 ? '' : `(${last?.msg})`);
 }
-process.exit(0);
+process.exit(different ? 1 : 0);

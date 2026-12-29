@@ -461,9 +461,13 @@ on independent storage: the script refuses any other type of remote, because the
 cannot read the copies. Keep its credentials and encryption keys separately available for disaster recovery.
 Set `BACKUP_REMOTE='<remote>:<dedicated-folder>'` in `secrets/backup.env` (mode 600, shell syntax).
 On Google Drive, a copy the script removes stays in the trash for about 30 days, which also allows a wrong removal to be
-undone. The About page counts this in its "roughly twelve weeks". Option for the owner: `export RCLONE_DRIVE_USE_TRASH=false`
-in the same file removes copies for good at once. The About page must then say "for roughly eight weeks" again, without the
-sentence on the trash.
+undone. The About page says so. Option for the owner: `export RCLONE_DRIVE_USE_TRASH=false` in the same file removes
+copies for good at once; the About page must then lose the words on the trash.
+
+**Before the first release that turns this job on**, check what the host's own backup routine keeps of the database
+(snapshots, copies on other machines, off-site copies, encrypted or not, for how long), and make the "Backups" section of
+the About page say it.
+
 Test the destination with that account. Allow temporary space for a full compressed database dump.
 Add this to that operator's crontab, replacing the path, and route cron failures to the owner.
 
@@ -476,6 +480,9 @@ The time is the host's own. The cron of Debian and Ubuntu has no time zone per j
 spring and comes twice on one in autumn. 03:15 comes exactly once every night. In central Europe it is 02:15 or 01:15 UTC,
 the same date as the one the script takes, which is in UTC.
 
+The line that a failed run prints goes to cron's mail only. On a host with an alerting routine of its own, wrap the
+command in it. A job that never ran prints nothing, so let the host's freshness check watch the age of the newest daily copy.
+
 The job takes a full custom-format dump with built-in compression and checks its directory.
 It uploads under a name that does not count (`uploading-…`), reads the copy back byte for byte, gives it its
 final name, and only then prunes dated dumps in that folder. Daily keeps the latest 14 successful dates, weekly the
@@ -485,14 +492,30 @@ Every failure ends with an error and one line, `backup-nyolc <date>: failed at <
 
 - **A failed upload or read-back** changes no copy that counts. Find the cause and run the script again.
 - **`daily/… exists already: not replaced`:** that day's copy is made. A second dump of the same date never replaces the first.
-- **The weekly copy failed on a Sunday:** run the script again the same UTC day. It checks that day's daily copy and fills
-  the empty weekly place from it, without a new dump. On a later day do that by hand, while the daily copy is still kept
-  (14 days). `--ignore-existing` replaces nothing, and `cmp` prints nothing when the two are the same:
+- **The weekly copy failed on a Sunday:** run the script again the same UTC day. It leaves that day's daily copy as it is and
+  makes the weekly one from a fresh dump. On a later day fill the empty weekly place by hand from that Sunday's daily copy,
+  while it is still kept (14 days). On the stack host, from the stack folder. Only `exit 0` means that it is done:
 
   ```bash
   sunday=<YYYY-MM-DD>
-  rclone copyto --ignore-existing "$BACKUP_REMOTE/daily/nyolc-$sunday.dump" "$BACKUP_REMOTE/weekly/nyolc-$sunday.dump"
-  cmp <(rclone cat "$BACKUP_REMOTE/daily/nyolc-$sunday.dump") <(rclone cat "$BACKUP_REMOTE/weekly/nyolc-$sunday.dump")
+  (
+    set -euo pipefail
+    umask 077
+    . ./secrets/backup.env
+    exec 9>.backup-nyolc.lock
+    flock -n 9 || { echo 'a backup is running' >&2; exit 1; }
+    file="nyolc-$sunday.dump" weekly="$BACKUP_REMOTE/weekly"
+    temp=$(mktemp -d)
+    trap 'rm -rf "$temp"; rclone deletefile "$weekly/uploading-$file" 2>/dev/null || true' EXIT
+    rclone copyto "$BACKUP_REMOTE/daily/$file" "$temp/daily"
+    rclone copyto "$temp/daily" "$weekly/uploading-$file"
+    rclone copyto "$weekly/uploading-$file" "$temp/stored"
+    cmp "$temp/daily" "$temp/stored"
+    names=$(rclone lsf --files-only "$weekly")
+    if grep -Fxq "$file" <<<"$names"; then echo "weekly/$file exists already" >&2; exit 1; fi
+    rclone moveto "$weekly/uploading-$file" "$weekly/$file"
+  )
+  echo "exit $?"
   ```
  This covers the database including speech clips. Keep the existing deployment backup
 for images and configuration, and recover media from the asset bundles.
@@ -508,9 +531,11 @@ must succeed before any restore. A failed restore leaves the scratch database fo
 ```bash
 set -euo pipefail
 umask 077
+unset DOCKER_HOST   # a login shell sets it for the stack's containers
 . ./secrets/backup.env
 daily="${BACKUP_REMOTE:?}/daily"
-latest=$(rclone lsf --files-only --max-depth 1 "$daily" | grep -Ex 'nyolc-[0-9]{4}-[0-9]{2}-[0-9]{2}\.dump' | LC_ALL=C sort | tail -1)
+latest=$(rclone lsf --files-only --max-depth 1 "$daily" | grep -Ex 'nyolc-[0-9]{4}-[0-9]{2}-[0-9]{2}\.dump' |
+  LC_ALL=C awk -v today="nyolc-$(date -u +%F).dump" '$0 <= today' | LC_ALL=C sort | tail -1)
 scratch="nyolc_drill_$(date -u +%Y%m%d_%H%M%S)"
 echo "$latest -> $scratch"
 dump=$(mktemp)
@@ -547,8 +572,11 @@ Drill record (the counts stay in the private operations log):
 1. Stop the site: `on 'docker stop nyolc'`. If spoken replies are on, set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the
    stack's `.env`.
 2. If the whole database server is lost, run section 2 first. It makes the role, and also an empty database `nyolc`.
+   It refuses while `secrets/nyolc.env` exists: if that file survived, `on 'mv secrets/nyolc.env secrets/nyolc.env.old'`
+   first, and copy the optional secrets from it into the new one afterwards.
 3. On the stack host, restore the newest copy into a scratch database with the first block of the drill above. Compare
-   its counts with the live database, or with the last recorded ones. Do not run the clean-up.
+   its counts with the live database, or with the last recorded ones. On an empty `nyolc` the second count ends with
+   an error, which is expected: the first one is what matters. Do not run the clean-up.
 4. Back in the workstation shell of section 1, move whatever is called `nyolc` now (the damaged database, or the empty
    one of step 2) out of the way, and put the scratch database in its place:
 
@@ -739,8 +767,12 @@ compose up -d uptime-kuma && {
 } | on 'docker exec -i uptime-kuma node --input-type=module -'
 ```
 
+**If the administrator is not created, stop it at once** with `compose stop uptime-kuma`, and only then look for the cause: until it
+has an administrator, the first caller on the stack's network can take that role.
+
 It must print `administrator created`, a line for each monitor, and then their states. It is safe to repeat with the
-same password: it adds only what is missing. The password travels on standard input, so it is in no command line,
+same password: it adds only what is missing. A monitor of the same name with another address or keyword is printed as `DIFFERENT`,
+left as it is, and the command ends with an error. The password travels on standard input, so it is in no command line,
 file or container setting. Keep it in the owner's password store.
 
 Every monitor asks once a minute, with two retries, and wants an answer in the 200s. A `keyword` must be in the body.
