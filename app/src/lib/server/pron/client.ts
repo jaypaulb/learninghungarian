@@ -5,6 +5,7 @@
  * The service only ever adds a hint, so its failure is never the learner's: every call then answers "not judged".
  */
 import { z } from 'zod';
+import { fetchWhole } from '../../../../scripts/fetch-whole.mjs';
 
 export type Judged = Record<string, string[]>;
 export type SentenceRemark = { word: string; sound: string; heard: string };
@@ -35,40 +36,11 @@ function baseUrl(): string | undefined {
 
 export const pronunciationOn = () => baseUrl() !== undefined;
 
-/**
- * The answer, or an error for anything that is not one. `ms` is for all of it, to the last byte. The timer is our own:
- * with AbortSignal.timeout, an answer that came a byte at a time was read for ever (Node 24.11).
- */
+/** The answer, or an error for anything that is not one. `ms` is for all of it, to the last byte. */
 async function call<T>(shape: z.ZodType<T>, path: string, ms: number, body?: Blob): Promise<T> {
-  const stop = new AbortController();
-  let timer: NodeJS.Timeout | undefined;
-  const late = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new DOMException('', 'TimeoutError')), ms);
-  });
-  try {
-    return await Promise.race([exchange(shape, path, stop.signal, body), late]);
-  } finally {
-    clearTimeout(timer);
-    stop.abort(); // ends the request, and the reading of its answer
-  }
-}
-
-async function exchange<T>(shape: z.ZodType<T>, path: string, signal: AbortSignal, body?: Blob): Promise<T> {
-  const res = await fetch(`${baseUrl()}${path}`, { method: body ? 'POST' : 'GET', body, redirect: 'error', signal });
-  // Cancelled here as well: the signal alone does not always reach an answer that is being read.
-  const reader = res.body!.getReader();
-  const hangUp = () => void reader.cancel().catch(() => {});
-  signal.addEventListener('abort', hangUp);
-  if (signal.aborted) hangUp();
+  const res = await fetchWhole(`${baseUrl()}${path}`, { method: body ? 'POST' : 'GET', body }, ms, MOST_BYTES);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const parts: Uint8Array[] = [];
-  let size = 0;
-  for (let part = await reader.read(); !part.done; part = await reader.read()) {
-    size += part.value.length;
-    if (size > MOST_BYTES) throw new RangeError();
-    parts.push(part.value);
-  }
-  return shape.parse(JSON.parse(Buffer.concat(parts).toString()));
+  return shape.parse(await res.json());
 }
 
 /** The words go in the body, on a line before the recording: an address ends up in logs. */
