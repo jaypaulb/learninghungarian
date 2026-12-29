@@ -926,3 +926,29 @@ export const speechMonths = pgTable('speech_months', {
   month: text('month').primaryKey(),
   characters: bigint('characters', { mode: 'number' }).notNull()
 });
+
+export const classes = pgTable('classes', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  joinCode: text('join_code').notNull().unique()
+}, (t) => [index().on(t.userId)]);
+
+export const classMembers = pgTable('class_members', {
+  classId: uuid('class_id').notNull().references(() => classes.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  nickname: text('nickname').notNull()
+}, (t) => [primaryKey({ columns: [t.classId, t.userId] }), unique().on(t.classId, t.nickname), index().on(t.userId)]);
+
+export const classAssignments = pgTable('class_assignments', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  classId: uuid('class_id').notNull().references(() => classes.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  lessonId: text('lesson_id').references(() => lessons.id, { onDelete: 'cascade' }),
+  storyId: text('story_id').references(() => stories.id, { onDelete: 'cascade' }),
+  due: date('due').notNull()
+}, (t) => [
+  check('class_assignment_one_item', sql`num_nonnulls(${t.lessonId}, ${t.storyId}) = 1`),
+  unique().on(t.classId, t.lessonId),
+  unique().on(t.classId, t.storyId)
+]);

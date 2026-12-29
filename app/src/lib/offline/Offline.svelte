@@ -121,7 +121,7 @@
   const needsServer = $derived(
     $offline &&
       !(OFFLINE_REVIEWS && $page.url.pathname === '/review') &&
-      ['/review', '/tutor', '/speak', '/write', '/exams', '/read/paste', '/placement'].some((area) => isCurrent(area, $page.url.pathname)) &&
+      ['/classes', '/review', '/tutor', '/speak', '/write', '/exams', '/read/paste', '/placement'].some((area) => isCurrent(area, $page.url.pathname)) &&
       !(['/tutor', '/speak'].some((area) => isCurrent(area, $page.url.pathname)) && $page.data.aiAvailable === false)
   );
   const line = 'mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 text-sm md:px-8';
