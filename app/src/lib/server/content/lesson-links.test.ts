@@ -49,7 +49,7 @@ describe('the links of a lesson', () => {
     const rows = readFileSync('../docs/lesson-links.md', 'utf8').split('\n');
     expect(lessons.length).toBeGreaterThan(50);
     for (const { id, links, exercises } of lessons) {
-      const needs = id.startsWith('b2-') ? ['grammar', 'drills'] : ['stories', 'grammar', 'drills'];
+      const needs = /^(b2|c1)-/.test(id) ? ['grammar', 'drills'] : ['stories', 'grammar', 'drills'];
       expect(Object.keys(links), id).toEqual(expect.arrayContaining(needs));
       expect(exercises.map((e: any) => e.type), id).toContain('speaking');
       const recorded = [...(rows.find((r) => r.startsWith(`| \`${id}\` |`)) ?? '').matchAll(/`([^`]+)`/g)].map((m) => m[1]);
