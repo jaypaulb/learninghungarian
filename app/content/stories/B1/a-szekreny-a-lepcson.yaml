@@ -4,7 +4,7 @@ titleEn: "The wardrobe on the stairs"
 level: B1
 series: budapest
 position: 53
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["szekrény", "megakad", "lekvár", "lépcső", "üres"]
@@ -71,8 +71,8 @@ sentences:
       - { t: "nagyon", g: "very", lemma: "nagyon" }
       - { t: "nehéz", g: "heavy", lemma: "nehéz" }
   - id: s4
-    hu: "– Biztos, hogy üres? – kérdezi David. – Majdnem – mondja Kati néni."
-    en: "\"Are you sure it's empty?\" asks David. \"Almost,\" says Auntie Kati."
+    hu: "– Biztos, hogy üres? – kérdezi David."
+    en: "\"Are you sure it's empty?\" asks David."
     paragraph: true
     tokens:
       - { t: "Biztos", g: "sure", lemma: "biztos" }
@@ -80,6 +80,11 @@ sentences:
       - { t: "üres", g: "empty", lemma: "üres" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "David", g: "David", name: true }
+  - id: s25
+    hu: "– Majdnem – mondja Kati néni."
+    en: "\"Almost,\" says Auntie Kati."
+    paragraph: true
+    tokens:
       - { t: "Majdnem", g: "almost", lemma: "majdnem" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Kati", g: "Kati", name: true }
@@ -237,8 +242,8 @@ sentences:
       - { t: "pedig", g: "(whereas)", lemma: "pedig" }
       - { t: "fent", g: "upstairs", lemma: "fent" }
   - id: s12
-    hu: "– David, hol a vacsora? – kiabálja. – Fent! – És én? – Lent!"
-    en: "\"David, where's dinner?\" she shouts. \"Up here!\" \"And me?\" \"Down there!\""
+    hu: "– David, hol a vacsora? – kiabálja."
+    en: "\"David, where's dinner?\" she shouts."
     paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
@@ -246,9 +251,24 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "vacsora", g: "dinner", lemma: "vacsora" }
       - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
+  - id: s26
+    hu: "– Fent!"
+    en: "\"Up here!\""
+    paragraph: true
+    tokens:
       - { t: "Fent", g: "up here", lemma: "fent" }
+  - id: s27
+    hu: "– És én?"
+    en: "\"And me?\""
+    paragraph: true
+    tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "én", g: "I", lemma: "én" }
+  - id: s28
+    hu: "– Lent!"
+    en: "\"Down there!\""
+    paragraph: true
+    tokens:
       - { t: "Lent", g: "down below", lemma: "lent", pos: "adv" }
   - id: s13
     hu: "Lili szendvicset hoz, és David a szekrény fölött leadja Emmának. Lentről valaki egy újságot ad fel Péternek."
@@ -290,8 +310,8 @@ sentences:
       - { t: "ki", g: "(part of the verb: open)", lemma: "ki" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
   - id: s15
-    hu: "– Mert üres – mondja Kati néni gyorsan. Ekkor a szekrény megszólal: – Miau!"
-    en: "\"Because it's empty,\" says Auntie Kati quickly. At that moment the wardrobe speaks: \"Miaow!\""
+    hu: "– Mert üres – mondja Kati néni gyorsan."
+    en: "\"Because it's empty,\" says Auntie Kati quickly."
     paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
@@ -300,6 +320,11 @@ sentences:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
       - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+  - id: s29
+    hu: "Ekkor a szekrény megszólal: – Miau!"
+    en: "At that moment the wardrobe speaks: \"Miaow!\""
+    paragraph: true
+    tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "szekrény", g: "wardrobe", lemma: "szekrény" }

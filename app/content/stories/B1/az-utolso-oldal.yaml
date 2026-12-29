@@ -4,7 +4,7 @@ titleEn: "The last page"
 level: B1
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["krimi", "gyilkos", "oldal", "könyvtáros", "kertész", "fiók", "boríték"]
@@ -145,8 +145,8 @@ sentences:
       - { t: "van", g: "is", lemma: "van" }
       - { t: "belőle", g: "of it", lemma: "belőle" }
   - id: s8
-    hu: "– És ki volt a gyilkos? – Nem tudom – felelte Ilona. – Én verseket olvasok."
-    en: "\"And who was the murderer?\" \"I don't know,\" answered Ilona. \"I read poetry.\""
+    hu: "– És ki volt a gyilkos?"
+    en: "\"And who was the murderer?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -154,6 +154,11 @@ sentences:
       - { t: "volt", g: "was", lemma: "van" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+  - id: s30
+    hu: "– Nem tudom – felelte Ilona. – Én verseket olvasok."
+    en: "\"I don't know,\" answered Ilona. \"I read poetry.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -209,8 +214,8 @@ sentences:
       - { t: "kertész", g: "gardener", lemma: "kertész" }
       - { t: "volt", g: "it was", lemma: "van" }
   - id: s11
-    hu: "– Olvasta az utolsó oldalt? – kérdezte Eszter. – Nem, azt én sem találtam. De mindig a kertész a gyilkos!"
-    en: "\"Have you read the last page?\" asked Eszter. \"No, I couldn't find it, either. But the murderer is always the gardener!\""
+    hu: "– Olvasta az utolsó oldalt? – kérdezte Eszter."
+    en: "\"Have you read the last page?\" asked Eszter."
     paragraph: true
     tokens:
       - { t: "Olvasta", g: "did you read (formal)", lemma: "olvas", parts: ["Olvas", "t", "a"] }
@@ -219,6 +224,11 @@ sentences:
       - { t: "oldalt", g: "page (object)", lemma: "oldal", parts: ["oldal", "t"] }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "Eszter", g: "Eszter", name: true }
+  - id: s31
+    hu: "– Nem, azt én sem találtam. De mindig a kertész a gyilkos!"
+    en: "\"No, I couldn't find it, either. But the murderer is always the gardener!\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
       - { t: "én", g: "I", lemma: "én" }
@@ -305,8 +315,8 @@ sentences:
       - { t: "Eszter", g: "Eszter", name: true }
       - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
   - id: s16
-    hu: "Szombaton négyen ültek egy asztalnál, és két órán át vitatkoztak. – A kertésznek nem volt kulcsa! – De a feleségnek volt!"
-    en: "On Saturday the four of them sat at a table and argued for two hours. \"The gardener didn't have a key!\" \"But the wife did!\""
+    hu: "Szombaton négyen ültek egy asztalnál, és két órán át vitatkoztak. – A kertésznek nem volt kulcsa!"
+    en: "On Saturday the four of them sat at a table and argued for two hours. \"The gardener didn't have a key!\""
     paragraph: true
     tokens:
       - { t: "Szombaton", g: "on Saturday", lemma: "szombat", parts: ["Szombat", "on"] }
@@ -324,6 +334,11 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "volt", g: "had", lemma: "van" }
       - { t: "kulcsa", g: "his key", lemma: "kulcs", parts: ["kulcs", "a"] }
+  - id: s32
+    hu: "– De a feleségnek volt!"
+    en: "\"But the wife did!\""
+    paragraph: true
+    tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "feleségnek", g: "the wife (had)", lemma: "feleség", parts: ["feleség", "nek"] }

@@ -4,7 +4,7 @@ titleEn: "Salt"
 level: B1
 series: classics
 position: 1
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["só", "király", "királyné", "ország", "édesapa"]
@@ -120,8 +120,8 @@ sentences:
       - { t: "nagyon", g: "very", lemma: "nagyon" }
       - { t: "tetszett", g: "was pleasing", lemma: "tetszik", parts: ["tetsz", "ett"] }
   - id: s6
-    hu: "– És te hogyan szeretsz engem? – kérdezte a legkisebb lányától. – Úgy, édesapám, ahogy az emberek a sót."
-    en: "\"And how do you love me?\" he asked his youngest daughter. \"The way people love salt, Father.\""
+    hu: "– És te hogyan szeretsz engem? – kérdezte a legkisebb lányától."
+    en: "\"And how do you love me?\" he asked his youngest daughter."
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -133,6 +133,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "legkisebb", g: "youngest", lemma: "kis", parts: ["leg", "kis", "ebb"] }
       - { t: "lányától", g: "his daughter (from)", lemma: "lány", parts: ["lány", "á", "tól"] }
+  - id: s27
+    hu: "– Úgy, édesapám, ahogy az emberek a sót."
+    en: "\"The way people love salt, Father.\""
+    paragraph: true
+    tokens:
       - { t: "Úgy", g: "in the way", lemma: "úgy" }
       - { t: "édesapám", g: "Father (my)", lemma: "édesapa", parts: ["édesapá", "m"] }
       - { t: "ahogy", g: "as", lemma: "ahogy" }
@@ -167,8 +172,8 @@ sentences:
       - { t: "figyel", g: "pays attention", lemma: "figyel" }
       - { t: "rá", g: "to it", lemma: "ő" }
   - id: s8
-    hu: "– Édesapám, a só nagyon... – kezdte a lány. – Elég! Menj el az országomból, és ne is gyere vissza!"
-    en: "\"Father, salt is very...\" the girl began. \"Enough! Leave my country, and don't come back!\""
+    hu: "– Édesapám, a só nagyon... – kezdte a lány."
+    en: "\"Father, salt is very...\" the girl began."
     paragraph: true
     tokens:
       - { t: "Édesapám", g: "Father (my)", lemma: "édesapa", parts: ["Édesapá", "m"] }
@@ -178,6 +183,11 @@ sentences:
       - { t: "kezdte", g: "began", lemma: "kezd", parts: ["kezd", "t", "e"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s28
+    hu: "– Elég! Menj el az országomból, és ne is gyere vissza!"
+    en: "\"Enough! Leave my country, and don't come back!\""
+    paragraph: true
+    tokens:
       - { t: "Elég", g: "enough", lemma: "elég" }
       - { t: "Menj", g: "go!", lemma: "megy" }
       - { t: "el", g: "away", lemma: "el" }
