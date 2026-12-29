@@ -1,0 +1,290 @@
+id: arts-sciences
+title: { en: "Leading figures in Hungarian art, music and science", hu: "A magyar művészet, zene és tudomány kiemelkedő alakjai" }
+version: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-a-doboz-amely-enekel
+  - story-hol-van-a-mez
+  - story-a-buvos-kocka
+words:
+  - { hu: "művész", en: "artist" }
+  - { hu: "művészet", en: "art" }
+  - { hu: "festő", en: "painter" }
+  - { hu: "festmény", en: "painting" }
+  - { hu: "szobrász", en: "sculptor" }
+  - { hu: "szobor", en: "statue" }
+  - { hu: "építész", en: "architect" }
+  - { hu: "épület", en: "building" }
+  - { hu: "kiállítás", en: "exhibition" }
+  - { hu: "zeneszerző", en: "composer" }
+  - { hu: "zongora", en: "piano" }
+  - { hu: "hegedű", en: "violin" }
+  - { hu: "opera", en: "opera" }
+  - { hu: "operaház", en: "opera house" }
+  - { hu: "népzene", en: "folk music" }
+  - { hu: "népdal", en: "folk song" }
+  - { hu: "gyűjt", en: "to collect" }
+  - { hu: "dallam", en: "melody" }
+  - { hu: "előadás", en: "performance; lecture" }
+  - { hu: "tudós", en: "scientist, scholar" }
+  - { hu: "tudomány", en: "science" }
+  - { hu: "tudományos", en: "scientific" }
+  - { hu: "kutató", en: "researcher" }
+  - { hu: "kutat", en: "to research" }
+  - { hu: "feltalál", en: "to invent" }
+  - { hu: "feltaláló", en: "inventor" }
+  - { hu: "találmány", en: "invention" }
+  - { hu: "felfedez", en: "to discover" }
+  - { hu: "felfedezés", en: "discovery" }
+  - { hu: "orvos", en: "doctor" }
+  - { hu: "matematikus", en: "mathematician" }
+  - { hu: "fizikus", en: "physicist" }
+  - { hu: "oltóanyag", en: "vaccine" }
+  - { hu: "fertőtlenít", en: "to disinfect" }
+  - { hu: "golyóstoll", en: "ballpoint pen" }
+  - { hu: "számítógép", en: "computer" }
+  - { hu: "Nobel-díj", en: "Nobel Prize" }
+  - { hu: "akadémia", en: "academy" }
+sources:
+  munkacsy: { title: "Mihály Munkácsy (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Munk%C3%A1csy_Mih%C3%A1ly" }
+  biro: { title: "László József Bíró (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/B%C3%ADr%C3%B3_L%C3%A1szl%C3%B3_J%C3%B3zsef" }
+  semmelweis: { title: "Ignác Semmelweis (Semmelweis University)", url: "https://semmelweis.hu/egyetemunkrol/tortenet/semmelweis-ignac/" }
+  ybl: { title: "Miklós Ybl (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Ybl_Mikl%C3%B3s" }
+  nobel-1937: { title: "The Nobel Prize in Physiology or Medicine 1937", url: "https://www.nobelprize.org/prizes/medicine/1937/summary/" }
+  csontvary: { title: "Tivadar Csontváry Kosztka (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Csontv%C3%A1ry_Kosztka_Tivadar" }
+  guide-p30: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 30", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=30" }
+  guide-p17: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 17", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=17" }
+  rubik: { title: "Rubik’s Cube (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Rubik-kocka" }
+  nobel-1971: { title: "The Nobel Prize in Physics 1971", url: "https://www.nobelprize.org/prizes/physics/1971/summary/" }
+  neumann: { title: "John von Neumann (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Neumann_J%C3%A1nos" }
+  academy-of-music: { title: "The Liszt Academy of Music (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Liszt_Ferenc_Zenem%C5%B1v%C3%A9szeti_Egyetem" }
+  nobel-2002: { title: "The Nobel Prize in Literature 2002", url: "https://www.nobelprize.org/prizes/literature/2002/summary/" }
+  nobel-medicine-2023: { title: "The Nobel Prize in Physiology or Medicine 2023", url: "https://www.nobelprize.org/prizes/medicine/2023/summary/" }
+  nobel-physics-2023: { title: "The Nobel Prize in Physics 2023", url: "https://www.nobelprize.org/prizes/physics/2023/summary/" }
+  steindl: { title: "Imre Steindl (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Steindl_Imre" }
+  tanchaz: { title: "The Táncház method (UNESCO)", url: "https://ich.unesco.org/en/BSP/tanchaz-method-a-hungarian-model-for-the-transmission-of-intangible-cultural-heritage-00515" }
+  bolyai: { title: "János Bolyai (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Bolyai_J%C3%A1nos" }
+  guide-p8: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 8", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=8" }
+  lechner: { title: "Ödön Lechner (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Lechner_%C3%96d%C3%B6n" }
+questions:
+  - id: arts-sciences-01
+    type: mcq
+    points: 2
+    sources: [munkacsy]
+    explanation: "Mihály Munkácsy was a 19th-century painter who also became famous outside Hungary."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki festette a Krisztus-trilógiát?"
+      translation: "Who painted the Christ Trilogy? (Mihály Munkácsy / Imre Steindl / Béla Bartók / John von Neumann)"
+      options: ["Munkácsy Mihály", "Steindl Imre", "Bartók Béla", "Neumann János"]
+      correctIndex: 0
+  - id: arts-sciences-02
+    type: mcq
+    points: 2
+    sources: [biro]
+    explanation: "Others had patented similar pens before him, but it was László József Bíró's that spread around the world."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kinek a nevéhez kapcsolódik a modern golyóstoll?"
+      translation: "With whose name is the modern ballpoint pen connected? (Ernő Rubik / Ignác Semmelweis / László József Bíró / Zoltán Kodály)"
+      options: ["Rubik Ernő", "Semmelweis Ignác", "Bíró László József", "Kodály Zoltán"]
+      correctIndex: 2
+  - id: arts-sciences-03
+    type: dropdown
+    points: 2
+    sources: [semmelweis]
+    explanation: "Semmelweis was one of the world's best-known Hungarian doctors."
+    payload:
+      prompt: "Semmelweis Ignácot az anyák ___ nevezik."
+      translation: "Ignác Semmelweis is called the ___ of mothers. (saviour / painter / teacher)"
+      options: ["megmentőjének", "festőjének", "tanítójának"]
+      correct: "megmentőjének"
+  - id: arts-sciences-04
+    type: mcq
+    points: 2
+    sources: [ybl]
+    explanation: "Miklós Ybl was one of the great Hungarian architects of the 19th century."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik épületet tervezte Ybl Miklós?"
+      translation: "Which building did Miklós Ybl design? (the Opera House in Budapest / the Museum of Applied Arts / the Parliament building / the Chain Bridge)"
+      options: ["a budapesti Operaházat", "az Iparművészeti Múzeumot", "az Országházat", "a Lánchidat"]
+      correctIndex: 0
+  - id: arts-sciences-05
+    type: mcq
+    points: 2
+    sources: [nobel-1937]
+    explanation: "He received the Nobel Prize in Physiology or Medicine in 1937."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik vitamin kutatása kapcsolódik Szent-Györgyi Albert Nobel-díjához?"
+      translation: "Research on which vitamin is connected with Albert Szent-Györgyi's Nobel Prize? (on vitamin D / on vitamin C / on vitamin A / on vitamin E)"
+      options: ["a D-vitaminé", "a C-vitaminé", "az A-vitaminé", "az E-vitaminé"]
+      correctIndex: 1
+  - id: arts-sciences-06
+    type: match
+    points: 3
+    sources: [csontvary, ybl, guide-p30]
+    explanation: "Csontváry was a painter, Hild an architect and Kodály a composer."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki mivel foglalkozott? Párosítsa össze!"
+      translation: "What did they do? Match them. Tivadar Csontváry Kosztka / József Hild / Zoltán Kodály. Choices: composer / architect / mathematician / painter."
+      left: ["Csontváry Kosztka Tivadar", "Hild József", "Kodály Zoltán"]
+      right: ["zeneszerző", "építész", "matematikus", "festő"]
+      pairs: [[0, 3], [1, 1], [2, 0]]
+  - id: arts-sciences-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p17]
+    explanation: "István Széchenyi was a leading figure of the Reform Era. The Chain Bridge is also connected with his name."
+    payload:
+      prompt: "A Magyar Tudományos Akadémia alapítója gróf ___ István volt."
+      translation: "The founder of the Hungarian Academy of Sciences was Count István ___."
+      answer: "Széchenyi"
+  - id: arts-sciences-08
+    type: match
+    points: 3
+    sources: [rubik, nobel-1971, neumann]
+    explanation: "Gabor received the Nobel Prize in Physics for holography in 1971. Neumann helped to lay the theoretical foundations of the digital computer."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kinek a nevéhez mi kapcsolódik? Párosítsa össze!"
+      translation: "What is connected with whose name? Match them. Ernő Rubik / Dennis Gabor / John von Neumann. Choices: the Magic Cube / the prevention of childbed fever / holography / the theoretical basis of the digital computer."
+      left: ["Rubik Ernő", "Gábor Dénes", "Neumann János"]
+      right: ["a bűvös kocka", "a gyermekágyi láz megelőzése", "a holográfia", "a digitális számítógép elvi alapjai"]
+      pairs: [[0, 0], [1, 2], [2, 3]]
+  - id: arts-sciences-09
+    type: fill_blank
+    points: 3
+    sources: [academy-of-music]
+    explanation: "The full name is `Liszt Ferenc Zeneművészeti Egyetem` (Liszt Ferenc University of Music)."
+    payload:
+      prompt: "A budapesti Zeneakadémia ___ Ferenc nevét viseli."
+      translation: "The Academy of Music in Budapest bears the name of Ferenc ___."
+      answer: "Liszt"
+  - id: arts-sciences-10
+    type: match
+    points: 3
+    sources: [nobel-2002, nobel-medicine-2023, nobel-physics-2023]
+    explanation: "Kertész received the prize in 2002, Karikó and Krausz in 2023."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki milyen Nobel-díjat kapott? Párosítsa össze!"
+      translation: "Who received which Nobel Prize? Match them. Imre Kertész / Katalin Karikó / Ferenc Krausz. Choices: physics / economics / medicine / literature."
+      left: ["Kertész Imre", "Karikó Katalin", "Krausz Ferenc"]
+      right: ["fizikai", "közgazdasági", "orvosi", "irodalmi"]
+      pairs: [[0, 3], [1, 2], [2, 0]]
+  - id: arts-sciences-11
+    type: mcq
+    points: 2
+    sources: [nobel-medicine-2023]
+    explanation: "The prize was given for discoveries that made it possible to develop these vaccines."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik betegség elleni hatékony mRNS-oltóanyagokat említi a 2023-as orvosi Nobel-díj indoklása?"
+      translation: "Against which disease are the effective mRNA vaccines mentioned in the citation of the 2023 Nobel Prize in Medicine? (against measles / against COVID-19 / against polio / against rabies)"
+      options: ["a kanyaró ellen", "a Covid–19 ellen", "a gyermekbénulás ellen", "a veszettség ellen"]
+      correctIndex: 1
+  - id: arts-sciences-12
+    type: mcq
+    points: 2
+    sources: [guide-p30]
+    explanation: "The collectors wrote down the words of the folk songs and recorded their melodies in musical notation."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kezdtek gyűjteni és lejegyezni Magyarországon az 1800-as évektől?"
+      translation: "What did people in Hungary begin to collect and write down from the 1800s? (plants / folk songs / old coins / paintings)"
+      options: ["növényeket", "népdalokat", "régi pénzeket", "festményeket"]
+      correctIndex: 1
+  - id: arts-sciences-13
+    type: dropdown
+    points: 2
+    sources: [munkacsy]
+    explanation: "He began his working life as a carpenter's apprentice and became a famous artist later."
+    payload:
+      prompt: "Munkácsy Mihály fiatalon ___ dolgozott Békéscsabán."
+      translation: "As a young man, Mihály Munkácsy worked in Békéscsaba as a ___. (carpenter's apprentice / doctor / music teacher)"
+      options: ["asztalosinasként", "orvosként", "zenetanárként"]
+      correct: "asztalosinasként"
+  - id: arts-sciences-14
+    type: mcq
+    points: 2
+    sources: [steindl]
+    explanation: "Imre Steindl was an architect and a professor. The building was finished at the beginning of the 20th century."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki tervezte az Országházat?"
+      translation: "Who designed the Parliament building? (Imre Steindl / János Bolyai / Tivadar Csontváry Kosztka / Ferenc Erkel)"
+      options: ["Steindl Imre", "Bolyai János", "Csontváry Kosztka Tivadar", "Erkel Ferenc"]
+      correctIndex: 0
+  - id: arts-sciences-15
+    type: mcq
+    points: 2
+    sources: [tanchaz]
+    explanation: "UNESCO lists the dance house method as a good example of how to keep a living tradition."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinálnak az emberek egy táncházban?"
+      translation: "What do people do at a 'táncház' (dance house)? (They learn and dance folk dances to live music. / They watch a ballet on the stage. / They build pianos. / They sell old paintings.)"
+      options: ["Élő zenére néptáncokat tanulnak és táncolnak.", "Balettelőadást néznek a színpadon.", "Zongorát építenek.", "Régi festményeket árulnak."]
+      correctIndex: 0
+  - id: arts-sciences-16
+    type: fill_blank
+    points: 3
+    sources: [semmelweis]
+    explanation: "In 1847 he introduced hand washing with chlorinated lime in a hospital in Vienna."
+    payload:
+      prompt: "Semmelweis rájött, hogy az orvosoknak a vizsgálat előtt fertőtleníteniük kell a ___."
+      translation: "Semmelweis realised that doctors must disinfect their ___ before an examination."
+      answer: "kezüket"
+      accept: ["kezeiket", "kezet", "kezeket", "saját kezüket"]
+  - id: arts-sciences-17
+    type: match
+    points: 3
+    sources: [nobel-1937, bolyai, semmelweis]
+    explanation: "The new kind of geometry that Bolyai developed is called non-Euclidean geometry."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik tudósnak mi volt az eredménye? Párosítsa össze!"
+      translation: "What did each scientist achieve? Match them. Albert Szent-Györgyi / János Bolyai / Ignác Semmelweis. Choices: a new kind of geometry / the prevention of childbed fever / designing the Chain Bridge / research into biological combustion."
+      left: ["Szent-Györgyi Albert", "Bolyai János", "Semmelweis Ignác"]
+      right: ["egy újfajta geometria", "a gyermekágyi láz megelőzése", "a Lánchíd tervezése", "a biológiai égés kutatása"]
+      pairs: [[0, 3], [1, 0], [2, 1]]
+  - id: arts-sciences-18
+    type: fill_blank
+    points: 3
+    sources: [guide-p8, guide-p30]
+    explanation: "Ferenc Erkel set Ferenc Kölcsey's poem, the `Himnusz`, to music."
+    payload:
+      prompt: "A magyar himnusz zeneszerzője írta a Bánk bán című operát is. A neve: ___."
+      translation: "The composer of the Hungarian anthem also wrote the opera Bánk bán. His name is ___."
+      answer: "Erkel Ferenc"
+      accept: ["Erkel", "Ferenc Erkel"]
+  - id: arts-sciences-19
+    type: match
+    points: 3
+    sources: [guide-p30, lechner, csontvary]
+    explanation: "In Hungary, Csontváry's importance was widely recognised only after his death."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik leírás kire illik? Párosítsa össze!"
+      translation: "Which description fits whom? Match them. Ferenc Liszt / Ödön Lechner / Tivadar Csontváry Kosztka. Choices: one of the architects of the Museum of Applied Arts in Budapest / the inventor of the ballpoint pen / originally worked as a pharmacist / the composer of the Hungarian Rhapsodies."
+      left: ["Liszt Ferenc", "Lechner Ödön", "Csontváry Kosztka Tivadar"]
+      right: ["a budapesti Iparművészeti Múzeum egyik tervezője", "a golyóstoll feltalálója", "eredetileg gyógyszerészként dolgozott", "a Magyar rapszódiák szerzője"]
+      pairs: [[0, 3], [1, 0], [2, 2]]
+  - id: arts-sciences-20
+    type: fill_blank
+    points: 3
+    sources: [rubik]
+    explanation: "The Magic Cube got its present international name in 1980."
+    payload:
+      prompt: "Melyik évben találták fel a bűvös kockát? ___"
+      translation: "In which year was the Magic Cube invented? ___"
+      answer: "1974-ben"
+      accept: ["1974", "ezerkilencszázhetvennégyben", "ezerkilencszázhetvennégy"]

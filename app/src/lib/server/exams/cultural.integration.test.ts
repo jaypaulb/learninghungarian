@@ -7,13 +7,13 @@ import { useOwnDatabase } from '$lib/server/db/own-database';
 import { attemptLog, dictEntries, srsItems, users, userSrsState } from '$lib/server/db/schema';
 import { addCard, addToDeck, deckItem } from '$lib/server/words/state';
 import { POST as ATTEMPT } from '../../../routes/api/attempts/+server';
-import { POST } from '../../../routes/exams/cultural-knowledge/[topic]/review/+server';
+import { POST } from '../../../routes/exams/[track=track]/[topic]/review/+server';
 import { findTopic, rightAnswers, topicWords } from './cultural';
 
 describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge topic', { timeout: 60_000 }, () => {
   useOwnDatabase('cultural');
 
-  const topic = findTopic('symbols')!;
+  const topic = findTopic('cultural-knowledge', 'symbols')!;
   const card = (i: number) => `vocab:cultural:${topic.words[i].hu}`;
   let entry: typeof dictEntries.$inferSelect;
   const learner = () => getOrCreateUserByEmail(`cultural-${randomUUID()}@example.com`);
@@ -22,7 +22,7 @@ describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge to
   const add = (userId: string | null, body: unknown = {}, id = topic.id as string) =>
     (POST as unknown as (e: unknown) => Promise<Response>)({
       locals: { user: userId && { id: userId } },
-      params: { topic: id },
+      params: { track: 'cultural-knowledge', topic: id },
       request: new Request('http://x', { method: 'POST', body: JSON.stringify(body) })
     });
 
@@ -116,9 +116,11 @@ describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge to
       ['exam', 'cultural:symbols-01', 'correct'],
       ['exam', 'cultural:symbols-02', 'wrong']
     ]);
-    expect(await rightAnswers(id)).toEqual(new Set(['symbols-01']));
+    expect(await rightAnswers(id, 'cultural-knowledge')).toEqual(new Set(['symbols-01']));
+    expect(await rightAnswers(id, 'citizenship')).toEqual(new Set());
 
-    await expect(answer({ ref: 'cultural:symbols-21' })).rejects.toMatchObject({ status: 404 });
+    for (const ref of ['cultural:symbols-21', 'citizenship:symbols-01', 'cultural', 'constructor:symbols-01'])
+      await expect(answer({ ref }), ref).rejects.toMatchObject({ status: 404 });
     await expect(answer({ eventId: undefined })).rejects.toMatchObject({ status: 400 });
   });
 });

@@ -1,0 +1,279 @@
+id: literature
+title: { en: "Leading figures in Hungarian literature", hu: "A magyar irodalom meghatározó alakjai" }
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-a-ket-kolto
+  - story-pista-kaveja
+  - story-merre-van-fehervar
+words:
+  - { hu: "irodalom", en: "literature" }
+  - { hu: "költő", en: "poet" }
+  - { hu: "író", en: "writer" }
+  - { hu: "szerző", en: "author, composer" }
+  - { hu: "mű", en: "work (of art or literature)" }
+  - { hu: "vers", en: "poem" }
+  - { hu: "költészet", en: "poetry" }
+  - { hu: "regény", en: "novel" }
+  - { hu: "dráma", en: "drama" }
+  - { hu: "ballada", en: "ballad" }
+  - { hu: "eposz", en: "epic poem" }
+  - { hu: "novella", en: "short story" }
+  - { hu: "cím", en: "title; address" }
+  - { hu: "szöveg", en: "text, lyrics" }
+  - { hu: "olvasó", en: "reader" }
+  - { hu: "korszak", en: "era, period" }
+  - { hu: "kiad", en: "to publish" }
+  - { hu: "folyóirat", en: "journal, periodical" }
+  - { hu: "szájhagyomány", en: "oral tradition" }
+  - { hu: "monda", en: "folk legend (about the past)" }
+  - { hu: "legenda", en: "legend (often about a saint)" }
+  - { hu: "szent", en: "saint; holy" }
+  - { hu: "kódex", en: "codex, handwritten book" }
+  - { hu: "kézirat", en: "manuscript" }
+  - { hu: "nyelvemlék", en: "early written record of a language" }
+  - { hu: "szerzetes", en: "monk" }
+  - { hu: "latin", en: "Latin" }
+  - { hu: "nyelvújítás", en: "the Hungarian language reform" }
+  - { hu: "reneszánsz", en: "Renaissance" }
+  - { hu: "barokk", en: "baroque" }
+  - { hu: "felvilágosodás", en: "the Enlightenment" }
+  - { hu: "klasszicizmus", en: "Classicism" }
+  - { hu: "romantika", en: "Romanticism" }
+  - { hu: "szerelem", en: "love" }
+  - { hu: "híres", en: "famous" }
+sources:
+  csodaszarvas: { title: "Csodaszarvas (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Csodaszarvas" }
+  halotti-beszed: { title: "Halotti beszéd és könyörgés (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Halotti_besz%C3%A9d_%C3%A9s_k%C3%B6ny%C3%B6rg%C3%A9s" }
+  janus: { title: "Janus Pannonius (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Janus_Pannonius" }
+  guide-p31: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 31", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=31" }
+  egri-csillagok: { title: "Egri csillagok (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Egri_csillagok" }
+  guide-p32: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 32", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=32" }
+  maria-siralom: { title: "Ómagyar Mária-siralom (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/%C3%93magyar_M%C3%A1ria-siralom" }
+  nobel-2002: { title: "The Nobel Prize in Literature 2002", url: "https://www.nobelprize.org/prizes/literature/2002/summary/" }
+  guide-p33: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 33", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=33" }
+  zrinyi: { title: "Szigeti veszedelem (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Szigeti_veszedelem" }
+  nyugat: { title: "Nyugat (the journal) (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Nyugat_(foly%C3%B3irat)" }
+  pal-utcai: { title: "A Pál utcai fiúk (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/A_P%C3%A1l_utcai_fi%C3%BAk" }
+  balassi: { title: "Bálint Balassi (Hungarian Wikipedia)", url: "https://hu.wikipedia.org/wiki/Balassi_B%C3%A1lint" }
+questions:
+  - id: literature-01
+    type: mcq
+    points: 2
+    sources: [csodaszarvas]
+    explanation: "The legend tells of the origin of the Huns and the Hungarians. It was recorded in a medieval chronicle."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen állat vezette új hazába Hunort és Magort a monda szerint?"
+      translation: "According to the legend, what animal led Hunor and Magor to a new homeland? (a wolf / an eagle / a horse / a miraculous stag)"
+      options: ["egy farkas", "egy sas", "egy ló", "egy csodaszarvas"]
+      correctIndex: 3
+  - id: literature-02
+    type: mcq
+    points: 2
+    sources: [halotti-beszed]
+    explanation: "The surviving text dates from about 1192–1195."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik a legkorábbi latin betűs magyar nyelvű szövegemlék?"
+      translation: "Which is the earliest surviving text in Hungarian written in Latin letters? (the Funeral Sermon and Prayer / the Himnusz / Szigeti veszedelem / the Nemzeti dal)"
+      options: ["a Halotti beszéd és könyörgés", "a Himnusz", "a Szigeti veszedelem", "a Nemzeti dal"]
+      correctIndex: 0
+  - id: literature-03
+    type: dropdown
+    points: 2
+    sources: [janus]
+    explanation: "He was a bishop and a Renaissance poet in the time of King Mátyás."
+    payload:
+      prompt: "Janus Pannonius ___ nyelven írta a verseit."
+      translation: "Janus Pannonius wrote his poems in ___. (Latin / Turkish / German)"
+      options: ["latin", "török", "német"]
+      correct: "latin"
+  - id: literature-04
+    type: mcq
+    points: 2
+    sources: [guide-p31]
+    explanation: "The study guide calls Kazinczy the leading figure of the Hungarian language reform."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a magyar nyelvújítás vezéralakja?"
+      translation: "Who was the leading figure of the Hungarian language reform? (Miklós Radnóti / Géza Gárdonyi / Ferenc Kazinczy / Bálint Balassi)"
+      options: ["Radnóti Miklós", "Gárdonyi Géza", "Kazinczy Ferenc", "Balassi Bálint"]
+      correctIndex: 2
+  - id: literature-05
+    type: mcq
+    points: 2
+    sources: [egri-csillagok]
+    explanation: "The novel is about the siege of Eger in 1552."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta az Egri csillagok című történelmi regényt?"
+      translation: "Who wrote the historical novel Egri csillagok (Stars of Eger)? (Géza Gárdonyi / Ferenc Kölcsey / Imre Kertész / Ferenc Molnár)"
+      options: ["Gárdonyi Géza", "Kölcsey Ferenc", "Kertész Imre", "Molnár Ferenc"]
+      correctIndex: 0
+  - id: literature-06
+    type: match
+    points: 3
+    sources: [guide-p31, guide-p32]
+    explanation: "Csokonai was a poet of the Enlightenment. `Az első szerelem` (First Love) is by Dániel Berzsenyi."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szerzőnek melyik a műve? Párosítsa össze!"
+      translation: "Which work is by which author? Match them. Ferenc Kölcsey / Mihály Csokonai Vitéz / János Arany. Choices: A walesi bárdok / Az első szerelem / Himnusz / A reményhez."
+      left: ["Kölcsey Ferenc", "Csokonai Vitéz Mihály", "Arany János"]
+      right: ["A walesi bárdok", "Az első szerelem", "Himnusz", "A reményhez"]
+      pairs: [[0, 2], [1, 3], [2, 0]]
+  - id: literature-07
+    type: fill_blank
+    points: 3
+    sources: [maria-siralom]
+    explanation: "It was written in the 13th century and is based on a Latin poem."
+    payload:
+      prompt: "Az Ómagyar Mária-siralom az első fennmaradt magyar nyelvű ___."
+      translation: "The Old Hungarian Lament of Mary is the first surviving ___ in Hungarian."
+      answer: "vers"
+      accept: ["költemény", "lírai mű", "lírai költemény", "verses mű", "lírai nyelvemlék", "verses nyelvemlék", "verses szövegemlék"]
+  - id: literature-08
+    type: match
+    points: 3
+    sources: [guide-p31, guide-p32]
+    explanation: "János Batsányi belongs to the Enlightenment."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik korszakhoz melyik költő tartozik? Párosítsa össze!"
+      translation: "Which poet belongs to which era? Match them. Renaissance / baroque / Romanticism. Choices: Miklós Zrínyi / Bálint Balassi / Sándor Petőfi / János Batsányi."
+      left: ["reneszánsz", "barokk", "romantika"]
+      right: ["Zrínyi Miklós", "Balassi Bálint", "Petőfi Sándor", "Batsányi János"]
+      pairs: [[0, 1], [1, 0], [2, 2]]
+  - id: literature-09
+    type: fill_blank
+    points: 3
+    sources: [nobel-2002]
+    explanation: "His work is about the experience of the individual against the cruelty of history."
+    payload:
+      prompt: "Melyik nemzetközi irodalmi díjat kapta meg Kertész Imre 2002-ben? ___"
+      translation: "Which international literary prize did Imre Kertész receive in 2002? ___"
+      answer: "Nobel-díjat"
+      accept: ["Nobel-díj", "a Nobel-díjat", "a Nobel-díj", "irodalmi Nobel-díjat", "irodalmi Nobel-díj", "az irodalmi Nobel-díjat", "az irodalmi Nobel-díj"]
+  - id: literature-10
+    type: match
+    points: 3
+    sources: [guide-p33]
+    explanation: "All three are among the leading Hungarian writers and poets of the 20th century."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik 20. századi szerző melyik művet írta? Párosítsa össze!"
+      translation: "Which 20th-century author wrote which work? Match them. Zsigmond Móricz / Frigyes Karinthy / Miklós Radnóti. Choices: Szózat / Rokonok / Nem tudhatom… / Így írtok ti."
+      left: ["Móricz Zsigmond", "Karinthy Frigyes", "Radnóti Miklós"]
+      right: ["Szózat", "Rokonok", "Nem tudhatom…", "Így írtok ti"]
+      pairs: [[0, 1], [1, 3], [2, 2]]
+  - id: literature-11
+    type: mcq
+    points: 2
+    sources: [zrinyi]
+    explanation: "The poet wrote about his great-grandfather, who defended the castle in 1566."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik eseményről írta Zrínyi Miklós a híres eposzát?"
+      translation: "About which event did Miklós Zrínyi write his famous epic poem? (the Turkish siege of Szigetvár / the retaking of Buda / the conquest of the Carpathian Basin / the Mongol invasion)"
+      options: ["Szigetvár török ostromáról", "Buda visszafoglalásáról", "a honfoglalásról", "a tatárjárásról"]
+      correctIndex: 0
+  - id: literature-12
+    type: mcq
+    points: 2
+    sources: [nyugat]
+    explanation: "`Nyugat` ('West') was a leading Hungarian literary journal. It appeared from 1908 to 1941."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a Nyugat a 20. század első felében?"
+      translation: "What was Nyugat in the first half of the 20th century? (a literary journal / a musical group / a theatre in Budapest / a historical novel)"
+      options: ["irodalmi folyóirat", "zenei együttes", "budapesti színház", "történelmi regény"]
+      correctIndex: 0
+  - id: literature-13
+    type: dropdown
+    points: 2
+    sources: [halotti-beszed]
+    explanation: "The Pray Codex is a medieval book of this kind."
+    payload:
+      prompt: "A középkorban kézzel írták a könyveket. Az ilyen kézzel írt könyv neve ___."
+      translation: "In the Middle Ages books were written by hand. Such a handwritten book is called a ___. (codex / journal / ballad)"
+      options: ["kódex", "folyóirat", "ballada"]
+      correct: "kódex"
+  - id: literature-14
+    type: mcq
+    points: 2
+    sources: [guide-p32]
+    explanation: "Jókai is one of the leading writers of Hungarian Romanticism."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik korszak írója volt Jókai Mór?"
+      translation: "Of which era was Mór Jókai a writer? (the Renaissance / the Middle Ages / Romanticism / the baroque)"
+      options: ["a reneszánszé", "a középkoré", "a romantikáé", "a barokké"]
+      correctIndex: 2
+  - id: literature-15
+    type: mcq
+    points: 2
+    sources: [guide-p33]
+    explanation: "Attila József was a leading Hungarian poet of the 20th century."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki írta a Tiszta szívvel című verset?"
+      translation: "Who wrote the poem Tiszta szívvel (With a Pure Heart)? (Sándor Petőfi / Bálint Balassi / Attila József / Mihály Csokonai Vitéz)"
+      options: ["Petőfi Sándor", "Balassi Bálint", "József Attila", "Csokonai Vitéz Mihály"]
+      correctIndex: 2
+  - id: literature-16
+    type: fill_blank
+    points: 3
+    sources: [guide-p32]
+    explanation: "Madách is one of the leading authors of Hungarian Romanticism."
+    payload:
+      prompt: "Madách Imre híres drámájának címe: Az ember ___."
+      translation: "The title of Imre Madách's famous drama is: The ___ of Man."
+      answer: "tragédiája"
+  - id: literature-17
+    type: match
+    points: 3
+    sources: [guide-p32]
+    explanation: "József Katona wrote `Bánk bán`."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szerző melyik művet írta? Párosítsa össze!"
+      translation: "Which author wrote which work? Match them. József Katona / Mihály Vörösmarty / Mór Jókai. Choices: Bánk bán / Halotti beszéd / A kőszívű ember fiai / Szózat."
+      left: ["Katona József", "Vörösmarty Mihály", "Jókai Mór"]
+      right: ["Bánk bán", "Halotti beszéd", "A kőszívű ember fiai", "Szózat"]
+      pairs: [[0, 0], [1, 3], [2, 2]]
+  - id: literature-18
+    type: fill_blank
+    points: 3
+    sources: [pal-utcai]
+    explanation: "The book from 1907 tells of two groups of boys in Budapest who fight for a playground."
+    payload:
+      prompt: "Molnár Ferenc világszerte ismert ifjúsági regénye: A Pál utcai ___."
+      translation: "Ferenc Molnár's youth novel, known all over the world: The Paul Street ___."
+      answer: "fiúk"
+  - id: literature-19
+    type: match
+    points: 3
+    sources: [balassi, guide-p31, guide-p33]
+    explanation: "Balassi is known for his love poems."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kire melyik leírás illik? Párosítsa össze!"
+      translation: "Which description fits whom? Match them. Bálint Balassi / Ferenc Kazinczy / Endre Ady. Choices: the author of the poem Hogy Júliára talála, így köszöne néki / the author of the poem Elbocsátó, szép üzenet / one of the writers of Classicism / a medieval monk."
+      left: ["Balassi Bálint", "Kazinczy Ferenc", "Ady Endre"]
+      right: ["a Hogy Júliára talála, így köszöne néki című vers szerzője", "az Elbocsátó, szép üzenet című vers szerzője", "a klasszicizmus egyik írója", "középkori szerzetes"]
+      pairs: [[0, 0], [1, 2], [2, 1]]
+  - id: literature-20
+    type: fill_blank
+    points: 3
+    sources: [guide-p33]
+    explanation: "It is one of the important works of 20th-century Hungarian literature."
+    payload:
+      prompt: "Kosztolányi Dezső híres regényének címe: Édes ___."
+      translation: "The title of Dezső Kosztolányi's famous novel is: Édes ___."
+      answer: "Anna"

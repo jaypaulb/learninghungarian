@@ -3,15 +3,17 @@
   import { onMount } from 'svelte';
   import { scoreItem, type Answer, type Item, type ItemScore } from '$lib/engine/exam-rules';
   import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
+  import type { TrackExam } from './tracks';
   import ExamItem from './ExamItem.svelte';
   import Explanation from './Explanation.svelte';
 
   let {
+    exam,
     question,
     number,
     accountId,
     onright
-  }: { question: Item & { sources: { title: string; url: string }[] }; number: number; accountId?: string; onright: () => void } = $props();
+  }: { exam: TrackExam; question: Item & { sources: { title: string; url: string }[] }; number: number; accountId?: string; onright: () => void } = $props();
 
   let value = $state<Answer>();
   let score = $state<ItemScore>();
@@ -28,7 +30,7 @@
     score = scoreItem(question, value);
     if (score.result === 'correct') onright();
     // A visitor's answers are not kept.
-    if (accountId) sendAnswer('/api/attempts', { ref: `cultural:${question.id}`, result: score.result, answer: score.given, ...newAnswerEvent(accountId) });
+    if (accountId) sendAnswer('/api/attempts', { ref: `${exam}:${question.id}`, result: score.result, answer: score.given, ...newAnswerEvent(accountId) });
   }
 </script>
 

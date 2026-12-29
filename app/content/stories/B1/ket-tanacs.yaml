@@ -1,0 +1,498 @@
+id: story-ket-tanacs
+title: "Két tanács"
+titleEn: "Two councils"
+level: B1
+series: hungary
+position: 19
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["hangszer", "szervezet", "tanács", "portás", "zongora", "zongorázik", "unió", "európai"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "United Nations, Growth in membership (Hungary a member since 1955): https://www.un.org/en/about-us/growth-in-un-membership"
+  - "NATO, Member countries (Hungary a member since 1999): https://www.nato.int/en/about-us/organization/nato-member-countries"
+  - "European Union, country page of Hungary (member since 2004): https://european-union.europa.eu/principles-countries-history/eu-countries/hungary_hu"
+  - "European Union, The European Council (in Brussels; the leaders of the EU countries meet there): https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-council_hu"
+  - "Wikipedia, Európa Tanács (its seat is in Strasbourg; human rights; not part of the EU; open to every European country): https://hu.wikipedia.org/wiki/Eur%C3%B3pa_Tan%C3%A1cs"
+  - "Council of Europe, Hungary (a member since 6 November 1990; read in the web archive): https://www.coe.int/en/web/portal/hungary"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Feri bácsi teherautót vezet, és hangszereket szállít. Ma egy nagy zongorát visz Brüsszelbe."
+    en: "Uncle Feri drives a lorry and delivers musical instruments. Today he is taking a big piano to Brussels."
+    tokens:
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "teherautót", g: "lorry (object)", lemma: "teherautó", parts: ["teherautó", "t"] }
+      - { t: "vezet", g: "drives", lemma: "vezet" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hangszereket", g: "musical instruments (object)", lemma: "hangszer", parts: ["hangszer", "ek", "et"] }
+      - { t: "szállít", g: "delivers", lemma: "szállít" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "zongorát", g: "piano (object)", lemma: "zongora", parts: ["zongorá", "t"] }
+      - { t: "visz", g: "is taking", lemma: "visz" }
+      - { t: "Brüsszelbe", g: "to Brussels", name: true }
+  - id: s2
+    hu: "A papíron ez áll: „Koncert, Európa Tanács, péntek este.”"
+    en: "The paper says: \"Concert, Council of Europe, Friday evening.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "papíron", g: "on the paper", lemma: "papír", parts: ["papír", "on"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "Koncert", g: "concert", lemma: "koncert" }
+      - { t: "Európa", g: "Europe", name: true }
+      - { t: "Tanács", g: "council", lemma: "tanács" }
+      - { t: "péntek", g: "Friday", lemma: "péntek" }
+      - { t: "este", g: "evening", lemma: "este" }
+  - id: s3
+    hu: "Feri bácsi mellett Nóra ül. Pénteken ő zongorázik a koncerten."
+    en: "Nóra is sitting next to Uncle Feri. She is the one who will play the piano at the concert on Friday."
+    tokens:
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "Nóra", g: "Nóra", name: true }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "Pénteken", g: "on Friday", lemma: "péntek", parts: ["Péntek", "en"] }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "zongorázik", g: "plays the piano", lemma: "zongorázik" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "koncerten", g: "at the concert", lemma: "koncert", parts: ["koncert", "en"] }
+  - id: s4
+    hu: "– Voltál már Brüsszelben, Feri bácsi? – kérdezi Nóra."
+    en: "\"Have you ever been to Brussels, Uncle Feri?\" asks Nóra."
+    paragraph: true
+    tokens:
+      - { t: "Voltál", g: "have you been", lemma: "van" }
+      - { t: "már", g: "ever (already)", lemma: "már" }
+      - { t: "Brüsszelben", g: "in Brussels", name: true }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Nóra", g: "Nóra", name: true }
+  - id: s5
+    hu: "– Még nem. De Európát jól ismerem. Magyarország 2004 óta az Európai Unió tagja, azóta könnyebb utazni."
+    en: "\"Not yet. But I know Europe well. Hungary has been a member of the European Union since 2004, and travelling has been easier since then.\""
+    paragraph: true
+    tokens:
+      - { t: "Még", g: "yet (with nem: not yet)", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "Európát", g: "Europe (object)", name: true }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "ismerem", g: "I know", lemma: "ismer", parts: ["ismer", "em"] }
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "2004", g: "2004", lemma: "2004" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Európai", g: "European", lemma: "európai" }
+      - { t: "Unió", g: "union", lemma: "unió" }
+      - { t: "tagja", g: "member of", lemma: "tag", parts: ["tag", "ja"] }
+      - { t: "azóta", g: "since then", lemma: "azóta" }
+      - { t: "könnyebb", g: "easier", lemma: "könnyű" }
+      - { t: "utazni", g: "to travel", lemma: "utazik", parts: ["utaz", "ni"] }
+  - id: s6
+    hu: "– És a többi szervezetet is ismered?"
+    en: "\"And do you know the other organisations too?\""
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többi", g: "other", lemma: "többi" }
+      - { t: "szervezetet", g: "organisation (object)", lemma: "szervezet", parts: ["szervezet", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ismered", g: "do you know", lemma: "ismer", parts: ["ismer", "ed"] }
+  - id: s7
+    hu: "– Persze! Az ENSZ a világbékéért dolgozik, és mi 1955 óta vagyunk a tagjai."
+    en: "\"Of course! The UN works for world peace, and we have been members since 1955.\""
+    paragraph: true
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ENSZ", g: "UN", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "világbékéért", g: "for world peace", lemma: "világbéke", parts: ["világbéké", "ért"] }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mi", g: "we", lemma: "mi" }
+      - { t: "1955", g: "1955", lemma: "1955" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tagjai", g: "members of", lemma: "tag", parts: ["tag", "jai"] }
+  - id: s8
+    hu: "– A NATO országai pedig megvédik egymást – folytatja. – Oda 1999-ben léptünk be."
+    en: "\"And the NATO countries defend each other,\" he goes on. \"We joined NATO in 1999.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "NATO", g: "NATO", name: true }
+      - { t: "országai", g: "countries of", lemma: "ország", parts: ["ország", "ai"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "megvédik", g: "they defend", lemma: "megvéd", parts: ["megvéd", "ik"] }
+      - { t: "egymást", g: "each other (object)", lemma: "egymás", parts: ["egymás", "t"] }
+      - { t: "folytatja", g: "he goes on", lemma: "folytat", parts: ["folytat", "ja"] }
+      - { t: "Oda", g: "there", lemma: "oda" }
+      - { t: "1999-ben", g: "in 1999", lemma: "1999", checked: "a number in figures with its case ending" }
+      - { t: "léptünk", g: "we joined (with be)", lemma: "lép", parts: ["lép", "t", "ünk"] }
+      - { t: "be", g: "in (completes the verb)", lemma: "be" }
+  - id: s9
+    hu: "Nóra meglepődik. Feri bácsi tényleg sokat tud."
+    en: "Nóra is surprised. Uncle Feri really does know a lot."
+    paragraph: true
+    tokens:
+      - { t: "Nóra", g: "Nóra", name: true }
+      - { t: "meglepődik", g: "is surprised", lemma: "meglepődik", parts: ["meglepőd", "ik"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "tud", g: "knows", lemma: "tud" }
+  - id: s10
+    hu: "Csütörtök este megérkeznek Brüsszelbe. Feri bácsi megáll egy nagy, modern épület előtt."
+    en: "On Thursday evening they arrive in Brussels. Uncle Feri stops in front of a big, modern building."
+    paragraph: true
+    tokens:
+      - { t: "Csütörtök", g: "Thursday", lemma: "csütörtök" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "megérkeznek", g: "they arrive", lemma: "megérkezik", parts: ["megérkez", "nek"] }
+      - { t: "Brüsszelbe", g: "to Brussels", name: true }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "modern", g: "modern", lemma: "modern" }
+      - { t: "épület", g: "building", lemma: "épület" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s11
+    hu: "– Jó estét! Itt a zongora – mondja a portásnak. – Ez a tanács, ugye?"
+    en: "\"Good evening! Here is the piano,\" he says to the porter. \"This is the council, isn't it?\""
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zongora", g: "piano", lemma: "zongora" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "portásnak", g: "to the porter", lemma: "portás", parts: ["portás", "nak"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanács", g: "council", lemma: "tanács" }
+      - { t: "ugye", g: "isn't it so", lemma: "ugye" }
+  - id: s12
+    hu: "– Igen, ez az Európai Tanács – feleli a portás. – De mi nem vártunk zongorát."
+    en: "\"Yes, this is the European Council,\" the porter answers. \"But we weren't expecting a piano.\""
+    paragraph: true
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Európai", g: "European", lemma: "európai" }
+      - { t: "Tanács", g: "council", lemma: "tanács" }
+      - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "portás", g: "porter", lemma: "portás" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "mi", g: "we", lemma: "mi" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vártunk", g: "we were expecting", lemma: "vár", parts: ["vár", "t", "unk"] }
+      - { t: "zongorát", g: "piano (object)", lemma: "zongora", parts: ["zongorá", "t"] }
+  - id: s13
+    hu: "– Itt az uniós országok vezetői találkoznak. Sokat beszélnek, de nem szoktak zongorázni."
+    en: "\"The leaders of the EU countries meet here. They talk a lot, but they don't usually play the piano.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "uniós", g: "EU (of the Union)", lemma: "uniós" }
+      - { t: "országok", g: "countries", lemma: "ország", parts: ["ország", "ok"] }
+      - { t: "vezetői", g: "leaders of", lemma: "vezető", parts: ["vezető", "i"] }
+      - { t: "találkoznak", g: "meet", lemma: "találkozik", parts: ["találkoz", "nak"] }
+      - { t: "Sokat", g: "a lot", lemma: "sok" }
+      - { t: "beszélnek", g: "they talk", lemma: "beszél", parts: ["beszél", "nek"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szoktak", g: "they usually (do)", lemma: "szokik", parts: ["szok", "t", "ak"] }
+      - { t: "zongorázni", g: "to play the piano", lemma: "zongorázik", parts: ["zongoráz", "ni"] }
+  - id: s14
+    hu: "Nóra még egyszer megnézi a papírt. – Feri bácsi! Mi nem az Európai Tanácshoz megyünk, hanem az Európa Tanácshoz!"
+    en: "Nóra looks at the paper once more. \"Uncle Feri! We're not going to the European Council, we're going to the Council of Europe!\""
+    paragraph: true
+    tokens:
+      - { t: "Nóra", g: "Nóra", name: true }
+      - { t: "még", g: "(one) more", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "Mi", g: "we", lemma: "mi" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Európai", g: "European", lemma: "európai" }
+      - { t: "Tanácshoz", g: "to the council", lemma: "tanács", parts: ["Tanács", "hoz"] }
+      - { t: "megyünk", g: "we are going", lemma: "megy", parts: ["megy", "ünk"] }
+      - { t: "hanem", g: "but", lemma: "hanem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Európa", g: "Europe", name: true }
+      - { t: "Tanácshoz", g: "to the council", lemma: "tanács", parts: ["Tanács", "hoz"] }
+  - id: s15
+    hu: "– És mi a különbség? Egy betű?"
+    en: "\"And what's the difference? One letter?\""
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "különbség", g: "difference", lemma: "különbség" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "betű", g: "letter", lemma: "betű" }
+  - id: s16
+    hu: "– Egy betű és több száz kilométer – mondja a portás. – Az Európa Tanács Strasbourgban van."
+    en: "\"One letter and several hundred kilometres,\" says the porter. \"The Council of Europe is in Strasbourg.\""
+    paragraph: true
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "betű", g: "letter", lemma: "betű" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "több", g: "several", lemma: "több" }
+      - { t: "száz", g: "hundred", lemma: "száz" }
+      - { t: "kilométer", g: "kilometre", lemma: "kilométer" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "portás", g: "porter", lemma: "portás" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "Európa", g: "Europe", name: true }
+      - { t: "Tanács", g: "council", lemma: "tanács" }
+      - { t: "Strasbourgban", g: "in Strasbourg", name: true }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s17
+    hu: "– Az nem az unió része? – kérdezi Feri bácsi halkan."
+    en: "\"Isn't that part of the EU?\" asks Uncle Feri quietly."
+    paragraph: true
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "unió", g: "union", lemma: "unió" }
+      - { t: "része", g: "part of", lemma: "rész", parts: ["rész", "e"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s18
+    hu: "– Nem. Az egy másik szervezet: az emberi jogokat védi. Olyan országok is a tagjai, amelyek nincsenek az unióban."
+    en: "\"No. It's a different organisation: it protects human rights. It also has member countries that are not in the EU.\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "másik", g: "different", lemma: "másik" }
+      - { t: "szervezet", g: "organisation", lemma: "szervezet" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberi", g: "human", lemma: "emberi" }
+      - { t: "jogokat", g: "rights (object)", lemma: "jog", parts: ["jog", "ok", "at"] }
+      - { t: "védi", g: "protects", lemma: "véd", parts: ["véd", "i"] }
+      - { t: "Olyan", g: "such", lemma: "olyan" }
+      - { t: "országok", g: "countries", lemma: "ország", parts: ["ország", "ok"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tagjai", g: "members of", lemma: "tag", parts: ["tag", "jai"] }
+      - { t: "amelyek", g: "which", lemma: "amely", parts: ["amely", "ek"] }
+      - { t: "nincsenek", g: "are not", lemma: "nincs", parts: ["nincsen", "ek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "unióban", g: "in the Union", lemma: "unió", parts: ["unió", "ban"] }
+  - id: s19
+    hu: "– Magyarország 1990 óta tag – teszi hozzá Nóra. Most ő tud többet."
+    en: "\"Hungary has been a member since 1990,\" adds Nóra. Now she's the one who knows more."
+    paragraph: true
+    tokens:
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "1990", g: "1990", lemma: "1990" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "tag", g: "member", lemma: "tag" }
+      - { t: "teszi", g: "adds (with hozzá)", lemma: "tesz", parts: ["tesz", "i"] }
+      - { t: "hozzá", g: "to it (completes the verb)", lemma: "hozzá" }
+      - { t: "Nóra", g: "Nóra", name: true }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "tud", g: "knows", lemma: "tud" }
+      - { t: "többet", g: "more", lemma: "több" }
+  - id: s20
+    hu: "Feri bácsi leül a lépcsőre. Nagyon fáradt, és egy kicsit szégyelli magát."
+    en: "Uncle Feri sits down on the steps. He is very tired and a little ashamed of himself."
+    paragraph: true
+    tokens:
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőre", g: "onto the steps", lemma: "lépcső", parts: ["lépcső", "re"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "(with kicsit: a little)", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "szégyelli", g: "is ashamed of", lemma: "szégyell", parts: ["szégyell", "i"] }
+      - { t: "magát", g: "himself", lemma: "maga", parts: ["magá", "t"] }
+  - id: s21
+    hu: "A portás kedves ember. Hoz két kávét, és kinyitja a kaput."
+    en: "The porter is a kind man. He brings two coffees and opens the gate."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "portás", g: "porter", lemma: "portás" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "Hoz", g: "brings", lemma: "hoz" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kaput", g: "gate (object)", lemma: "kapu", parts: ["kapu", "t"] }
+  - id: s22
+    hu: "– Csak holnap este lesz a koncert, ugye? Akkor van idejük. Játszana nekünk valamit?"
+    en: "\"The concert isn't until tomorrow evening, is it? Then you have time. Would you play something for us?\""
+    paragraph: true
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "koncert", g: "concert", lemma: "koncert" }
+      - { t: "ugye", g: "isn't it so", lemma: "ugye" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "idejük", g: "your time (polite, plural)", lemma: "idő" }
+      - { t: "Játszana", g: "would you play", lemma: "játszik", parts: ["Játsz", "ana"] }
+      - { t: "nekünk", g: "for us", lemma: "neki" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+  - id: s23
+    hu: "Kinyitják a teherautót, és Nóra leül a zongorához. Egy régi magyar dalt játszik."
+    en: "They open the lorry, and Nóra sits down at the piano. She plays an old Hungarian song."
+    paragraph: true
+    tokens:
+      - { t: "Kinyitják", g: "they open", lemma: "kinyit", parts: ["Kinyit", "ják"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "teherautót", g: "lorry (object)", lemma: "teherautó", parts: ["teherautó", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Nóra", g: "Nóra", name: true }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zongorához", g: "to the piano", lemma: "zongora", parts: ["zongorá", "hoz"] }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+      - { t: "játszik", g: "plays", lemma: "játszik", parts: ["játsz", "ik"] }
+  - id: s24
+    hu: "Az emberek megállnak az utcán. Valaki énekelni kezd, pedig nem is tud magyarul."
+    en: "People stop in the street. Someone starts to sing, although they don't even speak Hungarian."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "megállnak", g: "stop", lemma: "megáll", parts: ["megáll", "nak"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "in the street", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "énekelni", g: "to sing", lemma: "énekel", parts: ["énekel", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+      - { t: "pedig", g: "although", lemma: "pedig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "tud", g: "speaks (knows)", lemma: "tud" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+  - id: s25
+    hu: "Reggel Feri bácsi új címet ír a telefonjába: Strasbourg."
+    en: "In the morning Uncle Feri types a new address into his phone: Strasbourg."
+    paragraph: true
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "címet", g: "address (object)", lemma: "cím", parts: ["cím", "et"] }
+      - { t: "ír", g: "types (writes)", lemma: "ír", pos: "verb" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonjába", g: "into his phone", lemma: "telefon", parts: ["telefon", "já", "ba"] }
+      - { t: "Strasbourg", g: "Strasbourg", name: true }
+  - id: s26
+    hu: "– Most már biztosan jó helyre megyünk – mondja. – De kérlek, nézd meg a másik papírt is!"
+    en: "\"Now we're definitely going to the right place,\" he says. \"But please look at the other paper too!\""
+    paragraph: true
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "now (with most: now at last)", lemma: "már" }
+      - { t: "biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "jó", g: "right (good)", lemma: "jó" }
+      - { t: "helyre", g: "to a place", lemma: "hely", parts: ["hely", "re"] }
+      - { t: "megyünk", g: "we are going", lemma: "megy", parts: ["megy", "ünk"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "kérlek", g: "please", lemma: "kér", parts: ["kér", "lek"] }
+      - { t: "nézd", g: "look at", lemma: "néz", parts: ["néz", "d"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s27
+    hu: "– Jövő héten Bukarestbe viszek egy zongorát – mondja még. – Vagy Budapestre?"
+    en: "\"Next week I'm taking a piano to Bucharest,\" he adds. \"Or is it Budapest?\""
+    tokens:
+      - { t: "Jövő", g: "next", lemma: "jövő" }
+      - { t: "héten", g: "(in the) week", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "Bukarestbe", g: "to Bucharest", name: true }
+      - { t: "viszek", g: "I am taking", lemma: "visz", parts: ["visz", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zongorát", g: "piano (object)", lemma: "zongora", parts: ["zongorá", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "még", g: "also (he adds)", lemma: "még" }
+      - { t: "Vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "Budapestre", g: "to Budapest", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit visz Feri bácsi a teherautóval?"
+      options: ["Egy zongorát", "Régi könyveket", "Papírt és kávét"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol van az Európa Tanács?"
+      options: ["Brüsszelben", "Strasbourgban", "Bukarestben"]
+      correctIndex: 1
+  - id: q3
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az Európa Tanács az emberi ___ védi."
+      options: ["jogokat", "dalokat", "leveleket"]
+      correct: "jogokat"
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kik találkoznak az Európai Tanácsban?"
+      options: ["Zenészek egész Európából", "A NATO katonái", "Az uniós országok vezetői"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Voltál már Brüsszelben?", en: "Have you ever been to Brussels?" }
+  - { n: 2, hu: "És mi a különbség?", en: "And what's the difference?" }
+  - { n: 3, hu: "Most már biztosan jó helyre megyünk.", en: "Now we're definitely going to the right place." }

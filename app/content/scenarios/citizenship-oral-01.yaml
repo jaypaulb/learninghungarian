@@ -1,0 +1,62 @@
+id: citizenship-oral-01
+title: 'Citizenship oral 1: Organisations, the Fundamental Law, the EU, elections'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- name the main international organisations Hungary belongs to and say what they do
+- present the Fundamental Law and two or three of its principles
+- explain the aims of the European Union and its main institutions
+- explain representative democracy in Hungary and how elections are held
+opening:
+  hu: Jó napot kívánok! Kezdjük a nemzetközi szervezetekkel. Mely fontos nemzetközi szervezeteknek tagja Magyarország, és mi a feladatuk?
+  en: Good morning. Let's start with international organisations. Which important international organisations does Hungary belong to, and what are their tasks?
+phrases:
+- hu: Magyarország tagja többek között az ENSZ-nek, az Európa Tanácsnak, a NATO-nak és az Európai Uniónak.
+  en: Hungary is a member of the UN, the Council of Europe, NATO and the European Union, among others.
+- hu: Az ENSZ egyik fő célja a nemzetközi béke és biztonság fenntartása.
+  en: One of the main aims of the UN is to maintain international peace and security.
+- hu: A NATO katonai szövetség, amelynek tagjai segítik egymást, ha valamelyiküket fegyveres támadás éri.
+  en: NATO is a military alliance whose members help each other if one of them comes under armed attack.
+- hu: Az Alaptörvény Magyarország jogrendszerének az alapja.
+  en: The Fundamental Law is the foundation of Hungary's legal system.
+- hu: Magyarország független, demokratikus jogállam.
+  en: Hungary is an independent, democratic state under the rule of law.
+- hu: A hatalommegosztás azt jelenti, hogy a törvényhozó, a végrehajtó és a bírói hatalom elválik egymástól.
+  en: The separation of powers means that the legislative, executive and judicial powers are separate from each other.
+- hu: Az Unió célja többek között a béke és a népek jólétének előmozdítása.
+  en: The aims of the Union include promoting peace and the well-being of its peoples.
+- hu: Az Európai Parlament képviselőit ötévente közvetlenül választják a polgárok.
+  en: The citizens elect the members of the European Parliament directly every five years.
+- hu: Az új uniós jogszabályokra általában az Európai Bizottság tesz javaslatot.
+  en: The European Commission generally proposes new EU laws.
+- hu: A választójog általános és egyenlő, a szavazás pedig közvetlen és titkos.
+  en: The right to vote is universal and equal, and voting is direct and secret.
+- hu: A 199 képviselőből 106-ot egyéni választókerületben, 93-at pedig országos listán választanak meg.
+  en: Of the 199 members, 106 are elected in single-member constituencies and 93 from national lists.
+- hu: Képviseleti demokráciában a nép a hatalmát főként választott képviselői útján gyakorolja.
+  en: In a representative democracy the people exercise their power mainly through elected representatives.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 1 and 2, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- "Goal 1 (europe): Growth in United Nations membership, the 1955 admissions, https://www.un.org/en/about-us/growth-in-un-membership"
+- "Goal 1 (europe): NATO member countries, https://www.nato.int/en/about-us/organization/nato-member-countries"
+- "Goal 1 (europe): Hungary in the European Union, https://european-union.europa.eu/principles-countries-history/eu-countries/hungary_hu"
+- "Goal 1 (europe): NATO: collective defence and Article 5, https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5"
+- "Goal 1: Act LXXI of 1991 on the Statute of the Council of Europe, https://njt.jog.gov.hu/jogszabaly/1991-71-00-00"
+- "Goal 1: Act I of 1956 on the Charter of the United Nations, Article 1, https://njt.jog.gov.hu/jogszabaly/1956-1-00-00"
+- "Goal 2 (state-institutions): The Fundamental Law of Hungary, Articles B(1), C(1), R(1), 1, 15 and 25, https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (europe): Aims and values of the European Union, https://european-union.europa.eu/principles-countries-history/principles-and-values/aims-and-values_hu"
+- "Goal 3 (europe): The European Parliament (European Union), https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-parliament_hu"
+- "Goal 3 (europe): The European Commission (European Union), https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-commission_hu"
+- "Goal 4 (state-institutions): Act CCIII of 2011 on the election of members of Parliament, §3(2), https://njt.jog.gov.hu/jogszabaly/2011-203-00-00"
+- "Goal 4 (state-institutions): The Fundamental Law of Hungary, Articles B(4) and 2(1), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

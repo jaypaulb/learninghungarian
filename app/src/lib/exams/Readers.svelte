@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The easy readers about one topic of the cultural knowledge exam.
+  // The easy readers about one topic of an exam.
   let { readers }: { readers: { id: string; title: string; titleEn: string; level: string; read: boolean }[] } = $props();
 </script>
 

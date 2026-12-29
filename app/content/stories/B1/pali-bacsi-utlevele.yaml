@@ -1,0 +1,442 @@
+id: story-pali-bacsi-utlevele
+title: "Pali bácsi útlevele"
+titleEn: "Uncle Pali's passport"
+level: B1
+series: hungary
+position: 28
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["útlevél", "állampolgár", "igazol", "igazolvány", "állampolgárság", "személyi", "nyilatkozik"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), Article G (the child of a Hungarian citizen is a Hungarian citizen by birth; nobody can be deprived of it): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Act LV of 1993 on Hungarian Citizenship, §8, §10 and §13 (renouncing citizenship: a declaration to the President of the Republic, for a citizen who lives abroad and has, or is likely to get, another citizenship; the declaration is handed in signed; an identity card or a passport proves citizenship): https://njt.jog.gov.hu/jogszabaly/1993-55-00-00"
+  - "European Union, Your Europe, Travel documents for EU nationals (a citizen of an EU country can travel with a valid identity card): https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Pali bácsi reggel óta az útlevelét keresi."
+    en: "Uncle Pali has been looking for his passport since morning."
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "reggel", g: "morning (with óta: since this morning)", lemma: "reggel" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "útlevelét", g: "his passport (object)", lemma: "útlevél" }
+      - { t: "keresi", g: "looks for", lemma: "keres", parts: ["keres", "i"] }
+  - id: s2
+    hu: "Megnézte a szekrényben, az ágy alatt és még a hűtőben is."
+    en: "He has looked in the wardrobe, under the bed and even in the fridge."
+    tokens:
+      - { t: "Megnézte", g: "he looked", lemma: "megnéz", parts: ["Megnéz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szekrényben", g: "in the wardrobe", lemma: "szekrény", parts: ["szekrény", "ben"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágy", g: "bed", lemma: "ágy" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "még", g: "even", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőben", g: "in the fridge", lemma: "hűtő", parts: ["hűtő", "ben"] }
+      - { t: "is", g: "(with még: even)", lemma: "is" }
+  - id: s3
+    hu: "Holnap a lányához utazik Bécsbe. De hogyan, útlevél nélkül?"
+    en: "Tomorrow he is travelling to Vienna to visit his daughter. But how, without a passport?"
+    tokens:
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lányához", g: "to his daughter", lemma: "lány", parts: ["lány", "á", "hoz"] }
+      - { t: "utazik", g: "travels", lemma: "utazik", parts: ["utaz", "ik"] }
+      - { t: "Bécsbe", g: "to Vienna", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hogyan", g: "how", lemma: "hogyan" }
+      - { t: "útlevél", g: "passport", lemma: "útlevél" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+  - id: s4
+    hu: "Végül felhívja a szomszédját, Erzsit. – Nagy baj van – mondja. – Már nem vagyok magyar."
+    en: "Finally he rings his neighbour, Erzsi. \"I'm in big trouble,\" he says. \"I'm not Hungarian any more.\""
+    paragraph: true
+    tokens:
+      - { t: "Végül", g: "finally", lemma: "végül" }
+      - { t: "felhívja", g: "calls", lemma: "felhív" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédját", g: "his neighbour (object)", lemma: "szomszéd", parts: ["szomszéd", "já", "t"] }
+      - { t: "Erzsit", g: "Erzsi (object)", name: true }
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Már", g: "any more (with nem)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+  - id: s5
+    hu: "– Micsoda? Mi történt?"
+    en: "\"What? What happened?\""
+    paragraph: true
+    tokens:
+      - { t: "Micsoda", g: "what", lemma: "micsoda" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+  - id: s5b
+    hu: "– Elveszett az útlevelem."
+    en: "\"My passport is lost.\""
+    paragraph: true
+    tokens:
+      - { t: "Elveszett", g: "is lost", lemma: "elvész", pos: "verb", tags: ["3sg", "indefinite", "past"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "útlevelem", g: "my passport", lemma: "útlevél", parts: ["útlevel", "em"] }
+  - id: s6
+    hu: "Erzsi öt perc múlva ott van. Régen egy hivatalban dolgozott, és jól ismeri a törvényeket."
+    en: "Erzsi is there five minutes later. She used to work in a government office, and she knows the laws well."
+    paragraph: true
+    tokens:
+      - { t: "Erzsi", g: "Erzsi", name: true }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Régen", g: "long ago", lemma: "régen" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hivatalban", g: "in a government office", lemma: "hivatal", parts: ["hivatal", "ban"] }
+      - { t: "dolgozott", g: "she worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "ismeri", g: "knows", lemma: "ismer", parts: ["ismer", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvényeket", g: "laws (object)", lemma: "törvény", parts: ["törvény", "ek", "et"] }
+  - id: s7
+    hu: "– Az útlevél csak igazolja, hogy magyar állampolgár vagy – mondja. – De nem attól vagy az."
+    en: "\"A passport only proves that you are a Hungarian citizen,\" she says. \"But it isn't what makes you one.\""
+    paragraph: true
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "útlevél", g: "passport", lemma: "útlevél" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "igazolja", g: "proves", lemma: "igazol" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "állampolgár", g: "citizen", lemma: "állampolgár" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "attól", g: "because of that", lemma: "az" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "az", g: "one (a citizen)", lemma: "az" }
+  - id: s8
+    hu: "– A szüleid magyar állampolgárok voltak, ezért te is az vagy születésed óta."
+    en: "\"Your parents were Hungarian citizens, so you have been one too since you were born.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szüleid", g: "your parents", lemma: "szülő" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "állampolgárok", g: "citizens", lemma: "állampolgár", parts: ["állampolgár", "ok"] }
+      - { t: "voltak", g: "they were", lemma: "van" }
+      - { t: "ezért", g: "so", lemma: "ezért" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "az", g: "one (a citizen)", lemma: "az" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "születésed", g: "your birth", lemma: "születés", parts: ["születés", "ed"] }
+      - { t: "óta", g: "since", lemma: "óta" }
+  - id: s9
+    hu: "– És nem vehetik el tőlem?"
+    en: "\"And they can't take it away from me?\""
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vehetik", g: "they can take", lemma: "vehet" }
+      - { t: "el", g: "away", lemma: "el" }
+      - { t: "tőlem", g: "from me", lemma: "tőle" }
+  - id: s9b
+    hu: "– Nem. Ezt az Alaptörvény mondja ki."
+    en: "\"No. The Fundamental Law says so.\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem", pos: "adv" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Alaptörvény", g: "Fundamental Law", name: true }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "ki", g: "out (with mondja: states)", lemma: "ki", pos: "adv" }
+  - id: s10
+    hu: "– Én meg egész délelőtt sírtam!"
+    en: "\"And I've been crying all morning!\""
+    paragraph: true
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "meg", g: "and (while)", lemma: "meg", pos: "conj" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "délelőtt", g: "morning", lemma: "délelőtt" }
+      - { t: "sírtam", g: "I was crying", lemma: "sír", parts: ["sír", "t", "am"] }
+  - id: s11
+    hu: "– Lemondani lehet róla – mondja Erzsi. – Például akkor, ha külföldre költöztél, és egy másik ország állampolgára is vagy."
+    en: "\"You can give it up,\" says Erzsi. \"For example, if you have moved abroad and are a citizen of another country too.\""
+    paragraph: true
+    tokens:
+      - { t: "Lemondani", g: "to give up", lemma: "lemond", parts: ["Lemond", "ani"] }
+      - { t: "lehet", g: "it is possible", lemma: "lehet" }
+      - { t: "róla", g: "it (with lemondani: give it up)", lemma: "róla" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Erzsi", g: "Erzsi", name: true }
+      - { t: "Például", g: "for example", lemma: "például" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "külföldre", g: "abroad", lemma: "külföld", parts: ["külföld", "re"] }
+      - { t: "költöztél", g: "you moved", lemma: "költözik", parts: ["költöz", "t", "él"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other (with egy: another)", lemma: "másik" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "állampolgára", g: "citizen of", lemma: "állampolgár", parts: ["állampolgár", "a"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s12
+    hu: "– Akkor írásban kell nyilatkoznod a köztársasági elnöknek."
+    en: "\"Then you have to make a written declaration to the President of the Republic.\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "írásban", g: "in writing", lemma: "írás", parts: ["írás", "ban"] }
+      - { t: "kell", g: "(you) must", lemma: "kell" }
+      - { t: "nyilatkoznod", g: "make a declaration (for you to)", lemma: "nyilatkozik", parts: ["nyilatkoz", "nod"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "köztársasági", g: "of the republic", lemma: "köztársasági" }
+      - { t: "elnöknek", g: "to the president", lemma: "elnök", parts: ["elnök", "nek"] }
+  - id: s13
+    hu: "– Nem írok én senkinek! – kiált Pali bácsi. – Jó nekem így!"
+    en: "\"I'm not writing to anybody!\" shouts Uncle Pali. \"I'm fine as I am!\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "írok", g: "I write", lemma: "ír", parts: ["ír", "ok"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "senkinek", g: "to anybody (nobody)", lemma: "senki", parts: ["senki", "nek"] }
+      - { t: "kiált", g: "shouts", lemma: "kiált" }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "nekem", g: "for me", lemma: "én" }
+      - { t: "így", g: "like this", lemma: "így" }
+  - id: s14
+    hu: "– Van érvényes személyi igazolványod?"
+    en: "\"Have you got a valid identity card?\""
+    paragraph: true
+    tokens:
+      - { t: "Van", g: "have you got (is there)", lemma: "van" }
+      - { t: "érvényes", g: "valid", lemma: "érvényes" }
+      - { t: "személyi", g: "identity (personal)", lemma: "személyi" }
+      - { t: "igazolványod", g: "card (yours)", lemma: "igazolvány", parts: ["igazolvány", "od"] }
+  - id: s14b
+    hu: "– Persze, itt van a zsebemben."
+    en: "\"Of course, it's here in my pocket.\""
+    paragraph: true
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "(it) is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebemben", g: "in my pocket", lemma: "zseb", parts: ["zseb", "em", "ben"] }
+  - id: s15
+    hu: "– Akkor miért keresed az útleveledet? Bécsbe a személyi igazolvány is elég. Az is igazolja az állampolgárságodat."
+    en: "\"Then why are you looking for your passport? An identity card is enough for Vienna. That proves your citizenship too.\""
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "keresed", g: "are you looking for", lemma: "keres", parts: ["keres", "ed"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "útleveledet", g: "your passport (object)", lemma: "útlevél" }
+      - { t: "Bécsbe", g: "to Vienna", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "személyi", g: "identity (personal)", lemma: "személyi" }
+      - { t: "igazolvány", g: "card", lemma: "igazolvány" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "igazolja", g: "proves", lemma: "igazol" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állampolgárságodat", g: "your citizenship (object)", lemma: "állampolgárság", parts: ["állampolgárság", "od", "at"] }
+  - id: s16
+    hu: "Pali bácsi megcsókolja az igazolványt. – Erzsi, te egy csoda vagy! Kérsz egy kávét?"
+    en: "Uncle Pali kisses the card. \"Erzsi, you're a wonder! Would you like a coffee?\""
+    paragraph: true
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "megcsókolja", g: "kisses", lemma: "megcsókol", checked: "meg and csókol (to kiss), third person singular present, definite" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "igazolványt", g: "card (object)", lemma: "igazolvány", parts: ["igazolvány", "t"] }
+      - { t: "Erzsi", g: "Erzsi", name: true }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csoda", g: "wonder", lemma: "csoda" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+  - id: s17
+    hu: "Másnap délben leszáll a vonatról Bécsben. A lánya, Anna már várja."
+    en: "The next day at noon he gets off the train in Vienna. His daughter, Anna, is already waiting for him."
+    paragraph: true
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "délben", g: "at noon", lemma: "dél", parts: ["dél", "ben"] }
+      - { t: "leszáll", g: "gets off", lemma: "leszáll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonatról", g: "from the train", lemma: "vonat", parts: ["vonat", "ról"] }
+      - { t: "Bécsben", g: "in Vienna", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lánya", g: "his daughter", lemma: "lány", parts: ["lány", "a"] }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "várja", g: "is waiting for him", lemma: "vár" }
+  - id: s18
+    hu: "– Apa, de jó, hogy itt vagy! Nálam van valami, ami a tiéd."
+    en: "\"Dad, it's so good that you're here! I have something that's yours.\""
+    paragraph: true
+    tokens:
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "de", g: "so (how)", lemma: "de" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "Nálam", g: "with me", lemma: "nála" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "ami", g: "that (which)", lemma: "ami" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tiéd", g: "yours", lemma: "tiéd" }
+  - id: s19
+    hu: "Anna egy útlevelet vesz elő a táskájából. – Karácsonykor itt felejtetted."
+    en: "Anna takes a passport out of her bag. \"You left it here at Christmas.\""
+    paragraph: true
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "útlevelet", g: "passport (object)", lemma: "útlevél" }
+      - { t: "vesz", g: "takes (with elő: takes out)", lemma: "vesz" }
+      - { t: "elő", g: "out", lemma: "elő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskájából", g: "out of her bag", lemma: "táska", parts: ["táská", "já", "ból"] }
+      - { t: "Karácsonykor", g: "at Christmas", lemma: "karácsony", parts: ["Karácsony", "kor"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "felejtetted", g: "you left (forgot)", lemma: "felejt", parts: ["felejt", "ett", "ed"] }
+  - id: s20
+    hu: "– Karácsonykor? És akkor hogyan mentem haza?"
+    en: "\"At Christmas? And how did I get home then?\""
+    paragraph: true
+    tokens:
+      - { t: "Karácsonykor", g: "at Christmas", lemma: "karácsony", parts: ["Karácsony", "kor"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "hogyan", g: "how", lemma: "hogyan" }
+      - { t: "mentem", g: "did I go", lemma: "megy" }
+      - { t: "haza", g: "home", lemma: "haza" }
+  - id: s21
+    hu: "– A személyi igazolványoddal, apa. Mint mindig."
+    en: "\"With your identity card, Dad. As always.\""
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "személyi", g: "identity (personal)", lemma: "személyi" }
+      - { t: "igazolványoddal", g: "with your card", lemma: "igazolvány", parts: ["igazolvány", "od", "dal"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "Mint", g: "as", lemma: "mint" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+  - id: s22
+    hu: "Pali bácsi felhívja Erzsit. – Megvan az útlevelem! Újra magyar vagyok!"
+    en: "Uncle Pali rings Erzsi. \"I've found my passport! I'm Hungarian again!\""
+    paragraph: true
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "felhívja", g: "calls", lemma: "felhív" }
+      - { t: "Erzsit", g: "Erzsi (object)", name: true }
+      - { t: "Megvan", g: "(it) is found (there it is)", lemma: "megvan" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "útlevelem", g: "my passport", lemma: "útlevél", parts: ["útlevel", "em"] }
+      - { t: "Újra", g: "again", lemma: "újra" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s23
+    hu: "– Gratulálok – nevet Erzsi. – És hol van a személyi igazolványod?"
+    en: "\"Congratulations,\" laughs Erzsi. \"And where is your identity card?\""
+    paragraph: true
+    tokens:
+      - { t: "Gratulálok", g: "congratulations (I congratulate)", lemma: "gratulál", parts: ["Gratulál", "ok"] }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "Erzsi", g: "Erzsi", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "személyi", g: "identity (personal)", lemma: "személyi" }
+      - { t: "igazolványod", g: "card (yours)", lemma: "igazolvány", parts: ["igazolvány", "od"] }
+  - id: s24
+    hu: "Pali bácsi a zsebébe nyúl. A zsebe üres."
+    en: "Uncle Pali reaches into his pocket. His pocket is empty."
+    paragraph: true
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebébe", g: "into his pocket", lemma: "zseb", parts: ["zseb", "é", "be"] }
+      - { t: "nyúl", g: "reaches", lemma: "nyúl", pos: "verb" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zsebe", g: "his pocket", lemma: "zseb", parts: ["zseb", "e"] }
+      - { t: "üres", g: "empty", lemma: "üres" }
+  - id: s25
+    hu: "– Erzsi – mondja halkan –, nagy baj van."
+    en: "\"Erzsi,\" he says quietly, \"I'm in big trouble.\""
+    paragraph: true
+    tokens:
+      - { t: "Erzsi", g: "Erzsi", name: true }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "van", g: "there is", lemma: "van" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért gondolja Pali bácsi, hogy már nem magyar?"
+      options: ["Mert Bécsben lakik.", "Mert elveszett az útlevele.", "Mert írt a köztársasági elnöknek."]
+      correctIndex: 1
+  - id: q2
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az útlevél csak ___, hogy valaki magyar állampolgár."
+      options: ["igazolja", "eldönti", "elfelejti"]
+      correct: "igazolja"
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mivel utazhat Pali bácsi Bécsbe útlevél nélkül?"
+      options: ["Egy levéllel", "Erzsi igazolványával", "A személyi igazolványával"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt az útlevél?"
+      options: ["Annánál, Bécsben", "A hűtőben", "Pali bácsi zsebében"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Elveszett az útlevelem.", en: "My passport is lost." }
+  - { n: 2, hu: "Kérsz egy kávét?", en: "Would you like a coffee?" }
+  - { n: 3, hu: "Nagy baj van.", en: "I'm in big trouble." }

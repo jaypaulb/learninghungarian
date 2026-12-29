@@ -1,0 +1,42 @@
+id: citizenship-mock-4
+exam: citizenship
+title: Citizenship mock exam 4
+description: This paper has the official 60 minutes. The number of questions, their types, the points and the pass mark are our own, because the official ones are not published.
+version: 1
+status: reviewed
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes
+sources:
+- docs/exams/citizenship.md
+passRule:
+- id: pass
+  label: At least 27 of 45 points
+  minPoints: 27
+sections:
+- id: questions
+  kind: quiz
+  title: Questions
+  minutes: 60
+  points: 45
+  fromBank:
+  - europe-14
+  - europe-19
+  - emblems-14
+  - emblems-19
+  - turning-points-14
+  - turning-points-19
+  - arts-sciences-14
+  - arts-sciences-19
+  - literature-14
+  - literature-19
+  - state-institutions-14
+  - state-institutions-19
+  - administration-14
+  - administration-19
+  - civic-rights-14
+  - civic-rights-19
+  - citizenship-14
+  - citizenship-19

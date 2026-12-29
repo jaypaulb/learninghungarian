@@ -1,0 +1,482 @@
+id: story-ot-nev-egy-utca
+title: "Öt név, egy utca"
+titleEn: "Five names, one street"
+level: B1
+series: hungary
+position: 21
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["pince", "forradalom", "ifjúság", "világháború", "szovjet", "népköztársaság", "lever"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Wikipedia, Andrássy út (its names: Sugárút, from 1886 Andrássy út, from 1950 Sztálin út, from October 1956 Magyar Ifjúság útja, from 1957 Népköztársaság útja, from 1990 Andrássy út; the underground runs below it): https://hu.wikipedia.org/wiki/Andr%C3%A1ssy_%C3%BAt"
+  - "Wikipedia, 1-es metró (Budapest) (opened in 1896, the first on the continent; the one in London is older): https://hu.wikipedia.org/wiki/1-es_metr%C3%B3_(Budapest)"
+  - "Budapest Government Office, study guide of September 2026 (the Compromise of 1867, Austria-Hungary and the growth that followed; the losses of 1920; Budapest in the Second World War; Mátyás Rákosi, 1956, János Kádár; the free elections of 1990): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Margit néni ma kilencvenöt éves. Az unokája, Dóri a metróval viszi el egy kávéházba."
+    en: "Aunt Margit is ninety-five today. Her granddaughter Dóri is taking her to a café by metro."
+    tokens:
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "néni", g: "auntie (said to an older woman)", lemma: "néni" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "kilencvenöt", g: "ninety-five", lemma: "kilencvenöt" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "unokája", g: "her granddaughter", lemma: "unoka", parts: ["unoká", "ja"] }
+      - { t: "Dóri", g: "Dóri", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "metróval", g: "by metro", lemma: "metró", parts: ["metró", "val"] }
+      - { t: "viszi", g: "is taking her", lemma: "visz", parts: ["visz", "i"] }
+      - { t: "el", g: "away (with viszi: is taking her somewhere)", lemma: "el" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávéházba", g: "to a café", lemma: "kávéház", parts: ["kávéház", "ba"] }
+  - id: s2
+    hu: "Margit néni ezt a kis sárga metrót szereti a legjobban."
+    en: "Aunt Margit likes this little yellow metro line best."
+    tokens:
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "metrót", g: "metro line (object)", lemma: "metró", parts: ["metró", "t"] }
+      - { t: "szereti", g: "likes", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legjobban", g: "best", lemma: "jól" }
+  - id: s3
+    hu: "– Tudod, hogy ez a metró még nálam is idősebb? – kérdezi. – 1896-ban nyitották meg. Európában csak a londoni régebbi."
+    en: "\"Do you know that this metro line is even older than I am?\" she asks. \"It was opened in 1896. In Europe only the one in London is older.\""
+    paragraph: true
+    tokens:
+      - { t: "Tudod", g: "you know", lemma: "tud", parts: ["Tud", "od"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "metró", g: "metro line", lemma: "metró" }
+      - { t: "még", g: "even", lemma: "még" }
+      - { t: "nálam", g: "than I am", lemma: "nála" }
+      - { t: "is", g: "(with még: even)", lemma: "is" }
+      - { t: "idősebb", g: "older", lemma: "idős", parts: ["idős", "ebb"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "1896-ban", g: "in 1896", lemma: "1896", checked: "a number in figures with its case ending" }
+      - { t: "nyitották", g: "they opened (it)", lemma: "nyit", parts: ["nyit", "ott", "ák"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "Európában", g: "in Europe", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "londoni", g: "the one in London", lemma: "londoni", checked: "London with -i: of London, the London one" }
+      - { t: "régebbi", g: "older", lemma: "régi" }
+  - id: s4
+    hu: "– Milyen volt akkor az ország? – kérdezi Dóri."
+    en: "\"What was the country like then?\" asks Dóri."
+    paragraph: true
+    tokens:
+      - { t: "Milyen", g: "what (was it) like", lemma: "milyen" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Dóri", g: "Dóri", name: true }
+  - id: s5
+    hu: "– 1867-ben Magyarország és Ausztria megegyezett. Néhány ügyet együtt intéztek, de mindkét országnak saját kormánya volt. Az ország akkoriban gyorsan fejlődött."
+    en: "\"In 1867 Hungary and Austria came to an agreement. They managed some affairs together, but each country had its own government. The country was developing fast in those days.\""
+    paragraph: true
+    tokens:
+      - { t: "1867-ben", g: "in 1867", lemma: "1867", checked: "a number in figures with its case ending" }
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Ausztria", g: "Austria", name: true }
+      - { t: "megegyezett", g: "came to an agreement", lemma: "megegyezik", parts: ["megegyez", "ett"] }
+      - { t: "Néhány", g: "a few", lemma: "néhány" }
+      - { t: "ügyet", g: "matters (object)", lemma: "ügy", parts: ["ügy", "et"] }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "intéztek", g: "they managed", lemma: "intéz" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "mindkét", g: "both", lemma: "mindkét" }
+      - { t: "országnak", g: "countries (had)", lemma: "ország", parts: ["ország", "nak"] }
+      - { t: "saját", g: "own", lemma: "saját" }
+      - { t: "kormánya", g: "government of", lemma: "kormány", parts: ["kormány", "a"] }
+      - { t: "volt", g: "there was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "akkoriban", g: "in those days", lemma: "akkoriban" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "fejlődött", g: "was developing", lemma: "fejlődik", parts: ["fejlőd", "ött"] }
+  - id: s6
+    hu: "– Aztán jött az első világháború. 1920-ban Magyarország elveszítette a területének körülbelül a kétharmadát."
+    en: "\"Then came the First World War. In 1920 Hungary lost about two thirds of its territory.\""
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "világháború", g: "world war", lemma: "világháború" }
+      - { t: "1920-ban", g: "in 1920", lemma: "1920", checked: "a number in figures with its case ending" }
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "elveszítette", g: "lost", lemma: "elveszít", parts: ["elveszít", "ett", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "területének", g: "of its territory", lemma: "terület", parts: ["terület", "é", "nek"] }
+      - { t: "körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kétharmadát", g: "two thirds of (object)", lemma: "kétharmad", parts: ["kétharmad", "á", "t"] }
+  - id: s7
+    hu: "A metró megáll, aztán megy tovább. Fölöttük az Andrássy út van."
+    en: "The train stops, then moves on. Above them is Andrássy Avenue."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "metró", g: "underground train", lemma: "metró" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "megy", g: "moves (goes)", lemma: "megy" }
+      - { t: "tovább", g: "further", lemma: "tovább", pos: "adv" }
+      - { t: "Fölöttük", g: "above them", lemma: "fölötte" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Andrássy", g: "Andrássy", name: true }
+      - { t: "út", g: "avenue", lemma: "út" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s8
+    hu: "– Én itt születtem, ebben az utcában – mondja Margit néni. – A második világháborúban hetekig a pincében laktunk."
+    en: "\"I was born here, in this street,\" says Aunt Margit. \"In the Second World War we lived in the cellar for weeks.\""
+    paragraph: true
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "születtem", g: "I was born", lemma: "születik", parts: ["szület", "t", "em"] }
+      - { t: "ebben", g: "in this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utcában", g: "in the street", lemma: "utca", parts: ["utcá", "ban"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "világháborúban", g: "in the world war", lemma: "világháború", parts: ["világháború", "ban"] }
+      - { t: "hetekig", g: "for weeks", lemma: "hét" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pincében", g: "in the cellar", lemma: "pince", parts: ["pincé", "ben"] }
+      - { t: "laktunk", g: "we lived", lemma: "lakik", parts: ["lak", "t", "unk"] }
+  - id: s9
+    hu: "– A házunk megmaradt. De az utca 1950-ben új nevet kapott: Sztálin út lett."
+    en: "\"Our house survived. But in 1950 the street was given a new name: it became Stalin Avenue.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "házunk", g: "our house", lemma: "ház", parts: ["ház", "unk"] }
+      - { t: "megmaradt", g: "survived (remained)", lemma: "megmarad", parts: ["megmarad", "t"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "1950-ben", g: "in 1950", lemma: "1950", checked: "a number in figures with its case ending" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "nevet", g: "name (object)", lemma: "név", pos: "noun" }
+      - { t: "kapott", g: "was given (got)", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "Sztálin", g: "Stalin", name: true }
+      - { t: "út", g: "avenue", lemma: "út" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+  - id: s10
+    hu: "– Akkor Rákosi Mátyás vezette az országot. Az emberek féltek, és halkan beszéltek."
+    en: "\"Mátyás Rákosi led the country then. People were afraid, and they spoke quietly.\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "Rákosi", g: "Rákosi", name: true }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "vezette", g: "led", lemma: "vezet", parts: ["vezet", "t", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "féltek", g: "they were afraid", lemma: "fél" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "beszéltek", g: "they spoke", lemma: "beszél" }
+  - id: s11
+    hu: "– 1956 októberében aztán kitört a forradalom. Az utca neve Magyar Ifjúság útja lett."
+    en: "\"Then in October 1956 the revolution broke out. The street became the Avenue of Hungarian Youth.\""
+    tokens:
+      - { t: "1956", g: "1956", lemma: "1956" }
+      - { t: "októberében", g: "in October", lemma: "október", parts: ["október", "é", "ben"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "kitört", g: "broke out", lemma: "kitör", parts: ["kitör", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "forradalom", g: "revolution", lemma: "forradalom" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "neve", g: "name of", lemma: "név" }
+      - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "Ifjúság", g: "youth", lemma: "ifjúság" }
+      - { t: "útja", g: "avenue of", lemma: "út", parts: ["út", "ja"] }
+      - { t: "lett", g: "became", lemma: "lesz" }
+  - id: s12
+    hu: "– Ez szép név! – mondja Dóri."
+    en: "\"That's a beautiful name!\" says Dóri."
+    paragraph: true
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Dóri", g: "Dóri", name: true }
+  - id: s13
+    hu: "– Szép volt, de rövid ideig élt. Novemberben a szovjet hadsereg leverte a forradalmat."
+    en: "\"It was beautiful, but it didn't last long. In November the Soviet army crushed the revolution.\""
+    paragraph: true
+    tokens:
+      - { t: "Szép", g: "beautiful", lemma: "szép" }
+      - { t: "volt", g: "it was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "rövid", g: "short", lemma: "rövid" }
+      - { t: "ideig", g: "for a time", lemma: "idő" }
+      - { t: "élt", g: "it lasted (lived)", lemma: "él", parts: ["él", "t"], pos: "verb" }
+      - { t: "Novemberben", g: "in November", lemma: "november", parts: ["November", "ben"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szovjet", g: "Soviet", lemma: "szovjet" }
+      - { t: "hadsereg", g: "army", lemma: "hadsereg" }
+      - { t: "leverte", g: "crushed", lemma: "lever", parts: ["lever", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "forradalmat", g: "revolution (object)", lemma: "forradalom" }
+  - id: s14
+    hu: "– A következő évben megint új táblákat tettek a házakra: Népköztársaság útja. Kádár János idejében szinte végig ez volt a neve."
+    en: "\"The next year they put new signs on the houses again: Avenue of the People's Republic. That was its name for almost all of János Kádár's time.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "következő", g: "next", lemma: "következő" }
+      - { t: "évben", g: "in the year", lemma: "év", parts: ["év", "ben"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "táblákat", g: "signs (object)", lemma: "tábla", parts: ["táblá", "k", "at"] }
+      - { t: "tettek", g: "they put", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házakra", g: "on the houses", lemma: "ház", parts: ["ház", "ak", "ra"] }
+      - { t: "Népköztársaság", g: "people's republic", lemma: "népköztársaság" }
+      - { t: "útja", g: "avenue of", lemma: "út", parts: ["út", "ja"] }
+      - { t: "Kádár", g: "Kádár", name: true }
+      - { t: "János", g: "János", name: true }
+      - { t: "idejében", g: "in the time of", lemma: "idő" }
+      - { t: "szinte", g: "almost", lemma: "szinte" }
+      - { t: "végig", g: "all through", lemma: "végig" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "neve", g: "its name", lemma: "név" }
+  - id: s15
+    hu: "– És mikor lett Andrássy út?"
+    en: "\"And when did it become Andrássy Avenue?\""
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mikor", g: "when", lemma: "mikor" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "Andrássy", g: "Andrássy", name: true }
+      - { t: "út", g: "avenue", lemma: "út" }
+  - id: s16
+    hu: "– Már régen is az volt, mielőtt Sztálin út lett. 1990-ben visszakapta a régi nevét. Abban az évben végre szabadon választhattunk."
+    en: "\"That's what it was long ago too, before it became Stalin Avenue. In 1990 it got its old name back. That year we could vote freely at last.\""
+    paragraph: true
+    tokens:
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "régen", g: "long ago", lemma: "régen" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "volt", g: "it was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "mielőtt", g: "before", lemma: "mielőtt" }
+      - { t: "Sztálin", g: "Stalin", name: true }
+      - { t: "út", g: "avenue", lemma: "út" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "1990-ben", g: "in 1990", lemma: "1990", checked: "a number in figures with its case ending" }
+      - { t: "visszakapta", g: "it got back", lemma: "visszakap", parts: ["visszakap", "t", "a"], checked: "vissza (back) and kap (to get), third person singular past, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "nevét", g: "its name (object)", lemma: "név" }
+      - { t: "Abban", g: "in that", lemma: "az" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "évben", g: "in (that) year", lemma: "év", parts: ["év", "ben"] }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "szabadon", g: "freely", lemma: "szabadon", pos: "adv" }
+      - { t: "választhattunk", g: "we could vote (choose)", lemma: "választhat" }
+  - id: s17
+    hu: "Dóri az ujjain számol. – Andrássy, Sztálin, Magyar Ifjúság, Népköztársaság. Ez négy név."
+    en: "Dóri counts on her fingers. \"Andrássy, Stalin, Hungarian Youth, People's Republic. That's four names.\""
+    paragraph: true
+    tokens:
+      - { t: "Dóri", g: "Dóri", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ujjain", g: "on her fingers", lemma: "ujj", parts: ["ujj", "ai", "n"] }
+      - { t: "számol", g: "counts", lemma: "számol" }
+      - { t: "Andrássy", g: "Andrássy", name: true }
+      - { t: "Sztálin", g: "Stalin", name: true }
+      - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "Ifjúság", g: "youth", lemma: "ifjúság" }
+      - { t: "Népköztársaság", g: "people's republic", lemma: "népköztársaság" }
+      - { t: "Ez", g: "that (this)", lemma: "ez" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "név", g: "name", lemma: "név" }
+  - id: s18
+    hu: "– Öt! A legelső neve egyszerűen Sugárút volt. De azt már én sem láttam."
+    en: "\"Five! Its very first name was simply Sugárút, the Avenue. But even I never saw that.\""
+    paragraph: true
+    tokens:
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "legelső", g: "very first", lemma: "legelső" }
+      - { t: "neve", g: "its name", lemma: "név" }
+      - { t: "egyszerűen", g: "simply", lemma: "egyszerűen" }
+      - { t: "Sugárút", g: "Avenue", name: true }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "már", g: "by then (with én sem: not even I)", lemma: "már" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "láttam", g: "I saw", lemma: "lát", parts: ["lát", "t", "am"] }
+  - id: s19
+    hu: "– A barátnőm Amerikában élt, és leveleket írt nekem – meséli Margit néni. – Egyszer ezt kérdezte: „Miért költözöl ilyen gyakran?”"
+    en: "\"My friend lived in America and wrote me letters,\" says Aunt Margit. \"Once she asked me why I moved house so often.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "barátnőm", g: "my (woman) friend", lemma: "barátnő", parts: ["barátnő", "m"] }
+      - { t: "Amerikában", g: "in America", name: true }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leveleket", g: "letters (object)", lemma: "levél" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "nekem", g: "to me", lemma: "én" }
+      - { t: "meséli", g: "she tells", lemma: "mesél", parts: ["mesél", "i"] }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Egyszer", g: "once", lemma: "egyszer" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "költözöl", g: "do you move house", lemma: "költözik", parts: ["költöz", "öl"] }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "gyakran", g: "often", lemma: "gyakran" }
+  - id: s20
+    hu: "Dóri nevet. – És te mit írtál neki?"
+    en: "Dóri laughs. \"And what did you write to her?\""
+    paragraph: true
+    tokens:
+      - { t: "Dóri", g: "Dóri", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "írtál", g: "did you write", lemma: "ír", parts: ["ír", "t", "ál"], pos: "verb" }
+      - { t: "neki", g: "to her", lemma: "ő" }
+  - id: s21
+    hu: "– Azt, hogy én egész életemben ugyanabban a házban laktam. Csak az utca költözött."
+    en: "\"That I had lived in the same house all my life. It was only the street that moved.\""
+    paragraph: true
+    tokens:
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "életemben", g: "in my life", lemma: "élet", parts: ["élet", "em", "ben"] }
+      - { t: "ugyanabban", g: "in the same", lemma: "ugyanaz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "in the house", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "laktam", g: "I lived", lemma: "lakik", parts: ["lak", "t", "am"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "költözött", g: "moved", lemma: "költözik", parts: ["költöz", "ött"] }
+  - id: s22
+    hu: "A metró megint megáll. Dóri segít a nagymamájának felmenni a lépcsőn."
+    en: "The train stops again. Dóri helps her grandmother up the stairs."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "metró", g: "underground train", lemma: "metró" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "Dóri", g: "Dóri", name: true }
+      - { t: "segít", g: "helps", lemma: "segít" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymamájának", g: "her grandmother (to)", lemma: "nagymama", parts: ["nagymamá", "já", "nak"] }
+      - { t: "felmenni", g: "to go up", lemma: "felmegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "on the stairs", lemma: "lépcső", parts: ["lépcső", "n"] }
+  - id: s23
+    hu: "Fent süt a nap. Margit néni megáll a régi háza előtt."
+    en: "Up above the sun is shining. Aunt Margit stops in front of her old house."
+    tokens:
+      - { t: "Fent", g: "up above", lemma: "fent" }
+      - { t: "süt", g: "shines", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "háza", g: "her house", lemma: "ház", parts: ["ház", "a"] }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s24
+    hu: "– És te hogy hívtad ezt az utcát, nagymama? – kérdezi Dóri."
+    en: "\"And what did you call this street, Grandma?\" asks Dóri."
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "hogy", g: "how (what)", lemma: "hogy", pos: "adv" }
+      - { t: "hívtad", g: "did you call", lemma: "hív", parts: ["hív", "t", "ad"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utcát", g: "street (object)", lemma: "utca", parts: ["utcá", "t"] }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Dóri", g: "Dóri", name: true }
+  - id: s25
+    hu: "– Én? Mindig ugyanúgy – feleli Margit néni. – Otthon."
+    en: "\"Me? Always the same thing,\" answers Aunt Margit. \"Home.\""
+    paragraph: true
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "ugyanúgy", g: "the same way", lemma: "ugyanúgy" }
+      - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Otthon", g: "home", lemma: "otthon", pos: "noun" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor nyitották meg a kis sárga metrót?"
+      options: ["1867-ben", "1896-ban", "1920-ban"]
+      correctIndex: 1
+  - id: q2
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "1950-ben az utca neve ___ út lett."
+      options: ["Sztálin", "Andrássy", "Kádár"]
+      correct: "Sztálin"
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi történt 1990-ben?"
+      options: ["Kitört a forradalom.", "Az utca visszakapta a régi nevét.", "Margit néni elköltözött."]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol lakott Margit néni egész életében?"
+      options: ["Amerikában", "Mindig másik utcában", "Ugyanabban a házban"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Miért költözöl ilyen gyakran?", en: "Why do you move house so often?" }
+  - { n: 2, hu: "És te mit írtál neki?", en: "And what did you write to her?" }
+  - { n: 3, hu: "Én itt születtem.", en: "I was born here." }
