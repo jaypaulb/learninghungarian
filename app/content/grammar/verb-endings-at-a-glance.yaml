@@ -26,17 +26,18 @@ blocks:
       text: >-
         First choose the column: what happens now, what happened, what would happen, or a command.
         Then choose the row: the person, and whether the object is definite (the book, it) or
-        indefinite (a book, or no object). Me, us and the informal you (te or
-        ti) usually count as indefinite, the polite Ön as definite: Várom Önt (I am waiting for you).
+        indefinite (a book, or no object). Me, us and the informal you (téged, titeket) usually
+        count as indefinite, the polite Önt as definite: Várom Önt (I am waiting for you).
   - type: prose
     payload:
       text: >-
         Where a cell has several shapes, the vowels of the verb usually choose. A verb that ends in
         two consonants or in -ít takes an extra vowel before some endings: segítesz (you help),
-        segítenek (they help). The past often has a vowel and -tt only for he or she: olvasott, but
-        olvastam (I read). Some verbs keep them in every person: segítettem (I helped). After -s, -sz and -z the j of the definite endings and
-        of the commands changes: olvas, olvassa (reads it). Verbs in -t change it only in the
-        command forms, also used after some kinds of hogy (that).
+        segítenek (they help). The past often has a vowel and -tt only in the indefinite he or she
+        form: olvasott, but olvastam (I read). Some verbs keep them in every person: segítettem (I
+        helped). After -s, -sz, -z the j of the definite endings and of the commands changes:
+        olvas, olvassa (reads it). Verbs in -t change it only in the command forms, also used after
+        some kinds of hogy (that).
   - type: prose
     payload:
       text: >-

@@ -25,7 +25,7 @@ hungarianInEnglish:
   - "Láttam egy filmet"
   - "Láttam a filmet"
   - "Láttak egy filmet"
-  - "Láttam Önt"
+  - "Láttuk Önt"
 blocks:
   - type: prose
     payload:
@@ -34,9 +34,10 @@ blocks:
         as a könyvet (the book), Annát (Anna) or ezt (this), use the set in the table: Anna
         olvasta a könyvet (Anna read the book). If it is not, or if it is engem (me), téged (you)
         or another word for me, us or the informal you, use the other: Anna olvasott egy könyvet
-        (Anna read a book). When I do something to the informal you (te or ti), the ending after the
-        past mark is -alak or -elek: láttalak (I saw you), kerestelek (I looked for you). The
-        polite Ön takes the set in the table: Láttam Önt (I saw you).
+        (Anna read a book). When the subject is I and the object the informal you (téged or
+        titeket), the ending after the past mark is -alak or -elek: láttalak (I saw you),
+        kerestelek (I looked for you). The polite Önt takes the set in the table: Láttuk Önt (We
+        saw you).
   - type: prose
     payload:
       text: >-

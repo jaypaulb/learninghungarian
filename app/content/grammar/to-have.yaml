@@ -50,7 +50,7 @@ blocks:
   - type: table
     lang: [en, hu, hu]
     payload:
-      headers: ["Person", "Has a car", "Has no car"]
+      headers: ["Person", "With a car", "Without a car"]
       handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
       audioColumns: [1, 2]
       rows:
