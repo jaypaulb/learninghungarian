@@ -78,7 +78,7 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 19. A dinner with too few chairs (`A1/tiz-szek`).
 20. New neighbours on the fourth floor (`A1/az-uj-szomszedok`).
 
-Episodes 21 to 45 are kept for level A2.
+Episodes 21 to 45 are level A2: see "A2 episodes" below.
 
 46. The heating and the repairman (`B1/mindjart-jovok`).
 47. At the bank: "mother's name?" (`B1/anyja-neve`).
@@ -100,7 +100,7 @@ Episodes 21 to 45 are kept for level A2.
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
-## A2 episodes (21 to 42)
+## A2 episodes (21 to 45)
 
 These episodes come after a second summer: the family has now been in Budapest for more than a year.
 
@@ -128,6 +128,9 @@ Facts:
 - Episode 40: In November Kati néni knitted David a big green pullover. He washed it in hot water, and Paprika wears it now. David got a new one in December.
 - Episode 41: David sat down to dinner one floor too high. Zsófi and Péter have a blue sofa, and two children eat with them that evening.
 - Episode 42: In December the seven people of Emma's office drew names, and every paper said Szabó, because Mr Szabó signs everything. Emma has a blue scarf.
+- Episode 43: The Christmas fish got a name, Béla, and was put into the Danube. They ate pancakes.
+- Episode 44: Kati néni's old wall clock has stopped at ten. The house missed midnight on New Year's Eve and kept Grandma's an hour later.
+- Episode 45: In January an Englishman with a dictionary took David for a Hungarian.
 
 Order:
 
@@ -153,6 +156,9 @@ Order:
 40. The pullover (`A2/a-pulover`).
 41. The fourth floor (`A2/a-negyedik-emelet`).
 42. Seven presents (`A2/het-ajandek`).
+43. A fish in the bath (`A2/hal-a-kadban`).
+44. Two midnights (`A2/ket-ejfel`).
+45. The tourist (`A2/a-turista`).
 
 ## Tone
 

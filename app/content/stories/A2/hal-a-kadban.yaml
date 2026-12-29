@@ -1,0 +1,342 @@
+id: story-hal-a-kadban
+title: "Hal a kádban"
+titleEn: "A fish in the bath"
+level: A2
+series: budapest
+position: 43
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "vödör", "úszik" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Karácsony előtt egy reggel Kati néni kopogott. Egy nagy vödör volt nála."
+    en: "One morning before Christmas Auntie Kati knocked. She had a big bucket with her."
+    tokens:
+      - { t: "Karácsony", g: "Christmas", lemma: "karácsony" }
+      - { t: "előtt", g: "before", lemma: "előtt" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "reggel", g: "morning", lemma: "reggel", pos: noun }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "vödör", g: "bucket", lemma: "vödör" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with her", lemma: "nála" }
+  - id: s2
+    hu: "– Itt a vacsora! – mondta."
+    en: "\"Here's the dinner!\" she said."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s3
+    hu: "Emma a vödörbe nézett. – De ez a hal él!"
+    en: "Emma looked into the bucket. \"But this fish is alive!\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vödörbe", g: "bucket + into", lemma: "vödör", parts: ["vödör", "be"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: noun }
+      - { t: "él", g: "is alive, lives", lemma: "él", pos: verb }
+  - id: s4
+    hu: "– Persze! – mondta Kati néni. – Karácsonykor halat eszünk. Ma még úszik egy kicsit."
+    en: "\"Of course!\" said Auntie Kati. \"At Christmas we eat fish. It'll swim a little longer today.\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Karácsonykor", g: "Christmas + at", lemma: "karácsony", parts: ["Karácsony", "kor"] }
+      - { t: "halat", g: "fish (object)", lemma: "hal", parts: ["hal", "at"], pos: noun }
+      - { t: "eszünk", g: "we eat", lemma: "eszik", parts: ["esz", "ünk"] }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "úszik", g: "swims", lemma: "úszik" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s5
+    hu: "Így a hal a kádban úszott, David pedig nem tudott fürödni."
+    en: "So the fish swam in the bath, and David couldn't have a bath."
+    tokens:
+      - { t: "Így", g: "so", lemma: "így" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: noun }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kádban", g: "bathtub + in", lemma: "kád", parts: ["kád", "ban"] }
+      - { t: "úszott", g: "was swimming", lemma: "úszik", parts: ["úsz", "ott"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudott", g: "could, was able", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "fürödni", g: "to have a bath", lemma: "fürdik", parts: ["füröd", "ni"] }
+  - id: s6
+    hu: "Lili egész nap a kád mellett ült."
+    en: "Lili sat beside the bath all day."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "egész", g: "whole, all", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kád", g: "bathtub", lemma: "kád" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+  - id: s7
+    hu: "Paprika is ott ült. Ő is nagyon szerette a halat."
+    en: "Paprika sat there too. He loved the fish as well."
+    tokens:
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szerette", g: "liked", lemma: "szeret", parts: ["szeret", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "halat", g: "fish (object)", lemma: "hal", parts: ["hal", "at"], pos: noun }
+  - id: s8
+    hu: "– Béla szereti a kenyeret – mondta Lili este."
+    en: "\"Béla likes bread,\" said Lili in the evening."
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "szereti", g: "likes", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kenyeret", g: "bread (object)", lemma: "kenyér", parts: ["kenyer", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "este", g: "in the evening", lemma: "este" }
+  - id: s9
+    hu: "– Ki az a Béla? – kérdezte David."
+    en: "\"Who's Béla?\" asked David."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s10
+    hu: "– A hal – mondta Lili."
+    en: "\"The fish,\" said Lili."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: noun }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s11
+    hu: "Emma Davidre nézett. – Jaj! – mondta. – Már van neve!"
+    en: "Emma looked at David. \"Oh dear!\" she said. \"It already has a name!\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Davidre", g: "at David", name: true }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "neve", g: "its name", lemma: "név", parts: ["nev", "e"] }
+  - id: s12
+    hu: "Másnap megint jött Kati néni. Egy nagy kés volt nála."
+    en: "The next day Auntie Kati came again. She had a big knife with her."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kés", g: "knife", lemma: "kés" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with her", lemma: "nála" }
+  - id: s13
+    hu: "Lili a fürdőszoba ajtaja előtt állt."
+    en: "Lili stood in front of the bathroom door."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszoba", g: "bathroom", lemma: "fürdőszoba" }
+      - { t: "ajtaja", g: "its door", lemma: "ajtó", parts: ["ajta", "ja"] }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s14
+    hu: "– Béla most alszik – mondta. – A vödör nincs itt."
+    en: "\"Béla is asleep now,\" she said. \"The bucket isn't here.\""
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "alszik", g: "is asleep", lemma: "alszik" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vödör", g: "bucket", lemma: "vödör" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s15
+    hu: "– Béla? – kérdezte Kati néni. Bement, és a kádba nézett."
+    en: "\"Béla?\" asked Auntie Kati. She went in and looked into the bath."
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Bement", g: "went in", lemma: "bemegy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kádba", g: "bathtub + into", lemma: "kád", parts: ["kád", "ba"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s16
+    hu: "A hal Kati nénire nézett. Kati néni a halra nézett."
+    en: "The fish looked at Auntie Kati. Auntie Kati looked at the fish."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: noun }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "nénire", g: "auntie + at", lemma: "néni", parts: ["néni", "re"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "halra", g: "fish + at", lemma: "hal", parts: ["hal", "ra"], pos: noun }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s17
+    hu: "Aztán eltette a kést."
+    en: "Then she put the knife away."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "eltette", g: "put away", lemma: "eltesz", parts: ["elte", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kést", g: "knife (object)", lemma: "kés", parts: ["kés", "t"] }
+  - id: s18
+    hu: "– Egy Bélát nem lehet megenni – mondta."
+    en: "\"You can't eat a Béla,\" she said."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "Bélát", g: "Béla (object)", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "you can, may", lemma: "lehet" }
+      - { t: "megenni", g: "to eat up", lemma: "megeszik", parts: ["mege", "nni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s19
+    hu: "Délután mindenki a Dunánál állt. Esett a hó."
+    en: "In the afternoon everybody stood by the Danube. It was snowing."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Dunánál", g: "by the Danube", name: true }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Esett", g: "was falling", lemma: "esik", parts: ["Es", "ett"], tags: [3sg, indefinite, past] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+  - id: s20
+    hu: "– Boldog karácsonyt, Béla! – mondta Lili. Csobb!"
+    en: "\"Merry Christmas, Béla!\" said Lili. Splash!"
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "karácsonyt", g: "Christmas (object)", lemma: "karácsony", parts: ["karácsony", "t"] }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Csobb", g: "splash", sound: true }
+  - id: s21
+    hu: "Este Kati néninél meleg volt, és a szobában egy szép karácsonyfa állt."
+    en: "In the evening it was warm at Auntie Kati's, and there was a lovely Christmas tree in the room."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néninél", g: "auntie + at", lemma: "néni", parts: ["néni", "nél"] }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szobában", g: "room + in", lemma: "szoba", parts: ["szobá", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "karácsonyfa", g: "Christmas tree", lemma: "karácsonyfa" }
+      - { t: "állt", g: "stood", lemma: "áll", parts: ["áll", "t"] }
+  - id: s22
+    hu: "– És mi a vacsora? – kérdezte David."
+    en: "\"And what's for dinner?\" asked David."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s23
+    hu: "– Palacsinta – mondta Kati néni. – A palacsinta nem úszik."
+    en: "\"Pancakes,\" said Auntie Kati. \"Pancakes don't swim.\""
+    tokens:
+      - { t: "Palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "úszik", g: "swims", lemma: "úszik" }
+  - id: s24
+    hu: "Mindenki boldogan evett."
+    en: "Everybody ate happily."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "evett", g: "ate", lemma: "eszik", parts: ["ev", "ett"] }
+  - id: s25
+    hu: "Csak Paprika volt nagyon szomorú."
+    en: "Only Paprika was very sad."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit hozott Kati néni?"
+      options: [ "Egy halat", "Egy macskát", "Egy fát" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt Béla?"
+      options: [ "A szomszéd", "A hal", "A macska" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hova ment Béla végül?"
+      options: [ "A tengerbe", "A konyhába", "A Dunába" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt Paprika szomorú?"
+      options: [ "Mert szerette a halat.", "Mert hideg volt.", "Mert nem kapott nevet." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ki az a Béla?", en: "Who's Béla?" }
+  - { n: 2, hu: "Boldog karácsonyt!", en: "Merry Christmas!" }
+  - { n: 3, hu: "És mi a vacsora?", en: "And what's for dinner?" }
+  - { n: 4, hu: "Már van neve!", en: "It already has a name!" }
