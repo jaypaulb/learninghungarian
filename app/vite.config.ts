@@ -23,6 +23,8 @@ export default defineConfig({
     adapter: adapter(),
     preprocess: vitePreprocess(),
     version: { pollInterval: 0 },
+    // Let browsers start fetching styles and scripts before parsing the page, as in Kit 2.
+    output: { linkHeaderPreload: true },
     // Offline.svelte registers it after the page loads.
     serviceWorker: { register: false }
   }), {

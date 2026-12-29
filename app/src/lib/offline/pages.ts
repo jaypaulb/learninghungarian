@@ -4,7 +4,8 @@ import { ACCOUNT_COOKIE, NOBODY, readCookie, SHOWN_LANG_COOKIE } from '#lib/acco
 import { offlineReviews } from './enabled';
 import { withBase, type Voice } from '#lib/voice.ts';
 import { placesOf, filesIn } from './audio';
-import { all, alone, FILES, generation, get, putPage, remove, SHELL, swept, Wiped, type SavedPage } from './db';
+import { all, alone, FILES, generation, get, putPage, remove, SHELL, Wiped, type SavedPage } from './db';
+import { swept } from './sweep';
 
 /** The list itself, saved along with the first page so that it opens without a connection too. */
 export const LIST = '/offline';

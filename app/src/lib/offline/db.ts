@@ -1,7 +1,6 @@
 // What this browser keeps for use without a connection: the pages the learner saved, and answers that
 // have not reached the server. The About page describes both: change it together with this file.
 // The service worker reads it too, so nothing here may need a window when it is imported.
-import { clearSignOut, signedOutHere } from '#lib/guest-progress.ts';
 
 export type SavedPage = {
   /** The account it was saved in, as its marker (account-marker.ts), or NOBODY. Shown to no other. */
@@ -105,16 +104,3 @@ export async function wipe() {
 /** One at a time over all tabs, where the browser can do that. */
 export const alone = <T>(name: string, work: () => Promise<T>): Promise<T> =>
   globalThis.navigator?.locks ? (navigator.locks.request(name, work) as Promise<T>) : work();
-
-let sweeping: Promise<void> | undefined;
-
-/** In a page, before anything is read or written: whoever signed out here leaves nothing behind. */
-export const swept = () =>
-  (sweeping ??= (async () => {
-    if (!signedOutHere()) return;
-    await wipe();
-    clearSignOut();
-  })().catch((e) => {
-    sweeping = undefined;
-    throw e;
-  }));

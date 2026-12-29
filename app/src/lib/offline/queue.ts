@@ -1,5 +1,6 @@
 import { offlineReviews } from './enabled';
-import { all, put, remove, swept, type Waiting } from './db';
+import { all, put, remove, type Waiting } from './db';
+import { swept } from './sweep';
 
 /** In localStorage, because signing out has to know at once whether to wait (`mayWait`). */
 const MARK = 'answers-waiting';

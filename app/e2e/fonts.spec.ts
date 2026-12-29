@@ -1,6 +1,12 @@
 import { test, expect } from './helpers/test';
 import { shots } from './helpers/screens';
 
+test('a lesson preloads its stylesheet in the response header', async ({ request }) => {
+  const response = await request.get('/learn/a1-alphabet');
+  expect(response.status()).toBe(200);
+  expect(response.headers().link).toMatch(/<[^>]+\.css>; rel="preload"; as="style"/);
+});
+
 test('a Hungarian heading is drawn in Inter from this site, with no request to anyone else', async ({ page, baseURL }) => {
   const seen = new Set<string>();
   page.on('request', (r) => seen.add(r.url()));
