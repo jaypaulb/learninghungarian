@@ -32,7 +32,7 @@ export const notSetAside = (userId: string, srsItemId: SQLWrapper) =>
  */
 export function heardAsWritten(payload: unknown): boolean {
   const { front, audioUrl } = payload as { front?: string; audioUrl?: string };
-  return !!front && !!audioUrl?.endsWith(`/${createHash('sha1').update(front.trim()).digest('hex').slice(0, 20)}.mp3`);
+  return !!front && !!audioUrl?.split('?')[0].endsWith(`/${createHash('sha1').update(front.trim()).digest('hex').slice(0, 20)}.mp3`);
 }
 
 /** The item's first card by ear, due tomorrow: heard right after it was read, it would teach nothing. */

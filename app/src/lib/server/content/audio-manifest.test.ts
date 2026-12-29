@@ -53,13 +53,17 @@ describe('audio manifest', () => {
     expect(() => requireAudio(manifest, 'nem', 'single', 'here')).toThrow('missing n audio');
     addClip(manifest, { ...clip('m', 'nem'), bundle: 'one' });
     // a single use of a paired text takes the pair: generation does not make a third clip
-    expect(requireAudio(manifest, 'nem', 'single', 'here')).toBe(audioUrlFor('nem', 'f'));
+    const paired = () => requireAudio(manifest, 'nem', 'single', 'here');
+    const before = paired();
+    expect(before).toBe(`${audioUrlFor('nem', 'f')}?v=${clip('f', 'nem').sha256.slice(0, 12)}-${clip('m', 'nem').sha256.slice(0, 12)}`);
+    addClip(manifest, { text: 'nem', voice: 'm', sha256: 'a'.repeat(64), bundle: 'one' });
+    expect(paired()).not.toBe(before);
     addClip(manifest, { ...clip('n', 'nem'), bundle: 'one' });
-    expect(requireAudio(manifest, 'nem', 'single', 'here')).toBe(`/audio/n/${audioId('nem')}.mp3`);
+    expect(requireAudio(manifest, 'nem', 'single', 'here')).toBe(`/audio/n/${audioId('nem')}.mp3?v=${clip('n', 'nem').sha256.slice(0, 12)}`);
     // a dialogue read by one voice is not a dialogue
     expect(() => requireAudio(manifest, 'nem', 'dialogue', 'here')).toThrow('missing d audio');
     addClip(manifest, { ...clip('d', 'nem'), bundle: 'one' });
-    expect(requireAudio(manifest, 'nem', 'dialogue', 'here')).toBe(`/audio/d/${audioId('nem')}.mp3`);
+    expect(requireAudio(manifest, 'nem', 'dialogue', 'here')).toBe(`/audio/d/${audioId('nem')}.mp3?v=${clip('d', 'nem').sha256.slice(0, 12)}`);
   });
 });
 

@@ -22,7 +22,7 @@
     {#each data.tracks as slug}
       <li><a href="/exams/{slug}" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Study for the {TRACKS[slug].name}</a></li>
     {/each}
-    <li><a href="/exams/plan" class="text-action underline">Plan for your exam date</a> (signed in)</li>
+    <li><a href="/exams/plan" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Plan for your exam date</a> (signed in)</li>
   </ul>
 
   {#each kinds as { kind, papers }}

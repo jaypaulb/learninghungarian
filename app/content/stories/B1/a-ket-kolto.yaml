@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 7
 examTopic: literature-music
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["költő", "vers", "szobor", "barátság"]
@@ -60,6 +60,7 @@ sentences:
   - id: s4
     hu: "Egy évvel korábban írt egy hosszú verset egy nagyon erős fiatalemberről. A vers címe Toldi."
     en: "A year earlier he had written a long poem about a very strong young man. The title of the poem is Toldi."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "évvel", g: "year", lemma: "év", parts: ["év", "vel"] }
@@ -108,6 +109,7 @@ sentences:
   - id: s7
     hu: "De ki írt neki most? A levélben egy vers volt, és alatta egy név: Petőfi Sándor."
     en: "But who had written to him now? In the letter there was a poem, and under it a name: Sándor Petőfi."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -170,6 +172,7 @@ sentences:
   - id: s11
     hu: "Így kezdődött egy híres barátság."
     en: "That is how a famous friendship began."
+    paragraph: true
     tokens:
       - { t: "Így", g: "like this", lemma: "így" }
       - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
@@ -225,6 +228,7 @@ sentences:
   - id: s15
     hu: "A két költő nagyon különböző volt. Petőfi már fiatalon híres lett, Arany csak később."
     en: "The two poets were very different. Petőfi became famous as a young man; Arany only later."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "két", g: "two", lemma: "két" }
@@ -274,6 +278,7 @@ sentences:
   - id: s18
     hu: "1848 márciusában Petőfi ezt írta Pestről: „Forradalom van, barátom…”"
     en: "In March 1848 Petőfi wrote this from Pest: \"There is a revolution, my friend…\""
+    paragraph: true
     tokens:
       - { t: "1848", g: "1848", lemma: "1848" }
       - { t: "márciusában", g: "in March", lemma: "március", parts: ["március", "á", "ban"] }
@@ -323,6 +328,7 @@ sentences:
   - id: s21
     hu: "Azon a nyáron, július 31-én Petőfi eltűnt egy csatában. Valószínűleg ott halt meg."
     en: "That summer, on 31 July, Petőfi disappeared in a battle. He probably died there."
+    paragraph: true
     tokens:
       - { t: "Azon", g: "on that", lemma: "az", parts: ["Az", "on"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -354,6 +360,7 @@ sentences:
   - id: s23
     hu: "Arany még harminchárom évig élt. Tanár volt, aztán Pesten dolgozott, és nagyon híres költő lett."
     en: "Arany lived for another thirty-three years. He was a teacher, then he worked in Pest, and he became a very famous poet."
+    paragraph: true
     tokens:
       - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
       - { t: "még", g: "another", lemma: "még" }
@@ -392,6 +399,7 @@ sentences:
   - id: s25
     hu: "Ha ma Budapesten sétálsz, mindkét költővel találkozhatsz."
     en: "If you walk in Budapest today, you can meet both poets."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "ma", g: "today", lemma: "ma" }

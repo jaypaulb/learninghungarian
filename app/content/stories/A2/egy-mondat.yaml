@@ -3,7 +3,7 @@ title: "Egy mondat"
 titleEn: "One sentence"
 level: A2
 series: single
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "színész", "rendező" ]
@@ -17,6 +17,7 @@ sentences:
   - id: s1
     hu: "Dezső színész volt, de a színházban még soha nem beszélt."
     en: "Dezső was an actor, but he had never spoken in the theatre."
+    paragraph: true
     tokens:
       - { t: "Dezső", g: "Dezső", name: true }
       - { t: "színész", g: "actor", lemma: "színész" }
@@ -49,6 +50,7 @@ sentences:
   - id: s3
     hu: "Hétfőn azonban jött a rendező. – Dezső, most kap egy mondatot! – mondta."
     en: "On Monday, however, the director came. \"Dezső, now you're getting a sentence!\" he said."
+    paragraph: true
     tokens:
       - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -87,6 +89,7 @@ sentences:
   - id: s6
     hu: "– Uram, itt a levél! – mondta a boltban."
     en: "\"Sir, here's the letter!\" he said in the shop."
+    paragraph: true
     tokens:
       - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -114,6 +117,7 @@ sentences:
   - id: s8
     hu: "– Nagyon jó – mondta este a felesége. – De most már aludni akarok."
     en: "\"Very good,\" said his wife in the evening. \"But now I want to sleep.\""
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -129,6 +133,7 @@ sentences:
   - id: s9
     hu: "Szombaton a színházban minden szék foglalt volt. A rendező is ott ült."
     en: "On Saturday every seat in the theatre was taken. The director was sitting there too."
+    paragraph: true
     tokens:
       - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -167,6 +172,7 @@ sentences:
   - id: s12
     hu: "– Uram, itt a... itt a... – mondta. – Uram, itt a busz!"
     en: "\"Sir, here's the... here's the...\" he said. \"Sir, here's the bus!\""
+    paragraph: true
     tokens:
       - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
       - { t: "itt", g: "here", lemma: "itt" }
@@ -181,6 +187,7 @@ sentences:
   - id: s13
     hu: "Nagy csend volt."
     en: "There was a great silence."
+    paragraph: true
     tokens:
       - { t: "Nagy", g: "great", lemma: "nagy" }
       - { t: "csend", g: "silence", lemma: "csend" }
@@ -198,6 +205,7 @@ sentences:
   - id: s15
     hu: "– Végre! – mondta. – Már két órája várok!"
     en: "\"At last!\" he said. \"I've been waiting for two hours!\""
+    paragraph: true
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -208,6 +216,7 @@ sentences:
   - id: s16
     hu: "És elment."
     en: "And he left."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "elment", g: "went away, left", lemma: "elmegy", parts: ["elmen", "t"] }
@@ -222,6 +231,7 @@ sentences:
   - id: s18
     hu: "Dezső szomorúan ült a színház mögött."
     en: "Dezső sat sadly behind the theatre."
+    paragraph: true
     tokens:
       - { t: "Dezső", g: "Dezső", name: true }
       - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
@@ -232,6 +242,7 @@ sentences:
   - id: s19
     hu: "– Csak egy mondat volt – mondta. – És nem tudtam!"
     en: "\"It was only one sentence,\" he said. \"And I didn't know it!\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "egy", g: "one", lemma: "egy" }
@@ -244,6 +255,7 @@ sentences:
   - id: s20
     hu: "Akkor jött a rendező."
     en: "Then the director came."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
@@ -252,6 +264,7 @@ sentences:
   - id: s21
     hu: "– Dezső! – mondta. – Holnap megint a buszt kérem!"
     en: "\"Dezső!\" he said. \"Tomorrow I want the bus again!\""
+    paragraph: true
     tokens:
       - { t: "Dezső", g: "Dezső", name: true }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -263,6 +276,7 @@ sentences:
   - id: s22
     hu: "Azóta Dezső híres színész, és már három mondatot mond."
     en: "Since then Dezső has been a famous actor, and now he gets to say three sentences."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "Dezső", g: "Dezső", name: true }

@@ -4,7 +4,7 @@ titleEn: "The burglar"
 level: A2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "betörő" ]
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "Zoltán este tízkor ért haza."
     en: "Zoltán got home at ten in the evening."
+    paragraph: true
     tokens:
       - { t: "Zoltán", g: "Zoltán", name: true }
       - { t: "este", g: "in the evening", lemma: "este" }
@@ -53,6 +54,7 @@ sentences:
   - id: s4
     hu: "– Betörő járt itt! – gondolta Zoltán."
     en: "\"A burglar has been here!\" thought Zoltán."
+    paragraph: true
     tokens:
       - { t: "Betörő", g: "burglar", lemma: "betörő" }
       - { t: "járt", g: "has been", lemma: "jár", parts: ["jár", "t"] }
@@ -62,6 +64,7 @@ sentences:
   - id: s5
     hu: "Azonnal felhívta a rendőrséget."
     en: "He phoned the police at once."
+    paragraph: true
     tokens:
       - { t: "Azonnal", g: "at once", lemma: "azonnal" }
       - { t: "felhívta", g: "phoned", lemma: "felhív", parts: ["felhív", "t", "a"] }
@@ -70,6 +73,7 @@ sentences:
   - id: s6
     hu: "– Jó estét! Betörő járt a lakásban! Minden a padlón van!"
     en: "\"Good evening! A burglar has been in the flat! Everything is on the floor!\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -84,6 +88,7 @@ sentences:
   - id: s7
     hu: "Tíz perc múlva két rendőr állt az ajtóban: egy férfi és egy nő."
     en: "Ten minutes later two police officers were standing in the doorway: a man and a woman."
+    paragraph: true
     tokens:
       - { t: "Tíz", g: "ten", lemma: "tíz" }
       - { t: "perc", g: "minute", lemma: "perc" }
@@ -114,6 +119,7 @@ sentences:
   - id: s9
     hu: "– Mi hiányzik? – kérdezte a nő. – Pénz? Telefon?"
     en: "\"What's missing?\" asked the woman. \"Money? A phone?\""
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi", pos: pron }
       - { t: "hiányzik", g: "is missing", lemma: "hiányzik", parts: ["hiányz", "ik"] }
@@ -125,6 +131,7 @@ sentences:
   - id: s10
     hu: "Zoltán megnézte az asztalt, a szekrényt és a konyhát."
     en: "Zoltán checked the table, the wardrobe and the kitchen."
+    paragraph: true
     tokens:
       - { t: "Zoltán", g: "Zoltán", name: true }
       - { t: "megnézte", g: "looked at", lemma: "megnéz", parts: ["megnéz", "t", "e"] }
@@ -138,6 +145,7 @@ sentences:
   - id: s11
     hu: "– Semmi – mondta. – Itt a pénz, és itt a tévé is."
     en: "\"Nothing,\" he said. \"Here's the money, and here's the TV too.\""
+    paragraph: true
     tokens:
       - { t: "Semmi", g: "nothing", lemma: "semmi" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -152,6 +160,7 @@ sentences:
   - id: s12
     hu: "– Akkor mit akart itt a betörő?"
     en: "\"Then what did the burglar want here?\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
@@ -162,6 +171,7 @@ sentences:
   - id: s13
     hu: "– Nem tudom. Talán keresett valamit."
     en: "\"I don't know. Maybe they were looking for something.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
@@ -171,6 +181,7 @@ sentences:
   - id: s14
     hu: "A nő az ágy alá nézett. Talált ott egy tányér levest."
     en: "The woman looked under the bed. She found a bowl of soup there."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nő", g: "woman", lemma: "nő" }
@@ -186,6 +197,7 @@ sentences:
   - id: s15
     hu: "– Uram, ez a leves már nagyon régi – mondta."
     en: "\"Sir, this soup is really old,\" she said."
+    paragraph: true
     tokens:
       - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -207,6 +219,7 @@ sentences:
   - id: s17
     hu: "Zoltán gondolkodott. Karácsony? Nem. Nyár? Nem..."
     en: "Zoltán thought about it. Christmas? No. Summer? No..."
+    paragraph: true
     tokens:
       - { t: "Zoltán", g: "Zoltán", name: true }
       - { t: "gondolkodott", g: "thought about it", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
@@ -217,6 +230,7 @@ sentences:
   - id: s18
     hu: "– Reggel is ilyen volt a szoba? – kérdezte a férfi."
     en: "\"Did the room look this way this morning too?\" asked the man."
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "is", g: "too", lemma: "is" }
@@ -230,6 +244,7 @@ sentences:
   - id: s19
     hu: "Zoltán arca most nagyon piros volt."
     en: "Zoltán's face was very red now."
+    paragraph: true
     tokens:
       - { t: "Zoltán", g: "Zoltán", name: true }
       - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
@@ -240,6 +255,7 @@ sentences:
   - id: s20
     hu: "– Igen – mondta. – De reggel sötét volt, és nagyon siettem."
     en: "\"Yes,\" he said. \"But it was dark this morning, and I was in a big hurry.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -253,6 +269,7 @@ sentences:
   - id: s21
     hu: "– Megvan a betörő! – mondta a nő. – Itt áll, és piros az arca."
     en: "\"We've found the burglar!\" said the woman. \"He's standing here, and his face is red.\""
+    paragraph: true
     tokens:
       - { t: "Megvan", g: "is found (we have him)", lemma: "megvan" }
       - { t: "a", g: "the", lemma: "a" }
@@ -269,6 +286,7 @@ sentences:
   - id: s22
     hu: "Zoltán egész éjjel dolgozott. Reggel tiszta volt a lakás."
     en: "Zoltán worked all night. In the morning the flat was clean."
+    paragraph: true
     tokens:
       - { t: "Zoltán", g: "Zoltán", name: true }
       - { t: "egész", g: "all", lemma: "egész" }
@@ -295,6 +313,7 @@ sentences:
   - id: s24
     hu: "– Jaj, fiam! Nincs semmi a padlón! Betörő járt itt?!"
     en: "\"Oh, son! There's nothing on the floor! Has there been a burglar here?!\""
+    paragraph: true
     tokens:
       - { t: "Jaj", g: "oh no", lemma: "jaj" }
       - { t: "fiam", g: "my son", lemma: "fiú", parts: ["fi", "am"] }

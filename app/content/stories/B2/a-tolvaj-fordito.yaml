@@ -4,7 +4,7 @@ titleEn: "The thieving translator"
 level: B2
 series: classics
 position: 18
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -48,6 +48,7 @@ sentences:
   - id: s3
     hu: "– Szegény Gallus! – szólalt meg végül Esti Kornél. – Elmondom nektek, mi történt vele."
     en: "\"Poor Gallus!\" Kornél Esti spoke up at last. \"I'll tell you what happened to him.\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "Gallus", g: "Gallus", name: true }
@@ -64,6 +65,7 @@ sentences:
   - id: s4
     hu: "Gallus művelt és tehetséges ember volt, és úgy tudott angolul, mint egy igazi angol."
     en: "Gallus was an educated and talented man, and he knew English like a real Englishman."
+    paragraph: true
     tokens:
       - { t: "Gallus", g: "Gallus", name: true }
       - { t: "művelt", g: "educated", lemma: "művelt" }
@@ -123,6 +125,7 @@ sentences:
   - id: s8
     hu: "Mi, a barátai, sokszor beszéltünk vele, és ő mindig megígérte, hogy megváltozik."
     en: "We, his friends, often talked to him, and he always promised that he would change."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "a", g: "the", lemma: "a" }
@@ -148,6 +151,7 @@ sentences:
   - id: s10
     hu: "Egy napon a vonaton kivette egy kereskedő pénzét a zsebéből, de az észrevette."
     en: "One day on the train he took a merchant's money out of his pocket, but the man noticed."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "napon", g: "on ... day", lemma: "nap", parts: ["nap", "on"] }
@@ -198,6 +202,7 @@ sentences:
   - id: s13
     hu: "Amikor kiszabadult, egy sötét decemberi reggelen megállt az ajtómban."
     en: "When he was released, he stood at my door one dark December morning."
+    paragraph: true
     tokens:
       - { t: "Amikor", g: "when", lemma: "amikor" }
       - { t: "kiszabadult", g: "he was released", lemma: "kiszabadul", parts: ["kiszabadul", "t"] }
@@ -222,6 +227,7 @@ sentences:
   - id: s15
     hu: "– Segíts rajtam! – kérte. – Dolgozni akarok, de én csak az íráshoz értek."
     en: "\"Help me!\" he begged. \"I want to work, but writing is the only thing I know.\""
+    paragraph: true
     tokens:
       - { t: "Segíts", g: "help", lemma: "segít", parts: ["Segít", "s"] }
       - { t: "rajtam", g: "(on) me", lemma: "rajta" }
@@ -237,6 +243,7 @@ sentences:
   - id: s16
     hu: "Elmentem egy kiadóhoz, aki jó ember volt, és munkát kértem a barátomnak."
     en: "I went to a publisher, who was a good man, and asked for work for my friend."
+    paragraph: true
     tokens:
       - { t: "Elmentem", g: "I went", lemma: "elmegy" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -301,6 +308,7 @@ sentences:
   - id: s20
     hu: "Néhány nappal később azonban felhívott a kiadó."
     en: "A few days later, however, the publisher telephoned me."
+    paragraph: true
     tokens:
       - { t: "Néhány", g: "a few", lemma: "néhány" }
       - { t: "nappal", g: "by ... days", lemma: "nap", parts: ["nap", "pal"] }
@@ -312,6 +320,7 @@ sentences:
   - id: s21
     hu: "– A barátja fordítását nem tudom használni – mondta hidegen –, és semmit sem fizetek érte."
     en: "\"I can't use your friend's translation,\" he said coldly, \"and I won't pay anything for it.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "barátja", g: "your friend (formal)", lemma: "barát", parts: ["barát", "ja"] }
@@ -329,6 +338,7 @@ sentences:
   - id: s22
     hu: "Nem értettem a dolgot, ezért rögtön kocsiba ültem, és odamentem."
     en: "I did not understand it, so I got into a carriage at once and went there."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "értettem", g: "I understood", lemma: "ért" }
@@ -356,6 +366,7 @@ sentences:
   - id: s24
     hu: "Elolvastam az első oldalt, és nagyon megörültem."
     en: "I read the first page, and I was delighted."
+    paragraph: true
     tokens:
       - { t: "Elolvastam", g: "I read", lemma: "elolvas", parts: ["Elolvas", "t", "am"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -384,6 +395,7 @@ sentences:
   - id: s26
     hu: "– Hiszen ez remek! – kiáltottam. – Mi a baj vele?"
     en: "\"But this is excellent!\" I cried. \"What's wrong with it?\""
+    paragraph: true
     tokens:
       - { t: "Hiszen", g: "but", lemma: "hiszen" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -396,6 +408,7 @@ sentences:
   - id: s27
     hu: "Erre odaadta az angol könyvet is, és megkért, hogy olvassam a kettőt egymás mellett."
     en: "At this he gave me the English book as well, and asked me to read the two side by side."
+    paragraph: true
     tokens:
       - { t: "Erre", g: "at this", lemma: "ez" }
       - { t: "odaadta", g: "he gave", lemma: "odaad", checked: "oda (there) and ad (to give): to hand over", parts: ["odaad", "t", "a"] }
@@ -440,6 +453,7 @@ sentences:
   - id: s30
     hu: "Az angol könyvben négy nagy lámpa lógott a táncteremben, a magyarban csak kettő."
     en: "In the English book four great lamps hung in the ballroom, in the Hungarian only two."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "angol", g: "English", lemma: "angol" }
@@ -495,6 +509,7 @@ sentences:
   - id: s33
     hu: "A grófnő az angol könyvben gyémántokat és gyöngyöket viselt, és minden ujján gyűrű volt."
     en: "In the English book the countess wore diamonds and pearls, and there was a ring on every finger."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "grófnő", g: "countess", lemma: "grófnő" }
@@ -529,6 +544,7 @@ sentences:
   - id: s35
     hu: "Lassan megértettem, mit csinált a barátom, és forogni kezdett velem a szoba."
     en: "Slowly I understood what my friend had done, and the room began to spin around me."
+    paragraph: true
     tokens:
       - { t: "Lassan", g: "slowly", lemma: "lassan" }
       - { t: "megértettem", g: "I understood", lemma: "megért" }
@@ -585,6 +601,7 @@ sentences:
   - id: s39
     hu: "Szomorúan elbúcsúztam a kiadótól, de a két szöveget hazavittem."
     en: "I said goodbye to the publisher sadly, but I took the two texts home."
+    paragraph: true
     tokens:
       - { t: "Szomorúan", g: "sadly", lemma: "szomorúan" }
       - { t: "elbúcsúztam", g: "I said goodbye", lemma: "elbúcsúzik", parts: ["elbúcsúz", "t", "am"] }
@@ -614,6 +631,7 @@ sentences:
   - id: s41
     hu: "Gallus több mint másfél millió fontot vitt el a regényből."
     en: "Gallus had taken more than one and a half million pounds from the novel."
+    paragraph: true
     tokens:
       - { t: "Gallus", g: "Gallus", name: true }
       - { t: "több", g: "more", lemma: "több" }
@@ -656,6 +674,7 @@ sentences:
   - id: s44
     hu: "– De hova tette mindezt? – kérdezte valaki közülünk. – Hiszen csak papíron léteztek!"
     en: "\"But where did he put it all?\" asked one of us. \"After all, they only existed on paper!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "hova", g: "where to", lemma: "hova" }
@@ -671,6 +690,7 @@ sentences:
   - id: s45
     hu: "– Ezt én is szeretném tudni – felelte Esti."
     en: "\"I would like to know that myself,\" answered Esti."
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "én", g: "I", lemma: "én" }
@@ -682,6 +702,7 @@ sentences:
   - id: s46
     hu: "Aztán bevallotta, hogy többé nem segített Gallusnak, és azóta nem is hallott róla."
     en: "Then he admitted that he had not helped Gallus any more, and had not heard of him since."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "bevallotta", g: "he admitted", lemma: "bevall", parts: ["bevall", "ott", "a"] }
@@ -699,6 +720,7 @@ sentences:
   - id: s47
     hu: "Sokáig hallgattunk."
     en: "We were silent for a long time."
+    paragraph: true
     tokens:
       - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
       - { t: "hallgattunk", g: "we were silent", lemma: "hallgat", parts: ["hallgat", "t", "unk"] }

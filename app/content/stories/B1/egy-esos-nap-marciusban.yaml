@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 5
 examTopic: history
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["nyomda", "nyomdász", "vers", "költő", "pecsét", "kávéház"]
@@ -60,6 +60,7 @@ sentences:
   - id: s3
     hu: "Másnap reggel hideg volt, és esett az eső. Néhány fiatal mégsem maradt otthon."
     en: "The next morning it was cold, and it was raining. Even so, some young people did not stay at home."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -97,6 +98,7 @@ sentences:
   - id: s5
     hu: "Volt egy listájuk is, tizenkét ponttal: „Mit kíván a magyar nemzet?” Az első pont a sajtó szabadsága volt."
     en: "They also had a list with twelve points: \"What does the Hungarian nation want?\" The first point was freedom of the press."
+    paragraph: true
     tokens:
       - { t: "Volt", g: "there was", lemma: "van" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -140,6 +142,7 @@ sentences:
   - id: s7
     hu: "Aztán a nyomdához indultak, és egyre többen mentek velük az esőben. Végül körülbelül kétezren álltak a nyomda előtt."
     en: "Then they set off for the printing house, and more and more people went with them in the rain. In the end about two thousand of them were standing in front of the printing house."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "a", g: "the", lemma: "a" }
@@ -185,6 +188,7 @@ sentences:
   - id: s9
     hu: "– Van rajtuk pecsét? – kérdezte. – Pecsét nélkül nem lehet."
     en: "\"Is there a stamp on them?\" he asked. \"It's not possible without a stamp.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "rajtuk", g: "on them", lemma: "rajta" }
@@ -197,6 +201,7 @@ sentences:
   - id: s10
     hu: "Pecsét persze nem volt. A pecsétet a cenzor adta, miután elolvasta a szöveget."
     en: "There was no stamp, of course. The stamp came from the censor, after he had read the text."
+    paragraph: true
     tokens:
       - { t: "Pecsét", g: "stamp", lemma: "pecsét" }
       - { t: "persze", g: "of course", lemma: "persze" }
@@ -235,6 +240,7 @@ sentences:
   - id: s12
     hu: "Így is tettek. De volt egy másik probléma is: hol van a vers? A költő otthon felejtette!"
     en: "And so they did. But there was another problem as well: where was the poem? The poet had left it at home!"
+    paragraph: true
     tokens:
       - { t: "Így", g: "like this", lemma: "így" }
       - { t: "is", g: "(indeed)", lemma: "is" }
@@ -270,6 +276,7 @@ sentences:
   - id: s14
     hu: "Végre repültek az első lapok az ablakból, és a tömeg a verset olvasta."
     en: "At last the first sheets were flying out of the window, and the crowd was reading the poem."
+    paragraph: true
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "repültek", g: "they flew", lemma: "repül", parts: ["repül", "t", "ek"] }
@@ -301,6 +308,7 @@ sentences:
   - id: s16
     hu: "Délután a Nemzeti Múzeum előtt találkoztak. Akkor már nagyon esett az eső."
     en: "In the afternoon they met in front of the National Museum. By then it was raining hard."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "a", g: "the", lemma: "a" }
@@ -346,6 +354,7 @@ sentences:
   - id: s19
     hu: "Később a tömeg Budára ment, és kiszabadította Táncsics Mihályt, aki az írásai miatt ült börtönben."
     en: "Later the crowd went to Buda and freed Mihály Táncsics, who was in prison because of his writings."
+    paragraph: true
     tokens:
       - { t: "Később", g: "later", lemma: "későn" }
       - { t: "a", g: "the", lemma: "a" }
@@ -386,6 +395,7 @@ sentences:
   - id: s21
     hu: "Áprilisban Magyarországnak már saját kormánya volt. A miniszterelnök Batthyány Lajos lett."
     en: "In April Hungary already had its own government. Lajos Batthyány became prime minister."
+    paragraph: true
     tokens:
       - { t: "Áprilisban", g: "in April", lemma: "április", parts: ["Április", "ban"] }
       - { t: "Magyarországnak", g: "Hungary (had)", name: true }
@@ -444,6 +454,7 @@ sentences:
   - id: s25
     hu: "Petőfi már július végén eltűnt egy csatában. Valószínűleg ott halt meg. Huszonhat éves volt."
     en: "Petőfi had already disappeared in a battle at the end of July. He probably died there. He was twenty-six years old."
+    paragraph: true
     tokens:
       - { t: "Petőfi", g: "Petőfi", name: true }
       - { t: "már", g: "already", lemma: "már" }
@@ -462,6 +473,7 @@ sentences:
   - id: s26
     hu: "A magyarok elveszítették a háborút, de azt a márciusi napot nem felejtették el. Március 15. ma nemzeti ünnep."
     en: "The Hungarians lost the war, but they did not forget that day in March. Today 15 March is a national holiday."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "magyarok", g: "Hungarians", lemma: "magyar", parts: ["magyar", "ok"] }

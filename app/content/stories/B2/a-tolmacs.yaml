@@ -4,7 +4,7 @@ titleEn: "The interpreter"
 level: B2
 series: budapest
 position: 66
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["zsíros"]
@@ -65,6 +65,7 @@ sentences:
   - id: s4
     hu: "– Pontosan azt mondd, amit én mondok! – kérte az anyja az ajtóban."
     en: "\"Say exactly what I say,\" his mother asked him in the doorway."
+    paragraph: true
     tokens:
       - { t: "Pontosan", g: "exactly", lemma: "pontosan" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -80,6 +81,7 @@ sentences:
   - id: s5
     hu: "– Természetesen – ígérte David."
     en: "\"Of course,\" David promised."
+    paragraph: true
     tokens:
       - { t: "Természetesen", g: "of course", lemma: "természetes", parts: ["Természetes", "en"] }
       - { t: "ígérte", g: "promised", lemma: "ígér", parts: ["ígér", "t", "e"] }
@@ -87,6 +89,7 @@ sentences:
   - id: s6
     hu: "Eleinte könnyű dolga volt: szép idő, finom illatok, kedves macska."
     en: "At first he had an easy job: nice weather, delicious smells, a sweet cat."
+    paragraph: true
     tokens:
       - { t: "Eleinte", g: "at first", lemma: "eleinte" }
       - { t: "könnyű", g: "easy", lemma: "könnyű" }
@@ -116,6 +119,7 @@ sentences:
   - id: s8
     hu: "– Kérdezd meg tőle, hogy mindig ilyen zsíros-e!"
     en: "\"Ask her if it's always this greasy.\""
+    paragraph: true
     tokens:
       - { t: "Kérdezd", g: "ask", lemma: "kérdez", parts: ["Kérdez", "d"] }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
@@ -127,6 +131,7 @@ sentences:
   - id: s9
     hu: "– Anyám azt mondja, hogy gyönyörű színe van a levesnek – fordította David."
     en: "\"My mother says the soup has a beautiful colour,\" David translated."
+    paragraph: true
     tokens:
       - { t: "Anyám", g: "my mother", lemma: "anya", parts: ["Anyá", "m"] }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -142,6 +147,7 @@ sentences:
   - id: s10
     hu: "Kati néni elégedetten elmosolyodott."
     en: "Auntie Kati smiled with satisfaction."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -150,6 +156,7 @@ sentences:
   - id: s11
     hu: "– Mondd meg neki, hogy egyen még, mert olyan sovány, mint egy beteg madár!"
     en: "\"Tell her to eat some more, because she's as thin as a sick bird.\""
+    paragraph: true
     tokens:
       - { t: "Mondd", g: "tell", lemma: "mond", parts: ["Mond", "d"] }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
@@ -167,6 +174,7 @@ sentences:
   - id: s12
     hu: "– Kati néni szerint nagyon jól nézel ki – mondta David az anyjának."
     en: "\"Auntie Kati thinks you look very well,\" David told his mother."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -182,6 +190,7 @@ sentences:
   - id: s13
     hu: "Így ment ez az egész ebéd alatt."
     en: "It went on like this all through lunch."
+    paragraph: true
     tokens:
       - { t: "Így", g: "so", lemma: "így" }
       - { t: "ment", g: "went", lemma: "megy" }
@@ -265,6 +274,7 @@ sentences:
   - id: s18
     hu: "Lili, aki mindkét nyelvet jól értette, érdeklődve figyelte az apját."
     en: "Lili, who understood both languages well, watched her father with interest."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "aki", g: "who", lemma: "aki" }
@@ -279,6 +289,7 @@ sentences:
   - id: s19
     hu: "– Apa, ez nem pont ugyanaz volt – jegyezte meg."
     en: "\"Dad, that wasn't exactly the same,\" she remarked."
+    paragraph: true
     tokens:
       - { t: "Apa", g: "dad", lemma: "apa" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -291,6 +302,7 @@ sentences:
   - id: s20
     hu: "– Egyél, kislányom – felelte David, és megtörölte a homlokát."
     en: "\"Eat up, my girl,\" answered David, and he wiped his forehead."
+    paragraph: true
     tokens:
       - { t: "Egyél", g: "eat", lemma: "eszik", pos: "verb" }
       - { t: "kislányom", g: "my little girl", lemma: "kislány", parts: ["kislány", "om"] }
@@ -303,6 +315,7 @@ sentences:
   - id: s21
     hu: "A süteménynél történt a baj."
     en: "The trouble came with the cake."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "süteménynél", g: "when they got to the cake", lemma: "sütemény", parts: ["sütemény", "nél"] }
@@ -343,6 +356,7 @@ sentences:
   - id: s24
     hu: "– Remélem, hogy ez a kedves asszony nem akarja örökre itt tartani őket – fejezte be."
     en: "\"I hope this kind lady doesn't want to keep them here for ever,\" she finished."
+    paragraph: true
     tokens:
       - { t: "Remélem", g: "I hope", lemma: "remél", parts: ["Remél", "em"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -361,6 +375,7 @@ sentences:
   - id: s25
     hu: "Mindenki Davidre nézett."
     en: "Everybody looked at David."
+    paragraph: true
     tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "Davidre", g: "at David", name: true }
@@ -379,6 +394,7 @@ sentences:
   - id: s27
     hu: "– Anyám azt mondja… hogy nagyon finom a sütemény."
     en: "\"My mother says... that the cake is delicious.\""
+    paragraph: true
     tokens:
       - { t: "Anyám", g: "my mother", lemma: "anya", parts: ["Anyá", "m"] }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -391,6 +407,7 @@ sentences:
   - id: s28
     hu: "Kati néni ezúttal nem mosolygott."
     en: "This time Auntie Kati did not smile."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -400,6 +417,7 @@ sentences:
   - id: s29
     hu: "– Fiam – mondta lassan –, sütemény miatt senkinek sem lesz könnyes a szeme."
     en: "\"My boy,\" she said slowly, \"nobody gets tears in their eyes because of a cake.\""
+    paragraph: true
     tokens:
       - { t: "Fiam", g: "my boy", lemma: "fiú", pos: "noun" }
       - { t: "mondta", g: "she said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -415,6 +433,7 @@ sentences:
   - id: s30
     hu: "David erre lefordította az egészet, ezúttal pontosan."
     en: "At this David translated the whole thing, this time exactly."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "erre", g: "at this", lemma: "ez" }
@@ -426,6 +445,7 @@ sentences:
   - id: s31
     hu: "– Most fordítsd le, amit én mondok, de minden szavát!"
     en: "\"Now translate what I say, but every word of it.\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "fordítsd", g: "translate", lemma: "fordít", parts: ["fordít", "s", "d"] }
@@ -439,6 +459,7 @@ sentences:
   - id: s32
     hu: "David bólintott, és most sem hagyott ki semmit."
     en: "David nodded, and he left nothing out this time, either."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "bólintott", g: "nodded", lemma: "bólint", parts: ["bólint", "ott"] }
@@ -451,6 +472,7 @@ sentences:
   - id: s33
     hu: "– Az én nővérem is messze él – mondta Kati néni. – Negyven éve leveleket írunk egymásnak."
     en: "\"My older sister lives far away, too,\" said Auntie Kati. \"We've been writing letters to each other for forty years.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "én", g: "my", lemma: "én" }
@@ -486,6 +508,7 @@ sentences:
   - id: s35
     hu: "Mire David a mondat végére ért, neki is remegett a hangja."
     en: "By the time David reached the end of the sentence, his own voice was trembling, too."
+    paragraph: true
     tokens:
       - { t: "Mire", g: "by the time", lemma: "mire" }
       - { t: "David", g: "David", name: true }
@@ -516,6 +539,7 @@ sentences:
   - id: s37
     hu: "– Mondd meg neki, hogy köszönöm – kérte. – És hogy a leves tényleg zsíros volt."
     en: "\"Tell her thank you,\" she asked. \"And that the soup really was greasy.\""
+    paragraph: true
     tokens:
       - { t: "Mondd", g: "tell", lemma: "mond", parts: ["Mond", "d"] }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
@@ -533,12 +557,14 @@ sentences:
   - id: s38
     hu: "David habozott."
     en: "David hesitated."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "habozott", g: "hesitated", lemma: "habozik", parts: ["haboz", "ott"] }
   - id: s39
     hu: "– Szó szerint fordítsd! – parancsolta az anyja."
     en: "\"Translate it word for word!\" ordered his mother."
+    paragraph: true
     tokens:
       - { t: "Szó", g: "word", lemma: "szó" }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -549,6 +575,7 @@ sentences:
   - id: s40
     hu: "Kati néni először felhúzta a szemöldökét, majd hangosan felnevetett."
     en: "Auntie Kati raised her eyebrows at first, then burst into loud laughter."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -562,6 +589,7 @@ sentences:
   - id: s41
     hu: "– Végre egy őszinte ember! – kiáltotta. – Persze hogy zsíros, attól jó!"
     en: "\"At last, an honest person!\" she cried. \"Of course it's greasy, that's what makes it good!\""
+    paragraph: true
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -576,6 +604,7 @@ sentences:
   - id: s42
     hu: "– Te pedig tényleg túl sovány vagy – mondta egyenesen a vendégnek."
     en: "\"And you really are too thin,\" she said straight to her guest."
+    paragraph: true
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "pedig", g: "and", lemma: "pedig" }
@@ -590,6 +619,7 @@ sentences:
   - id: s43
     hu: "Ezt valahogy tolmács nélkül is meg lehetett érteni."
     en: "Somehow it was possible to understand this even without an interpreter."
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "valahogy", g: "somehow", lemma: "valahogy" }
@@ -602,6 +632,7 @@ sentences:
   - id: s44
     hu: "Délután a két asszony egymás mellett ült, és régi fényképeket nézegetett."
     en: "In the afternoon the two women sat side by side, looking at old photographs."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "a", g: "the", lemma: "a" }
@@ -663,6 +694,7 @@ sentences:
   - id: s48
     hu: "– Rám már nincs is szükségetek – mondta David, mintha megsértődött volna."
     en: "\"You don't even need me any more,\" said David, as if he were offended."
+    paragraph: true
     tokens:
       - { t: "Rám", g: "for me", lemma: "rá" }
       - { t: "már", g: "any more", lemma: "már" }
@@ -677,6 +709,7 @@ sentences:
   - id: s49
     hu: "– Dehogy nincs! – felelte Kati néni. – Hozz még egy kis kávét!"
     en: "\"Of course we do!\" answered Auntie Kati. \"Bring us a little more coffee!\""
+    paragraph: true
     tokens:
       - { t: "Dehogy", g: "on the contrary", lemma: "dehogy" }
       - { t: "nincs", g: "there isn't", lemma: "nincs" }
@@ -691,6 +724,7 @@ sentences:
   - id: s50
     hu: "Egy héttel később a kapuban búcsúztak el."
     en: "A week later they said goodbye at the front gate."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "héttel", g: "by a week", lemma: "hét", parts: ["hét", "tel"] }
@@ -716,6 +750,7 @@ sentences:
   - id: s52
     hu: "– Mit mondtak? – kérdezte Emma, amikor elindult a taxi."
     en: "\"What did they say?\" asked Emma as the taxi pulled away."
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "mondtak", g: "they said", lemma: "mond", parts: ["mond", "t", "ak"] }
@@ -728,6 +763,7 @@ sentences:
   - id: s53
     hu: "– Szó szerint ugyanazt – felelte David. – Hogy vigyázzak magamra, és egyek rendesen."
     en: "\"Word for word the same thing,\" answered David. \"That I should look after myself and eat properly.\""
+    paragraph: true
     tokens:
       - { t: "Szó", g: "word", lemma: "szó" }
       - { t: "szerint", g: "according to", lemma: "szerint" }
