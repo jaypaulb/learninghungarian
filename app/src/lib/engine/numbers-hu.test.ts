@@ -115,6 +115,9 @@ describe('classifyQuantity', () => {
     const write = (input: string) => classifyQuantity(input, 'time', '8:55', timeWords(8, 55), true);
     for (const input of ['nyolc ötvenöt', 'nyolc óra ötvenöt', 'nyolc óra ötvenöt perc']) expect(write(input), input).toBe('correct');
     expect(write('nyolc ötvenhat')).toBe('wrong');
+    const early = (input: string) => classifyQuantity(input, 'time', '8:05', timeWords(8, 5), true);
+    expect(early('nyolc öt')).toBe('wrong');
+    expect(early('nyolc óra öt perc')).toBe('correct');
   });
 
   it('allows each two independently before a noun when written, or anywhere when heard', () => {

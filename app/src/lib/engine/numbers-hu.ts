@@ -159,7 +159,8 @@ function wordings(of: QuantityKind, value: string, said: string): string[] {
       const hours = `${attributive(hourWord)} óra`;
       if (!minute) return [hours, hourWord];
       const minutes = numberToWords(minute);
-      return [`${hourWord} ${minutes}`, `${hours} ${minutes}`, `${hours} ${attributive(minutes)} perc`];
+      // the two numbers alone only from ten minutes on: "nyolc öt" is not how 8:05 is read out
+      return [...(minute >= 10 ? [`${hourWord} ${minutes}`] : []), `${hours} ${minutes}`, `${hours} ${attributive(minutes)} perc`];
     })
   ];
 }
