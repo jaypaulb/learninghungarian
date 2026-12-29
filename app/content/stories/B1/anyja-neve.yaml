@@ -4,7 +4,7 @@ titleEn: "Your mother's name?"
 level: B1
 series: budapest
 position: 47
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["bank", "ablak", "születik", "ügyfél", "aláír"]
@@ -97,28 +97,43 @@ sentences:
       - { t: "nagy", g: "big", lemma: "nagy" }
       - { t: "szemüvegben", g: "in glasses", lemma: "szemüveg", parts: ["szemüveg", "ben"] }
   - id: s6
-    hu: "– Jó napot! Miben segíthetek? – Jó napot! Új kártyát szeretnék."
-    en: "\"Hello! How can I help you?\" \"Hello! I'd like a new card.\""
+    hu: "– Jó napot! Miben segíthetek?"
+    en: "\"Hello! How can I help you?\""
     paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
       - { t: "Miben", g: "in what", lemma: "mi", parts: ["Mi", "ben"] }
       - { t: "segíthetek", g: "I can help", lemma: "segíthet" }
+  - id: s29
+    hu: "– Jó napot! Új kártyát szeretnék."
+    en: "\"Hello! I'd like a new card.\""
+    paragraph: true
+    tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
       - { t: "Új", g: "new", lemma: "új" }
       - { t: "kártyát", g: "card (object)", lemma: "kártya", parts: ["kártyá", "t"] }
       - { t: "szeretnék", g: "I would like", lemma: "szeret", parts: ["szeret", "né", "k"] }
   - id: s7
-    hu: "– Rendben. Neve? – David Miller. – Mikor született?"
-    en: "\"All right. Your name?\" \"David Miller.\" \"When were you born?\""
+    hu: "– Rendben. Neve?"
+    en: "\"All right. Your name?\""
     paragraph: true
     tokens:
       - { t: "Rendben", g: "all right", lemma: "rend", parts: ["Rend", "ben"] }
       - { t: "Neve", g: "your name (polite)", lemma: "név" }
+  - id: s30
+    hu: "– David Miller."
+    en: "\"David Miller.\""
+    paragraph: true
+    tokens:
       - { t: "David", g: "David", name: true }
       - { t: "Miller", g: "Miller", name: true }
+  - id: s31
+    hu: "– Mikor született?"
+    en: "\"When were you born?\""
+    paragraph: true
+    tokens:
       - { t: "Mikor", g: "when", lemma: "mikor" }
       - { t: "született", g: "you were born (polite)", lemma: "születik", parts: ["szület", "ett"] }
   - id: s8
