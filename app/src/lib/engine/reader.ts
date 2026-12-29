@@ -51,3 +51,17 @@ export function paragraphsOf<T extends { hu: string; speaker: string | null; ima
   }
   return paragraphs;
 }
+
+/**
+ * How much of a sentence's start tap mode leaves out: its opening dash, where it carries on the speech
+ * of the sentence before it in the paragraph. That it is the same speech is the author's mark, never a
+ * guess: only a marked story has a dash inside a paragraph. After the narrator's words the dash stays,
+ * because there it opens the speech again.
+ */
+export function repeatedDash<T extends { hu: string; speaker: string | null; paragraph?: boolean }>(s: T, before?: T): number {
+  const dash = /^[–—]\s+/.exec(s.hu)?.[0].length ?? 0;
+  if (!dash || !before || s.paragraph || s.speaker !== before.speaker) return 0;
+  // Each dash goes from the narrator to the speech or back, so an odd number leaves the speech open.
+  const dashes = before.hu.match(/(?<!\S)[–—](?![\p{L}\p{N}])/gu)?.length ?? 0;
+  return dashes % 2 ? dash : 0;
+}

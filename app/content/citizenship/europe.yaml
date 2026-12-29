@@ -69,7 +69,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p12]
-    explanation: "The Hungarian tribes settled in the Carpathian Basin ('Kárpát-medence') at the end of the 9th century."
+    explanation: "The Hungarian tribes settled in the Carpathian Basin ('`Kárpát-medence`') at the end of the 9th century."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Melyik medencében telepedtek le a magyarok a honfoglalás idején?"
@@ -135,7 +135,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [un-hu]
-    explanation: "ENSZ stands for 'Egyesült Nemzetek Szervezete', the United Nations Organization."
+    explanation: "`ENSZ` stands for '`Egyesült Nemzetek Szervezete`', the United Nations Organization."
     payload:
       prompt: "Az ENSZ teljes magyar neve: Egyesült Nemzetek ___."
       translation: "Complete the full Hungarian name of the UN: Egyesült Nemzetek ___."
@@ -232,7 +232,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "The Fundamental Law now says 'megye' (county). The name 'vármegye' may still be used too."
+    explanation: "The Fundamental Law now says '`megye`' (county). The name '`vármegye`' may still be used too."
     payload:
       prompt: "Az Alaptörvény szerint Magyarország területe fővárosra, ___, városokra és községekre tagozódik."
       translation: "According to the Fundamental Law the territory of Hungary is divided into the capital, ___, towns and villages."

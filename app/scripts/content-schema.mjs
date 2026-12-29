@@ -234,7 +234,10 @@ const oneGap = (/** @type {{ prompt: string }} */ p) => oneSlot(p.prompt);
 const itemBase = {
   id: examKey,
   points: z.number().positive(),
-  explanation: z.string().min(1), // shown only in the results
+  explanation: z
+    .string()
+    .min(1)
+    .regex(/^[^`]*(`[^`]+`[^`]*)*$/, 'a ` that marks Hungarian is unbalanced or marks nothing'), // shown only in the results
   lang: marks
 };
 

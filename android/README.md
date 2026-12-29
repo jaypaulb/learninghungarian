@@ -62,8 +62,9 @@ $ANDROID_HOME/emulator/emulator -avd magyarul -no-window -no-audio -no-boot-anim
 adb install android/build/magyarul.apk
 ```
 
-While the site serving the fingerprint above is not live, the app shows an address bar. To see it
-full screen on the **test device only**, switch off the check for this one address (Chrome's
+The live site serves the fingerprint, so the app opens without an address bar. A package signed with
+another key, which the site does not list, shows one. To see such a build full screen on the
+**test device only**, switch off the check for this one address (Chrome's
 [test switch](https://developer.chrome.com/docs/android/trusted-web-activity/integration-guide)) and
 restart Chrome:
 
@@ -77,14 +78,15 @@ Remove it again with `adb shell rm /data/local/tmp/chrome-command-line`.
 
 ## Left for publishing
 
-1. After the release that carries `assetlinks.json`: check
-   `curl -i https://magyarul.nyolc.cc/.well-known/assetlinks.json` (200, `application/json`, this
-   fingerprint), then install on a device **without** the test switch and see that there is no address bar.
-2. A Google Play developer account (US$25 once; a new personal account needs a closed test with 12
+Checked on 2026-12-29, without the test switch: the live `assetlinks.json` is served, Android reports
+`magyarul.nyolc.cc: verified` (`adb shell pm get-app-links cc.nyolc.magyarul`) and there is no address bar
+([screenshots](../docs/screens/Z06/live/)).
+
+1. A Google Play developer account (US$25 once; a new personal account needs a closed test with 12
    testers for 14 days before production).
-3. Play App Signing gives the store build a second certificate. Add its SHA-256 fingerprint (Play
+2. Play App Signing gives the store build a second certificate. Add its SHA-256 fingerprint (Play
    Console, App integrity) to `assetlinks.json`, or the app installed from the store shows the address bar.
-4. Store listing: description, screenshots, feature graphic, privacy policy address
+3. Store listing: description, screenshots, feature graphic, privacy policy address
    (`https://magyarul.nyolc.cc/about`), the data safety form, content rating.
 
 iPhone: no app; the assessment is in issue #192.

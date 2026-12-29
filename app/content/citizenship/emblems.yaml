@@ -87,7 +87,7 @@ questions:
     type: dropdown
     points: 2
     sources: [guide-p8]
-    explanation: "The first verse ends 'Megbűnhődte már e nép / A múltat s jövendőt!' (This people has already paid for the past and the future)."
+    explanation: "The first verse ends '`Megbűnhődte már e nép / A múltat s jövendőt!`' (This people has already paid for the past and the future)."
     payload:
       prompt: "A Himnusz első versszaka szerint a magyar nép már megbűnhődte a múltat és ___."
       translation: "According to the first verse of the Himnusz, the Hungarian people have already paid for the past and for ___. (the present / the war / the future)"
@@ -97,7 +97,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p48]
-    explanation: "A 'hungarikum' is something typically Hungarian, such as a dish, a craft or a custom. The word comes from the Latin name of the country."
+    explanation: "A '`hungarikum`' is something typically Hungarian, such as a dish, a craft or a custom. The word comes from the Latin name of the country."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Mit nevezünk hungarikumnak?"
@@ -174,7 +174,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p8]
-    explanation: "'Jó kedvvel, bőséggel' means 'with good cheer and plenty'. The poet also asks for protection against the enemy."
+    explanation: "'`Jó kedvvel, bőséggel`' means 'with good cheer and plenty'. The poet also asks for protection against the enemy."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Mit kér a költő a magyaroknak a Himnusz első versszakában?"
@@ -185,7 +185,7 @@ questions:
     type: mcq
     points: 2
     sources: [fundamental-law]
-    explanation: "The Fundamental Law uses the word 'vörös' for this red."
+    explanation: "The Fundamental Law uses the word '`vörös`' for this red."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Milyen színű sávok vannak a magyar címer egyik felén?"
@@ -206,7 +206,7 @@ questions:
     type: mcq
     points: 2
     sources: [guide-p9, fundamental-law]
-    explanation: "The Szózat was written in 1836. The official anthem of Hungary is the Himnusz."
+    explanation: "The `Szózat` was written in 1836. The official anthem of Hungary is the `Himnusz`."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Melyik mondat igaz a Szózatra?"
@@ -228,7 +228,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [fundamental-law]
-    explanation: "The word 'hasított' means that the shield is divided vertically into two halves."
+    explanation: "The word '`hasított`' means that the shield is divided vertically into two halves."
     payload:
       prompt: "Az Alaptörvény így kezdi a címer leírását: „Magyarország címere hegyes talpú, hasított ___.”"
       translation: "The Fundamental Law begins its description of the coat of arms like this: The coat of arms of Hungary is a vertically divided ___ with a pointed base."
@@ -249,7 +249,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p8]
-    explanation: "The first line is 'Isten, áldd meg a magyart'. Here 'a magyar' means the Hungarian people."
+    explanation: "The first line is '`Isten, áldd meg a magyart`'. Here '`a magyar`' means the Hungarian people."
     payload:
       prompt: "Így kezdődik a Himnusz: „Isten, áldd meg a ___”."
       translation: "The Himnusz begins like this: God, bless the ___."
@@ -258,7 +258,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p8, guide-p9, guide-p32, fundamental-law]
-    explanation: "The Nemzeti dal is a poem by Sándor Petőfi."
+    explanation: "The `Nemzeti dal` is a poem by Sándor Petőfi."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Ki mit alkotott? Párosítsa össze!"
@@ -270,7 +270,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [guide-p6]
-    explanation: "The crown is kept in the Parliament building, the 'Országház'."
+    explanation: "The crown is kept in the Parliament building, the '`Országház`'."
     payload:
       prompt: "Hol látható ma Budapesten a Szent Korona? ___"
       translation: "Where in Budapest can the Holy Crown be seen today? ___"

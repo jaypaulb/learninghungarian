@@ -120,7 +120,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p31, guide-p32]
-    explanation: "Csokonai was a poet of the Enlightenment. Az első szerelem (First Love) is by Dániel Berzsenyi."
+    explanation: "Csokonai was a poet of the Enlightenment. `Az első szerelem` (First Love) is by Dániel Berzsenyi."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik szerzőnek melyik a műve? Párosítsa össze!"
@@ -187,7 +187,7 @@ questions:
     type: mcq
     points: 2
     sources: [nyugat]
-    explanation: "Nyugat ('West') was a leading Hungarian literary journal. It appeared from 1908 to 1941."
+    explanation: "`Nyugat` ('West') was a leading Hungarian literary journal. It appeared from 1908 to 1941."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Mi volt a Nyugat a 20. század első felében?"
@@ -239,7 +239,7 @@ questions:
     type: match
     points: 3
     sources: [guide-p32]
-    explanation: "József Katona wrote Bánk bán."
+    explanation: "József Katona wrote `Bánk bán`."
     lang: { left: hu, right: hu }
     payload:
       prompt: "Melyik szerző melyik művet írta? Párosítsa össze!"

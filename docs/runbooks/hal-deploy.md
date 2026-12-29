@@ -167,6 +167,9 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
    compose config --format json nyolc | node deploy/hal/check-config.mjs "$SITE"
    ```
 
+   Before switching, sync the verified media in section 6.5. For the first release with
+   checksum URLs, follow [Install the operations files](#install-the-operations-files) as well.
+
 6. Switch. The site is away for the few seconds the container takes to start.
 
    ```bash
@@ -219,6 +222,10 @@ SQL
 
 While the old version runs, what only the newer one has (its pages, new stories and drills) answers "not found".
 
+Put back the audio and pictures the old image expects, before it starts. On the workstation, in a checkout of the old
+revision (printed above), run the first five commands of section 6.5: a recording that was made again since gets its old
+bytes back, and nothing is removed.
+
 Put the old image and compose file back, and start:
 
 ```bash
@@ -236,7 +243,11 @@ used until then, while passwords still can. Remove old `before-` images and back
 
 If the database itself is damaged, or the older image still refuses to start on it, put the dump back as well, after stopping the site and before starting
 it. Everything since the dump is then lost to learners, new accounts included. The damaged database is kept
-under a new name each time, so this can be repeated:
+under a new name each time, so this can be repeated.
+
+**If spoken replies are on**, first set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the stack's `.env`: the site must
+start on the old dump with speech off. The old dump forgets characters that ElevenLabs has charged since, and the
+month's allowance could be spent twice.
 
 ```bash
 admin_sql <<SQL &&
@@ -246,11 +257,10 @@ SQL
   on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
 ```
 
-**If spoken replies are on**, the old dump also forgets characters that ElevenLabs has charged since, and the month's
-allowance could be spent twice. The hard stop is the credit limit of the server's own key at ElevenLabs. As well as that:
+Now start the old image as above. **If spoken replies are on**, reconcile the spending after that start. The hard stop
+is the credit limit of the server's own key at ElevenLabs. As well as that:
 
-1. Before the restore, set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the stack's `.env`, so the site starts with speech off.
-2. Once the site is up, look up at ElevenLabs the credits that the server's key has used since the first of this
+1. Once the site is up, look up at ElevenLabs the credits that the server's key has used since the first of this
    month (UTC). `eleven_v4_turbo` was charged 48 credits for 200 characters, so this counts 4.2 characters for a credit:
 
    ```bash
@@ -261,7 +271,7 @@ allowance could be spent twice. The hard stop is the credit limit of the server'
    SQL
    ```
 
-3. Put the limit back in `.env` and recreate the site (`compose up -d --pull never nyolc`).
+2. Put the limit back in `.env` and recreate the site (`compose up -d --pull never nyolc`).
 
 ### Rolling back the FSRS release
 
@@ -302,15 +312,15 @@ so does an audio card without a text sibling. Reviews done before the rollback s
 
 ## 6.5 Audio and image files
 
-`nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a folder; the app image still contains
-`static/`, so the site works without it. **Once it is in place, copy the files before every release**, or new
-clips answer 404. `audio:pull` needs `gh` with access to the private assets repository.
+`nyolc-static` (nginx) serves `/audio/` and `/img/` from a folder. **Copy the files before
+every release** from the same revision as the app, or new clips can answer 404 or cache old bytes
+under the new version. Keep older files for saved pages. `audio:pull` needs `gh` with access to the private assets repository.
 
 ```bash
 (cd app && npm run audio:pull && npm run assets:pull -- img)
 (cd app && npm run audio:verify && npm run assets:verify -- img)     # must pass: every file present, with its checksum
 on 'mkdir -p appdata/nyolc-static/files/audio appdata/nyolc-static/files/img'
-rsync -a --info=progress2 app/static/audio/ "$HOST:$STACK/appdata/nyolc-static/files/audio/"
+rsync -ac --info=progress2 app/static/audio/ "$HOST:$STACK/appdata/nyolc-static/files/audio/"
 [ ! -d app/static/img ] || rsync -a --info=progress2 app/static/img/ "$HOST:$STACK/appdata/nyolc-static/files/img/"
 ```
 
@@ -324,19 +334,59 @@ on "bash -s -- '$COMPOSE_FILE' nyolc-static" < deploy/hal/add-include.sh
 compose up -d nyolc-static
 ```
 
-If the app's router ever gets other middlewares (a sign-in, for example), give this one the same. Check, after
-a few seconds: this must print a `cache-control` line, which only the file server sends:
+Keep the same middleware on both routers. The release manifest supplies the first 12 hex digits
+of the file checksum in `?v=`. Paired female URLs also carry the male checksum after a dash.
+The voice switch uses the male checksum alone. nginx looks up the path. Browsers cache the full URL.
+Saved pages keep that same URL. Rebuild and reimport on a retake even when the text is unchanged.
 
-```bash
-CLIP=$(find app/static/audio/f -name '*.mp3' -printf '%f\n' | sort | head -n 1)
-curl -fsS -o /dev/null -D - -r 0-99 "$SITE/audio/f/$CLIP" | grep -i cache-control
-```
+### Install the operations files
 
-To go back, remove the container. Its route goes with it, and the app serves the files again:
+Use the section 1 shell and the backup stamp from section 6. Start with the media sync above and
+a running file server. Configure the encrypted remote and backup environment in section 7 and
+the loopback settings under [Watching](#watching) first. Check that the selected port is free.
+
+1. Copy the backup job and validate the new file server configuration in the pinned image.
+   Keep the previous configuration beside it. Recreate only the file server so its single-file
+   mount picks up the new inode.
+
+   ```bash
+   put deploy/hal/backup-nyolc.sh backup-nyolc.sh
+   on 'chmod 700 backup-nyolc.sh && test -r secrets/backup.env && command -v rclone && command -v flock'
+   put deploy/hal/nyolc-static.nginx.conf appdata/nyolc-static/nginx.next
+   on "cd appdata/nyolc-static && cp -p nginx.conf 'nginx.conf.$STAMP'"
+   on 'docker run --rm --network none -v "$PWD/appdata/nyolc-static/nginx.next:/etc/nginx/conf.d/default.conf:ro" nginx:1.30.6-alpine nginx -t'
+   on 'mv appdata/nyolc-static/nginx.next appdata/nyolc-static/nginx.conf'
+   compose up -d --no-deps --force-recreate nyolc-static
+   ```
+
+2. Check both responses for HTTP 206, a 100-byte range and CORS. Expect `max-age=31536000`
+   on the versioned URL and `2592000` on the old link. If either fails, copy the stamped
+   configuration back to `nginx.conf` and repeat the file server recreation before proceeding.
+
+   ```bash
+   CLIP=$(cd app && node --input-type=module -e "
+     import { loadManifest } from './scripts/audio-manifest.mjs';
+     import { clipUrl } from './scripts/clip-url.mjs';
+     const m = loadManifest();
+     const id = Object.keys(m).find(id => m[id].files.some(f => f.voice === 'f'));
+     console.log(clipUrl(m, id, 'f'));
+   ")
+   curl -fsS -o /dev/null -D - -r 0-99 "$SITE$CLIP"
+   curl -fsS -o /dev/null -D - -r 0-99 "$SITE${CLIP%%\?*}"
+   ```
+
+3. Install the cron entry from section 7 once, then start Kuma with its administrator and monitors, using the
+   commands under [Watching](#watching). Add the alerts over the tunnel. Finish the app
+   switch and checks in sections 6 and 5. Confirm the next daily upload and record the
+   section 8 restore drill. Keep DNS changes separate.
+
+On rollback, restore the matching release's verified media before the old image starts ("Going back", section 6).
+Keep nginx running when the app lacks the files. Only if the app image has the complete
+verified media can it take over both paths by removing the file server and its route.
 
 ```bash
 compose rm -sf nyolc-static
-on "sed -i '/\\/nyolc-static\\.yml\$/d' '$COMPOSE_FILE'"
+on "sed -i '/\/nyolc-static\.yml\$/d' '$COMPOSE_FILE'"
 ```
 
 ## Language service (when a feature needs it)
@@ -407,20 +457,67 @@ The stack also dumps every database each night.
 
 The release operator installs `deploy/hal/backup-nyolc.sh` as an executable in the stack folder.
 Run as the stack operator with Docker access, GNU date and rclone. Configure an encrypted rclone remote
-on independent storage. Keep its credentials and encryption keys separately available for disaster recovery.
+on independent storage: the script refuses any other type of remote, because the About page says the storage company
+cannot read the copies. Keep its credentials and encryption keys separately available for disaster recovery.
 Set `BACKUP_REMOTE='<remote>:<dedicated-folder>'` in `secrets/backup.env` (mode 600, shell syntax).
+On Google Drive, a copy the script removes stays in the trash for about 30 days, which also allows a wrong removal to be
+undone. The About page says so. Option for the owner: `export RCLONE_DRIVE_USE_TRASH=false` in the same file removes
+copies for good at once; the About page must then lose the words on the trash.
+
+**Before the first release that turns this job on**, check what the host's own backup routine keeps of the database
+(snapshots, copies on other machines, off-site copies, encrypted or not, for how long), and make the "Backups" section of
+the About page say it.
+
 Test the destination with that account. Allow temporary space for a full compressed database dump.
-Add this line to that operator's crontab, replacing the path, and route cron failures to the owner.
+Add this to that operator's crontab, replacing the path, and route cron failures to the owner.
 
 ```cron
-15 2 * * * cd '<stack-folder>' && . ./secrets/backup.env && export BACKUP_REMOTE && flock -n .backup-nyolc.lock ./backup-nyolc.sh
+15 3 * * * cd '<stack-folder>' && . ./secrets/backup.env && export BACKUP_REMOTE && ./backup-nyolc.sh
 ```
 
+The time is the host's own. The cron of Debian and Ubuntu has no time zone per job and ignores `CRON_TZ`
+(`man 5 crontab`). In the EU the clocks change between 02:00 and 03:00 local time, so 02:15 is missing on one night in
+spring and comes twice on one in autumn. 03:15 comes exactly once every night. In central Europe it is 02:15 or 01:15 UTC,
+the same date as the one the script takes, which is in UTC.
+
+The line that a failed run prints goes to cron's mail only. On a host with an alerting routine of its own, wrap the
+command in it. A job that never ran prints nothing, so let the host's freshness check watch the age of the newest daily copy.
+
 The job takes a full custom-format dump with built-in compression and checks its directory.
-It reads each upload back byte for byte before pruning dated dumps in that folder. Daily keeps the
-latest 14 successful dates, weekly the latest eight UTC Sundays. A second different dump on the
-same date fails rather than replacing the first. Investigate missing dates, mismatches and cron errors
-before retrying. This covers the database including speech clips. Keep the existing deployment backup
+It uploads under a name that does not count (`uploading-…`), reads the copy back byte for byte, gives it its
+final name, and only then prunes dated dumps in that folder. Daily keeps the latest 14 successful dates, weekly the
+latest eight UTC Sundays. Names with a date in the future, or with one that does not exist, are neither counted nor removed.
+The script holds a lock (`.backup-nyolc.lock`, beside it), so a run by hand and the nightly one never overlap.
+Every failure ends with an error and one line, `backup-nyolc <date>: failed at <stage>: <reason>`.
+
+- **A failed upload or read-back** changes no copy that counts. Find the cause and run the script again.
+- **`daily/… exists already: not replaced`:** that day's copy is made. A second dump of the same date never replaces the first.
+- **The weekly copy failed on a Sunday:** run the script again the same UTC day. It leaves that day's daily copy as it is and
+  makes the weekly one from a fresh dump. On a later day fill the empty weekly place by hand from that Sunday's daily copy,
+  while it is still kept (14 days). On the stack host, from the stack folder. Only `exit 0` means that it is done:
+
+  ```bash
+  sunday=<YYYY-MM-DD>
+  (
+    set -euo pipefail
+    umask 077
+    . ./secrets/backup.env
+    exec 9>.backup-nyolc.lock
+    flock -n 9 || { echo 'a backup is running' >&2; exit 1; }
+    file="nyolc-$sunday.dump" weekly="$BACKUP_REMOTE/weekly"
+    temp=$(mktemp -d)
+    trap 'rm -rf "$temp"; rclone deletefile "$weekly/uploading-$file" 2>/dev/null || true' EXIT
+    rclone copyto "$BACKUP_REMOTE/daily/$file" "$temp/daily"
+    rclone copyto "$temp/daily" "$weekly/uploading-$file"
+    rclone copyto "$weekly/uploading-$file" "$temp/stored"
+    cmp "$temp/daily" "$temp/stored"
+    names=$(rclone lsf --files-only "$weekly")
+    if grep -Fxq "$file" <<<"$names"; then echo "weekly/$file exists already" >&2; exit 1; fi
+    rclone moveto "$weekly/uploading-$file" "$weekly/$file"
+  )
+  echo "exit $?"
+  ```
+ This covers the database including speech clips. Keep the existing deployment backup
 for images and configuration, and recover media from the asset bundles.
 
 ## 8. Restore drill
@@ -434,9 +531,11 @@ must succeed before any restore. A failed restore leaves the scratch database fo
 ```bash
 set -euo pipefail
 umask 077
+unset DOCKER_HOST   # a login shell sets it for the stack's containers
 . ./secrets/backup.env
 daily="${BACKUP_REMOTE:?}/daily"
-latest=$(rclone lsf --files-only --max-depth 1 "$daily" | grep -Ex 'nyolc-[0-9]{4}-[0-9]{2}-[0-9]{2}\.dump' | LC_ALL=C sort | tail -1)
+latest=$(rclone lsf --files-only --max-depth 1 "$daily" | grep -Ex 'nyolc-[0-9]{4}-[0-9]{2}-[0-9]{2}\.dump' |
+  LC_ALL=C awk -v today="nyolc-$(date -u +%F).dump" '$0 <= today' | LC_ALL=C sort | tail -1)
 scratch="nyolc_drill_$(date -u +%Y%m%d_%H%M%S)"
 echo "$latest -> $scratch"
 dump=$(mktemp)
@@ -462,19 +561,40 @@ name, clean up in the same shell.
   docker exec postgresql sh -c 'dropdb -U "$POSTGRES_USER" "$1"' sh "$scratch"
 ```
 
-- Off-site drill date (UTC) ______, dump date ______, restored/live counts ______, explanation ______, result ______.
+Drill record (the counts stay in the private operations log):
 
-**Disaster recovery requires owner approval.** Stop writes and keep the damaged database as in section 6.
-Use the drill download and restore into a fresh database as above. If the original is lost, recreate the
-role first (section 2) and compare with the last recorded counts. With the app stopped and connections
-closed, use `admin_sql` to rename the damaged database as in section 6 if present, then
-`ALTER DATABASE "<verified-scratch-name>" RENAME TO nyolc;` instead of creating an empty database.
-Skip scratch cleanup. Restore the matching app release and configuration, reconcile speech spending
-(section 6), start the app and run section 5. Changes since the snapshot may be lost.
+- 2026-12-29, rehearsal on a copy of the database, with a local folder as the storage: the off-site drill, the
+  local drill and starting the release on the restored database passed.
+- Production: date (UTC) ______, dump date ______, explanation of differences ______, result ______.
+
+**Disaster recovery requires owner approval.** Changes since the snapshot are lost. In this order:
+
+1. Stop the site: `on 'docker stop nyolc'`. If spoken replies are on, set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the
+   stack's `.env`.
+2. If the whole database server is lost, run section 2 first. It makes the role, and also an empty database `nyolc`.
+   It refuses while `secrets/nyolc.env` exists: if that file survived, `on 'mv secrets/nyolc.env secrets/nyolc.env.old'`
+   first, and copy the optional secrets from it into the new one afterwards.
+3. On the stack host, restore the newest copy into a scratch database with the first block of the drill above. Compare
+   its counts with the live database, or with the last recorded ones. On an empty `nyolc` the second count ends with
+   an error, which is expected: the first one is what matters. Do not run the clean-up.
+4. Back in the workstation shell of section 1, move whatever is called `nyolc` now (the damaged database, or the empty
+   one of step 2) out of the way, and put the scratch database in its place:
+
+   ```bash
+   SCRATCH=nyolc_drill_<date>_<time>   # the name that step 3 printed
+   admin_sql <<SQL
+   ALTER DATABASE nyolc RENAME TO "nyolc_damaged_$(date +%Y%m%d_%H%M%S)";
+   ALTER DATABASE "$SCRATCH" RENAME TO nyolc;
+   SQL
+   ```
+
+5. Restore the matching media (section 6.5), configuration and image, start the site, and run section 5.
+6. If spoken replies are on, reconcile the spending as at the end of "Going back" in section 6.
 
 ### Local deployment backup drill
 
-Loads a dump into a database of its own and removes it again. The live database is not touched.
+Loads a dump into a database of its own and removes it again. The live database is not touched. The off-site drill ran
+on the stack host: leave that shell, and run this one in the workstation shell of section 1.
 
 ```bash
 admin_sql <<<'CREATE DATABASE nyolc_restore OWNER nyolc;'
@@ -621,17 +741,42 @@ then deploy, copy the files (6.5), import (sections 10 and 11) and run the comma
 ## Watching
 
 Set `KUMA_LOOPBACK` to the IPv4 loopback address in the stack environment. Choose a free
-`KUMA_PORT` (default 3001). The dashboard is local to the host. Tunnel to that port over SSH,
-create the administrator on first access and keep the data directory on local persistent storage.
+`KUMA_PORT` (default 3001). It keeps its data in SQLite, in `appdata/nyolc-uptime-kuma` of the stack folder.
+Keep that folder on local persistent storage. The dashboard is local to the host: open it through an SSH tunnel to that port.
 
-```bash
-put deploy/hal/uptime-kuma.yml "$SERVICES/uptime-kuma.yml"
-on "bash -s -- '$COMPOSE_FILE' uptime-kuma" < deploy/hal/add-include.sh
-compose up -d uptime-kuma
+**The first visitor of a new Uptime Kuma becomes its administrator.** So the last command below starts it and creates the
+administrator and the monitors at once, with `deploy/hal/uptime-kuma-monitors.mjs`. First write the monitors to a
+file outside the repository, because it names internal services:
+
+```json
+[
+  { "name": "Site health", "url": "https://<site>/health", "keyword": "\"db\":\"ok\"" },
+  { "name": "A recording", "url": "https://<site>/audio/f/<filename>.mp3" }
+]
 ```
 
-In Uptime Kuma create HTTP GET monitors every minute with two retries. Require 200 and check
-the expected body. Replace placeholders with published paths and configured internal service URLs.
+```bash
+MONITORS_FILE=~/.config/magyarul-monitors.json
+read -rsp 'New password for the administrator "magyarul" (16 characters or more): ' KUMA_PASSWORD; echo
+put deploy/hal/uptime-kuma.yml "$SERVICES/uptime-kuma.yml"
+on "bash -s -- '$COMPOSE_FILE' uptime-kuma" < deploy/hal/add-include.sh
+compose up -d uptime-kuma && {
+  KUMA_PASSWORD=$KUMA_PASSWORD node -p '"Object.assign(process.env, " + JSON.stringify({ KUMA_USER: "magyarul",
+    KUMA_PASSWORD: process.env.KUMA_PASSWORD, WAIT: "1", MONITORS: fs.readFileSync(process.argv[1], "utf8") }) + ");"' "$MONITORS_FILE"
+  cat deploy/hal/uptime-kuma-monitors.mjs
+} | on 'docker exec -i uptime-kuma node --input-type=module -'
+```
+
+**If the administrator is not created, stop it at once** with `compose stop uptime-kuma`, and only then look for the cause: until it
+has an administrator, the first caller on the stack's network can take that role.
+
+It must print `administrator created`, a line for each monitor, and then their states. It is safe to repeat with the
+same password: it adds only what is missing. A monitor of the same name with another address or keyword is printed as `DIFFERENT`,
+left as it is, and the command ends with an error. The password travels on standard input, so it is in no command line,
+file or container setting. Keep it in the owner's password store.
+
+Every monitor asks once a minute, with two retries, and wants an answer in the 200s. A `keyword` must be in the body.
+Watch these, with published paths and the configured internal service URLs:
 
 - `$SITE/health` with `"db":"ok"`, and `$SITE/` with the site title.
 - `$SITE/learn/<lesson-id>` and `$SITE/read/<story-id>` with their titles.
@@ -697,10 +842,9 @@ the existing one-hop depth may count the proxy instead. Verify two clients get s
    Respect origin browser TTL and edge TTL, bypass when the header is absent, and retain the full
    path and query in the cache key. Never force a TTL or strip cookies.
 2. Make only GET and HEAD eligible. Hashed `/_app/immutable/` assets already get one year immutable
-   from the Node adapter. `/audio/` and `/img/` get 30 days from nginx (section 6.5), not a year: a
-   clip's address comes from its text, so a clip made again keeps its address, and a browser would
-   hold the old one for as long as the header says. Keep range responses and CORS. Purge replaced
-   files on release. A year becomes safe once a clip's address carries its bytes (second pass).
+   from the Node adapter. nginx gives versioned MP3s one year and unversioned audio and images
+   30 days (section 6.5). Keep the entire query in the cache key, preserve range responses
+   and CORS, and purge replaced unversioned files on release.
 3. For HTML allow only the lists and detail pages under `/learn`, `/read`, `/dictionary` and `/grammar`
    with no cookies or Authorization. Respect `public, max-age=300, s-maxage=3600` (five minutes
    in a browser, one hour at the edge). The app also varies visitor HTML by Cookie. Explicitly
@@ -711,3 +855,81 @@ the existing one-hop depth may count the proxy instead. Verify two clients get s
    in and check for BYPASS or DYNAMIC, `private, no-store` and the correct account. Sign out and
    check the visitor copy again. Save a lesson, disconnect, open it and play a clip. Revert to DNS
    only and restore the previous ingress and address settings if these checks fail.
+
+## Before a launch
+
+Read the [local capacity report](../ops/load-test-2026-12-29.md). With the owner's explicit
+go-ahead, book a quiet hour for a production load test and agree on a ceiling and someone to
+stop the run. Confirm a fresh off-site backup, healthy monitors and a working alert first.
+
+Use a separate production journey with published paths and dedicated accounts signed in normally.
+Keep the local k6 script's localhost guard. Its test header, draft content and mock services work
+only on the test stack. Leave rate limits on. Exclude billable requests and real learner accounts.
+
+Start with ten users, then try 25, 50, 100, 150 and 200 only while within the approved ceiling.
+Record requests per second, overall and per-route p95, 429s, 5xx, timeouts, answer checks, database
+waits, CPU, free memory and uplink use at each step. Stop on a failed check, timeout, 5xx, monitor
+alarm, sustained throttling, p95 above one second or falling throughput. Check whether a shared
+client IP triggered the limits. Confirm recovery after the run. Plan below the last clean step
+with room for normal traffic, and record the time, release, cache state and results privately.
+
+### Commands for an approved quiet hour
+
+Use a workstation outside the hosting network with the section 1 settings. In one terminal,
+watch Kuma and run the following. Read the CPU and memory figures, network byte deltas,
+database waits and the interface's transmit rate against the uplink limit. Ctrl-C ends the watch.
+
+```bash
+source ~/.config/magyarul-deploy.env
+while :; do
+  on 'uptime; free -h; docker stats --no-stream nyolc nyolc-static postgresql; cat /proc/net/dev'
+  admin_sql <<'SQL'
+SELECT state, wait_event_type, count(*) FROM pg_stat_activity
+WHERE datname = 'nyolc' GROUP BY state, wait_event_type;
+SQL
+  sleep 5
+done
+```
+
+In another terminal, use this **visitor GET probe only after approval**. It follows published
+links and checks the MP3 separately. It never writes answers. Alongside it, sign in normally
+with a dedicated test account and verify one exercise and due review save and survive reload.
+Record their response times separately. The local mixed workload's numbers are not directly
+comparable. Start with the first command below. Ctrl-C stops the probe immediately. A non-200
+aborts it. Check the end summary, host and alerts before choosing another step.
+
+```bash
+source ~/.config/magyarul-deploy.env
+launch_step() {
+  k6 run --no-usage-report --vus "$1" --duration 30s --graceful-stop 0s -e SITE="$SITE" - <<'JS'
+import http from 'k6/http';
+import exec from 'k6/execution';
+import { sleep } from 'k6';
+export const options = { maxRedirects: 0, thresholds: { http_req_duration: ['p(95)<1000'], http_req_failed: ['rate==0'] } };
+function get(path) {
+  const r = http.get(__ENV.SITE + path, { timeout: '5s' });
+  if (r.status !== 200) exec.test.abort(path + ' HTTP ' + r.status);
+  return r;
+}
+export default function () {
+  for (const path of ['/', '/learn', '/learn/a1-greetings', '/grammar/inessive', '/dictionary',
+                      '/exams', '/exams/cultural-knowledge/symbols/quiz']) {
+    get(path);
+    sleep(1);
+  }
+  const clip = get('/read/story-tessek').body.match(/\/audio\/[a-z0-9]+\/[a-f0-9]+\.mp3\?v=[a-f0-9-]+/);
+  if (!clip || get(clip[0]).headers['Content-Type'] !== 'audio/mpeg') exec.test.abort('Story audio failed');
+  sleep(1);
+}
+JS
+}
+launch_step 10
+```
+
+Choose just one next command after each clean step. Stop at the agreed ceiling.
+
+- `launch_step 25`
+- `launch_step 50`
+- `launch_step 100`
+- `launch_step 150`
+- `launch_step 200`

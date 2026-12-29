@@ -4,7 +4,7 @@ titleEn: "A table for two"
 level: B1
 series: single
 position: 0
-version: 1
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["hétfő", "kedd", "tányér", "vendég", "személy"]
@@ -45,6 +45,7 @@ sentences:
   - id: s2
     hu: "Mindig két tányér levest kért. Az egyiket megette, a másik az üres szék előtt lassan kihűlt."
     en: "He always asked for two bowls of soup. He ate one of them, and the other slowly went cold in front of the empty chair."
+    paragraph: true
     tokens:
       - { t: "Mindig", g: "always", lemma: "mindig" }
       - { t: "két", g: "two", lemma: "két" }
@@ -90,6 +91,7 @@ sentences:
   - id: s4
     hu: "– Biztosan a feleségére vár – mondta a szakács. – Szegény ember!"
     en: "\"He must be waiting for his wife,\" said the cook. \"Poor man!\""
+    paragraph: true
     tokens:
       - { t: "Biztosan", g: "surely", lemma: "biztosan" }
       - { t: "a", g: "the", lemma: "a" }
@@ -101,8 +103,9 @@ sentences:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "ember", g: "person", lemma: "ember" }
   - id: s5
-    hu: "– Hozhatok csak egy levest? – kérdezte egyszer Dóri. – Nem, nem – felelte az úr. – Ha megjön, biztosan éhes lesz."
-    en: "\"May I bring just one soup?\" asked Dóri once. \"No, no,\" answered the gentleman. \"If my guest comes, they're sure to be hungry.\""
+    hu: "– Hozhatok csak egy levest? – kérdezte egyszer Dóri."
+    en: "\"May I bring just one soup?\" asked Dóri once."
+    paragraph: true
     tokens:
       - { t: "Hozhatok", g: "may I bring", lemma: "hoz", parts: ["Hoz", "hat", "ok"] }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -111,6 +114,11 @@ sentences:
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "egyszer", g: "once", lemma: "egyszer" }
       - { t: "Dóri", g: "Dóri", name: true }
+  - id: s23
+    hu: "– Nem, nem – felelte az úr. – Ha megjön, biztosan éhes lesz."
+    en: "\"No, no,\" answered the gentleman. \"If my guest comes, they're sure to be hungry.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "nem", g: "no", lemma: "nem" }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -124,6 +132,7 @@ sentences:
   - id: s6
     hu: "Áprilisban egy este nem volt más vendég. Dóri megállt az asztalnál. – Bocsánat, uram. Kire vár?"
     en: "One evening in April there were no other guests. Dóri stopped at the table. \"Excuse me, sir. Who are you waiting for?\""
+    paragraph: true
     tokens:
       - { t: "Áprilisban", g: "in April", lemma: "április", parts: ["Április", "ban"] }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -143,6 +152,7 @@ sentences:
   - id: s7
     hu: "– A barátomra, Vilire – mondta az öreg. – Negyven éve minden hónapban itt vacsorázunk. De ősz óta nem jön."
     en: "\"For my friend Vili,\" said the old man. \"For forty years we've been having dinner here every month. But he hasn't come since autumn.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "barátomra", g: "for my friend", lemma: "barát", parts: ["barát", "om", "ra"] }
@@ -162,12 +172,18 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "jön", g: "comes", lemma: "jön" }
   - id: s8
-    hu: "– Nem hívta fel? – De, sokszor. Senki sem veszi fel. És ősszel elköltözött a lányához, nem tudom, hova."
-    en: "\"Haven't you phoned him?\" \"Yes, I have, many times. Nobody answers. And in autumn he moved in with his daughter. I don't know where.\""
+    hu: "– Nem hívta fel?"
+    en: "\"Haven't you phoned him?\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "hívta", g: "(didn't) you call", lemma: "hív", parts: ["hív", "t", "a"] }
       - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+  - id: s24
+    hu: "– De, sokszor. Senki sem veszi fel. És ősszel elköltözött a lányához, nem tudom, hova."
+    en: "\"Yes, I have, many times. Nobody answers. And in autumn he moved in with his daughter. I don't know where.\""
+    paragraph: true
+    tokens:
       - { t: "De", g: "yes (contradicting no)", lemma: "de" }
       - { t: "sokszor", g: "many times", lemma: "sokszor" }
       - { t: "Senki", g: "nobody", lemma: "senki" }
@@ -183,8 +199,9 @@ sentences:
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
       - { t: "hova", g: "where to", lemma: "hova" }
   - id: s9
-    hu: "– Talán... – kezdte Dóri, de aztán elhallgatott. – Igen, talán – mondta az öreg. – De az asztal itt van, és én is."
-    en: "\"Perhaps...\" began Dóri, but then she fell silent. \"Yes, perhaps,\" said the old man. \"But the table is here, and so am I.\""
+    hu: "– Talán... – kezdte Dóri, de aztán elhallgatott."
+    en: "\"Perhaps...\" began Dóri, but then she fell silent."
+    paragraph: true
     tokens:
       - { t: "Talán", g: "perhaps", lemma: "talán" }
       - { t: "kezdte", g: "began", lemma: "kezd", parts: ["kezd", "t", "e"] }
@@ -192,6 +209,11 @@ sentences:
       - { t: "de", g: "but", lemma: "de" }
       - { t: "aztán", g: "then", lemma: "aztán" }
       - { t: "elhallgatott", g: "fell silent", lemma: "elhallgat", parts: ["elhallgat", "ott"] }
+  - id: s25
+    hu: "– Igen, talán – mondta az öreg. – De az asztal itt van, és én is."
+    en: "\"Yes, perhaps,\" said the old man. \"But the table is here, and so am I.\""
+    paragraph: true
+    tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "talán", g: "perhaps", lemma: "talán" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -208,6 +230,7 @@ sentences:
   - id: s10
     hu: "Dóri keddenként soha nem dolgozott. Azon a héten viszont beteg volt az egyik kolléganője, és Dóri kedden is bement."
     en: "Dóri never worked on Tuesdays. That week, however, one of her colleagues was ill, and Dóri went in on Tuesday as well."
+    paragraph: true
     tokens:
       - { t: "Dóri", g: "Dóri", name: true }
       - { t: "keddenként", g: "on Tuesdays", lemma: "keddenként" }
@@ -231,6 +254,7 @@ sentences:
   - id: s11
     hu: "Este hatkor kinyílt az ajtó, és bejött egy kövér, idős úr. – Asztalt két személyre – mondta –, az ablaknál! És két tányér levest!"
     en: "At six in the evening the door opened, and a fat elderly gentleman came in. \"A table for two,\" he said, \"by the window! And two bowls of soup!\""
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "hatkor", g: "at six", lemma: "hat", parts: ["hat", "kor"] }
@@ -254,8 +278,9 @@ sentences:
       - { t: "tányér", g: "plates (bowls)", lemma: "tányér" }
       - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
   - id: s12
-    hu: "Dóri majdnem leejtette a tányérokat. – Vili bácsi? – kérdezte. – Honnan tudja a nevemet? – csodálkozott az öreg."
-    en: "Dóri almost dropped the plates. \"Vili?\" she asked. \"How do you know my name?\" said the old man in surprise."
+    hu: "Dóri majdnem leejtette a tányérokat. – Vili bácsi? – kérdezte."
+    en: "Dóri almost dropped the plates. \"Vili?\" she asked."
+    paragraph: true
     tokens:
       - { t: "Dóri", g: "Dóri", name: true }
       - { t: "majdnem", g: "almost", lemma: "majdnem" }
@@ -265,6 +290,11 @@ sentences:
       - { t: "Vili", g: "Vili", name: true }
       - { t: "bácsi", g: "Uncle (respectful title)", lemma: "bácsi" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s26
+    hu: "– Honnan tudja a nevemet? – csodálkozott az öreg."
+    en: "\"How do you know my name?\" said the old man in surprise."
+    paragraph: true
+    tokens:
       - { t: "Honnan", g: "from where", lemma: "honnan" }
       - { t: "tudja", g: "do you know", lemma: "tud" }
       - { t: "a", g: "the", lemma: "a" }
@@ -273,14 +303,20 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "öreg", g: "old man", lemma: "öreg" }
   - id: s13
-    hu: "– Miért kedden jön? – kérdezte Dóri. – Mert mi mindig kedden találkozunk! Minden hónap első keddjén. A lányom írta be az új telefonomba, és ő mindent pontosan tud."
-    en: "\"Why do you come on a Tuesday?\" asked Dóri. \"Because we always meet on Tuesdays! On the first Tuesday of every month. My daughter put it in my new phone, and she always gets everything right.\""
+    hu: "– Miért kedden jön? – kérdezte Dóri."
+    en: "\"Why do you come on a Tuesday?\" asked Dóri."
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "kedden", g: "on Tuesday", lemma: "kedd", parts: ["kedd", "en"] }
       - { t: "jön", g: "do you come", lemma: "jön" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "Dóri", g: "Dóri", name: true }
+  - id: s27
+    hu: "– Mert mi mindig kedden találkozunk! Minden hónap első keddjén. A lányom írta be az új telefonomba, és ő mindent pontosan tud."
+    en: "\"Because we always meet on Tuesdays! On the first Tuesday of every month. My daughter put it in my new phone, and she always gets everything right.\""
+    paragraph: true
+    tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "mi", g: "we", lemma: "mi", pos: "pron" }
       - { t: "mindig", g: "always", lemma: "mindig" }
@@ -303,13 +339,19 @@ sentences:
       - { t: "pontosan", g: "exactly", lemma: "pontosan" }
       - { t: "tud", g: "knows", lemma: "tud" }
   - id: s14
-    hu: "– És a régi telefonja? – A Balatonba esett – mondta Vili szomorúan. – Ernő száma is benne volt. Fél éve várok rá, de nem jön. Félek, hogy..."
-    en: "\"And your old phone?\" \"It fell into Lake Balaton,\" said Vili sadly. \"Ernő's number was in it, too. I've been waiting for him for half a year, but he doesn't come. I'm afraid that...\""
+    hu: "– És a régi telefonja?"
+    en: "\"And your old phone?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "régi", g: "old", lemma: "régi" }
       - { t: "telefonja", g: "your phone (formal)", lemma: "telefon", parts: ["telefon", "ja"] }
+  - id: s28
+    hu: "– A Balatonba esett – mondta Vili szomorúan. – Ernő száma is benne volt. Fél éve várok rá, de nem jön. Félek, hogy..."
+    en: "\"It fell into Lake Balaton,\" said Vili sadly. \"Ernő's number was in it, too. I've been waiting for him for half a year, but he doesn't come. I'm afraid that...\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "Balatonba", g: "into Lake Balaton", name: true }
       - { t: "esett", g: "fell", lemma: "esik", parts: ["es", "ett"] }
@@ -331,8 +373,9 @@ sentences:
       - { t: "Félek", g: "I am afraid", lemma: "fél", parts: ["Fél", "ek"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
   - id: s15
-    hu: "– Ne féljen! – mondta Dóri. – Tud várni még egy hónapot? – Én igen – mondta Vili. – De a leves nem."
-    en: "\"Don't be afraid!\" said Dóri. \"Can you wait another month?\" \"I can,\" said Vili. \"But the soup can't.\""
+    hu: "– Ne féljen! – mondta Dóri. – Tud várni még egy hónapot?"
+    en: "\"Don't be afraid!\" said Dóri. \"Can you wait another month?\""
+    paragraph: true
     tokens:
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "féljen", g: "be afraid (formal, with ne: don't)", lemma: "fél", parts: ["fél", "j", "en"], pos: "verb" }
@@ -343,6 +386,11 @@ sentences:
       - { t: "még", g: "another (with egy)", lemma: "még" }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "hónapot", g: "(for a) month", lemma: "hónap", parts: ["hónap", "ot"] }
+  - id: s29
+    hu: "– Én igen – mondta Vili. – De a leves nem."
+    en: "\"I can,\" said Vili. \"But the soup can't.\""
+    paragraph: true
+    tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "igen", g: "yes", lemma: "igen" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -354,6 +402,7 @@ sentences:
   - id: s16
     hu: "Dóri nevetett. Ő sem akart várni. Tudta, hogy Ernő bácsi minden reggel a sarki pékségben vesz kenyeret."
     en: "Dóri laughed. She did not want to wait, either. She knew that Ernő bought bread at the bakery on the corner every morning."
+    paragraph: true
     tokens:
       - { t: "Dóri", g: "Dóri", name: true }
       - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
@@ -375,6 +424,7 @@ sentences:
   - id: s17
     hu: "Vili közben megette a levesét. – Régen mindig kártyáztunk vacsora után – mesélte. – Ernő soha nem nyert. De ő ezt persze másképp tudja."
     en: "Meanwhile Vili ate his soup. \"In the old days we always played cards after dinner,\" he said. \"Ernő never won. But of course he remembers it differently.\""
+    paragraph: true
     tokens:
       - { t: "Vili", g: "Vili", name: true }
       - { t: "közben", g: "meanwhile", lemma: "közben" }
@@ -400,6 +450,7 @@ sentences:
   - id: s18
     hu: "Szerdán este hatkor Ernő bácsi az ablaknál ült. Nem értette, miért hívta oda Dóri, hiszen nem hétfő volt. Aztán kinyílt az ajtó."
     en: "At six on Wednesday evening Ernő was sitting by the window. He did not understand why Dóri had asked him to come, since it was not Monday. Then the door opened."
+    paragraph: true
     tokens:
       - { t: "Szerdán", g: "on Wednesday", lemma: "szerda", parts: ["Szerdá", "n"] }
       - { t: "este", g: "in the evening", lemma: "este" }
@@ -424,8 +475,9 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "ajtó", g: "door", lemma: "ajtó" }
   - id: s19
-    hu: "A két öreg sokáig csak nézte egymást. – Fél évet késtél! – mondta végül Ernő. – Te jöttél rossz napon! – kiáltotta Vili."
-    en: "For a long time the two old men just looked at each other. \"You're half a year late!\" said Ernő at last. \"You're the one who came on the wrong day!\" cried Vili."
+    hu: "A két öreg sokáig csak nézte egymást. – Fél évet késtél! – mondta végül Ernő."
+    en: "For a long time the two old men just looked at each other. \"You're half a year late!\" said Ernő at last."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "két", g: "two", lemma: "két" }
@@ -440,6 +492,11 @@ sentences:
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "végül", g: "finally", lemma: "végül" }
       - { t: "Ernő", g: "Ernő", name: true }
+  - id: s30
+    hu: "– Te jöttél rossz napon! – kiáltotta Vili."
+    en: "\"You're the one who came on the wrong day!\" cried Vili."
+    paragraph: true
+    tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "jöttél", g: "you came", lemma: "jön" }
       - { t: "rossz", g: "wrong (bad)", lemma: "rossz" }
@@ -447,15 +504,26 @@ sentences:
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
       - { t: "Vili", g: "Vili", name: true }
   - id: s20
-    hu: "– Negyven éve hétfő! – Negyven éve kedd! Az egész étterem őket hallgatta."
-    en: "\"It's been Mondays for forty years!\" \"It's been Tuesdays for forty years!\" The whole restaurant was listening to them."
+    hu: "– Negyven éve hétfő!"
+    en: "\"It's been Mondays for forty years!\""
+    paragraph: true
     tokens:
       - { t: "Negyven", g: "forty", lemma: "negyven" }
       - { t: "éve", g: "for years", lemma: "év", parts: ["év", "e"] }
       - { t: "hétfő", g: "Monday", lemma: "hétfő" }
+  - id: s31
+    hu: "– Negyven éve kedd!"
+    en: "\"It's been Tuesdays for forty years!\""
+    paragraph: true
+    tokens:
       - { t: "Negyven", g: "forty", lemma: "negyven" }
       - { t: "éve", g: "for years", lemma: "év", parts: ["év", "e"] }
       - { t: "kedd", g: "Tuesday", lemma: "kedd" }
+  - id: s32
+    hu: "Az egész étterem őket hallgatta."
+    en: "The whole restaurant was listening to them."
+    paragraph: true
+    tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "egész", g: "whole", lemma: "egész" }
       - { t: "étterem", g: "restaurant", lemma: "étterem" }
@@ -464,6 +532,7 @@ sentences:
   - id: s21
     hu: "Dóri két tányér forró levest tett eléjük. – Mostantól szerda – mondta."
     en: "Dóri put two bowls of hot soup in front of them. \"From now on it's Wednesday,\" she said."
+    paragraph: true
     tokens:
       - { t: "Dóri", g: "Dóri", name: true }
       - { t: "két", g: "two", lemma: "két" }
@@ -478,6 +547,7 @@ sentences:
   - id: s22
     hu: "Azóta minden hónap első szerdáján két öregúr ül az ablaknál. A leves soha nem hűl ki, de a hétfőről és a keddről még mindig vitatkoznak."
     en: "Since then two old gentlemen have been sitting by the window on the first Wednesday of every month. The soup never goes cold, but they still argue about Monday and Tuesday."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "minden", g: "every", lemma: "minden" }

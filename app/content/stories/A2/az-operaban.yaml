@@ -4,7 +4,7 @@ titleEn: "At the opera"
 level: A2
 series: budapest
 position: 37
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "opera", "színpad" ]
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "Emma két operajegyet kapott az irodában."
     en: "Emma was given two opera tickets at the office."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "két", g: "two", lemma: "két" }
@@ -28,6 +29,7 @@ sentences:
   - id: s2
     hu: "– Szombaton operába megyünk! – mondta."
     en: "\"We're going to the opera on Saturday!\" she said."
+    paragraph: true
     tokens:
       - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
       - { t: "operába", g: "opera + to", lemma: "opera", parts: ["operá", "ba"] }
@@ -36,6 +38,7 @@ sentences:
   - id: s3
     hu: "David még soha nem járt operában."
     en: "David had never been to the opera."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "még", g: "yet (with never)", lemma: "még" }
@@ -46,6 +49,7 @@ sentences:
   - id: s4
     hu: "– Magyarul énekelnek? – kérdezte."
     en: "\"Do they sing in Hungarian?\" he asked."
+    paragraph: true
     tokens:
       - { t: "Magyarul", g: "in Hungarian", lemma: "magyarul" }
       - { t: "énekelnek", g: "sing", lemma: "énekel", parts: ["énekel", "nek"] }
@@ -53,6 +57,7 @@ sentences:
   - id: s5
     hu: "– Persze! – mondta Emma. – Budapesten vagyunk."
     en: "\"Of course!\" said Emma. \"We're in Budapest.\""
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -62,6 +67,7 @@ sentences:
   - id: s6
     hu: "Szombat este ott ültek. Sötét volt, és szólt a zene."
     en: "On Saturday evening they were sitting there. It was dark, and the music was playing."
+    paragraph: true
     tokens:
       - { t: "Szombat", g: "Saturday", lemma: "szombat" }
       - { t: "este", g: "in the evening", lemma: "este" }
@@ -100,6 +106,7 @@ sentences:
   - id: s9
     hu: "– Két éve tanulok magyarul! – gondolta szomorúan."
     en: "\"I've been learning Hungarian for two years!\" he thought sadly."
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "éve", g: "for (two) years", lemma: "év", parts: ["év", "e"] }
@@ -119,6 +126,7 @@ sentences:
   - id: s11
     hu: "– Nem – mondta Emma. – Talán túl gyors."
     en: "\"No,\" said Emma. \"Maybe it's too fast.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -129,6 +137,7 @@ sentences:
   - id: s12
     hu: "Aztán egy nő jött a színpadra, és sírt."
     en: "Then a woman came onto the stage and cried."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -141,6 +150,7 @@ sentences:
   - id: s13
     hu: "– Miért sír? – kérdezte David."
     en: "\"Why is she crying?\" asked David."
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "sír", g: "is crying", lemma: "sír", pos: verb }
@@ -149,6 +159,7 @@ sentences:
   - id: s14
     hu: "– Nem tudom – mondta Emma. – Talán fáj a foga."
     en: "\"I don't know,\" said Emma. \"Maybe she has toothache.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
@@ -161,6 +172,7 @@ sentences:
   - id: s15
     hu: "A szünetben mindenki kávét ivott és beszélgetett. Az opera szép volt, de David szomorú volt."
     en: "In the interval everybody drank coffee and chatted. The opera was beautiful, but David was sad."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szünetben", g: "interval + in", lemma: "szünet", parts: ["szünet", "ben"] }
@@ -189,6 +201,7 @@ sentences:
   - id: s17
     hu: "– Elnézést – mondta David. – Ön mindent értett?"
     en: "\"Excuse me,\" said David. \"Did you understand everything?\""
+    paragraph: true
     tokens:
       - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -199,6 +212,7 @@ sentences:
   - id: s18
     hu: "– Egy szót sem! – mondta a hölgy boldogan."
     en: "\"Not a word!\" said the lady happily."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
@@ -210,6 +224,7 @@ sentences:
   - id: s19
     hu: "– De ön magyar!"
     en: "\"But you're Hungarian!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "ön", g: "you (polite)", lemma: "ön" }
@@ -217,6 +232,7 @@ sentences:
   - id: s20
     hu: "– Persze! De ez egy olasz opera."
     en: "\"Of course! But this is an Italian opera.\""
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "De", g: "but", lemma: "de" }
@@ -227,6 +243,7 @@ sentences:
   - id: s21
     hu: "– Olasz?! – David most nagyon boldog volt. – Emma! Itt senki sem ért semmit!"
     en: "\"Italian?!\" David was very happy now. \"Emma! Nobody here understands anything!\""
+    paragraph: true
     tokens:
       - { t: "Olasz", g: "Italian", lemma: "olasz", pos: adj }
       - { t: "David", g: "David", name: true }
@@ -243,6 +260,7 @@ sentences:
   - id: s22
     hu: "A szünet után David csak a zenét hallgatta."
     en: "After the interval David just listened to the music."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szünet", g: "interval, break", lemma: "szünet" }
@@ -271,6 +289,7 @@ sentences:
   - id: s24
     hu: "– Fáj a fogad? – kérdezte Emma."
     en: "\"Do you have toothache?\" asked Emma."
+    paragraph: true
     tokens:
       - { t: "Fáj", g: "hurts", lemma: "fáj" }
       - { t: "a", g: "the", lemma: "a" }
