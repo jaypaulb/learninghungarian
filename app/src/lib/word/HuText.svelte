@@ -22,7 +22,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { beforeNavigate } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { keyboardWords } from './keyboard';
   import { lookupFor, pieces } from './split';
   import type { Answer } from './WordPopover.svelte';
@@ -102,7 +102,7 @@
 <!-- No white space between the tags: the text shown must be exactly the text given. -->
 <!-- A span is focusable only when it is a button. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
-{#if !$page.data.dictionary && !gloss && !known}{text}{:else}<span
+{#if !page.data.dictionary && !gloss && !known}{text}{:else}<span
     onpointerdown={(e) => ((down = e.timeStamp), (pointer = e.pointerType))}
     onmousedown={(e) => {
       // The second press of a double click selects the word: call the first tap off now, as the

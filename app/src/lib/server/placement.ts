@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { asc, eq, ne } from 'drizzle-orm';
 import { parse } from 'yaml';
 import canDoYaml from '../../../content/can-do.yaml?raw';

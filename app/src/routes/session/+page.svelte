@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { answersSent } from '$lib/engine/send-answer';
   import Meta from '$lib/seo/Meta.svelte';
   import { extend, readSession, report, saveSession, type Summary } from '$lib/session/session';
@@ -12,7 +12,7 @@
   async function finish() {
     phase = 'busy';
     let session = data.user && readSession(data.user.id);
-    if (!session || session.id !== $page.url.searchParams.get('session')) return void (phase = 'none');
+    if (!session || session.id !== page.url.searchParams.get('session')) return void (phase = 'none');
     if (!session.summary) {
       if (!session.ended) {
         await answersSent();

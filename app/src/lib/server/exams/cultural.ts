@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { and, eq, inArray, like, or } from 'drizzle-orm';
 import { parse } from 'yaml';
 import type { z } from 'zod';

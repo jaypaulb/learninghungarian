@@ -1,7 +1,7 @@
 <script lang="ts">
   // One round of a drill, an item at a time. For another round pass new items inside a {#key} block.
   import { tick } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { EVENTS, track } from '$lib/analytics';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
@@ -38,7 +38,7 @@
     // A visitor's drill answers are not kept anywhere.
     // shortcut: a round whose last clip will not play is skipped there and is not counted as completed.
     const endsRound = index === items.length - 1;
-    if ($page.data.user) sending.push(sendAnswer('/api/attempts', { ref, result, endsRound, ...event }));
+    if (page.data.user) sending.push(sendAnswer('/api/attempts', { ref, result, endsRound, ...event }));
     // Not at once: the Enter that checked the answer would go on to press the button.
     setTimeout(() => next?.focus());
   }

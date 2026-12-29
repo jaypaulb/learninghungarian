@@ -30,9 +30,6 @@ export async function refuseOtherAccount(request: Request, routeId: string | nul
     page = (await request.clone().formData().catch(() => null))?.get(ACCOUNT_COOKIE) ?? null;
   }
   if (page !== null && page !== (marker ?? NOBODY)) {
-    throw error(409, {
-      code: 'wrong_account',
-      message: 'This was not saved: the page was opened for another account than the one signed in now. Open it again.'
-    });
+    throw error(409, 'This was not saved: the page was opened for another account than the one signed in now. Open it again.', { code: 'wrong_account' });
   }
 }

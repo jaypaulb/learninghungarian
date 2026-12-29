@@ -56,7 +56,7 @@ test.describe('nothing switched on', () => {
       const registered = () => page.evaluate(() => navigator.serviceWorker.getRegistration('/').then((r) => !!r));
       await page.goto(`${site.url}/about`);
       await waitForHydration(page);
-      await page.evaluate(() => navigator.serviceWorker.register('/service-worker.js').then(() => navigator.serviceWorker.ready));
+      await page.evaluate(() => navigator.serviceWorker.register('/service-worker.js', { type: 'module' }).then(() => navigator.serviceWorker.ready));
       expect(await registered()).toBe(true);
       await page.reload();
       await expect.poll(registered).toBe(false);

@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/public';
+import * as env from '$app/env/public';
 
 /**
  * Every main area of the site, in menu order. `alwaysOn: false` areas appear only when their id is

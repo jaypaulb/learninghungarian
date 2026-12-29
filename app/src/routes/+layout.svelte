@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import { afterNavigate } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { startAnalytics, reportSignup } from '$lib/analytics';
   import { voice, restoreVoice, type Voice } from '$lib/voice';
@@ -17,8 +17,8 @@
     reportSignup(!!data.user);
   });
 
-  const path = $derived($page.url.pathname);
-  const inSession = $derived($page.url.searchParams.has('session'));
+  const path = $derived(page.url.pathname);
+  const inSession = $derived(page.url.searchParams.has('session'));
   const overflowing = $derived(MENU.overflow.some((d) => isCurrent(d.href, path)));
   // On a phone the account and About are reached through More as well.
   const underMore = $derived(overflowing || ['/more', '/account', '/about', '/offline'].includes(path));

@@ -1,8 +1,7 @@
 <script lang="ts">
   import { ACCOUNT_COOKIE } from '$lib/account-marker';
   import Meta from '$lib/seo/Meta.svelte';
-  import { enhance } from '$app/forms';
-  import type { SubmitFunction } from '@sveltejs/kit';
+  import { enhance, type SubmitFunction } from '$app/forms';
   import { invalidateAll } from '$app/navigation';
   import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
   import { onMount, tick } from 'svelte';

@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { SvelteSet } from 'svelte/reactivity';
   import { EVENTS, track } from '$lib/analytics';
   import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
@@ -192,7 +192,7 @@
 
   /** The looks first, as they would have been sent. Throws if this browser keeps nothing. */
   async function keepForLater(end: Record<string, unknown>) {
-    const accountId = $page.data.user!.id;
+    const accountId = page.data.user!.id;
     let at = Date.now();
     for (const body of unsent) await keep({ eventId: body.eventId, accountId, url: '/api/words/reveal', body, at: at++ });
     unsent.length = 0;

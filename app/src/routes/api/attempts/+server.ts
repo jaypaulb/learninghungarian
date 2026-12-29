@@ -34,6 +34,6 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   }
   // 409 makes the page load again, without the exercise (send-answer.ts).
   if ((await recordAttempt(locals.user.id, body.exerciseId, body.result, event)) === 'retired')
-    throw error(409, { code: 'retired_exercise', message: 'This exercise has been removed since the page was loaded.' });
+    throw error(409, 'This exercise has been removed since the page was loaded.', { code: 'retired_exercise' });
   return json({ ok: true });
 };

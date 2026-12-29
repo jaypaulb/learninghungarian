@@ -1,6 +1,6 @@
 <script lang="ts">
   import Verdict from './Verdict.svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { invalidateAll } from '$app/navigation';
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
@@ -29,7 +29,7 @@
     }
     // A visitor's voice stays on the device. The server is asked, because this page may still think
     // someone is signed in who has signed out in another tab.
-    if (!$page.data.user) return void (phase = 'signin');
+    if (!page.data.user) return void (phase = 'signin');
     phase = 'starting';
     const session = await fetch('/api/progress/merge').catch(() => null);
     if (session?.status === 401) return void (phase = 'signin');

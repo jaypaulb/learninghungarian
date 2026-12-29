@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/public';
+import * as env from '$app/env/public';
 import type { RequestHandler } from './$types';
 import { forVoice, withBase } from '$lib/voice';
 import { changeAttempt, deadline, getAttempt, requireRunning } from '$lib/server/exams';

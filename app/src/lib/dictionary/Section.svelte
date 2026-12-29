@@ -1,7 +1,7 @@
 <!-- One word of a spelling: a part of speech with its meanings, forms, examples and where the course has it. -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import type { WordSection } from '$lib/server/dict/page';
   import { entryPath, partOfSpeech } from '$lib/word/entry';
   import WordActions from '$lib/word/WordActions.svelte';
@@ -46,7 +46,7 @@
     <p class="mt-3">We have no meaning for this word.</p>
   {/if}
 
-  {#if mounted && $page.data.user && !section.formOf}
+  {#if mounted && page.data.user && !section.formOf}
     <div class="mt-4 space-y-2 text-sm"><WordActions entryId={section.id} hasMeaning={section.glosses.length > 0} /></div>
   {/if}
 

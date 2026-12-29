@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
   const statusLabel: Record<string, { text: string; cls: string }> = {
@@ -21,7 +21,7 @@
     inLanguage: 'en',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', category: 'Free' },
-    provider: { '@type': 'Organization', name: 'Magyarul', url: $page.url.origin }
+    provider: { '@type': 'Organization', name: 'Magyarul', url: page.url.origin }
   }}
 />
 

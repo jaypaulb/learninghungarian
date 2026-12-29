@@ -23,7 +23,7 @@
 
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { env } from '$env/dynamic/public';
+  import * as env from '$app/env/public';
   import { savedHere } from '$lib/offline/status';
   import PlayIcon from './PlayIcon.svelte';
 

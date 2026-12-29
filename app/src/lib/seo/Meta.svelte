@@ -1,6 +1,6 @@
 <script lang="ts">
   // The one place a page's title, description and social tags are written. Exactly one per page.
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
   let {
     title,
@@ -19,8 +19,8 @@
     jsonLd?: Record<string, unknown>;
   } = $props();
 
-  const url = $derived(new URL(path, $page.url.origin).href);
-  const imageUrl = $derived(new URL(image, $page.url.origin).href);
+  const url = $derived(new URL(path, page.url.origin).href);
+  const imageUrl = $derived(new URL(image, page.url.origin).href);
   // "<" is escaped so that no value can close the script element.
   const json = $derived(
     jsonLd && JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')

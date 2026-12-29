@@ -1,6 +1,6 @@
 // Cookie-less visit counting with a self-hosted Umami. Off unless both PUBLIC_UMAMI_* variables
 // are set and the browser does not ask not to be tracked. Everything here runs in the browser.
-import { env } from '$env/dynamic/public';
+import * as env from '$app/env/public';
 
 export const EVENTS = {
   signup: 'signup',

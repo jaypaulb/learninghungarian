@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { enhance } from '$app/forms';
-  import type { SubmitFunction } from '@sveltejs/kit';
+  import { enhance, type SubmitFunction } from '$app/forms';
   import Meta from '$lib/seo/Meta.svelte';
-  import { env } from '$env/dynamic/public';
+  import * as env from '$app/env/public';
 
   let { data, form } = $props();
   let busy = $state(false);

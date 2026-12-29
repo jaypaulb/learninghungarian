@@ -6,7 +6,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { answersSent } from '$lib/engine/send-answer';
   import { extend, readSession, report, saveSession, stepAt, stepHref, type Session } from './session';
   import StepName from './StepName.svelte';
@@ -48,8 +48,8 @@
 
   function arrive() {
     const kept = readSession(userId);
-    session = kept && !kept.summary && kept.id === $page.url.searchParams.get('session') ? kept : null;
-    index = session ? stepAt(session, $page.url.pathname) : -1;
+    session = kept && !kept.summary && kept.id === page.url.searchParams.get('session') ? kept : null;
+    index = session ? stepAt(session, page.url.pathname) : -1;
     if (!session || index < 0) return;
     session = { ...session, at: index, ended: false }; // back from a summary that could not be fetched
     note();

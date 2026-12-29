@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
   import { handOver } from '$lib/follow-up';
 
@@ -22,7 +22,7 @@
     busy = true;
     problem = '';
     try {
-      account = $page.data.user?.id ?? '';
+      account = page.data.user?.id ?? '';
       await saved;
       const res = await fetch('/api/tutor/explain', {
         method: 'POST',

@@ -110,7 +110,7 @@ export async function savePage(item: Item, also: string[], base?: string, onProg
   await swept();
   const since = await generation();
   // Undefined where the browser, or a test, does not allow one.
-  const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js');
+  const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js', { type: 'module' });
   if (!worker) throw new NotSaved('This browser cannot save pages.');
   await navigator.serviceWorker.ready;
   void navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear it to make room

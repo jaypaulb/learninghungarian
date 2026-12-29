@@ -4,7 +4,7 @@
   a second one. Use it inside {#key sentence}.
 -->
 <script lang="ts">
-  import { env } from '$env/dynamic/public';
+  import * as env from '$app/env/public';
   import AudioFailed from '$lib/engine/components/AudioFailed.svelte';
   import { savedHere } from '$lib/offline/status';
   import { forVoice, voice, withBase } from '$lib/voice';

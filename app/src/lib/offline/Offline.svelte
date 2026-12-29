@@ -2,10 +2,10 @@
   // Everything about working without a connection that belongs to no page: the service worker, answers
   // that wait, saved pages that are out of date, and saying what is going on. In the root layout.
   import { onMount } from 'svelte';
-  import { dev, version } from '$app/environment';
+  import { dev, version } from '$app/env';
   import { afterNavigate, invalidateAll } from '$app/navigation';
-  import { page } from '$app/stores';
-  import { env } from '$env/dynamic/public';
+  import { page } from '$app/state';
+  import * as env from '$app/env/public';
   import { NOBODY } from '$lib/account-marker';
   import { sendWaiting } from '$lib/engine/send-answer';
   import { isCurrent, OFFLINE } from '$lib/features';
@@ -51,7 +51,7 @@
       return;
     }
     // Undefined in the browser tests, which run without one unless they ask (playwright.config.ts).
-    const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js');
+    const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js', { type: 'module' });
     if (!worker) return;
     const found = () => {
       if (worker.waiting && navigator.serviceWorker.controller) update = worker.waiting;
@@ -104,8 +104,8 @@
   // With the AI off these two say so themselves: a connection would not bring it back.
   const needsServer = $derived(
     $offline &&
-      ['/review', '/tutor', '/speak', '/write', '/exams', '/read/paste', '/placement'].some((area) => isCurrent(area, $page.url.pathname)) &&
-      !(['/tutor', '/speak'].some((area) => isCurrent(area, $page.url.pathname)) && $page.data.aiAvailable === false)
+      ['/review', '/tutor', '/speak', '/write', '/exams', '/read/paste', '/placement'].some((area) => isCurrent(area, page.url.pathname)) &&
+      !(['/tutor', '/speak'].some((area) => isCurrent(area, page.url.pathname)) && page.data.aiAvailable === false)
   );
   const line = 'mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 text-sm md:px-8';
 </script>

@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import SearchBox from '$lib/dictionary/SearchBox.svelte';
   import Meta from '$lib/seo/Meta.svelte';
 
-  const missing = $derived($page.status === 404);
-  const word = $derived(($page.params.lemma ?? '').slice(0, 100));
+  const missing = $derived(page.status === 404);
+  const word = $derived((page.params.lemma ?? '').slice(0, 100));
 </script>
 
-<Meta title="{missing ? 'Word not found' : $page.status} · Magyarul" description="The Hungarian–English dictionary." path="/dictionary" noindex />
+<Meta title="{missing ? 'Word not found' : page.status} · Magyarul" description="The Hungarian–English dictionary." path="/dictionary" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/dictionary" class="inline-flex min-h-11 items-center text-sm text-action hover:underline">&larr; Dictionary</a>

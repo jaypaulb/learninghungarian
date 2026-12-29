@@ -62,7 +62,7 @@ export function readEventOptions(body: unknown, userId: string): EventOptions {
     );
   }
   if (data.accountId && data.accountId.toLowerCase() !== userId) {
-    throw error(409, { code: 'wrong_account', message: 'This answer was given in another account.' });
+    throw error(409, 'This answer was given in another account.', { code: 'wrong_account' });
   }
   return {
     eventId: data.eventId ?? undefined,

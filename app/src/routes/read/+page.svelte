@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import StatusBadge from '$lib/content/StatusBadge.svelte';
   import { address, LENGTHS, SERIES, STRETCH_BELOW, type Filters } from '$lib/read/library';
   import Meta from '$lib/seo/Meta.svelte';
@@ -34,11 +34,11 @@
             '@type': 'Course',
             name: s.title,
             description: `A Hungarian story at level ${s.level}: ${s.titleEn}`,
-            url: new URL(`/read/${s.id}`, $page.url.origin).href,
+            url: new URL(`/read/${s.id}`, page.url.origin).href,
             inLanguage: 'hu',
             educationalLevel: s.level,
             isAccessibleForFree: true,
-            provider: { '@type': 'Organization', name: 'Magyarul', url: $page.url.origin }
+            provider: { '@type': 'Organization', name: 'Magyarul', url: page.url.origin }
           }
         }))
       }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from './send-answer';
   import FillBlank from './components/FillBlank.svelte';
@@ -51,7 +51,7 @@
   // type with a new payload.
   const Component = $derived(components[exercise.type] as typeof Listening | undefined);
   // `answer` is what the learner gave. A flashcard has none, so it is never explained.
-  function report(r: AnswerClass, event = newAnswerEvent($page.data.user?.id), answer?: string) {
+  function report(r: AnswerClass, event = newAnswerEvent(page.data.user?.id), answer?: string) {
     const saved = Promise.resolve(onResult?.(exercise.id, r, event));
     mistake = r === 'correct' || answer === undefined ? null : { answer, result: r, saved };
   }
