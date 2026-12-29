@@ -1,0 +1,84 @@
+id: drill-although-and-even-if
+title: "Although it was raining"
+skill: complex-sentences
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: tired-no-sleep
+    ask: choice
+    hu: "___ fáradt voltam, nem tudtam elaludni."
+    en: "Although I was tired, I couldn't fall asleep."
+    options: ["Mert", "Hacsak", "Bár"]
+    answer: "Bár"
+    why: "Although: bár."
+  - id: work-though-ill
+    ask: choice
+    hu: "Elment dolgozni, ___ beteg volt."
+    en: "She went to work even though she was ill."
+    options: ["hogy", "pedig", "ezért"]
+    answer: "pedig"
+    why: "Even though, in the second half: pedig."
+  - id: still-went
+    ask: choice
+    hu: "Bár esett az eső, ___ elmentünk kirándulni."
+    en: "Although it was raining, we still went on a trip."
+    options: ["ezért", "mégis", "mégsem"]
+    answer: "mégis"
+    why: "Still, all the same: mégis."
+  - id: still-not
+    ask: choice
+    hu: "Bár sokat tanultam, ___ sikerült a vizsga."
+    en: "Although I studied a lot, I still didn't pass the exam."
+    options: ["mégis", "ezért", "mégsem"]
+    answer: "mégsem"
+    why: "Still not: mégsem. It needs no nem."
+  - id: even-if-rain
+    ask: choice
+    hu: "Akkor ___ elmegyek, ha esik az eső."
+    en: "I am going even if it rains."
+    options: ["sem", "csak", "is"]
+    answer: "is"
+    why: "Even if: akkor is, ha."
+  - id: in-spite-of-rain
+    ask: choice
+    hu: "Az eső ___ elmentünk sétálni."
+    en: "We went for a walk in spite of the rain."
+    options: ["alatt", "ellenére", "miatt"]
+    answer: "ellenére"
+    why: "In spite of: ellenére, after the noun."
+  - id: whatever-you-say
+    ask: choice
+    hu: "___ mondasz, elmegyek."
+    en: "Whatever you say, I'm going."
+    options: ["Valamit", "Semmit", "Bármit"]
+    answer: "Bármit"
+    why: "Whatever, as the object: bármit."
+  - id: whenever-you-call
+    ask: choice
+    hu: "___ hívsz, felveszem a telefont."
+    en: "Whenever you call, I'll answer the phone."
+    options: ["Bármikor", "Valamikor", "Soha"]
+    answer: "Bármikor"
+    why: "Whenever: bármikor."
+  - id: true-but
+    ask: choice
+    hu: "Igaz, hogy drága, ___ nagyon jó."
+    en: "It's true that it is expensive, but it is very good."
+    options: ["mert", "de", "hogy"]
+    answer: "de"
+    why: "Admit one thing, then add the other: igaz, hogy …, de …"
+  - id: exam-though-studied
+    ask: choice
+    hu: "Nem sikerült a vizsga, ___ sokat tanultam."
+    en: "I didn't pass the exam even though I had studied a lot."
+    options: ["pedig", "ezért", "hogy"]
+    answer: "pedig"
+    why: "Even though, in the second half: pedig."

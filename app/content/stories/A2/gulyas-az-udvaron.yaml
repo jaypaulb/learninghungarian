@@ -1,0 +1,315 @@
+id: story-gulyas-az-udvaron
+title: "Gulyás az udvaron"
+titleEn: "Goulash in the courtyard"
+level: A2
+series: budapest
+position: 32
+version: 2
+status: reviewed
+minutes: 4
+newWords: [ "gulyás", "bogrács", "répa" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Augusztusban az egész ház az udvaron főzött."
+    en: "In August everyone in the building cooked in the courtyard."
+    tokens:
+      - { t: "Augusztusban", g: "in August", lemma: "augusztus", parts: ["Augusztus", "ban"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "courtyard + in", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "főzött", g: "was cooking", lemma: "főz", parts: ["főz", "ött"] }
+  - id: s2
+    hu: "A fák alatt egy nagy bogrács állt."
+    en: "A big cauldron stood under the trees."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fák", g: "trees", lemma: "fa", parts: ["fá", "k"] }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "bogrács", g: "cauldron", lemma: "bogrács" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s3
+    hu: "– Ma gulyást főzünk! – mondta Kati néni. – Először a hagyma!"
+    en: "\"Today we're cooking goulash!\" said Auntie Kati. \"First the onions!\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "gulyást", g: "goulash (object)", lemma: "gulyás", parts: ["gulyás", "t"] }
+      - { t: "főzünk", g: "we are cooking", lemma: "főz", parts: ["főz", "ünk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Először", g: "first", lemma: "először" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hagyma", g: "onion", lemma: "hagyma" }
+  - id: s4
+    hu: "– Nem, először a hús! – mondta Ádám."
+    en: "\"No, first the meat!\" said Ádám."
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "először", g: "first", lemma: "először" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hús", g: "meat", lemma: "hús" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+  - id: s5
+    hu: "– És kell egy kis tészta is – mondta egy szomszéd."
+    en: "\"And it needs a little pasta too,\" said a neighbour."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+  - id: s6
+    hu: "– Tészta?! – mondta Kati néni. – Soha!"
+    en: "\"Pasta?!\" said Auntie Kati. \"Never!\""
+    tokens:
+      - { t: "Tészta", g: "pasta", lemma: "tészta" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Soha", g: "never", lemma: "soha" }
+  - id: s7
+    hu: "David mindent felírt egy füzetbe: hagyma, hús, tészta, tésztát soha!"
+    en: "David wrote everything down in an exercise book: onions, meat, pasta, never pasta!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "felírt", g: "wrote down", lemma: "felír", parts: ["felír", "t"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "füzetbe", g: "exercise book + into", lemma: "füzet", parts: ["füzet", "be"] }
+      - { t: "hagyma", g: "onion", lemma: "hagyma" }
+      - { t: "hús", g: "meat", lemma: "hús" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "tésztát", g: "pasta (object)", lemma: "tészta", parts: ["tésztá", "t"] }
+      - { t: "soha", g: "never", lemma: "soha" }
+  - id: s8
+    hu: "Mindenki tett valamit a bográcsba. Emma répát hozott."
+    en: "Everybody put something in the cauldron. Emma brought carrots."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bográcsba", g: "cauldron + into", lemma: "bogrács", parts: ["bogrács", "ba"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "répát", g: "carrots (object)", lemma: "répa", parts: ["répá", "t"] }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+  - id: s9
+    hu: "– Répát? – kérdezte mindenki."
+    en: "\"Carrots?\" asked everybody."
+    tokens:
+      - { t: "Répát", g: "carrots (object)", lemma: "répa", parts: ["Répá", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+  - id: s10
+    hu: "Egy óra múlva Kati néni megkóstolta a gulyást."
+    en: "An hour later Auntie Kati tasted the goulash."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "megkóstolta", g: "tasted", lemma: "megkóstol", parts: ["megkóstol", "t", "a"], checked: "past tense of megkóstol: meg + kóstolta" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gulyást", g: "goulash (object)", lemma: "gulyás", parts: ["gulyás", "t"] }
+  - id: s11
+    hu: "– Még hideg – mondta."
+    en: "\"It's still cold,\" she said."
+    tokens:
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s12
+    hu: "Két óra múlva Ádám is megkóstolta."
+    en: "Two hours later Ádám tasted it too."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hour(s)", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "megkóstolta", g: "tasted", lemma: "megkóstol", parts: ["megkóstol", "t", "a"], checked: "past tense of megkóstol: meg + kóstolta" }
+  - id: s13
+    hu: "– Még mindig hideg! – mondta. – Talán sok a víz."
+    en: "\"Still cold!\" he said. \"Maybe there's too much water.\""
+    tokens:
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig", pos: "adv" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "sok", g: "(too) much", lemma: "sok" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+  - id: s14
+    hu: "– Talán a répa... – mondta valaki."
+    en: "\"Maybe the carrots...\" said somebody."
+    tokens:
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s15
+    hu: "Lili a macskát kereste."
+    en: "Lili was looking for the cat."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskát", g: "cat (object)", lemma: "macska", parts: ["macská", "t"] }
+      - { t: "kereste", g: "was looking for", lemma: "keres", parts: ["keres", "t", "e"] }
+  - id: s16
+    hu: "– Ott van! – mondta. – A bogrács alatt alszik!"
+    en: "\"There it is!\" she said. \"It's asleep under the cauldron!\""
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bogrács", g: "cauldron", lemma: "bogrács" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "alszik", g: "is sleeping", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s17
+    hu: "– Igen, szeret ott aludni – mondta Kati néni."
+    en: "\"Yes, it likes sleeping there,\" said Auntie Kati."
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "szeret", g: "likes", lemma: "szeret" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "aludni", g: "to sleep", lemma: "alszik", parts: ["alud", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s18
+    hu: "– De hol van a tűz? – kérdezte Lili."
+    en: "\"But where's the fire?\" asked Lili."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűz", g: "fire", lemma: "tűz" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s19
+    hu: "Hirtelen mindenki a bogrács alá nézett."
+    en: "Suddenly everybody looked under the cauldron."
+    tokens:
+      - { t: "Hirtelen", g: "suddenly", lemma: "hirtelen" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bogrács", g: "cauldron", lemma: "bogrács" }
+      - { t: "alá", g: "under (towards)", lemma: "alá" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s20
+    hu: "A macska ott aludt. Tűz nem volt."
+    en: "The cat was asleep there. There was no fire."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "aludt", g: "was sleeping", lemma: "alszik", parts: ["alud", "t"] }
+      - { t: "Tűz", g: "fire", lemma: "tűz" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s21
+    hu: "David a füzetet nézte."
+    en: "David looked at his exercise book."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetet", g: "exercise book (object)", lemma: "füzet", parts: ["füzet", "et"] }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s22
+    hu: "– A tűz! Ezt senki sem mondta!"
+    en: "\"The fire! Nobody said that!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tűz", g: "fire", lemma: "tűz" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s23
+    hu: "Este tízkor végre kész volt a gulyás. Nagyon finom volt, és répa is volt benne."
+    en: "At ten in the evening the goulash was ready at last. It was very good, and there were carrots in it too."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "tízkor", g: "ten + at", lemma: "tíz", parts: ["tíz", "kor"] }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gulyás", g: "goulash", lemma: "gulyás" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s24
+    hu: "David pedig írt még egy sort a füzetbe: „Először a tűz!”"
+    en: "And David wrote one more line in the exercise book: \"First the fire!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetbe", g: "exercise book + into", lemma: "füzet", parts: ["füzet", "be"] }
+      - { t: "Először", g: "first", lemma: "először" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűz", g: "fire", lemma: "tűz" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol főztek a szomszédok?"
+      options: [ "A konyhában", "Az udvaron", "Az erdőben" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit hozott Emma?"
+      options: [ "Húst", "Hagymát", "Répát" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt hideg a gulyás?"
+      options: [ "Mert nem volt tűz.", "Mert sok volt a víz.", "Mert répa volt benne." ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol aludt a macska?"
+      options: [ "Egy fán", "A bogrács alatt", "A füzeten" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ma gulyást főzünk!", en: "Today we're cooking goulash!" }
+  - { n: 2, hu: "Még mindig hideg!", en: "Still cold!" }
+  - { n: 3, hu: "Hol van a tűz?", en: "Where's the fire?" }
+  - { n: 4, hu: "Kati néni megkóstolta a gulyást.", en: "Auntie Kati tasted the goulash." }

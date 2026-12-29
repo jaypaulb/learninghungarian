@@ -1,0 +1,22 @@
+# Private dashboard. Use an SSH tunnel to the loopback port (runbook, Watching).
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    profiles: ["apps", "all"]
+    networks: [default]
+    ports:
+      - "${KUMA_LOOPBACK:?set the IPv4 loopback address}:${KUMA_PORT:-3001}:3001"
+    volumes:
+      - $DOCKERDIR/appdata/uptime-kuma:/app/data
+    environment:
+      TZ: $TZ
+    labels:
+      - "diun.enable=true"
+      - "dashboard.enabled=true"
+      - "dashboard.port=3001"
+      - "dashboard.category=Monitoring"
+      - "dashboard.description=Site and helper availability"
+    # DOCKER-LABELS-PLACEHOLDER
