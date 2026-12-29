@@ -16,7 +16,7 @@ import { liveEntries, liveForms } from '$lib/server/dict/live';
 import { analyze, type Analysis, type Token } from '$lib/server/nlp/client';
 
 /** Not in ordinary modern use, says the dictionary. */
-const USAGE = ['archaic', 'dialectal', 'rare'] as const;
+const USAGE = ['archaic', 'dated', 'dialectal', 'rare'] as const;
 export type Usage = (typeof USAGE)[number];
 
 /**

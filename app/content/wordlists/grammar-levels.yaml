@@ -68,6 +68,7 @@ tags:
   formal: { level: A1, lesson: a1-greetings, example: "a form that the dictionary calls formal", note: "a label on a word, not an ending" }
   informal: { level: A1, lesson: a1-greetings, example: "a form that the dictionary calls informal", note: "a label on a word, not an ending" }
   archaic: { level: null, lesson: null, example: "a form that the dictionary calls out of date" }
+  dated: { level: null, lesson: null, example: "a form that the dictionary calls dated" }
   dialectal: { level: null, lesson: null, example: "a form that the dictionary calls regional" }
   rare: { level: null, lesson: null, example: "a form that the dictionary calls rare" }
   literary: { level: B2, lesson: b2-literature-poetry, example: "a form that the dictionary calls literary", note: "a label on a word, not an ending" }
