@@ -663,9 +663,9 @@ test.describe('a site that changes', () => {
     expect(await page.content()).not.toContain(address);
   });
 
-  for (const [lang, where, heading, tryAgain] of [
-    ['en', '', 'This needs a connection', 'Try again'],
-    ['de', ', in German', 'Dafür brauchst du eine Verbindung', 'Noch einmal versuchen']
+  for (const [lang, where, heading, tryAgain, knewIt] of [
+    ['en', '', 'This needs a connection', 'Try again', 'Knew it'],
+    ['de', ', in German', 'Dafür brauchst du eine Verbindung', 'Noch einmal versuchen', 'Gewusst']
   ] as const) {
     /** As if the language had been chosen in another tab. */
     const chosen = () => ({ name: 'lh_lang', value: lang, url });
@@ -693,7 +693,7 @@ test.describe('a site that changes', () => {
         await page.goto(url + '/review');
         expect(await savedAnswer()).toBe('copy');
         await page.getByRole('button', { name: 'flip review card' }).click();
-        await page.getByRole('button', { name: 'Knew it' }).click();
+        await page.getByRole('button', { name: knewIt }).click();
         await expect.poll(async () => (await held(page)).events).toBe(1);
 
         // Session replaced in another tab without an explicit sign-out or a storage wipe.
@@ -734,7 +734,8 @@ test.describe('a site that changes', () => {
       for (const event of ['focus', 'pageshow', 'visibilitychange'])
         for (const [value, titles] of [['someone-else', 0], [mine, 1]] as const) {
           await context.addCookies([{ name: 'lh_account', value, url }]);
-          await page.evaluate((name) => void (name === 'visibilitychange' ? document : window).dispatchEvent(new Event(name)), event);
+          // A moment later: the page loads itself again, which must not cut off this call.
+          await page.evaluate((name) => void setTimeout(() => (name === 'visibilitychange' ? document : window).dispatchEvent(new Event(name))), event);
           await expect(title).toHaveCount(titles);
           await expect(page.getByRole('heading', { name: heading })).toBeVisible();
         }
