@@ -79,7 +79,7 @@ frames:
     ask: choice
     hu: "Az asztal ___ foglalva."
     en: "The table is reserved."
-    options: ["levan", "van le", "le van"]
+    options: ["le volt", "van le", "le van"]
     answer: "le van"
     why: "With -va or -ve and van, in a plain statement: in front of van, as a separate word."
   - id: already-written
