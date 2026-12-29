@@ -4617,6 +4617,23 @@
    }
   ]
  },
+ "0547ec6efe45862617ca": {
+  "text": "Kétezerhúszban költöztem Budapestre.",
+  "chars": 36,
+  "bundle": "language-review-phase-3-4",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3f1c1d130f452c77670a4b846a0683b911f9717ac2df8968d02e91c8dd5dcb42",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5c46a56f8bbf5fd8cb5030403ecd3443bbc096bd11600d4de9fe171ab471fbfe",
+    "qa": "pass"
+   }
+  ]
+ },
  "0549a05048e1981a24cc": {
   "text": "A barátomtól jövök.",
   "chars": 19,
@@ -64204,6 +64221,23 @@
    {
     "voice": "n",
     "sha256": "30082180ada782b2cd109c0c7ee8d234fe7c410a6ae97b46d56bb4ff412bb34a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4704317914b0093aae4e": {
+  "text": "Bár a falu csendesebb, a városban több a munkalehetőség.",
+  "chars": 56,
+  "bundle": "language-review-phase-3-4",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5d69e830c84152efeb3bec737a069109dc0729061dd33962263a44eec36ce18d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f40d83acd485242d01b868d06f1bc2927e2069ab0798b35b597286cff5f67dd2",
     "qa": "pass"
    }
   ]

@@ -3,7 +3,7 @@
 # (docs/exams/ecl.md, "Writing": four points to cover; A2 50, B1 100, B2 150 words). The texts are our
 # own: ECL's papers are copyrighted and nothing here is copied or adapted from them.
 status: reviewed
-version: 1
+version: 2
 sources:
   - "docs/exams/ecl.md, \"The four modules\" (lengths) and \"Writing\" (task types, four points)"
 provenance:
@@ -576,7 +576,7 @@ prompts:
       harmadéves művészettörténet szakos hallgatóként jelenleg Budapesten tanulok egy csereprogram keretében.
 
 
-      Tavaly nyáron Edinburghban egy várban dolgoztam, ahol naponta több csoportot vezettem végig a
+      Tavaly nyáron Edinburgh-ban egy várban dolgoztam, ahol naponta több csoportot vezettem végig a
       kiállításon. Megtanultam, hogyan lehet egy hosszú történetet röviden és érdekesen elmondani, és hogyan
       kell válaszolni a váratlan kérdésekre. Magyarul középfokon beszélek, így a kollégákkal is könnyen szót
       értek.
@@ -729,7 +729,7 @@ prompts:
       en: Are too many tourists harming old city centres? Write a blog post.
       hu: Ártanak-e a turisták tömegei a régi belvárosoknak? Írjon blogbejegyzést!
     points:
-      - { en: "describe something you have seen", hu: "írjon le egy saját tapasztalatot" }
+      - { en: "describe a personal experience", hu: "írjon le egy saját tapasztalatot" }
       - { en: "say what tourism gives a city", hu: "mit ad a turizmus egy városnak" }
       - { en: "say what it takes away", hu: "mit vesz el tőle" }
       - { en: "propose what could be done", hu: "tegyen javaslatot a probléma megoldására" }
@@ -827,7 +827,7 @@ prompts:
     minWords: 135
     maxWords: 180
     prompt:
-      en: You have to move a conference you organise. Write an e-mail to the people who registered.
+      en: You have to reschedule a conference you are organising. Write an e-mail to the people who registered.
       hu: Az Ön által szervezett konferencia időpontja megváltozik. Írjon e-mailt a jelentkezőknek!
     points:
       - { en: "announce the change", hu: "jelentse be a változást" }
