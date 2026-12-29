@@ -149,7 +149,7 @@ questions:
     explanation: "Everyone has the right to life and to human dignity."
     payload:
       prompt: "Egészítse ki az Alaptörvény mondatát! „Az emberi méltóság ___.”"
-      translation: "Complete the sentence from the Fundamental Law. 'Human dignity is ___.'"
+      translation: "Complete the sentence from the Fundamental Law. Human dignity is ___."
       answer: "sérthetetlen"
   - id: civic-rights-10
     type: match

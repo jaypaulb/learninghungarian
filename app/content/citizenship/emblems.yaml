@@ -231,7 +231,7 @@ questions:
     explanation: "The word 'hasított' means that the shield is divided vertically into two halves."
     payload:
       prompt: "Az Alaptörvény így kezdi a címer leírását: „Magyarország címere hegyes talpú, hasított ___.”"
-      translation: "The Fundamental Law begins its description of the coat of arms like this: 'The coat of arms of Hungary is a vertically divided ___ with a pointed base.'"
+      translation: "The Fundamental Law begins its description of the coat of arms like this: The coat of arms of Hungary is a vertically divided ___ with a pointed base."
       answer: "pajzs"
   - id: emblems-17
     type: match
@@ -252,7 +252,7 @@ questions:
     explanation: "The first line is 'Isten, áldd meg a magyart'. Here 'a magyar' means the Hungarian people."
     payload:
       prompt: "Így kezdődik a Himnusz: „Isten, áldd meg a ___”."
-      translation: "The Himnusz begins like this: 'God, bless the ___'."
+      translation: "The Himnusz begins like this: God, bless the ___."
       answer: "magyart"
   - id: emblems-19
     type: match
