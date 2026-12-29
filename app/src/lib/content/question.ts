@@ -32,7 +32,8 @@ export function question(exercise: { type: string; payload: unknown }, t = engli
   };
   switch (type) {
     case 'fill_blank':
-      return { prompt: [prompt(p.prompt)], hint: p.translation, answer: hu(p.answer) };
+      // As on the page, where only a fill-in shows its hint before the answer: without it, other words may fit.
+      return { prompt: [prompt(p.prompt)], hint: [p.translation, p.hint].filter(Boolean).join('\n'), answer: hu(p.answer) };
     case 'mcq':
       return { prompt: [prompt(p.prompt)], hint: p.translation, choices: p.options.map(choice), answer: choice(p.options[p.correctIndex]) };
     case 'dropdown':

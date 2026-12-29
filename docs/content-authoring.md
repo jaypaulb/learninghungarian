@@ -494,6 +494,25 @@ blocks:
         pair of endings, -ba and -be, without the n.
 ```
 
+## Word times for read-along
+
+The story reader outlines the word being said, in the clips whose words have been timed. The others highlight their sentence only.
+
+```bash
+cd app
+npm run audio:timings -- --story <id> --dry-run       # or <id>:<sentence id>, or --all
+ELEVENLABS_API_KEY="$(pass show elevenlabs/claude-code-api-key | head -n 1)" npm run audio:timings -- --story <id>
+```
+
+- Times come from ElevenLabs forced alignment of the finished clip (billed by its length, about 21.7 credits a minute), so they fit the 300 ms of silence at its start. Run it after `audio:qa`, when the take is final.
+- They are kept in `app/audio-timings/<bundle>.json` and **committed to git**. `audio:push`, `audio:pull` and the manifest are unaffected.
+- Each entry names the checksum of the clip it was made from. A clip bought again loses its highlighting until it is timed again; `audio:verify` lists such entries.
+- The server sends a clip's times only when the checksum they were made from equals the one in `audio-manifest.json`, without reading any clip: the clips may live on another host (`PUBLIC_AUDIO_BASE_URL`). That a browser or saved page never plays an older take under the same name relies on every clip's address changing with its bytes (package X05).
+- A clip with times that make no sense (not finite, negative, starts not strictly rising, an end before its start or after the next start, not one start and end for each word) plays with its sentence highlighted only; the content import and `audio:verify` name such records, and running `audio:timings` again times the clip afresh.
+- A timing file that does not parse costs its own clips their highlighting and no story fails for it, but `audio:timings` stops on it: restore it from git (`audio:verify` names the file).
+- A clip whose words cannot be found in the alignment (mostly digits) is left without times.
+- The text-to-speech "with timestamps" endpoint is not used: on ten sentences it counted the pause before a word as part of it, up to 0.5 s early (issue 196).
+
 ## Citing sources
 
 Cite the book and, only where its published table of contents confirms it, a chapter by its title; `content:qa` refuses a section, page, chapter or unit number that is not listed, with where it was seen, in `app/content/verified-citations.txt`.

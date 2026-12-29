@@ -25,7 +25,7 @@
         <li class="mt-4 break-inside-avoid">
           <InEnglish textLang={q.textLang} />
           <p class="whitespace-pre-line">{#each q.prompt as p}{@render piece(p, q.help)}{/each}</p>
-          {#if q.hint}<p lang={q.help} class="text-sm italic">{q.hint}</p>{/if}
+          {#if q.hint}<p lang={q.help} class="whitespace-pre-line text-sm italic">{q.hint}</p>{/if}
           {#if q.choices}<p>{#each q.choices as p, i}{i ? '  ·  ' : ''}{@render piece(p, q.help)}{/each}</p>{/if}
           <div class="h-9 border-b border-current"></div>
         </li>
@@ -61,7 +61,7 @@
       max-width: none;
     }
     :global(main.worksheet [data-at]) { text-decoration: none; }
-    :global(main.worksheet :is(tr, p, h1, h2)) { break-inside: avoid; }
+    :global(main.worksheet :is(tr, p, li, h1, h2)) { break-inside: avoid; }
     :global(main.worksheet :is(h1, h2)) { break-after: avoid; }
     :global(main.worksheet .overflow-x-auto) { overflow: visible; }
     :global(main.worksheet td) { overflow-wrap: anywhere; }

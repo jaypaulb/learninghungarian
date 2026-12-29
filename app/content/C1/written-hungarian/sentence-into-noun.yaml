@@ -1,0 +1,167 @@
+id: c1-sentence-into-noun
+title: "Turning a sentence into a noun"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Turn a short sentence into a noun phrase with -ás, -és (a híd megnyitása)
+  - Tell csökkenés (falling) from csökkentés (cutting)
+  - Give a cause, a means, an obstacle or a purpose with következtében, révén, ellenére and érdekében
+  - Choose a verb instead when a heavy noun would sound stiff
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [c1-long-noun-phrases]
+sources:
+  - "Origó Hungarian C1 sample paper, written part (onyc.hu, sample papers)"
+  - "Council of Europe: CEFR Companion Volume (2020), scale “Reports and essays”"
+defaultSkills: [nominal-style]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Az árak emelkedése következtében kevesebben utaznak"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Reports like to say in one noun what conversation says in a sentence:
+        megnyitották a hidat (the bridge was opened) becomes a híd megnyitása
+        (the opening of the bridge). The verb takes -ás or -és, and the object, or the subject of a verb without an object, becomes its owner. So the noun also takes the ending for 'its': megnyitás, megnyitása; növekedés, növekedése. A noun like this can then carry a
+        reason or a purpose, so two sentences fit into one: Az árak emelkedése
+        következtében kevesebben utaznak (As a result of the rise in prices,
+        fewer people travel).
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["Sentence", "Noun", "Meaning"]
+      audioColumns: [1]
+      rows:
+        - ["Megnyitották a hidat.", "a híd megnyitása", "the opening of the bridge"]
+        - ["Elhalasztották a döntést.", "a döntés elhalasztása", "the postponement of the decision"]
+        - ["Növekedett a forgalom.", "a forgalom növekedése", "the growth in traffic"]
+        - ["Csökkentek a költségek.", "a költségek csökkenése", "the fall in costs"]
+        - ["Csökkentették a költségeket.", "a költségek csökkentése", "the cutting of costs"]
+  - type: table
+    lang: [hu, en, hu, en]
+    payload:
+      headers: ["After the noun", "Meaning", "Example", "In English"]
+      audioColumns: [2]
+      rows:
+        - ["következtében", "as a result of", "a hőség következtében", "as a result of the heat"]
+        - ["révén", "through, by means of", "egy barátom révén", "through a friend of mine"]
+        - ["ellenére", "in spite of", "a tiltakozás ellenére", "in spite of the protest"]
+        - ["érdekében", "in the interest of, in order to", "a biztonság érdekében", "in the interest of safety"]
+  - type: callout
+    payload:
+      text: >-
+        One t makes a difference. A költségek csökkentése says that somebody cuts the costs; a költségek csökkenése only says that they fall, not why. It is the same with növelés (raising something) and növekedés (growth). In conversation a verb often sounds more natural than a noun with következtében or érdekében.
+  - type: example
+    payload:
+      hungarian: "Az árak emelkedése következtében kevesebben utaznak külföldre."
+      english: "As a result of the rise in prices, fewer people travel abroad."
+  - type: example
+    payload:
+      hungarian: "A forgalom csökkentése érdekében új buszjáratokat indítanak."
+      english: "In order to reduce traffic, new bus services are being launched."
+srsItems:
+  - id: "vocab:kovetkezteben"
+    payload: { front: "következtében", back: "as a result of (after the noun; formal)" }
+  - id: "vocab:reven"
+    payload: { front: "révén", back: "through, by means of (after the noun)" }
+  - id: "vocab:ellenere"
+    payload: { front: "ellenére", back: "in spite of (after the noun)" }
+  - id: "vocab:erdekeben"
+    payload: { front: "érdekében", back: "in the interest of, in order to (after the noun)" }
+  - id: "grammar:nominal-opening"
+    payload: { front: "the opening of the bridge", back: "a híd megnyitása" }
+  - id: "grammar:csokkenes-csokkentes"
+    payload: { front: "the cutting of costs (somebody cuts them)", back: "a költségek csökkentése — csökkenése only says that they fall" }
+  - id: "grammar:nominal-result"
+    payload: { front: "As a result of the rise in prices, fewer people travel abroad.", back: "Az árak emelkedése következtében kevesebben utaznak külföldre." }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:csokkenes-csokkentes"]
+    lang: { prompt: quoted, options: en }
+    payload:
+      prompt: "'a költségek csökkentése' means that:"
+      options: ["somebody cuts the costs", "the costs fall, and nobody says why", "the costs are low"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:csokkenes-csokkentes"]
+    payload:
+      prompt: "A cég a költségek ___ dolgozik. (The company is working on cutting its costs.)"
+      options: ["csökkentésén", "csökkenésén"]
+      correct: "csökkentésén"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:kovetkezteben"]
+    payload:
+      prompt: "A hőség ___ több vonat késett. (As a result of the heat, several trains were late.)"
+      options: ["következtében", "érdekében", "ellenére"]
+      correct: "következtében"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:ellenere"]
+    payload:
+      prompt: "A lakók tiltakozása ___ kivágták a fákat. (In spite of the residents' protest, the trees were cut down.)"
+      answer: "ellenére"
+      hint: "one word from this lesson, starting with e-"
+      translation: "In spite of the residents' protest, the trees were cut down."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:reven"]
+    payload:
+      prompt: "Egy barátom ___ találtam munkát. (I found a job through a friend of mine.)"
+      answer: "révén"
+      hint: "one short word from this lesson: 'through, by means of'"
+      translation: "I found a job through a friend of mine."
+  - id: ex6
+    type: transform
+    srs: ["grammar:nominal-opening"]
+    payload:
+      instruction: "Turn the sentence into a noun phrase with -ás or -és, as reports do. Write three words: the article, the owner without -nak or -nek, and the noun."
+      prompt: "Megnyitották a hidat."
+      answer: "a híd megnyitása"
+      translation: "The bridge was opened. → the opening of the bridge"
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:nominal-result"]
+    payload:
+      words: ["következtében", "utaznak", "Az", "kevesebben", "árak", "külföldre.", "emelkedése"]
+      answer: "Az árak emelkedése következtében kevesebben utaznak külföldre."
+      translation: "As a result of the rise in prices, fewer people travel abroad. (what is new: fewer people)"
+  - id: ex8
+    type: mcq
+    skills: [nominal-style, formality]
+    lang: { prompt: en, options: hu }
+    payload:
+      prompt: "You are telling a friend why you stayed at home. Which sentence sounds natural?"
+      options: ["Esett az eső, ezért otthon maradtunk.", "Az esőzés következtében otthon maradtunk."]
+      correctIndex: 0
+  - id: ex9
+    type: listening
+    srs: ["vocab:kovetkezteben"]
+    payload:
+      audioText: "A vihar következtében több ezer háztartás maradt áram nélkül."
+      mode: meaning
+      options:
+        - "The storm left several thousand households without electricity."
+        - "In spite of the storm, several thousand households had electricity."
+        - "Several thousand households saved electricity because of the storm."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:erdekeben"]
+    payload:
+      promptText: "A forgalom csökkentése érdekében új buszjáratokat indítanak."
+      expected: "A forgalom csökkentése érdekében új buszjáratokat indítanak."
+      translation: "In order to reduce traffic, new bus services are being launched."
+links:
+  stories: [story-melyiket-a-kilenc-kozul]
+  grammar: [nouns-from-verbs]
+  drills: [drill-nouns-from-verbs]

@@ -1,11 +1,15 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
+import { startApp } from './helpers/app';
 import { loadManifest, requireAudio } from '../scripts/audio-manifest.mjs';
-import { audioUrlFor } from '../scripts/audio-lib.mjs';
+import { audioId, audioUrlFor } from '../scripts/audio-lib.mjs';
+import { clipUrl } from '../scripts/clip-url.mjs';
 
 // Runs in Chromium and in Firefox (playwright.config.ts).
 const STORY = '/read/story-reader-test'; // ten sentences, A1: the English under the words
@@ -490,4 +494,137 @@ test('signed in: listening never moves the saved place back or finishes the stor
   const { stories, words } = await (await page.request.get('/account/export')).json();
   expect(stories).toEqual([expect.objectContaining({ status: 'finished', lastPosition: 9 })]);
   expect(words.find((w: { senseKey: string }) => w.senseKey === 'very').exposures).toBe(5);
+});
+
+test.describe('read-along: the word that is being said', () => {
+  // The committed times of the fixture's real clips (audio-timings/), as the server reads them.
+  const TIMINGS: Record<string, { ms: number[] }> = Object.assign(
+    {},
+    ...readdirSync(new URL('../audio-timings/', import.meta.url)).filter((n) => n.endsWith('.json')).map((name) => JSON.parse(readFileSync(new URL(`../audio-timings/${name}`, import.meta.url), 'utf8')))
+  );
+  /** A moment of each word of a clip, in seconds: just before its time, where the reader has already marked it. */
+  const moments = (url: string) => {
+    const { ms } = TIMINGS[url.replace(/^\/audio\/|\.mp3$/g, '')];
+    return ms.flatMap((start, i) => (i % 2 ? [] : [start / 1000 - 0.05]));
+  };
+  const marked = (page: Page) => page.locator('[data-speaking]');
+  const seek = (page: Page, seconds: number) => page.locator('audio').evaluate((a, s) => void ((a as HTMLAudioElement).currentTime = s), seconds);
+  const words = (page: Page) => sentence(page, 1).locator('[data-word]');
+
+  test('is marked at its time, in either voice, and nothing moves', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(STORY);
+    await expect(marked(page)).toHaveCount(0);
+    for (const [voice, url] of [['Female', S1], ['Male', male(S1)]] as const) {
+      await bar(page).getByRole('button', { name: `${voice} voice`, exact: true }).click();
+      await play(page).click();
+      await hold(page);
+      await pause(page).click();
+      const times = moments(url);
+      expect(times).toHaveLength(await words(page).count());
+      for (const [i, time] of times.entries()) {
+        const where = () => words(page).nth(i).boundingBox();
+        const before = await where();
+        await seek(page, time);
+        await expect(words(page).nth(i).locator('[data-speaking]')).toHaveCount(1);
+        await expect(marked(page)).toHaveCount(1);
+        expect(await where()).toEqual(before);
+      }
+      expect(await marked(page).evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s');
+      await seek(page, 0);
+      await expect(marked(page)).toHaveCount(0);
+    }
+  });
+
+  for (const speed of ['0.75×', '1×'])
+    test(`follows the clip while it plays at ${speed}`, async ({ page }) => {
+      await page.goto(STORY);
+      await bar(page).getByRole('button', { name: speed, exact: true }).click();
+      await page.evaluate(() => {
+        const seen: number[] = ((window as never as { marks: number[] }).marks = []);
+        const words = [...document.querySelectorAll('#s1 [data-word]')];
+        new MutationObserver((changes) => {
+          for (const { target } of changes)
+            if ((target as Element).hasAttribute('data-speaking')) seen.push(words.indexOf((target as Element).closest('[data-word]')!));
+        }).observe(document.querySelector('#s1')!, { subtree: true, attributeFilter: ['data-speaking'] });
+      });
+      await one(page, 1).click();
+      await expect.poll(() => element(page, (a) => a.ended)).toBe(true);
+      await expect(marked(page)).toHaveCount(0);
+      const seen = await page.evaluate(() => (window as never as { marks: number[] }).marks);
+      // A busy machine may miss a short word between two frames, but never the order.
+      expect(seen).toEqual([...new Set(seen)].sort((a, b) => a - b));
+      expect(seen.length).toBeGreaterThan(moments(S1).length / 2);
+    });
+
+  test('a clip without times highlights its sentence only', async ({ page }) => {
+    await page.goto(STORY);
+    await one(page, 3).click();
+    await expect.poll(() => element(page, (a) => a.currentTime)).toBeGreaterThan(0.6);
+    await expect(sentence(page, 3)).toHaveAttribute('aria-current', 'true');
+    await expect(marked(page)).toHaveCount(0);
+  });
+
+  test('in the plain text and in reading aloud', async ({ page }) => {
+    await page.goto(TAP);
+    await one(page, 1).click();
+    await hold(page);
+    await pause(page).click();
+    const url = await element(page, (a) => new URL(a.src).pathname);
+    await seek(page, moments(url)[1]);
+    await expect(marked(page)).toHaveCount(1);
+    await expect(sentence(page, 1).locator('[data-at]').nth(1)).toHaveAttribute('data-speaking');
+
+    await page.goto('/read/story-picture-test');
+    await page.getByRole('button', { name: 'Reading aloud' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Play this sentence' }).click();
+    await hold(page);
+    await dialog.getByRole('button', { name: 'Pause' }).click();
+    await seek(page, moments(await element(page, (a) => new URL(a.src).pathname))[1]);
+    await expect(dialog.locator('[data-speaking]')).toHaveCount(1);
+  });
+
+  // As on the live site, where another server holds every clip and the app's image none of them.
+  test('is marked when the clips come from another host', async ({ page }) => {
+    const files = createServer((req, res) => {
+      res.writeHead(200, { 'content-type': 'audio/mpeg', 'access-control-allow-origin': '*' }).end(readFileSync(new URL(`../static${req.url}`, import.meta.url)));
+    });
+    await new Promise<void>((resolve) => files.listen(0, 'localhost', resolve));
+    const host = `http://localhost:${(files.address() as AddressInfo).port}`;
+    const { url, app } = await startApp({ PUBLIC_AUDIO_BASE_URL: host });
+    try {
+      await page.goto(`${url}${STORY}`);
+      await one(page, 1).click();
+      await expect(marked(page)).toHaveCount(1);
+      const address = clipUrl(loadManifest('audio-manifest.json'), audioId('Jó napot kívánok! Egy kávét kérek. Köszönöm szépen!'), 'f');
+      expect(await element(page, (a) => a.src)).toBe(`${host}${address}`);
+    } finally {
+      app.kill();
+      files.closeAllConnections();
+      files.close();
+    }
+  });
+
+  test.describe('in a saved copy of the story', () => {
+    test.use({ serviceWorkers: 'allow' });
+
+    test('is marked when the site cannot be reached', async ({ page }) => {
+      const { url, app } = await startApp({}); // its own, to be stopped
+      try {
+        await page.goto(`${url}${STORY}`);
+        await page.getByRole('button', { name: 'Save for offline' }).click();
+        await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
+        // Really gone, because Playwright's offline mode does not reach Firefox's service worker.
+        app.kill();
+        await expect.poll(() => fetch(`${url}/health`).then(() => 'reached', () => 'gone')).toBe('gone');
+        await page.reload();
+        await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible();
+        await one(page, 1).click();
+        await expect(marked(page)).toHaveCount(1);
+      } finally {
+        app.kill();
+      }
+    });
+  });
 });

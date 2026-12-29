@@ -31,13 +31,16 @@
   let {
     text,
     gloss,
-    known
+    known,
+    spoken
   }: {
     text: string;
     /** What the word at this place means here, if the text says. */
     gloss?: (at: number) => string | undefined;
     /** What is already known about the word at this place. With it, the popover asks the server nothing. */
     known?: (from: number, to: number) => Answer;
+    /** The stretch of the text that a clip is saying now: its words are outlined. */
+    spoken?: [number, number];
   } = $props();
   const id = $props.id();
   const mine = $derived(!!openKey?.startsWith(`${id}:`));
@@ -132,11 +135,12 @@
     >{#each pieces(text) as piece}{#if piece.word}{@const open = openKey === `${id}:${piece.at}`}<span
           data-at={piece.at}
           data-open={open || undefined}
+          data-speaking={(spoken && piece.at >= spoken[0] && piece.at < spoken[1]) || undefined}
           role={$keyboardWords ? 'button' : undefined}
           tabindex={$keyboardWords ? 0 : undefined}
           aria-haspopup={$keyboardWords ? 'dialog' : undefined}
           aria-expanded={$keyboardWords ? open : undefined}
-          class="cursor-pointer underline decoration-text-muted/40 decoration-dotted underline-offset-4 hover:bg-action-tint data-[open]:bg-action-tint"
+          class="cursor-pointer underline decoration-text-muted/40 decoration-dotted underline-offset-4 hover:bg-action-tint data-[open]:bg-action-tint data-[speaking]:rounded data-[speaking]:bg-card data-[speaking]:outline data-[speaking]:outline-2 data-[speaking]:outline-action"
           >{piece.text}</span
         >{#if open && anchor}{#await popover() then { default: WordPopover }}<WordPopover
               {...lookupFor(text, piece)}
@@ -145,5 +149,8 @@
               {anchor}
               onclose={close}
             />{:catch}<span role="alert" lang={$t.own} class="text-sm text-error">{$t('Couldn’t open. Reload the page.')}</span
-            >{/await}{/if}{:else}{piece.text}{/if}{/each}</span
+            >{/await}{/if}{:else if spoken && /\d/.test(piece.text) && piece.at >= spoken[0] && piece.at < spoken[1]}<span
+          data-speaking
+          class="rounded bg-card outline outline-2 outline-action">{piece.text}</span
+        >{:else}{piece.text}{/if}{/each}</span
   >{/if}

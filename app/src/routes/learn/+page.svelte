@@ -14,7 +14,7 @@
 
 <Meta
   title="{$t('Curriculum')} · Magyarul"
-  description={$t('Every lesson of the free Hungarian course, from the alphabet to B2, with a checkpoint for each level.')}
+  description={$t('Every lesson of the free Hungarian course, with a checkpoint for each level from A1 to B2.')}
   path="/learn"
   jsonLd={{
     '@type': 'Course',
