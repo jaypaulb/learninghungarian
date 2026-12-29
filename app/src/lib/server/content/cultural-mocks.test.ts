@@ -3,8 +3,9 @@ import { EXAM_TOPICS } from '../../../../scripts/content-schema.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 
 const papers = contentTypes.find((t) => t.name === 'exams')!.discover('content', { includeDrafts: false });
-const mocks = papers.filter((p: { exam: string }) => p.exam === 'cultural');
-const items = (mock: { sections: { parts: { items: { id: string; points: number }[] }[] }[] }) => mock.sections[0].parts[0].items;
+type Mock = { id: string; exam: string; passRule: unknown; sections: { parts: { items: { id: string; points: number }[] }[] }[] };
+const mocks: Mock[] = papers.filter((p: Mock) => p.exam === 'cultural');
+const items = (mock: Mock) => mock.sections[0].parts[0].items;
 
 describe('the cultural knowledge mocks', () => {
   it('are five', () => expect(mocks).toHaveLength(5));
@@ -19,7 +20,7 @@ describe('the cultural knowledge mocks', () => {
   });
 
   it('share no question', () => {
-    const ids = mocks.flatMap((m: Parameters<typeof items>[0]) => items(m).map((i) => i.id));
+    const ids = mocks.flatMap((m) => items(m).map((i) => i.id));
     expect(new Set(ids).size).toBe(60);
   });
 });
