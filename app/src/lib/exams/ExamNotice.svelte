@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { CHECKED_NAME } from './labels';
+  import { CHECKED_NAME, CULTURAL_EXAM_LINK } from './labels';
   // What every mock exam page says (docs/exams/claims.md).
   const OFFICIAL = {
-    cultural: [['Official page: the cultural knowledge exam', 'https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam']],
+    cultural: [CULTURAL_EXAM_LINK],
     ecl: [
       ['Official page: ECL exam structure', 'https://eclexam.eu/exam-structure/'],
       ['Official page: passing ECL in Hungary', 'https://ecl.hu/a-sikeres-vizsga/']

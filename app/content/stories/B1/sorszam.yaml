@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: formal
 position: 3
-version: 1
+version: 3
 status: reviewed
 minutes: 2
 newWords: [ "meghosszabbít", "tartózkodási", "engedély", "visszaigazolás", "másolat", "aláírás", "sorszám", "értesít" ]
@@ -28,9 +28,10 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "következőt", g: "next one (object)", lemma: "következő", parts: ["következő", "t"] }
   - id: s2
-    hu: "Jó napot! Szeretném meghosszabbítani a tartózkodási engedélyemet."
-    en: "Good morning! I'd like to extend my residence permit."
+    hu: "Jó napot! Szeretném meghosszabbítani a tartózkodási engedélyemet. A papírokat már elküldtem az interneten."
+    en: "Good morning! I'd like to extend my residence permit. I have already sent in the papers online."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -39,10 +40,17 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "tartózkodási", g: "residence", lemma: "tartózkodási", pos: "adj" }
       - { t: "engedélyemet", g: "my permit (object)", lemma: "engedély", parts: ["engedély", "em", "et"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "papírokat", g: "papers (object)", lemma: "papír", parts: ["papír", "ok", "at"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "elküldtem", g: "I sent", lemma: "elküld", parts: ["elküld", "t", "em"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "interneten", g: "on the internet", lemma: "internet", parts: ["internet", "en"] }
   - id: s3
     hu: "Időpontra jött?"
     en: "Do you have an appointment?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Időpontra", g: "appointment + for", lemma: "időpont", parts: ["Időpont", "ra"] }
       - { t: "jött", g: "you came (polite)", lemma: "jön" }
@@ -50,6 +58,7 @@ sentences:
     hu: "Igen, tíz órára foglaltam időpontot. Itt a visszaigazolás."
     en: "Yes, I booked one for ten o'clock. Here's the confirmation."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "tíz", g: "ten", lemma: "tíz" }
@@ -63,6 +72,7 @@ sentences:
     hu: "Köszönöm. Kérem az útlevelét és az űrlapot."
     en: "Thank you. Your passport and the form, please."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "Kérem", g: "I ask for, please", lemma: "kér", parts: ["Kér", "em"] }
@@ -75,6 +85,7 @@ sentences:
     hu: "Tessék, és itt vannak a másolatok is."
     en: "Here you are, and here are the copies too."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Tessék", g: "here you are", lemma: "tessék" }
       - { t: "és", g: "and", lemma: "és" }
@@ -87,6 +98,7 @@ sentences:
     hu: "Lássuk csak... Itt hiányzik egy aláírás."
     en: "Let me see... There's a signature missing here."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Lássuk", g: "let's see", lemma: "lát" }
       - { t: "csak", g: "just", lemma: "csak" }
@@ -98,6 +110,7 @@ sentences:
     hu: "Elnézést. Hol kell aláírnom?"
     en: "I'm sorry. Where do I have to sign?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Elnézést", g: "I'm sorry", lemma: "elnézés", parts: ["Elnézés", "t"] }
       - { t: "Hol", g: "where", lemma: "hol" }
@@ -107,6 +120,7 @@ sentences:
     hu: "A második oldalon, itt lent. Köszönöm, így már jó."
     en: "On the second page, down here. Thank you, that's fine now."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "második", g: "second", lemma: "második" }
@@ -121,6 +135,7 @@ sentences:
     hu: "Mikor kapok választ?"
     en: "When will I get an answer?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Mikor", g: "when", lemma: "mikor" }
       - { t: "kapok", g: "I get", lemma: "kap", parts: ["kap", "ok"] }
@@ -129,6 +144,7 @@ sentences:
     hu: "Pontos napot még nem tudok mondani. Levélben értesítjük. Ha kérdése van, írjon nekünk nyugodtan."
     en: "I can't give you an exact day yet. We'll notify you by letter. If you have any questions, feel free to write to us."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Pontos", g: "exact", lemma: "pontos" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -148,6 +164,7 @@ sentences:
     hu: "Köszönöm. Megkérdezhetem, miért ilyen üres ma az iroda?"
     en: "Thank you. May I ask why the office is so empty today?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "Megkérdezhetem", g: "may I ask", lemma: "megkérdez", parts: ["Megkérdez", "het", "em"] }
@@ -161,6 +178,7 @@ sentences:
     hu: "A gép nem ad sorszámot. Kint mindenki sorszámra vár."
     en: "The machine isn't giving out any numbers. Everybody outside is waiting for one."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "gép", g: "machine", lemma: "gép" }
@@ -175,6 +193,7 @@ sentences:
     hu: "És én? Nekem sincs sorszámom!"
     en: "And me? I don't have a number either!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "én", g: "I", lemma: "én" }
@@ -185,6 +204,7 @@ sentences:
     hu: "Ön volt az egyetlen, aki egyszerűen bejött."
     en: "You were the only one who simply came in."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Ön", g: "you (polite)", lemma: "ön" }
       - { t: "volt", g: "were (polite)", lemma: "van" }

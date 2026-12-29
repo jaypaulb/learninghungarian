@@ -4,7 +4,7 @@ titleEn: "An answer from the Danube"
 level: B1
 series: single
 position: 0
-version: 1
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["üveg", "folyó", "part", "levél"]
@@ -59,6 +59,7 @@ sentences:
   - id: s3
     hu: "A nagyapjával együtt mentek le a Dunához. Az üveg lassan elúszott a híd alatt."
     en: "She went down to the Danube together with her grandfather. The bottle slowly floated away under the bridge."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nagyapjával", g: "with her grandfather", lemma: "nagyapa", parts: ["nagyap", "já", "val"] }
@@ -94,6 +95,7 @@ sentences:
   - id: s5
     hu: "Húsz évvel később Kinga orvos volt egy nagy kórházban. Keveset aludt, és soha semmire nem volt ideje."
     en: "Twenty years later Kinga was a doctor in a big hospital. She slept little, and she never had time for anything."
+    paragraph: true
     tokens:
       - { t: "Húsz", g: "twenty", lemma: "húsz" }
       - { t: "évvel", g: "years (later)", lemma: "év", parts: ["év", "vel"] }
@@ -115,6 +117,7 @@ sentences:
   - id: s6
     hu: "Egy este felhívta az anyja. – Jött neked egy levél a régi címünkre – mondta. – Külföldről."
     en: "One evening her mother phoned her. \"A letter for you has come to our old address,\" she said. \"From abroad.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "este", g: "evening", lemma: "este" }
@@ -133,6 +136,7 @@ sentences:
   - id: s7
     hu: "Szombaton Kinga hazautazott. A borítékban két papír volt. Az egyik egészen sárga volt: az ő régi levele!"
     en: "On Saturday Kinga travelled home. There were two sheets of paper in the envelope. One of them was quite yellow: it was her own old letter!"
+    paragraph: true
     tokens:
       - { t: "Szombaton", g: "on Saturday", lemma: "szombat", parts: ["Szombat", "on"] }
       - { t: "Kinga", g: "Kinga", name: true }
@@ -154,6 +158,7 @@ sentences:
   - id: s8
     hu: "A másikat egy idegen írta. „Kedves Kinga! A nevem Milan. Az üvegedet tizenkilenc éve találtam meg a folyó partján, messze délen."
     en: "The other one was written by a stranger. \"Dear Kinga, My name is Milan. I found your bottle nineteen years ago on the bank of the river, far away in the south."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "másikat", g: "the other (object)", lemma: "másik", parts: ["másik", "at"] }
@@ -200,6 +205,7 @@ sentences:
   - id: s10
     hu: "Most öreg vagyok, és rendet teszek a házamban. Egy barátom elolvasta nekem a leveledet, és ő segít most magyarul írni."
     en: "Now I'm old, and I'm tidying up my house. A friend of mine read your letter for me, and he is helping me to write in Hungarian now."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "öreg", g: "old", lemma: "öreg" }
@@ -249,6 +255,7 @@ sentences:
   - id: s12
     hu: "Kinga kétszer is elolvasta a levelet. – Rossz hír? – kérdezte az anyja. – Nem – mondta Kinga. – Csak egy kicsit késett."
     en: "Kinga read the letter twice. \"Bad news?\" asked her mother. \"No,\" said Kinga. \"It's just a little late.\""
+    paragraph: true
     tokens:
       - { t: "Kinga", g: "Kinga", name: true }
       - { t: "kétszer", g: "twice", lemma: "kétszer" }
@@ -271,6 +278,7 @@ sentences:
   - id: s13
     hu: "Azonnal válaszolni akart. De vasárnap dolgozott, hétfőn nagyon fáradt volt, kedden pedig beteg lett az egyik kollégája."
     en: "She wanted to answer at once. But on Sunday she was working, on Monday she was very tired, and on Tuesday one of her colleagues fell ill."
+    paragraph: true
     tokens:
       - { t: "Azonnal", g: "at once", lemma: "azonnal" }
       - { t: "válaszolni", g: "to answer", lemma: "válaszol", parts: ["válaszol", "ni"] }
@@ -307,6 +315,7 @@ sentences:
   - id: s15
     hu: "Írt a kórházról, a nagyapjáról, aki már nem élt, és a csokoládéról, mert azt még mindig szerette."
     en: "She wrote about the hospital, about her grandfather, who was no longer alive, and about chocolate, because she still liked it."
+    paragraph: true
     tokens:
       - { t: "Írt", g: "she wrote", lemma: "ír", parts: ["Ír", "t"], pos: "verb", tags: ["3sg", "indefinite", "past"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -349,6 +358,7 @@ sentences:
   - id: s17
     hu: "Reggel munka előtt bedobta a levelet a postaládába. Aznap ez volt az első fontos dolga."
     en: "In the morning before work she dropped the letter into the postbox. It was the first important thing she did that day."
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "munka", g: "work", lemma: "munka" }
@@ -368,6 +378,7 @@ sentences:
   - id: s18
     hu: "Két hét múlva megjött a válasz: egy fénykép egy kis házról. Az ablakban egy régi üveg állt."
     en: "Two weeks later the answer came: a photo of a little house. An old bottle was standing in the window."
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "hét", g: "weeks", lemma: "hét", pos: "noun" }
@@ -405,6 +416,7 @@ sentences:
   - id: s20
     hu: "Kinga másnap bement a főnökéhez. – Három hét szabadságot kérek – mondta. – Mikor? – kérdezte a főnöke. Kinga majdnem azt mondta, hogy majd egyszer. – Júliusban – felelte végül."
     en: "The next day Kinga went in to see her boss. \"I'd like three weeks' holiday,\" she said. \"When?\" asked her boss. Kinga almost said, \"Some day.\" \"In July,\" she answered at last."
+    paragraph: true
     tokens:
       - { t: "Kinga", g: "Kinga", name: true }
       - { t: "másnap", g: "the next day", lemma: "másnap" }
@@ -433,6 +445,7 @@ sentences:
   - id: s21
     hu: "Hajóval ment, mert az üveg is a folyón utazott. Egész nap a vizet nézte, és nem sietett sehova."
     en: "She went by boat, because the bottle, too, had travelled on the river. All day she watched the water, and she was not in a hurry to get anywhere."
+    paragraph: true
     tokens:
       - { t: "Hajóval", g: "by boat", lemma: "hajó", parts: ["Hajó", "val"] }
       - { t: "ment", g: "went", lemma: "megy" }
@@ -455,6 +468,7 @@ sentences:
   - id: s22
     hu: "A parton egy öreg ember várta. – Késtél – mondta Milan magyarul. Ezt a szót külön ezért tanulta meg. Kinga nevetett: – Te is!"
     en: "An old man was waiting for her on the bank. \"You're late,\" said Milan in Hungarian. He had learned this word specially for the occasion. Kinga laughed: \"So were you!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "parton", g: "on the bank", lemma: "part", parts: ["part", "on"] }
@@ -480,6 +494,7 @@ sentences:
   - id: s23
     hu: "Egy hétig sétáltak, halat ettek, és kevés közös szóval nagyon sokat beszélgettek."
     en: "For a week they walked, ate fish and, with few words in common, talked a great deal."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "hétig", g: "for (a) week", lemma: "hét", parts: ["hét", "ig"] }
@@ -496,12 +511,13 @@ sentences:
   - id: s24
     hu: "Az utolsó estén Milan kivette az üveget az ablakból. Egy új papír volt benne."
     en: "On the last evening Milan took the bottle out of the window. There was a new sheet of paper in it."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "utolsó", g: "last", lemma: "utolsó" }
       - { t: "estén", g: "in the evening", lemma: "este", parts: ["esté", "n"] }
       - { t: "Milan", g: "Milan", name: true }
-      - { t: "kivette", g: "took out", lemma: "kivesz", parts: ["kivett", "e"] }
+      - { t: "kivette", g: "took out", lemma: "kivesz", parts: ["kive", "tt", "e"] }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "üveget", g: "bottle (object)", lemma: "üveg", parts: ["üveg", "et"] }
       - { t: "az", g: "the", lemma: "az" }

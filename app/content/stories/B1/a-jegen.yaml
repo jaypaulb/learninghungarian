@@ -4,7 +4,7 @@ titleEn: "On the ice"
 level: B1
 series: budapest
 position: 62
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["jég", "korcsolya", "korcsolyázik", "pingvin"]
@@ -40,6 +40,7 @@ sentences:
   - id: s2
     hu: "David még soha nem korcsolyázott. – Angliában nincs jég? – kérdezi Lili. – De, van – mondja David. – Az italokban."
     en: "David has never skated before. \"Isn't there any ice in England?\" asks Lili. \"Yes, there is,\" says David. \"In the drinks.\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "még", g: "yet", lemma: "még" }
@@ -60,6 +61,7 @@ sentences:
   - id: s3
     hu: "Nagyon sok ember van a jégen. Emma megfogja Lili kezét, és elindulnak."
     en: "There are a lot of people on the ice. Emma takes Lili's hand, and they set off."
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "sok", g: "many", lemma: "sok" }
@@ -92,6 +94,7 @@ sentences:
   - id: s5
     hu: "Odamegy hozzá egy ötéves kislány egy nagy műanyag pingvinnel. – Fogja meg! – mondja. – Nekem már nem kell."
     en: "A five-year-old girl comes over to him with a big plastic penguin. \"Hold on to this!\" she says. \"I don't need it any more.\""
+    paragraph: true
     tokens:
       - { t: "Odamegy", g: "goes over", lemma: "odamegy", checked: "oda (there) and megy (to go), third person singular" }
       - { t: "hozzá", g: "to him", lemma: "hozzá" }
@@ -112,6 +115,7 @@ sentences:
   - id: s6
     hu: "David a pingvinnel megy tovább, nagyon lassan. A gyerekek integetnek. Talán neki, talán a pingvinnek."
     en: "David goes on with the penguin, very slowly. The children wave. Perhaps to him, perhaps to the penguin."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -131,6 +135,7 @@ sentences:
   - id: s7
     hu: "László a jég mellett áll. – Ezt nem lehet nézni – mondja. Elmegy, és öt perc múlva korcsolyában jön vissza."
     en: "László is standing beside the ice. \"I can't watch this,\" he says. He goes away, and five minutes later he comes back on skates."
+    paragraph: true
     tokens:
       - { t: "László", g: "László", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -153,6 +158,7 @@ sentences:
   - id: s8
     hu: "– László, vigyázz! – kiáltja David. De László már a jégen van."
     en: "\"László, be careful!\" shouts David. But László is already on the ice."
+    paragraph: true
     tokens:
       - { t: "László", g: "László", name: true }
       - { t: "vigyázz", g: "be careful!", lemma: "vigyáz", parts: ["vigyáz", "z"] }
@@ -167,6 +173,7 @@ sentences:
   - id: s9
     hu: "Előre megy, hátra megy, egy lábon megy. A kabátja repül mögötte. Az emberek megállnak, és őt nézik."
     en: "He goes forwards, he goes backwards, he goes on one leg. His coat flies behind him. People stop and watch him."
+    paragraph: true
     tokens:
       - { t: "Előre", g: "forwards", lemma: "előre" }
       - { t: "megy", g: "goes", lemma: "megy" }
@@ -188,6 +195,7 @@ sentences:
   - id: s10
     hu: "– Hol tanultad ezt? – kérdezi David. – Itt – mondja László. – Hatvan éve minden este itt voltam. Volt egy lány piros sapkában."
     en: "\"Where did you learn that?\" asks David. \"Here,\" says László. \"Sixty years ago I was here every evening. There was a girl in a red hat.\""
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "tanultad", g: "did you learn (it)", lemma: "tanul", parts: ["tanul", "t", "ad"] }
@@ -211,6 +219,7 @@ sentences:
   - id: s11
     hu: "– Ő lett a feleséged? – Nem azonnal. Lassan korcsolyázott, és én látni akartam az arcát. Ezért tanultam meg hátrafelé menni."
     en: "\"Did she become your wife?\" \"Not at once. She skated slowly, and I wanted to see her face. That's why I learned to go backwards.\""
+    paragraph: true
     tokens:
       - { t: "Ő", g: "she", lemma: "ő" }
       - { t: "lett", g: "became", lemma: "lesz" }
@@ -234,6 +243,7 @@ sentences:
   - id: s12
     hu: "László elveszi Davidtől a pingvint, és odaadja egy kisfiúnak. – Add ide a kezedet! – mondja Davidnek. – És ne a lábadat nézd, hanem engem!"
     en: "László takes the penguin away from David and gives it to a little boy. \"Give me your hand!\" he says to David. \"And don't look at your feet. Look at me!\""
+    paragraph: true
     tokens:
       - { t: "László", g: "László", name: true }
       - { t: "elveszi", g: "takes away", lemma: "elvesz", parts: ["elvesz", "i"] }
@@ -260,6 +270,7 @@ sentences:
   - id: s13
     hu: "Az első körben David háromszor esik el, a másodikban kétszer, a harmadikban már csak egyszer."
     en: "On the first lap David falls over three times, on the second twice, and on the third only once."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -279,6 +290,7 @@ sentences:
   - id: s14
     hu: "– Megy! – kiáltja boldogan. – Nézd, Lili, megy! De hogyan kell megállni? – Azt majd jövő héten tanuljuk – mondja László."
     en: "\"I can do it!\" he shouts happily. \"Look, Lili, I can do it! But how do I stop?\" \"We'll learn that next week,\" says László."
+    paragraph: true
     tokens:
       - { t: "Megy", g: "it's working (it goes)", lemma: "megy" }
       - { t: "kiáltja", g: "shouts", lemma: "kiált", parts: ["kiált", "ja"] }
@@ -300,6 +312,7 @@ sentences:
   - id: s15
     hu: "Este Davidnek mindene fáj. László viszont énekel a lépcsőn."
     en: "In the evening David aches all over. László, on the other hand, is singing on the stairs."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "Davidnek", g: "to David", name: true }
@@ -313,6 +326,7 @@ sentences:
   - id: s16
     hu: "– Nem vagy fáradt? – kérdezi David. – De, nagyon – mondja László, és leül a piros székére. – De ezt ne mondd el a pingvinnek!"
     en: "\"Aren't you tired?\" asks David. \"Yes, very,\" says László, and sits down on his red chair. \"But don't tell the penguin!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
@@ -338,6 +352,7 @@ sentences:
   - id: s17
     hu: "Kedden angolóra van. – Mit tanulunk ma? – kérdezi László. – Ma én kérdezek – mondja David. – Hogyan kell megállni?"
     en: "On Tuesday there is an English lesson. \"What are we learning today?\" asks László. \"Today I'm asking the questions,\" says David. \"How do you stop?\""
+    paragraph: true
     tokens:
       - { t: "Kedden", g: "on Tuesday", lemma: "kedd", parts: ["Kedd", "en"] }
       - { t: "angolóra", g: "English lesson", lemma: "angolóra", checked: "angol (English) and óra (lesson), one word" }

@@ -142,6 +142,7 @@
   <p class="mt-2 space-x-3">
     <a href="/help" class="text-action hover:underline">Help</a>
     <a href="/about" class="text-action hover:underline">About, privacy and data</a>
+    <a href="/data" class="text-action hover:underline">Downloads</a>
     <a href="/credits" class="text-action hover:underline">Credits</a>
     <a href="/changelog" class="text-action hover:underline">Changelog</a>
     <a href="https://github.com/jaypaulb/learninghungarian" class="text-action hover:underline">Source code</a>

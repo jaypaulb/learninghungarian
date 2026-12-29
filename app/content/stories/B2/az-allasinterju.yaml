@@ -4,7 +4,7 @@ titleEn: "The job interview"
 level: B2
 series: budapest
 position: 65
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -81,6 +81,7 @@ sentences:
   - id: s5
     hu: "Magyar nyelvű állásinterjún még sohasem járt, ezért egy teljes hétig készült rá."
     en: "He had never been to a job interview in Hungarian before, so he spent a whole week preparing for it."
+    paragraph: true
     tokens:
       - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
       - { t: "nyelvű", g: "in ... language", lemma: "nyelvű" }
@@ -111,6 +112,7 @@ sentences:
   - id: s7
     hu: "– Miért éppen önt válasszuk? – kérdezte Emma szigorúan."
     en: "\"Why should we choose you in particular?\" asked Emma sternly."
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "éppen", g: "in particular", lemma: "éppen" }
@@ -122,6 +124,7 @@ sentences:
   - id: s8
     hu: "– Mert pontos vagyok, és szeretek új embereket megismerni – felelte David."
     en: "\"Because I'm punctual, and I like meeting new people,\" answered David."
+    paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "pontos", g: "punctual", lemma: "pontos" }
@@ -136,6 +139,7 @@ sentences:
   - id: s9
     hu: "– És mert otthon már a macska is unja a vicceit – tette hozzá Lili."
     en: "\"And because by now even the cat at home is bored with his jokes,\" added Lili."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mert", g: "because", lemma: "mert" }
@@ -153,6 +157,7 @@ sentences:
   - id: s10
     hu: "Kedden reggel David felvette Ádám egyetlen nyakkendőjét, és tíz perccel korábban érkezett."
     en: "On Tuesday morning David put on the only tie Ádám owned, and arrived ten minutes early."
+    paragraph: true
     tokens:
       - { t: "Kedden", g: "on Tuesday", lemma: "kedd", parts: ["Kedd", "en"] }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -206,6 +211,7 @@ sentences:
   - id: s13
     hu: "– Kezdjük valami könnyűvel! – mosolygott az igazgatónő. – Meséljen egy kicsit a hátteréről!"
     en: "\"Let's begin with something easy,\" smiled the director. \"Tell us a little about your background.\""
+    paragraph: true
     tokens:
       - { t: "Kezdjük", g: "let's begin", lemma: "kezd" }
       - { t: "valami", g: "something", lemma: "valami" }
@@ -221,6 +227,7 @@ sentences:
   - id: s14
     hu: "David meglepődött: erre a kérdésre nem készült, és azt sem értette, honnan tudnak a hátáról."
     en: "David was surprised: he had not prepared for this question, and he did not understand how they knew about his back, either."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "meglepődött", g: "was surprised", lemma: "meglepődik", parts: ["meglepőd", "ött"] }
@@ -256,6 +263,7 @@ sentences:
   - id: s16
     hu: "– Hát, nem könnyű történet – kezdte. – Amikor ideköltöztünk, hónapokig egy rossz konyhai széken dolgoztam."
     en: "\"Well, it's not an easy story,\" he began. \"When we moved here, I worked on a bad kitchen chair for months.\""
+    paragraph: true
     tokens:
       - { t: "Hát", g: "well", lemma: "hát" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -287,6 +295,7 @@ sentences:
   - id: s18
     hu: "A szemüveges férfi felkapta a fejét, és írni kezdett."
     en: "The man with glasses looked up suddenly and began to write."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szemüveges", g: "with glasses", lemma: "szemüveges" }
@@ -300,6 +309,7 @@ sentences:
   - id: s19
     hu: "– Először egyedül próbáltam megoldani, mert szégyelltem segítséget kérni – folytatta David."
     en: "\"At first I tried to solve it on my own, because I was ashamed to ask for help,\" David went on."
+    paragraph: true
     tokens:
       - { t: "Először", g: "first", lemma: "először" }
       - { t: "egyedül", g: "alone", lemma: "egyedül" }
@@ -377,6 +387,7 @@ sentences:
   - id: s24
     hu: "A fiatal könyvtáros bólintott, az igazgatónő pedig letette a tollát."
     en: "The young librarian nodded, and the director put down her pen."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "fiatal", g: "young", lemma: "fiatal" }
@@ -391,6 +402,7 @@ sentences:
   - id: s25
     hu: "– Ilyen őszinte választ még senkitől sem kaptunk – mondta. – És hogyan képzeli el a jövőt?"
     en: "\"We've never had such an honest answer from anybody,\" she said. \"And how do you imagine the future?\""
+    paragraph: true
     tokens:
       - { t: "Ilyen", g: "such", lemma: "ilyen" }
       - { t: "őszinte", g: "honest", lemma: "őszinte" }
@@ -409,14 +421,16 @@ sentences:
   - id: s26
     hu: "– Jobb székkel – felelte David."
     en: "\"With a better chair,\" answered David."
+    paragraph: true
     tokens:
-      - { t: "Jobb", g: "better", lemma: "jobb" }
+      - { t: "Jobb", g: "better", lemma: "jó" }
       - { t: "székkel", g: "with a chair", lemma: "szék", parts: ["szék", "kel"] }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
       - { t: "David", g: "David", name: true }
   - id: s27
     hu: "Erre mind a hárman nevetni kezdtek, és David is velük nevetett, bár nem tudta pontosan, min."
     en: "At this all three of them began to laugh, and David laughed with them, though he didn't know exactly what at."
+    paragraph: true
     tokens:
       - { t: "Erre", g: "at this", lemma: "ez" }
       - { t: "mind", g: "all", lemma: "mind" }
@@ -455,6 +469,7 @@ sentences:
   - id: s29
     hu: "Otthon a család és Kati néni a konyhában várta a híreket."
     en: "At home the family and Auntie Kati were waiting for the news in the kitchen."
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "a", g: "the", lemma: "a" }
@@ -470,6 +485,7 @@ sentences:
   - id: s30
     hu: "– Nagyon kedvesek voltak – mesélte David. – Csak azt nem értem, miért érdekelte őket a hátam."
     en: "\"They were very kind,\" David told them. \"I just don't understand why they were interested in my back.\""
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "kedvesek", g: "kind", lemma: "kedves", parts: ["kedves", "ek"] }
@@ -488,6 +504,7 @@ sentences:
   - id: s31
     hu: "– A hátad? – nézett rá Emma. – Mit kérdeztek pontosan?"
     en: "\"Your back?\" Emma looked at him. \"What exactly did they ask?\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "hátad", g: "your back", lemma: "hát", parts: ["hát", "ad"] }
@@ -500,6 +517,7 @@ sentences:
   - id: s32
     hu: "– Azt, hogy milyen a hátterem."
     en: "\"What my background was like.\""
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -509,6 +527,7 @@ sentences:
   - id: s33
     hu: "Csend lett, aztán Lili lassan a homlokára tette a kezét."
     en: "There was silence. Then Lili slowly put her hand to her forehead."
+    paragraph: true
     tokens:
       - { t: "Csend", g: "silence", lemma: "csend" }
       - { t: "lett", g: "there was", lemma: "lesz" }
@@ -523,6 +542,7 @@ sentences:
   - id: s34
     hu: "– Apa, a háttered nem a hátad! A háttered az, hogy honnan jöttél, mit tanultál, és hol dolgoztál."
     en: "\"Dad, your background isn't your back! Your background is where you come from, what you studied and where you worked.\""
+    paragraph: true
     tokens:
       - { t: "Apa", g: "dad", lemma: "apa" }
       - { t: "a", g: "the", lemma: "a" }
@@ -544,6 +564,7 @@ sentences:
   - id: s35
     hu: "David elsápadt, mert eszébe jutott minden szó, amit a krémről és a tornáról mondott."
     en: "David turned pale, because he remembered every word he had said about the cream and the exercises."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "elsápadt", g: "turned pale", lemma: "elsápad", checked: "el and sápad (to grow pale): to turn pale" }
@@ -562,6 +583,7 @@ sentences:
   - id: s36
     hu: "– Tíz percig a hátamról beszéltem egy könyvtárban – suttogta."
     en: "\"I talked about my back for ten minutes in a library,\" he whispered."
+    paragraph: true
     tokens:
       - { t: "Tíz", g: "ten", lemma: "tíz" }
       - { t: "percig", g: "for ... minutes", lemma: "perc", parts: ["perc", "ig"] }
@@ -574,6 +596,7 @@ sentences:
   - id: s37
     hu: "– Suttogni tilos – figyelmeztette Lili."
     en: "\"No whispering,\" Lili warned him."
+    paragraph: true
     tokens:
       - { t: "Suttogni", g: "to whisper", lemma: "suttog", parts: ["Suttog", "ni"] }
       - { t: "tilos", g: "forbidden", lemma: "tilos" }
@@ -582,6 +605,7 @@ sentences:
   - id: s38
     hu: "Kati néni annyira nevetett, hogy le kellett ülnie."
     en: "Auntie Kati laughed so much that she had to sit down."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -594,6 +618,7 @@ sentences:
   - id: s39
     hu: "– Aki tíz percig tud magyarul panaszkodni, az már itthon van, fiam! – mondta."
     en: "\"Anyone who can complain in Hungarian for ten minutes is already at home here, my boy!\" she said."
+    paragraph: true
     tokens:
       - { t: "Aki", g: "who", lemma: "aki" }
       - { t: "tíz", g: "ten", lemma: "tíz" }
@@ -610,6 +635,7 @@ sentences:
   - id: s40
     hu: "Pénteken megszólalt a telefon."
     en: "On Friday the phone rang."
+    paragraph: true
     tokens:
       - { t: "Pénteken", g: "on Friday", lemma: "péntek", parts: ["Péntek", "en"] }
       - { t: "megszólalt", g: "rang", lemma: "megszólal", parts: ["megszólal", "t"] }
@@ -618,6 +644,7 @@ sentences:
   - id: s41
     hu: "– Más talán többet tanult – mondta az igazgatónő –, de nekünk olyan ember kell, aki mellett mindenki mer beszélni."
     en: "\"Others may have studied more,\" said the director, \"but we need a person around whom everybody dares to speak.\""
+    paragraph: true
     tokens:
       - { t: "Más", g: "somebody else", lemma: "más" }
       - { t: "talán", g: "perhaps", lemma: "talán" }
@@ -649,6 +676,7 @@ sentences:
   - id: s43
     hu: "David megköszönte, és egy kis időt kért."
     en: "David thanked her and asked for a little time."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "megköszönte", g: "said thank you", lemma: "megköszön", parts: ["megköszön", "t", "e"] }
@@ -677,6 +705,7 @@ sentences:
   - id: s45
     hu: "Most már két ajánlat várt válaszra. Mindkét munka szeptemberben kezdődött volna, csak éppen két különböző országban."
     en: "Now two offers were waiting for an answer. Both jobs would have started in September, only in two different countries."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "already", lemma: "már" }
@@ -697,6 +726,7 @@ sentences:
   - id: s46
     hu: "– És a hátteredről nem kérdeztek még egyszer? – mosolygott Emma."
     en: "\"And they didn't ask about your background again?\" smiled Emma."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -710,6 +740,7 @@ sentences:
   - id: s47
     hu: "– Nem – felelte David büszkén. – De széket is adnak."
     en: "\"No,\" answered David proudly. \"But they're giving me a chair, too.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }

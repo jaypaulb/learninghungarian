@@ -4,7 +4,7 @@ titleEn: "Seven pennies"
 level: B2
 series: classics
 position: 13
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["krajcár", "koldus"]
@@ -43,6 +43,7 @@ sentences:
   - id: s3
     hu: "Egy délután, amelyre ma is jól emlékszem, hét krajcárt kerestünk a lakásban."
     en: "One afternoon, which I still remember well, we were looking for seven pennies in our home."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "délután", g: "afternoon", lemma: "délután" }
@@ -99,6 +100,7 @@ sentences:
   - id: s6
     hu: "– Kell ott lennie többnek is – mondta, és a fiókból mindent a földre öntött."
     en: "\"There must be more in there,\" she said, and she tipped everything out of the drawer onto the floor."
+    paragraph: true
     tokens:
       - { t: "Kell", g: "must", lemma: "kell" }
       - { t: "ott", g: "there", lemma: "ott" }
@@ -116,6 +118,7 @@ sentences:
   - id: s7
     hu: "Gombok, tűk és színes szalagok estek ki belőle, de több pénz nem."
     en: "Buttons, needles and coloured ribbons fell out of it, but no more money."
+    paragraph: true
     tokens:
       - { t: "Gombok", g: "buttons", lemma: "gomb", parts: ["Gomb", "ok"] }
       - { t: "tűk", g: "needles", lemma: "tű", parts: ["tű", "k"] }
@@ -132,6 +135,7 @@ sentences:
   - id: s8
     hu: "– Csendesen! – figyelmeztetett anyám. – A krajcár félénk állat. Ha hangot hall, elfut."
     en: "\"Quietly!\" my mother warned me. \"The penny is a shy animal. If it hears a sound, it runs off.\""
+    paragraph: true
     tokens:
       - { t: "Csendesen", g: "quietly", lemma: "csendes", parts: ["Csendes", "en"] }
       - { t: "figyelmeztetett", g: "warned", lemma: "figyelmeztet", parts: ["figyelmeztet", "ett"] }
@@ -147,6 +151,7 @@ sentences:
   - id: s9
     hu: "Úgy nevettünk, hogy le kellett ülnünk a földre."
     en: "We laughed so much that we had to sit down on the floor."
+    paragraph: true
     tokens:
       - { t: "Úgy", g: "so", lemma: "úgy" }
       - { t: "nevettünk", g: "we laughed", lemma: "nevet", parts: ["nevet", "t", "ünk"] }
@@ -159,6 +164,7 @@ sentences:
   - id: s10
     hu: "Akkor eszembe jutott valami, amit addig nem mertem bevallani."
     en: "Then I thought of something that I had not dared to confess until then."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "eszembe", g: "into my mind", lemma: "ész" }
@@ -172,6 +178,7 @@ sentences:
   - id: s11
     hu: "– Édesanyám, én tudok egyet – mondtam. – A szekrény fiókjában van."
     en: "\"Mother, I know where there is one,\" I said. \"It's in the drawer of the cupboard.\""
+    paragraph: true
     tokens:
       - { t: "Édesanyám", g: "my mother", lemma: "édesanya", parts: ["Édesanyá", "m"] }
       - { t: "én", g: "I", lemma: "én" }
@@ -185,6 +192,7 @@ sentences:
   - id: s12
     hu: "Három nappal korábban láttam meg ott, és azóta mindig arra gondoltam, hogy cukrot veszek rajta."
     en: "I had seen it there three days before, and since then I had been thinking all the time of buying sweets with it."
+    paragraph: true
     tokens:
       - { t: "Három", g: "three", lemma: "három" }
       - { t: "nappal", g: "by ... days", lemma: "nap", parts: ["nap", "pal"] }
@@ -217,6 +225,7 @@ sentences:
   - id: s14
     hu: "Ő azonban csak megfogta a kezemet, és mosolygott."
     en: "But she only took my hand and smiled."
+    paragraph: true
     tokens:
       - { t: "Ő", g: "she", lemma: "ő" }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -229,6 +238,7 @@ sentences:
   - id: s15
     hu: "– Akkor ez már négy! – örült. – A nagyobbik fele megvan."
     en: "\"Then that makes four!\" she said, delighted. \"We've got the bigger half.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -257,6 +267,7 @@ sentences:
   - id: s17
     hu: "A szekrénynek sok fiókja volt, és anyám mindegyikhez szólt néhány szót."
     en: "The cupboard had many drawers, and my mother said a few words to each of them."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szekrénynek", g: "the cupboard (possessor)", lemma: "szekrény", parts: ["szekrény", "nek"] }
@@ -283,6 +294,7 @@ sentences:
   - id: s19
     hu: "– Te valaha gazdag voltál – mondta az elsőnek. – Te pedig mindig mástól kértél pénzt."
     en: "\"You were rich once,\" she said to the first. \"And you were always asking others for money.\""
+    paragraph: true
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "valaha", g: "once", lemma: "valaha" }
@@ -311,6 +323,7 @@ sentences:
   - id: s21
     hu: "A legalsó fióknak már alja sem volt, és ezen megint sokáig nevettünk."
     en: "The lowest drawer did not even have a bottom any more, and again we laughed at this for a long time."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "legalsó", g: "lowest", lemma: "alsó" }
@@ -327,6 +340,7 @@ sentences:
   - id: s22
     hu: "Ezután apám ruhái következtek, amelyek a falon lógtak."
     en: "Next came my father's clothes, which were hanging on the wall."
+    paragraph: true
     tokens:
       - { t: "Ezután", g: "after this", lemma: "ezután" }
       - { t: "apám", g: "my father", lemma: "apa", parts: ["apá", "m"] }
@@ -353,6 +367,7 @@ sentences:
   - id: s24
     hu: "– Öt! – kiáltotta. – Ahol öt van, ott biztosan lesz még kettő."
     en: "\"Five!\" she cried. \"Where there are five, there are sure to be two more.\""
+    paragraph: true
     tokens:
       - { t: "Öt", g: "five", lemma: "öt" }
       - { t: "kiáltotta", g: "she cried", lemma: "kiált", parts: ["kiált", "ott", "a"] }
@@ -381,6 +396,7 @@ sentences:
   - id: s26
     hu: "Megnéztük az összes zsebet, de többet nem találtunk."
     en: "We looked in all the pockets, but we did not find any more."
+    paragraph: true
     tokens:
       - { t: "Megnéztük", g: "we looked in", lemma: "megnéz", parts: ["Megnéz", "t", "ük"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -393,6 +409,7 @@ sentences:
   - id: s27
     hu: "Közben elmúlt a délután, és anyám arca egészen piros lett az izgalomtól."
     en: "Meanwhile the afternoon had passed, and my mother's face had gone quite red with excitement."
+    paragraph: true
     tokens:
       - { t: "Közben", g: "meanwhile", lemma: "közben" }
       - { t: "elmúlt", g: "passed", lemma: "elmúlik", parts: ["elmúl", "t"] }
@@ -426,6 +443,7 @@ sentences:
   - id: s29
     hu: "Egyszer csak a homlokára csapott."
     en: "All of a sudden she slapped her forehead."
+    paragraph: true
     tokens:
       - { t: "Egyszer", g: "all of a sudden", lemma: "egyszer" }
       - { t: "csak", g: "(stresses how sudden)", lemma: "csak" }
@@ -435,6 +453,7 @@ sentences:
   - id: s30
     hu: "– A saját zsebemet meg sem néztem!"
     en: "\"I haven't even looked in my own pocket!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "saját", g: "own", lemma: "saját" }
@@ -445,6 +464,7 @@ sentences:
   - id: s31
     hu: "És valóban, ott volt a hatodik krajcár."
     en: "And indeed, there was the sixth penny."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "valóban", g: "indeed", lemma: "valóban" }
@@ -456,6 +476,7 @@ sentences:
   - id: s32
     hu: "Már csak egyetlenegy hiányzott, de az sehol sem volt."
     en: "Now only a single one was missing, but it was nowhere to be found."
+    paragraph: true
     tokens:
       - { t: "Már", g: "now", lemma: "már" }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -512,6 +533,7 @@ sentences:
   - id: s36
     hu: "Odakint lassan sötét lett."
     en: "Outside it slowly grew dark."
+    paragraph: true
     tokens:
       - { t: "Odakint", g: "outside", lemma: "odakint", checked: "oda (there) and kint (outside): out there, outside" }
       - { t: "lassan", g: "slowly", lemma: "lassan" }
@@ -548,6 +570,7 @@ sentences:
   - id: s39
     hu: "– Jó ember, én egész délután pénzt keresek, és még mindig hiányzik egy krajcár a szappanhoz!"
     en: "\"My good man, I've been looking for money all afternoon, and I'm still a penny short for the soap!\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "ember", g: "person", lemma: "ember" }
@@ -567,6 +590,7 @@ sentences:
   - id: s40
     hu: "– Egy krajcár? – csodálkozott a koldus. – Annyit én is tudok adni."
     en: "\"A penny?\" said the beggar in surprise. \"Even I can give you that much.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "krajcár", g: "penny", lemma: "krajcár" }
@@ -581,6 +605,7 @@ sentences:
   - id: s41
     hu: "– Még csak az kellene, hogy egy koldustól fogadjak el pénzt! – tiltakozott anyám."
     en: "\"As if I could take money from a beggar!\" protested my mother."
+    paragraph: true
     tokens:
       - { t: "Még", g: "still", lemma: "még" }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -597,6 +622,7 @@ sentences:
   - id: s42
     hu: "– Fogadd el, lányom – mondta az öreg. – Nekem úgysem fog hiányozni."
     en: "\"Take it, my girl,\" said the old man. \"I won't miss it anyway.\""
+    paragraph: true
     tokens:
       - { t: "Fogadd", g: "accept", lemma: "fogad", parts: ["Fogad", "d"] }
       - { t: "el", g: "(completes the verb)", lemma: "el" }
@@ -611,6 +637,7 @@ sentences:
   - id: s43
     hu: "A kezembe tette a krajcárt, és lassan elment."
     en: "He put the penny into my hand and slowly went away."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kezembe", g: "into my hand", lemma: "kéz" }
@@ -633,6 +660,7 @@ sentences:
   - id: s45
     hu: "Megvolt a hét."
     en: "We had the seven."
+    paragraph: true
     tokens:
       - { t: "Megvolt", g: "we had it", lemma: "megvan" }
       - { t: "a", g: "the", lemma: "a" }
@@ -640,6 +668,7 @@ sentences:
   - id: s46
     hu: "– Fuss a boltba! – kezdte anyám, aztán hirtelen megállt, és az ablakra nézett."
     en: "\"Run to the shop!\" my mother began, then suddenly she stopped and looked at the window."
+    paragraph: true
     tokens:
       - { t: "Fuss", g: "run", lemma: "fut" }
       - { t: "a", g: "the", lemma: "a" }
@@ -674,11 +703,12 @@ sentences:
   - id: s48
     hu: "Ezen nevetett a legnagyobbat, olyan nagyot, hogy köhögni kezdett."
     en: "At this she laughed the hardest, so hard that she began to cough."
+    paragraph: true
     tokens:
       - { t: "Ezen", g: "at this", lemma: "ez", parts: ["Ez", "en"] }
       - { t: "nevetett", g: "she laughed", lemma: "nevet", parts: ["nevet", "ett"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "legnagyobbat", g: "hardest", lemma: "legnagyobb", parts: ["legnagyobb", "at"] }
+      - { t: "legnagyobbat", g: "hardest", lemma: "legnagyobb", parts: ["leg", "nagy", "obb", "at"] }
       - { t: "olyan", g: "so", lemma: "olyan" }
       - { t: "nagyot", g: "hard", lemma: "nagy", parts: ["nagy", "ot"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -687,6 +717,7 @@ sentences:
   - id: s49
     hu: "Odafutottam, hogy segítsek neki, és valami meleg folyt a kezemre."
     en: "I ran to help her, and something warm ran onto my hand."
+    paragraph: true
     tokens:
       - { t: "Odafutottam", g: "I ran there", lemma: "odafut", pos: "verb", checked: "oda (there) and fut (to run): to run to a place" }
       - { t: "hogy", g: "so that", lemma: "hogy", pos: "conj" }
@@ -718,6 +749,7 @@ sentences:
   - id: s52
     hu: "Azóta sok vidám emberrel találkoztam, de úgy, ahogy anyám, senki sem tudott nevetni."
     en: "Since then I have met many cheerful people, but nobody could laugh the way my mother did."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "sok", g: "many", lemma: "sok" }

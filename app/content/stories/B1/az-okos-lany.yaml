@@ -4,7 +4,7 @@ titleEn: "The clever girl"
 level: B1
 series: classics
 position: 5
-version: 1
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["király", "korsó", "szita", "galamb", "szamár", "feladat"]
@@ -43,6 +43,7 @@ sentences:
   - id: s2
     hu: "A király is hallott róla. – Kíváncsi vagyok, tényleg olyan okos-e – mondta, és egy szolgát küldött hozzá."
     en: "The king heard about her, too. \"I wonder if she really is so clever,\" he said, and sent a servant to her."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "király", g: "king", lemma: "király" }
@@ -63,6 +64,7 @@ sentences:
   - id: s3
     hu: "– A királynak van egy lyukas korsója – mondta a szolga. – Azt kéri, hogy varrd meg!"
     en: "\"The king has a jug with a hole in it,\" said the servant. \"He asks you to sew it up!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "királynak", g: "the king (has, to the king)", lemma: "király", parts: ["király", "nak"] }
@@ -81,6 +83,7 @@ sentences:
   - id: s4
     hu: "A lány gondolkodott egy kicsit. – Szívesen megvarrom – mondta. – De a zoknit is belülről varrjuk meg. A király előbb fordítsa ki a korsót!"
     en: "The girl thought for a little while. \"I'll gladly sew it up,\" she said. \"But we sew socks up from the inside, too. First the king should turn the jug inside out!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -107,6 +110,7 @@ sentences:
   - id: s5
     hu: "A király nagyot nevetett. Másnap megint elküldte a szolgát, most egy kis darab anyaggal. – Csinálj ebből száz inget a katonáknak! – mondta a szolga."
     en: "The king had a good laugh. The next day he sent the servant again, this time with a little piece of cloth. \"Make a hundred shirts for the soldiers out of this!\" said the servant."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "király", g: "king", lemma: "király" }
@@ -134,6 +138,7 @@ sentences:
   - id: s6
     hu: "A lány egy kis darab fát adott neki. – Száz inghez nagy asztal kell – mondta. – Kérem, a király csináljon ebből egyet!"
     en: "The girl gave him a little piece of wood. \"For a hundred shirts I need a big table,\" she said. \"Would the king please make one out of this?\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -158,6 +163,7 @@ sentences:
   - id: s7
     hu: "A király most már nem nevetett. – Ezt a lányt látni akarom – mondta. De adott neki még egy feladatot, a legnehezebbet."
     en: "Now the king did not laugh any more. \"I want to see this girl,\" he said. But he gave her one more task, the hardest one."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "király", g: "king", lemma: "király" }
@@ -178,17 +184,18 @@ sentences:
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "feladatot", g: "task (object)", lemma: "feladat", parts: ["feladat", "ot"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "legnehezebbet", g: "hardest one (object)", lemma: "legnehezebb", parts: ["legnehezebb", "et"] }
+      - { t: "legnehezebbet", g: "hardest one (object)", lemma: "legnehezebb", parts: ["leg", "nehez", "ebb", "et"] }
   - id: s8
     hu: "„Jöjjön is, meg ne is! Köszönjön is, meg ne is! Hozzon is ajándékot, meg ne is!”"
-    en: "\"Let her come and not come! Let her say hello and not say hello! Let her bring a present and not bring one!\""
+    en: "\"Let her come and not come! Let her greet me and yet not greet me! Let her bring a present and not bring one!\""
+    paragraph: true
     tokens:
       - { t: "Jöjjön", g: "should come", lemma: "jön" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "meg", g: "and", lemma: "meg" }
       - { t: "ne", g: "not", lemma: "ne" }
       - { t: "is", g: "also", lemma: "is" }
-      - { t: "Köszönjön", g: "should say hello", lemma: "köszön", parts: ["Köszön", "j", "ön"] }
+      - { t: "Köszönjön", g: "should greet", lemma: "köszön", parts: ["Köszön", "j", "ön"] }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "meg", g: "and", lemma: "meg" }
       - { t: "ne", g: "not", lemma: "ne" }
@@ -202,6 +209,7 @@ sentences:
   - id: s9
     hu: "– Ez lehetetlen! – mondta az apja. – A király mérges lesz ránk! – Ne félj, apám! – mondta a lány. – Csak két szita kell, egy galamb és a szamarunk."
     en: "\"That's impossible!\" said her father. \"The king will be angry with us!\" \"Don't be afraid, Father!\" said the girl. \"All I need is two sieves, a dove and our donkey.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "lehetetlen", g: "impossible", lemma: "lehetetlen" }
@@ -212,7 +220,7 @@ sentences:
       - { t: "király", g: "king", lemma: "király" }
       - { t: "mérges", g: "angry", lemma: "mérges" }
       - { t: "lesz", g: "will be", lemma: "lesz" }
-      - { t: "ránk", g: "we (with us)", lemma: "mi" }
+      - { t: "ránk", g: "upon us (angry with us)", lemma: "mi" }
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "félj", g: "be afraid (with ne: don't)", lemma: "fél", parts: ["fél", "j"] }
       - { t: "apám", g: "father (my)", lemma: "apa", parts: ["apá", "m"] }
@@ -231,6 +239,7 @@ sentences:
   - id: s10
     hu: "Másnap a király az ablakban állt, és várt. – Biztosan nem jön – mondta egy öreg miniszter."
     en: "The next day the king stood at the window and waited. \"She surely isn't coming,\" said an old minister."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "a", g: "the", lemma: "a" }
@@ -250,6 +259,7 @@ sentences:
   - id: s11
     hu: "Akkor valaki nevetni kezdett az udvaron. Egy kis szamár jött be a kapun. A lány a hátán ült, de a lába a földet érte."
     en: "Then somebody in the yard began to laugh. A little donkey came in through the gate. The girl was sitting on its back, but her feet touched the ground."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "valaki", g: "somebody", lemma: "valaki" }
@@ -278,6 +288,7 @@ sentences:
   - id: s12
     hu: "– A szamár jön, vagy te jössz? – kérdezte a király. – Jól van. Jöttél is, meg nem is."
     en: "\"Is the donkey coming, or are you coming?\" asked the king. \"All right. You came and you didn't come.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szamár", g: "donkey", lemma: "szamár" }
@@ -297,10 +308,11 @@ sentences:
       - { t: "is", g: "also", lemma: "is" }
   - id: s13
     hu: "– De köszönni is kell! – mondta az öreg miniszter. A lány nem szólt semmit, csak mosolygott, és szépen meghajtotta a fejét."
-    en: "\"But you must say hello, too!\" said the old minister. The girl said nothing. She only smiled and bowed her head politely."
+    en: "\"But you must greet the king, too!\" said the old minister. The girl said nothing. She only smiled and bowed her head politely."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
-      - { t: "köszönni", g: "to say hello", lemma: "köszön", parts: ["köszön", "ni"] }
+      - { t: "köszönni", g: "to greet", lemma: "köszön", parts: ["köszön", "ni"] }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "kell", g: "one must", lemma: "kell" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -322,6 +334,7 @@ sentences:
   - id: s14
     hu: "– És hol van az ajándékom? – kérdezte a király. A lány odaadta neki a két szitát. Az egyik a másikon volt, és közöttük valami mozgott."
     en: "\"And where is my present?\" asked the king. The girl gave him the two sieves. One was on top of the other, and something was moving between them."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -350,6 +363,7 @@ sentences:
   - id: s15
     hu: "A király felemelte a felső szitát. A galamb felrepült, és eltűnt a felhők között."
     en: "The king lifted the top sieve. The dove flew up and disappeared among the clouds."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "király", g: "king", lemma: "király" }
@@ -368,6 +382,7 @@ sentences:
   - id: s16
     hu: "– Hoztál is, meg nem is! – nevetett a király. – Te vagy a legokosabb lány az országban. Legyél a feleségem!"
     en: "\"You brought one and you didn't!\" laughed the king. \"You are the cleverest girl in the country. Be my wife!\""
+    paragraph: true
     tokens:
       - { t: "Hoztál", g: "you brought", lemma: "hoz", parts: ["Hoz", "t", "ál"] }
       - { t: "is", g: "also", lemma: "is" }
@@ -390,6 +405,7 @@ sentences:
   - id: s17
     hu: "A lány gondolkodott egy kicsit. – Mondjak igent is, meg nemet is? – kérdezte."
     en: "The girl thought for a little while. \"Shall I say yes and no?\" she asked."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -406,6 +422,7 @@ sentences:
   - id: s18
     hu: "A király elsápadt. – Jaj, ne! – kiáltotta. – Most csak egyet mondj!"
     en: "The king turned pale. \"Oh no!\" he cried. \"This time say only one of them!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "király", g: "king", lemma: "király" }
@@ -420,6 +437,7 @@ sentences:
   - id: s19
     hu: "– Akkor igen – mondta a lány. – De a nehéz feladatokat mostantól együtt oldjuk meg."
     en: "\"Then yes,\" said the girl. \"But from now on we'll solve the hard tasks together.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "igen", g: "yes", lemma: "igen" }
@@ -437,6 +455,7 @@ sentences:
   - id: s20
     hu: "Hét napig táncoltak az esküvőn. A szamár is ott volt, és a legjobb helyen állt, a káposzta mellett."
     en: "They danced at the wedding for seven days. The donkey was there, too, and it stood in the best place, next to the cabbage."
+    paragraph: true
     tokens:
       - { t: "Hét", g: "seven", lemma: "hét", pos: "num" }
       - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }

@@ -4,7 +4,7 @@ titleEn: "As much as it takes"
 level: B1
 series: budapest
 position: 59
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["leves", "liszt", "só", "tészta", "recept"]
@@ -34,6 +34,7 @@ sentences:
   - id: s2
     hu: "– Majd én főzök egy jó levest! – mondja David a telefonba. – Csak a receptet kérem. – Egyszerű – feleli Kati néni. – Vegyél egy kis húst!"
     en: "\"I'll cook a good soup!\" says David into the phone. \"I only need the recipe.\" \"It's simple,\" answers Auntie Kati. \"Take a little meat!\""
+    paragraph: true
     tokens:
       - { t: "Majd", g: "(shows the future)", lemma: "majd" }
       - { t: "én", g: "I", lemma: "én" }
@@ -60,6 +61,7 @@ sentences:
   - id: s3
     hu: "– Mennyit? – Nem sokat, de ne is keveset. David ezt írja a papírra: „Hús: nem sok, nem kevés.”"
     en: "\"How much?\" \"Not a lot, but not too little, either.\" David writes this on the paper: \"Meat: not too much, not too little.\""
+    paragraph: true
     tokens:
       - { t: "Mennyit", g: "how much (object)", lemma: "mennyi", parts: ["Mennyi", "t"] }
       - { t: "Nem", g: "not", lemma: "nem" }
@@ -81,6 +83,7 @@ sentences:
   - id: s4
     hu: "– És mennyi vizet? – Amennyi kell. – És mennyi kell? – Hát, látod!"
     en: "\"And how much water?\" \"As much as it needs.\" \"And how much does it need?\" \"Well, you can see that!\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mennyi", g: "how much", lemma: "mennyi" }
@@ -95,6 +98,7 @@ sentences:
   - id: s5
     hu: "– Én látom – mondja David –, de nem értem. Emma is bejön a konyhába. – Nincs recept az interneten? – kérdezi halkan."
     en: "\"I can see it,\" says David, \"but I don't understand it.\" Emma comes into the kitchen, too. \"Isn't there a recipe on the internet?\" she asks quietly."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "látom", g: "I see", lemma: "lát", parts: ["lát", "om"] }
@@ -117,6 +121,7 @@ sentences:
   - id: s6
     hu: "– Ezt hallottam! – kiabálja Kati néni a telefonból. – És most jön a tészta: egy tojás, egy kis só és liszt."
     en: "\"I heard that!\" shouts Auntie Kati from the phone. \"And now comes the dough: one egg, a little salt and flour.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "hallottam", g: "I heard", lemma: "hall", parts: ["hall", "ott", "am"] }
@@ -140,6 +145,7 @@ sentences:
   - id: s7
     hu: "– Mennyi liszt? – kérdezi David. – Amennyit felvesz."
     en: "\"How much flour?\" asks David. \"As much as it takes.\""
+    paragraph: true
     tokens:
       - { t: "Mennyi", g: "how much", lemma: "mennyi" }
       - { t: "liszt", g: "flour", lemma: "liszt" }
@@ -150,6 +156,7 @@ sentences:
   - id: s8
     hu: "– Ki veszi fel? – A tészta! David ezt a szótárban is megnézi. Felvesz: kabátot, telefont, pénzt. Lisztről nem ír semmit."
     en: "\"Who takes it?\" \"The dough!\" David looks this up in the dictionary, too. Felvesz: to put on a coat, to pick up the phone, to take out money. It says nothing about flour."
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "veszi", g: "takes", lemma: "vesz", parts: ["vesz", "i"] }
@@ -173,6 +180,7 @@ sentences:
   - id: s9
     hu: "David lisztet tesz a tojáshoz. Egy kanállal, két kanállal, öt kanállal. A tészta mindent felvesz."
     en: "David adds flour to the egg. One spoonful, two spoonfuls, five spoonfuls. The dough takes it all."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "lisztet", g: "flour (object)", lemma: "liszt", parts: ["liszt", "et"] }
@@ -192,6 +200,7 @@ sentences:
   - id: s10
     hu: "– Puha már? – kérdezi Kati néni. – Olyan, mint a füled? David megfogja a fülét. Most már a füle is fehér."
     en: "\"Is it soft yet?\" asks Auntie Kati. \"Is it like your ear?\" David touches his ear. Now his ear is white, too."
+    paragraph: true
     tokens:
       - { t: "Puha", g: "soft", lemma: "puha" }
       - { t: "már", g: "yet", lemma: "már" }
@@ -215,6 +224,7 @@ sentences:
   - id: s11
     hu: "– Igen! – mondja boldogan. – És meddig főzzem a levest? – Amíg kész nem lesz. – És mikor lesz kész? – Amikor jó."
     en: "\"Yes!\" he says happily. \"And how long should I cook the soup?\" \"Until it's ready.\" \"And when will it be ready?\" \"When it's good.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -237,6 +247,7 @@ sentences:
   - id: s12
     hu: "David leül a konyhában, és nézi a levest. Egy óra múlva nagyon jó illat van a lakásban."
     en: "David sits down in the kitchen and watches the soup. An hour later there is a very good smell in the flat."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "leül", g: "sits down", lemma: "leül" }
@@ -258,6 +269,7 @@ sentences:
   - id: s13
     hu: "Átviszi a levest Kati néninek. Kati néni eszik egy kanállal, és sokáig nem szól semmit."
     en: "He takes the soup over to Auntie Kati. Auntie Kati eats a spoonful and says nothing for a long time."
+    paragraph: true
     tokens:
       - { t: "Átviszi", g: "takes over", lemma: "átvisz", parts: ["Átvisz", "i"], checked: "át (across) and visz (to take), third person singular, definite" }
       - { t: "a", g: "the", lemma: "a" }
@@ -277,6 +289,7 @@ sentences:
   - id: s14
     hu: "– Kevés benne a só – mondja aztán. – És a tészta túl nagy. David szomorúan néz a tányérra."
     en: "\"There isn't enough salt in it,\" she says then. \"And the pasta is too big.\" David looks sadly at the plate."
+    paragraph: true
     tokens:
       - { t: "Kevés", g: "too little", lemma: "kevés" }
       - { t: "benne", g: "in it", lemma: "ő" }
@@ -297,6 +310,7 @@ sentences:
   - id: s15
     hu: "De a tányér már üres. – Van még? – kérdezi Kati néni. – És holnap is ilyet kérek!"
     en: "But the plate is already empty. \"Is there any more?\" asks Auntie Kati. \"And tomorrow I'd like the same again!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "a", g: "the", lemma: "a" }
@@ -316,6 +330,7 @@ sentences:
   - id: s16
     hu: "A harmadik nap Kati néni már nem beteg. De ezt csak a negyedik nap mondja el."
     en: "On the third day Auntie Kati is not ill any more. But she doesn't say so until the fourth day."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "harmadik", g: "third", lemma: "harmadik" }
@@ -336,6 +351,7 @@ sentences:
   - id: s17
     hu: "Este lejön Péter a negyedik emeletről. – Az egész ház a levesedről beszél. Megkaphatom a receptet?"
     en: "In the evening Péter comes down from the fourth floor. \"The whole building is talking about your soup. Can I have the recipe?\""
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "lejön", g: "comes down", lemma: "lejön" }
@@ -355,6 +371,7 @@ sentences:
   - id: s18
     hu: "– Persze – mondja David. – Egyszerű! Vegyél egy kis húst! – Mennyit? – kérdezi Péter."
     en: "\"Of course,\" says David. \"It's simple! Take a little meat!\" \"How much?\" asks Péter."
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -370,6 +387,7 @@ sentences:
   - id: s19
     hu: "David mosolyog. – Nem sokat – mondja –, de ne is keveset."
     en: "David smiles. \"Not a lot,\" he says, \"but not too little, either.\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }

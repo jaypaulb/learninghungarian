@@ -167,7 +167,7 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `examTopic` | Only for a reader that prepares for the [cultural knowledge exam](exams/cultural-knowledge-exam.md#the-six-topics): its topic, one of `symbols` (national symbols and holidays), `history`, `literature-music`, `institutions`, `rights-duties`, `everyday-life` (Europe and Hungary in everyday life). List the source of every fact in `sources`. |
 | `register` | `formal` (`ön`) or `informal` (`te`): how the two speak to each other, all the way through. Required in `real-life` and refused elsewhere. The review prompt shows it; it is not stored. |
 | `version` | Raise it on any change a learner sees. The import stops on changed text with the same number (it does not compare `series`, `position`, `examTopic` or `minutes`). |
-| `status` | `draft` (never shipped), `reviewed` or `community_verified`, as for lessons. |
+| `status` | `draft` (never shipped), `reviewed` or `community_verified`, as for lessons. The site shows “verified by a native speaker” once every sentence of the story is confirmed. That belongs to the wording, so new paragraph marks keep it. |
 | `minutes` | Reading time. |
 | `illustration` | Optional, [as below](#in-story-yaml). It must be in the image manifest. |
 | `newWords` | Up to 8 dictionary forms the story introduces, either above the level or rare words on a theme list. Each must be the `lemma` of a token. |
@@ -184,6 +184,8 @@ notes:
   - hu: néni
     en: a polite word for an older woman
 ```
+
+In tap mode, set `paragraph: true` on a sentence to start a new paragraph there. Once you mark any sentence, mark every break you want, including changes of speaker. The first sentence and any sentence with a picture always start a paragraph. Mark just the first sentence to keep an unillustrated story in one paragraph. When one speech runs over several sentences, mark only the first of them, even if each starts with a dash. Tap mode then shows the dash only once; in the text it stays. Without marks each of them looks like another speaker, so such a story needs marks. With no marks (or only `false`), the reader uses speaker changes, dialogue dashes and groups of up to five narrator sentences. Interlinear mode still shows one sentence at a time. Changing breaks needs a version bump but no new level check.
 
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator), optionally an `image` ([a picture above it](#in-story-yaml)) and `tokens`: one per word, in order, without punctuation. A token has:
 

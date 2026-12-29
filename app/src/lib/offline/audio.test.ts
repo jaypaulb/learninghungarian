@@ -8,6 +8,10 @@ describe('recordings of a page', () => {
     const html = '{audioUrl:"/audio/f/ab12.mp3"} <audio src="https://cdn.example/audio/f/ab12.mp3"> "/audio/n/x-1.mp3" /audio/f/no.txt';
     expect(filesIn(html)).toEqual(['/audio/f/ab12.mp3', '/audio/n/x-1.mp3']);
   });
+  it('keeps the query in both cache keys when switching voice', () => {
+    const [path] = filesIn('/audio/f/ab12.mp3?v=1234-abcd"');
+    expect(placesOf(path, 'm')).toEqual(['/audio/m/ab12.mp3?v=abcd', '/audio/f/ab12.mp3?v=1234-abcd']);
+  });
   it('finds the pictures', () => {
     expect(filesIn('<img src="/img/stories/a-1.webp"> "/img/stories/a-1.webp" file:"stories/b.webp" /img/x.txt')).toEqual(['/img/stories/a-1.webp']);
   });

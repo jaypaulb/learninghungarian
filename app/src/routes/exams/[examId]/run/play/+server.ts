@@ -12,7 +12,7 @@ import { changeAttempt, deadline, getAttempt, requireRunning } from '$lib/server
  */
 async function load(src: string): Promise<ArrayBuffer | undefined> {
   const base = env.PUBLIC_AUDIO_BASE_URL;
-  if (!base) return readFile(join('static', src)).then((b) => new Uint8Array(b).buffer, () => undefined);
+  if (!base) return readFile(join('static', src.split('?')[0])).then((b) => new Uint8Array(b).buffer, () => undefined);
   const res = await fetch(withBase(src, base)).catch(() => undefined);
   return res?.ok ? res.arrayBuffer() : undefined;
 }

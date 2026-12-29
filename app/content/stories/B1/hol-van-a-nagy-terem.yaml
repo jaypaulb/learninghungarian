@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 10
 examTopic: institutions
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["takarító", "képviselő", "országgyűlés", "folyosó", "lépcsőház"]
@@ -37,6 +37,7 @@ sentences:
   - id: s2
     hu: "– Ne félj! – mondja Éva néni, aki már húsz éve takarít itt. – Csak egy a fontos: ne menj el egyedül!"
     en: "\"Don't be afraid!\" says Aunt Éva, who has been cleaning here for twenty years. \"Only one thing matters: don't go off alone!\""
+    paragraph: true
     tokens:
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "félj", g: "be afraid!", lemma: "fél", parts: ["fél", "j"] }
@@ -60,6 +61,7 @@ sentences:
   - id: s3
     hu: "– Miért? – kérdezi Réka."
     en: "\"Why?\" asks Réka."
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
@@ -67,6 +69,7 @@ sentences:
   - id: s4
     hu: "– Mert huszonkilenc lépcsőház és tizenhárom lift van az épületben."
     en: "\"Because there are twenty-nine stairwells and thirteen lifts in the building.\""
+    paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "huszonkilenc", g: "twenty-nine", lemma: "huszonkilenc" }
@@ -80,6 +83,7 @@ sentences:
   - id: s5
     hu: "Az Országház tényleg hatalmas. Réka a falakat nézi. – Ez arany?"
     en: "The Parliament building really is huge. Réka looks at the walls. \"Is this gold?\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "Országház", g: "Parliament building", name: true }
@@ -94,6 +98,7 @@ sentences:
   - id: s6
     hu: "– Igen. Körülbelül negyven kiló arany van itt. És az is lehet poros!"
     en: "\"Yes. There are about forty kilos of gold here. And even that can be dusty!\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Körülbelül", g: "about", lemma: "körülbelül" }
@@ -110,6 +115,7 @@ sentences:
   - id: s7
     hu: "Réka feláll egy székre, és közelről megnézi a fal egyik arany részét. Tényleg poros."
     en: "Réka gets up on a chair and looks closely at one of the gold parts of the wall. It really is dusty."
+    paragraph: true
     tokens:
       - { t: "Réka", g: "Réka", name: true }
       - { t: "feláll", g: "stands up", lemma: "feláll" }
@@ -128,6 +134,7 @@ sentences:
   - id: s8
     hu: "– Ki tervezte ezt a házat?"
     en: "\"Who designed this building?\""
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "tervezte", g: "designed", lemma: "tervez", parts: ["tervez", "t", "e"] }
@@ -137,6 +144,7 @@ sentences:
   - id: s9
     hu: "– Steindl Imre. 1885-től 1904-ig építették, általában ezer ember dolgozott rajta."
     en: "\"Imre Steindl. It was built from 1885 to 1904, and there were usually a thousand people working on it.\""
+    paragraph: true
     tokens:
       - { t: "Steindl", g: "Steindl", name: true }
       - { t: "Imre", g: "Imre", name: true }
@@ -162,6 +170,7 @@ sentences:
   - id: s11
     hu: "Bemennek egy nagy, szép terembe. Nagyon sok szék van benne."
     en: "They go into a big, beautiful hall. There are a great many seats in it."
+    paragraph: true
     tokens:
       - { t: "Bemennek", g: "they go in", lemma: "bemegy" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -176,6 +185,7 @@ sentences:
   - id: s12
     hu: "– Itt dolgozik az Országgyűlés – mondja Éva néni. – Százkilencvenkilenc képviselő."
     en: "\"This is where Parliament works,\" says Aunt Éva. \"A hundred and ninety-nine members.\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
@@ -189,6 +199,7 @@ sentences:
   - id: s13
     hu: "– És mindig itt vannak? – Nem mindig. De a székek akkor is porosak lesznek, ha senki sem ül rajtuk."
     en: "\"And are they always here?\" \"Not always. But the seats get dusty even when nobody sits on them.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mindig", g: "always", lemma: "mindig" }
@@ -211,6 +222,7 @@ sentences:
   - id: s14
     hu: "– Ők vezetik az országot?"
     en: "\"Are they the ones who run the country?\""
+    paragraph: true
     tokens:
       - { t: "Ők", g: "they", lemma: "ők" }
       - { t: "vezetik", g: "they lead", lemma: "vezet", parts: ["vezet", "ik"] }
@@ -219,6 +231,7 @@ sentences:
   - id: s15
     hu: "– Nem, az a kormány dolga. A képviselők hozzák a törvényeket."
     en: "\"No, that's the government's job. The members make the laws.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "az", g: "that", lemma: "az" }
@@ -233,6 +246,7 @@ sentences:
   - id: s16
     hu: "– És ki választja őket?"
     en: "\"And who elects them?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -241,6 +255,7 @@ sentences:
   - id: s17
     hu: "– Mi, négy évre. Én választom őket, és én takarítok utánuk is."
     en: "\"We do, for four years. I elect them, and I clean up after them too.\""
+    paragraph: true
     tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "négy", g: "four", lemma: "négy" }
@@ -256,6 +271,7 @@ sentences:
   - id: s18
     hu: "Réka nevet. – És miért van még egy ilyen terem a másik oldalon?"
     en: "Réka laughs. \"And why is there another hall like this on the other side?\""
+    paragraph: true
     tokens:
       - { t: "Réka", g: "Réka", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
@@ -272,6 +288,7 @@ sentences:
   - id: s19
     hu: "– Mert régen két része volt az Országgyűlésnek. Ma már csak egy van."
     en: "\"Because Parliament used to have two parts. Today there is only one.\""
+    paragraph: true
     tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "régen", g: "long ago", lemma: "régen" }
@@ -288,6 +305,7 @@ sentences:
   - id: s20
     hu: "– És a miniszterelnök is itt dolgozik? – kérdezi Réka."
     en: "\"And does the prime minister work here too?\" asks Réka."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -300,6 +318,7 @@ sentences:
   - id: s21
     hu: "– Az Országgyűlés választja a miniszterelnököt, és ő vezeti a kormányt. Néha ő is itt ül, és a képviselők kérdezhetnek tőle."
     en: "\"Parliament elects the prime minister, who leads the government. Sometimes the prime minister sits here too, and the members can ask the prime minister questions.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "Országgyűlés", g: "Parliament", lemma: "országgyűlés" }
@@ -324,6 +343,7 @@ sentences:
   - id: s22
     hu: "Délután Réka mégis egyedül indul el kávéért."
     en: "In the afternoon Réka goes off on her own to get coffee all the same."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "Réka", g: "Réka", name: true }
@@ -368,6 +388,7 @@ sentences:
   - id: s25
     hu: "Végre! A folyosón egy férfi áll. Fekete öltöny van rajta, és nagyon ideges."
     en: "At last! A man is standing in the corridor. He is wearing a black suit, and he is very nervous."
+    paragraph: true
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "A", g: "the", lemma: "a" }
@@ -385,6 +406,7 @@ sentences:
   - id: s26
     hu: "– Elnézést, merre van a nagy terem? – kérdezik egyszerre."
     en: "\"Excuse me, which way is the great hall?\" they ask at the same time."
+    paragraph: true
     tokens:
       - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
       - { t: "merre", g: "which way", lemma: "merre" }
@@ -397,6 +419,7 @@ sentences:
   - id: s27
     hu: "– Én vagyok az új takarító – mondja Réka."
     en: "\"I'm the new cleaner,\" says Réka."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "vagyok", g: "I am", lemma: "van" }
@@ -408,6 +431,7 @@ sentences:
   - id: s28
     hu: "– Én pedig új képviselő vagyok – mondja a férfi halkan."
     en: "\"And I'm a new member of parliament,\" says the man quietly."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "pedig", g: "and", lemma: "pedig" }
@@ -421,6 +445,7 @@ sentences:
   - id: s29
     hu: "Együtt keresik az utat. Végül Éva néni találja meg őket az egyik lépcsőházban."
     en: "Together they try to find the way. In the end it is Aunt Éva who finds them, in one of the stairwells."
+    paragraph: true
     tokens:
       - { t: "Együtt", g: "together", lemma: "együtt" }
       - { t: "keresik", g: "they look for", lemma: "keres", parts: ["keres", "ik"] }
@@ -438,6 +463,7 @@ sentences:
   - id: s30
     hu: "– Képviselő úr, önnek négy éve van rá, hogy megtanulja az utat! – mondja."
     en: "\"Member of Parliament, you have four years to learn the way!\" she says."
+    paragraph: true
     tokens:
       - { t: "Képviselő", g: "member of parliament", lemma: "képviselő" }
       - { t: "úr", g: "sir", lemma: "úr" }
@@ -454,6 +480,7 @@ sentences:
   - id: s31
     hu: "– És nekem? – kérdezi Réka."
     en: "\"And me?\" asks Réka."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "nekem", g: "I (have)", lemma: "én" }
@@ -462,6 +489,7 @@ sentences:
   - id: s32
     hu: "– Neked csak holnapig!"
     en: "\"You only have until tomorrow!\""
+    paragraph: true
     tokens:
       - { t: "Neked", g: "you (have)", lemma: "te" }
       - { t: "csak", g: "only", lemma: "csak" }

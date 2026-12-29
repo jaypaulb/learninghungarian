@@ -140,6 +140,10 @@
       scroll-padding-bottom: 4.5rem;
     }
   }
+  /* Leave room for the sticky exam clock when tabbing back through answers. */
+  html:has([role="timer"]) {
+    scroll-padding-top: 5rem;
+  }
   /* The same for the story player, which is fixed too (above that bar on a phone), and room to scroll the
      end of the page clear of it. */
   html:has([data-story-player]) {
