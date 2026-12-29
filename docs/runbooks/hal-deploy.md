@@ -443,7 +443,8 @@ compose up -d nyolc-pron
   for example `e-é s-sz gy`. Empty means the lists at the top of `services/pron/app.py`; `none` means none. `a-á`, `gy`
   and `ny`, and `s-sz` in sentences, can be named but miss the bar in the findings. Recreate
   `nyolc-pron` after a change. The site notices within a minute.
-- **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory. This was measured on a desktop, not on hal.
+- **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory, measured on a desktop. On hal (29 December 2026,
+  processor only, the template's limits) it was healthy after 12 seconds, and once warm a word took 0.15 s and a sentence 0.3 s.
 - **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded, and 2.0 GB of memory is enough.
 - If the service stops, is busy or answers nonsense, the site goes on, and says that it could not check. The site works on four recordings at
   a time and so does the service. It keeps no access log.
