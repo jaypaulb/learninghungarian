@@ -1,0 +1,197 @@
+id: story-faj-a-torkom
+title: "Fáj a torkom"
+titleEn: "I have a sore throat"
+level: A2
+series: real-life
+register: formal
+position: 1
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "torok", "ajánl", "allergiás", "tabletta" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Fáj a torkom. Mit ajánl?"
+    en: "Good afternoon! I have a sore throat. What do you recommend?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Fáj", g: "hurts", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torkom", g: "my throat", lemma: "torok", parts: ["tork", "om"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "ajánl", g: "you recommend (polite)", lemma: "ajánl" }
+  - id: s2
+    hu: "Jó napot! Mióta fáj?"
+    en: "Good afternoon! How long has it been sore?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Mióta", g: "since when", lemma: "mióta" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+  - id: s3
+    hu: "Tegnap este kezdődött."
+    en: "It started last night."
+    speaker: b
+    tokens:
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "kezdődött", g: "it began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
+  - id: s4
+    hu: "Lázas?"
+    en: "Do you have a fever?"
+    speaker: a
+    tokens:
+      - { t: "Lázas", g: "feverish", lemma: "lázas" }
+  - id: s5
+    hu: "Nem, csak a torkom fáj."
+    en: "No, I just have a sore throat."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torkom", g: "my throat", lemma: "torok", parts: ["tork", "om"] }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+  - id: s6
+    hu: "Szed most valamilyen gyógyszert?"
+    en: "Are you taking any medicine at the moment?"
+    speaker: a
+    tokens:
+      - { t: "Szed", g: "you take (medicine, polite)", lemma: "szed" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "valamilyen", g: "some kind of", lemma: "valamilyen" }
+      - { t: "gyógyszert", g: "medicine (object)", lemma: "gyógyszer", parts: ["gyógyszer", "t"] }
+  - id: s7
+    hu: "Nem, semmit."
+    en: "No, nothing."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s8
+    hu: "Allergiás valamire?"
+    en: "Are you allergic to anything?"
+    speaker: a
+    tokens:
+      - { t: "Allergiás", g: "allergic", lemma: "allergiás" }
+      - { t: "valamire", g: "to anything", lemma: "valami", parts: ["valami", "re"] }
+  - id: s9
+    hu: "Nem, nem vagyok allergiás."
+    en: "No, I'm not allergic."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "allergiás", g: "allergic", lemma: "allergiás" }
+  - id: s10
+    hu: "Akkor ezt a tablettát ajánlom. A dobozban van egy papír, azt el kell olvasni."
+    en: "Then I recommend this tablet. There is a leaflet in the box; you have to read it."
+    speaker: a
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tablettát", g: "tablet (object)", lemma: "tabletta", parts: ["tablettá", "t"] }
+      - { t: "ajánlom", g: "I recommend", lemma: "ajánl", parts: ["ajánl", "om"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "dobozban", g: "box + in", lemma: "doboz", parts: ["doboz", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "el", g: "(part of the verb: read through)", lemma: "el" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "olvasni", g: "to read", lemma: "olvas", parts: ["olvas", "ni"] }
+  - id: s11
+    hu: "Rendben. De holnap énekelni akarok! A főnököm születésnapja lesz."
+    en: "All right. But I want to sing tomorrow! It's my boss's birthday."
+    speaker: b
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "énekelni", g: "to sing", lemma: "énekel", parts: ["énekel", "ni"] }
+      - { t: "akarok", g: "I want", lemma: "akar", parts: ["akar", "ok"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "főnököm", g: "my boss", lemma: "főnök", parts: ["főnök", "öm"] }
+      - { t: "születésnapja", g: "his/her birthday", lemma: "születésnap", parts: ["születésnap", "ja"] }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+  - id: s12
+    hu: "Énekelni? Szerintem inkább pihenni kell. Szépen énekel?"
+    en: "Sing? I think you should rest instead. Do you sing well?"
+    speaker: a
+    tokens:
+      - { t: "Énekelni", g: "to sing", lemma: "énekel", parts: ["Énekel", "ni"] }
+      - { t: "Szerintem", g: "in my opinion", lemma: "szerinte" }
+      - { t: "inkább", g: "rather", lemma: "inkább" }
+      - { t: "pihenni", g: "to rest", lemma: "pihen", parts: ["pihen", "ni"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "Szépen", g: "nicely", lemma: "szép", parts: ["Szép", "en"] }
+      - { t: "énekel", g: "you sing (polite)", lemma: "énekel" }
+  - id: s13
+    hu: "Nem, nagyon rosszul."
+    en: "No, very badly."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "rosszul", g: "badly", lemma: "rosszul" }
+  - id: s14
+    hu: "Akkor a főnöke biztosan örül majd, ha nem énekel!"
+    en: "Then I'm sure your boss will be happy if you don't sing!"
+    speaker: a
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnöke", g: "your boss (polite)", lemma: "főnök", parts: ["főnök", "e"] }
+      - { t: "biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "örül", g: "is happy", lemma: "örül" }
+      - { t: "majd", g: "(in the future)", lemma: "majd" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "énekel", g: "you sing (polite)", lemma: "énekel" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi a férfi problémája?"
+      options: [ "Fáj a feje.", "Fáj a torka.", "Lázas." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor kezdődött?"
+      options: [ "Tegnap este", "Ma reggel", "Egy hete" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kell elolvasni?"
+      options: [ "Egy könyvet", "Egy levelet", "A papírt" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért örül majd a főnök, ha a férfi nem énekel?"
+      options: [ "Mert a férfi rosszul énekel.", "Mert a férfi ajándékot vesz.", "Mert a férfi sokat dolgozik." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Fáj a torkom.", en: "I have a sore throat." }
+  - { n: 2, hu: "Mit ajánl?", en: "What do you recommend?" }
+  - { n: 3, hu: "Tegnap este kezdődött.", en: "It started last night." }
+  - { n: 4, hu: "Nem vagyok allergiás.", en: "I'm not allergic." }

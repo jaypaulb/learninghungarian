@@ -17,7 +17,7 @@ import {
 import { QuotaError } from '$lib/server/ai/metering';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 
-const session = { sessionId: z.string().uuid() };
+const session = { sessionId: z.guid() };
 const wire = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('say'),

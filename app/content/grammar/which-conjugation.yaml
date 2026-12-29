@@ -1,0 +1,87 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: which-conjugation
+title: "Which conjugation? One question about the object"
+summary: "Is the object definite? Kérem a kávét. If it is not, Kérek egy kávét, or there is none, use the indefinite endings. Less obvious objects, side by side."
+level: A2
+skill: definite-vs-indefinite
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-definite-conjugation]
+related: [definite-or-indefinite, present-definite, verb-endings-at-a-glance]
+drill: drill-definite-or-indefinite
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kérem a kávét."
+  - "Kérek egy kávét"
+  - "El akarom olvasni a könyvet"
+  - "Anna vár téged"
+  - "Várom Önt"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Find the object: the word that answers whom or what, usually with -t. If there is none,
+        use the indefinite endings. But if you only leave out it, him or her, the endings stay
+        definite.
+  - type: prose
+    payload:
+      text: >-
+        Definite endings go with an object that has a or az (the), with names, with ezt and azt
+        (this, that), with nouns that have a my, your or his ending, and with őt (him, her), őket
+        (them), melyiket (which one), egymást (each other) and magát (himself, herself). A whole
+        sentence with hogy (that) as the object usually counts as definite too.
+  - type: prose
+    payload:
+      text: >-
+        Indefinite endings go with a noun that has only egy (a) or a number, with a common noun on
+        its own, and with mit (what), kit (whom), valamit (something), senkit (nobody) and engem
+        (me).
+  - type: prose
+    payload:
+      text: >-
+        With akar (want) or tud (can) and a -ni form, look at the object of the -ni form: El
+        akarom olvasni a könyvet (I want to read the book).
+  - type: table
+    lang: [en, en, hu, en]
+    payload:
+      headers: ["Object", "Endings", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [2]
+      rows:
+        - ["none", "indefinite", "Sokat olvastunk.", "We read a lot."]
+        - ["two books", "indefinite", "Két könyvet vettünk.", "We bought two books."]
+        - ["nobody", "indefinite", "Nem látok senkit.", "I can't see anybody."]
+        - ["me", "indefinite", "Péter hív engem.", "Péter is calling me."]
+        - ["her, him", "definite", "Péter hívja őt.", "Péter is calling her."]
+        - ["which one", "definite", "Melyiket kéred?", "Which one would you like?"]
+        - ["my key", "definite", "Keresem a kulcsomat.", "I am looking for my key."]
+        - ["each other", "definite", "Szeretik egymást.", "They love each other."]
+        - ["a sentence with hogy", "definite", "Látom, hogy fáradt vagy.", "I can see that you are tired."]
+        - ["the book, with akar", "definite", "El akarom olvasni a könyvet.", "I want to read the book."]
+  - type: example
+    payload:
+      hungarian: "Ismered Annát? — Igen, jól ismerem."
+      english: "Do you know Anna? — Yes, I know her well."
+  - type: example
+    payload:
+      hungarian: "Mit kérsz? — A levest kérem."
+      english: "What would you like? — I'd like the soup."
+  - type: example
+    payload:
+      hungarian: "Nem találom a szemüvegemet."
+      english: "I can't find my glasses."
+  - type: callout
+    payload:
+      text: >-
+        You as the object has its own rule. When I am the subject, it is -lak or -lek: várlak (I
+        am waiting for you). With other subjects téged and titeket take the indefinite endings:
+        Anna vár téged (Anna is waiting for you). The polite Önt takes the definite ones: Várom
+        Önt.

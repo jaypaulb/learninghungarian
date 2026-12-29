@@ -1,0 +1,174 @@
+id: story-tul-kicsi-cipo
+title: "Túl kicsi a cipő"
+titleEn: "The shoes are too small"
+level: A1
+series: real-life
+register: formal
+position: 7
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "méret", "negyvenkettes", "kényelmes", "tessék" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Jó napot! Milyen cipőt keres?"
+    en: "Good afternoon! What kind of shoes are you looking for?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "cipőt", g: "shoes (object)", lemma: "cipő", parts: ["cipő", "t"] }
+      - { t: "keres", g: "you look for (polite)", lemma: "keres" }
+  - id: s2
+    hu: "Jó napot! Fekete cipőt keresek."
+    en: "Good afternoon! I'm looking for black shoes."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Fekete", g: "black", lemma: "fekete" }
+      - { t: "cipőt", g: "shoes (object)", lemma: "cipő", parts: ["cipő", "t"] }
+      - { t: "keresek", g: "I look for", lemma: "keres", parts: ["keres", "ek"] }
+  - id: s3
+    hu: "Milyen méret kell?"
+    en: "What size do you need?"
+    speaker: a
+    tokens:
+      - { t: "Milyen", g: "what", lemma: "milyen" }
+      - { t: "méret", g: "size", lemma: "méret" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+  - id: s4
+    hu: "Negyvenkettes."
+    en: "Forty-two."
+    speaker: b
+    tokens:
+      - { t: "Negyvenkettes", g: "size forty-two", lemma: "negyvenkettes", checked: "the adjective in -s of negyvenkettő (forty-two), the usual way to name a shoe size" }
+  - id: s5
+    hu: "Egy pillanat... Tessék, itt egy szép fekete cipő."
+    en: "One moment... Here you are, a nice pair of black shoes."
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanat", g: "moment", lemma: "pillanat" }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+  - id: s6
+    hu: "Köszönöm. Jaj, ez túl kicsi!"
+    en: "Thank you. Oh no, they're too small!"
+    speaker: b
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+  - id: s7
+    hu: "Kicsi? De ez negyvenkettes."
+    en: "Small? But these are a forty-two."
+    speaker: a
+    tokens:
+      - { t: "Kicsi", g: "small", lemma: "kicsi" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "negyvenkettes", g: "size forty-two", lemma: "negyvenkettes", checked: "the adjective in -s of negyvenkettő (forty-two), the usual way to name a shoe size" }
+  - id: s8
+    hu: "Igen, de ez nem jó."
+    en: "Yes, but they don't fit."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jó", g: "good (right size)", lemma: "jó" }
+  - id: s9
+    hu: "Hm... Papír van a cipőben!"
+    en: "Hm... There is paper in the shoes!"
+    speaker: a
+    tokens:
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "Papír", g: "paper", lemma: "papír" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipőben", g: "shoes + in", lemma: "cipő", parts: ["cipő", "ben"] }
+  - id: s10
+    hu: "Papír? Ó, igen! Most már jó. Nagyon kényelmes!"
+    en: "Paper? Oh, yes! They're fine now. Very comfortable!"
+    speaker: b
+    tokens:
+      - { t: "Papír", g: "paper", lemma: "papír" }
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "(a change)", lemma: "már" }
+      - { t: "jó", g: "good (right size)", lemma: "jó" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kényelmes", g: "comfortable", lemma: "kényelmes" }
+  - id: s11
+    hu: "És nagyon szép. Kér egy táskát is?"
+    en: "And very nice. Would you like a bag too?"
+    speaker: a
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "Kér", g: "would you like (polite)", lemma: "kér" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s12
+    hu: "Igen, kérek. De papír nem kell!"
+    en: "Yes, please. But I don't need any paper!"
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the man looking for?"
+      options: [ "A black bag", "Black shoes", "Brown boots" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What size does he need?"
+      options: [ "Forty", "Forty-one", "Forty-two" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why are the shoes too small at first?"
+      options: [ "There is paper in them.", "They are the wrong size.", "They are for children." ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does he not want at the end?"
+      options: [ "A bag", "Paper", "The shoes" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Fekete cipőt keresek.", en: "I'm looking for black shoes." }
+  - { n: 2, hu: "Milyen méret kell?", en: "What size do you need?" }
+  - { n: 3, hu: "Ez túl kicsi!", en: "This is too small!" }
+  - { n: 4, hu: "Egy pillanat...", en: "One moment..." }
