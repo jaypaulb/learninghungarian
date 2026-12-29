@@ -1,0 +1,333 @@
+id: story-a-pulover
+title: "A pulóver"
+titleEn: "The pullover"
+level: A2
+series: budapest
+position: 40
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "mosógép" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Kati néni egész októberben egy nagy zöld pulóvert kötött."
+    en: "All October Auntie Kati was knitting a big green pullover."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "egész", g: "all, whole", lemma: "egész" }
+      - { t: "októberben", g: "October + in", lemma: "október", parts: ["október", "ben"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "pulóvert", g: "pullover (object)", lemma: "pulóver", parts: ["pulóver", "t"] }
+      - { t: "kötött", g: "was knitting", lemma: "köt", parts: ["köt", "ött"], pos: verb }
+  - id: s2
+    hu: "– Ki kapja ezt a pulóvert? – kérdezte Lili."
+    en: "\"Who's getting this pullover?\" asked Lili."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "kapja", g: "gets (it), is getting", lemma: "kap", parts: ["kap", "ja"], tags: [present, definite, 3sg] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pulóvert", g: "pullover (object)", lemma: "pulóver", parts: ["pulóver", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s3
+    hu: "– Az titok – mondta Kati néni, és tovább kötött."
+    en: "\"That's a secret,\" said Auntie Kati, and went on knitting."
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "titok", g: "secret", lemma: "titok" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tovább", g: "further, on", lemma: "tovább", pos: adv }
+      - { t: "kötött", g: "was knitting", lemma: "köt", parts: ["köt", "ött"], pos: verb }
+  - id: s4
+    hu: "Novemberben David kapott egy nagy dobozt. A zöld pulóver volt benne."
+    en: "In November David got a big box. The green pullover was in it."
+    tokens:
+      - { t: "Novemberben", g: "November + in", lemma: "november", parts: ["November", "ben"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "pulóver", g: "pullover", lemma: "pulóver" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s5
+    hu: "– Gyönyörű! – mondta David. – És nagyon meleg!"
+    en: "\"It's beautiful!\" said David. \"And very warm!\""
+    tokens:
+      - { t: "Gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+  - id: s6
+    hu: "Egész héten ezt a pulóvert viselte."
+    en: "He wore this pullover all week."
+    tokens:
+      - { t: "Egész", g: "all, whole", lemma: "egész" }
+      - { t: "héten", g: "week + during", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pulóvert", g: "pullover (object)", lemma: "pulóver", parts: ["pulóver", "t"] }
+      - { t: "viselte", g: "wore", lemma: "visel", parts: ["visel", "t", "e"] }
+  - id: s7
+    hu: "Szombaton Emma nem volt otthon. David mosni akart."
+    en: "On Saturday Emma wasn't at home. David wanted to do the washing."
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "David", g: "David", name: true }
+      - { t: "mosni", g: "to wash (clothes)", lemma: "mos", parts: ["mos", "ni"] }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+  - id: s8
+    hu: "Betette a pulóvert a mosógépbe."
+    en: "He put the pullover in the washing machine."
+    tokens:
+      - { t: "Betette", g: "put in", lemma: "betesz", parts: ["Bete", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pulóvert", g: "pullover (object)", lemma: "pulóver", parts: ["pulóver", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mosógépbe", g: "washing machine + into", lemma: "mosógép", parts: ["mosógép", "be"] }
+  - id: s9
+    hu: "– Hideg víz vagy meleg víz? – gondolta. – Tél van. A meleg víz jó!"
+    en: "\"Cold water or hot water?\" he thought. \"It's winter. Hot water is good!\""
+    tokens:
+      - { t: "Hideg", g: "cold", lemma: "hideg" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "meleg", g: "hot", lemma: "meleg" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Tél", g: "winter", lemma: "tél" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "meleg", g: "hot", lemma: "meleg" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s10
+    hu: "Két óra múlva kinyitotta a mosógépet."
+    en: "Two hours later he opened the washing machine."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mosógépet", g: "washing machine (object)", lemma: "mosógép", parts: ["mosógép", "et"] }
+  - id: s11
+    hu: "– Jaj! – mondta."
+    en: "\"Oh no!\" he said."
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s12
+    hu: "A pulóver most nagyon kicsi volt."
+    en: "The pullover was very small now."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "pulóver", g: "pullover", lemma: "pulóver" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s13
+    hu: "– Apa, ez egy baba pulóvere? – kérdezte Lili."
+    en: "\"Dad, is this a doll's pullover?\" asked Lili."
+    tokens:
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "baba", g: "doll", lemma: "baba" }
+      - { t: "pulóvere", g: "(doll's) pullover", lemma: "pulóver", parts: ["pulóver", "e"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s14
+    hu: "Akkor valaki kopogott. Kati néni volt az!"
+    en: "Then somebody knocked. It was Auntie Kati!"
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az" }
+  - id: s15
+    hu: "David gyorsan a kanapé alá tette a pulóvert."
+    en: "David quickly put the pullover under the sofa."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "alá", g: "under", lemma: "alá" }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pulóvert", g: "pullover (object)", lemma: "pulóver", parts: ["pulóver", "t"] }
+  - id: s16
+    hu: "– Nincs hideg? – kérdezte Kati néni. – Hol a szép új pulóver?"
+    en: "\"Isn't it cold?\" asked Auntie Kati. \"Where's the lovely new pullover?\""
+    tokens:
+      - { t: "Nincs", g: "is not", lemma: "nincs" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "pulóver", g: "pullover", lemma: "pulóver" }
+  - id: s17
+    hu: "– A pulóver... – mondta David. Az arca piros volt."
+    en: "\"The pullover...\" said David. His face was red."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "pulóver", g: "pullover", lemma: "pulóver" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s18
+    hu: "Akkor kijött Paprika. A zöld pulóver volt rajta!"
+    en: "Then Paprika came out. He was wearing the green pullover!"
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "kijött", g: "came out", lemma: "kijön", parts: ["kijö", "tt"] }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "pulóver", g: "pullover", lemma: "pulóver" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on him", lemma: "rajta" }
+  - id: s19
+    hu: "Kati néni sokáig nézte a macskát."
+    en: "Auntie Kati looked at the cat for a long time."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskát", g: "cat (object)", lemma: "macska", parts: ["macská", "t"] }
+  - id: s20
+    hu: "– Meleg víz? – kérdezte."
+    en: "\"Hot water?\" she asked."
+    tokens:
+      - { t: "Meleg", g: "hot", lemma: "meleg" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s21
+    hu: "– Meleg víz – mondta David szomorúan."
+    en: "\"Hot water,\" said David sadly."
+    tokens:
+      - { t: "Meleg", g: "hot", lemma: "meleg" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+  - id: s22
+    hu: "Kati néni nevetett. – Az első pulóverem is ilyen kicsi volt!"
+    en: "Auntie Kati laughed. \"My first pullover was this small too!\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "pulóverem", g: "my pullover", lemma: "pulóver", parts: ["pulóver", "em"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ilyen", g: "this (like this)", lemma: "ilyen" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s23
+    hu: "Azóta Paprika mindennap a zöld pulóvert viseli."
+    en: "Since then Paprika has worn the green pullover every day."
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "mindennap", g: "every day", lemma: "mindennap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "pulóvert", g: "pullover (object)", lemma: "pulóver", parts: ["pulóver", "t"] }
+      - { t: "viseli", g: "wears", lemma: "visel", parts: ["visel", "i"] }
+  - id: s24
+    hu: "Decemberben David is kapott egy új pulóvert."
+    en: "In December David got a new pullover too."
+    tokens:
+      - { t: "Decemberben", g: "December + in", lemma: "december", parts: ["December", "ben"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "pulóvert", g: "pullover (object)", lemma: "pulóver", parts: ["pulóver", "t"] }
+  - id: s25
+    hu: "A mosógépen pedig volt egy kis papír: „Csak hideg víz!”"
+    en: "And there was a little note on the washing machine: \"Cold water only!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "mosógépen", g: "washing machine + on", lemma: "mosógép", parts: ["mosógép", "en"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "papír", g: "note, paper", lemma: "papír" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "víz", g: "water", lemma: "víz" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki kötötte a pulóvert?"
+      options: [ "Emma", "Kati néni", "Lili" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt kicsi a pulóver?"
+      options: [ "Mert David meleg vízben mosta.", "Mert Lili kapta.", "Mert Kati néni kicsi pulóvert kötött." ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hova tette David a pulóvert, amikor Kati néni kopogott?"
+      options: [ "A szekrénybe", "Egy dobozba", "A kanapé alá" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki viseli most a zöld pulóvert?"
+      options: [ "David", "Paprika", "Kati néni" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Az titok.", en: "That's a secret." }
+  - { n: 2, hu: "Nincs hideg?", en: "Isn't it cold?" }
+  - { n: 3, hu: "Hideg víz vagy meleg víz?", en: "Cold water or hot water?" }
+  - { n: 4, hu: "Az arca piros volt.", en: "His face was red." }
