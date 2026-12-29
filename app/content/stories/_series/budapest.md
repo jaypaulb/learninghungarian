@@ -43,6 +43,8 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 50: it is spring. Lili said a poem about a little cloud at school, and David called out the third line. Emma has a boss (`főnök`) at the office.
 - Episode 51: the residents did not vote for a lift, because nobody would stop at Kati néni's door any more. There is a red chair on the second floor instead. László is seventy-nine.
 - Episode 52: it is July. The family went to Lake Balaton with Kati néni. David wanted to swim across and only walked.
+- Episode 53: it is the end of August. Kati néni's old wardrobe got stuck on the stairs on its way to Ádám, who lives on the first floor. She keeps thirty jars of jam in it and gave every neighbour one.
+- Episode 54: it is September and Lili is in class five. She walks to school alone, ten minutes down the street; five neighbours and the cat followed her on the first day. She lets them wait behind the tree on the corner at four.
 - Episodes 63 to 72 (B2) close the series. They begin in March; the family has been in Budapest for more than two and a half years, Lili is ten and in class five, and one question runs through all ten: does the family stay or go back?
 - Episode 63: Emma's company back home offers her the lead of a whole department from September. She must answer by the end of May. Lili thought that they wanted to sell Paprika and hid him at Kati néni's. Rule of the family since then: no whispering behind doors, and Paprika has a vote. David's favourite mug is broken.
 - Episode 64: David's list of reasons to stay and to go was lost and went round the building; the neighbours added to it. It hangs on the fridge, with a blue paw print on it.
@@ -87,6 +89,8 @@ Episodes 21 to 45 are kept for level A2.
 50. Lili's poem (`B1/a-harmadik-sor`).
 51. The residents' meeting about a lift (`B1/egy-szek-a-masodikon`).
 52. A day at Lake Balaton (`B1/seta-a-balatonban`).
+53. A wardrobe stuck on the stairs (`B1/a-szekreny-a-lepcson`).
+54. Lili walks to school alone (`B1/egyedul-megyek`).
 63. Emma's news, half heard through the door (`B2/az-ajanlat`).
 64. The list that went round the building (`B2/mellette-es-ellene`).
 65. The job interview (`B2/az-allasinterju`).
