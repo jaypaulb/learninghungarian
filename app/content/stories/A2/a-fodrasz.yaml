@@ -1,0 +1,298 @@
+id: story-a-fodrasz
+title: "A fodrász"
+titleEn: "The hairdresser"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "fodrász" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Tamás új munkát kapott."
+    en: "Tamás got a new job."
+    tokens:
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "munkát", g: "job (object)", lemma: "munka", parts: ["munká", "t"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s2
+    hu: "Szombaton a tükör előtt állt. Nagyon hosszú volt a haja."
+    en: "On Saturday he stood in front of the mirror. His hair was very long."
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tükör", g: "mirror", lemma: "tükör" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "haja", g: "his hair", lemma: "haj", parts: ["haj", "a"] }
+  - id: s3
+    hu: "Az utcában volt egy fodrász. Tamás bement, és leült."
+    en: "There was a hairdresser's in the street. Tamás went in and sat down."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcában", g: "street + in", lemma: "utca", parts: ["utcá", "ban"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fodrász", g: "hairdresser's", lemma: "fodrász" }
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+  - id: s4
+    hu: "– Csak egy kicsit, kérem! – mondta."
+    en: "\"Just a little, please!\" he said."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "kérem", g: "please", lemma: "kér", parts: ["kér", "em"], tags: ["1sg", "definite", "present"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s5
+    hu: "– Persze! – mondta a fodrász. – Csak egy kicsit!"
+    en: "\"Of course!\" said the hairdresser. \"Just a little!\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fodrász", g: "hairdresser", lemma: "fodrász" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s6
+    hu: "A fodrász nagyon szeretett beszélni."
+    en: "The hairdresser loved talking."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fodrász", g: "hairdresser", lemma: "fodrász" }
+      - { t: "nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "szeretett", g: "liked", lemma: "szeret", parts: ["szeret", "ett"] }
+      - { t: "beszélni", g: "to speak", lemma: "beszél", parts: ["beszél", "ni"] }
+  - id: s7
+    hu: "– Szereti a filmeket? – kérdezte. Csatt!"
+    en: "\"Do you like films?\" he asked. Snip!"
+    tokens:
+      - { t: "Szereti", g: "do you like (polite)", lemma: "szeret", parts: ["Szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "filmeket", g: "films (object)", lemma: "film", parts: ["film", "ek", "et"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Csatt", g: "snip", sound: true }
+  - id: s8
+    hu: "– Igen – mondta Tamás."
+    en: "\"Yes,\" said Tamás."
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tamás", g: "Tamás", name: true }
+  - id: s9
+    hu: "– Én is! És van kutyája? – Csatt! Csatt!"
+    en: "\"So do I! And do you have a dog?\" Snip! Snip!"
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "van", g: "is there (do you have)", lemma: "van" }
+      - { t: "kutyája", g: "your dog (polite)", lemma: "kutya", parts: ["kutyá", "ja"] }
+      - { t: "Csatt", g: "snip", sound: true }
+      - { t: "Csatt", g: "snip", sound: true }
+  - id: s10
+    hu: "– Nincs – mondta Tamás."
+    en: "\"No,\" said Tamás."
+    tokens:
+      - { t: "Nincs", g: "no (I haven't)", lemma: "nincs" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tamás", g: "Tamás", name: true }
+  - id: s11
+    hu: "– Én hármat tartok! – Csatt! Csatt! Csatt!"
+    en: "\"I've got three!\" Snip! Snip! Snip!"
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "hármat", g: "three (object)", lemma: "három", parts: ["hárm", "at"] }
+      - { t: "tartok", g: "I keep (I have)", lemma: "tart", parts: ["tart", "ok"] }
+      - { t: "Csatt", g: "snip", sound: true }
+      - { t: "Csatt", g: "snip", sound: true }
+      - { t: "Csatt", g: "snip", sound: true }
+  - id: s12
+    hu: "Tamás a tükörbe nézett."
+    en: "Tamás looked in the mirror."
+    tokens:
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tükörbe", g: "mirror + into", lemma: "tükör", parts: ["tükör", "be"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s13
+    hu: "– Elnézést... – mondta. – Ez nem túl sok?"
+    en: "\"Excuse me...\" he said. \"Isn't this too much?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "sok", g: "much", lemma: "sok" }
+  - id: s14
+    hu: "– Nem, nem! De itt még hosszú. – Csatt! – Most pedig itt hosszú. – Csatt!"
+    en: "\"No, no! But it's still long here.\" Snip! \"And now it's long here.\" Snip!"
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "nem", g: "no", lemma: "nem" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "Csatt", g: "snip", sound: true }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "Csatt", g: "snip", sound: true }
+  - id: s15
+    hu: "Fél óra múlva a fodrász letette az ollót."
+    en: "Half an hour later the hairdresser put down the scissors."
+    tokens:
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fodrász", g: "hairdresser", lemma: "fodrász" }
+      - { t: "letette", g: "put down", lemma: "letesz", parts: ["lete", "tt", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ollót", g: "scissors (object)", lemma: "olló", parts: ["olló", "t"] }
+  - id: s16
+    hu: "– Kész! – mondta boldogan."
+    en: "\"Done!\" he said happily."
+    tokens:
+      - { t: "Kész", g: "finished", lemma: "kész" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s17
+    hu: "Tamás megint a tükörbe nézett. Már nem volt haja."
+    en: "Tamás looked in the mirror again. He had no hair any more."
+    tokens:
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tükörbe", g: "mirror + into", lemma: "tükör", parts: ["tükör", "be"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Már", g: "already (with not: any more)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "haja", g: "his hair", lemma: "haj", parts: ["haj", "a"] }
+  - id: s18
+    hu: "Fizetett, és elment. Az utcán hideg volt."
+    en: "He paid and left. It was cold in the street."
+    tokens:
+      - { t: "Fizetett", g: "paid", lemma: "fizet", parts: ["Fizet", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elment", g: "left", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "street + on", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s19
+    hu: "A fodrász mellett volt egy bolt. Az ablakban kalapok voltak."
+    en: "Next to the hairdresser's there was a shop. There were hats in the window."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fodrász", g: "hairdresser's", lemma: "fodrász" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "bolt", g: "shop", lemma: "bolt" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "window + in", lemma: "ablak", parts: ["ablak", "ban"] }
+      - { t: "kalapok", g: "hats", lemma: "kalap", parts: ["kalap", "ok"] }
+      - { t: "voltak", g: "were", lemma: "van", parts: ["vol", "t", "ak"] }
+  - id: s20
+    hu: "– Jó napot! Egy meleg kalapot kérek – mondta Tamás."
+    en: "\"Hello! I'd like a warm hat, please,\" said Tamás."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (part of the greeting)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "kalapot", g: "hat (object)", lemma: "kalap", parts: ["kalap", "ot"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tamás", g: "Tamás", name: true }
+  - id: s21
+    hu: "– Persze! – mondta a nő. – Ma már ön a hetedik!"
+    en: "\"Of course!\" said the woman. \"You're already the seventh today!\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hetedik", g: "seventh", lemma: "hetedik" }
+  - id: s22
+    hu: "– Ismeri a fodrászt? – kérdezte Tamás."
+    en: "\"Do you know the hairdresser?\" asked Tamás."
+    tokens:
+      - { t: "Ismeri", g: "do you know (polite)", lemma: "ismer", parts: ["Ismer", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fodrászt", g: "hairdresser (object)", lemma: "fodrász", parts: ["fodrász", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Tamás", g: "Tamás", name: true }
+  - id: s23
+    hu: "– Nagyon jól! – mondta a nő, és mosolygott. – Ő a férjem."
+    en: "\"Very well!\" said the woman, and smiled. \"He's my husband.\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férjem", g: "my husband", lemma: "férj", parts: ["férj", "em"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kért Tamás a fodrásznál?"
+      options: [ "Csak egy kicsit", "Nagyon rövid hajat", "Egy új kalapot" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit szeret a fodrász?"
+      options: [ "A csendet", "Beszélni", "Énekelni" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kért Tamás a boltban?"
+      options: [ "Egy tükröt", "Egy kutyát", "Egy kalapot" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a nő a boltban?"
+      options: [ "A fodrász felesége", "Tamás főnöke", "A fodrász nővére" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Csak egy kicsit, kérem!", en: "Just a little, please!" }
+  - { n: 2, hu: "Ez nem túl sok?", en: "Isn't this too much?" }
+  - { n: 3, hu: "Egy meleg kalapot kérek.", en: "I'd like a warm hat, please." }
+  - { n: 4, hu: "Ő a férjem.", en: "He's my husband." }
