@@ -2,13 +2,15 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { randomUUID } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import pg from 'pg';
 import { parse, stringify } from 'yaml';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { useOwnDatabase } from '$lib/server/db/own-database';
+import { GET as offlineVersions } from '../../../routes/api/offline/+server';
+import { recordDictation } from '$lib/server/stories/listening';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 import { clipUrl } from '../../../../scripts/clip-url.mjs';
@@ -25,11 +27,14 @@ vi.mock('$lib/features', async (original) => ({
 
 /** A line that ends in a digit, in the man's voice only: no real clip is one. */
 const HUNDRED = 'Ez 100.';
+/** The fixture's first sentence in two parts, which have no real clips. */
+const SPLIT = vi.hoisted(() => ['Kérek egy kávét', 'és két almát.']);
 vi.mock('../../../../scripts/audio-manifest.mjs', async (original) => {
   const real = await original<typeof import('../../../../scripts/audio-manifest.mjs')>();
   const loadManifest = (...args: Parameters<typeof real.loadManifest>) => {
     const manifest = real.loadManifest(...args);
     real.addClip(manifest, { text: 'Ez 100.', voice: 'm', bundle: 'test', sha256: 'x' });
+    for (const text of SPLIT) for (const voice of ['f', 'm']) real.addClip(manifest, { text, voice, bundle: 'test', sha256: 'x' });
     return manifest;
   };
   return { ...real, loadManifest };
@@ -51,13 +56,13 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   async function load(change: (story: any) => void = () => {}, withLists = false, pass?: 'current' | 'stale', includeDrafts = true) {
     const dir = mkdtempSync(join(tmpdir(), 'story-import-'));
     cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
-    mkdirSync(join(dir, 'stories/A1'), { recursive: true });
     if (withLists) cpSync('content/wordlists', join(dir, 'wordlists'), { recursive: true });
     const story = parse(readFileSync('content/stories/A1/smoke-test.yaml', 'utf8'));
     story.id = ID;
     story.newWords = ['kávé'];
     change(story);
-    const file = join(dir, 'stories/A1/x.yaml');
+    const file = join(dir, `stories/${story.level}/x.yaml`);
+    mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, stringify(story));
     if (pass) recordPass(file, pass === 'stale' ? 'stale' : passHash(readStory(file), storyLists(dir)));
     return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts }));
@@ -128,6 +133,80 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       s.sentences[1].paragraph = true;
     });
     expect((await getStory(ID))!.sentences.map((s) => s.paragraph)).toEqual([false, true]);
+  });
+
+  /** Gives card 1 a phrase without a clip of its own, so that it plays the sentence. */
+  const noOwnClip = (s: any) => (s.phrases[0].hu = 'Egy kávét.');
+  /** A shipped story whose sentence s15 was split: s28 is the answer that used to stand in it. */
+  const shipped = (s: any) =>
+    Object.assign(s, parse(readFileSync('content/stories/B1/egyedul-megyek.yaml', 'utf8')), { id: ID, version: 2, status: 'draft' });
+  it.each<{ name: string; first: string; added: string; card: number; joined: (s: any) => void; split: (s: any) => void }>([
+    {
+      name: 'the fixture',
+      first: 's1',
+      added: 's3',
+      card: 1,
+      joined: noOwnClip,
+      split: (s) => {
+        noOwnClip(s);
+        const [whole, ...rest] = s.sentences;
+        const part = (id: string, hu: string, en: string, from: number, to?: number) => ({ ...whole, id, hu, en, tokens: whole.tokens.slice(from, to) });
+        s.sentences = [part('s1', SPLIT[0], "I'd like a coffee", 0, 3), part('s3', SPLIT[1], 'and two apples.', 3), ...rest];
+      }
+    },
+    {
+      name: 'a shipped story',
+      first: 's15',
+      added: 's28',
+      card: 3,
+      joined: (s) => {
+        shipped(s);
+        const at = s.sentences.findIndex((x: any) => x.id === 's15');
+        const [question, answer] = s.sentences.splice(at, 2);
+        expect(answer.id).toBe('s28');
+        const both = (key: string) => `${question[key]} ${answer[key]}`;
+        s.sentences.splice(at, 0, { ...question, hu: both('hu'), en: both('en'), tokens: [...question.tokens, ...answer.tokens] });
+      },
+      split: shipped
+    }
+  ])('splits a sentence of $name in two: what a learner has stays, and its card plays the shorter clip', async ({ first, added, card, joined, split }) => {
+    await load(joined);
+    const old = (await getStory(ID))!.sentences;
+    const at = old.findIndex((s) => s.sid === first);
+    const me = await getOrCreateUserByEmail(`story-${randomUUID()}@example.com`);
+    const done = await getOrCreateUserByEmail(`story-${randomUUID()}@example.com`);
+    await saveReading(me.id, ID, { position: at + 1 });
+    await saveReading(done.id, ID, { position: old.length - 1, finish: { readingId: randomUUID(), met: {} } });
+    expect(await recordDictation(me.id, `story:${ID}:${first}`, 'correct')).toBe(true);
+    const history = () => rows("SELECT id, ref, occurred_at FROM attempt_log WHERE user_id=$1 AND source='story'", [me.id]);
+    const practised = await history();
+    expect(practised.map((r) => r.ref)).toEqual([`story:${ID}:${first}`]);
+
+    const cards = () => rows("SELECT id, payload FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':') ORDER BY id");
+    const savedVersion = async () => (await (await offlineVersions({} as never)).json())[`/read/${ID}`];
+    const before = await cards();
+    expect(before[card - 1].payload.audioUrl).toBe(audioUrlFor(old[at].hu));
+    expect(await savedVersion()).toBe(2);
+
+    await load((s) => {
+      split(s);
+      s.version = 3;
+    });
+    const now = (await getStory(ID))!.sentences;
+    expect(now.map((s) => s.sid)).toEqual(old.flatMap((s) => (s.sid === first ? [first, added] : [s.sid])));
+    expect(`${now[at].hu} ${now[at + 1].hu}`).toBe(old[at].hu);
+
+    // The place is a number, so past the split it is one sentence earlier: nothing unread is skipped.
+    expect(await storyProgress(me.id, ID)).toEqual({ status: 'started', lastPosition: at + 1 });
+    expect(await storyProgress(done.id, ID)).toEqual({ status: 'finished', lastPosition: old.length - 1 });
+    expect(await history()).toEqual(practised);
+    for (const sid of [first, added]) expect(await recordDictation(me.id, `story:${ID}:${sid}`, 'correct')).toBe(true);
+    // The same cards with the same text; the one the sentence says now plays the shorter clip.
+    const expected = structuredClone(before);
+    expected[card - 1].payload.audioUrl = audioUrlFor(now[at].hu);
+    expect(await cards()).toEqual(expected);
+    expect(await savedVersion()).toBe(3); // so a copy saved for offline use is fetched again
+    for (const user of [me, done]) await deleteUserById(user.id);
   });
 
   it('stores the exam topic, and takes it away when it leaves the file', async () => {

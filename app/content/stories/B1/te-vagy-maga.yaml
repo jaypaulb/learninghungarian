@@ -4,7 +4,7 @@ titleEn: "Informal or formal?"
 level: B1
 series: budapest
 position: 49
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["tegez", "magáz", "udvarias", "idős", "kalap"]
@@ -117,8 +117,8 @@ sentences:
       - { t: "Hogy", g: "how", lemma: "hogy" }
       - { t: "van", g: "you are (formal)", lemma: "van" }
   - id: s7
-    hu: "– És ki az a „maga”? – Az is te vagy, csak egy kicsit messzebbről."
-    en: "\"And who is this 'maga'?\" \"That's you as well, only from a little further away.\""
+    hu: "– És ki az a „maga”?"
+    en: "\"And who is this 'maga'?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -126,6 +126,11 @@ sentences:
       - { t: "az", g: "that", lemma: "az" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "maga", g: "you (formal)", lemma: "maga", pos: "pron" }
+  - id: s25
+    hu: "– Az is te vagy, csak egy kicsit messzebbről."
+    en: "\"That's you as well, only from a little further away.\""
+    paragraph: true
+    tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "te", g: "you", lemma: "te" }
@@ -135,12 +140,17 @@ sentences:
       - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
       - { t: "messzebbről", g: "from further away", lemma: "messziről", pos: "adv" }
   - id: s8
-    hu: "– Kit tegezzek? – A családot, a barátokat, a gyerekeket és az állatokat. – És kit magázzak? – A felnőtteket, akiket nem ismersz, főleg az idős embereket."
-    en: "\"Who should I call 'te'?\" \"The family, friends, children and animals.\" \"And who should I call 'maga'?\" \"Adults you don't know, especially elderly people.\""
+    hu: "– Kit tegezzek?"
+    en: "\"Who should I call 'te'?\""
     paragraph: true
     tokens:
       - { t: "Kit", g: "whom", lemma: "ki", parts: ["Ki", "t"] }
       - { t: "tegezzek", g: "I should call \"te\"", lemma: "tegez", parts: ["tegez", "z", "ek"] }
+  - id: s26
+    hu: "– A családot, a barátokat, a gyerekeket és az állatokat."
+    en: "\"The family, friends, children and animals.\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "családot", g: "family (object)", lemma: "család", parts: ["család", "ot"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -150,9 +160,19 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "állatokat", g: "animals (object)", lemma: "állat" }
+  - id: s27
+    hu: "– És kit magázzak?"
+    en: "\"And who should I call 'maga'?\""
+    paragraph: true
+    tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "kit", g: "whom", lemma: "ki", parts: ["ki", "t"] }
       - { t: "magázzak", g: "I should call \"maga\"", lemma: "magáz", parts: ["magáz", "z", "ak"] }
+  - id: s28
+    hu: "– A felnőtteket, akiket nem ismersz, főleg az idős embereket."
+    en: "\"Adults you don't know, especially elderly people.\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "felnőtteket", g: "adults (object)", lemma: "felnőtt", parts: ["felnőtt", "ek", "et"] }
       - { t: "akiket", g: "whom (several people)", lemma: "aki", parts: ["aki", "k", "et"] }
@@ -188,14 +208,19 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kalapban", g: "in the hat", lemma: "kalap", parts: ["kalap", "ban"] }
   - id: s10
-    hu: "– És ha nem tudom? – Akkor inkább magázd! – mondja Lili. – Abból nincs baj."
-    en: "\"And if I don't know?\" \"Then you'd better use 'maga'!\" says Lili. \"That never does any harm.\""
+    hu: "– És ha nem tudom?"
+    en: "\"And if I don't know?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+  - id: s29
+    hu: "– Akkor inkább magázd! – mondja Lili. – Abból nincs baj."
+    en: "\"Then you'd better use 'maga'!\" says Lili. \"That never does any harm.\""
+    paragraph: true
+    tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "inkább", g: "rather", lemma: "inkább" }
       - { t: "magázd", g: "call them \"maga\"!", lemma: "magáz", parts: ["magáz", "d"] }
@@ -393,14 +418,19 @@ sentences:
       - { t: "László", g: "László", name: true }
       - { t: "vagyok", g: "I am", lemma: "van" }
   - id: s22
-    hu: "– David. És hogy vagy? – Nagyon jól. De kérek tőled valamit: taníts meg angolul!"
-    en: "\"David. And how are you?\" \"Very well. But I'd like to ask you for something: teach me English!\""
+    hu: "– David. És hogy vagy?"
+    en: "\"David. And how are you?\""
     paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hogy", g: "how", lemma: "hogy" }
       - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s30
+    hu: "– Nagyon jól. De kérek tőled valamit: taníts meg angolul!"
+    en: "\"Very well. But I'd like to ask you for something: teach me English!\""
+    paragraph: true
+    tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "jól", g: "well", lemma: "jól" }
       - { t: "De", g: "but", lemma: "de" }

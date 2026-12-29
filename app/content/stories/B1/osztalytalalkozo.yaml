@@ -4,7 +4,7 @@ titleEn: "The class reunion"
 level: B1
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["osztálytalálkozó", "terem", "pincér", "béka", "osztály"]
@@ -42,8 +42,8 @@ sentences:
       - { t: "Mindenkit", g: "everybody (object)", lemma: "mindenki", parts: ["Mindenki", "t"] }
       - { t: "várunk", g: "we're expecting", lemma: "vár", parts: ["vár", "unk"] }
   - id: s2
-    hu: "Pontosan hétkor érkezett. – Az osztálytalálkozó? – kérdezte a pincértől. – Fent, balra – felelte a pincér."
-    en: "He arrived at seven exactly. \"The class reunion?\" he asked the waiter. \"Upstairs, on the left,\" answered the waiter."
+    hu: "Pontosan hétkor érkezett. – Az osztálytalálkozó? – kérdezte a pincértől."
+    en: "He arrived at seven exactly. \"The class reunion?\" he asked the waiter."
     paragraph: true
     tokens:
       - { t: "Pontosan", g: "exactly", lemma: "pontosan" }
@@ -54,6 +54,11 @@ sentences:
       - { t: "kérdezte", g: "he asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "pincértől", g: "from the waiter", lemma: "pincér", parts: ["pincér", "től"] }
+  - id: s26
+    hu: "– Fent, balra – felelte a pincér."
+    en: "\"Upstairs, on the left,\" answered the waiter."
+    paragraph: true
+    tokens:
       - { t: "Fent", g: "upstairs", lemma: "fent" }
       - { t: "balra", g: "to the left", lemma: "bal", parts: ["bal", "ra"] }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -139,8 +144,8 @@ sentences:
       - { t: "örült", g: "was glad", lemma: "örül", parts: ["örül", "t"] }
       - { t: "neki", g: "him (with: was glad to see)", lemma: "ő" }
   - id: s7
-    hu: "– Emlékszel a békára a tanári asztalon? – kérdezte egy szőke nő. – Hogyne – mondta Tamás. Nem emlékezett semmilyen békára."
-    en: "\"Do you remember the frog on the teacher's desk?\" asked a blonde woman. \"Of course,\" said Tamás. He did not remember any frog."
+    hu: "– Emlékszel a békára a tanári asztalon? – kérdezte egy szőke nő."
+    en: "\"Do you remember the frog on the teacher's desk?\" asked a blonde woman."
     paragraph: true
     tokens:
       - { t: "Emlékszel", g: "you remember", lemma: "emlékszik", parts: ["Emléksz", "el"] }
@@ -153,6 +158,11 @@ sentences:
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "szőke", g: "fair-haired", lemma: "szőke", pos: "adj" }
       - { t: "nő", g: "woman", lemma: "nő" }
+  - id: s27
+    hu: "– Hogyne – mondta Tamás. Nem emlékezett semmilyen békára."
+    en: "\"Of course,\" said Tamás. He did not remember any frog."
+    paragraph: true
+    tokens:
       - { t: "Hogyne", g: "of course", lemma: "hogyne" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Tamás", g: "Tamás", name: true }
@@ -161,8 +171,8 @@ sentences:
       - { t: "semmilyen", g: "no ... at all", lemma: "semmilyen" }
       - { t: "békára", g: "frog (with: remember)", lemma: "béka", parts: ["béká", "ra"] }
   - id: s8
-    hu: "– És amikor kiestél az ablakon? – Az fájt – mondta Tamás óvatosan. Mindenki nagyon nevetett."
-    en: "\"And when you fell out of the window?\" \"That hurt,\" said Tamás carefully. Everybody laughed a lot."
+    hu: "– És amikor kiestél az ablakon?"
+    en: "\"And when you fell out of the window?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -170,11 +180,21 @@ sentences:
       - { t: "kiestél", g: "you fell out", lemma: "kiesik", parts: ["kies", "t", "él"] }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "ablakon", g: "(out of) the window", lemma: "ablak", parts: ["ablak", "on"] }
+  - id: s28
+    hu: "– Az fájt – mondta Tamás óvatosan."
+    en: "\"That hurt,\" said Tamás carefully."
+    paragraph: true
+    tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "fájt", g: "hurt", lemma: "fáj", parts: ["fáj", "t"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "óvatosan", g: "carefully", lemma: "óvatosan" }
+  - id: s29
+    hu: "Mindenki nagyon nevetett."
+    en: "Everybody laughed a lot."
+    paragraph: true
+    tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "nagyon", g: "a lot (very)", lemma: "nagyon" }
       - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
@@ -238,8 +258,8 @@ sentences:
       - { t: "igaz", g: "true", lemma: "igaz" }
       - { t: "volt", g: "was", lemma: "van" }
   - id: s12
-    hu: "A kövér férfi hozott neki még egy pohár bort. – Mesélj, Laci! Mit csinálsz mostanában? – Könyveket árulok – mondta Tamás. Mindenki azt hitte, hogy ez is vicc."
-    en: "The fat man brought him another glass of wine. \"Tell us, Laci! What are you doing these days?\" \"I sell books,\" said Tamás. Everybody thought that this was a joke, too."
+    hu: "A kövér férfi hozott neki még egy pohár bort. – Mesélj, Laci! Mit csinálsz mostanában?"
+    en: "The fat man brought him another glass of wine. \"Tell us, Laci! What are you doing these days?\""
     paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
@@ -256,10 +276,20 @@ sentences:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "csinálsz", g: "are you doing", lemma: "csinál", parts: ["csinál", "sz"] }
       - { t: "mostanában", g: "these days (lately)", lemma: "mostanában" }
+  - id: s30
+    hu: "– Könyveket árulok – mondta Tamás."
+    en: "\"I sell books,\" said Tamás."
+    paragraph: true
+    tokens:
       - { t: "Könyveket", g: "books (object)", lemma: "könyv", parts: ["Könyv", "ek", "et"] }
       - { t: "árulok", g: "I sell", lemma: "árul", parts: ["árul", "ok"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Tamás", g: "Tamás", name: true }
+  - id: s31
+    hu: "Mindenki azt hitte, hogy ez is vicc."
+    en: "Everybody thought that this was a joke, too."
+    paragraph: true
+    tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
       - { t: "hitte", g: "thought", lemma: "hisz" }
@@ -332,8 +362,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "másikra", g: "at the other", lemma: "másik", parts: ["másik", "ra"] }
   - id: s16
-    hu: "– Akkor te ki vagy? – kérdezte Judit. – Tamás – mondta Tamás. – És azt hiszem, rossz teremben ülök."
-    en: "\"Then who are you?\" asked Judit. \"Tamás,\" said Tamás. \"And I think I'm sitting in the wrong room.\""
+    hu: "– Akkor te ki vagy? – kérdezte Judit."
+    en: "\"Then who are you?\" asked Judit."
     paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
@@ -342,6 +372,11 @@ sentences:
       - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "Judit", g: "Judit", name: true }
+  - id: s32
+    hu: "– Tamás – mondta Tamás. – És azt hiszem, rossz teremben ülök."
+    en: "\"Tamás,\" said Tamás. \"And I think I'm sitting in the wrong room.\""
+    paragraph: true
+    tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Tamás", g: "Tamás", name: true }
@@ -520,8 +555,8 @@ sentences:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "címét", g: "his address (object)", lemma: "cím", parts: ["cím", "é", "t"] }
   - id: s25
-    hu: "– Jövőre is eljössz? – kérdezte a kövér férfi. – Persze – felelte Tamás. – Hiszen ez az én osztályom."
-    en: "\"Will you come next year, too?\" asked the fat man. \"Of course,\" answered Tamás. \"After all, this is my class.\""
+    hu: "– Jövőre is eljössz? – kérdezte a kövér férfi."
+    en: "\"Will you come next year, too?\" asked the fat man."
     paragraph: true
     tokens:
       - { t: "Jövőre", g: "next year", lemma: "jövőre" }
@@ -531,6 +566,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kövér", g: "fat", lemma: "kövér" }
       - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s33
+    hu: "– Persze – felelte Tamás. – Hiszen ez az én osztályom."
+    en: "\"Of course,\" answered Tamás. \"After all, this is my class.\""
+    paragraph: true
+    tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
       - { t: "Tamás", g: "Tamás", name: true }
