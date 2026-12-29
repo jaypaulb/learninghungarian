@@ -1,6 +1,6 @@
 id: a1-adjectives
 title: "Adjectives & describing things"
-version: 3
+version: 4
 position: 4
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Describe things with common adjectives
   - Know when adjectives agree (predicate plural) and when they don't (before nouns)
   - Build simple descriptions with nagyon (very)
-skills: [reading, writing, listening]
+skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [a1-nouns-articles]
 sources:
@@ -107,3 +107,14 @@ exercises:
       prompt: "A ház nagy."
       answer: "A ház kicsi"
       translation: "The house is big. -> The house is small."
+  - id: ex9
+    type: speaking
+    srs: ["vocab:finom"]
+    payload:
+      promptText: "Ez a kávé nagyon finom!"
+      expected: "Ez a kávé nagyon finom!"
+      translation: "This coffee is really good!"
+links:
+  stories: [story-kek-vagy-zold, story-a-nagy-repa, story-negy-macska]
+  grammar: [adjectives]
+  drills: [drill-adjectives]
