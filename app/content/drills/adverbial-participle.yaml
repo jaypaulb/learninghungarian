@@ -1,0 +1,85 @@
+id: drill-adverbial-participle
+title: "How did she come home?"
+skill: passive-impersonal
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: home-singing
+    ask: choice
+    hu: "Anna ___ jött haza."
+    en: "Anna came home singing."
+    options: ["énekelve", "éneklő", "énekelt"]
+    answer: "énekelve"
+    why: "How she came: -va or -ve."
+  - id: ate-standing
+    ask: choice
+    hu: "Nem volt szék, ezért ___ ettünk."
+    en: "There were no chairs, so we ate standing up."
+    options: ["állva", "álló", "állni"]
+    answer: "állva"
+    why: "How we ate: -va or -ve."
+  - id: answered-laughing
+    ask: choice
+    hu: "Péter ___ válaszolt."
+    en: "Péter answered, laughing."
+    options: ["nevetve", "nevető", "nevetni"]
+    answer: "nevetve"
+    why: "What he was doing at the same time: -va or -ve."
+  - id: letter-is-written
+    ask: choice
+    hu: "A levél már meg van ___."
+    en: "The letter is already written."
+    options: ["írni", "írt", "írva"]
+    answer: "írva"
+    why: "The state after it was done: -va or -ve with van."
+  - id: door-not-locked
+    ask: choice
+    hu: "Az ajtó nincs ___."
+    en: "The door is not locked."
+    options: ["bezárt", "bezárni", "bezárva"]
+    answer: "bezárva"
+    why: "The state, in the negative: the prefix stays on the verb."
+  - id: shops-closed
+    ask: choice
+    hu: "A boltok ma zárva ___."
+    en: "The shops are closed today."
+    options: ["vannak", "van", "nincsenek"]
+    answer: "vannak"
+    why: "Several shops: vannak."
+  - id: bus-stop-running
+    ask: choice
+    hu: "Péter ___ ért a buszmegállóba."
+    en: "Péter reached the bus stop running."
+    options: ["futni", "futva", "futó"]
+    answer: "futva"
+    why: "How he got there: -va or -ve."
+  - id: except-peter
+    ask: choice
+    hu: "Mindenki itt van, Pétert ___."
+    en: "Everybody is here except Péter."
+    options: ["kivenni", "kivéve", "kivett"]
+    answer: "kivéve"
+    why: "Except: kivéve. Péter takes -t."
+  - id: music-working
+    ask: choice
+    hu: "Zenét ___ dolgozom."
+    en: "I work while listening to music."
+    options: ["hallgatva", "hallgató", "hallgatni"]
+    answer: "hallgatva"
+    why: "What I do at the same time: -va or -ve."
+  - id: heard-anna
+    ask: choice
+    hu: "Hallottam Annát ___."
+    en: "I heard Anna singing."
+    options: ["énekelni", "éneklő", "énekelt"]
+    answer: "énekelni"
+    why: "After hall (hear): the -ni form."

@@ -23,5 +23,5 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     console.error('tts error:', e);
     throw error(503, 'Spoken replies are unavailable right now.');
   });
-  return new Response(audio, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=3600' } });
+  return new Response(audio, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, no-store' } });
 };

@@ -1,0 +1,317 @@
+id: story-a-csap
+title: "A csap"
+titleEn: "The tap"
+level: A2
+series: budapest
+position: 31
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "szerelő", "csap", "káposzta" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "A konyhában rossz volt a csap."
+    en: "The tap in the kitchen was broken."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "rossz", g: "broken", lemma: "rossz" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csap", g: "tap", lemma: "csap" }
+  - id: s2
+    hu: "David egész éjjel hallotta: csepp, csepp, csepp!"
+    en: "David heard it all night: drip, drip, drip!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "éjjel", g: "night", lemma: "éjjel" }
+      - { t: "hallotta", g: "heard", lemma: "hall", parts: ["hall", "ott", "a"] }
+      - { t: "csepp", g: "drip", lemma: "csepp" }
+      - { t: "csepp", g: "drip", lemma: "csepp" }
+      - { t: "csepp", g: "drip", lemma: "csepp" }
+  - id: s3
+    hu: "Reggel felhívta a szerelőt."
+    en: "In the morning he phoned the plumber."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "felhívta", g: "phoned", lemma: "felhív", parts: ["felhív", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelőt", g: "plumber (object)", lemma: "szerelő", parts: ["szerelő", "t"] }
+  - id: s4
+    hu: "– Tízkor ott vagyok – mondta a szerelő."
+    en: "\"I'll be there at ten,\" said the plumber."
+    tokens:
+      - { t: "Tízkor", g: "ten + at", lemma: "tíz", parts: ["Tíz", "kor"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "plumber, repairman", lemma: "szerelő" }
+  - id: s5
+    hu: "Tízkor valaki kopogott."
+    en: "At ten somebody knocked."
+    tokens:
+      - { t: "Tízkor", g: "ten + at", lemma: "tíz", parts: ["Tíz", "kor"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+  - id: s6
+    hu: "Egy magas férfi állt az ajtóban. Nehéz táska volt nála."
+    en: "A tall man was standing in the doorway. He had a heavy bag with him."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "door + in", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "Nehéz", g: "heavy", lemma: "nehéz", pos: adj }
+      - { t: "táska", g: "bag", lemma: "táska" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with him", lemma: "nála" }
+  - id: s7
+    hu: "– Jó napot! – mondta a férfi. – Én..."
+    en: "\"Hello!\" said the man. \"I...\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (part of the greeting)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Én", g: "I", lemma: "én" }
+  - id: s8
+    hu: "– Végre! – mondta David. – Tessék, itt a csap!"
+    en: "\"At last!\" said David. \"Here's the tap!\""
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csap", g: "tap", lemma: "csap" }
+  - id: s9
+    hu: "A férfi egy kicsit gondolkodott. Aztán letette a táskát, és megnézte a csapot."
+    en: "The man thought for a moment. Then he put down his bag and looked at the tap."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "gondolkodott", g: "thought about it", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "letette", g: "put down", lemma: "letesz", parts: ["lete", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megnézte", g: "looked at", lemma: "megnéz", parts: ["megnéz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csapot", g: "tap (object)", lemma: "csap", parts: ["csap", "ot"] }
+  - id: s10
+    hu: "– Igen, ez rossz – mondta. – Van itt egy kés?"
+    en: "\"Yes, this is broken,\" he said. \"Is there a knife here?\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "rossz", g: "broken", lemma: "rossz" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kés", g: "knife", lemma: "kés" }
+  - id: s11
+    hu: "– Furcsa szerelő – gondolta David, és adott neki egy kést."
+    en: "\"What a strange plumber,\" David thought, and gave him a knife."
+    tokens:
+      - { t: "Furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "szerelő", g: "plumber, repairman", lemma: "szerelő" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "adott", g: "gave", lemma: "ad", parts: ["ad", "ott"] }
+      - { t: "neki", g: "him (to him)", lemma: "ő" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kést", g: "knife (object)", lemma: "kés", parts: ["kés", "t"] }
+  - id: s12
+    hu: "Öt perc múlva már jó volt a csap."
+    en: "Five minutes later the tap was working again."
+    tokens:
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "jó", g: "good (working)", lemma: "jó" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csap", g: "tap", lemma: "csap" }
+  - id: s13
+    hu: "– Köszönöm! – mondta David. – Mennyibe kerül?"
+    en: "\"Thank you!\" said David. \"How much is it?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Mennyibe", g: "how much (money)", lemma: "mennyi", parts: ["Mennyi", "be"] }
+      - { t: "kerül", g: "costs", lemma: "kerül" }
+  - id: s14
+    hu: "– Semmibe – mondta a férfi. – De hol van Kati? A testvére vagyok."
+    en: "\"Nothing,\" said the man. \"But where's Kati? I'm her brother.\""
+    tokens:
+      - { t: "Semmibe", g: "nothing (no money)", lemma: "semmi", parts: ["Semmi", "be"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "testvére", g: "her brother", lemma: "testvér", parts: ["testvér", "e"] }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s15
+    hu: "– Ön nem szerelő?! – kérdezte David."
+    en: "\"You're not a plumber?!\" asked David."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szerelő", g: "plumber, repairman", lemma: "szerelő" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s16
+    hu: "– Nem, tanár vagyok – mondta a férfi."
+    en: "\"No, I'm a teacher,\" said the man."
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s17
+    hu: "Kinyitotta a táskát. Öt nagy káposzta volt benne."
+    en: "He opened his bag. There were five big cabbages in it."
+    tokens:
+      - { t: "Kinyitotta", g: "opened", lemma: "kinyit", parts: ["Kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "káposzta", g: "cabbage", lemma: "káposzta" }
+      - { t: "volt", g: "were", lemma: "van", parts: ["vol", "t"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s18
+    hu: "– A káposztát Kati kérte – mondta."
+    en: "\"Kati asked for the cabbage,\" he said."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "káposztát", g: "cabbage (object)", lemma: "káposzta", parts: ["káposztá", "t"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "kérte", g: "asked for", lemma: "kér", parts: ["kér", "t", "e"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s19
+    hu: "– De miért nem mondta?"
+    en: "\"But why didn't you say so?\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondta", g: "you said (polite)", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s20
+    hu: "– Mert maga nagyon gyorsan beszélt!"
+    en: "\"Because you were speaking very fast!\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "maga", g: "you (formal)", lemma: "maga" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "beszélt", g: "were speaking", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s21
+    hu: "– Gyorsan beszéltem? Magyarul? – kérdezte David. Nagyon boldog volt."
+    en: "\"I was speaking fast? In Hungarian?\" asked David. He was very happy."
+    tokens:
+      - { t: "Gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "beszéltem", g: "I was speaking", lemma: "beszél", parts: ["beszél", "t", "em"] }
+      - { t: "Magyarul", g: "in Hungarian", lemma: "magyar", parts: ["Magyar", "ul"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s22
+    hu: "Akkor megint kopogott valaki."
+    en: "Then somebody knocked again."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s23
+    hu: "– Jó napot! Én vagyok a szerelő – mondta egy alacsony férfi. – Hol a csap?"
+    en: "\"Hello! I'm the plumber,\" said a short man. \"Where's the tap?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (part of the greeting)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "plumber, repairman", lemma: "szerelő" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "alacsony", g: "short", lemma: "alacsony" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csap", g: "tap", lemma: "csap" }
+  - id: s24
+    hu: "– Már jó – mondta David. – De tessék, itt egy káposzta!"
+    en: "\"It's fine now,\" said David. \"But here you are, have a cabbage!\""
+    tokens:
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "jó", g: "good (working)", lemma: "jó" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "káposzta", g: "cabbage", lemma: "káposzta" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért hívta fel David a szerelőt?"
+      options: [ "Mert rossz volt a csap.", "Mert rossz volt az ajtó.", "Mert nem volt káposzta." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a magas férfi?"
+      options: [ "A szerelő", "Kati testvére", "Az új szomszéd" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a nehéz táskában?"
+      options: [ "Egy csap", "Egy kés", "Öt káposzta" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt David boldog?"
+      options: [ "Mert gyorsan beszélt magyarul.", "Mert kapott egy kést.", "Mert nem volt otthon." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Tízkor ott vagyok.", en: "I'll be there at ten." }
+  - { n: 2, hu: "Tessék, itt a csap!", en: "Here's the tap!" }
+  - { n: 3, hu: "De miért nem mondta?", en: "But why didn't you say so?" }
+  - { n: 4, hu: "Mennyibe kerül?", en: "How much is it?" }

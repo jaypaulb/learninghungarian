@@ -1,0 +1,78 @@
+id: drill-participles
+title: "The crying child"
+skill: passive-impersonal
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: crying-child
+    ask: choice
+    hu: "A ___ gyerek az anyját keresi."
+    en: "The crying child is looking for their mother."
+    options: ["sírt", "sírni", "síró"]
+    answer: "síró"
+    why: "Doing it now: -ó or -ő."
+  - id: woman-by-window
+    ask: choice
+    hu: "Az ablaknál ___ nő a főnököm."
+    en: "The woman sitting by the window is my boss."
+    options: ["ült", "ülni", "ülő"]
+    answer: "ülő"
+    why: "Doing it now: -ó or -ő."
+  - id: letter-written
+    ask: choice
+    hu: "A tegnap ___ levél az asztalon van."
+    en: "The letter written yesterday is on the table."
+    options: ["megírt", "megíró", "megírni"]
+    answer: "megírt"
+    why: "It has been written: -t or -tt."
+  - id: cake-by-anna
+    ask: choice
+    hu: "Az Anna által ___ torta nagyon finom."
+    en: "The cake baked by Anna is delicious."
+    options: ["sütni", "sütött", "sütő"]
+    answer: "sütött"
+    why: "It has been baked: -t or -tt. Által is by."
+  - id: problems-to-solve
+    ask: choice
+    hu: "Van még két ___ feladat."
+    en: "There are two more problems to be solved."
+    options: ["megoldott", "megoldó", "megoldandó"]
+    answer: "megoldandó"
+    why: "Still to be done: -andó or -endő."
+  - id: train-from-pecs
+    ask: choice
+    hu: "A Pécsről ___ vonat késik."
+    en: "The train coming from Pécs is running late."
+    options: ["jön", "jönni", "jövő"]
+    answer: "jövő"
+    why: "Doing it now: jön gives jövő."
+  - id: sleeping-baby
+    ask: choice
+    hu: "Halkan beszéltünk az ___ baba mellett."
+    en: "We spoke quietly beside the sleeping baby."
+    options: ["alvó", "aludt", "aludni"]
+    answer: "alvó"
+    why: "Doing it at that time: -ó or -ő."
+  - id: open-window
+    ask: choice
+    hu: "A ___ ablakon bejött egy madár."
+    en: "A bird came in through the window that had been opened."
+    options: ["kinyitott", "kinyitó", "kinyitni"]
+    answer: "kinyitott"
+    why: "It had been opened: -t or -tt."
+  - id: handwritten
+    ask: choice
+    hu: "Találtam egy kézzel ___ levelet."
+    en: "I found a handwritten letter."
+    options: ["író", "írandó", "írt"]
+    answer: "írt"
+    why: "It has been written: -t or -tt."
