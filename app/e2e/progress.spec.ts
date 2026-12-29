@@ -1,4 +1,5 @@
 import { test, expect } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 
 // One user across the whole file; steps build on each other. Unique per run:
 // the dev stack's pgdata volume persists, so a fixed email would arrive with
@@ -32,7 +33,7 @@ test('completing every exercise marks the lesson completed', async ({ request, p
 test('review shows due items and grades them', async ({ request, page }) => {
   // A wrong answer makes its SRS item due immediately.
   await request.post('/api/attempts', {
-    data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' }
+    data: { exerciseId: FLIP_EXERCISE, result: 'wrong' }
   });
   await page.goto('/review');
   await page.getByRole('button', { name: 'flip review card' }).click();

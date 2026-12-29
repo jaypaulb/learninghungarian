@@ -43,11 +43,14 @@
     setTimeout(() => next?.focus());
   }
 
+  let progress = $state<HTMLParagraphElement>();
+
   async function goOn() {
     index++;
     unplayable = false;
     await tick();
-    summary?.focus();
+    if (item) progress?.focus();
+    else summary?.focus();
   }
 
   /** An item that cannot be heard is left out: nothing is recorded. */
@@ -67,7 +70,7 @@
 </script>
 
 {#if item}
-  <p class="mt-6 text-sm text-text-muted" data-testid="round-progress">{index + 1} of {items.length}</p>
+  <p class="mt-6 text-sm text-text-muted" bind:this={progress} tabindex="-1" data-testid="round-progress">{index + 1} of {items.length}</p>
   <div class="mt-2 rounded-xl bg-card p-4 shadow-md md:p-6">
     {#key index}
       <ExerciseHost exercise={item.exercise} onResult={answer} onAudioFail={() => (unplayable = true)} />
@@ -114,7 +117,7 @@
         {/each}
       </ul>
     {:else if correct > 0}
-      <p class="mt-2">Szép munka! (Nice work!)</p>
+      <p class="mt-2"><span lang="hu">Szép munka!</span> (Nice work!)</p>
     {/if}
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
       <button onclick={again} disabled={loading} class={button}>Another round</button>

@@ -9,7 +9,7 @@ import { startApp } from './helpers/app';
 import { rightAnswer } from './helpers/drill';
 
 // A new address on every run: the database keeps what earlier runs did.
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-word-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-word-${crypto.randomUUID()}@example.com` } });
 
 const popover = (page: Page) => page.getByTestId('word-popover');
 /** A tappable word, by its exact spelling. */
@@ -97,8 +97,8 @@ test('one popover at a time, one request a tap, and the same word is not asked t
   await expect(popover(page)).toContainText('house');
   expect(sent).toHaveLength(2);
 
-  // A tap on the page closes it and gives the word the focus back.
-  await page.getByRole('heading', { level: 1 }).click();
+  // Click beside the word. Scrolling to the heading can dismiss it before the click.
+  await page.locator('p[lang="hu"]').filter({ has: word(page, 'házban') }).click();
   await expect(popover(page)).toHaveCount(0);
   await expect(word(page, 'házban')).toBeFocused();
 });

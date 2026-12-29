@@ -1,0 +1,237 @@
+id: story-letiltott-kartya
+title: "Letiltott kártya"
+titleEn: "A blocked card"
+level: B1
+series: real-life
+register: formal
+position: 6
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "letilt", "bankkártya-ügyfélszolgálat", "PIN-kód", "összecserél", "felold", "jókedvű", "dátum", "születési" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Bankkártya-ügyfélszolgálat, jó napot kívánok!"
+    en: "Bank card helpline, good afternoon!"
+    speaker: b
+    tokens:
+      - { t: "Bankkártya-ügyfélszolgálat", g: "bank card helpline", lemma: "bankkártya-ügyfélszolgálat", checked: "bankkártya (bank card) and ügyfélszolgálat (customer service); a compound this long may be written with a hyphen" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+  - id: s2
+    hu: "Jó napot! Nem tudok fizetni a kártyámmal. A gép nem fogadja el a PIN-kódot."
+    en: "Good afternoon! I can't pay with my card. The machine doesn't accept the PIN."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudok", g: "I can", lemma: "tud", parts: ["tud", "ok"] }
+      - { t: "fizetni", g: "to pay", lemma: "fizet", parts: ["fizet", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kártyámmal", g: "my card + with", lemma: "kártya", parts: ["kártyá", "m", "mal"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gép", g: "machine", lemma: "gép" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fogadja", g: "accepts it", lemma: "fogad" }
+      - { t: "el", g: "(part of the verb: accept)", lemma: "el" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "PIN-kódot", g: "PIN (object)", lemma: "PIN-kód", parts: ["PIN-kód", "ot"], checked: "PIN and kód (code), the usual Hungarian name for a PIN" }
+  - id: s3
+    hu: "Megnézem. Kérem a nevét és a születési dátumát!"
+    en: "I'll check. Your name and date of birth, please."
+    speaker: b
+    tokens:
+      - { t: "Megnézem", g: "I'll look at it", lemma: "megnéz", parts: ["Megnéz", "em"] }
+      - { t: "Kérem", g: "I'd like", lemma: "kér", parts: ["Kér", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nevét", g: "your name (polite, object)", lemma: "név" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "születési", g: "birth", lemma: "születési", pos: "adj" }
+      - { t: "dátumát", g: "your date (polite, object)", lemma: "dátum", parts: ["dátum", "á", "t"] }
+  - id: s4
+    hu: "Balogh Judit, ezerkilencszáznyolcvan május negyedike."
+    en: "Judit Balogh, the fourth of May, nineteen eighty."
+    speaker: a
+    tokens:
+      - { t: "Balogh", g: "Balogh", name: true }
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "ezerkilencszáznyolcvan", g: "nineteen eighty", lemma: "ezerkilencszáznyolcvan" }
+      - { t: "május", g: "May", lemma: "május" }
+      - { t: "negyedike", g: "the fourth (of a month)", lemma: "negyedik" }
+  - id: s5
+    hu: "Köszönöm. Igen, látom. Átmenetileg letiltottuk a kártyáját, mert ma háromszor rossz PIN-kódot ütöttek be."
+    en: "Thank you. Yes, I can see it. We've temporarily blocked your card, because the wrong PIN was entered three times today."
+    speaker: b
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "látom", g: "I see it", lemma: "lát", parts: ["lát", "om"] }
+      - { t: "Átmenetileg", g: "temporarily, for a time", lemma: "átmenetileg" }
+      - { t: "letiltottuk", g: "we blocked it", lemma: "letilt", parts: ["letilt", "ott", "uk"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kártyáját", g: "your card (polite, object)", lemma: "kártya", parts: ["kártyá", "já", "t"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "háromszor", g: "three times", lemma: "háromszor" }
+      - { t: "rossz", g: "wrong", lemma: "rossz" }
+      - { t: "PIN-kódot", g: "PIN (object)", lemma: "PIN-kód", parts: ["PIN-kód", "ot"], checked: "PIN and kód (code), the usual Hungarian name for a PIN" }
+      - { t: "ütöttek", g: "somebody typed (they typed)", lemma: "üt", parts: ["üt", "ött", "ek"] }
+      - { t: "be", g: "(part of the verb: typed in)", lemma: "be" }
+  - id: s6
+    hu: "Háromszor? Én csak egyszer próbáltam!"
+    en: "Three times? I only tried once!"
+    speaker: a
+    tokens:
+      - { t: "Háromszor", g: "three times", lemma: "háromszor" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "próbáltam", g: "I tried", lemma: "próbál", parts: ["próbál", "t", "am"] }
+  - id: s7
+    hu: "Önnél van most a kártya?"
+    en: "Do you have the card with you now?"
+    speaker: b
+    tokens:
+      - { t: "Önnél", g: "you + with (polite)", lemma: "ön", parts: ["Ön", "nél"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kártya", g: "card", lemma: "kártya" }
+  - id: s8
+    hu: "Igen, itt van a kezemben. Várjon csak... Ez nem az én nevem!"
+    en: "Yes, it's here in my hand. Wait a moment... This isn't my name!"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezemben", g: "my hand + in", lemma: "kéz" }
+      - { t: "Várjon", g: "wait (polite)", lemma: "vár", parts: ["Vár", "j", "on"] }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "I (with nevem: my)", lemma: "én", pos: "pron" }
+      - { t: "nevem", g: "my name", lemma: "név" }
+  - id: s9
+    hu: "Akkor kinek a neve van rajta?"
+    en: "Then whose name is on it?"
+    speaker: b
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "kinek", g: "whose", lemma: "ki", parts: ["ki", "nek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "neve", g: "name (whose)", lemma: "név" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+  - id: s10
+    hu: "A férjem neve! Reggel biztosan összecseréltük a kártyáinkat."
+    en: "My husband's name! We must have mixed up our cards this morning."
+    speaker: a
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férjem", g: "my husband", lemma: "férj", parts: ["férj", "em"] }
+      - { t: "neve", g: "his name", lemma: "név" }
+      - { t: "Reggel", g: "this morning", lemma: "reggel" }
+      - { t: "biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "összecseréltük", g: "we mixed them up", lemma: "összecserél", parts: ["összecserél", "t", "ük"], checked: "össze (together) and cserél (to swap): to mix two things up" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kártyáinkat", g: "our cards (object)", lemma: "kártya", parts: ["kártyá", "ink", "at"] }
+  - id: s11
+    hu: "Tehát ő próbált fizetni az ön kártyájával."
+    en: "So he was the one trying to pay with your card."
+    speaker: b
+    tokens:
+      - { t: "Tehát", g: "so", lemma: "tehát" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "próbált", g: "tried", lemma: "próbál", parts: ["próbál", "t"] }
+      - { t: "fizetni", g: "to pay", lemma: "fizet", parts: ["fizet", "ni"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "kártyájával", g: "your card + with (polite)", lemma: "kártya", parts: ["kártyá", "já", "val"] }
+  - id: s12
+    hu: "Igen, egy étteremben ül a főnökével. Most mit csináljak?"
+    en: "Yes, he's sitting in a restaurant with his boss. What should I do now?"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "étteremben", g: "restaurant + in", lemma: "étterem", parts: ["étterem", "ben"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnökével", g: "his boss + with", lemma: "főnök" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "csináljak", g: "should I do", lemma: "csinál", parts: ["csinál", "j", "ak"] }
+  - id: s13
+    hu: "Semmi baj, feloldom az ön kártyáját. De szóljon a férjének!"
+    en: "No problem, I'll unblock your card. But do tell your husband!"
+    speaker: b
+    tokens:
+      - { t: "Semmi", g: "no", lemma: "semmi" }
+      - { t: "baj", g: "problem", lemma: "baj" }
+      - { t: "feloldom", g: "I'll unblock it", lemma: "felold", parts: ["felold", "om"], checked: "felold (to lift a restriction): the word banks use for unblocking a card" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "kártyáját", g: "your card (polite, object)", lemma: "kártya", parts: ["kártyá", "já", "t"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "szóljon", g: "tell (polite)", lemma: "szól", parts: ["szól", "j", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férjének", g: "your husband + to (polite)", lemma: "férj", parts: ["férj", "é", "nek"] }
+  - id: s14
+    hu: "Szegény! Máris szólok neki. Remélem, a főnöke jókedvű."
+    en: "Poor man! I'll tell him right away. I hope his boss is in a good mood."
+    speaker: a
+    tokens:
+      - { t: "Szegény", g: "poor man", lemma: "szegény" }
+      - { t: "Máris", g: "right away", lemma: "máris" }
+      - { t: "szólok", g: "I'll tell", lemma: "szól", parts: ["szól", "ok"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "Remélem", g: "I hope", lemma: "remél", parts: ["Remél", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnöke", g: "his boss", lemma: "főnök", parts: ["főnök", "e"] }
+      - { t: "jókedvű", g: "in a good mood", lemma: "jókedvű" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem tud fizetni a nő?"
+      options: [ "Mert nem a saját kártyája van nála.", "Mert nincs pénze.", "Mert elveszett a kártyája." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik kártya van a nőnél?"
+      options: [ "A főnöke kártyája", "A férje kártyája", "A szomszédja kártyája" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol van most a férj?"
+      options: [ "Otthon", "A bankban", "Egy étteremben" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit ígér az ügyfélszolgálat a végén?"
+      options: [ "Feloldja a nő kártyáját.", "Új kártyát küld a nőnek.", "Felhívja a nő férjét." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Nem tudok fizetni a kártyámmal.", en: "I can't pay with my card." }
+  - { n: 2, hu: "Itt van a kezemben.", en: "It's here in my hand." }
+  - { n: 3, hu: "Most mit csináljak?", en: "What should I do now?" }
+  - { n: 4, hu: "Kérem a nevét és a születési dátumát!", en: "Your name and date of birth, please." }
