@@ -71,7 +71,7 @@ The numbers give the order of reading. In time, the end of A2 and the start of B
 
 - First year: they arrive just before the September of episode 5, when Lili starts class three. Episodes 1 to 20 end in the next summer.
 - Second year: Lili is in class four. Episodes 21 to 33 (A2) begin after that summer; 27 is in April and May, 29 in June, 30 in July, 32 in August. Episodes 46 to 53 (B1) are in the same January to August. Episode 33, two years after they arrived, comes at the end of that summer.
-- Third year: Lili is in class five. Episodes 54 to 62 run from September to February, 63 to 71 from March to May.
+- Third year: Lili is in class five. Episodes 54 to 62 (B1) run from September to February. Episodes 34 to 45 (A2) are in the same September to January, so 43 and 58 are the same Christmas. Episodes 63 to 71 (B2) run from March to May.
 - Episode 72 is in the September after that, three years after they arrived.
 
 ## Order of episodes

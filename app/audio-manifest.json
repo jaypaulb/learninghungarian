@@ -1605,6 +1605,23 @@
    }
   ]
  },
+ "01d66700bff142cae118": {
+  "text": "Éjjel ő is átment a másik kertbe, és tizenöt paradicsomot tett az ajtó elé.",
+  "chars": 75,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7b9bbf408058840c7a00578bba255eb5cb5a1c2276ea783fa822173c84e474ef",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7e6ae152f15b18c6bbe088d020db8e68f4ce6bbdb3bc6020137dfabf74b79eb9",
+    "qa": "pass"
+   }
+  ]
+ },
  "01da85e6782a35e442b2": {
   "text": "zenész",
   "chars": 6,
@@ -147555,6 +147572,23 @@
    {
     "voice": "n",
     "sha256": "cbc430fe98abb79926910b4b0b4fea1a74716a49d3e3f1013edf58544fa81836",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9e7ac6ac3aeada98d305": {
+  "text": "– Pali! – Az én fejem is fáj!",
+  "chars": 29,
+  "bundle": "language-review-phase-6",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e585cf8869696e5eff9e3d9d3eece472d0116dfc16b9f619a3c4e6c549d41502",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d5330007001228eb9a57b33682fa4bd6f9c89ac7465f70ccf805a83125f645b2",
     "qa": "pass"
    }
   ]
