@@ -136,7 +136,7 @@ export function unusedTimings(/** @type {Manifest} */ manifest, dir = 'audio-tim
     .filter((n) => n.endsWith('.json'))
     .flatMap((name) => {
       try {
-        return Object.entries(/** @type {Record<string, { sha256?: string } | null>} */ (Object(JSON.parse(readFileSync(join(dir, name), 'utf8')))));
+        return Object.entries(/** @type {Record<string, { sha256?: string, ms?: unknown } | null>} */ (Object(JSON.parse(readFileSync(join(dir, name), 'utf8')))));
       } catch {
         console.log(`${join(dir, name)} does not parse: its clips get no word highlighting. Restore it from git.`);
         return [];
