@@ -75,8 +75,11 @@ function shapes(value: any, out = new Set<string>()): Set<string> {
   return out;
 }
 
-/** A few documents that together have every shape the type's documents have. */
+const samples = new Map<string, Doc[]>();
+/** A few documents that together have every shape the type's documents have. Read once for both tests, which change only copies. */
 function sample(name: string): Doc[] {
+  const known = samples.get(name);
+  if (known) return known;
   const left = documents(name).map((doc) => ({ doc, has: shapes(doc) }));
   const want = new Set(left.flatMap((d) => [...d.has]));
   const chosen: Doc[] = [];
@@ -86,6 +89,7 @@ function sample(name: string): Doc[] {
     chosen.push(best.doc);
     best.has.forEach((s) => want.delete(s));
   }
+  samples.set(name, chosen);
   return chosen;
 }
 
