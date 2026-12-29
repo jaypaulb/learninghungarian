@@ -904,8 +904,8 @@ export const speechDays = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.day] })]
 );
 
-/** Characters sent to ElevenLabs in a month, counted before the call. */
+/** ElevenLabs monthly usage: YYYY-MM counts spoken characters, stt:YYYY-MM counts audio seconds. */
 export const speechMonths = pgTable('speech_months', {
-  month: text('month').primaryKey(), // YYYY-MM
+  month: text('month').primaryKey(),
   characters: bigint('characters', { mode: 'number' }).notNull()
 });
