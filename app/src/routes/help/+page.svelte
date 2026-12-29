@@ -145,7 +145,7 @@
     </p>
     <p>
       Open <a href="/data" class={link}>Downloads</a> for word lists, example sentences and course guides.
-      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
+      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2, and for the C1 lessons.
     </p>
   {/snippet}
   {@render section('downloads', 'downloads', 'The Downloads page: a link to the Anki decks, then the files with words and example sentences and their licences.', downloads)}
@@ -558,7 +558,7 @@
 
   {#snippet checkpoints()}
     <p>
-      Each level has a checkpoint: a short set of questions, opened from the level’s heading under
+      Each level from A1 to B2 has a checkpoint: a short set of questions, opened from the level’s heading under
       <a href="/learn" class={link}>Learn</a>. Your first answer to each question counts, and 80% is a pass. You
       can take it as often as you like.
     </p>

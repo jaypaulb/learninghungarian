@@ -11,7 +11,8 @@ export function question(exercise: { type: string; payload: unknown }) {
   const { type, payload: p } = exercise as Exercise;
   switch (type) {
     case 'fill_blank':
-      return { prompt: p.prompt, hint: p.translation, answer: p.answer };
+      // As on the page, where only a fill-in shows its hint before the answer: without it, other words may fit.
+      return { prompt: p.prompt, hint: [p.translation, p.hint].filter(Boolean).join('\n'), answer: p.answer };
     case 'mcq':
       return { prompt: p.prompt, hint: p.translation, choices: p.options, answer: p.options[p.correctIndex] };
     case 'dropdown':
