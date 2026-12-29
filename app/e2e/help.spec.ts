@@ -373,8 +373,18 @@ test('manual: reading a story', async ({ page }) => {
     const hidden = page.getByRole('button', { name: /tap to check/ });
     await expect(hidden.first()).toBeVisible();
     await picture(page, 'read', hidden.first(), 'R03');
+    const notes = page.getByRole('complementary', { name: 'Story notes' });
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(notes.locator('[lang="hu"]')).toHaveText('néni');
+      await expect(notes).toContainText('a polite word for an older woman');
+      await notes.scrollIntoViewIfNeeded();
+      await expect(notes).toBeInViewport({ ratio: 1 });
+    }
+    await picture(page, 'story-notes', notes, '339');
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Reading a story' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Story notes' })).toContainText('below the last sentence');
   } finally {
     app.kill();
   }
@@ -446,6 +456,12 @@ test('manual: dictation and shadowing', async ({ page }) => {
   } finally {
     app.kill();
   }
+});
+
+test('manual: the end of a lesson', async ({ page }) => {
+  await page.goto('/learn/a1-accusative');
+  await expect(page.getByTestId('keep-going')).toBeVisible();
+  await picture(page, 'keep-going', page.getByTestId('keep-going'), 'X06');
 });
 
 test('manual: grammar', async ({ page }) => {

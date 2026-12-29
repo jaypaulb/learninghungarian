@@ -12,6 +12,7 @@
   const grammar = !isSwitchedOff('/grammar');
   const dictionary = !isSwitchedOff('/dictionary');
   const read = !isSwitchedOff('/read');
+  const speaking = !isSwitchedOff('/speak');
 
   let { data } = $props();
   // Also needs the language service, which a site may run without.
@@ -20,6 +21,7 @@
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ...(read || grammar || practice || speaking ? [['keep-going', 'After a lesson']] : []),
     ['downloads', 'Printing and downloads'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
@@ -33,7 +35,7 @@
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
@@ -118,6 +120,23 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if read || grammar || practice || speaking}
+    {#snippet keepGoing()}
+      <p>
+        After its last exercise a lesson may have “Keep going”: what to do next on the same topic. A card is there
+        only when we have something that fits the lesson, so some lessons have fewer cards than others.
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        {#if read}<li><strong>Read</strong>: a story that uses what the lesson taught.</li>{/if}
+        {#if grammar}<li><strong>Look it up</strong>: the page of the grammar guide with the rule.</li>{/if}
+        {#if practice}<li><strong>Practise</strong>: a short round of questions on the point.</li>{/if}
+        {#if speaking}<li><strong>Speak</strong>: an everyday situation to act out.</li>{/if}
+      </ul>
+    {/snippet}
+    <!-- The picture has all four cards, so it is shown only where all four can appear. -->
+    {@render section('keep-going', read && grammar && practice && speaking ? 'keep-going' : '', 'The end of the lesson on the accusative: cards with a story, a grammar page, a drill and a conversation.', keepGoing)}
+  {/if}
 
   {#snippet downloads()}
     <p>
@@ -374,6 +393,11 @@
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
 
+    {#snippet storyNotes()}
+      <p>Some stories have notes below the last sentence. They explain in English when or why someone uses a Hungarian word or phrase. You can read them in either reading mode.</p>
+    {/snippet}
+    {@render section('story-notes', 'story-notes', 'A Hungarian word and its English explanation below the story.', storyNotes)}
+
     {#snippet dialogues()}
       <p>
         The real-life dialogues are conversations between two people: at the market, at the doctor’s, at the bank. They
@@ -566,7 +590,7 @@
       <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
       Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
       in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
-      account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      account for any of this. The mock exams at the end of the page are sat signed in, against the clock and in Hungarian only. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
       plan is for this exam, the Today page leads you to the next topic.
     </p>
   {/snippet}

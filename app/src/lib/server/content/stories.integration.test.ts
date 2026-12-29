@@ -102,6 +102,31 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     }
   });
 
+  it('requires an explanation and versions notes with the reader text', async () => {
+    await expect(load((s) => (s.notes = [{ hu: 'néni' }]))).rejects.toThrow(/notes\.0\.en/);
+    const notes = [{ hu: 'néni', en: 'a polite word for an older woman' }];
+    await load();
+    await load((s) => (s.notes = [])); // same version as an omitted list
+    await load((s) => Object.assign(s, { version: 3, notes }));
+    expect((await getStory(ID))?.notes).toEqual(notes);
+    await expect(load((s) => (s.version = 3))).rejects.toThrow(/bump 'version:'/);
+    await load((s) => (s.version = 4));
+    expect((await getStory(ID))?.notes).toEqual([]);
+  });
+
+  it('keeps the original hash without paragraph starts and versions a new break', async () => {
+    await load();
+    const [row] = await rows("SELECT provenance->>'contentHash' AS hash FROM stories WHERE id=$1");
+    expect(row.hash).toBe('3d8a9b2ecce856c7');
+    await load((s) => (s.sentences[1].paragraph = false));
+    await expect(load((s) => (s.sentences[1].paragraph = true))).rejects.toThrow(/bump 'version:'/);
+    await load((s) => {
+      s.version++;
+      s.sentences[1].paragraph = true;
+    });
+    expect((await getStory(ID))!.sentences.map((s) => s.paragraph)).toEqual([false, true]);
+  });
+
   it('stores the exam topic, and takes it away when it leaves the file', async () => {
     const topic = () => rows('SELECT exam_topic FROM stories WHERE id=$1');
     await load((s) => (s.examTopic = 'rights-duties'));
@@ -236,8 +261,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     const clip = (hu: string) => audioUrlFor(hu, 'f');
     await load((s) => (s.version = 200));
     const [one, two, three] = [
-      // No clip of its own: it plays the sentence that holds it.
-      { front: 'Kérek egy kávét.', back: 'A coffee, please.', audioUrl: clip('Kérek egy kávét és két almát.') },
+      { front: 'Kérek egy kávét.', back: 'A coffee, please.', audioUrl: clip('Kérek egy kávét.') },
       { front: 'Ez a kávé nagyon finom!', back: 'This coffee is very tasty!', audioUrl: clip('Ez a kávé nagyon finom!') },
       { front: 'Köszönöm szépen!', back: 'Thank you very much!', audioUrl: clip('Köszönöm szépen!') }
     ];
@@ -253,6 +277,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       1: one,
       2: { ...two, front: 'A kávé nagyon finom!' },
       3: { ...three, back: 'Thanks a lot!' },
+      // No clip of its own: it plays the sentence that holds it.
       4: { front: 'Két almát.', back: 'Two apples.', audioUrl: clip('Kérek egy kávét és két almát.') }
     };
     expect(await cards()).toEqual(now);

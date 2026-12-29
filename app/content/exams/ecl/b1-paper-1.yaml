@@ -3,7 +3,7 @@ exam: ecl
 level: B1
 title: "ECL B1 mock exam 1"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, choose the category that fits each small advertisement (two categories are left over), then answer the questions about the article in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -132,7 +132,7 @@ sections:
             payload: { prompt: "10. hirdetés: ___", options: *topics, correct: Sport }
       - text: |-
           OLVASÁS, 2. RÉSZ
-          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Mi Farkas Judit foglalkozása? – mérnök
 
@@ -205,7 +205,7 @@ sections:
             payload:
               prompt: "Tíz tárgyból általában hányat tudnak megjavítani? ___"
               answer: hetet
-              accept: [hét, hét tárgyat, "7", "7-et", "7 tárgyat", általában hetet, általában hét, hét darabot, "7 darabot", általában 7-et, általában 7, tízből hetet, hét darab, "7 darab", általában hét tárgyat, általában 7 tárgyat, tízből hét, "10-ből 7", "10-ből 7-et", hét tárgy, "7 tárgy", tízből 7, tízből 7-et, "10-ből hetet", tíz tárgyból hetet]
+              accept: [hét, hét tárgyat, "7", "7-et", "7 tárgyat", általában hetet, általában hét, hét darabot, "7 darabot", általában 7-et, általában 7, tízből hetet, hét darab, "7 darab", általában hét tárgyat, általában 7 tárgyat, tízből hét, "10-ből 7", "10-ből 7-et", hét tárgy, "7 tárgy", tízből 7, tízből 7-et, "10-ből hetet", tíz tárgyból hetet, "10 tárgyból 7-et", tízből hét tárgyat]
           - id: r2-8
             type: fill_blank
             points: 1.25
@@ -390,7 +390,7 @@ sections:
               correctIndex: 2
       - text: |-
           BESZÉDÉRTÉS, 2. RÉSZ
-          Egy rádióműsort fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Egy rádióműsort fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Miről szól a mai műsor? – az alvásról
         audioText: |-
@@ -435,7 +435,7 @@ sections:
             payload:
               prompt: "Hány órán át tarthat a kávé hatása? ___"
               answer: nyolc óráig
-              accept: [nyolc, nyolc óra, akár nyolc óráig, akár nyolc óráig is, nyolc órán át, nyolc órán keresztül, "8", "8 óráig", "8 óra", akár 8 óráig, akár 8 óráig is, "8 órán át", "8 órán keresztül", nyolc óráig is, "8 óráig is", nyolc órát, "8 órát", akár nyolc órán át, akár 8 órán át, akár nyolc, akár 8, akár nyolc óra, akár 8 óra]
+              accept: [nyolc, nyolc óra, akár nyolc óráig, akár nyolc óráig is, nyolc órán át, nyolc órán keresztül, "8", "8 óráig", "8 óra", akár 8 óráig, akár 8 óráig is, "8 órán át", "8 órán keresztül", nyolc óráig is, "8 óráig is", nyolc órát, "8 órát", akár nyolc órán át, akár 8 órán át, akár nyolc, akár 8, akár nyolc óra, akár 8 óra, akár nyolc órán keresztül, akár 8 órán keresztül]
           - id: l2-4
             type: fill_blank
             points: 1.25
@@ -475,7 +475,7 @@ sections:
             payload:
               prompt: "Legfeljebb mennyi ideig szabad délután aludni? ___"
               answer: fél óráig
-              accept: [fél óra, fél órát, félóráig, félóra, félórát, fél órán át, legfeljebb fél óráig, legfeljebb fél óra, legfeljebb fél órát, maximum fél óra, maximum fél óráig, harminc percig, harminc perc, harminc percet, "30 percig", "30 perc", "30 percet", fél óránál nem tovább, fél óránál nem többet, "0.5 óra", legfeljebb harminc percig, legfeljebb 30 percig, legfeljebb harminc perc, legfeljebb 30 perc, maximum fél órát, maximum 30 perc, maximum 30 percig, fél óránál ne többet, "0,5 óra", "0,5 óráig", harminc percen át, "30 percen át", legfeljebb 30 percet, legfeljebb harminc percet, "30 percnél nem tovább", "30 percnél nem többet", harminc percnél nem tovább, egy fél órát, egy fél óráig, egy fél óra, maximum harminc perc, maximum harminc percig]
+              accept: [fél óra, fél órát, félóráig, félóra, félórát, fél órán át, legfeljebb fél óráig, legfeljebb fél óra, legfeljebb fél órát, maximum fél óra, maximum fél óráig, harminc percig, harminc perc, harminc percet, "30 percig", "30 perc", "30 percet", fél óránál nem tovább, fél óránál nem többet, "0.5 óra", legfeljebb harminc percig, legfeljebb 30 percig, legfeljebb harminc perc, legfeljebb 30 perc, maximum fél órát, maximum 30 perc, maximum 30 percig, fél óránál ne többet, "0,5 óra", "0,5 óráig", harminc percen át, "30 percen át", legfeljebb 30 percet, legfeljebb harminc percet, "30 percnél nem tovább", "30 percnél nem többet", harminc percnél nem tovább, egy fél órát, egy fél óráig, egy fél óra, maximum harminc perc, maximum harminc percig, fél órán keresztül, harminc percen keresztül, "30 percen keresztül"]
           - id: l2-9
             type: fill_blank
             points: 1.25

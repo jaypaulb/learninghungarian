@@ -36,17 +36,17 @@ export function blocksOf(hu: string, tokens: StoryToken[]): Block[] {
 
 const PARAGRAPH = 5;
 
-/**
- * Sentences as paragraphs: one for each turn of a dialogue, and for the narrator at most PARAGRAPH
- * sentences. A sentence with a picture above it starts a new one. shortcut: the story file does not say where a paragraph ends; use that once it does.
- */
-export function paragraphsOf<T extends { hu: string; speaker: string | null; image?: unknown }>(sentences: T[]): T[][] {
+/** Pictures always start paragraphs. Author marks replace the dialogue and length guesses. */
+export function paragraphsOf<T extends { hu: string; speaker: string | null; image?: unknown; paragraph?: boolean }>(sentences: T[]): T[][] {
+  const marked = sentences.some((s) => s.paragraph);
   const paragraphs: T[][] = [];
   const spoken = (s: T) => /^[–—]/.test(s.hu);
   for (const s of sentences) {
     const last = paragraphs.at(-1);
-    const joins = last && !s.image && last[0].speaker === s.speaker && !spoken(last[0]) && !spoken(s) && (s.speaker || last.length < PARAGRAPH);
-    if (joins) last.push(s);
+    const joins = marked
+      ? !s.paragraph
+      : last && last[0].speaker === s.speaker && !spoken(last[0]) && !spoken(s) && (s.speaker || last.length < PARAGRAPH);
+    if (last && !s.image && joins) last.push(s);
     else paragraphs.push([s]);
   }
   return paragraphs;

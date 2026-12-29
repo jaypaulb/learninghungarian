@@ -6,6 +6,7 @@ import { lessons, contentBlocks, exerciseProgress, exercises, modules } from '$l
 import { and, eq, asc, isNull } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { topicsForLesson } from '$lib/server/grammar/topics';
+import { keepGoing } from '$lib/server/lessons/keep-going';
 import { isVerified } from '$lib/server/reviews/status';
 import { recordingSize } from '$lib/server/recording-size';
 import { touchLesson } from '$lib/server/progress/record-attempt';
@@ -66,6 +67,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     exercises: exs,
     offline: { version: lesson.contentVersion, bytes: await recordingSize([blocks, exs]) },
     grammar: isSwitchedOff('/grammar') ? [] : await topicsForLesson(lesson.id),
+    keepGoing: await keepGoing(lesson.links),
     explain: !!locals.user && (await aiAvailable('explain_mistake')),
     prev,
     next

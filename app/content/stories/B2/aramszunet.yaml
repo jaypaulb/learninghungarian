@@ -4,7 +4,7 @@ titleEn: "Power cut"
 level: B2
 series: budapest
 position: 69
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -16,12 +16,12 @@ provenance:
   validatedOn: "2026-12-28"
 sentences:
   - id: s1
-    hu: "Kedd este nyolckor egyszerre sötét lett az egész házban."
-    en: "On Tuesday evening at eight the whole building suddenly went dark."
+    hu: "Kedd este tízkor egyszerre sötét lett az egész házban."
+    en: "On Tuesday evening at ten the whole building suddenly went dark."
     tokens:
       - { t: "Kedd", g: "Tuesday", lemma: "kedd" }
       - { t: "este", g: "evening", lemma: "este" }
-      - { t: "nyolckor", g: "at eight", lemma: "nyolc", parts: ["nyolc", "kor"] }
+      - { t: "tízkor", g: "at ten", lemma: "tíz", parts: ["tíz", "kor"] }
       - { t: "egyszerre", g: "all at once", lemma: "egyszerre" }
       - { t: "sötét", g: "dark", lemma: "sötét" }
       - { t: "lett", g: "became", lemma: "lesz" }

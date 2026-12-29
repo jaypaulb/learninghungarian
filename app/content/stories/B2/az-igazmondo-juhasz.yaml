@@ -4,7 +4,7 @@ titleEn: "The shepherd who never lied"
 level: B2
 series: classics
 position: 14
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["juhász", "burkus"]
@@ -484,7 +484,7 @@ sentences:
     hu: "– Elveszett."
     en: "\"It got lost.\""
     tokens:
-      - { t: "Elveszett", g: "it got lost", lemma: "elvesz", pos: "verb", tags: ["3sg", "indefinite", "past"] }
+      - { t: "Elveszett", g: "it got lost", lemma: "elvész", parts: ["Elvesz", "ett"], pos: "verb", tags: ["3sg", "indefinite", "past"] }
   - id: s33
     hu: "– Hazudsz! A kutyáid megtalálták volna."
     en: "\"You're lying! Your dogs would have found it.\""

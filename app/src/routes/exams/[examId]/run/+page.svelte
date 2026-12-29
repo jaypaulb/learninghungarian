@@ -6,21 +6,25 @@
   import { minutesLabel } from '$lib/engine/exam-rules';
   import { EXAM_NOTES } from '$lib/exams/labels';
   import ExamSection from '$lib/exams/ExamSection.svelte';
+  import { RUN_TEXT } from '$lib/exams/run-text';
   import SectionList from '$lib/exams/SectionList.svelte';
   import SpeakingSection from '$lib/exams/SpeakingSection.svelte';
 
   let { data } = $props();
+  // The cultural knowledge exam is only in Hungarian, so its mocks are too while they are sat.
+  const hungarian = $derived(data.paper.exam === 'cultural' && !!data.attempt?.running);
+  const NAME = 'Kulturális ismereti próbavizsga';
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
   const hasWriting = $derived(data.sections.some((s) => s.kind === 'writing'));
 </script>
 
-<Meta title="{data.paper.title}: exam · Magyarul" description="A timed mock exam." path="/exams/{data.paper.id}/run" noindex />
+<Meta title="{hungarian ? NAME : `${data.paper.title}: exam`} · Magyarul" description={hungarian ? 'Próbavizsga időkorláttal.' : 'A timed mock exam.'} path="/exams/{data.paper.id}/run" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline">&larr; About this exam</a>
-  <h1 class="mt-2 text-2xl font-bold text-action">{data.paper.title}</h1>
+  <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline" lang={hungarian ? 'hu' : undefined}>&larr; {hungarian ? 'A vizsgáról' : 'About this exam'}</a>
+  <h1 class="mt-2 text-2xl font-bold text-action" lang={hungarian ? 'hu' : undefined}>{hungarian ? NAME : data.paper.title}</h1>
 
-  <LateNotice />
+  <div lang={hungarian ? 'hu' : undefined}><LateNotice text={RUN_TEXT[hungarian ? 'hu' : 'en']} /></div>
 
   {#if data.attempt?.running}
     {#if next?.kind === 'writing'}
@@ -30,7 +34,7 @@
           : 'Your texts are not sent to an AI. You get a self-check list and a model answer for each.'}
       </p>
     {/if}
-    <div class="mt-4">
+    <div class="mt-4" lang={hungarian ? 'hu' : undefined}>
       {#key data.attempt.sectionId}
         {@const running = data.attempt.running}
         {#if running.talk}
@@ -43,7 +47,7 @@
             talk={running.talk}
           />
         {:else}
-          <ExamSection examId={data.paper.id} attemptId={data.attempt.id} accountId={$page.data.user!.id} {...running} />
+          <ExamSection examId={data.paper.id} attemptId={data.attempt.id} accountId={$page.data.user!.id} {...running} lang={hungarian ? 'hu' : undefined} />
         {/if}
       {/key}
     </div>
@@ -68,5 +72,9 @@
       </button>
     </form>
   {/if}
-  <ExamNotice kinds={[data.paper.exam]} />
+  {#if hungarian}
+    <p lang="hu" class="mt-8 text-sm text-text-muted">Ez gyakorlás, nem a hivatalos vizsga.</p>
+  {:else}
+    <ExamNotice kinds={[data.paper.exam]} />
+  {/if}
 </main>

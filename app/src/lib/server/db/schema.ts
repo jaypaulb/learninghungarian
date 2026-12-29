@@ -25,7 +25,7 @@ import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
-import type { ExamTopic, Illustration, StoryPhrase, StoryPicture, StorySeries, StoryToken } from '../../engine/story';
+import type { ExamTopic, Illustration, StoryNote, StoryPhrase, StoryPicture, StorySeries, StoryToken } from '../../engine/story';
 import type { WritingFeedback, WritingScores } from '../../writing';
 
 // Minimal table proving migrations run end-to-end.
@@ -131,6 +131,8 @@ export const modules = pgTable('modules', {
   position: integer('position').notNull()
 });
 
+export type LessonLinks = Partial<Record<'stories' | 'grammar' | 'drills' | 'scenarios', string[]>>;
+
 export const lessons = pgTable('lessons', {
   id: text('id').primaryKey(),
   moduleId: text('module_id')
@@ -145,7 +147,8 @@ export const lessons = pgTable('lessons', {
   contentVersion: integer('content_version').notNull().default(1),
   sources: jsonb('sources').$type<string[]>().notNull().default([]),
   provenance: jsonb('provenance').$type<Record<string, string>>().notNull().default({}),
-  estimatedMinutes: integer('estimated_minutes')
+  estimatedMinutes: integer('estimated_minutes'),
+  links: jsonb('links').$type<LessonLinks>().notNull().default({}) // ids; what they name may be retired since
 });
 
 export const contentBlocks = pgTable(
@@ -183,6 +186,7 @@ export const stories = pgTable('stories', {
   minutes: integer('minutes').notNull(),
   illustration: jsonb('illustration').$type<Illustration>(),
   newWords: jsonb('new_words').$type<string[]>().notNull(), // dictionary forms
+  notes: jsonb('notes').$type<StoryNote[]>().notNull().default([]),
   phrases: jsonb('phrases').$type<StoryPhrase[]>().notNull(),
   provenance: jsonb('provenance').$type<Record<string, string>>().notNull(),
   retiredAt: timestamp('retired_at', { withTimezone: true }) // set while the content has no such story
@@ -199,6 +203,7 @@ export const storySentences = pgTable(
     hu: text('hu').notNull(),
     en: text('en').notNull(),
     speaker: text('speaker', { enum: ['a', 'b'] }), // dialogues only
+    paragraph: boolean('paragraph').notNull().default(false),
     tokens: jsonb('tokens').$type<StoryToken[]>().notNull(),
     audioUrl: text('audio_url'), // null only until the next import: rows from before the column
     image: jsonb('image').$type<StoryPicture>() // shown above the sentence

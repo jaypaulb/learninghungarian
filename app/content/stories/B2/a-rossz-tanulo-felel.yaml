@@ -4,7 +4,7 @@ titleEn: "The bad pupil is called on"
 level: B2
 series: classics
 position: 20
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["egyenlet"]
@@ -326,7 +326,7 @@ sentences:
       - { t: "kellett", g: "it was necessary", lemma: "kell", parts: ["kell", "ett"] }
   - id: s24
     hu: "– Ez az egyenlet… – kezdte a rossz tanuló, és okos arccal nézte a táblát."
-    en: "\"This equation…\" began the bad pupil, and he looked at the board with a clever face."
+    en: "\"This equation…\" began the bad pupil, and he looked at the board, trying to look clever."
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }

@@ -180,6 +180,31 @@
     {/if}
   </div>
 
+  {#if data.keepGoing.length > 0}
+    <section aria-labelledby="keep-going" class="mt-8" data-testid="keep-going">
+      <h2 id="keep-going" class="text-lg font-semibold text-text-strong">Keep going</h2>
+      <ul class="mt-3 grid gap-4 sm:grid-cols-2">
+        {#each data.keepGoing as card (card.title)}
+          <li class="rounded-xl bg-card p-4 shadow-md">
+            <h3 class="font-semibold text-text-strong">{card.title}</h3>
+            <p class="mt-1 text-sm text-text-muted">{card.about}</p>
+            <ul class="mt-1">
+              {#each card.items as item (item.href)}
+                <li>
+                  <a href={item.href} class="inline-flex min-h-11 flex-wrap items-center gap-x-2 py-1 font-semibold text-action underline">
+                    {#if item.titleEn}
+                      <span lang="hu">{item.title}</span> <span class="text-sm font-normal text-text-muted">{item.titleEn}</span>
+                    {:else}<Endings text={item.title} />{/if}
+                  </a>
+                </li>
+              {/each}
+            </ul>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+
   <nav aria-label="Lessons" class="mt-8 flex items-center justify-between gap-4">
     {#if data.prev}
       <a href="/learn/{data.prev.id}" class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50" data-testid="prev-lesson"

@@ -1,0 +1,350 @@
+id: story-a-vizsga
+title: "A vizsga"
+titleEn: "The exam"
+level: A2
+series: single
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "unalmas" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Péntek reggel Zsolt az egyetemen ült, egy zöld ajtó előtt."
+    en: "On Friday morning Zsolt was sitting at the university, in front of a green door."
+    tokens:
+      - { t: "Péntek", g: "Friday", lemma: "péntek" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Zsolt", g: "Zsolt", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyetemen", g: "at the university", lemma: "egyetem", parts: ["egyetem", "en"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s2
+    hu: "Kilenckor volt a vizsga, és ő nagyon félt."
+    en: "The exam was at nine, and he was very scared."
+    tokens:
+      - { t: "Kilenckor", g: "nine + at", lemma: "kilenc", parts: ["Kilenc", "kor"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizsga", g: "exam", lemma: "vizsga" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "félt", g: "was scared, was afraid", lemma: "fél", parts: ["fél", "t"], pos: verb, tags: [3sg, indefinite, past] }
+  - id: s3
+    hu: "Mellette egy idős férfi ült, és újságot olvasott."
+    en: "An older man was sitting beside him, reading a newspaper."
+    tokens:
+      - { t: "Mellette", g: "next to him", lemma: "mellette", parts: ["Mellett", "e"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "old, elderly", lemma: "idős" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "újságot", g: "newspaper (object)", lemma: "újság", parts: ["újság", "ot"] }
+      - { t: "olvasott", g: "he read", lemma: "olvas", parts: ["olvas", "ott"] }
+  - id: s4
+    hu: "– Ön is a vizsgára vár? – kérdezte Zsolt."
+    en: "\"Are you waiting for the exam too?\" asked Zsolt."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizsgára", g: "exam + for", lemma: "vizsga", parts: ["vizsgá", "ra"] }
+      - { t: "vár", g: "are waiting (you, polite)", lemma: "vár", pos: verb }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Zsolt", g: "Zsolt", name: true }
+  - id: s5
+    hu: "– Igen – mondta a férfi. – Én is."
+    en: "\"Yes,\" said the man. \"I am.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s6
+    hu: "– Ismeri Balogh professzort?"
+    en: "\"Do you know Professor Balogh?\""
+    tokens:
+      - { t: "Ismeri", g: "do you know (polite)", lemma: "ismer", parts: ["Ismer", "i"] }
+      - { t: "Balogh", g: "Balogh", name: true }
+      - { t: "professzort", g: "professor (object)", lemma: "professzor", parts: ["professzor", "t"] }
+  - id: s7
+    hu: "– Egy kicsit – mondta a férfi."
+    en: "\"A little,\" said the man."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s8
+    hu: "– Nagyon unalmas ember! Két órát beszél, és mindenki alszik."
+    en: "\"He's a very boring man! He talks for two hours, and everybody sleeps.\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "unalmas", g: "boring", lemma: "unalmas" }
+      - { t: "ember", g: "man, person", lemma: "ember" }
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "órát", g: "hours (for how long)", lemma: "óra", parts: ["órá", "t"] }
+      - { t: "beszél", g: "speaks", lemma: "beszél" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s9
+    hu: "– Mindenki? – kérdezte a férfi."
+    en: "\"Everybody?\" asked the man."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s10
+    hu: "– Mindenki! Hétfőn én is elaludtam."
+    en: "\"Everybody! On Monday I fell asleep too.\""
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elaludtam", g: "I fell asleep", lemma: "elalszik", parts: ["elalud", "t", "am"] }
+  - id: s11
+    hu: "A férfi letette az újságot."
+    en: "The man put down his newspaper."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "letette", g: "put down", lemma: "letesz", parts: ["lete", "tt", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "újságot", g: "newspaper (object)", lemma: "újság", parts: ["újság", "ot"] }
+  - id: s12
+    hu: "– És a könyve? Az is unalmas?"
+    en: "\"And his book? Is that boring too?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyve", g: "his book", lemma: "könyv", parts: ["könyv", "e"] }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "unalmas", g: "boring", lemma: "unalmas" }
+  - id: s13
+    hu: "– Nem! – mondta Zsolt. – A könyve nagyon jó. Kétszer olvastam!"
+    en: "\"No!\" said Zsolt. \"His book is very good. I've read it twice!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Zsolt", g: "Zsolt", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "könyve", g: "his book", lemma: "könyv", parts: ["könyv", "e"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Kétszer", g: "twice", lemma: "kétszer" }
+      - { t: "olvastam", g: "I read", lemma: "olvas", parts: ["olvas", "t", "am"] }
+  - id: s14
+    hu: "– Kétszer? – kérdezte a férfi. – A feleségem egyszer sem olvasta."
+    en: "\"Twice?\" asked the man. \"My wife hasn't read it even once.\""
+    tokens:
+      - { t: "Kétszer", g: "twice", lemma: "kétszer" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "feleségem", g: "my wife", lemma: "feleség", parts: ["feleség", "em"] }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "olvasta", g: "read", lemma: "olvas", parts: ["olvas", "t", "a"] }
+  - id: s15
+    hu: "Zsolt a férfira nézett. Hirtelen nagyon melege volt."
+    en: "Zsolt looked at the man. Suddenly he felt very hot."
+    tokens:
+      - { t: "Zsolt", g: "Zsolt", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfira", g: "man + at", lemma: "férfi", parts: ["férfi", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Hirtelen", g: "suddenly", lemma: "hirtelen" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "melege", g: "heat (his), he felt hot", lemma: "meleg", parts: ["meleg", "e"], pos: noun }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s16
+    hu: "A férfi felállt, és kinyitotta a zöld ajtót."
+    en: "The man stood up and opened the green door."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "felállt", g: "stood up", lemma: "feláll", parts: ["feláll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s17
+    hu: "– Kilenc óra van – mondta Balogh professzor. – Tessék!"
+    en: "\"It's nine o'clock,\" said Professor Balogh. \"Come in, please!\""
+    tokens:
+      - { t: "Kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Balogh", g: "Balogh", name: true }
+      - { t: "professzor", g: "professor", lemma: "professzor" }
+      - { t: "Tessék", g: "come in, please", lemma: "tessék" }
+  - id: s18
+    hu: "Zsolt leült. A keze hideg volt."
+    en: "Zsolt sat down. His hands were cold."
+    tokens:
+      - { t: "Zsolt", g: "Zsolt", name: true }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "keze", g: "his hand", lemma: "kéz", parts: ["kez", "e"] }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s19
+    hu: "– Itt az első kérdés – mondta a professzor. – Miért unalmas az óra?"
+    en: "\"Here's the first question,\" said the professor. \"Why is the class boring?\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "kérdés", g: "question", lemma: "kérdés" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "professzor", g: "professor", lemma: "professzor" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "unalmas", g: "boring", lemma: "unalmas" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "óra", g: "class, lesson", lemma: "óra" }
+  - id: s20
+    hu: "Zsolt sokáig nézte a padlót."
+    en: "Zsolt looked at the floor for a long time."
+    tokens:
+      - { t: "Zsolt", g: "Zsolt", name: true }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "padlót", g: "floor (object)", lemma: "padló", parts: ["padló", "t"] }
+  - id: s21
+    hu: "– Mert csak ön beszél – mondta végül. – Mi soha nem kérdezünk."
+    en: "\"Because only you talk,\" he said at last. \"We never ask questions.\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "beszél", g: "talk (you, polite)", lemma: "beszél" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "Mi", g: "we", lemma: "mi", pos: pron }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kérdezünk", g: "we ask", lemma: "kérdez", parts: ["kérdez", "ünk"] }
+  - id: s22
+    hu: "A professzor felírta a választ."
+    en: "The professor wrote down the answer."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "professzor", g: "professor", lemma: "professzor" }
+      - { t: "felírta", g: "wrote down", lemma: "felír", parts: ["felír", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "választ", g: "answer (object)", lemma: "válasz", parts: ["válasz", "t"], pos: noun }
+  - id: s23
+    hu: "– Köszönöm – mondta. – Ez jó válasz."
+    en: "\"Thank you,\" he said. \"That's a good answer.\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "válasz", g: "answer", lemma: "válasz" }
+  - id: s24
+    hu: "Aztán jött még öt kérdés, és Zsolt mindent tudott."
+    en: "Then there were five more questions, and Zsolt knew everything."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "kérdés", g: "question", lemma: "kérdés" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Zsolt", g: "Zsolt", name: true }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "tudott", g: "knew", lemma: "tud", parts: ["tud", "ott"] }
+  - id: s25
+    hu: "Hétfőn a professzor csak fél órát beszélt."
+    en: "On Monday the professor talked for only half an hour."
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "professzor", g: "professor", lemma: "professzor" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "órát", g: "hour (for how long)", lemma: "óra", parts: ["órá", "t"] }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s26
+    hu: "– És most önök kérdeznek! – mondta."
+    en: "\"And now you ask the questions!\" he said."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "önök", g: "you (polite, several people)", lemma: "ön", parts: ["ön", "ök"] }
+      - { t: "kérdeznek", g: "ask (they, you polite)", lemma: "kérdez", parts: ["kérdez", "nek"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s27
+    hu: "Azóta senki sem alszik."
+    en: "Nobody sleeps any more."
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s28
+    hu: "Csak néha a professzor."
+    en: "Only the professor, sometimes."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "néha", g: "sometimes", lemma: "néha" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "professzor", g: "professor", lemma: "professzor" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol ült Zsolt?"
+      options: [ "Egy zöld ajtó előtt", "Egy buszon", "Otthon, az ágyban" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt az idős férfi?"
+      options: [ "Zsolt apja", "Balogh professzor", "Egy új diák" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen a professzor könyve?"
+      options: [ "Unalmas", "Nagyon rövid", "Nagyon jó" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a jó válasz?"
+      options: [ "Csak a professzor beszél.", "Nincs jó könyv.", "Hideg van az egyetemen." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ön is a vizsgára vár?", en: "Are you waiting for the exam too?" }
+  - { n: 2, hu: "Itt az első kérdés.", en: "Here's the first question." }
+  - { n: 3, hu: "Ez jó válasz.", en: "That's a good answer." }
+  - { n: 4, hu: "Mi soha nem kérdezünk.", en: "We never ask questions." }

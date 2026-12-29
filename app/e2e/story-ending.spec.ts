@@ -70,10 +70,11 @@ test.describe('signed in', () => {
     await page.goto(STORY);
     await expect(words(page).getByRole('button', { name: /^Add to my review/ })).toHaveCount(5);
     await shots(page, 'R19', 'words', words(page));
+    // Add the phrase first so it is due before the dictionary cards, whatever form they take.
     const one = saved(page, '/review');
-    await words(page).getByRole('button', { name: 'Add to my review Köszönöm szépen!' }).dblclick();
+    await words(page).getByRole('button', { name: 'Add to my review Kérek egy kávét.' }).dblclick();
     await one;
-    await expect(words(page).getByRole('button', { name: 'In your review Köszönöm szépen!' })).toBeFocused();
+    await expect(words(page).getByRole('button', { name: 'In your review Kérek egy kávét.' })).toBeFocused();
     expect((await exported(page)).srs).toHaveLength(1);
 
     const all = saved(page, '/review');
@@ -101,12 +102,6 @@ test.describe('signed in', () => {
 
     await page.goto('/review');
     const card = page.getByRole('button', { name: 'flip review card' });
-    for (let n = 0; n < 5 && !(await card.innerText()).includes('Kérek egy kávét.'); n++) {
-      await card.click();
-      const graded = saved(page, '/api/review');
-      await page.getByRole('button', { name: 'Knew it' }).click();
-      await graded;
-    }
     await expect(card).toContainText('Kérek egy kávét.');
     await expect(page.getByRole('button', { name: 'Hear the phrase' })).toBeVisible();
     await shots(page, 'R19', 'review-phrase');
