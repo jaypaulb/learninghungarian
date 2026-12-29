@@ -1,6 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
-  import { LANGUAGES, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
+  import { LANGUAGES, OFFLINE, OFFLINE_REVIEWS, isSwitchedOff } from '$lib/features';
   let { data } = $props();
 </script>
 
@@ -46,6 +46,7 @@
       <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
       <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
+      {#if !isSwitchedOff('/classes')}<li>Classes are for ages 16 and up. We store the teacher, class name, private join code, assigned lessons and stories and due dates. The code is left out of downloads. We store your membership and the nickname you choose. Your teacher sees only that nickname, completion and first-try accuracy for work assigned to the class, including earlier results. Leaving removes your membership and ends access. Deleting your account removes your memberships and any classes you teach, including their assignments and member lists.</li>{/if}
       <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons, in practice drills, about stories, in a story’s dictation and in the topic quizzes for the cultural knowledge exam. For a dictation and a topic quiz the answer you gave is kept too, also what you typed. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it, and whether a word you keep getting wrong has been set aside.{#if OFFLINE_REVIEWS} We keep the schedule before each review so we can put delayed answers in order.{/if}</li>
       <li>The words and phrases you have added to your review, the words you have marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
@@ -63,7 +64,7 @@
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
-      hold except what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it (except what a reviewer’s list entry above says stays), on your <a href="/account" class="text-teal-700 underline">account page</a>.
+      hold except {#if !isSwitchedOff('/classes')}private class codes and {/if}what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it (except what a reviewer’s list entry above says stays), on your <a href="/account" class="text-teal-700 underline">account page</a>.
     </p>
   </section>
 
