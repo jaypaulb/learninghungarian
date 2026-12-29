@@ -108,7 +108,7 @@
 
   {#snippet lessons()}
     <p>
-      <a href="/learn" class={link}>Learn</a> lists every lesson, from A1 to B2. A lesson explains one topic,
+      <a href="/learn" class={link}>Learn</a> lists every lesson, from A1 to B2, and the first ones at C1. A lesson explains one topic,
       then gives you exercises on it. Your answer is checked at once. If the word is right but an accent is
       missing, the exercise says so.
     </p>

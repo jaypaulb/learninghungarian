@@ -1,0 +1,183 @@
+id: c1-long-noun-phrases
+title: "Long phrases before the noun"
+version: 2
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Take a long phrase before a noun apart and say who does what
+  - Turn a clause with aki or amely into a phrase before the noun
+  - Link a noun with a case ending to the next noun with való (a munkához való jog)
+  - Recognise történő in official Hungarian
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-complex-sentences]
+sources:
+  - "ECL Hungarian C1 sample paper, reading (ecl.hu, sample papers)"
+  - "Origó Hungarian C1 sample paper, written part (onyc.hu, sample papers)"
+  - "A magyar nyelv értelmező szótára (Akadémiai Kiadó, 1959–1962; ertelmezo.oszk.hu), entry “való”"
+defaultSkills: [long-noun-phrases]
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        News reports and official texts pack a whole clause in front of a noun.
+        English says 'the doctors working in the building renovated last year';
+        Hungarian puts everything before doctors: a tavaly felújított épületben
+        dolgozó orvosok. Read it from the end. First find the noun the phrase is
+        about (orvosok, doctors). Then find the word before it that comes from a
+        verb: -ó, -ő for what is going on (dolgozó, working), -t, -tt for what
+        is complete. The completed form often describes what something
+        underwent: a felújított épület (the renovated building). With some verbs
+        it describes what happened to the subject itself: a tegnap érkezett
+        levél (the letter that arrived yesterday). For the person who performed
+        a past action, you can keep the relative clause: a nő, aki levelet írt
+        (the woman who wrote a letter). Look to the left of that verb form for
+        the words that complete its meaning, such as where, when or by whom
+        (által, by). One such phrase can sit inside another, as here: the
+        building has a description of its own.
+  - type: table
+    lang: [hu, en]
+    payload:
+      headers: ["The phrase grows", "Meaning"]
+      audioColumns: [0]
+      rows:
+        - ["a levél", "the letter"]
+        - ["a tegnap érkezett levél", "the letter that arrived yesterday"]
+        - ["a tegnap az irodába érkezett levél", "the letter that arrived at the office yesterday"]
+        - ["a terv", "the plan"]
+        - ["a tanács által elfogadott terv", "the plan adopted by the council"]
+        - ["a tanács által tavaly elfogadott terv", "the plan adopted by the council last year"]
+  - type: prose
+    payload:
+      text: >-
+        A noun with a case ending cannot normally stand directly before another noun as
+        its description. The word való links the two: joga van a munkához (he
+        has a right to work) becomes a munkához való jog (the right to work).
+        Való has no translation of its own here. In official texts you will
+        also meet történő (taking place) in the same position: a vonattal
+        történő utazás (travel by train). You only need to recognise that
+        one; a vonatozás or a vonatos utazás is shorter and more natural.
+  - type: callout
+    payload:
+      text: >-
+        The ending the sentence needs goes on the last noun. The verb form in front of it, and the words that belong to that form, do not change: a tegnap érkezett levelet (the letter that
+        arrived yesterday, as object), a tegnap érkezett levelekben (in the
+        letters that arrived yesterday).
+  - type: example
+    payload:
+      hungarian: "A tavaly felújított épületben dolgozó orvosok elégedettek."
+      english: "The doctors working in the building renovated last year are satisfied."
+  - type: example
+    payload:
+      hungarian: "A tiszta vízhez való hozzáférés alapvető jog."
+      english: "Access to clean water is a basic right."
+srsItems:
+  - id: "vocab:hozzaferes"
+    payload: { front: "hozzáférés", back: "access (to: -hoz, -hez, -höz)" }
+  - id: "vocab:alapveto"
+    payload: { front: "alapvető", back: "basic, fundamental" }
+  - id: "vocab:elfogadott-terv"
+    payload: { front: "elfogadott terv", back: "adopted plan, a plan that has been accepted" }
+  - id: "vocab:munkahoz-valo-jog"
+    payload: { front: "a munkához való jog", back: "the right to work" }
+  - id: "grammar:nested-noun-phrase"
+    payload: { front: "the doctors working in the building renovated last year", back: "a tavaly felújított épületben dolgozó orvosok" }
+  - id: "grammar:altal-noun-phrase"
+    payload: { front: "the plan adopted by the council", back: "a tanács által elfogadott terv" }
+  - id: "grammar:valo-link"
+    payload: { front: "access to clean water", back: "a tiszta vízhez való hozzáférés" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:nested-noun-phrase"]
+    lang: { prompt: quoted, options: en }
+    payload:
+      prompt: "'A tavaly felújított épületben dolgozó orvosok elégedettek.' What happened last year?"
+      options: ["The building was renovated.", "The doctors started work.", "The doctors were satisfied."]
+      correctIndex: 0
+  - id: ex2
+    type: mcq
+    lang: { prompt: quoted, options: en }
+    payload:
+      prompt: "In an official text you read 'a vonattal történő utazás'. What does it mean?"
+      options: ["travel by train", "the history of the train", "what happened to the train"]
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:munkahoz-valo-jog"]
+    payload:
+      prompt: "a munkához ___ jog (the right to work)"
+      options: ["való", "által", "szóló"]
+      correct: "való"
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:altal-noun-phrase", "vocab:elfogadott-terv"]
+    payload:
+      prompt: "a tanács ___ elfogadott terv (the plan adopted by the council)"
+      answer: "által"
+      hint: "one word starting with á-: 'by', for the one who did it"
+      translation: "the plan adopted by the council"
+  - id: ex5
+    type: transform
+    payload:
+      instruction: "Turn the clause into a phrase before the noun. Start with the article, keep tegnap and use the verb as it is, without adding a prefix."
+      prompt: "a levél, amely tegnap érkezett"
+      answer: "a tegnap érkezett levél"
+      translation: "the letter that arrived yesterday"
+  - id: ex6
+    type: transform
+    payload:
+      instruction: "Turn the clause into a phrase before the noun. Start with the article and use the -ó, -ő form of the verb."
+      prompt: "a nő, aki az ablaknál ül"
+      answer: "az ablaknál ülő nő"
+      translation: "the woman who is sitting by the window"
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:nested-noun-phrase"]
+    payload:
+      words: ["épületben", "a", "orvosok", "felújított", "dolgozó", "tavaly"]
+      answer: "a tavaly felújított épületben dolgozó orvosok"
+      translation: "the doctors working in the building renovated last year"
+  - id: ex8
+    type: dialogue
+    srs: ["grammar:altal-noun-phrase", "grammar:valo-link", "vocab:hozzaferes"]
+    payload:
+      intro: "Anna is teaching Paul to take the long phrases of a news report apart (informal). Fill each gap with one word. In the first two, use the verb of the phrase in neutral word order; in the last, the linking word that starts with v-."
+      gaps:
+        - before: "Paul: Hogyan mondanád egyszerűbben, hogy a folyó mellett élő emberek? Anna: Azok az emberek, akik a folyó mellett"
+          answer: "élnek"
+          after: "."
+          translation: "How would you say 'the people living by the river' more simply? — The people who live by the river. (él, present tense)"
+        - before: "Paul: És azt, hogy a tanács által elfogadott terv? Anna: Az a terv, amelyet a tanács"
+          answer: "elfogadott"
+          after: "."
+          translation: "And 'the plan adopted by the council'? — The plan that the council adopted."
+        - before: "Paul: Mit jelent az, hogy a tiszta vízhez"
+          answer: "való"
+          after: "hozzáférés? Anna: Azt, hogy az ember hozzájut a tiszta vízhez."
+          translation: "What does access to clean water mean? — That people can get clean water."
+  - id: ex9
+    type: listening
+    payload:
+      audioText: "A tegnap este balesetet szenvedett sofőr már jobban van."
+      mode: meaning
+      options:
+        - "The driver who had an accident last night is better now."
+        - "The driver caused an accident last night and drove on."
+        - "The driver is well, but he will not drive last night's bus again."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["grammar:valo-link", "vocab:alapveto"]
+    payload:
+      promptText: "A tiszta vízhez való hozzáférés alapvető jog."
+      expected: "A tiszta vízhez való hozzáférés alapvető jog."
+      translation: "Access to clean water is a basic right."
+links:
+  grammar: [participles]
+  drills: [drill-participles]

@@ -140,6 +140,10 @@ Each week contains **one primary lesson** that can be:
 | 51 | Lesson 51 | Advanced Review & Self-Assessment | Comprehensive testing, gap analysis |
 | 52 | Lesson 52 | Capstone: Full Conversation Simulation | Extended role-play, fluency demonstration |
 
+### Beyond B2: the C1 track
+
+B2 stays the goal of the course. C1 is an extra: 16 lessons in four modules, 20 texts and a checkpoint, planned in the [agreed outline](https://github.com/jaypaulb/learninghungarian/issues/193#issuecomment-8170623373) on issue 193. The first module, "How written Hungarian is built" (`app/content/C1/written-hungarian/`), is written. C1 counts towards a learner's level only once its checkpoint exists.
+
 ---
 
 ## Interactive Exercise Types
