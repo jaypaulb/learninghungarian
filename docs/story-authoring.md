@@ -415,21 +415,16 @@ Use a worktree with `scripts/dev-setup.sh` complete and access to the private au
 (cd app && npm run audio:pull)
 ```
 
-On the shared development host, build the sample and start this worktree’s test stack through the gate. This replaces any test stack running in this worktree. Leave the production switches alone.
+Build the sample and start this worktree’s test stack. This replaces any test stack running in this worktree. Leave the production switches alone.
 
 ```bash
-gate="$HOME/Documents/magyarul-expansion-epic/queue-and-follow.sh"
-log=$(mktemp /tmp/podcast-sample.XXXXXXXX)
-HOST_LOW=1 "$gate" start "$log" bash -ec '
-  source scripts/dev-env.sh
-  export PODCAST_DIR="$LH_ROOT/app/dist-audio/sample"
-  (cd app && npm run podcast:build -- 5)
-  PUBLIC_FEATURES=read,podcast scripts/test-stack.sh up
-'
-"$gate" wait "$log"
+source scripts/dev-env.sh
+export PODCAST_DIR="$LH_ROOT/app/dist-audio/sample"
+(cd app && npm run podcast:build -- 5)
+PUBLIC_FEATURES=read,podcast scripts/test-stack.sh up
 ```
 
-If still queued, repeat `"$gate" wait "$log"` until the last line says `GATE EXIT 0`. From another shell in the same worktree, print the two subscription URLs and check each returns five items. Keep the same `LH_PORT` override in both shells if you set one.
+From another shell in the same worktree, print the two subscription URLs and check each returns five items. Keep the same `LH_PORT` override in both shells if you set one.
 
 ```bash
 source scripts/dev-env.sh
