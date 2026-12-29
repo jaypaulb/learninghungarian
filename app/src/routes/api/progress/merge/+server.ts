@@ -2,7 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { hasProgress, mergeEvents } from '$lib/server/progress/merge';
-import { readEventOptions } from '$lib/server/progress/attempt-log';
+import { eventTime, readEventOptions } from '$lib/server/progress/attempt-log';
 import { EXERCISE_ID_MAX, GUEST_BATCH } from '$lib/guest-progress';
 
 const body = z.object({
@@ -12,11 +12,8 @@ const body = z.object({
         // Postgres refuses NUL, which would abort the whole batch
         exerciseId: z.string().max(EXERCISE_ID_MAX).refine((s) => !s.includes('\0')),
         result: z.enum(['correct', 'accent', 'wrong']),
-        eventId: z.string().uuid(),
-        occurredAt: z
-          .string()
-          .datetime({ offset: true })
-          .refine((s) => Number.isFinite(Date.parse(s))),
+        eventId: z.guid(),
+        occurredAt: eventTime,
         selfGraded: z.enum(['hard', 'easy']).optional()
       })
     )
