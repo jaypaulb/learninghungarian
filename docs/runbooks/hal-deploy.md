@@ -186,10 +186,8 @@ first" and mark another word's forms only where the rows of revision 9 say so.
 
 Migrations only add, so an older image can usually run on the newer database and nobody loses an answer.
 
-**Not after a release that added grammar pages** (releases 3 and 4 did): the older image's content import
-refuses to start while the database holds a published grammar page it has no file for, so that an address once
-published never vanishes by mistake. The site then stays down. Go back with the database dump as well (the last
-part of this section); learners lose what they did after the switch.
+**After a release that added grammar pages** (releases 3 and 4 did) one more step is needed, below, between
+stopping the site and starting the old image.
 
 Set `STAMP` to
 the one from step 2, from before the switch, and look at what it holds:
@@ -204,6 +202,22 @@ from before FSRS, use the next section for this step.)
 ```bash
 on 'docker stop nyolc'
 ```
+
+If the newer version added grammar pages, set the ones the old image does not have to draft. **The guard this
+gets past is on purpose, do not remove it:** the content import refuses to start while the database holds a
+published grammar page it has no file for, so that an address once published never vanishes by mistake.
+Without this step the old site stays down. The old import then removes those rows and the next release brings
+them back; no learner data hangs on them, and everything learners did stays.
+
+```bash
+ids=$(on "docker run --rm --entrypoint ls '$IMG:before-$STAMP' content/grammar" | sed -n 's/\.yaml$//p' | sed "s/.*/'&'/" | paste -sd,)
+[ -n "$ids" ] && admin_sql <<SQL
+\c nyolc
+UPDATE grammar_topics SET status = 'draft' WHERE id NOT IN ($ids);
+SQL
+```
+
+While the old version runs, what only the newer one has (its pages, new stories and drills) answers "not found".
 
 Put the old image and compose file back, and start:
 
@@ -220,7 +234,7 @@ another image came up.
 Features of the newer version stop, and their data stays for the next release: passkeys, for example, cannot be
 used until then, while passwords still can. Remove old `before-` images and backup folders once nobody needs them.
 
-If the database itself is damaged, or the older image refuses to start on it (above), put the dump back as well, after stopping the site and before starting
+If the database itself is damaged, or the older image still refuses to start on it, put the dump back as well, after stopping the site and before starting
 it. Everything since the dump is then lost to learners, new accounts included. The damaged database is kept
 under a new name each time, so this can be repeated:
 
