@@ -1,6 +1,6 @@
 id: institutions
 title: { en: "Parliament, the President and the Government", hu: "Az Alaptörvény alapvető intézményei" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -48,3 +48,228 @@ words:
   - { hu: "önkormányzat", en: "local government" }
   - { hu: "polgármester", en: "mayor" }
   - { hu: "hatályba lép", en: "to come into force" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  guide-p45: { title: "Official study guide (Budapest Government Office, September 2026), page 45", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=45" }
+  guide-p37: { title: "Official study guide (Budapest Government Office, September 2026), page 37", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=37" }
+  guide-p38: { title: "Official study guide (Budapest Government Office, September 2026), page 38", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=38" }
+  guide-p40: { title: "Official study guide (Budapest Government Office, September 2026), page 40", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=40" }
+  guide-p36: { title: "Official study guide (Budapest Government Office, September 2026), page 36", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=36" }
+questions:
+  - id: institutions-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p45]
+    explanation: "The Fundamental Law says that Hungary is a republic."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi Magyarország államformája?"
+      translation: "What is the form of government of Hungary? (empire / kingdom / principality / republic)"
+      options: ["császárság", "királyság", "hercegség", "köztársaság"]
+      correctIndex: 3
+  - id: institutions-02
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p37]
+    explanation: "Regular elections to Parliament are held every four years, in April or May. An early election is possible."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány évre választják az országgyűlési képviselőket?"
+      translation: "For how many years are the members of Parliament elected? (two years / five years / seven years / four years)"
+      options: ["két évre", "öt évre", "hét évre", "négy évre"]
+      correctIndex: 3
+  - id: institutions-03
+    type: dropdown
+    points: 2
+    sources: [guide-p38]
+    explanation: "The prime minister ('miniszterelnök') leads the Government."
+    payload:
+      prompt: "A Kormány vezetője ___."
+      translation: "The head of the Government is ___. (the prime minister / the speaker of Parliament / the president of the republic)"
+      options: ["a miniszterelnök", "az Országgyűlés elnöke", "a köztársasági elnök"]
+      correct: "a miniszterelnök"
+  - id: institutions-04
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p40]
+    explanation: "The president of the republic is the head of state and expresses the unity of the nation."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki Magyarország államfője?"
+      translation: "Who is the head of state of Hungary? (the prime minister / the mayor of Budapest / the president of the Constitutional Court / the president of the republic)"
+      options: ["a miniszterelnök", "Budapest főpolgármestere", "az Alkotmánybíróság elnöke", "a köztársasági elnök"]
+      correctIndex: 3
+  - id: institutions-05
+    type: mcq
+    points: 2
+    sources: [guide-p36]
+    explanation: "Parliament adopted it on 18 April 2011, and it came into force on 1 January 2012."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor lépett hatályba Magyarország Alaptörvénye?"
+      translation: "When did the Fundamental Law of Hungary come into force? (on 23 October 1989 / on 2 May 1990 / on 1 May 2004 / on 1 January 2012)"
+      options: ["1989. október 23-án", "1990. május 2-án", "2004. május 1-jén", "2012. január 1-jén"]
+      correctIndex: 3
+  - id: institutions-06
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p37, guide-p38]
+    explanation: "Parliament makes the laws, the president signs them, and the Government directs the public administration. The members of Parliament are elected by the voters."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki mit csinál? Párosítsa össze!"
+      translation: "Who does what? Match them. Parliament / the Government / the president of the republic. Choices: elects the members of Parliament / adopts the laws / directs the public administration / signs the laws."
+      left: ["az Országgyűlés", "a Kormány", "a köztársasági elnök"]
+      right: ["megválasztja a képviselőket", "elfogadja a törvényeket", "irányítja a közigazgatást", "aláírja a törvényeket"]
+      pairs: [[0, 1], [1, 2], [2, 3]]
+  - id: institutions-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p37]
+    explanation: "There are 199 members of Parliament."
+    payload:
+      prompt: "Az Országgyűlésnek ___ tagja van."
+      translation: "Parliament has ___ members."
+      answer: "199"
+      accept: ["százkilencvenkilenc", "egyszázkilencvenkilenc"]
+  - id: institutions-08
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Members of Parliament: four years. President: five years. Commissioner for fundamental rights: six years."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Hány évre választják őket? Párosítsa össze!"
+      translation: "For how many years are they elected? Match them. the members of Parliament / the president of the republic / the commissioner for fundamental rights. Choices: for six years / for ten years / for five years / for four years."
+      left: ["az országgyűlési képviselők", "a köztársasági elnök", "az alapvető jogok biztosa"]
+      right: ["hat évre", "tíz évre", "öt évre", "négy évre"]
+      pairs: [[0, 3], [1, 2], [2, 0]]
+  - id: institutions-09
+    type: fill_blank
+    points: 3
+    sources: [guide-p36]
+    explanation: "The 'Alaptörvény' (Fundamental Law) stands above all other laws."
+    payload:
+      prompt: "Magyarország alkotmányának a neve: ___."
+      translation: "The name of the constitution of Hungary is ___."
+      answer: "Alaptörvény"
+      accept: ["az Alaptörvény", "Magyarország Alaptörvénye"]
+  - id: institutions-10
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The Curia is the highest court, the Constitutional Court is the main protector of the Fundamental Law, and the armed forces defend the country."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mi igaz ezekre az intézményekre? Párosítsa össze!"
+      translation: "What is true of these institutions? Match them. the Curia / the Constitutional Court / the Hungarian armed forces. Choices: It elects the prime minister / It is the highest court / It defends the country by military force / It is the principal body protecting the Fundamental Law."
+      left: ["a Kúria", "az Alkotmánybíróság", "a Magyar Honvédség"]
+      right: ["Megválasztja a miniszterelnököt.", "Ez a legfőbb bíróság.", "Katonai erővel védi az országot.", "Ez az Alaptörvény védelmének legfőbb szerve."]
+      pairs: [[0, 1], [1, 3], [2, 2]]
+  - id: institutions-11
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p38]
+    explanation: "Parliament elects the prime minister, normally on the proposal of the president of the republic."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki választja meg a miniszterelnököt?"
+      translation: "Who elects the prime minister? (the mayors / Parliament / the judges / the ministers)"
+      options: ["a polgármesterek", "az Országgyűlés", "a bírák", "a miniszterek"]
+      correctIndex: 1
+  - id: institutions-12
+    type: dropdown
+    points: 2
+    sources: [fundamental-law, guide-p40]
+    explanation: "The president of the republic is the commander-in-chief, but the Government directs the work of the armed forces."
+    payload:
+      prompt: "A Magyar Honvédség főparancsnoka ___."
+      translation: "The commander-in-chief of the Hungarian armed forces is ___. (the president of the republic / the speaker of Parliament / the prime minister)"
+      options: ["a köztársasági elnök", "az Országgyűlés elnöke", "a miniszterelnök"]
+      correct: "a köztársasági elnök"
+  - id: institutions-13
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Any Hungarian citizen who has turned 35 can be elected president."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Legalább hány éves az a magyar állampolgár, akit köztársasági elnöknek lehet választani?"
+      translation: "How old must a Hungarian citizen be, at least, to be elected president of the republic? (thirty-five / twenty-one / fifty / eighteen)"
+      options: ["harmincöt", "huszonegy", "ötven", "tizennyolc"]
+      correctIndex: 0
+  - id: institutions-14
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p38]
+    explanation: "The members of the Government are the prime minister and the ministers."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kik a Kormány tagjai?"
+      translation: "Who are the members of the Government? (the judges / the mayors / the members of Parliament / the prime minister and the ministers)"
+      options: ["a bírák", "a polgármesterek", "az országgyűlési képviselők", "a miniszterelnök és a miniszterek"]
+      correctIndex: 3
+  - id: institutions-15
+    type: mcq
+    points: 2
+    sources: [fundamental-law, guide-p37]
+    explanation: "Parliament adopts the budget ('költségvetés')."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki fogadja el Magyarország központi költségvetését?"
+      translation: "Who adopts the central budget of Hungary? (the Hungarian armed forces / Parliament / the president of the republic / the Constitutional Court)"
+      options: ["a Magyar Honvédség", "az Országgyűlés", "a köztársasági elnök", "az Alkotmánybíróság"]
+      correctIndex: 1
+  - id: institutions-16
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law, guide-p40]
+    explanation: "The normal term of the president is five years. They can be re-elected once."
+    payload:
+      prompt: "A köztársasági elnököt általában ___ évre választják."
+      translation: "The president of the republic is normally elected for ___ years."
+      answer: "öt"
+      accept: ["5"]
+  - id: institutions-17
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p38]
+    explanation: "The prime minister leads the Government, members of Parliament vote on the laws, and the courts decide in criminal cases. Ministers are appointed by the president of the republic."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik feladat melyik tisztséghez tartozik? Párosítsa össze!"
+      translation: "Which task belongs to which office? Match them. prime minister / member of Parliament / judge. Choices: leading the Government / deciding in criminal cases / appointing the ministers / voting on the laws."
+      left: ["miniszterelnök", "országgyűlési képviselő", "bíró"]
+      right: ["a Kormány vezetése", "döntés büntetőügyekben", "a miniszterek kinevezése", "szavazás a törvényekről"]
+      pairs: [[0, 0], [1, 3], [2, 1]]
+  - id: institutions-18
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "Two thirds ('kétharmad') of all members of Parliament must vote for the amendment."
+    payload:
+      prompt: "Az Alaptörvényt csak akkor lehet módosítani, ha az összes képviselőnek legalább a ___ igennel szavaz."
+      translation: "The Fundamental Law can only be amended if at least ___ of all members of Parliament vote yes."
+      answer: "kétharmada"
+      accept: ["két harmada", "2/3-a"]
+  - id: institutions-19
+    type: match
+    points: 3
+    sources: [guide-p37, guide-p40]
+    explanation: "Parliament has 199 members and is elected for four years. The president is elected for five."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szám mit jelent? Párosítsa össze!"
+      translation: "What does each number mean? Match them. 199 / 4 years / 5 years. Choices: the term of the president of the republic / the number of members of Parliament / the number of counties / the term of Parliament."
+      left: ["199", "4 év", "5 év"]
+      right: ["a köztársasági elnök megbízatása", "az országgyűlési képviselők száma", "a megyék száma", "az Országgyűlés megbízatása"]
+      pairs: [[0, 1], [1, 3], [2, 0]]
+  - id: institutions-20
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The highest court is called the 'Kúria'."
+    payload:
+      prompt: "Magyarország legfőbb bírósági szerve a ___."
+      translation: "The highest court of Hungary is the ___."
+      answer: "Kúria"

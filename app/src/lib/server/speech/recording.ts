@@ -2,7 +2,7 @@
 import { error, isHttpError } from '@sveltejs/kit';
 import { MAX_LEARNER_CHARS } from '$lib/conversation';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { transcribe } from './stt';
+import { DailySpeechLimit, transcribe } from './stt';
 
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
 
@@ -23,18 +23,22 @@ export async function recordingForm(userId: string, request: Request) {
   return form;
 }
 
-export async function checkRecording(form: FormData, lesson = false) {
+export async function checkRecording(userId: string, form: FormData, lesson = false) {
   const audio = form.get('audio');
   if (!(audio instanceof Blob)) throw error(400, 'expected multipart { audio }');
   if (audio.size === 0 || audio.size > MAX_AUDIO_BYTES) throw error(400, 'audio must be 1 byte - 2MB');
   const mock = form.get('mockTranscript');
-  return transcribe(audio, typeof mock === 'string' ? mock : undefined, lesson).catch((e) => {
+  return transcribe(userId, audio, typeof mock === 'string' ? mock : undefined, lesson).catch((e) => {
+    if (e instanceof DailySpeechLimit) {
+      const message = "You have used today's speech checking. It comes back tomorrow.";
+      throw error(429, lesson ? message : message + ' Type your reply instead.');
+    }
     if (isHttpError(e, 415)) throw e;
     throw error(503, lesson ? 'Speech checking is unavailable right now.' : 'Speech recognition is unavailable right now. Type your reply instead.');
   });
 }
 
 export async function readRecording(userId: string, request: Request): Promise<string> {
-  const result = await checkRecording(await recordingForm(userId, request));
+  const result = await checkRecording(userId, await recordingForm(userId, request));
   return result.transcript.slice(0, MAX_LEARNER_CHARS);
 }
