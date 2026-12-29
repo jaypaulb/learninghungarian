@@ -58,7 +58,7 @@ function track<T>(work: Promise<T>): Promise<T> {
  * Post an answer in the background. If the request fails it is sent again with the same event, so
  * an answer that did arrive is not counted twice. A learner's answer is also kept on the device until the
  * server has given its verdict, so neither a lost connection nor a reload loses it (`sendWaiting`). One
- * that cannot be kept there (no room, or a review's grade) is held by this page, which says so. A
+ * that cannot be kept there (no room, or offline reviews switched off) is held by this page, which says so. A
  * refusal is final (4xx, such as 409 when another account is signed in now, or the exercise has left the
  * lesson): the answer is dropped. After a 409 the page's data is loaded again, so that it shows the
  * account and exercises there are now. `stored` gets the reply when this page's own request succeeds.
@@ -72,6 +72,13 @@ async function deliver(url: string, body: AnswerEvent & Record<string, unknown>,
   const event = accountId ? { eventId, accountId, url, body, at: Date.now() } : null; // a visitor's is kept in guest-progress.ts
   // Not waited for: a browser that keeps nothing, or is slow about it, must not hold up the answer.
   const kept = event ? keep(event).then(() => true, () => false) : Promise.resolve(false);
+  // Leave a disconnected review to the normal reconnect flush, including when it comes back immediately.
+  if (event && url === '/api/review' && !navigator.onLine && await kept) {
+    inFlight.delete(eventId);
+    left = true;
+    if (navigator.onLine) void sendWaiting(event.accountId);
+    return;
+  }
   let settled = false;
   const failed = async () => {
     if (!(await kept) && event && !settled) hold(event);

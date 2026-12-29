@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { and, eq, sql, type SQLWrapper } from 'drizzle-orm';
+import { and, eq, isNotNull, sql, type SQLWrapper } from 'drizzle-orm';
 import { reviewLog, srsItems, userSrsState } from '$lib/server/db/schema';
-import { convertFromSm2, NEW_CARD, schedule, type CardState, type ReviewRating } from '$lib/engine/scheduler';
+import { OFFLINE_REVIEWS } from '$lib/features';
+import { LEECH_LAPSES, convertFromSm2, NEW_CARD, schedule, type CardState, type ReviewRating } from '$lib/engine/scheduler';
 import type { Tx } from './attempt-log';
 
 /** With the user and the item, this names one card. */
@@ -16,8 +17,6 @@ export const cardWhere = (userId: string, srsItemId: string, key: CardKey) =>
     eq(userSrsState.direction, key.direction)
   );
 
-/** A card with this many wrong answers, ever, is set aside at the next one. */
-export const LEECH_LAPSES = 8;
 /** A word held this long in writing gets a card by ear too. */
 const HEAR_AFTER_DAYS = 7;
 
@@ -57,10 +56,13 @@ async function addAudioCard(tx: Tx, userId: string, srsItemId: string, from: Dat
   });
 }
 
-function cardState(row: typeof userSrsState.$inferSelect): CardState {
+export type StoredCard = Pick<typeof userSrsState.$inferSelect, keyof CardState | 'ease' | 'dueAt' | 'scheduler'>;
+
+export function cardState(row: StoredCard): CardState {
   if (row.scheduler === 'sm2') return convertFromSm2(row);
   // Whatever writes `fsrs` writes these three too.
-  return { ...row, stability: row.stability!, difficulty: row.difficulty!, fsrsState: row.fsrsState! };
+  const { intervalDays, reps, lapses, lastReviewAt } = row;
+  return { intervalDays, reps, lapses, lastReviewAt, stability: row.stability!, difficulty: row.difficulty!, fsrsState: row.fsrsState! };
 }
 
 /**
@@ -78,31 +80,49 @@ export async function scheduleReview(
   occurredAt: Date
 ): Promise<void> {
   const row = (await tx.select().from(userSrsState).where(cardWhere(userId, srsItemId, key)))[0];
-  const previous = row ? cardState(row) : NEW_CARD;
-  const last = previous.lastReviewAt;
-  // An answer given earlier can arrive after a later one. The schedule never goes back in time.
-  const now = last && last > occurredAt ? last : occurredAt;
-  const { card, dueAt } = schedule(previous, rating, now);
+  // The checkpoint on the first later review includes the card's entire pre-switch history.
+  const later = OFFLINE_REVIEWS && row?.lastReviewAt && row.lastReviewAt >= occurredAt
+    ? await tx.select().from(reviewLog).where(and(
+        eq(reviewLog.userId, userId), eq(reviewLog.srsItemId, srsItemId), eq(reviewLog.skill, key.skill),
+        eq(reviewLog.modality, key.modality), eq(reviewLog.direction, key.direction), isNotNull(reviewLog.beforeCard),
+        sql`(${reviewLog.reviewedAt}, ${reviewLog.eventId}) > (${occurredAt.toISOString()}::timestamptz, ${eventId}::uuid)`
+      )).orderBy(reviewLog.reviewedAt, reviewLog.eventId)
+    : [];
+  const before = later[0]?.beforeCard;
+  let previous: CardState = before
+    ? { ...before, lastReviewAt: before.lastReviewAt ? new Date(before.lastReviewAt) : null }
+    : row ? cardState(row) : NEW_CARD;
 
-  const logged = await tx
-    .insert(reviewLog)
-    .values({
-      userId,
-      srsItemId,
-      ...key,
-      rating,
-      eventId,
-      reviewedAt: occurredAt,
+  function step(grade: ReviewRating, at: Date) {
+    const last = previous.lastReviewAt;
+    const now = last && last > at ? last : at;
+    const next = schedule(previous, grade, now);
+    const history = {
+      beforeCard: OFFLINE_REVIEWS ? { ...previous, lastReviewAt: last?.toISOString() ?? null } : null,
       elapsedDays: last && (now.getTime() - last.getTime()) / 864e5,
-      scheduledDays: card.intervalDays
-    })
+      scheduledDays: next.card.intervalDays
+    };
+    // Match the real columns that an in-order review would read back from Postgres.
+    previous = { ...next.card, stability: Math.fround(next.card.stability), difficulty: Math.fround(next.card.difficulty) };
+    return { ...next, history };
+  }
+
+  let result = step(rating, occurredAt);
+  const logged = await tx.insert(reviewLog)
+    .values({ userId, srsItemId, ...key, rating, eventId, reviewedAt: occurredAt, ...result.history })
     .onConflictDoNothing()
     .returning({ id: reviewLog.id });
-  if (logged.length === 0) return;
+  if (!logged.length) return;
 
-  const leech = rating === 1 && card.lapses >= LEECH_LAPSES;
+  let suspendedAt = rating === 1 && result.card.lapses >= LEECH_LAPSES ? occurredAt : null;
+  for (const entry of later) {
+    result = step(entry.rating as ReviewRating, entry.reviewedAt);
+    if (rating === 1 && entry.rating === 1 && result.card.lapses === LEECH_LAPSES) suspendedAt = entry.reviewedAt;
+    await tx.update(reviewLog).set(result.history).where(eq(reviewLog.id, entry.id));
+  }
+  const { card, dueAt } = result;
   // Left out otherwise, so that a right answer in a lesson does not bring a set-aside card back.
-  const next = { ...card, dueAt, scheduler: 'fsrs' as const, ...(leech && { suspendedAt: occurredAt }) };
+  const next = { ...card, dueAt, scheduler: 'fsrs' as const, ...(suspendedAt && { suspendedAt }) };
   await tx
     .insert(userSrsState)
     .values({ userId, srsItemId, ...key, ...next })
@@ -116,5 +136,5 @@ export async function scheduleReview(
       ],
       set: next
     });
-  if (key.modality === 'text' && card.intervalDays >= HEAR_AFTER_DAYS) await addAudioCard(tx, userId, srsItemId, now);
+  if (key.modality === 'text' && card.intervalDays >= HEAR_AFTER_DAYS) await addAudioCard(tx, userId, srsItemId, card.lastReviewAt!);
 }

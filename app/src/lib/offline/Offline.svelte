@@ -8,7 +8,7 @@
   import { env } from '$env/dynamic/public';
   import { NOBODY } from '$lib/account-marker';
   import { sendWaiting } from '$lib/engine/send-answer';
-  import { isCurrent, OFFLINE } from '$lib/features';
+  import { isCurrent, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
   import { isSaved, refreshPages } from './pages';
   import { mayWait, waiting } from './queue';
   import { guestFull, NEEDS_CONNECTION, offline, refreshed, savedHere, unsaved } from './status';
@@ -104,6 +104,7 @@
   // With the AI off these two say so themselves: a connection would not bring it back.
   const needsServer = $derived(
     $offline &&
+      !(OFFLINE_REVIEWS && $page.url.pathname === '/review') &&
       ['/review', '/tutor', '/speak', '/write', '/exams', '/read/paste', '/placement'].some((area) => isCurrent(area, $page.url.pathname)) &&
       !(['/tutor', '/speak'].some((area) => isCurrent(area, $page.url.pathname)) && $page.data.aiAvailable === false)
   );

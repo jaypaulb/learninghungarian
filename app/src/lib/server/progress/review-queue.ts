@@ -5,10 +5,12 @@ import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, srsItems, userSrsState } from '$lib/server/db/schema';
 import { examplesFor } from '$lib/server/dict/examples';
 import { liveEntries, liveForms } from '$lib/server/dict/live';
+import { OFFLINE_REVIEWS } from '$lib/features';
+import { cardState, type StoredCard } from './schedule-review';
 import { dueToday } from './review-cap';
 
 type Payload = { front: string; back: string; audioUrl?: string; oneVoice?: boolean };
-type Row = { srs_item_id: string; skill: string; modality: string; direction: string; payload: Payload; kind: string; entry_id: number | null };
+type Row = StoredCard & { srs_item_id: string; skill: string; modality: string; direction: string; payload: Payload; kind: string; entry_id: number | null };
 
 /** The word's dictionary entry, if it is still there, with every spelling of it that can be trusted. */
 async function word(entryId: number) {
@@ -39,7 +41,7 @@ export async function reviewQueue(userId: string, limit?: number) {
   const meanings = due.filter((r) => r.kind !== 'grammar').map((r) => r.payload.back);
   const cards = await Promise.all(
     due.slice(0, Math.min(today, limit ?? today)).map(async (r) => {
-      const card = { srsItemId: r.srs_item_id, skill: r.skill, modality: r.modality, direction: r.direction, payload: r.payload };
+      const card = { state: OFFLINE_REVIEWS ? cardState(r) : undefined, srsItemId: r.srs_item_id, skill: r.skill, modality: r.modality, direction: r.direction, payload: r.payload };
       if (r.modality === 'audio' && r.payload.audioUrl) {
         const options = r.direction === 'recognition' ? meaningOptions(r.payload.back, meanings) : null;
         return options ? { ...card, type: 'choice' as const, options } : { ...card, type: 'dictation' as const };

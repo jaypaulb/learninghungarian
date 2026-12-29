@@ -44,6 +44,7 @@ export const DESTINATIONS = destinationsFor(env.PUBLIC_FEATURES);
  */
 export const hasOffline = (publicFeatures = '') => publicFeatures.split(',').some((s) => s.trim().toLowerCase() === 'offline');
 export const OFFLINE = hasOffline(env.PUBLIC_FEATURES);
+export const OFFLINE_REVIEWS = OFFLINE && !!env.PUBLIC_FEATURES?.split(',').some((s) => s.trim().toLowerCase() === 'offline-reviews');
 export const MENU = menuFor(DESTINATIONS);
 export const MORE = { href: '/more', label: 'More', hu: 'Továbbiak' };
 

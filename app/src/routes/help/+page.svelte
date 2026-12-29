@@ -3,7 +3,7 @@
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
-  import { isSwitchedOff, MENU, OFFLINE } from '$lib/features';
+  import { isSwitchedOff, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 
@@ -31,6 +31,7 @@
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
+    ...(OFFLINE_REVIEWS ? [['offline-reviews', 'Offline reviews']] : []),
     ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
@@ -218,8 +219,7 @@
       <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it, and a real-life dialogue is kept in both voices.{/if}
     </p>
     <p>
-      Answers you give without a connection are kept on the device and sent when you are connected again. Review,
-      looking up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
+      Answers you give without a connection are kept on the device and sent when you are connected again. {OFFLINE_REVIEWS ? 'Looking' : 'Review, looking'} up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
       any answers that have not been sent.
     </p>
     <p>
@@ -307,6 +307,21 @@
     </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
+  {#if OFFLINE_REVIEWS}
+    <section aria-labelledby="offline-reviews" class="mt-10 border-t border-line pt-6">
+      <h2 id="offline-reviews" class="scroll-mt-4 text-lg font-semibold text-text-strong">Offline reviews</h2>
+      <p class="mt-3 leading-relaxed">
+        Before you leave, open <a href="/review" class={link}>Review</a> while signed in and press “Save for offline”.
+        That saves the cards due now, up to your daily limit, with their recordings. Open Review from
+        <a href="/offline" class={link}>Saved for offline</a> to practise without a connection.
+      </p>
+      <p class="mt-3 leading-relaxed">
+        Your device works out when each card comes back. Reconnect before signing out so your answers reach your account.
+        If you used two devices, the site puts both sets of answers in time order. Open Review online for the updated cards.
+        You need a connection to bring back a word that was set aside.
+      </p>
+    </section>
+  {/if}
 
   {#if read}
     {#snippet reading()}
