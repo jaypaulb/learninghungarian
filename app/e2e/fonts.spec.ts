@@ -37,6 +37,15 @@ test('a Hungarian heading is drawn in Inter from this site, with no request to a
   expect(urls.filter((url) => /^https?:/.test(url) && !url.startsWith(baseURL!))).toEqual([]);
 });
 
+test('the alphabet lesson, which shows ˝ on its own, does not fetch the 82 KB Latin Extended file', async ({ page }) => {
+  const fonts = new Set<string>();
+  page.on('request', (r) => r.resourceType() === 'font' && fonts.add(new URL(r.url()).pathname.split('/').pop()!.split('.')[0]));
+  await page.goto('/learn/a1-alphabet');
+  await expect(page.getByText('˝').first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect([...fonts].sort()).toEqual(['inter-hungarian-wght-normal', 'inter-latin-wght-normal']);
+});
+
 test('until Inter has loaded, text is as wide as Inter, so that the page hardly moves', async ({ playwright, baseURL }) => {
   // The whole browser: the headless shell of the other tests rounds the width of each letter.
   const browser = await playwright.chromium.launch({ channel: 'chromium', args: ['--mute-audio', '--disable-audio-output'] });
