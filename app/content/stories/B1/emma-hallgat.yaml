@@ -1,0 +1,406 @@
+id: story-emma-hallgat
+title: "Emma hallgat"
+titleEn: "Emma says nothing"
+level: B1
+series: budapest
+position: 60
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["hang", "hallgat", "megbeszélés", "titok", "bólint"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Emma reggel jó reggelt akar mondani, de nem tud. Nincs hangja!"
+    en: "In the morning Emma wants to say good morning, but she can't. She has no voice!"
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "akar", g: "wants", lemma: "akar" }
+      - { t: "mondani", g: "to say", lemma: "mond", parts: ["mond", "ani"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tud", g: "can", lemma: "tud" }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "hangja", g: "her voice", lemma: "hang", parts: ["hang", "ja"] }
+  - id: s2
+    hu: "– Három napig egy szót se! – mondja az orvos. Emma bólint."
+    en: "\"Not a word for three days!\" says the doctor. Emma nods."
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "se", g: "not even", lemma: "se" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "bólint", g: "nods", lemma: "bólint" }
+  - id: s3
+    hu: "Egy papírra ezt írja: „Nincs hangom.” De a papír otthon marad a konyhaasztalon."
+    en: "She writes on a piece of paper: \"I have no voice.\" But the paper stays at home on the kitchen table."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "papírra", g: "on a piece of paper", lemma: "papír", parts: ["papír", "ra"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "írja", g: "she writes", lemma: "ír" }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "hangom", g: "my voice", lemma: "hang", parts: ["hang", "om"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "marad", g: "stays", lemma: "marad" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhaasztalon", g: "on the kitchen table", lemma: "konyhaasztal", parts: ["konyhaasztal", "on"], checked: "konyha (kitchen) and asztal (table), one word" }
+  - id: s4
+    hu: "Az irodában fontos megbeszélés van. Bíró úr házat akar. Nagyon gazdag, és nagyon sokat beszél."
+    en: "There is an important meeting at the office. Mr Bíró wants a house. He is very rich, and he talks a lot."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "megbeszélés", g: "meeting", lemma: "megbeszélés" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Bíró", g: "Bíró", name: true, checked: "the surname of the client" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "házat", g: "house (object)", lemma: "ház", parts: ["ház", "at"] }
+      - { t: "akar", g: "wants", lemma: "akar" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "gazdag", g: "rich", lemma: "gazdag" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "beszél", g: "talks", lemma: "beszél" }
+  - id: s5
+    hu: "– Húsz szobát kérek! – mondja. Szabó úr Emmára néz. Emma nem szól semmit."
+    en: "\"I'd like twenty rooms!\" he says. Mr Szabó looks at Emma. Emma says nothing."
+    tokens:
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "szobát", g: "rooms (object)", lemma: "szoba", parts: ["szobá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Emmára", g: "at Emma", name: true }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szól", g: "says", lemma: "szól" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s6
+    hu: "– Jó, talán a húsz egy kicsit sok – mondja Bíró úr. – Legyen tíz! Emma hallgat."
+    en: "\"All right, perhaps twenty is a bit much,\" says Mr Bíró. \"Make it ten!\" Emma is silent."
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "talán", g: "perhaps", lemma: "talán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "sok", g: "too much (many)", lemma: "sok" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Bíró", g: "Bíró", name: true, checked: "the surname of the client" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Legyen", g: "let it be", lemma: "lesz" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "hallgat", g: "says nothing", lemma: "hallgat" }
+  - id: s7
+    hu: "– Öt? – kérdezi Bíró úr. Emma köhög egy kicsit. – Igaza van – mondja Bíró úr. – A gyerekeim már nem laknak otthon. Három elég."
+    en: "\"Five?\" asks Mr Bíró. Emma coughs a little. \"You're right,\" says Mr Bíró. \"My children don't live at home any more. Three is enough.\""
+    tokens:
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Bíró", g: "Bíró", name: true, checked: "the surname of the client" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "köhög", g: "coughs", lemma: "köhög" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Igaza", g: "right (igaza van: you are right)", lemma: "igaz", parts: ["Igaz", "a"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Bíró", g: "Bíró", name: true, checked: "the surname of the client" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekeim", g: "my children", lemma: "gyerek", parts: ["gyerek", "eim"] }
+      - { t: "már", g: "any more (with nem)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "laknak", g: "live", lemma: "lakik", parts: ["lak", "nak"] }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+  - id: s8
+    hu: "Délután két kolléga vitatkozik. Az egyik ki akarja nyitni az ablakot, a másik nem. – Te mit gondolsz, Emma?"
+    en: "In the afternoon two colleagues are arguing. One of them wants to open the window, but the other does not. \"What do you think, Emma?\""
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kolléga", g: "colleague", lemma: "kolléga" }
+      - { t: "vitatkozik", g: "are arguing", lemma: "vitatkozik" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one", lemma: "egyik" }
+      - { t: "ki", g: "(part of the verb: open)", lemma: "ki", pos: "adv" }
+      - { t: "akarja", g: "wants", lemma: "akar" }
+      - { t: "nyitni", g: "to open", lemma: "nyit", parts: ["nyit", "ni"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakot", g: "window (object)", lemma: "ablak", parts: ["ablak", "ot"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "gondolsz", g: "do you think", lemma: "gondol", parts: ["gondol", "sz"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s9
+    hu: "Emma nem szól semmit. Kinyitja az ablakot, és odaadja a sálját a másiknak."
+    en: "Emma says nothing. She opens the window and gives her scarf to the other one."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szól", g: "says", lemma: "szól" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "Kinyitja", g: "opens", lemma: "kinyit", parts: ["Kinyit", "ja"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakot", g: "window (object)", lemma: "ablak", parts: ["ablak", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "odaadja", g: "gives (it)", lemma: "odaad", parts: ["odaad", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sálját", g: "her scarf (object)", lemma: "sál", parts: ["sál", "já", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másiknak", g: "to the other one", lemma: "másik", parts: ["másik", "nak"] }
+  - id: s10
+    hu: "Egy fiatal kolléganő Emma mellé ül, és a barátjáról beszél. Fél óráig mesél, és Emma csak bólint. – Köszönöm! – mondja végül a lány. – Te vagy az első, aki nem ad tanácsot."
+    en: "A young colleague sits down beside Emma and talks about her boyfriend. She talks for half an hour, and Emma only nods. \"Thank you!\" says the girl in the end. \"You're the first one who doesn't give me advice.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "kolléganő", g: "colleague (a woman)", lemma: "kolléganő", checked: "kolléga (colleague) and nő (woman), one word" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "mellé", g: "beside", lemma: "mellé" }
+      - { t: "ül", g: "sits down", lemma: "ül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "barátjáról", g: "about her boyfriend", lemma: "barát", parts: ["barát", "já", "ról"] }
+      - { t: "beszél", g: "talks", lemma: "beszél" }
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "óráig", g: "for (half an) hour", lemma: "óra", parts: ["órá", "ig"] }
+      - { t: "mesél", g: "tells (her) about it", lemma: "mesél" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "bólint", g: "nods", lemma: "bólint" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ad", g: "gives", lemma: "ad" }
+      - { t: "tanácsot", g: "advice (object)", lemma: "tanács", parts: ["tanács", "ot"] }
+  - id: s11
+    hu: "Másnap már hárman várnak Emma asztala előtt. – Milyen okos! – mondja valaki a folyosón. – Keveset beszél, de mindent ért."
+    en: "The next day three people are already waiting in front of Emma's desk. \"How clever she is!\" says somebody in the corridor. \"She doesn't say much, but she understands everything.\""
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "hárman", g: "three people", lemma: "hárman" }
+      - { t: "várnak", g: "are waiting", lemma: "vár", parts: ["vár", "nak"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "asztala", g: "her desk (table)", lemma: "asztal", parts: ["asztal", "a"] }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "Milyen", g: "how", lemma: "milyen" }
+      - { t: "okos", g: "clever", lemma: "okos" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "folyosón", g: "in the corridor", lemma: "folyosó", parts: ["folyosó", "n"] }
+      - { t: "Keveset", g: "little", lemma: "kevés", parts: ["Keves", "et"] }
+      - { t: "beszél", g: "talks", lemma: "beszél" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "ért", g: "understands", lemma: "ért" }
+  - id: s12
+    hu: "Otthon Lili is örül. – Anya, ehetek még egy csokoládét? Nem mondasz nemet? Köszönöm!"
+    en: "At home Lili is happy, too. \"Mum, can I have another chocolate? You're not saying no? Thank you!\""
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "örül", g: "is glad", lemma: "örül" }
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "ehetek", g: "may I eat", lemma: "eszik", parts: ["e", "het", "ek"] }
+      - { t: "még", g: "(one) more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csokoládét", g: "(piece of) chocolate (object)", lemma: "csokoládé", parts: ["csokoládé", "t"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "mondasz", g: "are you saying", lemma: "mond", parts: ["mond", "asz"] }
+      - { t: "nemet", g: "no (object)", lemma: "nem", parts: ["nem", "et"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s13
+    hu: "David viszont szomorú. – Haragszol rám? – kérdezi. Emma ezt írja egy papírra: „NEM!” – Ilyen nagy betűkkel? Tehát haragszol!"
+    en: "David, however, is sad. \"Are you angry with me?\" he asks. Emma writes on a piece of paper: \"NO!\" \"In such big letters? So you are angry!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "viszont", g: "on the other hand", lemma: "viszont" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "Haragszol", g: "you are angry", lemma: "haragszik", parts: ["Haragsz", "ol"] }
+      - { t: "rám", g: "with me", lemma: "rá" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "írja", g: "writes", lemma: "ír" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papírra", g: "on a piece of paper", lemma: "papír", parts: ["papír", "ra"] }
+      - { t: "NEM", g: "no", lemma: "nem", checked: "nem (no), written in capitals on the paper" }
+      - { t: "Ilyen", g: "so", lemma: "ilyen" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "betűkkel", g: "with ... letters", lemma: "betű", parts: ["betű", "k", "kel"] }
+      - { t: "Tehát", g: "so", lemma: "tehát" }
+      - { t: "haragszol", g: "you are angry", lemma: "haragszik", parts: ["haragsz", "ol"] }
+  - id: s14
+    hu: "A negyedik nap reggelén Emmának végre megint van hangja."
+    en: "On the morning of the fourth day Emma at last has a voice again."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "negyedik", g: "fourth", lemma: "negyedik" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "reggelén", g: "on its morning", lemma: "reggel", parts: ["reggel", "é", "n"] }
+      - { t: "Emmának", g: "Emma (with van: Emma has)", name: true }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "van", g: "there is (she has)", lemma: "van" }
+      - { t: "hangja", g: "her voice", lemma: "hang", parts: ["hang", "ja"] }
+  - id: s15
+    hu: "Az irodában Szabó úr már várja. – Emma, Bíró úr minden megbeszélésre önt kéri. Mi a titka?"
+    en: "At the office Mr Szabó is already waiting for her. \"Emma, Mr Bíró wants you at every meeting. What's your secret?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "várja", g: "is waiting for her", lemma: "vár" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Bíró", g: "Bíró", name: true, checked: "the surname of the client" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "megbeszélésre", g: "for (every) meeting", lemma: "megbeszélés", parts: ["megbeszélés", "re"] }
+      - { t: "önt", g: "you (polite, object)", lemma: "ön", parts: ["ön", "t"] }
+      - { t: "kéri", g: "asks for", lemma: "kér", parts: ["kér", "i"] }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "titka", g: "your secret (formal)", lemma: "titok", parts: ["titk", "a"] }
+  - id: s16
+    hu: "– Nem volt hangom – mondja Emma. – Három napig egy szót sem tudtam mondani."
+    en: "\"I had no voice,\" says Emma. \"For three days I couldn't say a word.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "there was (I had)", lemma: "van" }
+      - { t: "hangom", g: "my voice", lemma: "hang", parts: ["hang", "om"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "tudtam", g: "I could", lemma: "tud", parts: ["tud", "t", "am"] }
+      - { t: "mondani", g: "say", lemma: "mond", parts: ["mond", "ani"] }
+  - id: s17
+    hu: "Szabó úr sokáig néz rá. – Ezt ne mondja el senkinek! – kéri halkan."
+    en: "Mr Szabó looks at her for a long time. \"Please don't tell anybody!\" he asks quietly."
+    tokens:
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "rá", g: "at her", lemma: "ő" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "mondja", g: "tell", lemma: "mond" }
+      - { t: "el", g: "(part of the verb: tell)", lemma: "el" }
+      - { t: "senkinek", g: "to anybody (to nobody)", lemma: "senki", parts: ["senki", "nek"] }
+      - { t: "kéri", g: "asks", lemma: "kér", parts: ["kér", "i"] }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s18
+    hu: "Hétfőn a főnök nem mond viccet. Csak ül a megbeszélésen, bólint, és nem szól semmit."
+    en: "On Monday the boss does not tell a joke. He just sits at the meeting, nods and says nothing."
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mond", g: "tells", lemma: "mond" }
+      - { t: "viccet", g: "joke (object)", lemma: "vicc", parts: ["vicc", "et"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "megbeszélésen", g: "at the meeting", lemma: "megbeszélés", parts: ["megbeszélés", "en"] }
+      - { t: "bólint", g: "nods", lemma: "bólint" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szól", g: "says", lemma: "szól" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s19
+    hu: "– Szegény Szabó úr! – mondják az emberek a folyosón. – Biztosan beteg."
+    en: "\"Poor Mr Szabó!\" people say in the corridor. \"He must be ill.\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "mondják", g: "they say", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "folyosón", g: "in the corridor", lemma: "folyosó", parts: ["folyosó", "n"] }
+      - { t: "Biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "beteg", g: "ill", lemma: "beteg" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért nem beszél Emma?"
+      options: ["Mert haragszik Davidre.", "Mert nincs hangja.", "Mert nem szereti Bíró urat."]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Bíró úr a végén ___ szobát kér."
+      options: ["húsz", "öt", "három"]
+      correct: "három"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit mond valaki Emmáról a folyosón?"
+      options: ["Azt, hogy nagyon okos.", "Azt, hogy beteg.", "Azt, hogy mérges."]
+      correctIndex: 0
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit csinál Szabó úr hétfőn?"
+      options: ["Új viccet mond.", "Úgy hallgat, mint Emma.", "Otthon marad."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Haragszol rám?", en: "Are you angry with me?" }
+  - { n: 2, hu: "Mi a titka?", en: "What's your secret? (formal)" }
+  - { n: 3, hu: "Igaza van.", en: "You're right. (formal)" }
