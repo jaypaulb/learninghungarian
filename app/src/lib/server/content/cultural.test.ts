@@ -8,12 +8,26 @@ import { destinationsFor, isSwitchedOff } from '$lib/features';
 
 const type = contentTypes.find((t) => t.name === 'cultural')!;
 const word = (n: number) => ({ hu: `szó${n}`, en: `word ${n}` });
-const topic = (change: object = {}) => ({
+const question = (id: string, change: object = {}) => ({
+  id,
+  type: 'fill_blank',
+  points: 2,
+  sources: ['law'],
+  explanation: 'Because.',
+  payload: { prompt: 'Ez ___.', translation: 'This is ___.', answer: 'az' },
+  ...change
+});
+const questions = (topic: string, first: object = {}) =>
+  Array.from({ length: 20 }, (_, i) => question(`${topic}-${String(i + 1).padStart(2, '0')}`, i ? {} : first));
+const law = { title: 'The law', url: 'https://example.com/law' };
+const topic = (change: { id?: string } & Record<string, unknown> = {}) => ({
   id: 'symbols',
   title: { en: 'T', hu: 'T' },
   version: 1,
   status: 'reviewed',
   words: Array.from({ length: 30 }, (_, i) => word(i)),
+  sources: { law },
+  questions: questions(change.id ?? 'symbols'),
   ...change
 });
 /** What the type makes of these files (JSON is YAML too). */
@@ -34,6 +48,12 @@ describe('the topics of the cultural knowledge exam', () => {
     ['too few words', { symbols: topic({ words: [word(1)] }) }, /30/],
     ['a wrong file name', { history: topic() }, /must be named symbols.yaml/],
     ['a word in two topics', { history: topic({ id: 'history' }), symbols: topic() }, /"szó0" is in .*history.yaml already/],
+    ['too few questions', { symbols: topic({ questions: questions('symbols').slice(1) }) }, /20/],
+    ['a question with another id', { symbols: topic({ questions: questions('symbols', { id: 'symbols-21' }) }) }, /must have the id symbols-01/],
+    ['a question without a source', { symbols: topic({ questions: questions('symbols', { sources: [] }) }) }, /sources/],
+    ['a question with a source that is not listed', { symbols: topic({ questions: questions('symbols', { sources: ['blog'] }) }) }, /symbols-01: no source blog/],
+    ['a source no question uses', { symbols: topic({ sources: { law, blog: law } }) }, /source blog is not used/],
+    ['a question without its English', { symbols: topic({ questions: questions('symbols', { payload: { prompt: 'Ez ___.', answer: 'az' } }) }) }, /symbols-01: no translation/],
     ['an unknown topic', { sport: topic({ id: 'sport' }) }, /id/]
   ])('are refused with %s', (_, files, message) => expect(() => discover(files)).toThrow(message));
 
