@@ -243,6 +243,17 @@ test.describe('with the AI off', () => {
   test.beforeAll(async () => void (site = await startApp({ AI_ROUTES: '{"exam_scoring":"none"}' })));
   test.afterAll(() => void site?.app.kill());
 
+  test('two sections that were not scored are both named in the result', async ({ page }) => {
+    await page.goto(`${site.url}/exams/fixture-both/run`);
+    for (const name of ['Start the exam', /^Start “Speaking”/]) {
+      await page.getByRole('button', { name }).click();
+      await expect(page.getByTestId('clock')).toBeVisible();
+      await waitForHydration(page);
+      await finish(page);
+    }
+    await expect(page.getByTestId('left-out')).toHaveText('Writing and Speaking were not scored, so the pass rules are applied to the scored sections only.');
+  });
+
   test('the section is written, marked "not scored" and left out of the verdict', async ({ page }) => {
     await page.goto(site.url + EXAM);
     await expect(page.getByTestId('writing-before')).toContainText('not scored');
@@ -278,6 +289,6 @@ test.describe('with the AI off', () => {
       );
     }
     await page.goto(`${site.url}/help`);
-    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mock exams', exact: true })).toBeVisible();
   });
 });

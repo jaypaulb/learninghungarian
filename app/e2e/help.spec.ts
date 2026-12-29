@@ -318,7 +318,7 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
     await expect(page.getByTestId('speaking-practice')).toBeVisible();
     await picture(page, 'exam-speaking', undefined, 'E08');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mock exams', exact: true })).toBeVisible();
   } finally {
     app.kill();
   }
@@ -329,6 +329,10 @@ test('manual: the exam pages and the study plan', async ({ page }) => {
   try {
     await page.goto(`${url}/exams/about/ecl`);
     await picture(page, 'exam-page', undefined, 'E09');
+    await page.goto(`${url}/exams`);
+    await expect(page.getByRole('link', { name: 'ECL A2 mock exam 1' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Cultural knowledge mock exam 5' })).toBeVisible();
+    await picture(page, 'exam-hub', undefined, 'L5');
     await page.goto(`${url}/signup`);
     await page.getByLabel('Email').fill(email('help-plan'));
     await page.getByLabel('Password').fill(PW);
@@ -357,9 +361,21 @@ test('manual: the cultural knowledge exam', async ({ page }) => {
     await page.goto(`${url}/exams/cultural-knowledge/symbols`);
     await picture(page, 'cultural-topic', undefined, 'E03');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam', exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
     await expect(page.locator('[data-topic]')).toHaveCount(6);
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-mock'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/help`);
+    await page.getByRole('region', { name: 'Mock exams for the cultural knowledge exam' }).getByRole('link', { name: 'mock exams' }).click();
+    await page.getByRole('link', { name: 'Cultural knowledge mock exam 1' }).click();
+    await page.goto(`${url}/exams/cultural-mock-1/run`);
+    await page.getByRole('button', { name: 'Start the exam' }).click();
+    await expect(page.getByRole('button', { name: 'Befejezem a vizsgát' })).toBeEnabled();
+    await picture(page, 'cultural-mock', undefined, 'L5');
   } finally {
     app.kill();
   }
