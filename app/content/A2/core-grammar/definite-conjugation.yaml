@@ -1,6 +1,6 @@
 id: a2-definite-conjugation
 title: "The definite conjugation"
-version: 4
+version: 5
 position: 0
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Choose between indefinite and definite conjugation
   - Conjugate regular verbs in the definite (látom, látod, látja…)
   - Spot the triggers - a/az + object, names, ezt/azt
-skills: [reading, writing]
+skills: [reading, writing, speaking]
 minutes: 35
 prerequisites: [a1-present-tense, a1-accusative]
 sources:
@@ -106,3 +106,14 @@ exercises:
     srs: ["grammar:definite-trigger"]
     lang: { prompt: en }
     payload: { front: "Szeretem a kávét — why -em?", back: "definite conjugation: 'a kávét' is a definite object" }
+  - id: ex8
+    type: speaking
+    srs: ["grammar:definite-trigger"]
+    payload:
+      promptText: "Olvasom a könyvet."
+      expected: "Olvasom a könyvet."
+      translation: "I'm reading the book."
+links:
+  stories: [story-zene-ejjel, story-a-lift, story-a-fodrasz]
+  grammar: [definite-or-indefinite, present-definite, which-conjugation]
+  drills: [drill-definite-or-indefinite, drill-present-definite]
