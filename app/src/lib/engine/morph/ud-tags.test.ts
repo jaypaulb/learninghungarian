@@ -3,7 +3,7 @@ import { CANONICAL_TAGS, PERSONS } from './tags';
 import { UD_TAGS, udTags } from './ud-tags';
 
 // Canonical tags that Universal Dependencies has no feature for.
-const NO_UD = ['literary', 'alternative'];
+const NO_UD = ['dated', 'literary', 'alternative'];
 const person = (p: string) => ({ Person: p[0], Number: p.endsWith('sg') ? 'Sing' : 'Plur' });
 
 const produced = new Set([

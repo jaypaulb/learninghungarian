@@ -19,7 +19,7 @@ import { placeForms, readUsual } from './usual.mjs';
 const SOURCE = 'wiktionary-hu';
 /** Part of the revision: raise it when the mapping or usual-forms.tsv changes, so the same file is imported again.
  * Then run `npm run grammar:check` against the full dictionary and commit the new .pass files. */
-export const IMPORTER = 9;
+export const IMPORTER = 10;
 const BATCH = 1000;
 /** The place in its cell of a form that only a page of its own gives (formPageOf): after the word's table. */
 const FROM_PAGE = 99;
@@ -52,6 +52,7 @@ function entryOf(/** @type {any} */ d) {
   const sounds = d.sounds ?? [];
   return {
     lemma: d.word,
+    sourceWord: d.sourceWord ?? d.word,
     pos: d.pos,
     glosses: [...new Set(glosses)],
     formOf: pageOf(d),
@@ -95,7 +96,7 @@ export async function importDictionary(client, lines) {
     glosses_text: e.glosses.join('; '),
     ipa: e.ipa,
     audio: e.audio.length ? e.audio : null,
-    source_url: `https://en.wiktionary.org/wiki/${encodeURIComponent(e.lemma.replaceAll(' ', '_'))}#Hungarian`,
+    source_url: `https://en.wiktionary.org/wiki/${encodeURIComponent(e.sourceWord.replaceAll(' ', '_'))}#Hungarian`,
     form_of: e.formOf?.length ? e.formOf : null
   });
   const columns = 'lemma, lemma_plain, pos, glosses, glosses_text, ipa, audio, source_url, form_of';
@@ -137,6 +138,9 @@ export async function importDictionary(client, lines) {
 
   /** @type {Map<string, { line: Buffer, pos: string, of: NonNullable<ReturnType<typeof formPageOf>> }[]>} held until all words are known */
   const pages = new Map();
+  const prefixed = new Map();
+  const middle = new Map();
+  let perish;
 
   const add = async (/** @type {any} */ d) => {
     const found = entryOf(d);
@@ -173,11 +177,46 @@ export async function importDictionary(client, lines) {
     if (!line) continue;
     const d = JSON.parse(line);
     if (d.lang_code !== 'hu' || !d.word || !d.pos) continue;
+    if (d.word.includes('/languages ')) continue;
+    if (d.pos === 'verb') {
+      // The extract can name a prefixed verb twice without giving it a page.
+      for (const link of d.derived ?? []) {
+        if (link.sense === 'With verbal prefixes' && link.word?.endsWith(d.word)) prefixed.set(link.word, d.word);
+      }
+      for (const sense of d.senses ?? []) {
+        for (const example of sense.examples ?? []) {
+          const word = /^Middle-voice counterpart: (\p{L}+)$/u.exec(example.text)?.[1];
+          if (word) middle.set(word, d.word);
+        }
+      }
+      // These form pages would put back the readings excluded from the verb tables.
+      if (d.word === 'gyerünk' && d.senses?.[0]?.form_of?.[0]?.word === 'jön') {
+        await add({ ...d, pos: 'intj', senses: [{ glosses: ["let's go, come on"] }] });
+        continue;
+      }
+      if (d.word === 'írott' && d.senses?.[0]?.form_of?.[0]?.word === 'ír') continue;
+      // The source identifies the second verb as a variant of vész. Keep its table with that verb.
+      if (d.word === 'vesz' && d.senses?.[0]?.glosses?.includes('alternative form of vész and veszik')) {
+        perish = d;
+        continue;
+      }
+    }
     const of = formPageOf(d);
     const id = `${d.word}\n${d.pos}`;
     // Copied: a line is a slice of the read buffer, and holding it would hold the whole buffer.
     if (of) pages.set(id, [...(pages.get(id) ?? []), { line: Buffer.from(line), pos: d.pos, of }]);
     else await add(d);
+  }
+  if (perish) {
+    const senses = entries.has('vész\nverb') ? [] : [{ glosses: ['to perish'] }];
+    await add({ ...perish, word: 'vész', senses, sounds: [] });
+  }
+  for (const [word, counterpart] of middle) {
+    const base = prefixed.get(word);
+    if (!base || entries.has(`${word}\nverb`) || pages.has(`${word}\nverb`)) continue;
+    // Both links attest the headword, but neither supplies a conjugation.
+    const gloss = `Middle-voice counterpart of ${counterpart}, prefixed form of ${base}`;
+    await add({ word, pos: 'verb', sourceWord: base, senses: [{ glosses: [gloss] }] });
   }
   await flush();
 

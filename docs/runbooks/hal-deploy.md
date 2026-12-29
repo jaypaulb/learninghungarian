@@ -177,10 +177,9 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
 7. Verify (section 5). If anything fails, go back.
 
 **When the release raises the dictionary importer's revision** (`IMPORTER` in
-`app/scripts/dict/import-kaikki.mjs`; 9 since issue #319): after the switch, import the dictionary (section 10,
+`app/scripts/dict/import-kaikki.mjs`; 10 for issue #361): after the switch, import the dictionary (section 10,
 the pinned copy), then the sentence corpus (section 11), and only then restart the app.
-Between the switch and the import the site is not wrong, only as before: the word pages say "the more usual one comes
-first" and mark another word's forms only where the rows of revision 9 say so.
+Until the import finishes, lookups still use the previous tables.
 
 ### Going back
 
@@ -560,7 +559,7 @@ on 'docker restart nyolc'
 curl -fsS --retry 10 --retry-all-errors "$SITE/health"
 ```
 
-To load the exact copy this release was built with instead (see
+To load the pinned copy (revision `v10 sha256:d451d0aca42075ce`, see
 [word-engine](../word-engine/README.md)):
 
 ```bash
@@ -575,15 +574,14 @@ Not loaded at container start either. The release that first ships them, or ship
 this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
 are not linked):
 
-**The release that carries importer revision 9** (issue #319) needs, in this order: the new image; the
-dictionary import of section 10 from the pinned copy; this corpus import; then the restart
-(`docker restart nyolc`). Until the corpus is imported every example link is only a suggestion.
+**Revision 10 release prerequisite.** Renew the grammar and story checks and rebuild the sentence
+corpus against `data-wiktionary-hu-2026-10-30` with importer 10 before release. See the
+[revision comparison](../word-engine/importer-revision-10-differences.md). After deploying the image,
+load that pinned dictionary, import the matching corpus and restart the app.
 
-**The dictionary must be the pinned copy** of section 10 (`data-wiktionary-hu-2026-10-30`, revision
-`v9 sha256:d451d0aca42075ce`), not the download from kaikki.org: a link is certain only in the dictionary the
-corpus was built with. If the live one is another revision, load the pinned copy first and restart the app.
-The pinned
-`--file` command of section 10 does nothing if that copy is already loaded.
+The example below is the historical revision 9 corpus (`v9 sha256:d451d0aca42075ce`).
+It gives only suggested links on revision 10. Substitute the newly published asset and filename
+when the revision 10 corpus is ready.
 
 ```bash
 gh release download data-tatoeba-hu-en-2026-12-28-r9 -R jaypaulb/learninghungarian-assets -D /tmp/sentences

@@ -81,6 +81,7 @@ const TAGS: Record<string, Text> = {
   formal: ['formal', 'Used in formal speech or writing.'],
   informal: ['informal', 'Used in everyday speech.'],
   archaic: ['old-fashioned', 'Archaic: found in old texts, not used today.'],
+  dated: ['dated', 'An older form, uncommon today.'],
   dialectal: ['regional', 'Dialectal: used in some regions only.'],
   rare: ['rare', 'Correct, but seldom used.'],
   literary: ['literary', 'Used in literature.'],
@@ -149,7 +150,7 @@ const ORDER = [
   'past', 'present', 'future', 'conditional', 'subjunctive',
   '1sg', '2sg', '3sg', '1pl', '2pl', '3pl', 'definite', 'indefinite', 'object-2nd'
 ];
-const REMARKS = ['formal', 'informal', 'archaic', 'dialectal', 'rare', 'literary', 'alternative'];
+const REMARKS = ['formal', 'informal', 'archaic', 'dated', 'dialectal', 'rare', 'literary', 'alternative'];
 const place = (tag: string) =>
   REMARKS.includes(tag) ? 200 : ORDER.includes(tag) ? ORDER.indexOf(tag) : 100; // a case ending comes last
 

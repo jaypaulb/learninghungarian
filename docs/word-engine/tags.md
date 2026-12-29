@@ -15,7 +15,7 @@ The only values in `dict_forms.tags`. The list and the mapping are code:
 | Derived verbs | `potential` (`-hat/-het`) `causative` `negative` (`-hatatlan`) |
 | Non-finite | `infinitive` `participle` `present-participle` `past-participle` `future-participle` `adverbial-participle` `verbal-noun` |
 | Degree | `comparative` `superlative` |
-| Register | `formal` `informal` `archaic` `dialectal` `rare` `literary` `alternative` |
+| Register | `formal` `informal` `archaic` `dated` `dialectal` `rare` `literary` `alternative` |
 
 `rare` also comes from [usual-forms.tsv](README.md#usual-forms), not only from the source.
 Conditional and subjunctive forms also carry `present`; a tense with no mood is indicative.
@@ -36,6 +36,9 @@ with a word (`számat`, my mouth, in the entry of `szám`, number).
   `intrans`, `impers` and `no-subj` flags remove cells, as on the page.
 - **Irregular verbs** without a template (`van` and four others), and **nouns and adjectives**, are read
   from the extract's `forms`.
+- Adverbial participles ending in `-ván` or `-vén` carry `dated`, including potential forms.
+  Lookup labels them, while the unmarked cell keeps `-va` or `-ve`. The grammar list uses the
+  same level rule as `archaic` unless it supplies a separate rule. In the gold verbs, `*` marks a dated form.
 - The second spelling of the definite conditional 1pl (`olvasnók` beside `olvasnánk`) is tagged `archaic`.
 - The causative is read only where the template declares one (`caus` or `fullcaus`).
 - One spelling can carry several analyses (`kérjük` is both indicative and subjunctive): one row each.
