@@ -77,10 +77,12 @@ test.describe('signed-in pages', () => {
   });
 
   test('/review has no serious accessibility violations, on either side of the card', { tag: '@a11y' }, async ({ page, request, baseURL }) => {
-    await request.post('/api/attempts', {
+    // A phrase always flips. A vocabulary card may become a sentence gap with the full dictionary.
+    const added = await request.post('/read/story-ending-test/review', {
       headers: { Origin: baseURL! },
-      data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' }
+      data: { cardId: 'phrase:story-ending-test:1' }
     });
+    expect(added.ok()).toBe(true);
     await page.goto('/review');
     const card = page.getByRole('button', { name: 'flip review card' });
     await expect(card).toContainText('tap to reveal');
