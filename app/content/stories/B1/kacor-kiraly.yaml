@@ -1,0 +1,521 @@
+id: story-kacor-kiraly
+title: "Kacor király"
+titleEn: "King Kacor"
+level: B1
+series: classics
+position: 4
+version: 1
+status: reviewed
+minutes: 7
+newWords: ["macska", "róka", "medve", "nyúl", "varjú", "király"]
+newGrammar: []
+sources:
+  - "Hungarian folk tale, retold in new sentences. Collected in Elek Benedek (1859–1929): Magyar mese- és mondavilág (The world of Hungarian tales and legends), 1894–1896, under the title Kacor király (King Kacor)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Volt egyszer egy asszony, és volt egy nagy szürke macskája. A macska egész nap aludt, és soha egyetlen egeret sem fogott."
+    en: "Once upon a time there was a woman, and she had a big grey cat. The cat slept all day and never caught a single mouse."
+    tokens:
+      - { t: "Volt", g: "there was", lemma: "van" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "volt", g: "there was (she had)", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "szürke", g: "grey", lemma: "szürke" }
+      - { t: "macskája", g: "her cat", lemma: "macska", parts: ["macská", "ja"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "aludt", g: "slept", lemma: "alszik" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "egyetlen", g: "a single", lemma: "egyetlen" }
+      - { t: "egeret", g: "mouse (object)", lemma: "egér", parts: ["eger", "et"] }
+      - { t: "sem", g: "not (a single)", lemma: "sem" }
+      - { t: "fogott", g: "caught", lemma: "fog", parts: ["fog", "ott"] }
+  - id: s2
+    hu: "Az egerek már az asztalon táncoltak. Az asszony végül mérges lett. – Menj, és keress magadnak másik házat! – mondta."
+    en: "The mice were already dancing on the table. In the end the woman got angry. \"Go and find yourself another house!\" she said."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egerek", g: "mice", lemma: "egér", parts: ["eger", "ek"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "on the table", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "táncoltak", g: "danced", lemma: "táncol", parts: ["táncol", "t", "ak"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "lett", g: "got (became)", lemma: "lesz" }
+      - { t: "Menj", g: "go", lemma: "megy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "keress", g: "look for!", lemma: "keres", parts: ["keres", "s"] }
+      - { t: "magadnak", g: "for yourself", lemma: "magad" }
+      - { t: "másik", g: "another", lemma: "másik" }
+      - { t: "házat", g: "house (object)", lemma: "ház", parts: ["ház", "at"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s3
+    hu: "A macska elment az erdőbe. Leült egy fa alá, és nagyon sajnálta magát."
+    en: "The cat went away into the forest. He sat down under a tree and felt very sorry for himself."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "elment", g: "went away", lemma: "elmegy" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdőbe", g: "into the forest", lemma: "erdő", parts: ["erdő", "be"] }
+      - { t: "Leült", g: "sat down", lemma: "leül", parts: ["Leül", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "alá", g: "under", lemma: "alá" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sajnálta", g: "felt sorry for", lemma: "sajnál", parts: ["sajnál", "t", "a"] }
+      - { t: "magát", g: "(for) himself (object)", lemma: "maga", parts: ["magá", "t"] }
+  - id: s4
+    hu: "Arra járt egy róka. Még soha nem látott macskát, és egy kicsit félt tőle. – Ki vagy te? – kérdezte."
+    en: "A fox came that way. He had never seen a cat before, and he was a little afraid of him. \"Who are you?\" he asked."
+    tokens:
+      - { t: "Arra", g: "that way", lemma: "az" }
+      - { t: "járt", g: "was passing", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "Még", g: "before (still, with never)", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "látott", g: "had seen", lemma: "lát", parts: ["lát", "ott"] }
+      - { t: "macskát", g: "cat (object)", lemma: "macska", parts: ["macská", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "félt", g: "was afraid", lemma: "fél", parts: ["fél", "t"] }
+      - { t: "tőle", g: "of him (from him)", lemma: "tőle" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s5
+    hu: "A macska látta, hogy a róka fél. Felállt, és büszkén nézett rá. – Én Kacor király vagyok! Nem hallottál még rólam?"
+    en: "The cat saw that the fox was afraid. He stood up and looked at him proudly. \"I'm King Kacor! Haven't you heard of me?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "látta", g: "saw", lemma: "lát", parts: ["lát", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "fél", g: "is afraid", lemma: "fél", pos: "verb" }
+      - { t: "Felállt", g: "stood up", lemma: "feláll", parts: ["Feláll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "büszkén", g: "proudly", lemma: "büszke", parts: ["büszké", "n"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "rá", g: "at him", lemma: "ő" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "hallottál", g: "have (you) heard", lemma: "hall", parts: ["hall", "ott", "ál"] }
+      - { t: "még", g: "yet (still)", lemma: "még" }
+      - { t: "rólam", g: "about me", lemma: "én" }
+  - id: s6
+    hu: "– De, persze – mondta a róka gyorsan, pedig még soha nem hallott róla. – Vacsorázzon nálam, királyom!"
+    en: "\"Yes, of course,\" said the fox quickly, although he had never heard of him. \"Have dinner at my house, my king!\""
+    tokens:
+      - { t: "De", g: "yes (contradicting no)", lemma: "de" }
+      - { t: "persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "pedig", g: "although", lemma: "pedig" }
+      - { t: "még", g: "before (still, with never)", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hallott", g: "had heard", lemma: "hall", parts: ["hall", "ott"] }
+      - { t: "róla", g: "about him", lemma: "róla" }
+      - { t: "Vacsorázzon", g: "have dinner! (formal)", lemma: "vacsorázik", parts: ["Vacsoráz", "z", "on"] }
+      - { t: "nálam", g: "at my place (with me)", lemma: "én" }
+      - { t: "királyom", g: "my king", lemma: "király", parts: ["király", "om"] }
+  - id: s7
+    hu: "A róka házában meleg volt, az asztalon pedig sült hús várta őket. Kacor király mindent megevett, aztán elaludt."
+    en: "It was warm in the fox's house, and roast meat was waiting for them on the table. King Kacor ate everything up, then fell asleep."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "házában", g: "in the house (of the fox)", lemma: "ház", parts: ["ház", "á", "ban"] }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "volt", g: "it was", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "on the table", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "sült", g: "roast", lemma: "sült", pos: "adj" }
+      - { t: "hús", g: "meat", lemma: "hús" }
+      - { t: "várta", g: "was waiting for", lemma: "vár", parts: ["vár", "t", "a"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "megevett", g: "ate", lemma: "megeszik", parts: ["megev", "ett"], tags: ["3sg", "indefinite", "past"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "elaludt", g: "fell asleep", lemma: "elalszik", parts: ["elalud", "t"] }
+  - id: s8
+    hu: "Másnap a róka az ajtó előtt találkozott a nyúllal. – Halkan! – mondta neki. – Kacor király alszik nálam. Mindenki fél tőle!"
+    en: "The next day the fox met the rabbit in front of the door. \"Quiet!\" he said to him. \"King Kacor is sleeping at my house. Everybody is afraid of him!\""
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "találkozott", g: "met", lemma: "találkozik", parts: ["találkoz", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyúllal", g: "with the rabbit", lemma: "nyúl", parts: ["nyúl", "lal"], pos: "noun" }
+      - { t: "Halkan", g: "quietly", lemma: "halkan" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "nálam", g: "at my place (with me)", lemma: "én" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "fél", g: "is afraid", lemma: "fél", pos: "verb" }
+      - { t: "tőle", g: "of him (from him)", lemma: "tőle" }
+  - id: s9
+    hu: "A nyúl a medvéhez futott, és mindent elmondott neki. – Én nem félek senkitől – mondta a medve. – Ki az a Kacor király? – Nem tudom – mondta a nyúl. – De mindenki fél tőle."
+    en: "The rabbit ran to the bear and told him everything. \"I'm not afraid of anybody,\" said the bear. \"Who is this King Kacor?\" \"I don't know,\" said the rabbit. \"But everybody is afraid of him.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "medvéhez", g: "to the bear", lemma: "medve", parts: ["medvé", "hez"] }
+      - { t: "futott", g: "ran", lemma: "fut", parts: ["fut", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "elmondott", g: "told", lemma: "elmond", parts: ["elmond", "ott"] }
+      - { t: "neki", g: "him (to him)", lemma: "ő" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "félek", g: "I am afraid", lemma: "fél", parts: ["fél", "ek"] }
+      - { t: "senkitől", g: "of anybody (of nobody)", lemma: "senki", parts: ["senki", "től"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "fél", g: "is afraid", lemma: "fél", pos: "verb" }
+      - { t: "tőle", g: "of him (from him)", lemma: "tőle" }
+  - id: s10
+    hu: "A medve gondolkodott egy kicsit. – Akkor én is félek – mondta."
+    en: "The bear thought for a moment. \"Then I'm afraid, too,\" he said."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "félek", g: "I am afraid", lemma: "fél", parts: ["fél", "ek"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s11
+    hu: "A varjú egy fáról hallgatta őket. – Hívjuk meg vacsorára! – mondta. – Akkor majd meglátjuk, milyen ez a király."
+    en: "The crow was listening to them from a tree. \"Let's invite him to dinner!\" he said. \"Then we'll see what this king is like.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "varjú", g: "crow", lemma: "varjú" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fáról", g: "from a tree", lemma: "fa", parts: ["fá", "ról"] }
+      - { t: "hallgatta", g: "was listening to", lemma: "hallgat", parts: ["hallgat", "t", "a"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "Hívjuk", g: "let's invite", lemma: "hív" }
+      - { t: "meg", g: "(part of the verb: invite)", lemma: "meg" }
+      - { t: "vacsorára", g: "to dinner", lemma: "vacsora", parts: ["vacsorá", "ra"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "majd", g: "(shows the future)", lemma: "majd" }
+      - { t: "meglátjuk", g: "we'll see", lemma: "meglát", parts: ["meglát", "juk"] }
+      - { t: "milyen", g: "what ... is like", lemma: "milyen" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "király", g: "king", lemma: "király" }
+  - id: s12
+    hu: "A medve húst hozott, a nyúl káposztát, a varjú pedig elrepült a rókához. – Kacor király örömmel elmegy – mondta a róka. – De nagyon vigyázzatok! Amikor mérges, a háta olyan magas, mint egy hegy."
+    en: "The bear brought meat, the rabbit brought cabbage, and the crow flew off to the fox. \"King Kacor will be glad to come,\" said the fox. \"But be very careful! When he is angry, his back is as high as a mountain.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "káposztát", g: "cabbage (object)", lemma: "káposzta", parts: ["káposztá", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "varjú", g: "crow", lemma: "varjú" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "elrepült", g: "flew away", lemma: "elrepül", parts: ["elrepül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "rókához", g: "to the fox", lemma: "róka", parts: ["róká", "hoz"] }
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "örömmel", g: "with joy", lemma: "öröm", parts: ["öröm", "mel"] }
+      - { t: "elmegy", g: "will come (go)", lemma: "elmegy" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "vigyázzatok", g: "be careful! (several people)", lemma: "vigyáz", parts: ["vigyáz", "z", "atok"] }
+      - { t: "Amikor", g: "when", lemma: "amikor" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "háta", g: "his back", lemma: "hát", parts: ["hát", "a"] }
+      - { t: "olyan", g: "as", lemma: "olyan" }
+      - { t: "magas", g: "high (tall)", lemma: "magas" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hegy", g: "mountain", lemma: "hegy" }
+  - id: s13
+    hu: "Az állatok ettől nagyon megijedtek. – Jön! Jön! – kiabálta este a varjú. A nyúl elbújt a káposzta mögé, a medve pedig felmászott egy fára."
+    en: "This frightened the animals very much. \"He's coming! He's coming!\" shouted the crow in the evening. The rabbit hid behind the cabbage, and the bear climbed up a tree."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "állatok", g: "animals", lemma: "állat", parts: ["állat", "ok"] }
+      - { t: "ettől", g: "at this (from this)", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "megijedtek", g: "got frightened", lemma: "megijed", parts: ["megijed", "t", "ek"] }
+      - { t: "Jön", g: "he's coming", lemma: "jön" }
+      - { t: "Jön", g: "he's coming", lemma: "jön" }
+      - { t: "kiabálta", g: "shouted", lemma: "kiabál", parts: ["kiabál", "t", "a"] }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "varjú", g: "crow", lemma: "varjú" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "elbújt", g: "hid", lemma: "elbújik", parts: ["elbúj", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "káposzta", g: "cabbage", lemma: "káposzta" }
+      - { t: "mögé", g: "behind", lemma: "mögé" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "felmászott", g: "climbed up", lemma: "felmászik", parts: ["felmász", "ott"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "fára", g: "up a tree (onto)", lemma: "fa", parts: ["fá", "ra"] }
+  - id: s14
+    hu: "Kacor király lassan jött a róka mellett. Meglátta a sok húst, és nagyon megörült: – Miau, miau!"
+    en: "King Kacor walked slowly beside the fox. He saw all that meat and was very pleased: \"Miaow, miaow!\""
+    tokens:
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "jött", g: "came", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "Meglátta", g: "he saw", lemma: "meglát", parts: ["Meglát", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "megörült", g: "was pleased", lemma: "megörül", parts: ["megörül", "t"] }
+      - { t: "Miau", g: "miaow", sound: true }
+      - { t: "miau", g: "miaow", sound: true }
+  - id: s15
+    hu: "– Mit mond? – kérdezte a nyúl. – Azt mondja, hogy kevés – felelte halkan a medve. – És hogy utána minket is megesz!"
+    en: "\"What is he saying?\" asked the rabbit. \"He says that it isn't enough,\" answered the bear quietly. \"And that he'll eat us afterwards, too!\""
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "mond", g: "is he saying", lemma: "mond" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "kevés", g: "(too) little", lemma: "kevés" }
+      - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "utána", g: "after that", lemma: "utána" }
+      - { t: "minket", g: "we (us, object)", lemma: "mi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megesz", g: "will eat up", lemma: "megeszik", parts: ["megesz"], checked: "meg and eszik (to eat), third person singular" }
+  - id: s16
+    hu: "A medve remegni kezdett a fán, és a fa is remegett vele. Aztán a medve leesett, pontosan a macska mellé."
+    en: "The bear began to tremble in the tree, and the tree trembled with him. Then the bear fell down, right beside the cat."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "remegni", g: "to tremble", lemma: "remeg", parts: ["remeg", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fán", g: "in the tree", lemma: "fa", parts: ["fá", "n"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "remegett", g: "trembled", lemma: "remeg", parts: ["remeg", "ett"] }
+      - { t: "vele", g: "with him", lemma: "vele" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "leesett", g: "fell off", lemma: "leesik", parts: ["lees", "ett"] }
+      - { t: "pontosan", g: "exactly", lemma: "pontosan" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "mellé", g: "next to", lemma: "mellé" }
+  - id: s17
+    hu: "Kacor király úgy megijedt, hogy a háta tényleg olyan magas lett, mint egy hegy."
+    en: "King Kacor got such a fright that his back really did become as high as a mountain."
+    tokens:
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "úgy", g: "so", lemma: "úgy" }
+      - { t: "megijedt", g: "got frightened", lemma: "megijed", parts: ["megijed", "t"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "háta", g: "his back", lemma: "hát", parts: ["hát", "a"] }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "olyan", g: "as", lemma: "olyan" }
+      - { t: "magas", g: "high (tall)", lemma: "magas" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hegy", g: "mountain", lemma: "hegy" }
+  - id: s18
+    hu: "– Jaj, mérges! – kiáltotta a medve, és futni kezdett. A nyúl utána futott, a varjú pedig a nyúl fölött repült. Talán még ma is futnak."
+    en: "\"Oh no, he's angry!\" cried the bear, and began to run. The rabbit ran after him, and the crow flew above the rabbit. Perhaps they are still running today."
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "futni", g: "to run", lemma: "fut", parts: ["fut", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "utána", g: "after him", lemma: "utána" }
+      - { t: "futott", g: "ran", lemma: "fut", parts: ["fut", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "varjú", g: "crow", lemma: "varjú" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "fölött", g: "above", lemma: "fölött" }
+      - { t: "repült", g: "flew", lemma: "repül", parts: ["repül", "t"] }
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "(even)", lemma: "is" }
+      - { t: "futnak", g: "they are running", lemma: "fut", parts: ["fut", "nak"] }
+  - id: s19
+    hu: "Kacor király sem maradt ott. Felmászott a legmagasabb fára, és csak éjfélkor mert lejönni."
+    en: "King Kacor did not stay there, either. He climbed up the tallest tree, and only at midnight did he dare to come down."
+    tokens:
+      - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "maradt", g: "stayed", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "Felmászott", g: "he climbed", lemma: "felmászik", parts: ["Felmász", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legmagasabb", g: "highest", lemma: "magas", parts: ["leg", "magas", "abb"] }
+      - { t: "fára", g: "up the tree (onto)", lemma: "fa", parts: ["fá", "ra"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "éjfélkor", g: "at midnight", lemma: "éjfél", parts: ["éjfél", "kor"] }
+      - { t: "mert", g: "he dared", lemma: "mer", parts: ["mer", "t"], pos: "verb", tags: ["3sg", "indefinite", "past"] }
+      - { t: "lejönni", g: "to come down", lemma: "lejön", parts: ["lejön", "ni"] }
+  - id: s20
+    hu: "A róka a fa alatt várta. – Mindenki elfutott! – mondta. – Királyom, ön a legbátrabb a világon!"
+    en: "The fox was waiting for him under the tree. \"Everybody has run away!\" he said. \"My king, you're the bravest in the world!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "róka", g: "fox", lemma: "róka" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "várta", g: "was waiting for him", lemma: "vár", parts: ["vár", "t", "a"] }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "elfutott", g: "ran away", lemma: "elfut", parts: ["elfut", "ott"], checked: "el (away) and fut (to run), third person singular past" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Királyom", g: "my king", lemma: "király", parts: ["Király", "om"] }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legbátrabb", g: "bravest", lemma: "bátor", parts: ["leg", "bátr", "abb"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "világon", g: "in the world", lemma: "világ", parts: ["világ", "on"] }
+  - id: s21
+    hu: "– Tudom – mondta a macska. – És maradt még abból a húsból?"
+    en: "\"I know,\" said the cat. \"And is there any of that meat left?\""
+    tokens:
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "maradt", g: "is there ... left (remained)", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "még", g: "still (any)", lemma: "még" }
+      - { t: "abból", g: "of that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "húsból", g: "of the meat", lemma: "hús", parts: ["hús", "ból"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért küldi el az asszony a macskát?"
+      options: ["Mert megette a húst.", "Mert nem fog egeret.", "Mert túl hangos."]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "A medve azért fél a királytól, mert ___."
+      options: ["egyszer már látta", "nagyon éhes", "mindenki más is fél tőle"]
+      correct: "mindenki más is fél tőle"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért esik le a medve a fáról?"
+      options: ["Mert remeg, és a fa is vele remeg.", "Mert a varjú kiabál.", "Mert Kacor király felmászik hozzá."]
+      correctIndex: 0
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit csinál Kacor király, miután a medve leesik?"
+      options: ["Megeszi a nyulat.", "Megijed, és felmászik egy fára.", "Elalszik."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ki vagy te?", en: "Who are you?" }
+  - { n: 2, hu: "Akkor én is félek.", en: "Then I'm afraid, too." }
+  - { n: 3, hu: "Mindenki fél tőle.", en: "Everybody is afraid of him." }

@@ -1,0 +1,580 @@
+id: story-a-so
+title: "A só"
+titleEn: "Salt"
+level: B1
+series: classics
+position: 1
+version: 1
+status: reviewed
+minutes: 7
+newWords: ["só", "király", "királyné", "ország", "édesapa"]
+newGrammar: []
+sources:
+  - "Hungarian folk tale, retold in new sentences. Collected in Elek Benedek (1859–1929): Magyar mese- és mondavilág (The world of Hungarian tales and legends), 1894–1896, under the title A só (Salt)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Hol volt, hol nem volt, volt egyszer egy öreg király. Három lánya volt és három országa."
+    en: "Once upon a time there was an old king. He had three daughters and three countries."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "lánya", g: "daughters (his)", lemma: "lány", parts: ["lány", "a"] }
+      - { t: "volt", g: "he had", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "országa", g: "countries (his)", lemma: "ország", parts: ["ország", "a"] }
+  - id: s2
+    hu: "Az egyik ország sokkal szebb volt, mint a másik kettő. A király nem tudta, melyik lányának adja."
+    en: "One of the countries was much more beautiful than the other two. The king did not know which of his daughters to give it to."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one", lemma: "egyik" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "sokkal", g: "(by) much", lemma: "sokkal" }
+      - { t: "szebb", g: "more beautiful", lemma: "szép" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudta", g: "knew", lemma: "tud", parts: ["tud", "t", "a"], pos: "verb" }
+      - { t: "melyik", g: "which", lemma: "melyik" }
+      - { t: "lányának", g: "to his daughter", lemma: "lány", parts: ["lány", "á", "nak"] }
+      - { t: "adja", g: "he should give it", lemma: "ad" }
+  - id: s3
+    hu: "Egy nap magához hívta őket. – Annak adom a legszebb országot, aki a legjobban szeret engem – mondta."
+    en: "One day he called them to him. \"I'll give the most beautiful country to the one who loves me best,\" he said."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "magához", g: "to himself", lemma: "maga", parts: ["magá", "hoz"] }
+      - { t: "hívta", g: "he called", lemma: "hív", parts: ["hív", "t", "a"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "Annak", g: "to that person", lemma: "az" }
+      - { t: "adom", g: "I give (it)", lemma: "ad", parts: ["ad", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legszebb", g: "most beautiful", lemma: "szép" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legjobban", g: "best", lemma: "jól" }
+      - { t: "szeret", g: "loves", lemma: "szeret" }
+      - { t: "engem", g: "me", lemma: "én" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s4
+    hu: "– Úgy szeretem, édesapám, mint a virág az esőt – mondta a legidősebb lány."
+    en: "\"I love you as a flower loves the rain, Father,\" said the eldest girl."
+    tokens:
+      - { t: "Úgy", g: "so", lemma: "úgy" }
+      - { t: "szeretem", g: "I love you (formal)", lemma: "szeret", parts: ["szeret", "em"] }
+      - { t: "édesapám", g: "Father (my)", lemma: "édesapa", parts: ["édesapá", "m"] }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virág", g: "flower", lemma: "virág" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esőt", g: "rain (object)", lemma: "eső", parts: ["eső", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legidősebb", g: "oldest", lemma: "idős", parts: ["leg", "idős", "ebb"] }
+      - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s5
+    hu: "– Én pedig úgy szeretem, mint a hal a vizet – mondta a középső. Az öreg királynak mindkét válasz nagyon tetszett."
+    en: "\"And I love you as a fish loves water,\" said the middle one. The old king liked both answers very much."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "úgy", g: "so", lemma: "úgy" }
+      - { t: "szeretem", g: "I love you (formal)", lemma: "szeret", parts: ["szeret", "em"] }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "középső", g: "middle one", lemma: "középső" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "királynak", g: "to the king", lemma: "király", parts: ["király", "nak"] }
+      - { t: "mindkét", g: "both", lemma: "mindkét" }
+      - { t: "válasz", g: "answer", lemma: "válasz" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "tetszett", g: "was pleasing", lemma: "tetszik", parts: ["tetsz", "ett"] }
+  - id: s6
+    hu: "– És te hogyan szeretsz engem? – kérdezte a legkisebb lányától. – Úgy, édesapám, ahogy az emberek a sót."
+    en: "\"And how do you love me?\" he asked his youngest daughter. \"The way people love salt, Father.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "hogyan", g: "how", lemma: "hogyan" }
+      - { t: "szeretsz", g: "you love", lemma: "szeret", parts: ["szeret", "sz"] }
+      - { t: "engem", g: "me", lemma: "én" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legkisebb", g: "youngest", lemma: "kis", parts: ["leg", "kis", "ebb"] }
+      - { t: "lányától", g: "his daughter (from)", lemma: "lány", parts: ["lány", "á", "tól"] }
+      - { t: "Úgy", g: "in the way", lemma: "úgy" }
+      - { t: "édesapám", g: "Father (my)", lemma: "édesapa", parts: ["édesapá", "m"] }
+      - { t: "ahogy", g: "as", lemma: "ahogy" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sót", g: "salt (object)", lemma: "só", parts: ["só", "t"] }
+  - id: s7
+    hu: "A király nagyon mérges lett. – A sót?! Azt a fehér port? Mindennap ott van az asztalon, és senki sem figyel rá!"
+    en: "The king became very angry. \"Salt?! That white powder? It's on the table every day, and nobody pays any attention to it!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sót", g: "salt (object)", lemma: "só", parts: ["só", "t"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "port", g: "powder (object)", lemma: "por", parts: ["por", "t"] }
+      - { t: "Mindennap", g: "every day", lemma: "mindennap" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "on the table", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "figyel", g: "pays attention", lemma: "figyel" }
+      - { t: "rá", g: "to it", lemma: "ő" }
+  - id: s8
+    hu: "– Édesapám, a só nagyon... – kezdte a lány. – Elég! Menj el az országomból, és ne is gyere vissza!"
+    en: "\"Father, salt is very...\" the girl began. \"Enough! Leave my country, and don't come back!\""
+    tokens:
+      - { t: "Édesapám", g: "Father (my)", lemma: "édesapa", parts: ["Édesapá", "m"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kezdte", g: "began", lemma: "kezd", parts: ["kezd", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "Elég", g: "enough", lemma: "elég" }
+      - { t: "Menj", g: "go!", lemma: "megy" }
+      - { t: "el", g: "away", lemma: "el" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "országomból", g: "out of my country", lemma: "ország", parts: ["ország", "om", "ból"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "gyere", g: "come", lemma: "jön" }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+  - id: s9
+    hu: "A lány sírt, de hiába. Egyedül ment el otthonról, és este egy nagy erdőbe ért."
+    en: "The girl cried, but in vain. She left home alone, and in the evening she came to a great forest."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "hiába", g: "in vain", lemma: "hiába" }
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "el", g: "away", lemma: "el" }
+      - { t: "otthonról", g: "from home", lemma: "otthon", parts: ["otthon", "ról"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "erdőbe", g: "into a forest", lemma: "erdő", parts: ["erdő", "be"] }
+      - { t: "ért", g: "came (reached)", lemma: "ér", parts: ["ér", "t"] }
+  - id: s10
+    hu: "Sokáig élt az erdőben. Egy öreg fa alatt aludt, és gyümölcsöt evett."
+    en: "She lived in the forest for a long time. She slept under an old tree and ate fruit."
+    tokens:
+      - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdőben", g: "in the forest", lemma: "erdő", parts: ["erdő", "ben"] }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "aludt", g: "slept", lemma: "alszik" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "gyümölcsöt", g: "fruit (object)", lemma: "gyümölcs", parts: ["gyümölcs", "öt"] }
+      - { t: "evett", g: "ate", lemma: "eszik" }
+  - id: s11
+    hu: "Egyszer egy fiatal király járt arra. Meglátta a lányt a fák között, és megkérdezte tőle, kicsoda."
+    en: "One day a young king passed that way. He saw the girl among the trees and asked her who she was."
+    tokens:
+      - { t: "Egyszer", g: "once", lemma: "egyszer" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "járt", g: "passed", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "arra", g: "that way", lemma: "az" }
+      - { t: "Meglátta", g: "he saw", lemma: "meglát", parts: ["Meglát", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lányt", g: "girl (object)", lemma: "lány", parts: ["lány", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fák", g: "trees", lemma: "fa", parts: ["fá", "k"] }
+      - { t: "között", g: "among", lemma: "között" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megkérdezte", g: "asked", lemma: "megkérdez", parts: ["megkérdez", "t", "e"] }
+      - { t: "tőle", g: "(from) her", lemma: "tőle" }
+      - { t: "kicsoda", g: "who", lemma: "kicsoda" }
+  - id: s12
+    hu: "A lány elmondta, hogy egy király lánya, de az apja elküldte otthonról. Azt nem mondta el, hogy miért."
+    en: "The girl told him that she was a king's daughter, but that her father had sent her away from home. She did not say why."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "elmondta", g: "told him", lemma: "elmond", parts: ["elmond", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "lánya", g: "daughter (his)", lemma: "lány", parts: ["lány", "a"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+      - { t: "elküldte", g: "had sent (her) away", lemma: "elküld", parts: ["elküld", "t", "e"] }
+      - { t: "otthonról", g: "from home", lemma: "otthon", parts: ["otthon", "ról"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondta", g: "told", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "hogy", g: "(introduces a question)", lemma: "hogy", pos: "conj" }
+      - { t: "miért", g: "why", lemma: "miért" }
+  - id: s13
+    hu: "A fiatal király hazavitte a palotájába, és nagyon megszerette. Nemsokára nagy esküvő volt a palotában."
+    en: "The young king took her home to his palace and came to love her very much. Before long there was a great wedding in the palace."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "hazavitte", g: "took home", lemma: "hazavisz", parts: ["hazavi", "tt", "e"], checked: "haza (home) and visz (to take), third person singular past, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "palotájába", g: "into his palace", lemma: "palota", parts: ["palotá", "já", "ba"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "megszerette", g: "came to love", lemma: "megszeret", parts: ["megszeret", "t", "e"] }
+      - { t: "Nemsokára", g: "soon", lemma: "nemsokára" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "esküvő", g: "wedding", lemma: "esküvő" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "palotában", g: "in the palace", lemma: "palota", parts: ["palotá", "ban"] }
+  - id: s14
+    hu: "Boldogan éltek, de a fiatal királyné néha szomorúan nézett ki az ablakon. – Mi a baj? – kérdezte a férje."
+    en: "They lived happily, but sometimes the young queen looked sadly out of the window. \"What's the matter?\" asked her husband."
+    tokens:
+      - { t: "Boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "éltek", g: "lived", lemma: "él" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "királyné", g: "queen", lemma: "királyné" }
+      - { t: "néha", g: "sometimes", lemma: "néha" }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "ki", g: "out", lemma: "ki" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakon", g: "(out of) the window", lemma: "ablak", parts: ["ablak", "on"] }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "baj", g: "matter (trouble)", lemma: "baj" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férje", g: "her husband", lemma: "férj", parts: ["férj", "e"] }
+  - id: s15
+    hu: "Akkor a királyné végre elmesélte neki, mit mondott a sóról az apjának. A férje gondolkodott egy kicsit, aztán mosolyogni kezdett."
+    en: "Then at last the queen told him what she had said to her father about salt. Her husband thought a little, then began to smile."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "királyné", g: "queen", lemma: "királyné" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "elmesélte", g: "told", lemma: "elmesél", checked: "el and mesél (to tell a story): to tell or recount something" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sóról", g: "about salt", lemma: "só", parts: ["só", "ról"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apjának", g: "to her father", lemma: "apa" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férje", g: "her husband", lemma: "férj", parts: ["férj", "e"] }
+      - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "mosolyogni", g: "to smile", lemma: "mosolyog", parts: ["mosolyog", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+  - id: s16
+    hu: "– Meghívom ebédre édesapádat – mondta. – Te várj a másik szobában, és ne szólj semmit!"
+    en: "\"I'll invite your father to lunch,\" he said. \"You wait in the other room, and don't say anything!\""
+    tokens:
+      - { t: "Meghívom", g: "I'll invite", lemma: "meghív", parts: ["Meghív", "om"] }
+      - { t: "ebédre", g: "to lunch", lemma: "ebéd", parts: ["ebéd", "re"] }
+      - { t: "édesapádat", g: "your father (object)", lemma: "édesapa", parts: ["édesapá", "d", "at"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "várj", g: "wait!", lemma: "vár", parts: ["vár", "j"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "szobában", g: "in the room", lemma: "szoba", parts: ["szobá", "ban"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "szólj", g: "say!", lemma: "szól", parts: ["szól", "j"] }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s17
+    hu: "Az öreg király el is jött. Leült az asztalhoz, és a szolgák egymás után hozták a gyönyörű ételeket."
+    en: "And the old king did come. He sat down at the table, and the servants brought one beautiful dish after another."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "el", g: "(part of the verb: came)", lemma: "el" }
+      - { t: "is", g: "(emphasis: indeed)", lemma: "is" }
+      - { t: "jött", g: "came", lemma: "jön" }
+      - { t: "Leült", g: "sat down", lemma: "leül", parts: ["Leül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalhoz", g: "to the table", lemma: "asztal", parts: ["asztal", "hoz"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szolgák", g: "servants", lemma: "szolga", parts: ["szolgá", "k"] }
+      - { t: "egymás", g: "each other", lemma: "egymás" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "hozták", g: "they brought", lemma: "hoz", parts: ["hoz", "t", "ák"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "ételeket", g: "dishes (object)", lemma: "étel", parts: ["étel", "ek", "et"] }
+  - id: s18
+    hu: "Megkóstolta a levest, aztán letette a kanalat. A levesnek nem volt íze."
+    en: "He tasted the soup, then put down his spoon. The soup had no taste."
+    tokens:
+      - { t: "Megkóstolta", g: "he tasted", lemma: "megkóstol", parts: ["Megkóstol", "t", "a"], checked: "meg and kóstol (to taste), third person singular past, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "letette", g: "put down", lemma: "letesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanalat", g: "spoon (object)", lemma: "kanál" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "levesnek", g: "the soup (had)", lemma: "leves", parts: ["leves", "nek"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was (it had)", lemma: "van" }
+      - { t: "íze", g: "its taste", lemma: "íz", parts: ["íz", "e"] }
+  - id: s19
+    hu: "Jött a hús, a hal és a zöldség. Mindegyik gyönyörű volt, de egyiket sem lehetett megenni."
+    en: "Then came the meat, the fish and the vegetables. Every one of them was beautiful, but none of them could be eaten."
+    tokens:
+      - { t: "Jött", g: "came", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hús", g: "meat", lemma: "hús" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zöldség", g: "vegetables", lemma: "zöldség" }
+      - { t: "Mindegyik", g: "every one", lemma: "mindegyik" }
+      - { t: "gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "egyiket", g: "one of them (object)", lemma: "egyik", parts: ["egyik", "et"] }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "lehetett", g: "it was possible", lemma: "lehet" }
+      - { t: "megenni", g: "to eat (up)", lemma: "megeszik", parts: ["mege", "nni"] }
+  - id: s20
+    hu: "Az öreg király egyre éhesebb lett. – Barátom, milyen szakácsod van neked? – kérdezte végül. – Nincs só az ételben!"
+    en: "The old king got hungrier and hungrier. \"My friend, what kind of cook do you have?\" he asked in the end. \"There's no salt in the food!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "egyre", g: "more and more", lemma: "egyre" }
+      - { t: "éhesebb", g: "hungrier", lemma: "éhes", parts: ["éhes", "ebb"] }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "Barátom", g: "my friend", lemma: "barát", parts: ["Barát", "om"] }
+      - { t: "milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "szakácsod", g: "your cook", lemma: "szakács", parts: ["szakács", "od"] }
+      - { t: "van", g: "is (do you have)", lemma: "van" }
+      - { t: "neked", g: "you (have)", lemma: "te" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ételben", g: "in the food", lemma: "étel", parts: ["étel", "ben"] }
+  - id: s21
+    hu: "– Tudom – felelte a fiatal király. – Azt hallottam, hogy nem szereti a sót."
+    en: "\"I know,\" answered the young king. \"I heard that you don't like salt.\""
+    tokens:
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "hallottam", g: "I heard", lemma: "hall", parts: ["hall", "ott", "am"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szereti", g: "you like (formal)", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sót", g: "salt (object)", lemma: "só", parts: ["só", "t"] }
+  - id: s22
+    hu: "– Ki mondott ilyet? – kiáltotta az öreg király. – Só nélkül semmi sem jó! Só nélkül élni sem lehet!"
+    en: "\"Who said such a thing?\" cried the old king. \"Without salt nothing is any good! Without salt you can't even live!\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "ilyet", g: "such a thing (object)", lemma: "ilyen" }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Só", g: "salt", lemma: "só" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Só", g: "salt", lemma: "só" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+      - { t: "élni", g: "to live", lemma: "él", parts: ["él", "ni"] }
+      - { t: "sem", g: "(not) even", lemma: "sem" }
+      - { t: "lehet", g: "it is possible", lemma: "lehet" }
+  - id: s23
+    hu: "Aztán hirtelen elhallgatott. Csak most értette meg, mit mondott neki a legkisebb lánya."
+    en: "Then he suddenly fell silent. Only now did he understand what his youngest daughter had said to him."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "hirtelen", g: "suddenly", lemma: "hirtelen" }
+      - { t: "elhallgatott", g: "fell silent", lemma: "elhallgat", parts: ["elhallgat", "ott"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "értette", g: "understood", lemma: "ért" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "mondott", g: "had said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legkisebb", g: "youngest", lemma: "kis", parts: ["leg", "kis", "ebb"] }
+      - { t: "lánya", g: "daughter (his)", lemma: "lány", parts: ["lány", "a"] }
+  - id: s24
+    hu: "Kinyílt az ajtó, és bejött a fiatal királyné. Az öreg király sírt örömében, és bocsánatot kért tőle."
+    en: "The door opened, and the young queen came in. The old king wept for joy and asked her to forgive him."
+    tokens:
+      - { t: "Kinyílt", g: "opened", lemma: "kinyílik", checked: "ki (out) and nyílik (to open) together: to come open" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "bejött", g: "came in", lemma: "bejön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "királyné", g: "queen", lemma: "királyné" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+      - { t: "örömében", g: "in his joy", lemma: "öröm", parts: ["öröm", "é", "ben"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "bocsánatot", g: "pardon (object)", lemma: "bocsánat", parts: ["bocsánat", "ot"] }
+      - { t: "kért", g: "asked for", lemma: "kér", parts: ["kér", "t"] }
+      - { t: "tőle", g: "(from) her", lemma: "tőle" }
+  - id: s25
+    hu: "– Nem haragszom, édesapám – mondta a lány, és elé tette a sót. – De most már egyen, mert kihűl a leves!"
+    en: "\"I'm not angry, Father,\" said the girl, and put the salt in front of him. \"But please eat now, or the soup will get cold!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "haragszom", g: "I am angry", lemma: "haragszik", parts: ["haragsz", "om"] }
+      - { t: "édesapám", g: "Father (my)", lemma: "édesapa", parts: ["édesapá", "m"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elé", g: "in front of (him)", lemma: "elé" }
+      - { t: "tette", g: "put", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sót", g: "salt (object)", lemma: "só", parts: ["só", "t"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "már", g: "(with most: now)", lemma: "már" }
+      - { t: "egyen", g: "eat! (formal)", lemma: "eszik" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "kihűl", g: "gets cold", lemma: "kihűl", checked: "ki- (completing the action) with hűl (to cool), third person singular present" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+  - id: s26
+    hu: "Így kapta meg a legkisebb lány a legszebb országot. Az öreg király asztalán pedig ezután mindig ott volt a só egy kis aranydobozban."
+    en: "That is how the youngest daughter got the most beautiful country. And from then on the old king always kept salt on his table, in a little gold box."
+    tokens:
+      - { t: "Így", g: "in this way", lemma: "így" }
+      - { t: "kapta", g: "got", lemma: "kap", parts: ["kap", "t", "a"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legkisebb", g: "youngest", lemma: "kis", parts: ["leg", "kis", "ebb"] }
+      - { t: "lány", g: "daughter (girl)", lemma: "lány" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legszebb", g: "most beautiful", lemma: "szép" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "asztalán", g: "on his table", lemma: "asztal", parts: ["asztal", "á", "n"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "ezután", g: "after this", lemma: "ezután" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "aranydobozban", g: "in a gold box", lemma: "aranydoboz", parts: ["aranydoboz", "ban"], checked: "compound of arany (gold) and doboz (box)" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Kinek akarja adni a király a legszebb országot?"
+      options: ["A legidősebb lányának", "Annak a lányának, aki a legjobban szereti", "Annak a lányának, aki a legokosabb"]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "A legkisebb lány azt mondja, hogy úgy szereti az apját, mint az emberek ___."
+      options: ["az esőt", "a vizet", "a sót"]
+      correct: "a sót"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért nincs só az ételben?"
+      options: ["Mert a fiatal király így akarta.", "Mert a szakács elfelejtette.", "Mert a palotában nincs só."]
+      correctIndex: 0
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit ért meg az öreg király az ebédnél?"
+      options: ["Hogy a szakács nem tud főzni.", "Hogy a legkisebb lánya nagyon szereti.", "Hogy a leves már kihűlt."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Mi a baj?", en: "What's the matter?" }
+  - { n: 2, hu: "Nem haragszom.", en: "I'm not angry." }
+  - { n: 3, hu: "Ki mondott ilyet?", en: "Who said such a thing?" }
