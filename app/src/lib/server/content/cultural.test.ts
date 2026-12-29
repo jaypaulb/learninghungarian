@@ -56,10 +56,11 @@ describe('the topics of the exams with a study track', () => {
 
   // What is printed right beside a gap would come twice in the sentence: "a ___" with "a nép", "___-ben" with "1950-ben".
   it('accept no answer to a citizenship question that repeats the word printed beside its gap', () => {
-    const repeats = type
-      .discover('content', { includeDrafts: false })
-      .filter((t: { exam: string }) => t.exam === 'citizenship')
-      .flatMap((t: { questions: { id: string; payload: { prompt: string; answer?: string; accept?: string[]; correct?: string } }[] }) => t.questions)
+    type Question = { id: string; payload: { prompt: string; answer?: string; accept?: string[]; correct?: string } };
+    const topics: { exam: string; questions: Question[] }[] = type.discover('content', { includeDrafts: false });
+    const repeats = topics
+      .filter((t) => t.exam === 'citizenship')
+      .flatMap((t) => t.questions)
       .flatMap(({ id, payload: { prompt, answer, accept = [], correct } }) => {
         const [before, after] = prompt.toLowerCase().split('___');
         if (after === undefined) return [];
