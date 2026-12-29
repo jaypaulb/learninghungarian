@@ -4,7 +4,7 @@ titleEn: "An answer from the Danube"
 level: B1
 series: single
 position: 0
-version: 3
+version: 4
 status: reviewed
 minutes: 7
 newWords: ["üveg", "folyó", "part", "levél"]
@@ -253,8 +253,8 @@ sentences:
       - { t: "írj", g: "write!", lemma: "ír", parts: ["ír", "j"] }
       - { t: "Milan", g: "Milan", name: true }
   - id: s12
-    hu: "Kinga kétszer is elolvasta a levelet. – Rossz hír? – kérdezte az anyja. – Nem – mondta Kinga. – Csak egy kicsit késett."
-    en: "Kinga read the letter twice. \"Bad news?\" asked her mother. \"No,\" said Kinga. \"It's just a little late.\""
+    hu: "Kinga kétszer is elolvasta a levelet. – Rossz hír? – kérdezte az anyja."
+    en: "Kinga read the letter twice. \"Bad news?\" asked her mother."
     paragraph: true
     tokens:
       - { t: "Kinga", g: "Kinga", name: true }
@@ -268,6 +268,11 @@ sentences:
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "anyja", g: "her mother", lemma: "anya" }
+  - id: s26
+    hu: "– Nem – mondta Kinga. – Csak egy kicsit késett."
+    en: "\"No,\" said Kinga. \"It's just a little late.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Kinga", g: "Kinga", name: true }
@@ -414,8 +419,8 @@ sentences:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "csokoládé", g: "chocolate", lemma: "csokoládé" }
   - id: s20
-    hu: "Kinga másnap bement a főnökéhez. – Három hét szabadságot kérek – mondta. – Mikor? – kérdezte a főnöke. Kinga majdnem azt mondta, hogy majd egyszer. – Júliusban – felelte végül."
-    en: "The next day Kinga went in to see her boss. \"I'd like three weeks' holiday,\" she said. \"When?\" asked her boss. Kinga almost said, \"Some day.\" \"In July,\" she answered at last."
+    hu: "Kinga másnap bement a főnökéhez. – Három hét szabadságot kérek – mondta."
+    en: "The next day Kinga went in to see her boss. \"I'd like three weeks' holiday,\" she said."
     paragraph: true
     tokens:
       - { t: "Kinga", g: "Kinga", name: true }
@@ -428,10 +433,20 @@ sentences:
       - { t: "szabadságot", g: "holiday (object)", lemma: "szabadság", parts: ["szabadság", "ot"] }
       - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s27
+    hu: "– Mikor? – kérdezte a főnöke."
+    en: "\"When?\" asked her boss."
+    paragraph: true
+    tokens:
       - { t: "Mikor", g: "when", lemma: "mikor" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "főnöke", g: "her boss", lemma: "főnök", parts: ["főnök", "e"] }
+  - id: s28
+    hu: "Kinga majdnem azt mondta, hogy majd egyszer. – Júliusban – felelte végül."
+    en: "Kinga almost said, \"Some day.\" \"In July,\" she answered at last."
+    paragraph: true
+    tokens:
       - { t: "Kinga", g: "Kinga", name: true }
       - { t: "majdnem", g: "almost", lemma: "majdnem" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -466,8 +481,8 @@ sentences:
       - { t: "sietett", g: "was in a hurry", lemma: "siet", parts: ["siet", "ett"] }
       - { t: "sehova", g: "(not) anywhere", lemma: "sehova" }
   - id: s22
-    hu: "A parton egy öreg ember várta. – Késtél – mondta Milan magyarul. Ezt a szót külön ezért tanulta meg. Kinga nevetett: – Te is!"
-    en: "An old man was waiting for her on the bank. \"You're late,\" said Milan in Hungarian. He had learned this word specially for the occasion. Kinga laughed: \"So were you!\""
+    hu: "A parton egy öreg ember várta. – Késtél – mondta Milan magyarul. Ezt a szót külön ezért tanulta meg."
+    en: "An old man was waiting for her on the bank. \"You're late,\" said Milan in Hungarian. He had learned this word specially for the occasion."
     paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
@@ -487,6 +502,11 @@ sentences:
       - { t: "ezért", g: "for this", lemma: "ezért" }
       - { t: "tanulta", g: "learned", lemma: "tanul", parts: ["tanul", "t", "a"] }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+  - id: s29
+    hu: "Kinga nevetett: – Te is!"
+    en: "Kinga laughed: \"So were you!\""
+    paragraph: true
+    tokens:
       - { t: "Kinga", g: "Kinga", name: true }
       - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
       - { t: "Te", g: "you", lemma: "te" }

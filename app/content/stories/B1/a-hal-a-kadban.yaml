@@ -4,7 +4,7 @@ titleEn: "The fish in the bath"
 level: B1
 series: budapest
 position: 58
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["hal", "kád", "karácsony", "kés", "mák"]
@@ -213,8 +213,8 @@ sentences:
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "David", g: "David", name: true }
   - id: s11
-    hu: "Segítséget kérnek Kati nénitől. Ő már száz halat megfőzött. Bemegy a késsel, de egy perc múlva kijön. – Mi a neve? – Béla – mondja Lili. – Akkor nem – mondja Kati néni."
-    en: "They ask Auntie Kati for help. She has already cooked a hundred fish. She goes in with the knife, but a minute later she comes out. \"What's his name?\" \"Béla,\" says Lili. \"Then I won't,\" says Auntie Kati."
+    hu: "Segítséget kérnek Kati nénitől. Ő már száz halat megfőzött. Bemegy a késsel, de egy perc múlva kijön. – Mi a neve?"
+    en: "They ask Auntie Kati for help. She has already cooked a hundred fish. She goes in with the knife, but a minute later she comes out. \"What's his name?\""
     paragraph: true
     tokens:
       - { t: "Segítséget", g: "help (object)", lemma: "segítség", parts: ["Segítség", "et"] }
@@ -237,9 +237,19 @@ sentences:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "neve", g: "his name", lemma: "név" }
+  - id: s21
+    hu: "– Béla – mondja Lili."
+    en: "\"Béla,\" says Lili."
+    paragraph: true
+    tokens:
       - { t: "Béla", g: "Béla", name: true }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Lili", g: "Lili", name: true }
+  - id: s22
+    hu: "– Akkor nem – mondja Kati néni."
+    en: "\"Then I won't,\" says Auntie Kati."
+    paragraph: true
+    tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "nem", g: "no", lemma: "nem" }
       - { t: "mondja", g: "says", lemma: "mond" }

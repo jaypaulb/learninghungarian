@@ -4,7 +4,7 @@ titleEn: "The three wishes"
 level: B1
 series: classics
 position: 3
-version: 3
+version: 4
 status: reviewed
 minutes: 7
 newWords: ["kívánság", "kolbász", "tündér", "orr", "tűz"]
@@ -89,14 +89,19 @@ sentences:
       - { t: "segítséget", g: "help (object)", lemma: "segítség", parts: ["segítség", "et"] }
       - { t: "kért", g: "asked for", lemma: "kér", parts: ["kér", "t"] }
   - id: s4
-    hu: "– És te segítettél neki? – Persze. Kihúztam a kocsit a sárból. A tündér megkérdezte, szegények vagyunk-e. – És mit mondtál? – Azt, hogy nagyon."
-    en: "\"And did you help her?\" \"Of course. I pulled the carriage out of the mud. The fairy asked me if we were poor.\" \"And what did you say?\" \"That we were very poor.\""
+    hu: "– És te segítettél neki?"
+    en: "\"And did you help her?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you", lemma: "te" }
       - { t: "segítettél", g: "did you help", lemma: "segít", parts: ["segít", "ett", "él"] }
       - { t: "neki", g: "her (to her)", lemma: "ő" }
+  - id: s24
+    hu: "– Persze. Kihúztam a kocsit a sárból. A tündér megkérdezte, szegények vagyunk-e."
+    en: "\"Of course. I pulled the carriage out of the mud. The fairy asked me if we were poor.\""
+    paragraph: true
+    tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "Kihúztam", g: "I pulled out", lemma: "kihúz", parts: ["Kihúz", "t", "am"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -108,16 +113,25 @@ sentences:
       - { t: "megkérdezte", g: "asked", lemma: "megkérdez", parts: ["megkérdez", "t", "e"] }
       - { t: "szegények", g: "poor", lemma: "szegény", parts: ["szegény", "ek"] }
       - { t: "vagyunk-e", g: "whether we are", lemma: "van", pos: "verb", checked: "vagyunk (we are) with the question particle -e: whether we are" }
+  - id: s25
+    hu: "– És mit mondtál?"
+    en: "\"And what did you say?\""
+    paragraph: true
+    tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
       - { t: "mondtál", g: "did you say", lemma: "mond", parts: ["mond", "t", "ál"] }
+  - id: s26
+    hu: "– Azt, hogy nagyon."
+    en: "\"That we were very poor.\""
+    paragraph: true
+    tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
   - id: s5
     hu: "– Akkor azt mondta, hogy három kívánságunk lehet. Csak ki kell mondanunk, mit kívánunk, és megkapjuk. De csak hármat!"
     en: "\"Then she said that we could have three wishes. We only have to say what we wish for, and we'll get it. But only three!\""
-    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -322,8 +336,8 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "ember", g: "man", lemma: "ember" }
   - id: s15
-    hu: "– Még van egy kívánságunk – mondta az asszony. – Kérjünk sok pénzt! – És a kolbász? – Veszünk rá egy szép aranydobozt."
-    en: "\"We still have one wish,\" said the woman. \"Let's ask for a lot of money!\" \"And the sausage?\" \"We'll buy a nice gold box for it.\""
+    hu: "– Még van egy kívánságunk – mondta az asszony. – Kérjünk sok pénzt!"
+    en: "\"We still have one wish,\" said the woman. \"Let's ask for a lot of money!\""
     paragraph: true
     tokens:
       - { t: "Még", g: "still", lemma: "még" }
@@ -336,9 +350,19 @@ sentences:
       - { t: "Kérjünk", g: "let's ask for", lemma: "kér", parts: ["Kér", "j", "ünk"] }
       - { t: "sok", g: "much (a lot of)", lemma: "sok" }
       - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+  - id: s27
+    hu: "– És a kolbász?"
+    en: "\"And the sausage?\""
+    paragraph: true
+    tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kolbász", g: "sausage", lemma: "kolbász" }
+  - id: s28
+    hu: "– Veszünk rá egy szép aranydobozt."
+    en: "\"We'll buy a nice gold box for it.\""
+    paragraph: true
+    tokens:
       - { t: "Veszünk", g: "we'll buy", lemma: "vesz", parts: ["Vesz", "ünk"] }
       - { t: "rá", g: "for it", lemma: "ő" }
       - { t: "egy", g: "a", lemma: "egy" }

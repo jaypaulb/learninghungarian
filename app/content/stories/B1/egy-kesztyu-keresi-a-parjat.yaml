@@ -4,7 +4,7 @@ titleEn: "A glove is looking for its other half"
 level: B1
 series: budapest
 position: 57
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["kesztyű", "hirdetés", "puha", "torta"]
@@ -114,8 +114,8 @@ sentences:
       - { t: "vagyok", g: "I am", lemma: "van" }
       - { t: "hetvenéves", g: "seventy years old", lemma: "hetvenéves", checked: "hetven (seventy) and éves (years old), one word" }
   - id: s6
-    hu: "– Nagyszerű! – mondja David. – Önnél van a másik? – Milyen másik? – Hát a párja! – Nincs párom – feleli a férfi. – Azért telefonálok."
-    en: "\"Great!\" says David. \"Do you have the other one?\" \"What other one?\" \"Well, the other half!\" \"I have no other half,\" answers the man. \"That's why I'm calling.\""
+    hu: "– Nagyszerű! – mondja David. – Önnél van a másik?"
+    en: "\"Great!\" says David. \"Do you have the other one?\""
     paragraph: true
     tokens:
       - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
@@ -125,11 +125,26 @@ sentences:
       - { t: "van", g: "is", lemma: "van" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "másik", g: "other", lemma: "másik" }
+  - id: s22
+    hu: "– Milyen másik?"
+    en: "\"What other one?\""
+    paragraph: true
+    tokens:
       - { t: "Milyen", g: "what (kind of)", lemma: "milyen" }
       - { t: "másik", g: "other", lemma: "másik" }
+  - id: s23
+    hu: "– Hát a párja!"
+    en: "\"Well, the other half!\""
+    paragraph: true
+    tokens:
       - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "párja", g: "other half (partner)", lemma: "pár", parts: ["pár", "ja"] }
+  - id: s24
+    hu: "– Nincs párom – feleli a férfi. – Azért telefonálok."
+    en: "\"I have no other half,\" answers the man. \"That's why I'm calling.\""
+    paragraph: true
+    tokens:
       - { t: "Nincs", g: "there is no", lemma: "nincs" }
       - { t: "párom", g: "other half (partner, mine)", lemma: "pár", parts: ["pár", "om"], pos: "noun" }
       - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
@@ -138,8 +153,8 @@ sentences:
       - { t: "Azért", g: "that is why", lemma: "azért" }
       - { t: "telefonálok", g: "I'm calling", lemma: "telefonál", parts: ["telefonál", "ok"] }
   - id: s7
-    hu: "David nem érti. – És milyen színű? – kérdezi. – A hajam? Már fehér."
-    en: "David does not understand. \"And what colour is it?\" he asks. \"My hair? It's white now.\""
+    hu: "David nem érti. – És milyen színű? – kérdezi."
+    en: "David does not understand. \"And what colour is it?\" he asks."
     paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
@@ -149,6 +164,11 @@ sentences:
       - { t: "milyen", g: "what", lemma: "milyen" }
       - { t: "színű", g: "coloured (what colour)", lemma: "színű" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s25
+    hu: "– A hajam? Már fehér."
+    en: "\"My hair? It's white now.\""
+    paragraph: true
+    tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "hajam", g: "my hair", lemma: "haj", parts: ["haj", "am"] }
       - { t: "Már", g: "(by now)", lemma: "már" }
@@ -192,8 +212,8 @@ sentences:
       - { t: "puha", g: "soft", lemma: "puha" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
   - id: s10
-    hu: "David egy ideig hallgat. – Nem én – mondja aztán –, hanem a kesztyű! De Margit ezt már nem hallja. – Délután ott leszek! – mondja, és leteszi."
-    en: "David is silent for a while. \"Not me,\" he then says, \"the glove!\" But Margit does not hear that. \"I'll be there this afternoon!\" she says, and hangs up."
+    hu: "David egy ideig hallgat. – Nem én – mondja aztán –, hanem a kesztyű!"
+    en: "David is silent for a while. \"Not me,\" he then says, \"the glove!\""
     paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
@@ -207,6 +227,11 @@ sentences:
       - { t: "hanem", g: "but", lemma: "hanem" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kesztyű", g: "glove", lemma: "kesztyű" }
+  - id: s26
+    hu: "De Margit ezt már nem hallja. – Délután ott leszek! – mondja, és leteszi."
+    en: "But Margit does not hear that. \"I'll be there this afternoon!\" she says, and hangs up."
+    paragraph: true
+    tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "Margit", g: "Margit", name: true }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
@@ -240,14 +265,19 @@ sentences:
       - { t: "hölgy", g: "lady", lemma: "hölgy" }
       - { t: "tortával", g: "with a cake", lemma: "torta", parts: ["tortá", "val"] }
   - id: s12
-    hu: "– Hol van? – kérdezik egyszerre. Lili hozza a piros kesztyűt. – Itt! – mondja büszkén."
-    en: "\"Where is it?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
+    hu: "– Hol van? – kérdezik egyszerre."
+    en: "\"Where is it?\" they ask at the same time."
     paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "van", g: "is", lemma: "van" }
       - { t: "kérdezik", g: "they ask", lemma: "kérdez", parts: ["kérdez", "ik"] }
       - { t: "egyszerre", g: "at the same time", lemma: "egyszerre" }
+  - id: s27
+    hu: "Lili hozza a piros kesztyűt. – Itt! – mondja büszkén."
+    en: "Lili brings the red glove. \"Here!\" she says proudly."
+    paragraph: true
+    tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "hozza", g: "brings", lemma: "hoz" }
       - { t: "a", g: "the", lemma: "a" }
