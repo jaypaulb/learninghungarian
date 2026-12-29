@@ -241,6 +241,21 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   [
+    '/api/pronounce',
+    async () => {
+      const body = new FormData();
+      const recording = readFileSync(new URL('./fixtures/recording/silence.webm', import.meta.url));
+      body.append('audio', new Blob([new Uint8Array(recording)], { type: 'audio/webm' }), 'speech.webm');
+      body.append('word', 'bal');
+      body.append('other', 'bál');
+      return {
+        ...(await learner('/api/pronounce', body)),
+        state: nothing,
+        answers: async (res) => expect(await res.json()).toEqual({ other: true })
+      };
+    }
+  ],
+  [
     '/api/speak',
     async () => ({
       ...(await learner('/api/speak', { text: 'Szia!', voice: 'f' })),

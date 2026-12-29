@@ -24,7 +24,7 @@
 
   {#if data.items.length > 0}
     {#key data.items}
-      <DrillRound drillId={data.drill.id} items={data.items} onAgain={() => invalidate('drill:round')} />
+      <DrillRound drillId={data.drill.id} items={data.items} SayIt={data.SayIt} onAgain={() => invalidate('drill:round')} />
     {/key}
   {:else if data.drill.sounds}
     <div class="mt-6 rounded-xl bg-card p-5 shadow-md" data-testid="checking">

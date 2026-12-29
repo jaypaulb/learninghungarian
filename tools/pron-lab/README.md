@@ -1,6 +1,6 @@
 # Pronunciation lab
 
-Can a computer hear whether a Hungarian sound was said right? This is the code behind [docs/pron-lab/](../../docs/pron-lab/). It is research: nothing here is part of the site.
+Can a computer hear whether a Hungarian sound was said right? This is the code behind [docs/pron-lab/](../../docs/pron-lab/). The scoring itself is `services/pron/judge.py`, the code of the site's own service, so what is measured is what runs. The rest is research and not part of the site.
 
 It plays recordings to two speech models and asks, for each sound of interest, whether the expected sound fits the recording better than its likely wrong versions. Recordings of people speaking correctly must not be flagged; recordings of a different word must be.
 
@@ -19,6 +19,8 @@ uv run python lab.py choose            # pick the recordings, by their text only
 uv run python lab.py listen            # both models over all of them: the slow part, 4 processes
 uv run python lab.py score
 uv run python lab.py report            # the tables
+uv run python lab.py limits            # services/pron/limits.json, from human speech only
+uv run python lab.py site              # how often the service's own rule is right
 uv run python lab.py time              # seconds per clip
 ```
 
@@ -28,7 +30,7 @@ On the shared workstation, run `listen`, `score` and `time` through the host gat
 
 ## Files
 
-- `core.py`: spelling to sounds, scores and alignment. No files, no network.
+- `core.py`: vowel lengths, and what `services/pron/judge.py` has: spelling to sounds, scores and alignment. No files, no network.
 - `lab.py`: the steps above.
 - `report.py`: thresholds, rates and the tables.
 - `pairs.json`: the word pairs. The course's own sound pairs are read from `app/content/drills`.

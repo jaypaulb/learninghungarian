@@ -1,6 +1,9 @@
-# Development only: publishes the language service on this machine, and nowhere else.
+# Development only: publishes the language and the pronunciation service on this machine, and nowhere else.
 #   docker compose -f docker-compose.yml -f docker-compose.nlp-local.yml up -d --build nlp
 services:
   nlp:
     ports:
       - '127.0.0.1:${LH_NLP_PORT:-8001}:8001'
+  pron:
+    ports:
+      - '127.0.0.1:${LH_PRON_PORT:-8002}:8002'

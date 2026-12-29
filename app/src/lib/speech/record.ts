@@ -1,4 +1,10 @@
 /** The microphone, for a page that records a short reply. */
+
+/** What the server takes in one request, the form around the recording included (BODY_SIZE_LIMIT, 512K unless set). */
+export const MAX_BODY_BYTES = 512 * 1024;
+export const MAX_AUDIO_BYTES = MAX_BODY_BYTES - 4096;
+export const TOO_LARGE = 'That recording is too long to send. Try a shorter one.';
+
 export type Recording = { stop: () => void; cancel: () => void };
 
 /**

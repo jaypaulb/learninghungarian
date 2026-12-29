@@ -1,0 +1,17 @@
+{
+  "findings": "docs/pron-lab/findings-2026-12-29.md",
+  "limits": {
+    "a": 0.0,
+    "á": 0.0,
+    "e": 0.0,
+    "é": 0.0,
+    "gy": -2.84,
+    "ny": -3.5,
+    "s": 0.0,
+    "sz": 0.0
+  },
+  "closeness": {
+    "letters": 0.67,
+    "phones": 0.8
+  }
+}
