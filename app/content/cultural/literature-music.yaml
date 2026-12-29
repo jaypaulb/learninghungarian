@@ -105,7 +105,7 @@ questions:
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Ki írta a Rómeó és Júlia című drámát?"
-      translation: "Who wrote the play 'Romeo and Juliet'? (Friedrich von Schiller / Voltaire / William Shakespeare / Johann Wolfgang von Goethe)"
+      translation: "Who wrote the play Romeo and Juliet? (Friedrich von Schiller / Voltaire / William Shakespeare / Johann Wolfgang von Goethe)"
       options: ["Friedrich von Schiller", "Voltaire", "William Shakespeare", "Johann Wolfgang von Goethe"]
       correctIndex: 2
   - id: literature-music-06
@@ -204,7 +204,7 @@ questions:
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Melyik zeneszerző írta a Magyar rapszódiákat?"
-      translation: "Which composer wrote the 'Hungarian Rhapsodies'? (Ferenc Erkel / Wolfgang Amadeus Mozart / Ferenc Liszt / Zoltán Kodály)"
+      translation: "Which composer wrote the Hungarian Rhapsodies? (Ferenc Erkel / Wolfgang Amadeus Mozart / Ferenc Liszt / Zoltán Kodály)"
       options: ["Erkel Ferenc", "Wolfgang Amadeus Mozart", "Liszt Ferenc", "Kodály Zoltán"]
       correctIndex: 2
   - id: literature-music-15
@@ -237,7 +237,7 @@ questions:
     explanation: "Wolfgang Amadeus Mozart composed the music of 'A varázsfuvola'."
     payload:
       prompt: "A varázsfuvola című opera zenéjét ___ szerezte."
-      translation: "The music of the opera 'The Magic Flute' was composed by ___."
+      translation: "The music of the opera The Magic Flute was composed by ___."
       answer: "Mozart"
       accept: ["Wolfgang Amadeus Mozart", "W. A. Mozart", "W.A. Mozart", "WA Mozart", "Wolfgang Mozart"]
   - id: literature-music-18
@@ -259,7 +259,7 @@ questions:
     explanation: "'Az ember tragédiája' is the best-known work of Imre Madách."
     payload:
       prompt: "Az ember tragédiája című drámát ___ írta."
-      translation: "The play 'The Tragedy of Man' was written by ___."
+      translation: "The play The Tragedy of Man was written by ___."
       answer: "Madách Imre"
       accept: ["Madách", "Imre Madách"]
   - id: literature-music-20
