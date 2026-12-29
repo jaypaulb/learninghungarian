@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CHECKED_NAME } from './labels';
+  import { CHECKED_NAME, RECHECKED_NAME } from './labels';
   // What every mock exam page says (docs/exams/claims.md).
   const OFFICIAL = {
     cultural: [['Official page: the cultural knowledge exam', 'https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam']],
@@ -14,7 +14,7 @@
 <aside class="mt-8 rounded-lg border border-line bg-card p-4 text-sm text-text-muted" data-testid="exam-notice">
   <p>
     This page is a study aid, not legal advice. These mocks are not the official exam, and a result here is not proof of a
-    level. Rules change, so check the official pages. Facts last checked on {CHECKED_NAME}.
+    level. Rules change, so check the official pages. Facts last checked on {kinds.length === 1 && kinds[0] === 'ecl' ? RECHECKED_NAME : CHECKED_NAME}.
   </p>
   <ul class="mt-2 space-y-1">
     {#each kinds.flatMap((k) => OFFICIAL[k]) as [label, url]}

@@ -1,6 +1,10 @@
 /** The day the facts of docs/exams/claims.md were checked. Change it only after checking the sources again. */
 export const CHECKED = '2026-12-28';
-export const CHECKED_NAME = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(Date.parse(CHECKED));
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+export const CHECKED_NAME = date.format(Date.parse(CHECKED));
+
+// The two residence factsheets could not be rechecked with the other sources.
+export const RECHECKED_NAME = date.format(Date.parse('2026-12-29'));
 
 export const EXAM_NAMES = { cultural: 'Cultural knowledge exam', ecl: 'ECL-format practice' } as const;
 

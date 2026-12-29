@@ -12,7 +12,8 @@ const inDays = (days: number) => new Date(Date.now() + days * 864e5).toISOString
 test('every exam page says it is not legal advice, when it was checked, and links the official pages', async ({ page }) => {
   for (const slug of PAGES) {
     await page.goto(`/exams/about/${slug}`);
-    await expect(page.getByTestId('checked')).toHaveText('Last checked 28 December 2026. This page is a study aid, not legal advice.');
+    const day = ['which-exam', 'cultural-knowledge'].includes(slug) ? 28 : 29;
+    await expect(page.getByTestId('checked')).toHaveText(`Last checked ${day} December 2026. This page is a study aid, not legal advice.`);
     await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
     await expectNoA11yViolations(page);
   }
