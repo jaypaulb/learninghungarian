@@ -345,8 +345,8 @@ questions:
     type: mcq
     lang: { prompt: hu, options: hu }
     payload:
-      prompt: "Miért nem értette a nagymama a verset?"
-      options: [ "Mert David nagyon gyorsan beszélt.", "Mert sírt.", "Mert nem tud magyarul." ]
+      prompt: "Mit csinált a nagymama, amikor David elmondta a verset?"
+      options: [ "Nevetett.", "Énekelt.", "Sírt egy kicsit." ]
       correctIndex: 2
 phrases:
   - { n: 1, hu: "Ma van anyák napja.", en: "Today is Mother's Day." }

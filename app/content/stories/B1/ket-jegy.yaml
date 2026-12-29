@@ -162,7 +162,7 @@ sentences:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "tizenöt", g: "fifteen", lemma: "tizenöt" }
       - { t: "éve", g: "years ago", lemma: "év", parts: ["év", "e"] }
-      - { t: "vettük", g: "we bought (it)", lemma: "vesz", parts: ["vett", "ük"] }
+      - { t: "vettük", g: "we bought (it)", lemma: "vesz", parts: ["ve", "tt", "ük"] }
   - id: s8
     hu: "De Miklós nem nevetett. – Te menj el! – mondta. – Én itthon maradok, és várom a tolvajt."
     en: "But Miklós did not laugh. \"You go!\" he said. \"I'll stay at home and wait for the thief.\""
@@ -225,7 +225,7 @@ sentences:
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "szék", g: "chair", lemma: "szék" }
       - { t: "ezért", g: "that is why", lemma: "ezért" }
-      - { t: "odatette", g: "put there", lemma: "odatesz", parts: ["odatett", "e"], checked: "oda (there) and tesz (to put), third person singular past, definite" }
+      - { t: "odatette", g: "put there", lemma: "odatesz", parts: ["odate", "tt", "e"], checked: "oda (there) and tesz (to put), third person singular past, definite" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kabátját", g: "her coat (object)", lemma: "kabát", parts: ["kabát", "já", "t"] }
   - id: s11
@@ -509,7 +509,7 @@ sentences:
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Júlia", g: "Júlia", name: true }
       - { t: "és", g: "and", lemma: "és" }
-      - { t: "kivett", g: "took out", lemma: "kivesz", parts: ["kivett"] }
+      - { t: "kivett", g: "took out", lemma: "kivesz", parts: ["kive", "tt"] }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "harmadik", g: "third", lemma: "harmadik" }
       - { t: "villát", g: "fork (object)", lemma: "villa", parts: ["villá", "t"] }

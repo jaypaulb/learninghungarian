@@ -144,8 +144,8 @@ sentences:
       - { t: "tud", g: "can", lemma: "tud" }
       - { t: "lemenni", g: "to go down", lemma: "lemegy", parts: ["lemen", "ni"] }
   - id: s8
-    hu: "László kijön a lakásából, és leül a piros székre. – Fel kell emelni – mondja. – Az én ágyam is megakadt itt."
-    en: "László comes out of his flat and sits down on the red chair. \"You have to lift it,\" he says. \"My bed got stuck here, too.\""
+    hu: "László kijön a lakásából, és leül a piros székre. – Fel kell emelni – mondja. – Az én ágyam is így akadt meg."
+    en: "László comes out of his flat and sits down on the red chair. \"You have to lift it,\" he says. \"My bed got stuck like this, too.\""
     tokens:
       - { t: "László", g: "László", name: true }
       - { t: "kijön", g: "comes out", lemma: "kijön" }
@@ -164,8 +164,9 @@ sentences:
       - { t: "én", g: "I (my)", lemma: "én" }
       - { t: "ágyam", g: "my bed", lemma: "ágy", parts: ["ágy", "am"] }
       - { t: "is", g: "also", lemma: "is" }
-      - { t: "megakadt", g: "got stuck", lemma: "megakad", parts: ["megakad", "t"], checked: "meg and akad (to get caught): to get stuck, third person singular past" }
-      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "így", g: "like this", lemma: "így" }
+      - { t: "akadt", g: "got stuck (with meg)", lemma: "akad", parts: ["akad", "t"] }
+      - { t: "meg", g: "(part of the verb: to get stuck)", lemma: "meg" }
   - id: s9
     hu: "Péter fentről néz le rájuk. – Nem emelni kell, hanem fordítani! De gyorsan, mert várnak a gyerekek az udvaron!"
     en: "Péter looks down at them from above. \"You need to turn it, not lift it! But be quick, because the children are waiting in the courtyard!\""

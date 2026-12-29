@@ -72,7 +72,7 @@ sentences:
       - { t: "padlásán", g: "in its attic", lemma: "padlás", parts: ["padlás", "á", "n"] }
       - { t: "már", g: "already", lemma: "már" }
       - { t: "évek", g: "years", lemma: "év", parts: ["év", "ek"] }
-      - { t: "óta", g: "for (with óta)", lemma: "óta" }
+      - { t: "óta", g: "for (after a length of time)", lemma: "óta" }
       - { t: "senki", g: "nobody", lemma: "senki" }
       - { t: "sem", g: "not", lemma: "sem" }
       - { t: "járt", g: "had been", lemma: "jár", parts: ["jár", "t"] }
@@ -396,8 +396,8 @@ sentences:
     hu: "– Egyszer csak észrevettem, hogy már nem is keresek kifogást."
     en: "\"All of a sudden I noticed that I wasn't even looking for an excuse any more.\""
     tokens:
-      - { t: "Egyszer", g: "once", lemma: "egyszer" }
-      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "Egyszer", g: "suddenly (with the next word)", lemma: "egyszer" }
+      - { t: "csak", g: "(part of 'suddenly')", lemma: "csak" }
       - { t: "észrevettem", g: "I noticed", lemma: "észrevesz" }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
       - { t: "már", g: "any more", lemma: "már" }

@@ -77,8 +77,8 @@ sentences:
     en: "He rewrote it six times, Péter corrected it, and then Zsófi corrected what Péter had spoiled."
     tokens:
       - { t: "Hatszor", g: "six times", lemma: "hatszor" }
-      - { t: "írta", g: "he wrote", lemma: "ír", parts: ["ír", "t", "a"] }
-      - { t: "át", g: "over", lemma: "át" }
+      - { t: "írta", g: "he rewrote it (with the following prefix)", lemma: "ír", parts: ["ír", "t", "a"] }
+      - { t: "át", g: "(part of átír: to rewrite)", lemma: "át" }
       - { t: "Péter", g: "Péter", name: true }
       - { t: "javította", g: "corrected", lemma: "javít", parts: ["javít", "ott", "a"] }
       - { t: "aztán", g: "then", lemma: "aztán" }

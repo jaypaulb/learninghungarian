@@ -684,7 +684,7 @@ sentences:
       - { t: "többiek", g: "others", lemma: "többi", parts: ["többi", "ek"] }
   - id: s44
     hu: "„Előfordult már, hogy megállított egy filmet?” – kérdeztük tőle."
-    en: "\"Have you ever stopped the film?\" we asked her."
+    en: "\"Have you ever stopped a film?\" we asked her."
     tokens:
       - { t: "Előfordult", g: "it happened", lemma: "előfordul", parts: ["Előfordul", "t"] }
       - { t: "már", g: "ever", lemma: "már" }

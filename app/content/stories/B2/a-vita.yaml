@@ -65,7 +65,7 @@ sentences:
     en: "She had been thinking about exactly this for weeks, and she knew just what she wanted to say."
     tokens:
       - { t: "Hetek", g: "weeks", lemma: "hét" }
-      - { t: "óta", g: "for (with óta)", lemma: "óta" }
+      - { t: "óta", g: "for (after a length of time)", lemma: "óta" }
       - { t: "éppen", g: "just", lemma: "éppen" }
       - { t: "ezen", g: "about this", lemma: "ez", parts: ["ez", "en"] }
       - { t: "gondolkodott", g: "she thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }

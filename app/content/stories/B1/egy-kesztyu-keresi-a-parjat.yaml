@@ -232,7 +232,7 @@ sentences:
       - { t: "tortával", g: "with a cake", lemma: "torta", parts: ["tortá", "val"] }
   - id: s12
     hu: "– Hol van? – kérdezik egyszerre. Lili hozza a piros kesztyűt. – Itt! – mondja büszkén."
-    en: "\"Where's the red glove?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
+    en: "\"Where is it?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "van", g: "is", lemma: "van" }

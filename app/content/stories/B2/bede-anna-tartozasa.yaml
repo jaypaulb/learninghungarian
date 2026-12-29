@@ -222,7 +222,7 @@ sentences:
       - { t: "kell", g: "must", lemma: "kell" }
       - { t: "mennie", g: "for her to go", lemma: "megy" }
       - { t: "fél", g: "half", lemma: "fél" }
-      - { t: "évre", g: "for a year", lemma: "év", parts: ["év", "re"] }
+      - { t: "évre", g: "for … year (with the word before: half a year)", lemma: "év", parts: ["év", "re"] }
       - { t: "mert", g: "because", lemma: "mert" }
       - { t: "olyan", g: "such", lemma: "olyan" }
       - { t: "dolgokat", g: "things (object)", lemma: "dolog" }
@@ -559,7 +559,7 @@ sentences:
       - { t: "itt", g: "here", lemma: "itt" }
       - { t: "maradok", g: "I stay", lemma: "marad", parts: ["marad", "ok"] }
       - { t: "fél", g: "half", lemma: "fél" }
-      - { t: "évig", g: "for a year", lemma: "év", parts: ["év", "ig"] }
+      - { t: "évig", g: "for … year (with the word before: half a year)", lemma: "év", parts: ["év", "ig"] }
   - id: s40
     hu: "– Így Anna nyugodtan pihenhet, mert senkinek sem tartozik semmivel."
     en: "\"This way Anna can rest in peace, because she doesn't owe anybody anything.\""
@@ -574,11 +574,11 @@ sentences:
       - { t: "tartozik", g: "she owes", lemma: "tartozik", parts: ["tartoz", "ik"] }
       - { t: "semmivel", g: "with nothing", lemma: "semmi", parts: ["semmi", "vel"] }
   - id: s41
-    hu: "A bírók egymásra néztek, és egyikük sem tudott megszólalni."
+    hu: "A bírák egymásra néztek, és egyikük sem tudott megszólalni."
     en: "The judges looked at one another, and none of them could speak."
     tokens:
       - { t: "A", g: "the", lemma: "a" }
-      - { t: "bírók", g: "judges", lemma: "bíró", parts: ["bíró", "k"] }
+      - { t: "bírák", g: "judges", lemma: "bíró", parts: ["bírá", "k"] }
       - { t: "egymásra", g: "at one another", lemma: "egymás", parts: ["egymás", "ra"] }
       - { t: "néztek", g: "looked", lemma: "néz" }
       - { t: "és", g: "and", lemma: "és" }

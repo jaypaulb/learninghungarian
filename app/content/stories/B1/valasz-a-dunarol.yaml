@@ -501,7 +501,7 @@ sentences:
       - { t: "utolsó", g: "last", lemma: "utolsó" }
       - { t: "estén", g: "in the evening", lemma: "este", parts: ["esté", "n"] }
       - { t: "Milan", g: "Milan", name: true }
-      - { t: "kivette", g: "took out", lemma: "kivesz", parts: ["kivett", "e"] }
+      - { t: "kivette", g: "took out", lemma: "kivesz", parts: ["kive", "tt", "e"] }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "üveget", g: "bottle (object)", lemma: "üveg", parts: ["üveg", "et"] }
       - { t: "az", g: "the", lemma: "az" }
