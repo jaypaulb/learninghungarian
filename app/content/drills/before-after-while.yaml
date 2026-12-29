@@ -1,0 +1,84 @@
+id: drill-before-after-while
+title: "Before I leave, after dinner"
+skill: complex-sentences
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: before-i-leave
+    ask: choice
+    hu: "___ elmegyek, felhívlak."
+    en: "Before I leave, I'll call you."
+    options: ["Mielőtt", "Miután", "Mióta"]
+    answer: "Mielőtt"
+    why: "Before: mielőtt."
+  - id: after-we-ate
+    ask: choice
+    hu: "___ megvacsoráztunk, elmosogattam."
+    en: "After we had dinner, I washed up."
+    options: ["Amíg", "Miután", "Mielőtt"]
+    answer: "Miután"
+    why: "After: miután."
+  - id: until-i-return
+    ask: choice
+    hu: "Várj, amíg vissza ___ jövök!"
+    en: "Wait until I come back!"
+    options: ["ne", "sem", "nem"]
+    answer: "nem"
+    why: "Until: amíg … nem. The nem does not deny anything."
+  - id: since-i-live-here
+    ask: choice
+    hu: "___ itt lakom, jobban alszom."
+    en: "Since I have lived here, I have slept better."
+    options: ["Mire", "Mióta", "Mielőtt"]
+    answer: "Mióta"
+    why: "Since: mióta."
+  - id: by-the-time
+    ask: choice
+    hu: "___ hazaértem, a gyerekek már aludtak."
+    en: "By the time I got home, the children were asleep."
+    options: ["Miután", "Mire", "Mióta"]
+    answer: "Mire"
+    why: "By the time: mire."
+  - id: as-soon-as
+    ask: choice
+    hu: "___ megérkezem, írok neked."
+    en: "As soon as I arrive, I'll write to you."
+    options: ["Mielőtt", "Mióta", "Amint"]
+    answer: "Amint"
+    why: "As soon as: amint."
+  - id: while-cooking
+    ask: choice
+    hu: "___ főztem, zenét hallgattam."
+    en: "While I was cooking, I was listening to music."
+    options: ["Mielőtt", "Miközben", "Miután"]
+    answer: "Miközben"
+    why: "While, two things at the same time: miközben."
+  - id: after-dinner
+    ask: choice
+    hu: "Vacsora ___ elmosogattam."
+    en: "After dinner I washed up."
+    options: ["után", "miután", "utána"]
+    answer: "után"
+    why: "With a noun: után, after the noun."
+  - id: before-class
+    ask: choice
+    hu: "Az óra ___ kikapcsolom a telefonomat."
+    en: "I switch off my phone before the class."
+    options: ["előtt", "mielőtt", "előre"]
+    answer: "előtt"
+    why: "With a noun: előtt, after the noun."
+  - id: until-bus-comes
+    ask: choice
+    hu: "Addig maradok, ___ meg nem jön a busz."
+    en: "I'm staying until the bus comes."
+    options: ["mióta", "amíg", "amikor"]
+    answer: "amíg"
+    why: "Until: addig …, amíg … nem."
