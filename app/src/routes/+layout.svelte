@@ -115,7 +115,7 @@
   <GuestMerge userId={data.user?.id} />
   {#if !data.user && $page.route.id === '/'}
     <!-- For someone who has just arrived. Here and not in the page, which would give every page one more file to load. -->
-    <div class="mx-auto -mb-4 max-w-3xl px-4 pt-4 md:px-8"><LanguageChoice at="top" /></div>
+    <div class="mx-auto max-w-3xl px-4 pt-4 md:px-8 {$t.lang === 'en' ? '-mb-4' : ''}"><LanguageChoice at="top" /></div>
   {/if}
   <TranslationNote />
   <div lang={$t.lang === 'en' || isTranslated($page) ? undefined : 'en'}>{@render children()}</div>
