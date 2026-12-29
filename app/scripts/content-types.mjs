@@ -1040,8 +1040,8 @@ const stories = {
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
       await client.query(
-        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url, image)
-         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl', x->'image'
+        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url, image, paragraph)
+         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl', x->'image', coalesce((x->>'paragraph')::boolean, false)
          FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(x, ordinality)`,
         [s.id, JSON.stringify(sentences)]
       );
