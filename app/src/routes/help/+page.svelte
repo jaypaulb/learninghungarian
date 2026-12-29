@@ -39,12 +39,13 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
+    ['changelog', 'Changelog'],
     ['credits', 'Credits']
   ]);
   const link = 'text-action underline';
@@ -105,7 +106,9 @@
       missing, the exercise says so.
     </p>
     <p>
-      Speaking exercises ask you to say a phrase into your microphone. They need an account. If something in a
+      Speaking exercises ask you to say a phrase into your microphone. They need an account.
+      {#if data.recordingNotice}{data.recordingNotice}{/if}
+      If something in a
       lesson looks wrong, sign in and use “Suggest a correction or improvement” at the end of it.
     </p>
   {/snippet}
@@ -297,7 +300,14 @@
       <li><strong>Knew it</strong>: the usual choice.</li>
       <li><strong>Easy</strong>: you knew it at once. It stays away longer.</li>
     </ul>
-    <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
+    <p>
+      Some cards are checked for you: a sentence with a word left out, where you type the word, and cards by ear,
+      where you choose the meaning or type what you hear.
+    </p>
+    <p>
+      You are asked at most 30 cards a day, a number you can change on your <a href="/account" class={link}>account page</a>.
+      A word you keep getting wrong is set aside and listed on the review page, with a button to try it again.
+    </p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
 
@@ -514,6 +524,14 @@
       says when it was last checked. They are a study aid, not legal advice. You do not need an account to read them.
     </p>
   {/snippet}
+  {#snippet culturalKnowledge()}
+    <p>
+      <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
+      Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. You do not need an account to
+      read them. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      plan is for this exam, the Today page leads you to the next topic.
+    </p>
+  {/snippet}
   {#snippet examPlan()}
     <p>
       Signed in, open the <a href="/exams/plan" class={link}>study plan</a>, choose an exam, the course level you want to
@@ -532,6 +550,7 @@
   {/snippet}
   {#if !isSwitchedOff('/exams')}
     {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
+    {@render section('cultural-knowledge', 'cultural-topic', 'A topic of the cultural knowledge exam: its stories and its word list.', culturalKnowledge)}
     {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
     <div class="mt-3 leading-relaxed">{@render examPace()}</div>
     <picture>
@@ -645,6 +664,14 @@
     </p>
   {/snippet}
   {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}
+
+  {#snippet changelog()}
+    <p>
+      Open the <a href="/changelog" class={link}>Changelog</a> at the bottom of any page to see what’s new.
+      For a week after a release, “What’s new” on Today takes you straight to the latest entry.
+    </p>
+  {/snippet}
+  {@render section('changelog', 'changelog', 'The changelog with dated updates, newest first.', changelog)}
 
   {#snippet credits()}
     <p>

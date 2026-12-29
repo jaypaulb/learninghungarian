@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/help', '/about', '/credits', '/login', '/signup', '/tutor', '/forgot', '/more', '/practice', '/practice/drill-inessive', '/read', '/read/story-reader-test', '/dictionary', '/dictionary/ház', '/dictionary/qqqq', '/conjugate'];
+const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/help', '/about', '/credits', '/changelog', '/login', '/signup', '/tutor', '/forgot', '/more', '/practice', '/practice/drill-inessive', '/read', '/read/story-reader-test', '/dictionary', '/dictionary/ház', '/dictionary/qqqq', '/conjugate'];
 
 for (const path of PAGES) {
   test(`${path} has exactly one title and one description`, async ({ request }) => {
@@ -39,7 +39,7 @@ test('the curriculum carries a Course block', async ({ request }) => {
 test('the sitemap lists the public pages and every published lesson', async ({ page, request, baseURL }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].slice(baseURL!.length));
-  expect(paths).toEqual(expect.arrayContaining(['/', '/learn', '/placement', '/can-do', '/help', '/about', '/credits']));
+  expect(paths).toEqual(expect.arrayContaining(['/', '/learn', '/placement', '/can-do', '/help', '/about', '/credits', '/changelog']));
   await page.goto('/learn');
   const lessons = (await page.locator('main li a[href^="/learn/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href'))))
     .filter((href) => href !== '/learn/a1-smoke-test'); // the draft fixture
@@ -64,4 +64,23 @@ test('a page is sent compressed, and a repeated visit answers 304 in either form
     forms.push(etag);
   }
   expect(forms[0]).not.toBe(forms[1]);
+});
+
+test('only visitor HTML is public, and hashed assets can be kept for a year', async ({ request, context }) => {
+  const headers = { 'X-Forwarded-User': `cache-${crypto.randomUUID()}@example.com` };
+  for (const path of ['/learn', '/learn/a1-smoke-test', '/grammar', '/grammar/inessive']) {
+    const visitor = await context.request.get(path);
+    expect(visitor.headers()['cache-control'], path).toBe('public, max-age=300, s-maxage=3600');
+    expect(visitor.headers().vary).toContain('Cookie');
+    expect((await request.get(path, { headers })).headers()['cache-control'], path).toBe('private, no-store');
+  }
+  const clearing = await request.get('/learn');
+  expect(clearing.headers()['set-cookie']).toBeTruthy();
+  expect(clearing.headers()['cache-control']).toBe('private, no-store');
+  for (const path of ['/api/offline', '/learn/__data.json', '/favicon.svg', '/learn/no-such-lesson']) {
+    expect((await request.get(path, { headers })).headers()['cache-control'], path).toBe('private, no-store');
+  }
+  const html = await (await request.get('/learn')).text();
+  const asset = html.match(/\/_app\/immutable\/[\w./-]+\.js/)![0];
+  expect((await request.get(asset)).headers()['cache-control'].replaceAll(' ', '')).toBe('public,max-age=31536000,immutable');
 });

@@ -1,0 +1,334 @@
+id: story-ez-nem-taxi
+title: "Ez nem taxi"
+titleEn: "This is not a taxi"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "taxi" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este hat óra volt, és esett az eső. Dani futott az utcán."
+    en: "It was six in the evening, and it was raining. Dani was running down the street."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "esett", g: "was falling", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "futott", g: "was running", lemma: "fut", parts: ["fut", "ott"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "street + on", lemma: "utca", parts: ["utcá", "n"] }
+  - id: s2
+    hu: "– Jaj, a vonat! – gondolta. – Fél óra múlva indul!"
+    en: "\"Oh no, the train!\" he thought. \"It leaves in half an hour!\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "in (from now)", lemma: "múlva" }
+      - { t: "indul", g: "leaves", lemma: "indul" }
+  - id: s3
+    hu: "Egy bolt előtt egy sárga autó állt."
+    en: "There was a yellow car in front of a shop."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "bolt", g: "shop", lemma: "bolt" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "autó", g: "car", lemma: "autó" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s4
+    hu: "Budapesten a taxi sárga. Dani kinyitotta az ajtót, és beült."
+    en: "In Budapest taxis are yellow. Dani opened the door and got in."
+    tokens:
+      - { t: "Budapesten", g: "in Budapest", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "taxi", g: "taxi", lemma: "taxi" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "beült", g: "got in", lemma: "beül", parts: ["beül", "t"], checked: "past tense of beül: be + ült" }
+  - id: s5
+    hu: "– Az állomásra, kérem! Nagyon sietek!"
+    en: "\"To the station, please! I'm in a big hurry!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "állomásra", g: "to the station", lemma: "állomás", parts: ["állomás", "ra"] }
+      - { t: "kérem", g: "please", lemma: "kér", parts: ["kér", "em"], tags: ["1sg", "definite", "present"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sietek", g: "I am in a hurry", lemma: "siet", parts: ["siet", "ek"] }
+  - id: s6
+    hu: "Az autóban egy nő ült. Éppen szendvicset evett."
+    en: "A woman was sitting in the car. She was eating a sandwich."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "autóban", g: "in the car", lemma: "autó", parts: ["autó", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "Éppen", g: "right then", lemma: "éppen" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "evett", g: "was eating", lemma: "eszik", parts: ["ev", "ett"] }
+  - id: s7
+    hu: "– Az állomásra? – kérdezte. – És miért sietünk?"
+    en: "\"To the station?\" she asked. \"And why are we in a hurry?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "állomásra", g: "to the station", lemma: "állomás", parts: ["állomás", "ra"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "sietünk", g: "we are in a hurry", lemma: "siet", parts: ["siet", "ünk"] }
+  - id: s8
+    hu: "– Mert a vonaton ül egy lány – mondta Dani. – Szeretem, de ő ezt nem tudja."
+    en: "\"Because there's a girl sitting on the train,\" said Dani. \"I love her, but she doesn't know it.\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonaton", g: "train + on", lemma: "vonat", parts: ["vonat", "on"] }
+      - { t: "ül", g: "is sitting", lemma: "ül" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "Szeretem", g: "I love (her)", lemma: "szeret", parts: ["Szeret", "em"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudja", g: "knows", lemma: "tud", parts: ["tud", "ja"], tags: ["3sg", "definite", "present"] }
+  - id: s9
+    hu: "– Akkor tényleg sietünk! – mondta a nő."
+    en: "\"Then we really are in a hurry!\" said the woman."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "sietünk", g: "we are in a hurry", lemma: "siet", parts: ["siet", "ünk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+  - id: s10
+    hu: "Letette a szendvicset, és elindult."
+    en: "She put down the sandwich and drove off."
+    tokens:
+      - { t: "Letette", g: "put down", lemma: "letesz", parts: ["Lete", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elindult", g: "set off", lemma: "elindul", parts: ["elindul", "t"] }
+  - id: s11
+    hu: "Az autó gyorsan ment: jobbra, balra, aztán át a hídon."
+    en: "The car went fast: right, left, then across the bridge."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "autó", g: "car", lemma: "autó" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "jobbra", g: "to the right", lemma: "jobb", parts: ["jobb", "ra"] }
+      - { t: "balra", g: "to the left", lemma: "bal", parts: ["bal", "ra"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "át", g: "across", lemma: "át" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hídon", g: "bridge + on", lemma: "híd", parts: ["híd", "on"] }
+  - id: s12
+    hu: "Húsz perc múlva az állomás előtt álltak."
+    en: "Twenty minutes later they were in front of the station."
+    tokens:
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állomás", g: "station", lemma: "állomás" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "álltak", g: "were standing (they)", lemma: "áll", parts: ["áll", "t", "ak"] }
+  - id: s13
+    hu: "– Mennyibe kerül? – kérdezte Dani, és elővette a pénzt."
+    en: "\"How much is it?\" asked Dani, taking out his money."
+    tokens:
+      - { t: "Mennyibe", g: "how much (money)", lemma: "mennyi", parts: ["Mennyi", "be"] }
+      - { t: "kerül", g: "costs", lemma: "kerül" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővette", g: "took out", lemma: "elővesz", parts: ["előve", "tt", "e"], checked: "past tense of elővesz: elő + vette" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+  - id: s14
+    hu: "– Semmibe – mondta a nő. – Ez nem taxi."
+    en: "\"Nothing,\" said the woman. \"This is not a taxi.\""
+    tokens:
+      - { t: "Semmibe", g: "nothing (no money)", lemma: "semmi", parts: ["Semmi", "be"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "taxi", g: "taxi", lemma: "taxi" }
+  - id: s15
+    hu: "– Nem taxi?!"
+    en: "\"Not a taxi?!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "taxi", g: "taxi", lemma: "taxi" }
+  - id: s16
+    hu: "– Nem. Csak sárga. De ez most nem fontos. Mindjárt indul a vonat!"
+    en: "\"No. It's just yellow. But that doesn't matter now. The train is about to leave!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "Mindjárt", g: "in a moment", lemma: "mindjárt" }
+      - { t: "indul", g: "leaves", lemma: "indul" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+  - id: s17
+    hu: "Dani befutott az állomásra."
+    en: "Dani ran into the station."
+    tokens:
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "befutott", g: "ran in", lemma: "befut", parts: ["befut", "ott"], checked: "past tense of befut: be + futott" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állomásra", g: "to the station", lemma: "állomás", parts: ["állomás", "ra"] }
+  - id: s18
+    hu: "A nő befejezte a szendvicset, és várt."
+    en: "The woman finished her sandwich and waited."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "befejezte", g: "finished", lemma: "befejez", parts: ["befejez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+  - id: s19
+    hu: "Végül valaki kopogott az ablakon."
+    en: "At last somebody knocked on the window."
+    tokens:
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakon", g: "window + on", lemma: "ablak", parts: ["ablak", "on"] }
+  - id: s20
+    hu: "Dani volt az, és mellette állt egy lány."
+    en: "It was Dani, and a girl was standing next to him."
+    tokens:
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mellette", g: "next to him", lemma: "mellette", parts: ["mellett", "e"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s21
+    hu: "– Elment a vonat – mondta Dani boldogan."
+    en: "\"The train has gone,\" said Dani happily."
+    tokens:
+      - { t: "Elment", g: "has gone", lemma: "elmegy", parts: ["Elmen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s22
+    hu: "– Jó estét! – mondta a lány. – Egy jó étterembe, kérem!"
+    en: "\"Good evening!\" said the girl. \"To a good restaurant, please!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "étterembe", g: "to a restaurant", lemma: "étterem", parts: ["étterem", "be"] }
+      - { t: "kérem", g: "please", lemma: "kér", parts: ["kér", "em"], tags: ["1sg", "definite", "present"] }
+  - id: s23
+    hu: "– De ez nem taxi! – mondta Dani."
+    en: "\"But this is not a taxi!\" said Dani."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "taxi", g: "taxi", lemma: "taxi" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Dani", g: "Dani", name: true }
+  - id: s24
+    hu: "A nő mosolygott, és kinyitotta az ajtót."
+    en: "The woman smiled and opened the door."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s25
+    hu: "– Ma este az – mondta."
+    en: "\"Tonight it is,\" she said."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "az", g: "that (= a taxi)", lemma: "az" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért gondolta Dani, hogy az autó taxi?"
+      options: [ "Mert sárga volt.", "Mert nagy volt.", "Mert az állomás előtt állt." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált a nő az autóban?"
+      options: [ "Aludt.", "Szendvicset evett.", "Zenét hallgatott." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki ült a vonaton?"
+      options: [ "Dani barátja", "A nő lánya", "Egy lány" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hova akar menni a lány este?"
+      options: [ "Egy étterembe", "Az állomásra", "Haza" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Az állomásra, kérem!", en: "To the station, please!" }
+  - { n: 2, hu: "Nagyon sietek!", en: "I'm in a big hurry!" }
+  - { n: 3, hu: "Mennyibe kerül?", en: "How much is it?" }
+  - { n: 4, hu: "Mindjárt indul a vonat!", en: "The train is about to leave!" }

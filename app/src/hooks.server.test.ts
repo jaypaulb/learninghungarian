@@ -13,9 +13,9 @@ const MULTIPART = 'multipart/form-data; boundary=x';
 const resolve = vi.fn(async () => new Response('reached'));
 
 /** The status the hook answers with; 200 means the endpoint was reached. */
-async function send(method: string, routeId: string | null, headers: Record<string, string>, pathname = routeId ?? '/x') {
+async function send(method: string, routeId: string | null, headers: Record<string, string>, pathname = routeId ?? '/x', address = 'test') {
   const url = new URL(pathname, SITE);
-  const event = { request: new Request(url, { method, headers }), url, route: { id: routeId }, locals: {}, cookies: { get: () => undefined } };
+  const event = { getClientAddress: () => address, request: new Request(url, { method, headers }), url, route: { id: routeId }, locals: {}, cookies: { get: () => undefined, set: () => {} } };
   try {
     return (await handle({ event, resolve } as unknown as Parameters<typeof handle>[0])).status;
   } catch (e) {
@@ -139,6 +139,45 @@ describe('the list of what changes something', () => {
   });
 });
 
+describe('API limits by route, and by account or address', () => {
+  const ordinary = ['attempts', 'can-do', 'dictionary', 'offline', 'passkeys', 'passkeys/confirm', 'placement',
+    'progress/merge', 'review', 'words/deck', 'words/exposure', 'words/known', 'words/reveal'];
+  const helpers = ['conversation', 'conversation/transcribe', 'feedback', 'read/analyze', 'speak', 'speech', 'tutor', 'tutor/explain', 'writing'];
+  for (const name of [...ordinary, ...helpers]) {
+    const limit = ordinary.includes(name) ? 120 : 30;
+    it(`${name} refuses request ${limit + 1} before dispatch`, async () => {
+      vi.stubEnv('AUTH_RATE_LIMIT', '');
+      const route = '/api/' + name;
+      const method = ['dictionary', 'offline'].includes(name) ? 'GET' : 'POST';
+      const headers = { origin: SITE, 'content-type': ['speech', 'conversation/transcribe'].includes(name) ? MULTIPART : JSON_TYPE };
+      for (let i = 0; i < limit; i++) expect(await send(method, route, headers, route, name)).toBe(200);
+      expect(await send(method, route, headers, '/%61pi/' + name, name)).toBe(429);
+      expect(resolve).toHaveBeenCalledTimes(limit);
+      expect(await send(method, route, headers, route, name + '-other')).toBe(200);
+      vi.stubEnv('AUTH_RATE_LIMIT', 'off');
+      expect(await send(method, route, headers, route, name)).toBe(200);
+    });
+  }
+
+  it('counts a signed-in learner by account: a class on one address is not one learner', async () => {
+    vi.stubEnv('AUTH_RATE_LIMIT', '');
+    const headers = { origin: SITE, 'content-type': JSON_TYPE };
+    const as = (id: string | null) => vi.mocked(resolveUser).mockResolvedValue((id && { id, email: `${id}@example.com` }) as never);
+    const answer = (address: string) => send('POST', '/api/attempts', headers, '/api/attempts', address);
+    try {
+      as('one');
+      for (let i = 0; i < 120; i++) expect(await answer('school')).toBe(200);
+      expect(await answer('home')).toBe(429); // the same learner from another address
+      as('two');
+      expect(await answer('school')).toBe(200); // a classmate on the same address
+      as(null);
+      expect(await answer('school')).toBe(200); // and a visitor there has the address's own count
+    } finally {
+      as(null);
+    }
+  });
+});
+
 describe('caching', () => {
   const cacheOf = async (user: unknown, headers: Record<string, string>) => {
     vi.mocked(resolveUser).mockResolvedValueOnce(user as never);
@@ -149,11 +188,11 @@ describe('caching', () => {
   };
   const me = { id: '00000000-0000-4000-8000-000000000000', email: 'a@example.com' };
 
-  it('lets nothing keep a page of a signed-in learner, unless the route says otherwise', async () => {
+  it('lets nothing keep a page of a signed-in learner, even if the route allows it', async () => {
     const html = { 'content-type': 'text/html; charset=utf-8' };
     expect(await cacheOf(me, html)).toBe('private, no-store');
-    expect(await cacheOf(me, { ...html, 'cache-control': 'max-age=5' })).toBe('max-age=5');
-    expect(await cacheOf(me, { 'content-type': 'image/svg+xml' })).toBeNull();
+    expect(await cacheOf(me, { ...html, 'cache-control': 'max-age=5' })).toBe('private, no-store');
+    expect(await cacheOf(me, { 'content-type': 'image/svg+xml' })).toBe('private, no-store');
     expect(await cacheOf(null, html)).toBeNull();
   });
 });
@@ -175,7 +214,7 @@ describe('compression', () => {
     for (const type of ['text/html', 'application/json; charset=utf-8', 'application/xml']) {
       const res = await get(type, { accept: 'gzip, deflate, br' });
       expect(res.headers.get('content-encoding'), type).toBe('gzip');
-      expect(res.headers.get('vary')).toBe('Accept-Encoding');
+      expect(res.headers.get('vary')).toBe(type === 'text/html' ? 'Cookie, Accept-Encoding' : 'Accept-Encoding');
       expect(res.headers.get('etag')).toBe('"x-gzip"');
       const sent = Buffer.from(await res.arrayBuffer());
       expect(res.headers.get('content-length')).toBe(String(sent.length));
@@ -201,7 +240,7 @@ describe('compression', () => {
     const res = await get('text/html', { accept });
     expect(res.headers.get('content-encoding')).toBe(gzipped ? 'gzip' : null);
     expect(res.headers.get('etag')).toBe(gzipped ? '"x-gzip"' : '"x"');
-    expect(res.headers.get('vary')).toBe('Accept-Encoding');
+    expect(res.headers.get('vary')).toBe('Cookie, Accept-Encoding');
     if (!gzipped) expect(await res.text()).toBe(PAGE);
   });
 

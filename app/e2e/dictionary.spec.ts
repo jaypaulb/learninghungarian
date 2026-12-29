@@ -105,12 +105,12 @@ test('a late answer to an earlier search does not replace the newer results', as
   expect(newer).toBe(1);
 });
 
-test('no copy of a page of a signed-in learner is kept; a visitor’s page is left as it was', async ({ request }) => {
+test('only shared visitor pages may be cached', async ({ request, context }) => {
   const headers = { 'X-Forwarded-User': `e2e-dictionary-${crypto.randomUUID()}@example.com` };
-  const cache = async (path: string, signedIn: boolean) => (await request.get(path, signedIn ? { headers } : {})).headers()['cache-control'];
+  const cache = async (path: string, signedIn: boolean) => (await (signedIn ? request.get(path, { headers }) : context.request.get(path))).headers()['cache-control'];
   for (const path of ['/dictionary', '/dictionary/ház']) {
     expect(await cache(path, true), path).toBe('private, no-store');
-    expect(await cache(path, false), path).toBeUndefined();
+    expect(await cache(path, false), path).toBe('public, max-age=300, s-maxage=3600');
   }
 });
 

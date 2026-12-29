@@ -1,0 +1,390 @@
+id: story-a-jegen
+title: "A jégen"
+titleEn: "On the ice"
+level: B1
+series: budapest
+position: 62
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["jég", "korcsolya", "korcsolyázik", "pingvin"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Vasárnap a család korcsolyázni megy. László is velük megy. – Én csak nézni akarok – mondja. – Hetvenkilenc éves vagyok."
+    en: "On Sunday the family goes skating. László goes with them, too. \"I only want to watch,\" he says. \"I'm seventy-nine.\""
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "korcsolyázni", g: "to skate", lemma: "korcsolyázik", parts: ["korcsolyáz", "ni"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "László", g: "László", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "velük", g: "with them", lemma: "vele" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "nézni", g: "to watch", lemma: "néz", parts: ["néz", "ni"] }
+      - { t: "akarok", g: "I want", lemma: "akar", parts: ["akar", "ok"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Hetvenkilenc", g: "seventy-nine", lemma: "hetvenkilenc" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s2
+    hu: "David még soha nem korcsolyázott. – Angliában nincs jég? – kérdezi Lili. – De, van – mondja David. – Az italokban."
+    en: "David has never skated before. \"Isn't there any ice in England?\" asks Lili. \"Yes, there is,\" says David. \"In the drinks.\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "korcsolyázott", g: "skated", lemma: "korcsolyázik", parts: ["korcsolyáz", "ott"] }
+      - { t: "Angliában", g: "in England", name: true }
+      - { t: "nincs", g: "isn't there", lemma: "nincs" }
+      - { t: "jég", g: "ice", lemma: "jég" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "De", g: "yes (contradicting no)", lemma: "de" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "italokban", g: "in the drinks", lemma: "ital", parts: ["ital", "ok", "ban"] }
+  - id: s3
+    hu: "Nagyon sok ember van a jégen. Emma megfogja Lili kezét, és elindulnak."
+    en: "There are a lot of people on the ice. Emma takes Lili's hand, and they set off."
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jégen", g: "on the ice", lemma: "jég", parts: ["jég", "en"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "megfogja", g: "takes hold of", lemma: "megfog", parts: ["megfog", "ja"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "kezét", g: "her hand (object)", lemma: "kéz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elindulnak", g: "they set off", lemma: "elindul", parts: ["elindul", "nak"] }
+  - id: s4
+    hu: "David is feláll. Egy pillanat múlva már ül. Megint feláll. Megint ül."
+    en: "David stands up, too. A moment later he is already sitting. He stands up again. He is sitting again."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanat", g: "moment", lemma: "pillanat" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "ül", g: "he is sitting", lemma: "ül" }
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "ül", g: "he is sitting", lemma: "ül" }
+  - id: s5
+    hu: "Odamegy hozzá egy ötéves kislány egy nagy műanyag pingvinnel. – Fogja meg! – mondja. – Nekem már nem kell."
+    en: "A five-year-old girl comes over to him with a big plastic penguin. \"Hold on to this!\" she says. \"I don't need it any more.\""
+    tokens:
+      - { t: "Odamegy", g: "goes over", lemma: "odamegy", checked: "oda (there) and megy (to go), third person singular" }
+      - { t: "hozzá", g: "to him", lemma: "hozzá" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "ötéves", g: "five-year-old", lemma: "ötéves" }
+      - { t: "kislány", g: "little girl", lemma: "kislány" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "műanyag", g: "plastic", lemma: "műanyag" }
+      - { t: "pingvinnel", g: "with a penguin", lemma: "pingvin", parts: ["pingvin", "nel"] }
+      - { t: "Fogja", g: "take (with meg: take hold of, formal)", lemma: "fog" }
+      - { t: "meg", g: "(part of the verb: take hold of)", lemma: "meg" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Nekem", g: "for me", lemma: "én" }
+      - { t: "már", g: "any more (with nem)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+  - id: s6
+    hu: "David a pingvinnel megy tovább, nagyon lassan. A gyerekek integetnek. Talán neki, talán a pingvinnek."
+    en: "David goes on with the penguin, very slowly. The children wave. Perhaps to him, perhaps to the penguin."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pingvinnel", g: "with the penguin", lemma: "pingvin", parts: ["pingvin", "nel"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "tovább", g: "further (on)", lemma: "tovább", pos: "adv" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "integetnek", g: "are waving", lemma: "integet", parts: ["integet", "nek"] }
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "talán", g: "perhaps", lemma: "talán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pingvinnek", g: "to the penguin", lemma: "pingvin", parts: ["pingvin", "nek"] }
+  - id: s7
+    hu: "László a jég mellett áll. – Ezt nem lehet nézni – mondja. Elmegy, és öt perc múlva korcsolyában jön vissza."
+    en: "László is standing beside the ice. \"I can't watch this,\" he says. He goes away, and five minutes later he comes back on skates."
+    tokens:
+      - { t: "László", g: "László", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jég", g: "ice", lemma: "jég" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "áll", g: "is standing", lemma: "áll" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "it is possible", lemma: "lehet" }
+      - { t: "nézni", g: "to watch", lemma: "néz", parts: ["néz", "ni"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Elmegy", g: "goes away", lemma: "elmegy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "korcsolyában", g: "on (in) skates", lemma: "korcsolya", parts: ["korcsolyá", "ban"] }
+      - { t: "jön", g: "he comes", lemma: "jön" }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+  - id: s8
+    hu: "– László, vigyázz! – kiáltja David. De László már a jégen van."
+    en: "\"László, be careful!\" shouts David. But László is already on the ice."
+    tokens:
+      - { t: "László", g: "László", name: true }
+      - { t: "vigyázz", g: "be careful!", lemma: "vigyáz", parts: ["vigyáz", "z"] }
+      - { t: "kiáltja", g: "shouts", lemma: "kiált", parts: ["kiált", "ja"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "László", g: "László", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jégen", g: "on the ice", lemma: "jég", parts: ["jég", "en"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s9
+    hu: "Előre megy, hátra megy, egy lábon megy. A kabátja repül mögötte. Az emberek megállnak, és őt nézik."
+    en: "He goes forwards, he goes backwards, he goes on one leg. His coat flies behind him. People stop and watch him."
+    tokens:
+      - { t: "Előre", g: "forwards", lemma: "előre" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "hátra", g: "backwards", lemma: "hátra" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "lábon", g: "on (one) leg", lemma: "láb", parts: ["láb", "on"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kabátja", g: "his coat", lemma: "kabát", parts: ["kabát", "ja"] }
+      - { t: "repül", g: "flies", lemma: "repül" }
+      - { t: "mögötte", g: "behind him", lemma: "mögötte" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "megállnak", g: "stop", lemma: "megáll", parts: ["megáll", "nak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "őt", g: "him (object)", lemma: "ő", parts: ["ő", "t"] }
+      - { t: "nézik", g: "watch", lemma: "néz", parts: ["néz", "ik"] }
+  - id: s10
+    hu: "– Hol tanultad ezt? – kérdezi David. – Itt – mondja László. – Hatvan éve minden este itt voltam. Volt egy lány piros sapkában."
+    en: "\"Where did you learn that?\" asks David. \"Here,\" says László. \"Sixty years ago I was here every evening. There was a girl in a red hat.\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "tanultad", g: "did you learn (it)", lemma: "tanul", parts: ["tanul", "t", "ad"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "László", g: "László", name: true }
+      - { t: "Hatvan", g: "sixty", lemma: "hatvan" }
+      - { t: "éve", g: "years ago", lemma: "év", parts: ["év", "e"] }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "Volt", g: "there was", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "sapkában", g: "in a hat", lemma: "sapka", parts: ["sapká", "ban"] }
+  - id: s11
+    hu: "– Ő lett a feleséged? – Nem azonnal. Lassan korcsolyázott, és én látni akartam az arcát. Ezért tanultam meg hátrafelé menni."
+    en: "\"Did she become your wife?\" \"Not at once. She skated slowly, and I wanted to see her face. That's why I learned to go backwards.\""
+    tokens:
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleséged", g: "your wife", lemma: "feleség", parts: ["feleség", "ed"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "azonnal", g: "at once", lemma: "azonnal" }
+      - { t: "Lassan", g: "slowly", lemma: "lassan" }
+      - { t: "korcsolyázott", g: "skated", lemma: "korcsolyázik", parts: ["korcsolyáz", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "látni", g: "to see", lemma: "lát", parts: ["lát", "ni"] }
+      - { t: "akartam", g: "I wanted", lemma: "akar", parts: ["akar", "t", "am"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arcát", g: "her face (object)", lemma: "arc", parts: ["arc", "á", "t"] }
+      - { t: "Ezért", g: "that's why", lemma: "ezért" }
+      - { t: "tanultam", g: "I learned", lemma: "tanul", parts: ["tanul", "t", "am"] }
+      - { t: "meg", g: "(part of the verb: learn)", lemma: "meg" }
+      - { t: "hátrafelé", g: "backwards", lemma: "hátrafelé" }
+      - { t: "menni", g: "to go", lemma: "megy" }
+  - id: s12
+    hu: "László elveszi Davidtől a pingvint, és odaadja egy kisfiúnak. – Add ide a kezedet! – mondja Davidnek. – És ne a lábadat nézd, hanem engem!"
+    en: "László takes the penguin away from David and gives it to a little boy. \"Give me your hand!\" he says to David. \"And don't look at your feet. Look at me!\""
+    tokens:
+      - { t: "László", g: "László", name: true }
+      - { t: "elveszi", g: "takes away", lemma: "elvesz", parts: ["elvesz", "i"] }
+      - { t: "Davidtől", g: "from David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pingvint", g: "penguin (object)", lemma: "pingvin", parts: ["pingvin", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "odaadja", g: "gives (it)", lemma: "odaad", parts: ["odaad", "ja"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisfiúnak", g: "to a little boy", lemma: "kisfiú", parts: ["kisfiú", "nak"] }
+      - { t: "Add", g: "give", lemma: "ad", parts: ["Ad", "d"] }
+      - { t: "ide", g: "here", lemma: "ide" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezedet", g: "your hand (object)", lemma: "kéz", parts: ["kez", "ed", "et"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Davidnek", g: "to David", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lábadat", g: "your feet (object)", lemma: "láb", parts: ["láb", "ad", "at"] }
+      - { t: "nézd", g: "look at", lemma: "néz", parts: ["néz", "d"] }
+      - { t: "hanem", g: "but", lemma: "hanem" }
+      - { t: "engem", g: "me", lemma: "én" }
+  - id: s13
+    hu: "Az első körben David háromszor esik el, a másodikban kétszer, a harmadikban már csak egyszer."
+    en: "On the first lap David falls over three times, on the second twice, and on the third only once."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "körben", g: "on the (first) lap", lemma: "kör", parts: ["kör", "ben"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "háromszor", g: "three times", lemma: "háromszor" }
+      - { t: "esik", g: "falls", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "el", g: "over (part of the verb: fall over)", lemma: "el" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másodikban", g: "in the second", lemma: "második", parts: ["második", "ban"] }
+      - { t: "kétszer", g: "twice", lemma: "kétszer" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadikban", g: "on the third", lemma: "harmadik", parts: ["harmadik", "ban"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+  - id: s14
+    hu: "– Megy! – kiáltja boldogan. – Nézd, Lili, megy! De hogyan kell megállni? – Azt majd jövő héten tanuljuk – mondja László."
+    en: "\"I can do it!\" he shouts happily. \"Look, Lili, I can do it! But how do I stop?\" \"We'll learn that next week,\" says László."
+    tokens:
+      - { t: "Megy", g: "it's working (it goes)", lemma: "megy" }
+      - { t: "kiáltja", g: "shouts", lemma: "kiált", parts: ["kiált", "ja"] }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "Nézd", g: "look", lemma: "néz", parts: ["Néz", "d"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "megy", g: "it's working (it goes)", lemma: "megy" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hogyan", g: "how", lemma: "hogyan" }
+      - { t: "kell", g: "does one have to", lemma: "kell" }
+      - { t: "megállni", g: "to stop", lemma: "megáll", parts: ["megáll", "ni"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "majd", g: "(shows the future)", lemma: "majd" }
+      - { t: "jövő", g: "next", lemma: "jövő" }
+      - { t: "héten", g: "(in the) week", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "tanuljuk", g: "we learn (it)", lemma: "tanul", parts: ["tanul", "juk"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "László", g: "László", name: true }
+  - id: s15
+    hu: "Este Davidnek mindene fáj. László viszont énekel a lépcsőn."
+    en: "In the evening David aches all over. László, on the other hand, is singing on the stairs."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Davidnek", g: "to David", name: true }
+      - { t: "mindene", g: "everything (of his)", lemma: "minden", parts: ["minden", "e"] }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+      - { t: "László", g: "László", name: true }
+      - { t: "viszont", g: "on the other hand", lemma: "viszont" }
+      - { t: "énekel", g: "is singing", lemma: "énekel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "on the stairs", lemma: "lépcső", parts: ["lépcső", "n"] }
+  - id: s16
+    hu: "– Nem vagy fáradt? – kérdezi David. – De, nagyon – mondja László, és leül a piros székére. – De ezt ne mondd el a pingvinnek!"
+    en: "\"Aren't you tired?\" asks David. \"Yes, very,\" says László, and sits down on his red chair. \"But don't tell the penguin!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "yes (contradicting no)", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "László", g: "László", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "székére", g: "onto his chair", lemma: "szék", parts: ["szék", "é", "re"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "mondd", g: "tell", lemma: "mond", parts: ["mond", "d"] }
+      - { t: "el", g: "(part of the verb: tell)", lemma: "el" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pingvinnek", g: "to the penguin", lemma: "pingvin", parts: ["pingvin", "nek"] }
+  - id: s17
+    hu: "Kedden angolóra van. – Mit tanulunk ma? – kérdezi László. – Ma én kérdezek – mondja David. – Hogyan kell megállni?"
+    en: "On Tuesday there is an English lesson. \"What are we learning today?\" asks László. \"Today I'm asking the questions,\" says David. \"How do you stop?\""
+    tokens:
+      - { t: "Kedden", g: "on Tuesday", lemma: "kedd", parts: ["Kedd", "en"] }
+      - { t: "angolóra", g: "English lesson", lemma: "angolóra", checked: "angol (English) and óra (lesson), one word" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "tanulunk", g: "we are learning", lemma: "tanul", parts: ["tanul", "unk"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "László", g: "László", name: true }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "kérdezek", g: "I ask", lemma: "kérdez", parts: ["kérdez", "ek"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Hogyan", g: "how", lemma: "hogyan" }
+      - { t: "kell", g: "does one have to", lemma: "kell" }
+      - { t: "megállni", g: "to stop", lemma: "megáll", parts: ["megáll", "ni"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Ki segít Davidnek először a jégen?"
+      options: ["Egy kislány és egy pingvin", "Emma", "Egy tanár"]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "László azért tanult meg hátrafelé korcsolyázni, mert ___."
+      options: ["versenyezni akart", "az gyorsabb volt", "egy lány arcát akarta látni"]
+      correct: "egy lány arcát akarta látni"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit nem tud még David a nap végén?"
+      options: ["Felállni", "Megállni", "Előre menni"]
+      correctIndex: 1
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Hogyan érzi magát László este?"
+      options: ["Boldog, de fáradt.", "Beteg és szomorú.", "Mérges Davidre."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Add ide a kezedet!", en: "Give me your hand!" }
+  - { n: 2, hu: "Nekem már nem kell.", en: "I don't need it any more." }
+  - { n: 3, hu: "Hol tanultad ezt?", en: "Where did you learn that?" }

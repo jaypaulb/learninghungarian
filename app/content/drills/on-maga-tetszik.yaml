@@ -1,0 +1,85 @@
+id: drill-on-maga-tetszik
+title: "Friend, boss or Éva néni?"
+skill: formality
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: how-is-eva
+    ask: choice
+    hu: "Éva néni, hogy ___ lenni?"
+    en: "How are you, Éva néni? (a child to an old lady)"
+    options: ["tetszik", "tetszel", "tetszem"]
+    answer: "tetszik"
+    why: "Tetszik, the he or she form, with lenni."
+  - id: what-eva-wants
+    ask: choice
+    hu: "Éva néni, mit tetszik ___?"
+    en: "What would you like, Éva néni? (a child to an old lady)"
+    options: ["kér", "kérsz", "kérni"]
+    answer: "kérni"
+    why: "After tetszik: the -ni form."
+  - id: your-bag-sir
+    ask: choice
+    hu: "Elnézést, uram, ez az Ön ___?"
+    en: "Excuse me, sir, is this your bag?"
+    options: ["táskája", "táskád", "táskám"]
+    answer: "táskája"
+    why: "Things that belong to Ön take the his or her ending."
+  - id: wait-for-director
+    ask: choice
+    hu: "Igazgató úr, holnap ___ Önt a repülőtéren."
+    en: "Sir, I'll wait for you at the airport tomorrow. (to a director)"
+    options: ["várlak", "várok", "várom"]
+    answer: "várom"
+    why: "With Önt as the object, the verb has definite endings."
+  - id: wait-for-peter
+    ask: choice
+    hu: "Szia, Péter! Holnap ___ az állomáson."
+    en: "Hi, Péter! I'll wait for you at the station tomorrow."
+    options: ["várlak", "várom", "vársz"]
+    answer: "várlak"
+    why: "I am waiting for you, a friend: -lak or -lek."
+  - id: where-maga-lives
+    ask: choice
+    hu: "Maga hol ___?"
+    en: "Where do you live? (with maga)"
+    options: ["laksz", "lakom", "lakik"]
+    answer: "lakik"
+    why: "Maga takes the he or she form."
+  - id: sit-down
+    ask: choice
+    hu: "___ le, kérem!"
+    en: "Please sit down! (to somebody you call Ön)"
+    options: ["Üljetek", "Üljön", "Ülj"]
+    answer: "Üljön"
+    why: "A command to somebody you call Ön: the he or she form."
+  - id: name-te
+    ask: choice
+    hu: "Tegeződjünk! Hogy ___?"
+    en: "Let's say te to each other! What's your name?"
+    options: ["hívják", "hívom", "hívnak"]
+    answer: "hívnak"
+    why: "To a friend: hívnak. To somebody you call Ön: hívják."
+  - id: name-on
+    ask: choice
+    hu: "Jó napot kívánok! Hogy ___?"
+    en: "Good day! What is your name? (polite)"
+    options: ["hívom", "hívják", "hívnak"]
+    answer: "hívják"
+    why: "To somebody you call Ön: hívják. To a friend: hívnak."
+  - id: help-madam
+    ask: choice
+    hu: "Hölgyem, segíthetek ___?"
+    en: "Can I help you, madam?"
+    options: ["neked", "nektek", "Önnek"]
+    answer: "Önnek"
+    why: "To somebody you call Ön: Önnek."

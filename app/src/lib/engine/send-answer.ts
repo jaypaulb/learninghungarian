@@ -61,11 +61,12 @@ function track<T>(work: Promise<T>): Promise<T> {
  * that cannot be kept there (no room, or a review's grade) is held by this page, which says so. A
  * refusal is final (4xx, such as 409 when another account is signed in now, or the exercise has left the
  * lesson): the answer is dropped. After a 409 the page's data is loaded again, so that it shows the
- * account and exercises there are now.
+ * account and exercises there are now. `stored` gets the reply when this page's own request succeeds.
  */
-export const sendAnswer = (url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> => track(deliver(url, body));
+export const sendAnswer = (url: string, body: AnswerEvent & Record<string, unknown>, stored?: (res: Response) => void): Promise<void> =>
+  track(deliver(url, body, stored));
 
-async function deliver(url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> {
+async function deliver(url: string, body: AnswerEvent & Record<string, unknown>, stored?: (res: Response) => void): Promise<void> {
   const { eventId, accountId } = body;
   inFlight.add(eventId);
   const event = accountId ? { eventId, accountId, url, body, at: Date.now() } : null; // a visitor's is kept in guest-progress.ts
@@ -75,7 +76,7 @@ async function deliver(url: string, body: AnswerEvent & Record<string, unknown>)
   const failed = async () => {
     if (!(await kept) && event && !settled) hold(event);
   };
-  settled = await send(url, body, failed);
+  settled = await send(url, body, failed, stored);
   if (settled) release(eventId);
   else await failed();
   if (settled) kept.then((is) => (is ? forget([eventId]) : undefined)).catch(() => {}); // sent once more at worst
@@ -91,13 +92,14 @@ async function deliver(url: string, body: AnswerEvent & Record<string, unknown>)
 const LATER = [401, 403, 408, 429];
 
 /** True if there is nothing more to do about it: it is stored, or refused for good. */
-async function send(url: string, body: unknown, failed: () => void): Promise<boolean> {
+async function send(url: string, body: unknown, failed: () => void, stored?: (res: Response) => void): Promise<boolean> {
   for (let retry = 0; ; retry++) {
     const res = await post(url, body);
     if (res?.status === 409) {
       await invalidateAll();
       return true;
     }
+    if (res?.ok) stored?.(res);
     if (res && res.status < 500) return !LATER.includes(res.status);
     failed();
     if (retry === RETRIES) return false;

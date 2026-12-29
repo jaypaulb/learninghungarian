@@ -427,7 +427,10 @@ export const userSrsState = pgTable(
     difficulty: real('difficulty'),
     fsrsState: smallint('fsrs_state'), // 0 new, 2 reviewed
     lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
-    scheduler: text('scheduler', { enum: ['sm2', 'fsrs'] }).notNull().default('sm2')
+    scheduler: text('scheduler', { enum: ['sm2', 'fsrs'] }).notNull().default('sm2'),
+    // Set when a card has failed too often (schedule-review.ts): the item leaves review until the
+    // learner asks for it again.
+    suspendedAt: timestamp('suspended_at', { withTimezone: true })
   },
   (t) => [primaryKey({ columns: [t.userId, t.srsItemId, t.skill, t.modality, t.direction] })]
 );
@@ -901,9 +904,9 @@ export const speechDays = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.day] })]
 );
 
-/** Characters sent to ElevenLabs in a month, counted before the call. */
+/** ElevenLabs monthly usage: YYYY-MM counts spoken characters, stt:YYYY-MM counts audio seconds. */
 export const speechMonths = pgTable('speech_months', {
-  month: text('month').primaryKey(), // YYYY-MM
+  month: text('month').primaryKey(),
   characters: bigint('characters', { mode: 'number' }).notNull()
 });
 

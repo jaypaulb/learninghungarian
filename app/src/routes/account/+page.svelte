@@ -95,6 +95,31 @@
     <a class="py-3" href="/classes#teach">Teach a class</a>
   </div>
 
+  <section class="mt-8 rounded-xl bg-card p-6 shadow-md" data-testid="review-cap">
+    <h2 class="text-lg font-semibold text-text">Daily reviews</h2>
+    <p class="mt-1 text-sm text-text-muted">
+      The most review cards you are asked in one day. The longest overdue come first, and the rest wait.
+    </p>
+    <form method="POST" action="?/reviewCap" use:enhance={() => ({ update }) => update({ reset: false })} class="mt-4 flex flex-wrap items-end gap-3">
+      <label class="block text-sm font-semibold text-text">
+        Reviews a day
+        <input
+          name="cap"
+          type="number"
+          min="0"
+          max="500"
+          step="1"
+          required
+          defaultValue={data.reviewCap}
+          class="mt-1 block w-32 rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+        />
+      </label>
+      <button class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover">Save</button>
+    </form>
+    {#if form?.capSaved !== undefined}<p role="status" class="mt-2 text-sm text-success-strong">Saved: {form.capSaved} a day.</p>{/if}
+    {#if form?.capError}<p role="alert" class="mt-2 text-sm text-error">{form.capError}</p>{/if}
+  </section>
+
   {#if data.confirmed}
     <p bind:this={confirmedNote} tabindex="-1" role="status" class="mt-8 rounded-md bg-success-tint px-4 py-3 text-sm text-success-strong">
       Confirmed. You can change your passkeys and recovery codes for the next 10 minutes.

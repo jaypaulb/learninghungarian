@@ -1,0 +1,218 @@
+id: story-idopontot-kerek
+title: "Időpontot kérek"
+titleEn: "I'd like an appointment"
+level: A2
+series: real-life
+register: formal
+position: 2
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "időpont", "rendelő", "panasz", "kényelmes", "váró", "TAJ-kártya" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok, orvosi rendelő."
+    en: "Hello, doctor's surgery."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "orvosi", g: "medical", lemma: "orvosi" }
+      - { t: "rendelő", g: "surgery", lemma: "rendelő" }
+  - id: s2
+    hu: "Jó napot! Kovács Anna vagyok. Időpontot kérek."
+    en: "Hello! This is Anna Kovács. I'd like an appointment."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Kovács", g: "Kovács", name: true }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Időpontot", g: "appointment (object)", lemma: "időpont", parts: ["Időpont", "ot"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s3
+    hu: "Mi a panasza?"
+    en: "What seems to be the problem?"
+    speaker: b
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "panasza", g: "your complaint (polite)", lemma: "panasz", parts: ["panasz", "a"] }
+  - id: s4
+    hu: "Három napja fáj a hátam, és rosszul alszom."
+    en: "My back has been hurting for three days, and I'm sleeping badly."
+    speaker: a
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "napja", g: "for ... days", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hátam", g: "my back", lemma: "hát", parts: ["hát", "am"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "rosszul", g: "badly", lemma: "rosszul" }
+      - { t: "alszom", g: "I sleep", lemma: "alszik", parts: ["alsz", "om"] }
+  - id: s5
+    hu: "Értem. Járt már nálunk?"
+    en: "I see. Have you been here before?"
+    speaker: b
+    tokens:
+      - { t: "Értem", g: "I see", lemma: "ért", parts: ["Ért", "em"], pos: "verb", tags: [1sg, definite, present] }
+      - { t: "Járt", g: "you have been (polite)", lemma: "jár", parts: ["Jár", "t"] }
+      - { t: "már", g: "before", lemma: "már" }
+      - { t: "nálunk", g: "at our place", lemma: "mi" }
+  - id: s6
+    hu: "Igen, egyszer, két éve."
+    en: "Yes, once, two years ago."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "éve", g: "... years ago", lemma: "év", parts: ["év", "e"] }
+  - id: s7
+    hu: "Rendben. Holnap délelőtt tízkor jó?"
+    en: "All right. Is ten tomorrow morning good?"
+    speaker: b
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "délelőtt", g: "in the morning", lemma: "délelőtt" }
+      - { t: "tízkor", g: "ten + at", lemma: "tíz", parts: ["tíz", "kor"] }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s8
+    hu: "Sajnos délelőtt dolgozom. Délután nincs szabad időpont?"
+    en: "Unfortunately I work in the morning. Isn't there an appointment free in the afternoon?"
+    speaker: a
+    tokens:
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "délelőtt", g: "in the morning", lemma: "délelőtt" }
+      - { t: "dolgozom", g: "I work", lemma: "dolgozik", parts: ["dolgoz", "om"] }
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "nincs", g: "is there no", lemma: "nincs" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "időpont", g: "appointment", lemma: "időpont" }
+  - id: s9
+    hu: "Egy pillanat, megnézem... De, van. Négy órakor."
+    en: "One moment, I'll have a look... Yes, there is. At four o'clock."
+    speaker: b
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanat", g: "moment", lemma: "pillanat" }
+      - { t: "megnézem", g: "I'll look at it", lemma: "megnéz", parts: ["megnéz", "em"] }
+      - { t: "De", g: "yes, it is so", lemma: "de" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Négy", g: "four", lemma: "négy" }
+      - { t: "órakor", g: "o'clock + at", lemma: "óra", parts: ["óra", "kor"] }
+  - id: s10
+    hu: "Az nagyon jó! Holnap négykor ott vagyok."
+    en: "That's very good! I'll be there at four tomorrow."
+    speaker: a
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "négykor", g: "four + at", lemma: "négy", parts: ["négy", "kor"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "vagyok", g: "I'll be", lemma: "van" }
+  - id: s11
+    hu: "A TAJ-kártya is kell majd."
+    en: "You'll need your health insurance card too."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "TAJ-kártya", g: "health insurance card", lemma: "TAJ-kártya", checked: "a compound of TAJ, short for Társadalombiztosítási Azonosító Jel (social security identification number), and kártya (card), joined with a hyphen" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "majd", g: "(in the future)", lemma: "majd" }
+  - id: s12
+    hu: "Persze. Van kényelmes szék a váróban? A hátam miatt kérdezem."
+    en: "Of course. Is there a comfortable chair in the waiting room? I'm asking because of my back."
+    speaker: a
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "kényelmes", g: "comfortable", lemma: "kényelmes" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "váróban", g: "waiting room + in", lemma: "váró", parts: ["váró", "ban"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hátam", g: "my back", lemma: "hát", parts: ["hát", "am"] }
+      - { t: "miatt", g: "because of", lemma: "miatt" }
+      - { t: "kérdezem", g: "I'm asking", lemma: "kérdez", parts: ["kérdez", "em"] }
+  - id: s13
+    hu: "Van egy, de azon mindig a doktor úr ül."
+    en: "There is one, but the doctor always sits on it."
+    speaker: b
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "azon", g: "on that", lemma: "az", parts: ["az", "on"] }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "doktor", g: "doctor", lemma: "doktor" }
+      - { t: "úr", g: "(respectful title for a man)", lemma: "úr" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s14
+    hu: "A doktor úr? Miért?"
+    en: "The doctor? Why?"
+    speaker: a
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "doktor", g: "doctor", lemma: "doktor" }
+      - { t: "úr", g: "(respectful title for a man)", lemma: "úr" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+  - id: s15
+    hu: "Mert az ő háta is fáj!"
+    en: "Because his back hurts too!"
+    speaker: b
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ő", g: "his", lemma: "ő" }
+      - { t: "háta", g: "his back", lemma: "hát", parts: ["hát", "a"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi fáj Annának?"
+      options: [ "A háta", "A torka", "A lába" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem jó a délelőtt?"
+      options: [ "Mert Anna alszik.", "Mert Anna dolgozik.", "Mert nincs szabad időpont." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor megy Anna az orvoshoz?"
+      options: [ "Ma négykor", "Holnap tízkor", "Holnap négykor" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért ül a doktor úr mindig azon a széken?"
+      options: [ "Mert fáradt.", "Mert fáj a háta.", "Mert nincs más szék." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Időpontot kérek.", en: "I'd like an appointment." }
+  - { n: 2, hu: "Három napja fáj a hátam.", en: "My back has been hurting for three days." }
+  - { n: 3, hu: "Délután nincs szabad időpont?", en: "Isn't there an appointment free in the afternoon?" }
+  - { n: 4, hu: "Sajnos délelőtt dolgozom.", en: "Unfortunately I work in the morning." }

@@ -1,0 +1,534 @@
+id: story-a-kiskakas-gyemant-felkrajcarja
+title: "A kiskakas gyémánt félkrajcárja"
+titleEn: "The little cockerel's diamond halfpenny"
+level: B1
+series: classics
+position: 2
+version: 1
+status: reviewed
+minutes: 7
+newWords: ["kiskakas", "félkrajcár", "gyémánt", "császár", "szolga", "kút", "méh", "has"]
+newGrammar: []
+sources:
+  - "Hungarian folk tale, retold in new sentences. Collected in Elek Benedek (1859–1929): Magyar mese- és mondavilág (The world of Hungarian tales and legends), 1894–1896, under the title A gyémántkrajcár (The diamond penny)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Volt egyszer egy szegény öregasszony, és volt neki egy kiskakasa. Más semmije nem volt a világon."
+    en: "Once upon a time there was a poor old woman, and she had a little cockerel. She had nothing else in the world."
+    tokens:
+      - { t: "Volt", g: "there was", lemma: "van" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szegény", g: "poor", lemma: "szegény" }
+      - { t: "öregasszony", g: "old woman", lemma: "öregasszony" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "volt", g: "there was (she had)", lemma: "van" }
+      - { t: "neki", g: "to her", lemma: "ő" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kiskakasa", g: "little cockerel (hers)", lemma: "kiskakas", parts: ["kiskakas", "a"] }
+      - { t: "Más", g: "else (other)", lemma: "más" }
+      - { t: "semmije", g: "nothing (of hers)", lemma: "semmi", parts: ["semmi", "je"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "világon", g: "in the world", lemma: "világ", parts: ["világ", "on"] }
+  - id: s2
+    hu: "Egy nap a kiskakas az út mellett keresett magának ebédet, és valami fényeset talált. Egy gyémánt félkrajcár volt!"
+    en: "One day the little cockerel was looking for some lunch by the road, and he found something shiny. It was a diamond halfpenny!"
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "út", g: "road", lemma: "út" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "keresett", g: "was looking for", lemma: "keres", parts: ["keres", "ett"] }
+      - { t: "magának", g: "for himself", lemma: "maga", parts: ["magá", "nak"] }
+      - { t: "ebédet", g: "lunch (object)", lemma: "ebéd", parts: ["ebéd", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "fényeset", g: "shiny (object)", lemma: "fényes", parts: ["fényes", "et"] }
+      - { t: "talált", g: "he found", lemma: "talál", parts: ["talál", "t"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "gyémánt", g: "diamond", lemma: "gyémánt" }
+      - { t: "félkrajcár", g: "halfpenny", lemma: "félkrajcár", checked: "fél (half) and krajcár (kreuzer, an old coin): the coin of the folk tale" }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s3
+    hu: "– Kukurikú! – kiáltotta boldogan. – Ezt hazaviszem az öregasszonynak!"
+    en: "\"Cock-a-doodle-doo!\" he cried happily. \"I'll take this home to the old woman!\""
+    tokens:
+      - { t: "Kukurikú", g: "cock-a-doodle-doo", sound: true }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "hazaviszem", g: "I'll take it home", lemma: "hazavisz", parts: ["hazavisz", "em"], checked: "haza (home) and visz (to take), first person singular present, definite" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "öregasszonynak", g: "to the old woman", lemma: "öregasszony", parts: ["öregasszony", "nak"] }
+  - id: s4
+    hu: "Éppen arra járt a császár. Három szobája volt tele pénzzel, de neki ez sem volt elég."
+    en: "The emperor was just passing that way. He had three rooms full of money, but even that was not enough for him."
+    tokens:
+      - { t: "Éppen", g: "just", lemma: "éppen" }
+      - { t: "arra", g: "that way", lemma: "az" }
+      - { t: "járt", g: "was passing", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "szobája", g: "rooms (his)", lemma: "szoba", parts: ["szobá", "ja"] }
+      - { t: "volt", g: "was (he had)", lemma: "van" }
+      - { t: "tele", g: "full", lemma: "tele" }
+      - { t: "pénzzel", g: "with money", lemma: "pénz", parts: ["pénz", "zel"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+  - id: s5
+    hu: "– Add ide azt a félkrajcárt, kiskakas! – Nem adom! Te gazdag vagy, mi pedig szegények vagyunk."
+    en: "\"Give me that halfpenny, little cockerel!\" \"No, I won't! You're rich, and we're poor.\""
+    tokens:
+      - { t: "Add", g: "give (it)", lemma: "ad", parts: ["Ad", "d"] }
+      - { t: "ide", g: "here", lemma: "ide" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "félkrajcárt", g: "halfpenny (object)", lemma: "félkrajcár", parts: ["félkrajcár", "t"], checked: "fél (half) and krajcár (kreuzer, an old coin), object" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "adom", g: "I give (it)", lemma: "ad", parts: ["ad", "om"] }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "gazdag", g: "rich", lemma: "gazdag" }
+      - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
+      - { t: "mi", g: "we", lemma: "mi" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "szegények", g: "poor", lemma: "szegény", parts: ["szegény", "ek"] }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+  - id: s6
+    hu: "De a császár elvette tőle a félkrajcárt, és hazament vele a palotájába."
+    en: "But the emperor took the halfpenny from him and went home with it to his palace."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "elvette", g: "took away", lemma: "elvesz" }
+      - { t: "tőle", g: "from him", lemma: "tőle" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "félkrajcárt", g: "halfpenny (object)", lemma: "félkrajcár", parts: ["félkrajcár", "t"], checked: "fél (half) and krajcár (kreuzer, an old coin), object" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hazament", g: "went home", lemma: "hazamegy" }
+      - { t: "vele", g: "with it", lemma: "vele" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "palotájába", g: "into his palace", lemma: "palota", parts: ["palotá", "já", "ba"] }
+  - id: s7
+    hu: "A kiskakas is a palotához ment. Felrepült az ablakba, és nagyon hangosan kiabált: – Kukurikú! Császár, add vissza a gyémánt félkrajcáromat!"
+    en: "The little cockerel went to the palace, too. He flew up to the window and shouted very loudly: \"Cock-a-doodle-doo! Emperor, give me back my diamond halfpenny!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "palotához", g: "to the palace", lemma: "palota", parts: ["palotá", "hoz"] }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "Felrepült", g: "flew up", lemma: "felrepül", parts: ["Felrepül", "t"], checked: "fel (up) and repül (to fly), third person singular past" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakba", g: "(up) to the window", lemma: "ablak", parts: ["ablak", "ba"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "kiabált", g: "shouted", lemma: "kiabál", parts: ["kiabál", "t"] }
+      - { t: "Kukurikú", g: "cock-a-doodle-doo", sound: true }
+      - { t: "Császár", g: "emperor", lemma: "császár" }
+      - { t: "add", g: "give", lemma: "ad", parts: ["ad", "d"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyémánt", g: "diamond", lemma: "gyémánt" }
+      - { t: "félkrajcáromat", g: "my halfpenny (object)", lemma: "félkrajcár", parts: ["félkrajcár", "om", "at"], checked: "fél (half) and krajcár (kreuzer, an old coin), my, object" }
+  - id: s8
+    hu: "A császár éppen ebédelt, és mérges lett. – Dobjátok a kútba! – mondta a szolgáinak."
+    en: "The emperor was just having lunch, and he got angry. \"Throw him into the well!\" he told his servants."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "éppen", g: "just", lemma: "éppen" }
+      - { t: "ebédelt", g: "was having lunch", lemma: "ebédel", parts: ["ebédel", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "Dobjátok", g: "throw him!", lemma: "dob", parts: ["Dob", "j", "átok"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kútba", g: "into the well", lemma: "kút", parts: ["kút", "ba"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szolgáinak", g: "to his servants", lemma: "szolga", parts: ["szolgá", "i", "nak"] }
+  - id: s9
+    hu: "A szolgák a kútba dobták a kiskakast, de ő nem félt. – Idd meg, hasam, a sok vizet! – mondta. És a hasa megitta a kút egész vizét."
+    en: "The servants threw the little cockerel into the well, but he was not afraid. \"Drink up all the water, my tummy!\" he said. And his tummy drank all the water in the well."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szolgák", g: "servants", lemma: "szolga", parts: ["szolgá", "k"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kútba", g: "into the well", lemma: "kút", parts: ["kút", "ba"] }
+      - { t: "dobták", g: "they threw", lemma: "dob", parts: ["dob", "t", "ák"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kiskakast", g: "little cockerel (object)", lemma: "kiskakas", parts: ["kiskakas", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "félt", g: "was afraid", lemma: "fél", parts: ["fél", "t"] }
+      - { t: "Idd", g: "drink (it)", lemma: "iszik", parts: ["I", "dd"] }
+      - { t: "meg", g: "up (completes the verb)", lemma: "meg" }
+      - { t: "hasam", g: "my tummy", lemma: "has", parts: ["has", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sok", g: "much (all that)", lemma: "sok" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hasa", g: "his tummy", lemma: "has", parts: ["has", "a"] }
+      - { t: "megitta", g: "drank up", lemma: "megiszik", parts: ["megi", "tt", "a"], checked: "meg and iszik (to drink), third person singular past, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kút", g: "well", lemma: "kút", pos: "noun" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "vizét", g: "its water (object)", lemma: "víz", parts: ["viz", "é", "t"] }
+  - id: s10
+    hu: "Nemsokára megint az ablakban ült. – Kukurikú! Császár, add vissza a gyémánt félkrajcáromat!"
+    en: "Before long he was sitting in the window again. \"Cock-a-doodle-doo! Emperor, give me back my diamond halfpenny!\""
+    tokens:
+      - { t: "Nemsokára", g: "soon", lemma: "nemsokára" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "in the window", lemma: "ablak", parts: ["ablak", "ban"] }
+      - { t: "ült", g: "he was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "Kukurikú", g: "cock-a-doodle-doo", sound: true }
+      - { t: "Császár", g: "emperor", lemma: "császár" }
+      - { t: "add", g: "give", lemma: "ad", parts: ["ad", "d"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyémánt", g: "diamond", lemma: "gyémánt" }
+      - { t: "félkrajcáromat", g: "my halfpenny (object)", lemma: "félkrajcár", parts: ["félkrajcár", "om", "at"], checked: "fél (half) and krajcár (kreuzer, an old coin), my, object" }
+  - id: s11
+    hu: "– Még mindig él? – csodálkozott a császár. – Akkor dobjátok a tűzbe!"
+    en: "\"Is he still alive?\" asked the emperor in surprise. \"Then throw him into the fire!\""
+    tokens:
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "él", g: "is alive", lemma: "él", pos: "verb" }
+      - { t: "csodálkozott", g: "was surprised", lemma: "csodálkozik", parts: ["csodálkoz", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "dobjátok", g: "throw him!", lemma: "dob", parts: ["dob", "j", "átok"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűzbe", g: "into the fire", lemma: "tűz", parts: ["tűz", "be"], pos: "noun" }
+  - id: s12
+    hu: "A szolgák a tűzbe dobták. – Add vissza, hasam, a vizet! – mondta a kiskakas. A víz mind kijött, és a tűz kialudt."
+    en: "The servants threw him into the fire. \"Give back the water, my tummy!\" said the little cockerel. All the water came out, and the fire went out."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szolgák", g: "servants", lemma: "szolga", parts: ["szolgá", "k"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűzbe", g: "into the fire", lemma: "tűz", parts: ["tűz", "be"], pos: "noun" }
+      - { t: "dobták", g: "they threw", lemma: "dob", parts: ["dob", "t", "ák"] }
+      - { t: "Add", g: "give", lemma: "ad", parts: ["Ad", "d"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "hasam", g: "my tummy", lemma: "has", parts: ["has", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "mind", g: "all", lemma: "mind" }
+      - { t: "kijött", g: "came out", lemma: "kijön", parts: ["kijö", "tt"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűz", g: "fire", lemma: "tűz" }
+      - { t: "kialudt", g: "went out", lemma: "kialszik", parts: ["kialud", "t"] }
+  - id: s13
+    hu: "A császár még a levest sem ette meg, és a kiskakas már megint az ablakban kiabált."
+    en: "The emperor had not even finished his soup yet, and the little cockerel was already shouting in the window again."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "ette", g: "had eaten", lemma: "eszik", parts: ["e", "tt", "e"] }
+      - { t: "meg", g: "up (completes the verb)", lemma: "meg" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "in the window", lemma: "ablak", parts: ["ablak", "ban"] }
+      - { t: "kiabált", g: "was shouting", lemma: "kiabál", parts: ["kiabál", "t"] }
+  - id: s14
+    hu: "– Tegyétek a méhek közé! – kiáltotta a császár. – Azok majd megcsípik!"
+    en: "\"Put him among the bees!\" cried the emperor. \"They'll sting him!\""
+    tokens:
+      - { t: "Tegyétek", g: "put him!", lemma: "tesz", parts: ["Te", "gy", "étek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+      - { t: "közé", g: "among", lemma: "közé" }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "Azok", g: "they (those)", lemma: "az", parts: ["Az", "ok"] }
+      - { t: "majd", g: "(shows the future)", lemma: "majd" }
+      - { t: "megcsípik", g: "they will sting him", lemma: "megcsíp", parts: ["megcsíp", "ik"], checked: "meg and csíp (to sting), third person plural present, definite" }
+  - id: s15
+    hu: "De a kiskakas kedvesen szólt a méhekhez: – Gyertek be a hasamba! Ott jó meleg van. A méhek mind bementek."
+    en: "But the little cockerel spoke kindly to the bees: \"Come into my tummy! It's nice and warm there.\" The bees all went in."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "kedvesen", g: "kindly", lemma: "kedves", parts: ["kedves", "en"] }
+      - { t: "szólt", g: "spoke", lemma: "szól", parts: ["szól", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "méhekhez", g: "to the bees", lemma: "méh", parts: ["méh", "ek", "hez"] }
+      - { t: "Gyertek", g: "come!", lemma: "jön" }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hasamba", g: "into my tummy", lemma: "has", parts: ["has", "am", "ba"] }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "jó", g: "nice (and)", lemma: "jó" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+      - { t: "mind", g: "all", lemma: "mind" }
+      - { t: "bementek", g: "they went in", lemma: "bemegy" }
+  - id: s16
+    hu: "– Kukurikú! – hallotta megint a császár. – Elég! – kiáltotta. – Hozzátok ide! Én magam ülök rá, és akkor végre csend lesz."
+    en: "Once again the emperor heard \"Cock-a-doodle-doo!\" \"Enough!\" he cried. \"Bring him here! I'll sit on him myself, and then there'll be silence at last.\""
+    tokens:
+      - { t: "Kukurikú", g: "cock-a-doodle-doo", sound: true }
+      - { t: "hallotta", g: "heard (it)", lemma: "hall", parts: ["hall", "ott", "a"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "Elég", g: "enough", lemma: "elég" }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "Hozzátok", g: "bring him!", lemma: "hoz", parts: ["Hoz", "z", "átok"], pos: "verb" }
+      - { t: "ide", g: "here", lemma: "ide" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "magam", g: "myself", lemma: "maga" }
+      - { t: "ülök", g: "I'll sit", lemma: "ül", parts: ["ül", "ök"] }
+      - { t: "rá", g: "on him", lemma: "ő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "lesz", g: "there will be", lemma: "lesz" }
+  - id: s17
+    hu: "A székére tette a kiskakast, és ráült. Egy pillanatig tényleg csend volt."
+    en: "He put the little cockerel on his chair and sat on him. For a moment there really was silence."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "székére", g: "onto his chair", lemma: "szék", parts: ["szék", "é", "re"] }
+      - { t: "tette", g: "put", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kiskakast", g: "little cockerel (object)", lemma: "kiskakas", parts: ["kiskakas", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ráült", g: "sat on him", lemma: "ráül", parts: ["ráül", "t"], checked: "rá (onto) and ül (to sit), third person singular past" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanatig", g: "for a moment", lemma: "pillanat", parts: ["pillanat", "ig"] }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "volt", g: "there was", lemma: "van" }
+  - id: s18
+    hu: "Aztán valaki halkan megszólalt a császár alatt: – Most gyertek ki, méhek!"
+    en: "Then somebody spoke quietly under the emperor: \"Now come out, bees!\""
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "megszólalt", g: "spoke", lemma: "megszólal", parts: ["megszólal", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "gyertek", g: "come!", lemma: "jön" }
+      - { t: "ki", g: "out", lemma: "ki" }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+  - id: s19
+    hu: "A méhek kijöttek, és a császár olyan nagyot ugrott, hogy a koronája a levesbe esett. – Jaj! Vigyétek a pénzhez, és keresse meg a félkrajcárját!"
+    en: "The bees came out, and the emperor jumped so high that his crown fell into the soup. \"Ow! Take him to the money, and let him find his halfpenny!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
+      - { t: "kijöttek", g: "came out", lemma: "kijön", parts: ["kijö", "tt", "ek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "olyan", g: "such", lemma: "olyan" }
+      - { t: "nagyot", g: "a big one (a big jump, object)", lemma: "nagy", parts: ["nagy", "ot"] }
+      - { t: "ugrott", g: "jumped", lemma: "ugrik", parts: ["ugr", "ott"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "koronája", g: "his crown", lemma: "korona", parts: ["koroná", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levesbe", g: "into the soup", lemma: "leves", parts: ["leves", "be"] }
+      - { t: "esett", g: "fell", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "Jaj", g: "ow", lemma: "jaj" }
+      - { t: "Vigyétek", g: "take him!", lemma: "visz", parts: ["Vi", "gy", "étek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pénzhez", g: "to the money", lemma: "pénz", parts: ["pénz", "hez"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "keresse", g: "let him look for", lemma: "keres", parts: ["keres", "s", "e"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "félkrajcárját", g: "his halfpenny (object)", lemma: "félkrajcár", parts: ["félkrajcár", "já", "t"], checked: "fél (half) and krajcár (kreuzer, an old coin), his, object" }
+  - id: s20
+    hu: "A három szobában rengeteg pénz volt. A kiskakas gondolkodott egy kicsit. – Edd meg, hasam, a sok pénzt! – mondta aztán."
+    en: "There was a huge amount of money in the three rooms. The little cockerel thought for a moment. Then he said: \"Eat up all the money, my tummy!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "szobában", g: "in the rooms", lemma: "szoba", parts: ["szobá", "ban"] }
+      - { t: "rengeteg", g: "lots of", lemma: "rengeteg" }
+      - { t: "pénz", g: "money", lemma: "pénz" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Edd", g: "eat!", lemma: "eszik", parts: ["E", "dd"] }
+      - { t: "meg", g: "up (completes the verb)", lemma: "meg" }
+      - { t: "hasam", g: "my tummy", lemma: "has", parts: ["has", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sok", g: "much (all that)", lemma: "sok" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+  - id: s21
+    hu: "A hasa olyan nagy lett, hogy alig fért ki a kapun. Lassan, nagyon lassan hazament."
+    en: "His tummy got so big that he could hardly fit through the gate. Slowly, very slowly he went home."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hasa", g: "his tummy", lemma: "has", parts: ["has", "a"] }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "alig", g: "hardly", lemma: "alig" }
+      - { t: "fért", g: "could fit", lemma: "fér", parts: ["fér", "t"] }
+      - { t: "ki", g: "out", lemma: "ki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapun", g: "(through) the gate", lemma: "kapu", parts: ["kapu", "n"] }
+      - { t: "Lassan", g: "slowly", lemma: "lassan" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "hazament", g: "went home", lemma: "hazamegy" }
+  - id: s22
+    hu: "– Hol voltál ilyen sokáig? – kérdezte az öregasszony. – És mit ettél, te kiskakas?"
+    en: "\"Where have you been for so long?\" asked the old woman. \"And what have you been eating, little cockerel?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "voltál", g: "you were", lemma: "van" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "öregasszony", g: "old woman", lemma: "öregasszony" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "ettél", g: "did you eat", lemma: "eszik", pos: "verb" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+  - id: s23
+    hu: "A kiskakas kinyitotta a száját, és az egész konyha tele lett pénzzel. Utoljára a gyémánt félkrajcár esett ki."
+    en: "The little cockerel opened his mouth, and the whole kitchen filled up with money. The last thing to fall out was the diamond halfpenny."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "száját", g: "his mouth (object)", lemma: "száj", parts: ["száj", "á", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "konyha", g: "kitchen", lemma: "konyha" }
+      - { t: "tele", g: "full", lemma: "tele" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "pénzzel", g: "with money", lemma: "pénz", parts: ["pénz", "zel"] }
+      - { t: "Utoljára", g: "last", lemma: "utoljára" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyémánt", g: "diamond", lemma: "gyémánt" }
+      - { t: "félkrajcár", g: "halfpenny", lemma: "félkrajcár", checked: "fél (half) and krajcár (kreuzer, an old coin): the coin of the folk tale" }
+      - { t: "esett", g: "fell", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "ki", g: "out", lemma: "ki" }
+  - id: s24
+    hu: "Az öregasszony soha többé nem volt szegény, és a szomszédainak is adott a pénzből."
+    en: "The old woman was never poor again, and she gave some of the money to her neighbours, too."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öregasszony", g: "old woman", lemma: "öregasszony" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "többé", g: "any more", lemma: "többé" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "szegény", g: "poor", lemma: "szegény" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédainak", g: "to her neighbours", lemma: "szomszéd", parts: ["szomszéd", "ai", "nak"], pos: "noun" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "adott", g: "gave", lemma: "ad", parts: ["ad", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pénzből", g: "from the money", lemma: "pénz", parts: ["pénz", "ből"] }
+  - id: s25
+    hu: "A császár pedig egy egész hétig nem tudott leülni."
+    en: "And as for the emperor, he could not sit down for a whole week."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "császár", g: "emperor", lemma: "császár" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "hétig", g: "for (a) week", lemma: "hét", parts: ["hét", "ig"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudott", g: "could", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "leülni", g: "to sit down", lemma: "leül", parts: ["leül", "ni"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit talál a kiskakas az út mellett?"
+      options: ["Egy koronát", "Egy gyémánt félkrajcárt", "Egy kutat"]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "A kútban a kiskakas hasa megissza ___."
+      options: ["a vizet", "a levest", "a tejet"]
+      correct: "a vizet"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért ugrik nagyot a császár?"
+      options: ["Mert a leves túl forró.", "Mert a méhek megcsípik.", "Mert a kiskakas kiabál."]
+      correctIndex: 1
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mi történik a végén?"
+      options: ["Az öregasszonynak sok pénze lesz.", "A császár megeszi a kiskakast.", "A kiskakas a palotában marad."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Hol voltál ilyen sokáig?", en: "Where have you been for so long?" }
+  - { n: 2, hu: "Nem adom!", en: "No, I won't give it to you!" }
+  - { n: 3, hu: "Még mindig él?", en: "Is he still alive?" }

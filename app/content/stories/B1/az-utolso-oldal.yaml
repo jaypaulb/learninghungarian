@@ -1,0 +1,596 @@
+id: story-az-utolso-oldal
+title: "Az utolsó oldal"
+titleEn: "The last page"
+level: B1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 7
+newWords: ["krimi", "gyilkos", "oldal", "könyvtáros", "kertész", "fiók", "boríték"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Eszter minden este krimit olvas. Azon az estén is sokáig olvasott, és éjfélkor már csak egy oldal volt hátra."
+    en: "Eszter reads crime novels every evening. That evening, too, she read until late, and at midnight there was only one page left."
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "krimit", g: "crime novel (object)", lemma: "krimi", parts: ["krimi", "t"], checked: "krimi (crime novel), object" }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "Azon", g: "on that", lemma: "az", parts: ["Az", "on"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "estén", g: "in the evening", lemma: "este", parts: ["esté", "n"] }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "sokáig", g: "until late", lemma: "sokáig" }
+      - { t: "olvasott", g: "read", lemma: "olvas", parts: ["olvas", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "éjfélkor", g: "at midnight", lemma: "éjfél", parts: ["éjfél", "kor"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "oldal", g: "page", lemma: "oldal" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "hátra", g: "left (still to come)", lemma: "hátra" }
+  - id: s2
+    hu: "A történetben meghalt egy gazdag ember, és öten voltak a házban. Ki volt a gyilkos?"
+    en: "In the story a rich man had died, and there were five people in the house. Who was the murderer?"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "történetben", g: "in the story", lemma: "történet", parts: ["történet", "ben"] }
+      - { t: "meghalt", g: "had died", lemma: "meghal", parts: ["meghal", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "gazdag", g: "rich", lemma: "gazdag" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "öten", g: "five (people)", lemma: "öten" }
+      - { t: "voltak", g: "they were", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "in the house", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+  - id: s3
+    hu: "Eszter nem hallotta sem az esőt, sem a szomszéd zenéjét. Csak a könyvre figyelt."
+    en: "Eszter heard neither the rain nor the neighbour's music. She paid attention only to the book."
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hallotta", g: "heard", lemma: "hall", parts: ["hall", "ott", "a"] }
+      - { t: "sem", g: "neither", lemma: "sem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esőt", g: "rain (object)", lemma: "eső", parts: ["eső", "t"] }
+      - { t: "sem", g: "nor", lemma: "sem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd", pos: "noun" }
+      - { t: "zenéjét", g: "(his or her) music (object)", lemma: "zene", parts: ["zené", "jé", "t"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvre", g: "to the book", lemma: "könyv", parts: ["könyv", "re"] }
+      - { t: "figyelt", g: "paid attention", lemma: "figyel", parts: ["figyel", "t"] }
+  - id: s4
+    hu: "Már nagyon kíváncsi volt a végére. De az utolsó oldal hiányzott!"
+    en: "By now she was very curious about the ending. But the last page was missing!"
+    tokens:
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kíváncsi", g: "curious", lemma: "kíváncsi" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "végére", g: "about the ending", lemma: "vég", parts: ["vég", "é", "re"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "oldal", g: "page", lemma: "oldal" }
+      - { t: "hiányzott", g: "was missing", lemma: "hiányzik", parts: ["hiányz", "ott"] }
+  - id: s5
+    hu: "– Ez nem lehet igaz! – kiáltotta, olyan hangosan, hogy a szomszéd felébredt."
+    en: "\"This can't be true!\" she cried, so loudly that the neighbour woke up."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "can be", lemma: "lehet" }
+      - { t: "igaz", g: "true", lemma: "igaz" }
+      - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd", pos: "noun" }
+      - { t: "felébredt", g: "woke up", lemma: "felébred", parts: ["felébred", "t"] }
+  - id: s6
+    hu: "Másnap bement a könyvtárba. – Ebből a krimiből hiányzik az utolsó oldal – mondta Ilonának, a könyvtárosnak."
+    en: "The next day she went to the library. \"The last page is missing from this crime novel,\" she told Ilona, the librarian."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtárba", g: "to the library", lemma: "könyvtár", parts: ["könyvtár", "ba"] }
+      - { t: "Ebből", g: "from this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "krimiből", g: "from the crime novel", lemma: "krimi", parts: ["krimi", "ből"], checked: "krimi (crime novel) with -ből: from a crime novel" }
+      - { t: "hiányzik", g: "is missing", lemma: "hiányzik", parts: ["hiányz", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "oldal", g: "page", lemma: "oldal" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ilonának", g: "to Ilona", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtárosnak", g: "to the librarian", lemma: "könyvtáros", parts: ["könyvtáros", "nak"] }
+  - id: s7
+    hu: "– Tényleg? – kérdezte Ilona nyugodtan. – Sajnos csak ez az egy van belőle."
+    en: "\"Really?\" asked Ilona calmly. \"Unfortunately this is the only one we have.\""
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Ilona", g: "Ilona", name: true }
+      - { t: "nyugodtan", g: "calmly", lemma: "nyugodtan" }
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "belőle", g: "of it", lemma: "belőle" }
+  - id: s8
+    hu: "– És ki volt a gyilkos? – Nem tudom – felelte Ilona. – Én verseket olvasok."
+    en: "\"And who was the murderer?\" \"I don't know,\" answered Ilona. \"I read poetry.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "Ilona", g: "Ilona", name: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "verseket", g: "poems (object)", lemma: "vers", parts: ["vers", "ek", "et"] }
+      - { t: "olvasok", g: "I read", lemma: "olvas", parts: ["olvas", "ok"] }
+  - id: s9
+    hu: "Eszter nem adta fel. Írt egy üzenetet, ráírta a telefonszámát, és a könyvbe tette: „Ki volt a gyilkos? Ha tudja, kérem, hívjon fel! Eszter”"
+    en: "Eszter did not give up. She wrote a message, added her phone number and put it in the book: \"Who was the murderer? If you know, please call me! Eszter\""
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "adta", g: "gave (with fel: gave up)", lemma: "ad", parts: ["ad", "t", "a"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "Írt", g: "she wrote", lemma: "ír", parts: ["Ír", "t"], pos: "verb", tags: ["3sg", "indefinite", "past"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "üzenetet", g: "message (object)", lemma: "üzenet", parts: ["üzenet", "et"] }
+      - { t: "ráírta", g: "wrote on it", lemma: "ráír", parts: ["ráír", "t", "a"], checked: "rá (on it) and ír (to write), third person singular past, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonszámát", g: "her phone number (object)", lemma: "telefonszám", parts: ["telefonszám", "á", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvbe", g: "into the book", lemma: "könyv", parts: ["könyv", "be"] }
+      - { t: "tette", g: "put", lemma: "tesz" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "tudja", g: "you know (formal)", lemma: "tud" }
+      - { t: "kérem", g: "please", lemma: "kér", parts: ["kér", "em"] }
+      - { t: "hívjon", g: "call! (formal)", lemma: "hív", parts: ["hív", "j", "on"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "Eszter", g: "Eszter", name: true }
+  - id: s10
+    hu: "Egy hét múlva megszólalt a telefonja. – Jó napot, Gábor vagyok. A kertész volt!"
+    en: "A week later her phone rang. \"Hello, I'm Gábor. It was the gardener!\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hét", g: "week", lemma: "hét", pos: "noun" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "megszólalt", g: "rang", lemma: "megszólal", parts: ["megszólal", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonja", g: "her phone", lemma: "telefon", parts: ["telefon", "ja"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kertész", g: "gardener", lemma: "kertész" }
+      - { t: "volt", g: "it was", lemma: "van" }
+  - id: s11
+    hu: "– Olvasta az utolsó oldalt? – kérdezte Eszter. – Nem, azt én sem találtam. De mindig a kertész a gyilkos!"
+    en: "\"Have you read the last page?\" asked Eszter. \"No, I couldn't find it, either. But the murderer is always the gardener!\""
+    tokens:
+      - { t: "Olvasta", g: "did you read (formal)", lemma: "olvas", parts: ["Olvas", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "oldalt", g: "page (object)", lemma: "oldal", parts: ["oldal", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "sem", g: "(not) either", lemma: "sem" }
+      - { t: "találtam", g: "I found", lemma: "talál", parts: ["talál", "t", "am"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kertész", g: "gardener", lemma: "kertész" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+  - id: s12
+    hu: "Másnap egy idős hölgy telefonált. Szerinte a feleség volt a gyilkos, mert túl keveset sírt."
+    en: "The next day an elderly lady phoned. She thought the murderer was the wife, because she cried too little."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "elderly", lemma: "idős" }
+      - { t: "hölgy", g: "lady", lemma: "hölgy" }
+      - { t: "telefonált", g: "phoned", lemma: "telefonál", parts: ["telefonál", "t"] }
+      - { t: "Szerinte", g: "according to her", lemma: "szerinte" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleség", g: "wife", lemma: "feleség" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "keveset", g: "little", lemma: "kevés", parts: ["keves", "et"] }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+  - id: s13
+    hu: "Aztán egy Bence nevű diák hívta fel. Ő az orvosra gondolt. Mindhárman egészen biztosak voltak benne."
+    en: "Then a student called Bence phoned her. He suspected the doctor. All three of them were quite sure."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "nevű", g: "called", lemma: "nevű" }
+      - { t: "diák", g: "student", lemma: "diák" }
+      - { t: "hívta", g: "called", lemma: "hív", parts: ["hív", "t", "a"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvosra", g: "of the doctor", lemma: "orvos", parts: ["orvos", "ra"] }
+      - { t: "gondolt", g: "he thought", lemma: "gondol", parts: ["gondol", "t"] }
+      - { t: "Mindhárman", g: "all three of them", lemma: "mindhárman", pos: "pron", checked: "mind (all) and hárman (three people), one word: all three of them" }
+      - { t: "egészen", g: "quite", lemma: "egészen" }
+      - { t: "biztosak", g: "sure", lemma: "biztos", parts: ["biztos", "ak"], pos: "adj" }
+      - { t: "voltak", g: "they were", lemma: "van" }
+      - { t: "benne", g: "of it", lemma: "ő" }
+  - id: s14
+    hu: "Eszternek egyik válasz sem tetszett. Ő a gazdag ember fiára gondolt, de ezt nem mondta el senkinek."
+    en: "Eszter did not like any of these answers. She suspected the rich man's son, but she did not tell anybody."
+    tokens:
+      - { t: "Eszternek", g: "to Eszter", name: true }
+      - { t: "egyik", g: "(not) one", lemma: "egyik" }
+      - { t: "válasz", g: "answer", lemma: "válasz" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "tetszett", g: "pleased", lemma: "tetszik", parts: ["tetsz", "ett"] }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gazdag", g: "rich", lemma: "gazdag" }
+      - { t: "ember", g: "man", lemma: "ember" }
+      - { t: "fiára", g: "of his son", lemma: "fiú" }
+      - { t: "gondolt", g: "thought", lemma: "gondol", parts: ["gondol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondta", g: "told", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "senkinek", g: "to anybody", lemma: "senki", parts: ["senki", "nek"] }
+  - id: s15
+    hu: "– Találkozzunk a könyvtárban! – mondta végül Eszter mindenkinek."
+    en: "\"Let's meet at the library!\" Eszter finally told them all."
+    tokens:
+      - { t: "Találkozzunk", g: "let's meet", lemma: "találkozik", parts: ["Találkoz", "z", "unk"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtárban", g: "in the library", lemma: "könyvtár", parts: ["könyvtár", "ban"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
+  - id: s16
+    hu: "Szombaton négyen ültek egy asztalnál, és két órán át vitatkoztak. – A kertésznek nem volt kulcsa! – De a feleségnek volt!"
+    en: "On Saturday the four of them sat at a table and argued for two hours. \"The gardener didn't have a key!\" \"But the wife did!\""
+    tokens:
+      - { t: "Szombaton", g: "on Saturday", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "négyen", g: "four of them", lemma: "négyen", pos: "adv" }
+      - { t: "ültek", g: "sat", lemma: "ül", parts: ["ül", "t", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "asztalnál", g: "at a table", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "órán", g: "hours", lemma: "óra", parts: ["órá", "n"] }
+      - { t: "át", g: "for", lemma: "át" }
+      - { t: "vitatkoztak", g: "argued", lemma: "vitatkozik", parts: ["vitatkoz", "t", "ak"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kertésznek", g: "the gardener (had)", lemma: "kertész", parts: ["kertész", "nek"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "had", lemma: "van" }
+      - { t: "kulcsa", g: "his key", lemma: "kulcs", parts: ["kulcs", "a"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségnek", g: "the wife (had)", lemma: "feleség", parts: ["feleség", "nek"] }
+      - { t: "volt", g: "did (have)", lemma: "van" }
+  - id: s17
+    hu: "– És a kutya? – kérdezte Bence. – Miért nem ugatott a kutya? Ilona teát hozott nekik, és mosolygott."
+    en: "\"And the dog?\" asked Bence. \"Why didn't the dog bark?\" Ilona brought them tea and smiled."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ugatott", g: "barked", lemma: "ugat", parts: ["ugat", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "Ilona", g: "Ilona", name: true }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "nekik", g: "to them", lemma: "ők" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog" }
+  - id: s18
+    hu: "Este hatkor még mindig nem tudták, ki volt a gyilkos. De a következő szombaton megint eljöttek."
+    en: "At six in the evening they still did not know who the murderer was. But the following Saturday they came again."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "hatkor", g: "at six", lemma: "hat", parts: ["hat", "kor"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudták", g: "they knew", lemma: "tud", parts: ["tud", "t", "ák"] }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "következő", g: "next", lemma: "következő" }
+      - { t: "szombaton", g: "on Saturday", lemma: "szombat", parts: ["szombat", "on"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "eljöttek", g: "they came", lemma: "eljön", parts: ["eljö", "tt", "ek"], checked: "el and jön (to come), third person plural past" }
+  - id: s19
+    hu: "Egy hónap múlva már tíz ember ült az asztalnál, és minden héten egy másik krimiről beszélgettek."
+    en: "A month later there were already ten people sitting at the table, and every week they talked about a different crime novel."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hónap", g: "month", lemma: "hónap" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "ült", g: "sat", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "at the table", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "héten", g: "(in the) week", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "másik", g: "different", lemma: "másik" }
+      - { t: "krimiről", g: "about a crime novel", lemma: "krimi", parts: ["krimi", "ről"], checked: "krimi (crime novel) with -ről: about a crime novel" }
+      - { t: "beszélgettek", g: "they talked", lemma: "beszélget" }
+  - id: s20
+    hu: "Ilona mindig süteményt sütött nekik. Leült a sarokba, és csendben hallgatta őket."
+    en: "Ilona always baked cakes for them. She sat down in the corner and listened to them in silence."
+    tokens:
+      - { t: "Ilona", g: "Ilona", name: true }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "süteményt", g: "cake (object)", lemma: "sütemény", parts: ["sütemény", "t"] }
+      - { t: "sütött", g: "baked", lemma: "süt", parts: ["süt", "ött"] }
+      - { t: "nekik", g: "for them", lemma: "ők" }
+      - { t: "Leült", g: "sat down", lemma: "leül", parts: ["Leül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sarokba", g: "into the corner", lemma: "sarok", parts: ["sarok", "ba"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "hallgatta", g: "listened to", lemma: "hallgat", parts: ["hallgat", "t", "a"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+  - id: s21
+    hu: "Egy este Eszter segített Ilonának rendet tenni. Tollat keresett, ezért kinyitotta az asztal fiókját."
+    en: "One evening Eszter was helping Ilona tidy up. She was looking for a pen, so she opened the drawer of the desk."
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "segített", g: "was helping", lemma: "segít", parts: ["segít", "ett"] }
+      - { t: "Ilonának", g: "Ilona (to)", name: true }
+      - { t: "rendet", g: "order (object)", lemma: "rend", parts: ["rend", "et"] }
+      - { t: "tenni", g: "to put (with rendet: to tidy up)", lemma: "tesz" }
+      - { t: "Tollat", g: "pen (object)", lemma: "toll", parts: ["Toll", "at"] }
+      - { t: "keresett", g: "she was looking for", lemma: "keres", parts: ["keres", "ett"] }
+      - { t: "ezért", g: "that is why", lemma: "ezért" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "fiókját", g: "its drawer (object)", lemma: "fiók", parts: ["fiók", "já", "t"] }
+  - id: s22
+    hu: "A fiókban egy nagy boríték volt, a borítékban pedig könyvoldalak: harminc vagy negyven utolsó oldal."
+    en: "In the drawer there was a big envelope, and in the envelope there were pages from books: the last pages of thirty or forty books."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fiókban", g: "in the drawer", lemma: "fiók", parts: ["fiók", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "boríték", g: "envelope", lemma: "boríték" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "borítékban", g: "in the envelope", lemma: "boríték", parts: ["boríték", "ban"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "könyvoldalak", g: "pages of books", lemma: "könyvoldal", parts: ["könyvoldal", "ak"], checked: "compound of könyv (book) and oldal (page)" }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "negyven", g: "forty", lemma: "negyven" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "oldal", g: "page", lemma: "oldal" }
+  - id: s23
+    hu: "Eszter sokáig nézte a könyvtárost. – Ön volt? – kérdezte halkan."
+    en: "Eszter looked at the librarian for a long time. \"Was it you?\" she asked quietly."
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtárost", g: "librarian (object)", lemma: "könyvtáros", parts: ["könyvtáros", "t"] }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "volt", g: "was it", lemma: "van" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s24
+    hu: "Ilona elpirult. – Húsz éve dolgozom itt. Az emberek jöttek, kértek egy könyvet, elmentek, és soha senki nem beszélt senkivel."
+    en: "Ilona blushed. \"I've been working here for twenty years. People came, asked for a book and left, and nobody ever talked to anybody.\""
+    tokens:
+      - { t: "Ilona", g: "Ilona", name: true }
+      - { t: "elpirult", g: "blushed", lemma: "elpirul", parts: ["elpirul", "t"] }
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "éve", g: "for ... years", lemma: "év", parts: ["év", "e"] }
+      - { t: "dolgozom", g: "I work", lemma: "dolgozik", parts: ["dolgoz", "om"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "jöttek", g: "came", lemma: "jön" }
+      - { t: "kértek", g: "they asked for", lemma: "kér" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "elmentek", g: "they left", lemma: "elmegy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beszélt", g: "spoke", lemma: "beszél", parts: ["beszél", "t"] }
+      - { t: "senkivel", g: "to anybody", lemma: "senki", parts: ["senki", "vel"] }
+  - id: s25
+    hu: "– Aztán egyszer véletlenül kiesett egy krimiből az utolsó oldal. Másnap két idegen egy órán át beszélgetett itt, a polc előtt."
+    en: "\"Then one day the last page accidentally fell out of a crime novel. The next day two strangers talked here in front of the shelf for an hour.\""
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "véletlenül", g: "by accident", lemma: "véletlenül" }
+      - { t: "kiesett", g: "fell out", lemma: "kiesik", parts: ["kies", "ett"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "krimiből", g: "from a crime novel", lemma: "krimi", parts: ["krimi", "ből"], checked: "krimi (crime novel) with -ből: from a crime novel" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "oldal", g: "page", lemma: "oldal" }
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "idegen", g: "strangers", lemma: "idegen" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "órán", g: "hour", lemma: "óra", parts: ["órá", "n"] }
+      - { t: "át", g: "for", lemma: "át" }
+      - { t: "beszélgetett", g: "talked", lemma: "beszélget", parts: ["beszélget", "ett"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polc", g: "shelf", lemma: "polc" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s26
+    hu: "Eszter nem tudta, hogy nevessen vagy haragudjon. A borítékban megtalálta annak a kriminek az utolsó oldalát is, amelyet ő olvasott."
+    en: "Eszter did not know whether to laugh or be angry. In the envelope she also found the last page of the crime novel she had been reading."
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudta", g: "knew", lemma: "tud", parts: ["tud", "t", "a"], pos: "verb" }
+      - { t: "hogy", g: "whether", lemma: "hogy", pos: "conj" }
+      - { t: "nevessen", g: "should laugh", lemma: "nevet", parts: ["neve", "ss", "en"] }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "haragudjon", g: "should be angry", lemma: "haragszik", parts: ["haragud", "j", "on"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "borítékban", g: "in the envelope", lemma: "boríték", parts: ["boríték", "ban"] }
+      - { t: "megtalálta", g: "found", lemma: "megtalál", parts: ["megtalál", "t", "a"] }
+      - { t: "annak", g: "of that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kriminek", g: "(of the) crime novel", lemma: "krimi", parts: ["krimi", "nek"], checked: "krimi (crime novel) with -nek" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "oldalát", g: "its page (object)", lemma: "oldal", parts: ["oldal", "á", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "amelyet", g: "which (object)", lemma: "amely", parts: ["amely", "et"] }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "olvasott", g: "read", lemma: "olvas", parts: ["olvas", "ott"] }
+  - id: s27
+    hu: "Egy ideig a kezében tartotta, de nem olvasta el. Aztán a borítékba tette, és becsukta a fiókot."
+    en: "For a while she held it in her hand, but she did not read it. Then she put it in the envelope and closed the drawer."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "ideig", g: "(for a) while", lemma: "idő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezében", g: "in her hand", lemma: "kéz" }
+      - { t: "tartotta", g: "held", lemma: "tart", parts: ["tart", "ott", "a"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "olvasta", g: "read", lemma: "olvas", parts: ["olvas", "t", "a"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "borítékba", g: "into the envelope", lemma: "boríték", parts: ["boríték", "ba"] }
+      - { t: "tette", g: "put", lemma: "tesz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "becsukta", g: "closed", lemma: "becsuk", parts: ["becsuk", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiókot", g: "drawer (object)", lemma: "fiók", parts: ["fiók", "ot"] }
+  - id: s28
+    hu: "– Nem akarja tudni, ki volt a gyilkos? – kérdezte Ilona."
+    en: "\"Don't you want to know who the murderer was?\" asked Ilona."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "akarja", g: "do you want (formal)", lemma: "akar" }
+      - { t: "tudni", g: "to know", lemma: "tud", parts: ["tud", "ni"] }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyilkos", g: "murderer", lemma: "gyilkos" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Ilona", g: "Ilona", name: true }
+  - id: s29
+    hu: "– De hiszen már tudom – mosolygott Eszter. – A könyvtáros. Szombaton találkozunk!"
+    en: "\"But I already know,\" said Eszter with a smile. \"The librarian. See you on Saturday!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hiszen", g: "after all", lemma: "hiszen" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog" }
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "könyvtáros", g: "librarian", lemma: "könyvtáros" }
+      - { t: "Szombaton", g: "on Saturday", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "találkozunk", g: "we'll meet", lemma: "találkozik", parts: ["találkoz", "unk"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért megy be Eszter a könyvtárba?"
+      options: ["Mert új krimit szeretne.", "Mert a könyvből hiányzik egy oldal.", "Mert Ilona felhívta."]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Gábor szerint ___ a gyilkos."
+      options: ["a kertész", "az orvos", "a feleség"]
+      correct: "a kertész"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit talál Eszter a fiókban?"
+      options: ["Egy tollat és egy üzenetet", "Egy új krimit", "Sok könyv utolsó oldalát"]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért vette ki Ilona a többi könyv utolsó oldalát?"
+      options: ["Mert nem szereti a krimiket.", "Mert azt akarta, hogy az emberek beszélgessenek.", "Mert a könyvek túl régiek voltak."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ez nem lehet igaz!", en: "This can't be true!" }
+  - { n: 2, hu: "Csak ez az egy van belőle.", en: "This is the only one we have." }
+  - { n: 3, hu: "Szombaton találkozunk!", en: "See you on Saturday!" }

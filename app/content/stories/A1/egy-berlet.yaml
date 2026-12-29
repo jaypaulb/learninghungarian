@@ -1,0 +1,204 @@
+id: story-egy-berlet
+title: "Egy bérlet"
+titleEn: "A travel pass"
+level: A1
+series: real-life
+register: formal
+position: 4
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "bérlet", "igazolvány", "tessék" ]
+newGrammar: [ "sublative" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Tessék!"
+    en: "Good afternoon! How can I help?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Tessék", g: "how can I help", lemma: "tessék" }
+  - id: s2
+    hu: "Jó napot kívánok! Egy bérletet kérek."
+    en: "Good afternoon! A travel pass, please."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "bérletet", g: "travel pass (object)", lemma: "bérlet", parts: ["bérlet", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s3
+    hu: "Egy hónapra?"
+    en: "For a month?"
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "hónapra", g: "month + for", lemma: "hónap", parts: ["hónap", "ra"] }
+  - id: s4
+    hu: "Igen, egy hónapra."
+    en: "Yes, for a month."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "hónapra", g: "month + for", lemma: "hónap", parts: ["hónap", "ra"] }
+  - id: s5
+    hu: "Ön diák?"
+    en: "Are you a student?"
+    speaker: a
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "diák", g: "student", lemma: "diák" }
+  - id: s6
+    hu: "Nem, tanár vagyok."
+    en: "No, I'm a teacher."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s7
+    hu: "Jó. Egy igazolványt is kérek."
+    en: "All right. I need an identity card too, please."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "igazolványt", g: "identity card (object)", lemma: "igazolvány", parts: ["igazolvány", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s8
+    hu: "Tessék, itt van."
+    en: "Here you are."
+    speaker: b
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s9
+    hu: "Elnézést, ez nem igazolvány. Ez egy kutya!"
+    en: "Excuse me, this is not an identity card. This is a dog!"
+    speaker: a
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "igazolvány", g: "identity card", lemma: "igazolvány" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s10
+    hu: "Jaj, bocsánat! Az csak egy kép. Itt az igazolvány."
+    en: "Oh, sorry! That's just a picture. Here is the identity card."
+    speaker: b
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "bocsánat", g: "sorry", lemma: "bocsánat" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kép", g: "picture", lemma: "kép" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "igazolvány", g: "identity card", lemma: "igazolvány" }
+  - id: s11
+    hu: "Nagyon szép kutya! Tessék, itt a bérlet."
+    en: "What a beautiful dog! Here you are. Here is your pass."
+    speaker: a
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bérlet", g: "travel pass", lemma: "bérlet" }
+  - id: s12
+    hu: "Ez a bérlet jó a metróra is?"
+    en: "Is this pass good for the metro too?"
+    speaker: b
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bérlet", g: "travel pass", lemma: "bérlet" }
+      - { t: "jó", g: "good (valid)", lemma: "jó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "metróra", g: "metro + for", lemma: "metró", parts: ["metró", "ra"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s13
+    hu: "Igen, a metróra, a buszra és a villamosra is jó."
+    en: "Yes, it's good for the metro, the bus and the tram."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "metróra", g: "metro + for", lemma: "metró", parts: ["metró", "ra"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "buszra", g: "bus + for", lemma: "busz", parts: ["busz", "ra"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villamosra", g: "tram + for", lemma: "villamos", parts: ["villamos", "ra"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jó", g: "good (valid)", lemma: "jó" }
+  - id: s14
+    hu: "És a kutya?"
+    en: "And the dog?"
+    speaker: b
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s15
+    hu: "A kutya? Akkor két bérlet kell!"
+    en: "The dog? Then you need two passes!"
+    speaker: a
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "bérlet", g: "travel pass", lemma: "bérlet" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How long is the pass for?"
+      options: [ "A day", "A week", "A month" ]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the man's job?"
+      options: [ "He is a teacher.", "He is a student.", "He is a bus driver." ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does he give the woman by mistake?"
+      options: [ "A book", "A picture of a dog", "An old pass" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the pass good for?"
+      options: [ "Only the metro", "The metro, the bus and the tram", "Only the bus" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Egy bérletet kérek.", en: "A travel pass, please." }
+  - { n: 2, hu: "Egy hónapra.", en: "For a month." }
+  - { n: 3, hu: "Ez a bérlet jó a metróra is?", en: "Is this pass good for the metro too?" }
+  - { n: 4, hu: "Tessék, itt van.", en: "Here you are." }

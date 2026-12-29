@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 11
 examTopic: institutions
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["elnök", "köztársasági", "aláír", "egység"]
@@ -17,7 +17,7 @@ sources:
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
-  validatedOn: "2026-12-28"
+  validatedOn: "2026-12-29"
 sentences:
   - id: s1
     hu: "Panni nyolcéves, és elnök szeretne lenni. Nem holnap, hanem még ma!"
@@ -215,18 +215,21 @@ sentences:
       - { t: "könnyű", g: "easy", lemma: "könnyű" }
       - { t: "munka", g: "work", lemma: "munka" }
   - id: s16
-    hu: "– És az elnök a hadsereg legfőbb vezetője is, de a hadsereg munkáját a kormány irányítja."
-    en: "\"And the president is also the commander-in-chief of the army, but it is the government that directs the army's work.\""
+    hu: "– És az elnök a hadsereg, vagyis a Magyar Honvédség főparancsnoka is. De a hadsereg munkáját a kormány irányítja."
+    en: "\"And the president is also the commander-in-chief of the army, that is, of the Hungarian Defence Forces. But it is the government that directs the army's work.\""
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "elnök", g: "president", lemma: "elnök" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "hadsereg", g: "army", lemma: "hadsereg" }
-      - { t: "legfőbb", g: "highest", lemma: "fő", parts: ["leg", "fő", "bb"] }
-      - { t: "vezetője", g: "its leader", lemma: "vezető", parts: ["vezető", "je"] }
+      - { t: "vagyis", g: "that is", lemma: "vagyis" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "Honvédség", g: "Defence Forces", lemma: "honvédség" }
+      - { t: "főparancsnoka", g: "its commander-in-chief", lemma: "főparancsnok", parts: ["főparancsnok", "a"], checked: "fő (chief) with parancsnok (commander); the title in the Fundamental Law, article 9 (2)" }
       - { t: "is", g: "also", lemma: "is" }
-      - { t: "de", g: "but", lemma: "de" }
+      - { t: "De", g: "but", lemma: "de" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "hadsereg", g: "army", lemma: "hadsereg" }
       - { t: "munkáját", g: "its work (object)", lemma: "munka", parts: ["munká", "já", "t"] }
@@ -335,12 +338,14 @@ sentences:
       - { t: "dolgozhatsz", g: "you can work", lemma: "dolgozhat" }
       - { t: "máshol", g: "elsewhere", lemma: "máshol" }
   - id: s25
-    hu: "– Házi feladatot sem?"
-    en: "\"Not even homework?\""
+    hu: "– Akkor házi feladatot sem írhatok?"
+    en: "\"Then I can't do homework either?\""
     tokens:
-      - { t: "Házi", g: "home", lemma: "házi" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "házi", g: "home", lemma: "házi" }
       - { t: "feladatot", g: "task (object)", lemma: "feladat", parts: ["feladat", "ot"] }
-      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "írhatok", g: "I can write (do)", lemma: "írhat", parts: ["írhat", "ok"] }
   - id: s26
     hu: "– Van még egy kis probléma – mondja az apja. – Hány éves vagy?"
     en: "\"There is one more small problem,\" says her father. \"How old are you?\""
