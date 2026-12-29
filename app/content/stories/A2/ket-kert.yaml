@@ -3,7 +3,7 @@ title: "Két kert"
 titleEn: "Two gardens"
 level: A2
 series: single
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: []
@@ -130,8 +130,8 @@ sentences:
       - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
       - { t: "ott", g: "there", lemma: "ott" }
   - id: s10
-    hu: "Éjjel ő is átment a másik kertbe, és húsz paradicsomot tett az ajtó elé."
-    en: "At night he went over into the other garden too, and put twenty tomatoes in front of the door."
+    hu: "Éjjel ő is átment a másik kertbe, és tizenöt paradicsomot tett az ajtó elé."
+    en: "At night he went over into the other garden too, and put fifteen tomatoes in front of the door."
     tokens:
       - { t: "Éjjel", g: "at night", lemma: "éjjel" }
       - { t: "ő", g: "he", lemma: "ő" }
@@ -141,7 +141,7 @@ sentences:
       - { t: "másik", g: "other", lemma: "másik" }
       - { t: "kertbe", g: "garden + into", lemma: "kert", parts: ["kert", "be"] }
       - { t: "és", g: "and", lemma: "és" }
-      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "tizenöt", g: "fifteen", lemma: "tizenöt" }
       - { t: "paradicsomot", g: "tomatoes (object)", lemma: "paradicsom", parts: ["paradicsom", "ot"] }
       - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -227,8 +227,8 @@ sentences:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you", lemma: "te" }
   - id: s19
-    hu: "– Pali! Az én fejem is fáj!"
-    en: "\"Pali! My head hurts too!\""
+    hu: "– Pali! – Az én fejem is fáj!"
+    en: "\"Pali!\" \"My head hurts too!\""
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "Az", g: "the", lemma: "az" }

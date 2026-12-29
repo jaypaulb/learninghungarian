@@ -3,7 +3,7 @@ exam: ecl
 level: B2
 title: "ECL B2 mock exam 1"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, put the missing parts back into the article (two parts are left over), then answer the questions about the opinion piece in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -127,7 +127,7 @@ sections:
             payload: { prompt: "10. részlet: ___", options: *pieces, correct: ahol a betegeket nem lehet magukra hagyni }
       - text: |-
           OLVASÁS, 2. RÉSZ
-          Olvassa el Halmos Vera véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Olvassa el Halmos Vera véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Mit dobott ki Vera tegnap este? – fél kenyeret
 
@@ -152,7 +152,7 @@ sections:
             points: 1.25
             explanation: "Second paragraph: 'zöldségből dobtuk ki a legtöbbet' (we threw away more vegetables than anything else). Vera had expected it to be bread."
             payload:
-              prompt: "Miből dobott ki a család a legtöbbet a kísérlet első hónapjában? ___"
+              prompt: "Miből dobta ki a család a legtöbbet a kísérlet első hónapjában? ___"
               answer: zöldségből
               accept: [zöldségekből, a zöldségekből, a zöldségből, zöldséget, zöldségeket, a zöldségeket, a zöldségek, zöldségek, zöldség, a zöldség, zöldségfélékből, a zöldségfélékből, zöldségféléket, zöldségfélék, a zöldségfélék]
           - id: r2-2
@@ -186,7 +186,7 @@ sections:
             payload:
               prompt: "Mit tesz ma már Vera férje az ilyen termékkel, mielőtt dönt? ___"
               answer: megszagolja
-              accept: [előbb megszagolja, megszagolja azt, szagolja, először megszagolja, megszagolja a terméket, megszagolja előbb, beleszagol, ellenőrzi a szagát, előbb beleszagol, először beleszagol, először megszagolja azt, előbb megszagolja azt, megszagolja a joghurtot, először megszagolja a joghurtot, előbb megszagolja a joghurtot, előbb megszagolja a terméket]
+              accept: [előbb megszagolja, megszagolja azt, szagolja, először megszagolja, megszagolja a terméket, megszagolja előbb, beleszagol, ellenőrzi a szagát, előbb beleszagol, először beleszagol, először megszagolja azt, előbb megszagolja azt, megszagolja a joghurtot, először megszagolja a joghurtot, előbb megszagolja a joghurtot, előbb megszagolja a terméket, beleszagol a joghurtba, beleszagol a termékbe]
           - id: r2-6
             type: fill_blank
             points: 1.25
@@ -194,7 +194,7 @@ sections:
             payload:
               prompt: "Mit fényképez le Vera, mielőtt vásárolni megy? ___"
               answer: a hűtő belsejét
-              accept: [hűtő belsejét, a hűtője belsejét, hűtője belsejét, a hűtőszekrény belsejét, hűtőszekrény belsejét, a hűtő tartalmát, hűtő tartalmát, a hűtő belseje, hűtő belseje, a hűtőszekrény tartalmát, a hűtője tartalmát, a hűtőt belülről, a hűtőben lévő ételeket, a hűtőben lévő élelmiszereket, a hűtőben lévő élelmiszert, a hűtőszekrénye belsejét, a hűtőszekrényének belsejét, a hűtőszekrényt belülről, a hűtőjét belülről, a hűtőszekrénye tartalmát]
+              accept: [hűtő belsejét, a hűtője belsejét, hűtője belsejét, a hűtőszekrény belsejét, hűtőszekrény belsejét, a hűtő tartalmát, hűtő tartalmát, a hűtő belseje, hűtő belseje, a hűtőszekrény tartalmát, a hűtője tartalmát, a hűtőt belülről, a hűtőben lévő ételeket, a hűtőben lévő élelmiszereket, a hűtőben lévő élelmiszert, a hűtőszekrénye belsejét, a hűtőszekrényének belsejét, a hűtőszekrényt belülről, a hűtőjét belülről, a hűtőszekrénye tartalmát, a hűtőnek a belsejét, a hűtőjének a belsejét]
           - id: r2-7
             type: fill_blank
             points: 1.25
@@ -405,7 +405,7 @@ sections:
               correctIndex: 2
       - text: |-
           BESZÉDÉRTÉS, 2. RÉSZ
-          Egy előadást fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Egy előadást fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Miről szól a mai előadás? – az emlékezetről
         audioText: |-
@@ -466,9 +466,9 @@ sections:
             points: 1.25
             explanation: "'csukják be, és mondják el hangosan, mire emlékeznek' (close it and say aloud what you remember)."
             payload:
-              prompt: "Mit csináljanak a diákok a tankönyvvel, mielőtt elmondják, mire emlékeznek? ___"
-              answer: csukják be
-              accept: [becsukják, becsukni, be kell csukni, becsukják a könyvet, csukják be a könyvet, csukják be a tankönyvet, becsukják a tankönyvet, be kell csukniuk, zárják be, bezárják, csukják össze, összecsukják, csukják be azt, csukják be a könyvüket, csukják be a tankönyvüket, becsukják a könyvüket, becsukják a tankönyvüket, csukják össze a könyvet, csukják össze a tankönyvet, zárják be a könyvet]
+              prompt: "Miután becsukták a tankönyvet, hogyan mondják el a diákok, mire emlékeznek? ___"
+              answer: hangosan
+              accept: [fennhangon, hangosan mondják el]
           - id: l2-6
             type: fill_blank
             points: 1.25
@@ -484,7 +484,7 @@ sections:
             payload:
               prompt: "Milyen legyen a kép, amelyet egy névhez társítunk? ___"
               answer: furcsa
-              accept: [minél furcsább, furcsább, nagyon furcsa, a lehető legfurcsább, különös, minél különösebb, legyen furcsa, furcsa kép, szokatlan, minél szokatlanabb, bizarr, nagyon különös, furcsa legyen, minél furcsább legyen, legyen minél furcsább, minél bizarrabb, nagyon szokatlan, minél furcsább kép, a lehető legszokatlanabb]
+              accept: [minél furcsább, furcsább, nagyon furcsa, a lehető legfurcsább, különös, minél különösebb, legyen furcsa, furcsa kép, szokatlan, minél szokatlanabb, bizarr, nagyon különös, furcsa legyen, minél furcsább legyen, legyen minél furcsább, minél bizarrabb, nagyon szokatlan, minél furcsább kép, a lehető legszokatlanabb, fura, minél furább]
           - id: l2-8
             type: fill_blank
             points: 1.25
@@ -508,7 +508,7 @@ sections:
             payload:
               prompt: "Az előadó szerint általában mi a felejtés, ha nem betegség? ___"
               answer: segítség
-              accept: [inkább segítség, egyfajta segítség, általában segítség, valódi segítség, hasznos dolog, hasznos, a segítségünk]
+              accept: [inkább segítség, egyfajta segítség, általában segítség, valódi segítség, hasznos dolog, hasznos, a segítségünk, egy hasznos dolog]
   - id: speaking
     kind: speaking
     title: Speaking
