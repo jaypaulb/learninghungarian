@@ -7,15 +7,23 @@
     item,
     number,
     value,
+    lang,
     onanswer
-  }: { item: PublicItem; number: number; value: Answer | undefined; onanswer: (v: Answer) => void } = $props();
+  }: {
+    item: PublicItem;
+    number: number;
+    value: Answer | undefined;
+    /** The language of the question and its choices, where it is not the page's. */
+    lang?: 'hu';
+    onanswer: (v: Answer) => void;
+  } = $props();
 
   const parts = $derived(item.payload.prompt.split('___'));
   const label = $derived(`Question ${number}`);
 </script>
 
-<fieldset class="min-w-0 rounded-lg border border-line bg-card p-4" data-item={item.id}>
-  <legend class="px-1 text-sm font-semibold text-text-muted">
+<fieldset class="min-w-0 rounded-lg border border-line bg-card p-4" data-item={item.id} {lang}>
+  <legend class="px-1 text-sm font-semibold text-text-muted" lang={lang && 'en'}>
     {label} · {points(item.points)} {item.points === 1 ? 'point' : 'points'}
   </legend>
   {#if item.type === 'mcq' || item.type === 'match'}

@@ -4,7 +4,7 @@ title: "Although, even though, even if: bár, pedig, akkor is"
 summary: "Bár opens an although sentence, pedig adds even though at the end, and akkor is, ha means even if: Akkor is elmegyünk, ha esik az eső."
 level: B2
 skill: complex-sentences
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
@@ -66,8 +66,8 @@ blocks:
       english: "Although I was tired, I still couldn't fall asleep."
   - type: example
     payload:
-      hungarian: "Igaz, hogy a falu csendesebb, de a városban több a munkalehetőség."
-      english: "It's true that the village is quieter, but there are more job opportunities in the city."
+      hungarian: "Bár a falu csendesebb, a városban több a munkalehetőség."
+      english: "Although the village is quieter, there are more job opportunities in the city."
   - type: callout
     payload:
       text: >-

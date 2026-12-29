@@ -35,8 +35,28 @@ export async function speechAvailable(): Promise<boolean> {
   return Number(rows[0]?.characters ?? 0) < max;
 }
 
-async function recognize(wav: Blob) {
-  const seconds = recordingSeconds(wav);
+export class DailySpeechLimit extends Error {}
+
+// shortcut: daily usage resets on restart and is per process, move to PostgreSQL before a second instance runs.
+let day = '';
+let usage = new Map<string, number>();
+
+export function reserveDaily(userId: string, seconds: number) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (day !== today) {
+    day = today;
+    usage = new Map();
+  }
+  const configured = Number(process.env.STT_DAILY_SECONDS_PER_LEARNER);
+  const max = Number.isSafeInteger(configured) && configured > 0 ? configured : 600;
+  const counts = usage; // A late refund belongs to the day of the reservation.
+  const total = (counts.get(userId) ?? 0) + seconds;
+  if (total > max) throw new DailySpeechLimit();
+  counts.set(userId, total);
+  return () => counts.set(userId, counts.get(userId)! - seconds);
+}
+
+async function reserveMonth(seconds: number) {
   const max = limit();
   const reserved = await getDb().execute(sql`
     INSERT INTO speech_months AS m (month, characters)
@@ -45,6 +65,17 @@ async function recognize(wav: Blob) {
       WHERE m.characters + excluded.characters <= ${max}::bigint
     RETURNING month`);
   if (!reserved.rows.length) throw new Error('Speech checking is unavailable');
+}
+
+async function recognize(userId: string, wav: Blob) {
+  const seconds = recordingSeconds(wav);
+  const refund = reserveDaily(userId, seconds);
+  try {
+    await reserveMonth(seconds);
+  } catch (e) {
+    refund();
+    throw e;
+  }
   // Count every send, even a timeout. Neither a transport error nor the response body is safe to log.
   const res = await scribe(process.env.ELEVENLABS_API_KEY!, wav, 'speech.wav').catch(() => null);
   if (!res?.ok) throw new Error('ElevenLabs transcription failed');
@@ -55,7 +86,7 @@ async function recognize(wav: Blob) {
   return text.trim();
 }
 
-export async function transcribe(audio: Blob, mockTranscript?: string, lesson = false) {
+export async function transcribe(userId: string, audio: Blob, mockTranscript?: string, lesson = false) {
   const provider = resolveSttProvider();
   if (!provider || (provider === 'elevenlabs' && !limit())) throw new Error('Speech checking is unavailable');
   // Keep the original lesson upload for Whisper and the test double only.
@@ -64,7 +95,7 @@ export async function transcribe(audio: Blob, mockTranscript?: string, lesson = 
     if (!wav) throw error(415, 'That is not a recording this page can read.');
     audio = wav;
   }
-  if (provider === 'elevenlabs') return { transcript: await recognize(audio), provider };
+  if (provider === 'elevenlabs') return { transcript: await recognize(userId, audio), provider };
   if (provider === 'mock') {
     return { transcript: mockTranscript ?? 'MOCK_TRANSCRIPT', provider };
   }

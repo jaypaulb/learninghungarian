@@ -3,13 +3,14 @@ import type { RequestHandler } from './$types';
 import { isSwitchedOff } from '$lib/features';
 import { storableAnswer } from '$lib/read/dictation';
 import { recordDrillAnswer } from '$lib/server/drills/record';
+import { recordQuizAnswer } from '$lib/server/exams/cultural';
 import { recordDictation } from '$lib/server/stories/listening';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { readEventOptions } from '$lib/server/progress/attempt-log';
 
 const VALID = new Set(['correct', 'accent', 'wrong']);
 
-/** One answer to an exercise of a lesson or checkpoint (`exerciseId`), or to a drill item or a dictated story sentence (`ref`, with `eventId` and `accountId`). */
+/** One answer to an exercise of a lesson or checkpoint (`exerciseId`), or to a drill item, a dictated story sentence or a question of a cultural knowledge quiz (`ref`, with `eventId` and `accountId`). */
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
@@ -22,7 +23,11 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     if (!body.eventId || !body.accountId) throw error(400, 'an answer with a ref needs eventId and accountId');
     const story = body.ref.startsWith('story:');
     if (story && !storableAnswer(event.answerText ?? '')) throw error(400, 'answer is too long or not well-formed text');
-    const [area, record] = story ? ['/read', recordDictation] : ['/practice', recordDrillAnswer];
+    const [area, record] = story
+      ? ['/read', recordDictation]
+      : body.ref.startsWith('cultural:')
+        ? ['/exams', recordQuizAnswer]
+        : ['/practice', recordDrillAnswer];
     const options = { ...event, endsRound: body.endsRound === true };
     if (isSwitchedOff(area) || !(await record(locals.user.id, body.ref, body.result, options))) throw error(404, 'no such item');
     return json({ ok: true });

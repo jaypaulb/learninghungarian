@@ -111,6 +111,28 @@ describe('classifyQuantity', () => {
 
   it.each(['8:30', '7:00', '31:30', 'fél hét', 'nyolc óra harminc', 'fél 7', '730 perc'])('refuses the time %s', (input) => expect(time(input)).toBe('wrong'));
 
+  it('takes 8:55 in words with or without units', () => {
+    const write = (input: string) => classifyQuantity(input, 'time', '8:55', timeWords(8, 55), true);
+    for (const input of ['nyolc ötvenöt', 'nyolc óra ötvenöt', 'nyolc óra ötvenöt perc']) expect(write(input), input).toBe('correct');
+    expect(write('nyolc ötvenhat')).toBe('wrong');
+    const early = (input: string) => classifyQuantity(input, 'time', '8:05', timeWords(8, 5), true);
+    expect(early('nyolc öt')).toBe('wrong');
+    expect(early('nyolc óra öt perc')).toBe('correct');
+  });
+
+  it('allows each two independently before a noun when written, or anywhere when heard', () => {
+    const write = (input: string) => classifyQuantity(input, 'time', '12:32', timeWords(12, 32), true);
+    for (const input of [
+      'tizenkét óra harminckét perc',
+      'tizenkettő óra harminckettő perc',
+      'tizenkét óra harminckettő perc',
+      'tizenkettő óra harminckét perc',
+      'tizenkettő harminckettő'
+    ]) expect(write(input), input).toBe('correct');
+    expect(write('tizenkét harminckét')).toBe('wrong');
+    expect(classifyQuantity('tizenkét harminckettő', 'time', '12:32', timeWords(12, 32))).toBe('correct');
+  });
+
   it('takes a full hour with or without its minutes, and midday or midnight for twelve', () => {
     for (const input of ['8', '8 óra', '8:00', '20:00', 'nyolc óra', 'húsz óra']) expect(classifyQuantity(input, 'time', '8:00', 'nyolc óra'), input).toBe('correct');
     for (const input of ['12:00', '0:00', 'két óra']) expect(classifyQuantity(input, 'time', '12:00', 'tizenkét óra'), input).toBe(input === 'két óra' ? 'wrong' : 'correct');
