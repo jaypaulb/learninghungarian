@@ -45,6 +45,7 @@
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
+    ['changelog', 'Changelog'],
     ['credits', 'Credits']
   ]);
   const link = 'text-action underline';
@@ -645,6 +646,14 @@
     </p>
   {/snippet}
   {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}
+
+  {#snippet changelog()}
+    <p>
+      Open the <a href="/changelog" class={link}>Changelog</a> at the bottom of any page to see what’s new.
+      For a week after a release, “What’s new” on Today takes you straight to the latest entry.
+    </p>
+  {/snippet}
+  {@render section('changelog', 'changelog', 'The changelog with dated updates, newest first.', changelog)}
 
   {#snippet credits()}
     <p>
