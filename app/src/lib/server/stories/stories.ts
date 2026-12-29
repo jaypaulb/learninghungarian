@@ -33,6 +33,7 @@ export async function listStories(userId: string | null = null) {
       ...summary,
       series: stories.series,
       position: stories.position,
+      examTopic: stories.examTopic,
       progress: userStoryProgress.status,
       finishedAt: userStoryProgress.finishedAt
     })
