@@ -1,0 +1,160 @@
+id: c1-linking-like-a-writer
+title: "Linking like a writer: noha, holott, mindazonáltal"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Contrast two ideas in writing with noha, holott and mindazonáltal
+  - Use holott for the fact that shows the first half to be false or surprising
+  - Recognise and use links with an official flavour (amennyiben, ebből kifolyólag, ennek betudhatóan)
+  - Swap an official link for an everyday one, and back
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [c1-verb-noun-pairs]
+sources:
+  - "Variációk négy témára (University of Pécs), C1 workbook, published sample"
+  - "A magyar nyelv értelmező szótára (Akadémiai Kiadó, 1959–1962; ertelmezo.oszk.hu), entries “noha”, “holott”, “mindazonáltal”, “amennyiben” and “kifolyólag”"
+  - "Council of Europe: CEFR Companion Volume (2020), scale “Coherence and cohesion”"
+defaultSkills: [written-links]
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        You can already join ideas with bár (although), mégis (still), ha (if)
+        and ezért (so). Careful writing has a second set. Noha (although) and holott (whereas in fact) belong mainly to writing, and mindazonáltal (nevertheless), often at the start of a sentence, limits what was just said. Others have an official flavour: amennyiben for ha, ebből kifolyólag and ennek betudhatóan for ezért. You will meet those in letters from offices, in contracts and in some news reports. Learn to read them all, and keep the official ones out of a chat with friends.
+  - type: table
+    lang: [hu, en, hu, en]
+    payload:
+      headers: ["Link", "Meaning, style", "Example", "In English"]
+      audioColumns: [0, 2]
+      rows:
+        - ["noha", "although (mainly written)", "Noha a terv drága, a tanács elfogadta.", "Although the plan is expensive, the council adopted it."]
+        - ["holott", "whereas in fact (mainly written)", "Azt állította, hogy beteg, holott a strandon látták.", "He claimed to be ill, whereas in fact he had been seen at the beach."]
+        - ["mindazonáltal", "nevertheless (formal)", "A terv drága. Mindazonáltal érdemes megvizsgálni.", "The plan is expensive. Nevertheless, it is worth examining."]
+        - ["amennyiben", "if (official)", "Amennyiben kérdése van, írjon nekünk!", "If you have a question, write to us."]
+        - ["ebből kifolyólag", "as a consequence (official)", "A híd megsérült, ebből kifolyólag a forgalom leállt.", "The bridge was damaged; as a consequence, traffic stopped."]
+        - ["ennek betudhatóan", "owing to this (official)", "Alig esett az eső. Ennek betudhatóan gyenge lett a termés.", "It hardly rained. Owing to this, the harvest was poor."]
+  - type: callout
+    payload:
+      text: >-
+        Holott is not just another although. It usually opens the second half,
+        and it brings in a fact that makes the first half false, unfair or
+        surprising: Nem jött el, holott megígérte (He did not come, although
+        he had promised to). To open a sentence with although, choose noha or
+        bár.
+  - type: example
+    payload:
+      hungarian: "Az étterem félig üres volt, holott azt mondták, hogy nincs szabad asztal."
+      english: "The restaurant was half empty, whereas we had been told there was no free table."
+  - type: example
+    payload:
+      hungarian: "Noha mindenki fáradt volt, a vita éjfélig tartott."
+      english: "Although everyone was tired, the debate lasted until midnight."
+srsItems:
+  - id: "vocab:noha"
+    payload: { front: "noha", back: "although (mainly written; everyday: bár)" }
+  - id: "vocab:holott"
+    payload: { front: "holott", back: "whereas in fact, although (usually opens the second half; mainly written)" }
+  - id: "vocab:mindazonaltal"
+    payload: { front: "mindazonáltal", back: "nevertheless (formal; everyday: mégis)" }
+  - id: "vocab:amennyiben"
+    payload: { front: "amennyiben", back: "if (official; everyday: ha)" }
+  - id: "vocab:ebbol-kifolyolag"
+    payload: { front: "ebből kifolyólag", back: "as a consequence (official; everyday: ezért)" }
+  - id: "vocab:ennek-betudhatoan"
+    payload: { front: "ennek betudhatóan", back: "owing to this (official; everyday: emiatt)" }
+  - id: "grammar:holott-fact"
+    payload: { front: "He claimed to be ill, whereas in fact he had been seen at the beach. (in writing)", back: "Azt állította, hogy beteg, holott a strandon látták." }
+exercises:
+  - id: ex1
+    type: mcq
+    skills: [written-links, formality]
+    lang: { prompt: en, options: hu }
+    payload:
+      prompt: "You are texting a friend: call me if you are free. Which one do you send?"
+      options: ["Hívj fel, ha ráérsz!", "Hívj fel, amennyiben ráérsz!"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:holott", "grammar:holott-fact"]
+    payload:
+      prompt: "Azt állította, hogy beteg, ___ a strandon látták. (He claimed to be ill, whereas in fact he had been seen at the beach.)"
+      options: ["holott", "amennyiben", "ebből kifolyólag"]
+      correct: "holott"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:noha"]
+    payload:
+      prompt: "___ a terv drága, a tanács elfogadta. (Although the plan is expensive, the council adopted it.)"
+      options: ["Noha", "Mindazonáltal", "Amennyiben"]
+      correct: "Noha"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:mindazonaltal"]
+    payload:
+      prompt: "A terv drága. ___ érdemes megvizsgálni. (The plan is expensive. Nevertheless, it is worth examining.)"
+      answer: "Mindazonáltal"
+      hint: "the long formal word from this lesson, not mégis"
+      translation: "The plan is expensive. Nevertheless, it is worth examining."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:ebbol-kifolyolag"]
+    payload:
+      prompt: "A híd megsérült, ebből ___ a forgalom leállt. (The bridge was damaged; as a consequence, traffic stopped.)"
+      answer: "kifolyólag"
+      hint: "the official phrase from this lesson; the word starts with ki-"
+      translation: "The bridge was damaged; as a consequence, traffic stopped."
+  - id: ex6
+    type: fill_blank
+    srs: ["vocab:ennek-betudhatoan"]
+    payload:
+      prompt: "Alig esett az eső. Ennek ___ gyenge lett a termés. (It hardly rained. Owing to this, the harvest was poor.)"
+      answer: "betudhatóan"
+      hint: "the official phrase from this lesson; the word starts with be-"
+      translation: "It hardly rained. Owing to this, the harvest was poor."
+  - id: ex7
+    type: transform
+    srs: ["vocab:amennyiben"]
+    payload:
+      instruction: "Make it sound like an official letter: change only the first word."
+      prompt: "Ha kérdése van, írjon nekünk!"
+      answer: "Amennyiben kérdése van, írjon nekünk"
+      translation: "If you have a question, write to us."
+  - id: ex8
+    type: dialogue
+    skills: [written-links, formality]
+    srs: ["vocab:amennyiben", "vocab:holott"]
+    payload:
+      intro: "Anna checks two texts Paul has written, one to a friend and one to a newspaper (informal). Fill each gap with one link: first the everyday word of two letters, then the word from this lesson that starts with h- and brings in a fact against the claim."
+      gaps:
+        - before: "Paul: Azt írtam Péternek, hogy hívjon fel, amennyiben ráér. Anna: Ez egy barátnak túl hivatalos. Írd azt, hogy hívjon fel,"
+          answer: "ha"
+          after: "ráér!"
+          translation: "I wrote to Péter to call me if he is free. — That is too official for a friend. Write 'call me if you're free'!"
+        - before: "Paul: És ez jó az újságnak? A cég szerint a víz tiszta,"
+          answer: "holott"
+          after: "a mérések mást mutatnak. Anna: Igen, ez nagyon jó."
+          translation: "And is this all right for the newspaper? According to the company the water is clean, whereas in fact the measurements show otherwise. — Yes, that is very good."
+  - id: ex9
+    type: listening
+    srs: ["vocab:holott"]
+    payload:
+      audioText: "Az étterem félig üres volt, holott azt mondták, hogy nincs szabad asztal."
+      mode: meaning
+      options:
+        - "They said there was no free table, but the restaurant was half empty."
+        - "The restaurant was half empty, so they gave us a table."
+        - "They said the restaurant would be empty, but there was no free table."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:noha"]
+    payload:
+      promptText: "Noha mindenki fáradt volt, a vita éjfélig tartott."
+      expected: "Noha mindenki fáradt volt, a vita éjfélig tartott."
+      translation: "Although everyone was tired, the debate lasted until midnight."
