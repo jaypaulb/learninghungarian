@@ -507,6 +507,8 @@ blocks:
 
 The story reader outlines the word being said, in the clips whose words have been timed. The others highlight their sentence only.
 
+The whole library was timed on 2026-12-29. After buying new clips, time them with the two commands below, using `--all` for every clip that has no times yet (dry run first).
+
 ```bash
 cd app
 npm run audio:timings -- --story <id> --dry-run       # or <id>:<sentence id>, or --all
