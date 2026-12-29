@@ -93,3 +93,19 @@ export async function sayWord(page: Page, address: string) {
   await page.waitForTimeout(700); // record something
   await step.getByRole('button', { name: '■ Stop' }).click();
 }
+
+export async function recordSentence(page: Page) {
+  const exercise = page.locator('[data-exercise-id="a1-alphabet-ex10"]');
+  await toneMicrophone(page);
+  await page.evaluate(() => {
+    const send = window.fetch;
+    window.fetch = (to, init) => {
+      if (init?.body instanceof FormData) init.body.set('mockTranscript', 'Nyolc, kilenc, tíz.'); // for the picture
+      return send(to, init);
+    };
+  });
+  await exercise.getByTestId('record').click();
+  await page.waitForTimeout(700); // record something
+  await exercise.getByTestId('stop').click();
+  return exercise;
+}

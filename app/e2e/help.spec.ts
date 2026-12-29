@@ -11,7 +11,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
-import { fakePron, sayItDrill, sayWord, toneMicrophone } from './helpers/say-it';
+import { fakePron, sayItDrill, sayWord, recordSentence } from './helpers/say-it';
 import { shots } from './helpers/screens';
 import { startedEarlier } from './helpers/session';
 import { rightAnswer } from './helpers/drill';
@@ -320,17 +320,7 @@ test('manual: a hint on a sentence', async ({ page }) => {
     await page.goto(`${url}/help`);
     await expect(page.getByText('The only sounds it knows in a sentence are e/é.')).toBeVisible();
     await page.goto(url + LESSON);
-    await toneMicrophone(page);
-    await page.evaluate(() => {
-      const send = window.fetch;
-      window.fetch = (to, init) => {
-        if (init?.body instanceof FormData) init.body.set('mockTranscript', 'Nyolc, kilenc, tíz.'); // for the picture
-        return send(to, init);
-      };
-    });
-    await exercise(page, 10).getByTestId('record').click();
-    await page.waitForTimeout(700); // record something
-    await exercise(page, 10).getByTestId('stop').click();
+    await recordSentence(page);
     await expect(exercise(page, 10).getByTestId('sound-hint')).toContainText('In kilenc, the e sounded like é.');
     await expect(exercise(page, 10)).not.toContainText('MOCK_TRANSCRIPT');
     await picture(page, 'say-sentence', exercise(page, 10), 'Z03');
