@@ -54,9 +54,10 @@ export const SAVED_FOR = 'x-saved-for';
 export const SAVED_IN = 'x-saved-in';
 
 /**
- * For a browser whose service worker cannot read cookies. It holds nothing private: it reads itself who is
- * signed in, asks the worker for what that account may see at this address (SAVED_FOR) in the language chosen (SAVED_IN), and looks
- * once more just before it shows it. If it cannot tell, it asks for no one's pages.
+ * What the worker answers before any saved page. It holds nothing private: it reads itself who is signed in
+ * and which language the site shows now, asks the worker for what that account may see at this address
+ * (SAVED_FOR, SAVED_IN), and looks once more just before it shows it. If it cannot tell, it asks for no
+ * one's pages.
  */
 export const askPage = () => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Magyarul</title></head>
