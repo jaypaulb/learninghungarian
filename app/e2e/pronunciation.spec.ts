@@ -15,7 +15,12 @@ let drill: Awaited<ReturnType<typeof sayItDrill>>;
 test.beforeAll(async () => void (drill = await sayItDrill()));
 test.afterAll(() => drill?.remove());
 
-const signIn = (page: Page) => page.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-pron-${randomUUID()}@example.com` });
+/** Signs the page in, and returns the headers: `page.request` does not send those of the page. */
+async function signIn(page: Page) {
+  const headers = { 'X-Forwarded-User': `e2e-pron-${randomUUID()}@example.com` };
+  await page.setExtraHTTPHeaders(headers);
+  return headers;
+}
 const NEUTRAL = 'No remark. Play the word again and compare it with how you said it.';
 
 /** A copy of the app with this service, or without one. */
@@ -41,7 +46,7 @@ const speak = async (page: Page, url: string) => {
 test('saying a word gives one hint, and nothing is written, marked or transcribed', { tag: '@a11y' }, async ({ page }) => {
   const pron = await fakePron({ other: true });
   await withApp(pron.url, async (url) => {
-    await signIn(page);
+    const headers = await signIn(page);
     const posts: string[] = [];
     page.on('request', (r) => void (r.method() === 'POST' && posts.push(new URL(r.url()).pathname)));
     await sayWord(page, url + drill.path);
@@ -57,7 +62,7 @@ test('saying a word gives one hint, and nothing is written, marked or transcribe
 
     // Only the answer to the drill itself is kept, and no speech recognition was asked.
     await expect.poll(() => posts.filter((p) => p.startsWith('/api/')).sort()).toEqual(['/api/attempts', '/api/pronounce']);
-    const account = async () => (await page.request.get(`${url}/account/export`)).json();
+    const account = async () => (await page.request.get(`${url}/account/export`, { headers })).json();
     await expect.poll(async () => (await account()).attemptLog.length).toBe(1);
     const { exportedAt: _, ...before } = await account();
     await step.getByRole('button', { name: '● Say it again' }).click();
@@ -97,7 +102,7 @@ test('a visitor is told an account is needed, and cannot record', async ({ page 
 for (const [name, address] of [['switched off', undefined], ['unreachable', 'http://127.0.0.1:9']] as const) {
   test(`with the service ${name}, the drill and the speaking exercise are as before`, async ({ page }) => {
     await withApp(address, async (url) => {
-      await signIn(page);
+      const headers = await signIn(page);
       await answerWhich(page, url + drill.path);
       await expect(page.getByRole('button', { name: /^(Next|See your score)$/ })).toBeVisible();
       await expect(page.getByTestId('say-it')).toHaveCount(0);
@@ -105,7 +110,7 @@ for (const [name, address] of [['switched off', undefined], ['unreachable', 'htt
       await expect(ex).toContainText('I heard:');
       await expect(ex.getByTestId('sound-hint')).toHaveCount(0);
       if (address) return;
-      expect((await page.request.post(`${url}/api/pronounce`, { multipart: { word: 'fel', other: 'fél' }, headers: { Origin: url } })).status()).toBe(404);
+      expect((await page.request.post(`${url}/api/pronounce`, { multipart: { word: 'fel', other: 'fél' }, headers: { ...headers, Origin: url } })).status()).toBe(404);
       await page.goto(`${url}/help`);
       await expect(page.getByRole('heading', { name: 'Saying the words of a sound pair' })).toHaveCount(0);
       await page.goto(`${url}/about`);

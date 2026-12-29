@@ -57,7 +57,7 @@ def load(kind):
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # A list without s/sz does not need the phoneme model, which halves the memory.
+    # A list without s/sz does not need the phoneme model, which saves a third of the memory.
     for kind in sorted({kind_of(s) for c in WORDS + SENTENCES for s in c}):
         heard_by[kind] = load(kind)
     yield

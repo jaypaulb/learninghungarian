@@ -15,7 +15,7 @@ services:
       TZ: $TZ
       # Which contrasts get a hint in single words, and in sentences: for example "e-é s-sz gy", or "none". Empty: the
       # lists at the top of services/pron/app.py. Only those with a measured limit (services/pron/limits.json) can be
-      # named. Without s-sz in either list the second model is not loaded, which halves the memory.
+      # named. Without s-sz in either list the second model is not loaded, which saves a third of the memory.
       PRON_WORDS: ${NYOLC_PRON_WORDS:-}
       PRON_SENTENCES: ${NYOLC_PRON_SENTENCES:-}
     mem_limit: 4g

@@ -382,6 +382,13 @@ def site():
                 cells.append(show((sum(got), len(got)), 1))
             print(f"| `{sound}` | " + " | ".join(cells) + " |")
 
+    print("\nCorrect bought clips, default list: remark, and on which words\n")
+    for sound, other in (("e", "é"), ("é", "e"), ("s", "sz"), ("sz", "s")):
+        words = {(expected, place[2]): place for expected, actual in listed if (place := core.place_in_word(expected, actual))}
+        words = {expected: place for (expected, rival), place in words.items() if place[0][0][place[1]][0] == sound and rival == other}
+        got = [(text, decide(c, words[text][0], 0, words[text][1]) == other) for (voice, text), c in said.items() if text in words and voice != "Panda10"]
+        print(f"- `{sound}`: {show((sum(hit for _, hit in got), len(got)), 1)}", dict(collections.Counter(text for text, hit in got if hit)))
+
     print("\nSentences: the one sound the text itself chooses, both contrasts of the default list together\n")
     asked, flagged = collections.Counter(), collections.Counter()
     for clip in clips:

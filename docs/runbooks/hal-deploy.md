@@ -374,7 +374,8 @@ compose up -d nyolc-pron
   for example `e-é s-sz gy`. Empty means the lists at the top of `services/pron/app.py`; `none` means none. `a-á`, `gy`
   and `ny` can be named but miss the bar in the findings. Recreate
   `nyolc-pron` after a change. The site notices within a minute.
-- **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded.
+- **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory. This was measured on a desktop, not on hal.
+- **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded, and 2.0 GB of memory is enough.
 - If the service stops, the site goes on without hints.
 
 ## Speech to text
