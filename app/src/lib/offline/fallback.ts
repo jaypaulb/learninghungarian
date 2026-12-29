@@ -58,7 +58,7 @@ ${styles.map((href) => `<link rel="stylesheet" href="${href}" />`).join('')}
 export const SAVED_FOR = 'x-saved-for';
 
 /**
- * For a browser whose service worker cannot read cookies. It holds nothing private: it reads itself who is
+ * What the worker answers before any saved page. It holds nothing private: it reads itself who is
  * signed in, asks the worker for what that account may see at this address (SAVED_FOR), and looks
  * once more just before it shows it. If it cannot tell, it asks for no one's pages.
  */

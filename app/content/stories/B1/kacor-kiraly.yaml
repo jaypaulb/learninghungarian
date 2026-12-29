@@ -4,7 +4,7 @@ titleEn: "King Kacor"
 level: B1
 series: classics
 position: 4
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["macska", "róka", "medve", "nyúl", "varjú", "király"]
@@ -198,8 +198,8 @@ sentences:
       - { t: "fél", g: "is afraid", lemma: "fél", pos: "verb" }
       - { t: "tőle", g: "of him (from him)", lemma: "tőle" }
   - id: s9
-    hu: "A nyúl a medvéhez futott, és mindent elmondott neki. – Én nem félek senkitől – mondta a medve. – Ki az a Kacor király? – Nem tudom – mondta a nyúl. – De mindenki fél tőle."
-    en: "The rabbit ran to the bear and told him everything. \"I'm not afraid of anybody,\" said the bear. \"Who is this King Kacor?\" \"I don't know,\" said the rabbit. \"But everybody is afraid of him.\""
+    hu: "A nyúl a medvéhez futott, és mindent elmondott neki. – Én nem félek senkitől – mondta a medve. – Ki az a Kacor király?"
+    en: "The rabbit ran to the bear and told him everything. \"I'm not afraid of anybody,\" said the bear. \"Who is this King Kacor?\""
     paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
@@ -223,6 +223,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
       - { t: "király", g: "king", lemma: "király" }
+  - id: s22
+    hu: "– Nem tudom – mondta a nyúl. – De mindenki fél tőle."
+    en: "\"I don't know,\" said the rabbit. \"But everybody is afraid of him.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -356,8 +361,8 @@ sentences:
       - { t: "Miau", g: "miaow", sound: true }
       - { t: "miau", g: "miaow", sound: true }
   - id: s15
-    hu: "– Mit mond? – kérdezte a nyúl. – Azt mondja, hogy kevés – felelte halkan a medve. – És hogy utána minket is megesz!"
-    en: "\"What is he saying?\" asked the rabbit. \"He says that it isn't enough,\" answered the bear quietly. \"And that he'll eat us afterwards, too!\""
+    hu: "– Mit mond? – kérdezte a nyúl."
+    en: "\"What is he saying?\" asked the rabbit."
     paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
@@ -365,6 +370,11 @@ sentences:
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+  - id: s23
+    hu: "– Azt mondja, hogy kevés – felelte halkan a medve. – És hogy utána minket is megesz!"
+    en: "\"He says that it isn't enough,\" answered the bear quietly. \"And that he'll eat us afterwards, too!\""
+    paragraph: true
+    tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "mondja", g: "he says", lemma: "mond" }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }

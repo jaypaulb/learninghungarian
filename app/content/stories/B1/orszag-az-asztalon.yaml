@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 17
 examTopic: everyday-life
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["térkép", "folyó", "határ", "tenger", "szomszéd"]
@@ -333,14 +333,19 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "Ausztria", g: "Austria", name: true }
   - id: s20
-    hu: "– És hol van Budapest? – Ez a só Budapest. A város a Duna két partján van. Nélküle semmi sem jó."
-    en: "\"And where is Budapest?\" \"This salt is Budapest. The city is on both banks of the Danube. Nothing is any good without it.\""
+    hu: "– És hol van Budapest?"
+    en: "\"And where is Budapest?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hol", g: "where", lemma: "hol" }
       - { t: "van", g: "is", lemma: "van" }
       - { t: "Budapest", g: "Budapest", name: true }
+  - id: s27
+    hu: "– Ez a só Budapest. A város a Duna két partján van. Nélküle semmi sem jó."
+    en: "\"This salt is Budapest. The city is on both banks of the Danube. Nothing is any good without it.\""
+    paragraph: true
+    tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "só", g: "salt", lemma: "só" }

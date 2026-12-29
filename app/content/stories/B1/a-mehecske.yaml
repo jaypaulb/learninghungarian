@@ -4,7 +4,7 @@ titleEn: "The little bee"
 level: B1
 series: budapest
 position: 61
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["farsang", "jelmez", "méhecske", "szárny", "szülő"]
@@ -38,8 +38,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "méhecske", g: "(little) bee", lemma: "méhecske" }
   - id: s2
-    hu: "– Miért éppen a méhecske? – kérdezi David. – Mert ez az egyetlen jelmez, ami jó rád."
-    en: "\"Why the bee?\" asks David. \"Because it's the only costume that fits you.\""
+    hu: "– Miért éppen a méhecske? – kérdezi David."
+    en: "\"Why the bee?\" asks David."
     paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
@@ -48,6 +48,11 @@ sentences:
       - { t: "méhecske", g: "(little) bee", lemma: "méhecske" }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "David", g: "David", name: true }
+  - id: s19
+    hu: "– Mert ez az egyetlen jelmez, ami jó rád."
+    en: "\"Because it's the only costume that fits you.\""
+    paragraph: true
+    tokens:
       - { t: "Mert", g: "because", lemma: "mert" }
       - { t: "ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }
@@ -96,8 +101,8 @@ sentences:
       - { t: "nagy", g: "big", lemma: "nagy" }
       - { t: "szárnyat", g: "wings (object)", lemma: "szárny", parts: ["szárny", "at"] }
   - id: s5
-    hu: "Az utcán egy kisfiú megáll. – Anya, egy méh! – Nem lehet – mondja az anyja. – A méhek télen alszanak."
-    en: "In the street a little boy stops. \"Mum, a bee!\" \"It can't be,\" says his mother. \"Bees sleep in winter.\""
+    hu: "Az utcán egy kisfiú megáll. – Anya, egy méh!"
+    en: "In the street a little boy stops. \"Mum, a bee!\""
     paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
@@ -108,6 +113,11 @@ sentences:
       - { t: "Anya", g: "Mum", lemma: "anya" }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "méh", g: "bee", lemma: "méh" }
+  - id: s20
+    hu: "– Nem lehet – mondja az anyja. – A méhek télen alszanak."
+    en: "\"It can't be,\" says his mother. \"Bees sleep in winter.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "lehet", g: "it can be", lemma: "lehet" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -151,8 +161,8 @@ sentences:
       - { t: "sem", g: "not (either)", lemma: "sem" }
       - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
   - id: s8
-    hu: "– Jó estét! – mondja a tanárnő lassan. – A farsang holnap lesz. Ma csak beszélgetünk a gyerekekről. – Tudom – mondja David. – Csak próbálom a jelmezt."
-    en: "\"Good evening,\" says the teacher slowly. \"The carnival is tomorrow. Today we're only talking about the children.\" \"I know,\" says David. \"I'm just trying on the costume.\""
+    hu: "– Jó estét! – mondja a tanárnő lassan. – A farsang holnap lesz. Ma csak beszélgetünk a gyerekekről."
+    en: "\"Good evening,\" says the teacher slowly. \"The carnival is tomorrow. Today we're only talking about the children.\""
     paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
@@ -170,6 +180,11 @@ sentences:
       - { t: "beszélgetünk", g: "we're talking", lemma: "beszélget", parts: ["beszélget", "ünk"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "gyerekekről", g: "about the children", lemma: "gyerek", parts: ["gyerek", "ek", "ről"] }
+  - id: s21
+    hu: "– Tudom – mondja David. – Csak próbálom a jelmezt."
+    en: "\"I know,\" says David. \"I'm just trying on the costume.\""
+    paragraph: true
+    tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "David", g: "David", name: true }
@@ -200,8 +215,8 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "ablakon", g: "through the window", lemma: "ablak", parts: ["ablak", "on"] }
   - id: s10
-    hu: "– Ismeri ezt az urat? – kérdezi tőle egy anyuka. – Nem – mondja Emma."
-    en: "\"Do you know this gentleman?\" a mum asks her. \"No,\" says Emma."
+    hu: "– Ismeri ezt az urat? – kérdezi tőle egy anyuka."
+    en: "\"Do you know this gentleman?\" a mum asks her."
     paragraph: true
     tokens:
       - { t: "Ismeri", g: "do you know (formal)", lemma: "ismer", parts: ["Ismer", "i"] }
@@ -212,6 +227,11 @@ sentences:
       - { t: "tőle", g: "her (from her)", lemma: "tőle" }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "anyuka", g: "mum", lemma: "anyuka" }
+  - id: s22
+    hu: "– Nem – mondja Emma."
+    en: "\"No,\" says Emma."
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Emma", g: "Emma", name: true }
@@ -276,8 +296,8 @@ sentences:
       - { t: "még", g: "still", lemma: "még" }
       - { t: "tanul", g: "is studying", lemma: "tanul" }
   - id: s14
-    hu: "– Ezt én is meg akartam kérdezni! – mondja egy apuka. – De nem mertem. – Én sem! – mondja egy másik."
-    en: "\"I wanted to ask that, too!\" says a dad. \"But I didn't dare.\" \"Neither did I!\" says another one."
+    hu: "– Ezt én is meg akartam kérdezni! – mondja egy apuka. – De nem mertem."
+    en: "\"I wanted to ask that, too!\" says a dad. \"But I didn't dare.\""
     paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
@@ -292,6 +312,11 @@ sentences:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "mertem", g: "I dared", lemma: "mer", parts: ["mer", "t", "em"], pos: "verb" }
+  - id: s23
+    hu: "– Én sem! – mondja egy másik."
+    en: "\"Neither did I!\" says another one."
+    paragraph: true
+    tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "sem", g: "(n)either", lemma: "sem" }
       - { t: "mondja", g: "says", lemma: "mond" }
