@@ -41,11 +41,34 @@ test('the exam page: what it is, the notice, and the six topics with three reade
   await expect(page).toHaveURL(TOPIC);
 });
 
-test('the citizenship exam has no pages and no links while it has no topics', async ({ page, request }) => {
-  for (const path of ['', '/citizenship', '/citizenship/quiz']) expect((await request.get(`/exams/citizenship${path}`)).status(), path).toBe(404);
+test('the citizenship exam has a track of its own: nine topics, a word list and a quiz', { tag: '@a11y' }, async ({ page, context, request }) => {
+  await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-citizenship-${crypto.randomUUID()}@example.com` });
   await page.goto('/exams');
-  await expect(page.getByRole('link', { name: 'Study for the cultural knowledge exam' })).toBeVisible();
-  await expect(page.locator('a[href="/exams/citizenship"]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Study for the citizenship exam' }).click();
+  await expect(page).toHaveURL('/exams/citizenship');
+  await expect(page.getByTestId('checked')).toContainText('study aid, not legal advice');
+  await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
+  const topics = page.locator('[data-topic]');
+  await expect(topics).toHaveCount(9);
+  await expectNoA11yViolations(page);
+  await expectWithinBudget(page);
+  await shots(page, 'Z08', 'track');
+
+  await topics.first().getByRole('link', { name: /words/ }).click();
+  await expect(page).toHaveURL('/exams/citizenship/europe');
+  await expect(page.locator('main a[href^="/read/"]').first()).toBeVisible();
+  await page.getByTestId('topic-words').getByRole('button', { name: 'Add all to my review' }).click();
+  await expect(page.getByTestId('topic-words').getByRole('button', { name: 'All in your review' })).toBeVisible();
+  await shots(page, 'Z08', 'topic');
+
+  await page.getByRole('link', { name: 'Practice quiz: 20 questions' }).click();
+  const [first] = parse(readFileSync('content/citizenship/europe.yaml', 'utf8')).questions;
+  expect(await answerRight(page, first)).toBe(200);
+  await expect(page.getByTestId('quiz-progress')).toContainText('1 of 20');
+  await expectNoA11yViolations(page);
+  await shots(page, 'Z08', 'quiz', page.locator(`[data-question="${first.id}"]`));
+  // The topics of one exam are not pages of the other.
+  for (const path of ['citizenship/symbols', 'cultural-knowledge/europe']) expect((await request.get(`/exams/${path}`)).status(), path).toBe(404);
 });
 
 test('Today leads a learner who plans for this exam to the next topic, and nobody else, while exams are on', async ({ page, context, request }) => {
@@ -68,6 +91,11 @@ test('Today leads a learner who plans for this exam to the next topic, and nobod
   await shots(page, 'E03', 'today', card);
   await card.click();
   await expect(page).toHaveURL(TOPIC);
+  await plan('citizenship');
+  await expect(page.getByText('Your citizenship exam')).toBeVisible();
+  await expect(card).toHaveAttribute('href', '/exams/citizenship/europe');
+  await shots(page, 'Z08', 'today', card);
+  await plan('cultural');
 
   // With every reader read, it leads to the mocks.
   await page.goto('/exams/cultural-knowledge');
@@ -115,10 +143,11 @@ test('a word is looked up with the keyboard alone', { tag: '@a11y' }, async ({ p
   await expect(word).toBeFocused();
 });
 
-test('an unknown topic is not found, and the sitemap lists the six and their quizzes', async ({ request }) => {
+test('an unknown topic is not found, and the sitemap lists the topics of both exams and their quizzes', async ({ request }) => {
   expect((await request.get('/exams/cultural-knowledge/sport')).status()).toBe(404);
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml.match(/\/exams\/cultural-knowledge\/[a-z-]+(\/quiz)?<\/loc>/g)).toHaveLength(12);
+  expect(xml.match(/\/exams\/citizenship\/[a-z-]+(\/quiz)?<\/loc>/g)).toHaveLength(18);
 });
 
 test('a learner adds one word, then all of them, to the review', { tag: '@a11y' }, async ({ page, context }) => {

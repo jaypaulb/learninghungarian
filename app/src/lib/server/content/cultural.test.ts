@@ -40,10 +40,18 @@ function discover(files: Record<string, object>, includeDrafts = true, citizensh
   return type.discover(dir, { includeDrafts });
 }
 
-describe('the topics of the cultural knowledge exam', () => {
-  it('are all six there, checked', () => {
+describe('the topics of the exams with a study track', () => {
+  it('are all there, checked: six and nine', () => {
     const ids = type.discover('content', { includeDrafts: false }).map((t: { id: string }) => t.id);
-    expect(ids.filter((id: string) => !(CITIZENSHIP_TOPICS as readonly string[]).includes(id)).sort()).toEqual([...EXAM_TOPICS].sort());
+    expect(ids.sort()).toEqual([...EXAM_TOPICS, ...CITIZENSHIP_TOPICS].sort());
+  });
+
+  it('name only published stories as readers', () => {
+    const stories = contentTypes.find((t) => t.name === 'stories')!.discover('content', { includeDrafts: false });
+    const published = new Set(stories.map((s: { id: string }) => s.id));
+    const readers = type.discover('content', { includeDrafts: false }).flatMap((t: { readers?: string[] }) => t.readers ?? []);
+    expect(readers.length).toBeGreaterThan(0);
+    expect(readers.filter((id: string) => !published.has(id))).toEqual([]);
   });
 
   it.each([
