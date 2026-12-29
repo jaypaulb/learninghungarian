@@ -842,7 +842,7 @@ export const culturalSchema = z
     title: taskText,
     version: z.number().int().positive(),
     status: z.enum(['draft', 'reviewed', 'community_verified']),
-    provenance: z.record(z.string()).default({}),
+    provenance: z.record(z.string(), z.string()).default({}),
     words: z
       .array(z.object({ hu: hungarian, en: z.string().min(1) }).strict())
       .min(30)
