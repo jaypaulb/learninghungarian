@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 11
 examTopic: institutions
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["elnök", "köztársasági", "aláír", "egység"]
@@ -32,7 +32,7 @@ sentences:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "holnap", g: "tomorrow", lemma: "holnap" }
       - { t: "hanem", g: "but (instead)", lemma: "hanem" }
-      - { t: "még", g: "(yet)", lemma: "még" }
+      - { t: "még", g: "(with ma: this very day)", lemma: "még" }
       - { t: "ma", g: "today", lemma: "ma" }
   - id: s2
     hu: "Az apjával a budai várban sétálnak. Egy nagy, fehér ház előtt két katona áll."
@@ -322,7 +322,7 @@ sentences:
       - { t: "mennyi", g: "how much", lemma: "mennyi" }
       - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
       - { t: "kapok", g: "I get", lemma: "kap", parts: ["kap", "ok"] }
-      - { t: "érte", g: "for it", lemma: "ér", parts: ["ér", "t", "e"] }
+      - { t: "érte", g: "for it", lemma: "ő" }
   - id: s24
     hu: "– Biztosan eleget. De közben nem dolgozhatsz máshol."
     en: "\"Enough, I'm sure. But you can't have another job at the same time.\""
@@ -355,7 +355,7 @@ sentences:
       - { t: "apja", g: "her father", lemma: "apa" }
       - { t: "Hány", g: "how many", lemma: "hány" }
       - { t: "éves", g: "years old", lemma: "éves" }
-      - { t: "vagy", g: "you are", lemma: "vagy" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
   - id: s27
     hu: "– Nyolc. De már majdnem kilenc!"
     en: "\"Eight. But I'm already almost nine!\""

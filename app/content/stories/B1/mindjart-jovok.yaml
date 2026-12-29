@@ -4,7 +4,7 @@ titleEn: "I'll be right there!"
 level: B1
 series: budapest
 position: 46
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["mindjárt", "fűtés", "szerelő", "takaró", "radiátor"]
@@ -78,7 +78,7 @@ sentences:
       - { t: "lesz", g: "will be", lemma: "lesz" }
   - id: s5
     hu: "Öt perc múlva senki sincs itt. Egy óra múlva sem. David a kabátjában ül az ajtó mellett."
-    en: "Five minutes later nobody is here. An hour later nobody either. David is sitting by the door in his coat."
+    en: "Five minutes later nobody is here. An hour later, still nobody. David is sitting by the door in his coat."
     tokens:
       - { t: "Öt", g: "five", lemma: "öt" }
       - { t: "perc", g: "minute", lemma: "perc" }

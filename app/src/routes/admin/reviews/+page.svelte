@@ -52,19 +52,23 @@
           <th scope="row" colspan="2" class="px-1 sm:px-2 py-2 text-left font-normal">Sound clips, each once (not in the numbers above)</th>
           {#each columns as c}<td class="px-1 sm:px-2 py-2 text-right tabular-nums">{data.audio[c]}</td>{/each}
         </tr>
+        <tr class="border-t border-line">
+          <th scope="row" colspan="2" class="px-1 sm:px-2 py-2 text-left font-normal">Usual forms</th>
+          {#each columns as c}<td class="px-1 sm:px-2 py-2 text-right tabular-nums">{data.usual[c]}</td>{/each}
+        </tr>
       </tfoot>
     </table>
   </div>
 
   <h2 class="mt-8 text-lg font-semibold">Corrections proposed ({data.flagged.length})</h2>
   <p class="text-sm text-text-muted">
-    Nothing here has changed the site. To apply one, edit the YAML file; for a clip, make a new one (docs/content-authoring.md, “Native review”).
+    For usual forms, export the verdicts as described in docs/word-engine/README.md. Nothing here has changed the site. For a sentence, edit the YAML file; for a clip, make a new one (docs/content-authoring.md, “Native review”).
   </p>
   <ul class="mt-3 space-y-3">
     {#each data.flagged as f (f.id)}
       <li class="rounded-xl bg-card p-4 shadow-md" data-testid="flagged">
         <p><span class="text-xs font-semibold uppercase text-text-muted">{f.places.some((p) => p.kind === 'audio') ? 'Clip refused' : 'Now'}</span> <span lang="hu" class="break-words">{f.hu}</span></p>
-        {#if f.correction}<p><span class="text-xs font-semibold uppercase text-text-muted">Proposed</span> <span lang="hu" class="whitespace-pre-line break-words font-semibold">{f.correction}</span></p>{/if}
+        {#if f.correction}<p><span class="text-xs font-semibold uppercase text-text-muted">Proposed</span> <span lang={f.places.some((p) => p.kind === 'usual') ? 'en' : 'hu'} class="whitespace-pre-line break-words font-semibold">{f.correction}</span></p>{/if}
         {#if f.note}<p><span class="text-xs font-semibold uppercase text-text-muted">Note</span> <span class="whitespace-pre-line break-words">{f.note}</span></p>{/if}
         <ul class="mt-2 text-sm">
           {#each f.places as p}
@@ -94,11 +98,11 @@
     {/each}
   </ul>
 
-  <h2 class="mt-8 text-lg font-semibold">Answered sentences</h2>
+  <h2 class="mt-8 text-lg font-semibold">Answered items</h2>
   <p class="text-sm text-text-muted">To undo a mistake, ask again: the sentence returns to the queue.</p>
   <form method="GET" class="mt-2 flex flex-wrap items-end gap-2">
     <label class="grow text-sm font-semibold">
-      Part of the sentence
+      Part of the text
       <input type="search" name="q" lang="hu" value={data.search} maxlength="200" class="mt-1 min-h-11 w-full rounded-md border border-line bg-card px-3 text-base font-normal" />
     </label>
     <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action">Search</button>

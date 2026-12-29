@@ -27,6 +27,11 @@
     today; others are for features still being built.
   </p>
 
+  <p class="mt-4 leading-relaxed">
+    Jaypaul Barrow reserves all rights to the original course content and generated audio.
+    The MIT licence covers neither, and you must not use the ElevenLabs clips to train a model.
+  </p>
+
   <table class="mt-6 w-full border-collapse [overflow-wrap:anywhere] text-left text-xs sm:text-sm">
     <thead>
       <tr class="border-b border-stone-300 text-slate-800">
