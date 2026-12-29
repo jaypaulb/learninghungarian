@@ -10,9 +10,12 @@ services:
     ports:
       - "${KUMA_LOOPBACK:?set the IPv4 loopback address}:${KUMA_PORT:-3001}:3001"
     volumes:
-      - $DOCKERDIR/appdata/uptime-kuma:/app/data
+      # A folder of the site's own: the stack may keep the data of an older Uptime Kuma in appdata/uptime-kuma.
+      - $DOCKERDIR/appdata/nyolc-uptime-kuma:/app/data
     environment:
       TZ: $TZ
+      # Otherwise the first start waits for someone to choose a database in the browser.
+      UPTIME_KUMA_DB_TYPE: sqlite
     labels:
       - "diun.enable=true"
       - "dashboard.enabled=true"
