@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validTimes } from './audio-timings-lib.mjs';
 import { clipUrl } from './clip-url.mjs';
 import { audioId, PAIR_VOICES, VOICE_KEYS } from './audio-lib.mjs';
 
@@ -128,6 +129,32 @@ export function verifyManifest(/** @type {Manifest} */ manifest, dir = AUDIO_DIR
   return problems;
 }
 
+/** The clips in audio-timings/ whose times are not used: of another take than the manifest lists, or making no sense. */
+export function unusedTimings(/** @type {Manifest} */ manifest, dir = 'audio-timings') {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((n) => n.endsWith('.json'))
+    .flatMap((name) => {
+      try {
+        return Object.entries(/** @type {Record<string, { sha256?: string, ms?: unknown } | null>} */ (Object(JSON.parse(readFileSync(join(dir, name), 'utf8')))));
+      } catch {
+        console.log(`${join(dir, name)} does not parse: its clips get no word highlighting. Restore it from git.`);
+        return [];
+      }
+    })
+    .filter(([key, entry]) => {
+      const [voice, id] = key.split('/');
+      return !(Object.hasOwn(manifest, id) && manifest[id].files.some((f) => f.voice === voice && f.sha256 === entry?.sha256) && validTimes(entry?.ms));
+    })
+    .map(([key]) => key);
+}
+
+/** Says which word times are not used. Not a failure: those clips play with their sentence highlighted. */
+export function reportTimings(/** @type {Manifest} */ manifest, dir = 'audio-timings') {
+  const unused = unusedTimings(manifest, dir);
+  if (unused.length) console.log(`${unused.length} word timings are not used, of an older clip or times that make no sense (npm run audio:timings): ${unused.slice(0, 5).join(', ')}`);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv[2] !== 'verify') throw new Error('usage: audio-manifest.mjs verify');
   const manifest = loadManifest();
@@ -138,5 +165,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   const clips = Object.values(manifest).reduce((n, e) => n + e.files.length, 0);
+  // Not a problem: the reader highlights the sentence alone for a clip that was bought again.
+  reportTimings(manifest);
   console.log(`Audio verify OK: ${Object.keys(manifest).length} texts, ${clips} clips.`);
 }

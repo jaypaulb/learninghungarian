@@ -6,7 +6,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
 import { checkLessonLinks, contentTypes } from './content-types.mjs';
-import { loadManifest } from './audio-manifest.mjs';
+import { loadManifest, reportTimings } from './audio-manifest.mjs';
 import { syncReviewItems } from './review-items.mjs';
 import { takeImportTurn } from './import-lock.mjs';
 
@@ -37,6 +37,7 @@ try {
   summaries.unshift(await syncReviewItems(client, found, { contentDir: CONTENT_DIR, manifest: loadManifest() }));
   await client.query('COMMIT');
   console.log(`Content import OK: ${summaries.join('; ')}.`);
+  reportTimings(loadManifest());
 } catch (e) {
   await client.query('ROLLBACK');
   throw e;

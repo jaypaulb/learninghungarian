@@ -36,7 +36,7 @@
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['read-along', 'Following the words'], ['story-notes', 'Story notes'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
@@ -110,7 +110,7 @@
 
   {#snippet lessons()}
     <p>
-      <a href="/learn" class={link}>Learn</a> lists every lesson, from A1 to B2. A lesson explains one topic,
+      <a href="/learn" class={link}>Learn</a> lists every lesson, from A1 to B2, and the first ones at C1. A lesson explains one topic,
       then gives you exercises on it. Your answer is checked at once. If the word is right but an accent is
       missing, the exercise says so.
     </p>
@@ -164,7 +164,7 @@
     </p>
     <p>
       Open <a href="/data" class={link}>Downloads</a> for word lists, example sentences and course guides.
-      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
+      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2, and for the C1 lessons.
     </p>
   {/snippet}
   {@render section('downloads', 'downloads', 'The Downloads page: a link to the Anki decks, then the files with words and example sentences and their licences.', downloads)}
@@ -389,6 +389,15 @@
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
 
   {#if read}
+    {#snippet readAlong()}
+      <p>
+        Press play on a story: the sentence you hear is highlighted, and the word being said has an outline round it, at
+        either speed. In the plain text and in “Reading aloud” too. Pause, and the outline stays where the voice stopped.
+      </p>
+      <p>
+        The words are timed story by story. Where a sentence has not been timed yet, only the sentence is highlighted.
+      </p>
+    {/snippet}
     {#snippet reading()}
       <p>
         Pick a story under <a href="/read" class={link}>Read</a>. With “English under words”, each word has its
@@ -415,6 +424,7 @@
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
 
+    {@render section('read-along', 'read-along', 'A story paused in its first sentence: the sentence is highlighted and one word of it has an outline round it.', readAlong)}
     {#snippet storyNotes()}
       <p>Some stories have notes below the last sentence. They explain in English when or why someone uses a Hungarian word or phrase. You can read them in either reading mode.</p>
     {/snippet}
@@ -583,7 +593,7 @@
 
   {#snippet checkpoints()}
     <p>
-      Each level has a checkpoint: a short set of questions, opened from the level’s heading under
+      Each level from A1 to B2 has a checkpoint: a short set of questions, opened from the level’s heading under
       <a href="/learn" class={link}>Learn</a>. Your first answer to each question counts, and 80% is a pass. You
       can take it as often as you like.
     </p>
