@@ -100,7 +100,7 @@ Episodes 21 to 45 are kept for level A2.
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
-## A2 episodes (21 to 36)
+## A2 episodes (21 to 38)
 
 These episodes come after a second summer: the family has now been in Budapest for more than a year.
 
@@ -122,6 +122,8 @@ Facts:
 - Episode 34: David had a little red dictionary. It is under the short leg of Kati néni's table now, so he asks the neighbours for words.
 - Episode 35: David said yes to everything at the parents' evening and found himself in goal, with an umbrella, in a match of parents against teachers. Lili's teacher is a woman who talks fast.
 - Episode 36: David plays chess at the baths on Sundays with Gyula, an old man who only talks after he has lost. It was October when David won.
+- Episode 37: David and Emma went to the opera. It was sung in Italian, so nobody in the hall understood it.
+- Episode 38: David ran after a tram with three kilos of potatoes and got a medal as the hundredth runner in a race.
 
 Order:
 
@@ -141,6 +143,8 @@ Order:
 34. The dictionary (`A2/a-szotar`).
 35. Yes, yes! (`A2/igen-igen`).
 36. Chess at the baths (`A2/sakk-a-furdoben`).
+37. At the opera (`A2/az-operaban`).
+38. The medal (`A2/az-erem`).
 
 ## Tone
 
