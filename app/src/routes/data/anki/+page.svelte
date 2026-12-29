@@ -1,15 +1,15 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import { COURSE_NOTICE } from '$lib/content/notice';
-  import { LEVELS } from '$lib/placement';
+  import { COURSE_LEVELS, LEVELS } from '$lib/placement';
 </script>
 
 <Meta title="Hungarian flashcards for Anki · Magyarul" path="/data/anki"
-  description="Download A1 to B2 Hungarian vocabulary decks as plain text and learn how to import them into Anki." />
+  description="Download A1 to C1 Hungarian vocabulary decks as plain text and learn how to import them into Anki." />
 
 {#snippet downloads(course: boolean)}
   <ul class="mt-3 flex flex-wrap gap-2">
-    {#each LEVELS as level}
+    {#each course ? COURSE_LEVELS : LEVELS as level}
       <li><a href="/data/anki/{course ? 'course-' : ''}{level}.txt" download
         class="inline-flex min-h-11 items-center rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
         {level}<span class="sr-only"> {course ? 'course' : 'dictionary'} deck</span>
@@ -33,7 +33,7 @@
     <a class="text-action underline" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
 
   <h2 class="mt-6 text-lg font-semibold">Course decks</h2>
-  <p>Vocabulary cards in lesson order. Filter by lesson ID in Anki’s tag list.</p>
+  <p>Vocabulary cards in lesson order. Filter by lesson ID in Anki’s tag list. C1 has a course deck only: the dictionary’s levels end at B2.</p>
   {@render downloads(true)}
   <p class="mt-3 text-sm text-text-muted">{COURSE_NOTICE}</p>
 
