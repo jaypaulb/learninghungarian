@@ -1,0 +1,60 @@
+id: citizenship-oral-07
+title: 'Citizenship oral 7: Kádár to 1990, parties, art, local government'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- talk about the Kádár years and the change of system in 1989–90
+- explain what parties, trade unions and other interest groups do
+- present two or three Hungarian artists and their works
+- explain what local governments do and who leads them
+opening:
+  hu: Jó napot kívánok! Beszéljünk a közelmúltról. Mit tud a Kádár-rendszerről és a rendszerváltásról?
+  en: Good morning. Let's talk about the recent past. What do you know about the Kádár era and the change to democracy?
+phrases:
+- hu: 1956. november 4-én szovjet támogatással új kormány alakult, Kádár János vezetésével.
+  en: On 4 November 1956 a new government was formed with Soviet support, led by János Kádár.
+- hu: Nagy Imrét 1958-ban kivégezték, és 1989-ben ünnepélyesen újratemették.
+  en: Imre Nagy was executed in 1958 and reburied with honours in 1989.
+- hu: 1990 tavaszán szabad országgyűlési választásokat tartottak, és többpárti demokrácia jött létre.
+  en: In spring 1990 free parliamentary elections were held, and a multi-party democracy was created.
+- hu: A pártok részt vesznek a nép akaratának kialakításában és kinyilvánításában.
+  en: The parties take part in forming and expressing the will of the people.
+- hu: Pártok szabadon alakulhatnak és működhetnek, de közhatalmat közvetlenül nem gyakorolhatnak.
+  en: Parties can be formed and can operate freely, but they cannot exercise public power directly.
+- hu: A szakszervezetek a munkavállalók érdekeit védik.
+  en: Trade unions protect the interests of employees.
+- hu: Munkácsy Mihály világhírű festő volt, a Krisztus-trilógia az egyik leghíresebb műve.
+  en: Mihály Munkácsy was a world-famous painter, and the Christ Trilogy is one of his best-known works.
+- hu: Csontváry Kosztka Tivadar eredetileg gyógyszerész volt, később lett festő.
+  en: Tivadar Csontváry Kosztka was originally a pharmacist and became a painter later.
+- hu: Az Operaházat Ybl Miklós, az Országházat Steindl Imre tervezte.
+  en: The Opera House was designed by Miklós Ybl and the Parliament building by Imre Steindl.
+- hu: A helyi önkormányzat a helyi közügyeket intézi.
+  en: The local government deals with local public affairs.
+- hu: A képviselő-testületet a polgármester vezeti, a hivatalt pedig a jegyző.
+  en: The mayor heads the council of representatives, and the notary (the chief official) heads the office.
+- hu: Az önkormányzat dönt a helyi adókról, és gondoskodik például a helyi utakról és parkokról.
+  en: The local government decides on local taxes and looks after things such as local roads and parks.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 13 and 14, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 27, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=27"
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 28, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=28"
+- "Goal 1: Imre Nagy (Hungarian Wikipedia), for the year 1958, https://hu.wikipedia.org/wiki/Nagy_Imre_(minisztereln%C3%B6k)"
+- "Goal 2 (state-institutions): The Fundamental Law of Hungary, Articles VIII(3), VIII(5) and XVII, https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (arts-sciences): Mihály Munkácsy (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Munk%C3%A1csy_Mih%C3%A1ly"
+- "Goal 3 (arts-sciences): Tivadar Csontváry Kosztka (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Csontv%C3%A1ry_Kosztka_Tivadar"
+- "Goal 3 (arts-sciences): Miklós Ybl (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Ybl_Mikl%C3%B3s"
+- "Goal 3 (arts-sciences): Imre Steindl (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Steindl_Imre"
+- "Goal 4 (administration): The Fundamental Law of Hungary, Articles 31(1), 32(1) and 33(2), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 4 (administration): Act CLXXXIX of 2011 on local government, §13 and §81, https://njt.jog.gov.hu/jogszabaly/2011-189-00-00"
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

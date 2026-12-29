@@ -1,0 +1,55 @@
+id: citizenship-oral-05
+title: 'Citizenship oral 5: 1867 to the First World War, courts and rights'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- talk about the Compromise of 1867 and the decades up to the First World War
+- say what the Constitutional Court and the commissioner for fundamental rights do
+- talk about the First World War and what it led to for Hungary
+- explain what the courts and the prosecution service do
+opening:
+  hu: Jó napot kívánok! Beszéljünk először a kiegyezésről. Mi történt 1867-ben, és hogyan változott meg az ország az első világháborúig?
+  en: Good morning. Let's talk first about the Compromise. What happened in 1867, and how did the country change up to the First World War?
+phrases:
+- hu: A kiegyezéssel 1867-ben létrejött az Osztrák–Magyar Monarchia.
+  en: The Compromise of 1867 created the Austro-Hungarian Monarchy.
+- hu: A kiegyezés előkészítésében Deák Ferencnek volt kulcsszerepe.
+  en: Ferenc Deák had a key role in preparing the Compromise.
+- hu: Ebben az időszakban gyorsan fejlődött a gazdaság, és felépült az Országház is.
+  en: In this period the economy grew quickly, and the Parliament building was constructed.
+- hu: Az Alkotmánybíróság az Alaptörvény védelmének legfőbb szerve.
+  en: The Constitutional Court is the main body that protects the Fundamental Law.
+- hu: Az Alkotmánybíróság megsemmisítheti azt a törvényt, amely ellentétes az Alaptörvénnyel.
+  en: The Constitutional Court can annul a law that conflicts with the Fundamental Law.
+- hu: Az alapvető jogok biztosa az alapvető jogok megsértését vizsgálja, és az eljárását bárki kezdeményezheti.
+  en: The commissioner for fundamental rights examines violations of fundamental rights, and anyone can ask for a procedure to be started.
+- hu: Az Osztrák–Magyar Monarchia a központi hatalmak oldalán harcolt, és elveszítette a háborút.
+  en: The Austro-Hungarian Monarchy fought on the side of the Central Powers and lost the war.
+- hu: A trianoni békeszerződést 1920. június 4-én írták alá.
+  en: The Treaty of Trianon was signed on 4 June 1920.
+- hu: Magyarország elveszítette területének mintegy kétharmadát, és több millió magyar került a határokon kívülre.
+  en: Hungary lost about two thirds of its territory, and millions of Hungarians found themselves outside its borders.
+- hu: A bírák függetlenek, és csak a törvénynek vannak alárendelve.
+  en: Judges are independent and subject only to the law.
+- hu: A legfőbb bírósági szerv a Kúria.
+  en: The highest court is the Kúria.
+- hu: Az ügyészség a bírósági eljárásban a közvádat képviseli.
+  en: The prosecution service acts as public prosecutor in court.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 9 and 10, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 21, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=21"
+- "Goal 2 (state-institutions): The Fundamental Law of Hungary, Articles 24(1), 24(3) and 30, https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 22, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=22"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 23, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=23"
+- "Goal 4 (state-institutions): The Fundamental Law of Hungary, Articles 25(1), 26(1) and 29, https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

@@ -670,6 +670,14 @@
       finish). The result is in English: your points, whether you passed, and why each answer is right. No question comes
       up in two of the mocks.
     </p>
+    {#if data.citizenship}
+      <p>
+        <a href="/exams/citizenship" class={link}>Study for the citizenship exam</a> has the same parts: a word list{#if read}, stories{/if} and a practice quiz
+        for each of that exam’s nine topics, and five mock exams, which you sit like the ones above. Only the 60 minutes
+        are official there: the 18 questions, their types, the points and the pass mark are our own choice.
+        {#if speaking}Its page also lists ten practice conversations for the oral part, which cover all 20 published pairs of questions.{/if}
+      </p>
+    {/if}
   {/snippet}
   {#snippet examPlan()}
     <p>

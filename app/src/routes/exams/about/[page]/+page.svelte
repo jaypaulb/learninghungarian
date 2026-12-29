@@ -29,8 +29,8 @@
     </section>
   {/each}
 
-  {#if about.slug === 'cultural-knowledge'}
-    <p class="mt-8"><a href="/exams/cultural-knowledge" class="max-md:inline-flex max-md:min-h-11 max-md:items-center font-semibold text-action underline">Study the six topics</a></p>
+  {#if data.study}
+    <p class="mt-8"><a href="/exams/{about.slug}" class="max-md:inline-flex max-md:min-h-11 max-md:items-center font-semibold text-action underline">Study the {data.study} topics</a></p>
   {/if}
 
   <section class="mt-8 rounded-lg border border-line bg-card p-4">

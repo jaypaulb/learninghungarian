@@ -449,7 +449,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/api/placement', () => learner('/api/placement', { level: 'A2' })],
   ['/read/[storyId]/progress', () => learner('/read/story-reader-test/progress', { position: 1 })],
   ['/read/[storyId]/review', () => learner('/read/story-ending-test/review', {})],
-  ['/exams/cultural-knowledge/[topic]/review', () => learner('/exams/cultural-knowledge/symbols/review', {})],
+  ['/exams/[track=track]/[topic]/review', () => learner('/exams/cultural-knowledge/symbols/review', {})],
   [
     '/api/read/analyze',
     async () => {
@@ -459,32 +459,32 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   ['/api/can-do', () => learner('/api/can-do', { id: 'a1-greet', done: true })],
-  ['/exams/[examId]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
-  ['/exams/[examId]/run?/finish', async () => (await exam('questions')).finish],
-  ['/exams/[examId]/run?/begin', async () => (await exam('listening', false)).begin],
+  ['/exams/[examId=paper]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
+  ['/exams/[examId=paper]/run?/finish', async () => (await exam('questions')).finish],
+  ['/exams/[examId=paper]/run?/begin', async () => (await exam('listening', false)).begin],
   [
-    '/exams/[examId]/run/answer',
+    '/exams/[examId=paper]/run/answer',
     async () => {
       const { attemptId, json } = await exam('questions');
       return json('/answer', { attemptId, sectionId: 'questions', answers: { shop: 0 }, revisions: { shop: 1 } });
     }
   ],
   [
-    '/exams/[examId]/run/play',
+    '/exams/[examId=paper]/run/play',
     async () => {
       const { attemptId, json } = await exam('listening');
       return json('/play', { attemptId, sectionId: 'listening', part: 0, voice: 'f' });
     }
   ],
   [
-    '/exams/[examId]/run/speak',
+    '/exams/[examId=paper]/run/speak',
     async () => {
       const { c, attemptId } = await oral();
       return { ...c, ok: 200, path: `${ORAL}/run/speak`, body: { action: 'next', attemptId, sectionId: 'speaking', from: 0 } };
     }
   ],
   [
-    '/exams/[examId]/run/transcribe',
+    '/exams/[examId=paper]/run/transcribe',
     async () => {
       const { c, attemptId } = await oral();
       const body = new FormData();
@@ -501,7 +501,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   [
-    '/exams/[examId]/results/[attemptId]?/mark',
+    '/exams/[examId=paper]/results/[attemptId]?/mark',
     async () => {
       const { c, attemptId } = await oral();
       const speak = (body: object) => own({ ...c, path: `${ORAL}/run/speak`, body: { attemptId, sectionId: 'speaking', ...body } });
@@ -512,7 +512,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   [
-    '/exams/[examId]/results/[attemptId]/mark',
+    '/exams/[examId=paper]/results/[attemptId]/mark',
     async () => {
       const { attemptId, finish, json } = await exam('listening');
       await own({ ...finish, body: form({ attemptId, sectionId: 'listening', answers: '{}', revisions: '{}' }) });
