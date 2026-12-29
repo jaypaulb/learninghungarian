@@ -2,7 +2,7 @@ reviews: []
 strings:
   objectives[0]:
     en: Conjugate regular verbs in the present indefinite (all six persons)
-    de: Regelmäßige Verben in der unbestimmten Konjugation im Präsens beugen (alle sechs Personen)
+    de: Regelmäßige Verben im Präsens unbestimmt konjugieren (in allen sechs Personen)
   objectives[1]:
     en: Apply vowel harmony to verb endings (-ok/-ek/-ök etc.)
     de: Die Vokalharmonie auf Verbendungen anwenden (-ok/-ek/-ök usw.)
@@ -10,10 +10,10 @@ strings:
     en: Say what you do, want, and know
     de: Sagen, was du tust, willst und weißt
   blocks[0].text:
-    en: "Hungarian verbs are listed by their 3rd-person singular form — the shortest form, with no ending: tanul
-      (he/she learns), beszél (he/she speaks). Endings attach to this stem and harmonise with its vowels."
-    de: "Ungarische Verben stehen im Wörterbuch in der 3. Person Singular — das ist die kürzeste Form, ohne
-      Endung: tanul (er/sie lernt), beszél (er/sie spricht). An diesen Stamm kommen die Endungen, und sie
+    en: "Hungarian verbs are listed by their 3rd-person singular form — for the regular verbs here, that is the stem
+      with no ending: tanul (he/she learns), beszél (he/she speaks). Endings attach to this stem and harmonise with its vowels."
+    de: "Ungarische Verben stehen im Wörterbuch in der 3. Person Singular — bei den regelmäßigen Verben
+      hier ist das der Stamm ohne Endung: tanul (er/sie lernt), beszél (er/sie spricht). An diesen Stamm kommen die Endungen, und sie
       richten sich nach seinen Vokalen."
   blocks[1].headers:
     en:
@@ -47,7 +47,7 @@ strings:
     de: Te jól ___ magyarul! (Du sprichst gut Ungarisch!)
   exercises[ex3].instruction:
     en: Change to 'we'
-    de: Ändere es zu „wir“
+    de: Setze den Satz in die Wir-Form
   exercises[ex3].translation:
     en: I learn. -> We learn.
     de: Ich lerne. -> Wir lernen.

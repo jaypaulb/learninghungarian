@@ -48,3 +48,177 @@ strings:
   lessons[a1-vowel-harmony].title:
     en: Vowel harmony
     de: Vokalharmonie
+  skills[pronunciation].name:
+    en: "Sounds and spelling"
+    de: "Laute und Schreibung"
+  skills[vowel-length].name:
+    en: "Hearing short and long vowels"
+    de: "Kurze und lange Vokale hören"
+  skills[consonant-length].name:
+    en: "Hearing short and long consonants"
+    de: "Kurze und lange Konsonanten hören"
+  skills[gy-ty-ny].name:
+    en: "Hearing gy, ty and ny"
+    de: "gy, ty und ny hören"
+  skills[s-sz-zs-cs].name:
+    en: "Hearing s, sz, zs and cs"
+    de: "s, sz, zs und cs hören"
+  skills[vowel-harmony].name:
+    en: "Vowel harmony"
+    de: "Vokalharmonie"
+  skills[numbers].name:
+    en: "Numbers"
+    de: "Zahlen"
+  skills[greetings].name:
+    en: "Greetings and polite phrases"
+    de: "Begrüßungen und Höflichkeitsformeln"
+  skills[pronouns].name:
+    en: "Personal pronouns"
+    de: "Personalpronomen"
+  skills[question-words].name:
+    en: "Question words"
+    de: "Fragewörter"
+  skills[to-be].name:
+    en: "The verb 'to be'"
+    de: "Das Verb „sein“"
+  skills[articles].name:
+    en: "Articles"
+    de: "Artikel"
+  skills[plural-after-numbers].name:
+    en: "Singular after numbers"
+    de: "Singular nach Zahlen"
+  skills[vocabulary].name:
+    en: "Everyday words"
+    de: "Alltagswörter"
+  skills[plural].name:
+    en: "Plural nouns"
+    de: "Plural der Substantive"
+  skills[accusative].name:
+    en: "The accusative (-t)"
+    de: "Akkusativ (-t)"
+  skills[present-tense].name:
+    en: "Present tense (indefinite)"
+    de: "Präsens (unbestimmt)"
+  skills[adjectives].name:
+    en: "Adjectives"
+    de: "Adjektive"
+  skills[family].name:
+    en: "Family words"
+    de: "Wörter für die Familie"
+  skills[definite-vs-indefinite].name:
+    en: "Definite or indefinite verb forms"
+    de: "Bestimmte und unbestimmte Verbformen"
+  skills[inessive-superessive].name:
+    en: "In, on and at (where something is)"
+    de: "Wo etwas ist (in, auf, an)"
+  skills[direction-endings].name:
+    en: "Where to (-ba, -be, -ra, -re)"
+    de: "Wohin (-ba, -be, -ra, -re)"
+  skills[negation].name:
+    en: "Negation (nem, nincs, sincs)"
+    de: "Verneinung (nem, nincs, sincs)"
+  skills[time-expressions].name:
+    en: "Saying when"
+    de: "Zeitangaben"
+  skills[food-ordering].name:
+    en: "Food and ordering"
+    de: "Essen und Bestellen"
+  skills[modal-verbs].name:
+    en: "Can, want and must, with the infinitive"
+    de: "Können, wollen und müssen mit Infinitiv"
+  skills[shopping].name:
+    en: "Shopping and prices"
+    de: "Einkaufen und Preise"
+  skills[travel].name:
+    en: "Transport and travel"
+    de: "Verkehr und Reisen"
+  skills[weather].name:
+    en: "Weather and seasons"
+    de: "Wetter und Jahreszeiten"
+  skills[health-body].name:
+    en: "Health and the body"
+    de: "Gesundheit und Körper"
+  skills[past-tense].name:
+    en: "Past tense"
+    de: "Vergangenheit"
+  skills[possessive-endings].name:
+    en: "Possessive endings"
+    de: "Besitzendungen"
+  skills[comparison].name:
+    en: "Comparative and superlative"
+    de: "Komparativ und Superlativ"
+  skills[work-and-jobs].name:
+    en: "Work and jobs"
+    de: "Arbeit und Berufe"
+  skills[essive-formal].name:
+    en: "'As' something (-ként)"
+    de: "„Als“ etwas (-ként)"
+  skills[relative-clauses].name:
+    en: "Relative clauses"
+    de: "Relativsätze"
+  skills[invitations].name:
+    en: "Free time and invitations"
+    de: "Freizeit und Einladungen"
+  skills[home].name:
+    en: "Home and housing"
+    de: "Zuhause und Wohnen"
+  skills[postpositions].name:
+    en: "Postpositions (under, next to, behind)"
+    de: "Postpositionen (unter, neben, hinter)"
+  skills[holidays-culture].name:
+    en: "Holidays, customs and visiting"
+    de: "Feiertage, Bräuche und Besuche"
+  skills[opinions].name:
+    en: "News and opinions"
+    de: "Nachrichten und Meinungen"
+  skills[conditional].name:
+    en: "The conditional"
+    de: "Konditional"
+  skills[dative].name:
+    en: "The dative (-nak, -nek)"
+    de: "Dativ (-nak, -nek)"
+  skills[future].name:
+    en: "Talking about the future"
+    de: "Über die Zukunft sprechen"
+  skills[imperative].name:
+    en: "Commands and requests"
+    de: "Aufforderungen und Bitten"
+  skills[instrumental].name:
+    en: "With and by (-val, -vel)"
+    de: "Mit wem, womit (-val, -vel)"
+  skills[place-cases].name:
+    en: "From where, to whom, for and until"
+    de: "Woher, zu wem, wofür und bis wohin"
+  skills[possessive-with-cases].name:
+    en: "Possessive forms with case endings"
+    de: "Besitzformen mit Fallendungen"
+  skills[meetings].name:
+    en: "Presentations and meetings"
+    de: "Präsentationen und Besprechungen"
+  skills[complex-sentences].name:
+    en: "Linking clauses (because, although, if)"
+    de: "Nebensätze (weil, obwohl, wenn)"
+  skills[formality].name:
+    en: "Formal and informal address"
+    de: "Formelle und informelle Anrede"
+  skills[idioms].name:
+    en: "Idioms and sayings"
+    de: "Redewendungen"
+  skills[proverbs].name:
+    en: "Proverbs"
+    de: "Sprichwörter"
+  skills[wordplay].name:
+    en: "Humour and wordplay"
+    de: "Humor und Wortspiele"
+  skills[literature].name:
+    en: "Poetry and books"
+    de: "Gedichte und Bücher"
+  skills[passive-impersonal].name:
+    en: "Saying it without a 'who'"
+    de: "Sätze ohne „wer“"
+  skills[subjunctive].name:
+    en: "The subjunctive after hogy"
+    de: "Konjunktiv nach hogy"
+  skills[verbal-prefix-position].name:
+    en: "Verbal prefixes and where they go"
+    de: "Verbpräfixe und ihre Stellung"

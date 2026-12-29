@@ -13,7 +13,7 @@ strings:
   A story for you: Eine Geschichte für dich
   AI-drafted, provisional: von einer KI entworfen, vorläufig
   About this translation: Über diese Übersetzung
-  About {what} behind for {date}: Etwa {what} im Rückstand für den {date}
+  About {what} behind for {date}: "Für den {date}: etwa {what} im Rückstand"
   About, privacy and data: Über Magyarul, Datenschutz und Daten
   Account: Konto
   Active {n} of the last 7 days: An {n} der letzten 7 Tage aktiv
@@ -77,13 +77,13 @@ strings:
   Every lesson from {level} on completed.: Alle Lektionen ab {level} abgeschlossen.
   Every lesson of the free Hungarian course, from the alphabet to B2, with a checkpoint for each level.: Alle Lektionen des kostenlosen Ungarischkurses, vom Alphabet bis B2, mit einem Zwischentest für jede Stufe.
   Every lesson says how it was checked. Unless it says a native speaker has verified it, that means drafted by AI and cross-checked by a second model.:
-    "Bei jeder Lektion steht, wie sie geprüft wurde. Wenn dort nicht steht, dass sie muttersprachlich geprüft
-    ist, heißt das: von einer KI entworfen und von einem zweiten Modell gegengeprüft."
+    "Bei jeder Lektion steht, wie sie geprüft wurde. Wenn dort nicht steht, dass sie von ungarischen
+    Muttersprachlern geprüft ist, heißt das: von einer KI entworfen und von einem zweiten Modell gegengeprüft."
   Every published lesson completed.: Alle veröffentlichten Lektionen abgeschlossen.
   Exams: Prüfungen
   Explain this: Erklär mir das
   Female: Frau
-  Female voice: "Stimme: Frau"
+  Female voice: Frau (Frauenstimme)
   Finish: Beenden
   "Flashcard: do you know what this means? Recall it, then tap the card to check.": "Lernkarte: Weißt du, was das bedeutet? Überleg kurz und tipp dann zum Prüfen auf die Karte."
   "For this week:": "Für diese Woche:"
@@ -93,7 +93,7 @@ strings:
     Abständen, Ton zu jedem Beispiel, Sprechübungen und ein KI-Tutor."
   Free. Just an email and a password, so your progress and review words are saved. If you forget it, use "Forgot your password?" on the sign-in page and the site owner will email you a new one by hand. Once you are in, your account page can also give you a passkey and recovery codes, so you need not wait for that.:
     Kostenlos. Du brauchst nur eine E-Mail-Adresse und ein Passwort, damit dein Fortschritt und deine
-    Wiederholungswörter gespeichert werden. Wenn du das Passwort vergisst, nimm „Passwort vergessen?“ auf der
+    Wiederholungswörter gespeichert werden. Wenn du das Passwort vergisst, nutze „Passwort vergessen?“ auf der
     Anmeldeseite; dann bekommst du vom Betreiber der Website von Hand ein neues per E-Mail. Damit du darauf
     nicht warten musst, kannst du nach der Anmeldung auf deiner Kontoseite auch einen Passkey und
     Wiederherstellungscodes einrichten.
@@ -114,7 +114,7 @@ strings:
   It’s on our side. Try again in a moment; your progress is saved as you go.: Der Fehler liegt bei uns. Versuch es gleich noch einmal; dein Fortschritt wird laufend gespeichert.
   "Keep this page open: we keep trying to send it.": "Lass diese Seite offen: Wir versuchen weiter, sie zu senden."
   "Keep this page open: we keep trying to send them.": "Lass diese Seite offen: Wir versuchen weiter, sie zu senden."
-  Keep going: Mach weiter
+  Keep going: So geht’s weiter
   Kezdjük! (Let’s begin!): Kezdjük! (Fangen wir an!)
   Knew it: Gewusst
   Language of the explanations: Sprache der Erklärungen
@@ -125,22 +125,23 @@ strings:
   Lessons: Lektionen
   Lessons are AI-drafted and cross-checked by a second model. Only lessons that differ from that, for example because a native speaker has verified them, are flagged below.:
     Die Lektionen sind von einer KI entworfen und von einem zweiten Modell gegengeprüft. Gekennzeichnet sind
-    unten nur Lektionen, für die etwas anderes gilt, zum Beispiel weil sie muttersprachlich geprüft sind.
+    unten nur Lektionen, für die etwas anderes gilt, zum Beispiel weil sie von
+    ungarischen Muttersprachlern geprüft sind.
   Lessons are drafted by AI and cross-checked by a second model. Unless a page says that a native speaker has verified it, expect the odd slip. Found one? Use “Suggest a correction” on the lesson.:
     Die Lektionen sind von einer KI entworfen und von einem zweiten Modell gegengeprüft. Solange auf einer
-    Seite nicht steht, dass sie muttersprachlich geprüft ist, kann hier und da ein Fehler stecken. Hast du
-    einen gefunden? Nimm in der Lektion „Korrektur oder Verbesserung vorschlagen“.
+    Seite nicht steht, dass sie von ungarischen Muttersprachlern geprüft ist, kann hier und da ein Fehler stecken. Hast du
+    einen gefunden? Nutze in der Lektion „Korrektur oder Verbesserung vorschlagen“.
   Let's begin!: Fangen wir an!
-  Listen, then {task}.: "Hör zu, dann: {task}."
-  "Listen: {task}": "Hör zu: {task}"
+  Listen, then {task}.: Hör zu und {task}.
+  "Listen: {task}": Hör zu. {task}
   Load the page again: Seite neu laden
   Look it up: Schlag nach
   Look up words with the keyboard: Wörter mit der Tastatur nachschlagen
-  Machine-translated, not yet checked by a native speaker.: Maschinell übersetzt, noch nicht muttersprachlich geprüft.
+  Machine-translated, not yet checked by a native speaker.: Maschinell übersetzt, noch nicht von Muttersprachlern geprüft.
   "Magyarul: learn Hungarian, free, zero to B2": "Magyarul: Ungarisch lernen, kostenlos, von null bis B2"
   Main: Hauptnavigation
   Male: Mann
-  Male voice: "Stimme: Mann"
+  Male voice: Mann (Männerstimme)
   Microphone permission was blocked. Allow it in the address bar and try again.: Der Zugriff auf das Mikrofon ist gesperrt. Erlaube ihn in der Adressleiste und versuch es noch einmal.
   Minutes: Minuten
   More: Mehr
@@ -154,6 +155,8 @@ strings:
   No passkey was used. Try again, or carry on without one.: Es wurde kein Passkey benutzt. Versuch es noch einmal oder mach ohne weiter.
   Not starting from zero?: Du fängst nicht bei null an?
   Not yet. Keep practising!: Noch nicht. Üb weiter!
+  Not signed in: Du bist nicht angemeldet.
+  "Not translated yet: in English.": "Noch nicht übersetzt: auf Englisch."
   Nothing was sent.: Es wurde nichts gesendet.
   Offline: Offline
   On pace for {date}: Im Plan für den {date}
@@ -183,13 +186,13 @@ strings:
   Reload: Neu laden
   Review: Wiederholen
   Review now: Jetzt wiederholen
-  Review queue: Wiederholungen
+  Review queue: Prüfliste
   Revisit the lessons and try again (80% to pass).: Sieh dir die Lektionen noch einmal an und versuch es erneut (80 % zum Bestehen).
   Save for offline: Für offline speichern
   Saved for offline: Offline gespeichert
   Saved! This word will come back for review at the right time.: Gespeichert! Dieses Wort kommt zur richtigen Zeit zur Wiederholung zurück.
   Saving…: Wird gespeichert …
-  Saving… {n} of {of} files: Wird gespeichert … {n} von {of} Dateien
+  Saving… {n} of {of} files: Wird gespeichert … {n} von {of}
   "Say it out loud:": "Sprich es laut aus:"
   See: Sieh dir an,
   Send: Senden
@@ -207,9 +210,9 @@ strings:
   Sources: Quellen
   Speak: Sprechen
   Speaker voice: Stimme
-  Speaking is checked for signed-in learners.: Deine Aussprache wird nur geprüft, wenn du angemeldet bist.
+  Speaking is checked for signed-in learners.: Deine gesprochene Antwort wird nur geprüft, wenn du angemeldet bist.
   "Speaking: a phrase from {title}": "Sprechen: ein Satz aus {title}"
-  Speech checking is unavailable right now.: Die Ausspracheprüfung ist gerade nicht verfügbar.
+  Speech checking is unavailable right now.: Die Spracherkennung ist gerade nicht verfügbar.
   Start: Starten
   Starting…: Wird gestartet …
   Step {n} of {total}: Schritt {n} von {total}
@@ -222,9 +225,10 @@ strings:
   That did not work. Check your connection and try again.: Das hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.
   "That email address is too long: 254 characters at most.": "Diese E-Mail-Adresse ist zu lang: höchstens 254 Zeichen."
   That email is already registered. Sign in instead.: Diese E-Mail-Adresse ist schon registriert. Melde dich stattdessen an.
-  That passkey did not work here. Use your password or a recovery code.: Dieser Passkey hat hier nicht funktioniert. Nimm dein Passwort oder einen Wiederherstellungscode.
+  That passkey did not work here. Use your password or a recovery code.: Dieser Passkey hat hier nicht funktioniert. Nutze dein Passwort oder einen Wiederherstellungscode.
   The account that is signed in has changed.: Es ist jetzt ein anderes Konto angemeldet.
   The account that is signed in has changed. Load this page again.: Es ist jetzt ein anderes Konto angemeldet. Lade diese Seite neu.
+  The language has been changed. Load this page again.: Die Sprache wurde geändert. Lade diese Seite neu.
   The link may be old or mistyped. The curriculum has every lesson.: Vielleicht ist der Link veraltet oder falsch geschrieben. In der Kursübersicht findest du alle Lektionen.
   The other parts of Magyarul.: Die anderen Teile von Magyarul.
   "The part after the @ must be a domain such as example.com: letters, digits, hyphens and dots, with at least one dot.":
@@ -249,7 +253,7 @@ strings:
   This needs a connection, and you are offline.: Dafür brauchst du eine Verbindung, und du bist offline.
   This needs a connection.: Dafür brauchst du eine Verbindung.
   This page is from before that. Copy anything you want to keep, then load it again.: Diese Seite stammt noch von davor. Kopiere, was du behalten möchtest, und lade sie dann neu.
-  This page is not translated yet.: Diese Seite ist noch nicht übersetzt.
+  This page is not translated yet.: Diese Seite ist noch nicht übersetzt. Der Inhalt ist auf Englisch.
   This page was loaded again for {email}.: Diese Seite wurde für {email} neu geladen.
   This page was loaded again.: Diese Seite wurde neu geladen.
   "This page was not saved: what this device kept was removed in the meantime.": "Diese Seite wurde nicht gespeichert: Was auf diesem Gerät gespeichert war, wurde inzwischen entfernt."
@@ -258,7 +262,7 @@ strings:
   To the top of the lesson: Zum Anfang der Lektion
   Today: Heute
   "Today: {done} of {goal} minutes": "Heute: {done} von {goal} Minuten"
-  Today’s reviews are done, {n} more waiting: Die Wiederholungen für heute sind geschafft, {n} weitere warten
+  Today’s reviews are done, {n} more waiting: Die Wiederholungen für heute sind geschafft, noch {n} offen
   Today’s session: Deine Einheit für heute
   Too many attempts. Wait 15 minutes and try again.: Zu viele Versuche. Warte 15 Minuten und versuch es noch einmal.
   Too many recordings. Wait a minute and try again.: Zu viele Aufnahmen. Warte eine Minute und versuch es noch einmal.
@@ -266,6 +270,8 @@ strings:
   "Topic: {topic}": "Thema: {topic}"
   Try again: Noch einmal versuchen
   Tutor: Tutor
+  Use at least {n} characters.: Nimm mindestens {n} Zeichen.
+  Use at most {n} characters.: Nimm höchstens {n} Zeichen.
   Use a passkey: Passkey benutzen
   Use a recovery code: Wiederherstellungscode benutzen
   We can’t find that page: Wir finden diese Seite nicht
@@ -281,8 +287,8 @@ strings:
   You are part-way through a session: Du bist mitten in einer Einheit
   You are signed in now.: Du bist jetzt angemeldet.
   You are signed out now.: Du bist jetzt abgemeldet.
-  You may email me the outcome of this suggestion (uses your sign-in address).: Ihr dürft mir per E-Mail
-    schreiben, was aus diesem Vorschlag wird (an die Adresse, mit der ich mich anmelde).
+  You may email me the outcome of this suggestion (uses your sign-in address).: Ich möchte per E-Mail
+    erfahren, was aus diesem Vorschlag wird (an die Adresse, mit der ich mich anmelde).
   Your account: Dein Konto
   Your browser doesn't support recording here.: Dein Browser kann hier nicht aufnehmen.
   Your cultural knowledge exam: Deine Prüfung in Landeskunde
@@ -290,7 +296,7 @@ strings:
   Your last change was not saved.: Deine letzte Änderung wurde nicht gespeichert.
   Your progress: Dein Fortschritt
   Your saved pages: Deine gespeicherten Seiten
-  Your suggestion is queued for review. Every correction makes the course better.: Danke! Dein Vorschlag wartet jetzt auf die Prüfung. Jede Korrektur macht den Kurs besser.
+  Your suggestion is queued for review. Every correction makes the course better.: Dein Vorschlag wartet jetzt auf die Prüfung. Jede Korrektur macht den Kurs besser.
   Zero to B2, one tier at a time.: Von null bis B2, Stufe für Stufe.
   a run of {n} active days: "{n} aktive Tage in Folge"
   about {n} min: etwa {n} Min.
@@ -323,7 +329,7 @@ strings:
   or look around first: oder sieh dich erst einmal um
   play: abspielen
   playing: läuft
-  practise {skill}: "üben: {skill}"
+  practise {skill}: "{skill} üben"
   review queue clear: keine Wiederholungen offen
   seven: sieben
   sign in: anmelden
@@ -333,11 +339,12 @@ strings:
   tap to reveal: zum Aufdecken tippen
   ten: zehn
   three: drei
+  too many submissions — try again in an hour: Zu viele Vorschläge. Versuch es in einer Stunde noch einmal.
   transformed sentence: umgeformter Satz
   two: zwei
   type exactly what you hear: schreib genau, was du hörst
-  verified by a native speaker: muttersprachlich geprüft
-  what does it mean?: was bedeutet es?
+  verified by a native speaker: von ungarischen Muttersprachlern geprüft
+  what does it mean?: Was bedeutet es?
   what you can do at each level: was du auf jeder Stufe kannst
   what you heard: was du gehört hast
   word tiles: Wortkärtchen
@@ -350,11 +357,13 @@ strings:
   "{n} min": "{n} Min."
   "{n} of your answers are not saved.": "{n} deiner Antworten sind nicht gespeichert."
   "{n} of your answers could not be sent yet, and signing out removes them from this device. To go ahead, sign out again.":
-    "{n} deiner Antworten konnten noch nicht gesendet werden, und beim Abmelden werden sie von diesem Gerät
-    entfernt. Wenn du das trotzdem willst, melde dich noch einmal ab."
+    one: "{n} deiner Antworten konnte noch nicht gesendet werden, und beim Abmelden wird sie von diesem Gerät
+      entfernt. Wenn du das trotzdem willst, melde dich noch einmal ab."
+    other: "{n} deiner Antworten konnten noch nicht gesendet werden, und beim Abmelden werden sie von diesem
+      Gerät entfernt. Wenn du das trotzdem willst, melde dich noch einmal ab."
   "{n} recordings could not be found, so there is no sound for them.": "{n} Aufnahmen wurden nicht gefunden, deshalb fehlt dort der Ton."
   "{n} reviews": "{n} Wiederholungen"
-  "{n} today, {waiting} more waiting": "{n} heute, {waiting} weitere warten"
+  "{n} today, {waiting} more waiting": "{n} heute, noch {waiting} offen"
   "{n} words due for review": "{n} Wörter sind zur Wiederholung fällig"
   "{n}/{total} answered. First attempt counts.": "{n}/{total} beantwortet. Der erste Versuch zählt."
   "{n}/{total} correct on first attempt.": "{n}/{total} beim ersten Versuch richtig."

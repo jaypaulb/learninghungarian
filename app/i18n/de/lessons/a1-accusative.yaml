@@ -31,7 +31,7 @@ strings:
         - "after a vowel: just -t (final a/e lengthens: almát)"
       - - ház
         - házat
-        - "back-vowel consonant ending: -at"
+        - "back-vowel consonant ending: -at here, -ot in other words"
       - - kert
         - kertet
         - "front-vowel consonant ending: -et"
@@ -47,7 +47,7 @@ strings:
         - "nach einem Vokal: nur -t (a/e am Ende wird lang: almát)"
       - - ház
         - házat
-        - "hintere Vokale, Konsonant am Ende: -at"
+        - "hintere Vokale, Konsonant am Ende: hier -at, bei anderen Wörtern -ot"
       - - kert
         - kertet
         - "vordere Vokale, Konsonant am Ende: -et"
@@ -130,7 +130,7 @@ strings:
     de: Buch
   srsItems[grammar:accusative-t].front:
     en: I see the house (Hungarian object marking)
-    de: Ich sehe das Haus (Objekt auf Ungarisch gekennzeichnet)
+    de: Ich sehe das Haus (wie das Ungarische das Objekt kennzeichnet)
   srsItems[grammar:accusative-t].back:
     en: Látom a házAT — the -t marks the object, not position
     de: Látom a házAT — das -t kennzeichnet das Objekt, nicht die Stellung im Satz

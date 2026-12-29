@@ -88,7 +88,7 @@ strings:
       - - Köszönöm (szépen).
         - Danke (schön).
       - - Kérem.
-        - Bitte (als Antwort auf danke). / Bitte (formelle Bitte).
+        - Bitte (als Antwort auf „Danke“). / Bitte (formelle Bitte).
       - - Légy szíves.
         - Bitte (informell).
       - - Bocsánat!
@@ -96,12 +96,12 @@ strings:
       - - Elnézést!
         - Entschuldigen Sie! (um jemanden anzusprechen, formell)
       - - Szívesen.
-        - Gern geschehen.
+        - "Gern geschehen. (wörtlich: „gern“)"
   blocks[2].text:
     en: "Rule of thumb: 'szia' with friends, family, children, and peers who offered it; 'jó napot kívánok' with
       strangers, officials, shop staff, and anyone older. When unsure, formal is never rude."
-    de: "Faustregel: „szia“ sagst du zu Freunden, zur Familie, zu Kindern und zu Gleichaltrigen, die es dir
-      angeboten haben; „jó napot kívánok“ zu Fremden, auf dem Amt, im Geschäft und zu allen, die älter sind.
+    de: "Faustregel: „szia“ sagst du zu Freunden, zur Familie, zu Kindern und zu Gleichaltrigen, die dir
+      das Du angeboten haben; „jó napot kívánok“ zu Fremden, auf dem Amt, im Geschäft und zu allen, die älter sind.
       Wenn du unsicher bist: Formell ist nie unhöflich."
   blocks[3].english:
     en: Good day! A coffee, please. Thank you very much!

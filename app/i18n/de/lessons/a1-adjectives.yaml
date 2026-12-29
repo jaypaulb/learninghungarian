@@ -5,7 +5,7 @@ strings:
     de: Dinge mit häufigen Adjektiven beschreiben
   objectives[1]:
     en: Know when adjectives agree (predicate plural) and when they don't (before nouns)
-    de: Wissen, wann sich Adjektive anpassen (nach dem Substantiv, im Plural) und wann nicht (vor Substantiven)
+    de: Wissen, wann sich Adjektive anpassen (als Prädikat im Plural) und wann nicht (vor Substantiven)
   objectives[2]:
     en: Build simple descriptions with nagyon (very)
     de: Einfache Beschreibungen mit nagyon (sehr) bilden
@@ -66,8 +66,8 @@ strings:
   blocks[1].text:
     en: "Before a noun, the adjective never changes: 'a nagy házak' (the big houses). As a predicate it agrees in
       number: 'A házak nagyok' (the houses are big) — with the plural -k and a linking vowel."
-    de: "Vor einem Substantiv ändert sich das Adjektiv nie: „a nagy házak“ (die großen Häuser). Steht es dagegen
-      als Aussage über das Substantiv, richtet es sich nach der Zahl: „A házak nagyok“ (die Häuser sind groß)
+    de: "Vor einem Substantiv ändert sich das Adjektiv nie: „a nagy házak“ (die großen Häuser). Als Prädikat
+      stimmt es dagegen in der Zahl mit dem Subjekt überein: „A házak nagyok“ (die Häuser sind groß)
       — mit dem Plural-k und einem Bindevokal."
   blocks[2].english:
     en: This coffee is really good!
@@ -110,7 +110,7 @@ strings:
     de: Das Haus ist groß. -> Das Haus ist klein.
   exercises[ex9].translation:
     en: This coffee is really good!
-    de: Dieser Kaffee schmeckt sehr gut!
+    de: Dieser Kaffee ist richtig lecker!
   srsItems[vocab:nagy].back:
     en: big
     de: groß
@@ -125,4 +125,4 @@ strings:
     de: die großen Häuser / die Häuser sind groß
   srsItems[grammar:adjective-agreement].back:
     en: a nagy házak / a házak nagyOK — agree only as predicate
-    de: a nagy házak / a házak nagyOK — Anpassung nur in der Aussage, nicht vor dem Substantiv
+    de: a nagy házak / a házak nagyOK — Anpassung nur als Prädikat

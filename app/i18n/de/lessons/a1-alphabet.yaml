@@ -2,7 +2,7 @@ reviews: []
 strings:
   objectives[0]:
     en: Recognise all 40 letters of the Hungarian alphabet, including digraphs
-    de: Alle 40 Buchstaben des ungarischen Alphabets erkennen, auch die zweiteiligen
+    de: Alle 40 Buchstaben des ungarischen Alphabets erkennen, auch die Digraphen (wie sz) und das dzs
   objectives[1]:
     en: Distinguish short vs long vowels (a/á, e/é, o/ó, ö/ő, u/ú, ü/ű, i/í)
     de: Kurze und lange Vokale unterscheiden (a/á, e/é, o/ó, ö/ő, u/ú, ü/ű, i/í)
@@ -28,8 +28,8 @@ strings:
       - Long — like in
     de:
       - Vokalpaar
-      - Kurz — wie in
-      - Lang — wie in
+      - Kurz
+      - Lang
   blocks[1].rows:
     en:
       - - a / á
@@ -56,30 +56,30 @@ strings:
     de:
       - - a / á
         - dunkles a mit gerundeten Lippen, zwischen „a“ und dem „o“ in „Sonne“
-        - „a“ in „Vater“
+        - wie „a“ in „Vater“
       - - e / é
-        - „e“ in „Bett“
-        - „ee“ in „See“
+        - wie „e“ in „Bett“
+        - wie „ee“ in „See“
       - - i / í
-        - „i“ in „mit“
-        - „ie“ in „Liebe“
+        - wie der lange Laut „ie“ in „Liebe“, aber kurz
+        - wie „ie“ in „Liebe“
       - - o / ó
-        - kurzes „o“ wie in „Motto“
-        - „oo“ in „Boot“
+        - wie der lange Laut „oo“ in „Boot“, aber kurz
+        - wie „oo“ in „Boot“
       - - ö / ő
-        - „ö“ in „können“
-        - derselbe Laut, länger gehalten
+        - wie der lange Laut „ö“ in „schön“, aber kurz
+        - wie „ö“ in „schön“
       - - u / ú
-        - „u“ in „Mutter“
-        - „u“ in „gut“
+        - wie der lange Laut „u“ in „gut“, aber kurz
+        - wie „u“ in „gut“
       - - ü / ű
-        - „ü“ in „Hütte“
-        - derselbe Laut, länger gehalten
+        - wie der lange Laut „ü“ in „über“, aber kurz
+        - wie „ü“ in „über“
   blocks[2].text:
-    en: The accent marks are not stress marks — they mark vowel LENGTH (and for a/á, e/é also a quality change).
-      Stress in Hungarian is always on the first syllable of the word.
-    de: Die Akzente sind keine Betonungszeichen — sie zeigen die LÄNGE des Vokals an (bei a/á und e/é ändert sich
-      auch der Klang). Betont wird im Ungarischen immer die erste Silbe des Wortes.
+    en: The acute accents (´ and ˝) are not stress marks — they mark vowel LENGTH (and for a/á, e/é also a quality
+      change); the two dots on ö and ü do not. Stress in Hungarian is always on the first syllable of the word.
+    de: Der einfache und der doppelte Akut (´ und ˝) sind keine Betonungszeichen — sie zeigen die LÄNGE des Vokals
+      an (bei a/á und e/é ändert sich auch der Klang); die zwei Punkte auf ö und ü tun das nicht. Betont wird im Ungarischen immer die erste Silbe des Wortes.
   blocks[3].headers:
     en:
       - Letter
@@ -126,31 +126,31 @@ strings:
         - „tsch“ in „deutsch“
         - csók (Kuss)
       - - gy
-        - weiches „dj“, zu einem einzigen Laut verschmolzen
+        - ein weiches „dj“, aber ein einziger Laut, nicht d und j nacheinander
         - magyar (ungarisch)
       - - ly
         - „j“ in „ja“ (heute genau wie ungarisches j)
         - lyuk (Loch)
       - - ny
-        - „gn“ in „Champagner“
+        - „gn“ in „Champagner“, als ein einziger Laut
         - nyolc (acht)
       - - s
         - „sch“ in „Schiff“
         - és (und)
       - - sz
-        - „ß“ in „Straße“ (immer stimmlos)
+        - „ß“ in „Fuß“
         - szia (hallo)
       - - ty
-        - weiches „tj“, zu einem einzigen Laut verschmolzen
+        - ein weiches „tj“, aber ein einziger Laut, nicht t und j nacheinander
         - tyúk (Henne)
       - - zs
-        - „g“ in „Garage“ (das zweite)
+        - „J“ in „Journal“
         - zsák (Sack)
   blocks[4].text:
     en: 'The classic trap: Hungarian s = English "sh", and Hungarian sz = English "s". Budapest is really
       pronounced "Budapesht".'
     de: "Die klassische Falle: Das ungarische s ist das deutsche „sch“, und das ungarische sz ist das deutsche
-      „ß“. Budapest wird tatsächlich „Budapescht“ ausgesprochen."
+      „ß“. Das s in Budapest klingt also wie „sch“."
   exercises[ex1].prompt:
     en: How is the 's' in 'Budapest' actually pronounced?
     de: Wie wird das „s“ in „Budapest“ tatsächlich ausgesprochen?
@@ -165,7 +165,7 @@ strings:
       - wie das stimmhafte „s“ in „Rose“
   exercises[ex2].prompt:
     en: Which letter makes the sound of English 's' in 'sun'?
-    de: Welcher Buchstabe steht für den Laut „ß“ wie in „Straße“?
+    de: Welcher Buchstabe steht für den Laut „ß“ wie in „Fuß“?
   exercises[ex2].options:
     en:
       - sz
@@ -180,7 +180,7 @@ strings:
     de: Das Wort „magyar“ enthält den weichen Konsonanten ___.
   exercises[ex4].back:
     en: eight (8) — pronounced 'nyolts'
-    de: acht (8) — gesprochen „njolz“
+    de: acht (8) — ny ist ein einziger Laut, wie „gn“ in „Champagner“, und c klingt wie „z“
   exercises[ex5].prompt:
     en: What do the accent marks on Hungarian vowels indicate?
     de: Was zeigen die Akzente auf ungarischen Vokalen an?
