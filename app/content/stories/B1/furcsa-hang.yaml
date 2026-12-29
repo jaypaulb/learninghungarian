@@ -1,0 +1,229 @@
+id: story-furcsa-hang
+title: "Furcsa hang"
+titleEn: "A strange noise"
+level: B1
+series: real-life
+register: formal
+position: 7
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "fékez", "fék", "szerviz", "javítás", "korrekt", "gumikacsa", "ülés", "biztonsági" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó reggelt! Mi a gond az autóval?"
+    en: "Good morning! What's wrong with the car?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gond", g: "problem", lemma: "gond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "autóval", g: "car + with", lemma: "autó", parts: ["autó", "val"] }
+  - id: s2
+    hu: "Jó reggelt! Furcsa hangot ad, amikor fékezek."
+    en: "Good morning! It makes a strange noise when I brake."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "hangot", g: "sound (object)", lemma: "hang", parts: ["hang", "ot"] }
+      - { t: "ad", g: "makes, gives", lemma: "ad" }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "fékezek", g: "I brake", lemma: "fékez", parts: ["fékez", "ek"] }
+  - id: s3
+    hu: "Mióta csinálja ezt?"
+    en: "How long has it been doing that?"
+    speaker: b
+    tokens:
+      - { t: "Mióta", g: "since when", lemma: "mióta" }
+      - { t: "csinálja", g: "it does", lemma: "csinál" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+  - id: s4
+    hu: "Körülbelül egy hete. Attól félek, hogy veszélyes."
+    en: "For about a week. I'm afraid it's dangerous."
+    speaker: a
+    tokens:
+      - { t: "Körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hete", g: "for ... week(s)", lemma: "hét" }
+      - { t: "Attól", g: "of that", lemma: "az" }
+      - { t: "félek", g: "I am afraid", lemma: "fél", parts: ["fél", "ek"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "veszélyes", g: "dangerous", lemma: "veszélyes" }
+  - id: s5
+    hu: "Megnézem a féket. Mikor volt utoljára szervizben?"
+    en: "I'll look at the brakes. When was it last at a garage?"
+    speaker: b
+    tokens:
+      - { t: "Megnézem", g: "I'll look at it", lemma: "megnéz", parts: ["Megnéz", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "féket", g: "brake (object)", lemma: "fék", parts: ["fék", "et"] }
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "volt", g: "was it", lemma: "van" }
+      - { t: "utoljára", g: "last (time)", lemma: "utoljára" }
+      - { t: "szervizben", g: "garage + in", lemma: "szerviz", parts: ["szerviz", "ben"] }
+  - id: s6
+    hu: "Tavaly ősszel. Mennyibe fog kerülni a javítás?"
+    en: "Last autumn. How much will the repair cost?"
+    speaker: a
+    tokens:
+      - { t: "Tavaly", g: "last year", lemma: "tavaly" }
+      - { t: "ősszel", g: "in autumn", lemma: "ősszel" }
+      - { t: "Mennyibe", g: "how much (cost)", lemma: "mennyi", parts: ["Mennyi", "be"] }
+      - { t: "fog", g: "will", lemma: "fog", pos: "verb" }
+      - { t: "kerülni", g: "to cost", lemma: "kerül", parts: ["kerül", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "javítás", g: "repair", lemma: "javítás" }
+  - id: s7
+    hu: "Előbb megkeresem a hibát, és csak utána mondok árat. Ha drága lesz, szólok."
+    en: "First I'll find the fault, and only then will I give you a price. If it's going to be expensive, I'll tell you."
+    speaker: b
+    tokens:
+      - { t: "Előbb", g: "first", lemma: "előbb" }
+      - { t: "megkeresem", g: "I'll find it", lemma: "megkeres", parts: ["megkeres", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hibát", g: "fault (object)", lemma: "hiba", parts: ["hibá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "utána", g: "after that", lemma: "utána" }
+      - { t: "mondok", g: "I'll say", lemma: "mond", parts: ["mond", "ok"] }
+      - { t: "árat", g: "price (object)", lemma: "ár", parts: ["ár", "at"] }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "drága", g: "expensive", lemma: "drága" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "szólok", g: "I'll tell you", lemma: "szól", parts: ["szól", "ok"] }
+  - id: s8
+    hu: "Köszönöm, ez így korrekt. Itt megvárhatom?"
+    en: "Thank you, that's fair. Can I wait for it here?"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "így", g: "like this", lemma: "így" }
+      - { t: "korrekt", g: "fair", lemma: "korrekt" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "megvárhatom", g: "can I wait for it", lemma: "megvár", parts: ["megvár", "hat", "om"] }
+  - id: s9
+    hu: "Persze, üljön le nyugodtan."
+    en: "Of course, do sit down."
+    speaker: b
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "üljön", g: "sit (polite)", lemma: "ül", parts: ["ül", "j", "ön"] }
+      - { t: "le", g: "(part of the verb: sit down)", lemma: "le" }
+      - { t: "nyugodtan", g: "feel free", lemma: "nyugodtan" }
+  - id: s10
+    hu: "Kész vagyok! A féknek semmi baja."
+    en: "I've finished! There's nothing wrong with the brakes."
+    speaker: b
+    tokens:
+      - { t: "Kész", g: "finished", lemma: "kész" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "féknek", g: "of the brake", lemma: "fék", parts: ["fék", "nek"] }
+      - { t: "semmi", g: "no", lemma: "semmi" }
+      - { t: "baja", g: "its problem", lemma: "baj", parts: ["baj", "a"] }
+  - id: s11
+    hu: "Akkor mi adta azt a hangot?"
+    en: "Then what was making that noise?"
+    speaker: a
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "adta", g: "made it, gave it", lemma: "ad", parts: ["ad", "t", "a"] }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hangot", g: "sound (object)", lemma: "hang", parts: ["hang", "ot"] }
+  - id: s12
+    hu: "Ez a gumikacsa. Az ülés alatt találtam. Amikor fékez, ez adja a hangot."
+    en: "This rubber duck. I found it under the seat. When you brake, this is what makes the noise."
+    speaker: b
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gumikacsa", g: "rubber duck", lemma: "gumikacsa", checked: "gumi (rubber) and kacsa (duck): the bath toy" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ülés", g: "seat", lemma: "ülés" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "találtam", g: "I found it", lemma: "talál", parts: ["talál", "t", "am"] }
+      - { t: "Amikor", g: "when", lemma: "amikor" }
+      - { t: "fékez", g: "you brake (polite)", lemma: "fékez" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "adja", g: "makes, gives", lemma: "ad" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hangot", g: "sound (object)", lemma: "hang", parts: ["hang", "ot"] }
+  - id: s13
+    hu: "Ez a kislányom kacsája! Egy hete keressük az egész lakásban!"
+    en: "This is my little girl's duck! We've been looking for it all over the flat for a week!"
+    speaker: a
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kislányom", g: "my little girl", lemma: "kislány", parts: ["kislány", "om"] }
+      - { t: "kacsája", g: "her duck", lemma: "kacsa", parts: ["kacsá", "ja"] }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "hete", g: "for ... week(s)", lemma: "hét" }
+      - { t: "keressük", g: "we are looking for it", lemma: "keres" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "lakásban", g: "flat + in", lemma: "lakás", parts: ["lakás", "ban"] }
+  - id: s14
+    hu: "Ezért nem kérek pénzt. De a kacsának mostantól legyen biztonsági öve!"
+    en: "I won't charge you for that. But from now on the duck should have a seat belt!"
+    speaker: b
+    tokens:
+      - { t: "Ezért", g: "for this", lemma: "ezért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kérek", g: "I ask for", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kacsának", g: "of the duck", lemma: "kacsa", parts: ["kacsá", "nak"] }
+      - { t: "mostantól", g: "from now on", lemma: "mostantól" }
+      - { t: "legyen", g: "should be (should have)", lemma: "lesz" }
+      - { t: "biztonsági", g: "safety", lemma: "biztonsági", pos: "adj" }
+      - { t: "öve", g: "its belt", lemma: "öv", parts: ["öv", "e"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor ad furcsa hangot az autó?"
+      options: [ "Amikor a nő fékez.", "Amikor esik az eső.", "Amikor áll." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mióta hallja a nő a hangot?"
+      options: [ "Tavaly ősz óta", "Körülbelül egy hete", "Ma reggel óta" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi adta a hangot?"
+      options: [ "A fék", "A motor", "Egy gumikacsa" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mennyit kell fizetnie a nőnek?"
+      options: [ "Semmit", "Sokat", "Annyit, mint tavaly" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Furcsa hangot ad, amikor fékezek.", en: "It makes a strange noise when I brake." }
+  - { n: 2, hu: "Mennyibe fog kerülni a javítás?", en: "How much will the repair cost?" }
+  - { n: 3, hu: "Itt megvárhatom?", en: "Can I wait for it here?" }
+  - { n: 4, hu: "Mi a gond az autóval?", en: "What's wrong with the car?" }

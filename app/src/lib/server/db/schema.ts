@@ -25,7 +25,7 @@ import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
-import type { ExamTopic, Illustration, StoryPhrase, StoryPicture, StorySeries, StoryToken } from '../../engine/story';
+import type { ExamTopic, Illustration, StoryNote, StoryPhrase, StoryPicture, StorySeries, StoryToken } from '../../engine/story';
 import type { WritingFeedback, WritingScores } from '../../writing';
 
 // Minimal table proving migrations run end-to-end.
@@ -183,6 +183,7 @@ export const stories = pgTable('stories', {
   minutes: integer('minutes').notNull(),
   illustration: jsonb('illustration').$type<Illustration>(),
   newWords: jsonb('new_words').$type<string[]>().notNull(), // dictionary forms
+  notes: jsonb('notes').$type<StoryNote[]>().notNull().default([]),
   phrases: jsonb('phrases').$type<StoryPhrase[]>().notNull(),
   provenance: jsonb('provenance').$type<Record<string, string>>().notNull(),
   retiredAt: timestamp('retired_at', { withTimezone: true }) // set while the content has no such story
