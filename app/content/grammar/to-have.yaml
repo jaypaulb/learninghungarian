@@ -4,7 +4,7 @@ title: "I have a car: van egy autóm"
 summary: "For I have a car, Hungarian says that there is a my-car: Van egy autóm. The owner can be added: Nekem van egy autóm."
 level: A2
 skill: possessive-endings
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
@@ -50,7 +50,7 @@ blocks:
   - type: table
     lang: [en, hu, hu]
     payload:
-      headers: ["Person", "I have a car …", "I have no car …"]
+      headers: ["Person", "Has a car", "Has no car"]
       handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
       audioColumns: [1, 2]
       rows:
