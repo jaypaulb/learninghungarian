@@ -28,9 +28,9 @@ test('preview, agree, see assigned work and leave without sharing a profile', as
   await expect(page.getByText('Due 2030-01-22')).toBeVisible();
   const join = { code, classId, nickname: 'Sam' };
   const membership = async () => (await (await request.get('/account/export', { headers: learner })).json()).classMemberships;
-  expect((await request.post('/classes?/join', { headers: learner, form: join })).status()).toBe(400);
+  expect((await request.post('/classes?/join', { headers: { ...learner, Accept: 'text/html' }, form: join })).status()).toBe(400);
   expect((await request.post('/classes?/assign', {
-    headers: learner, form: { classId, item: 'lesson:a1-numbers', due: '2030-01-16' }
+    headers: { ...learner, Accept: 'text/html' }, form: { classId, item: 'lesson:a1-numbers', due: '2030-01-16' }
   })).status()).toBe(400);
   await page.setExtraHTTPHeaders(learner);
   await page.goto('/account');
