@@ -1,0 +1,198 @@
+id: story-folyik-a-viz
+title: "Folyik a víz!"
+titleEn: "The water is running!"
+level: A2
+series: real-life
+register: formal
+position: 6
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "vízszerelő", "folyik", "elzár", "mosogató", "csap", "vizes" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Halló, tessék!"
+    en: "Hello?"
+    speaker: b
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "tessék", g: "how can I help", lemma: "tessék" }
+  - id: s2
+    hu: "Jó napot! Szabó Éva vagyok. Vízszerelőt keresek."
+    en: "Good afternoon! This is Éva Szabó. I'm looking for a plumber."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Szabó", g: "Szabó", name: true }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Vízszerelőt", g: "plumber (object)", lemma: "vízszerelő", parts: ["Vízszerelő", "t"] }
+      - { t: "keresek", g: "I look for", lemma: "keres", parts: ["keres", "ek"] }
+  - id: s3
+    hu: "Én vagyok az. Mi a baj?"
+    en: "That's me. What's the problem?"
+    speaker: b
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "baj", g: "problem", lemma: "baj" }
+  - id: s4
+    hu: "Folyik a víz a konyhában! Már az egész padló vizes."
+    en: "There's water running in the kitchen! The whole floor is wet already."
+    speaker: a
+    tokens:
+      - { t: "Folyik", g: "flows", lemma: "folyik", parts: ["Foly", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "padló", g: "floor", lemma: "padló" }
+      - { t: "vizes", g: "wet", lemma: "vizes" }
+  - id: s5
+    hu: "Elzárta a vizet?"
+    en: "Have you turned the water off?"
+    speaker: b
+    tokens:
+      - { t: "Elzárta", g: "you turned it off (polite)", lemma: "elzár", parts: ["Elzár", "t", "a"], checked: "el (off) and the past of zár (to close): the usual word for turning off water" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+  - id: s6
+    hu: "Nem. Hol kell elzárni?"
+    en: "No. Where do I turn it off?"
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "elzárni", g: "to turn off", lemma: "elzár", parts: ["elzár", "ni"], checked: "el (off) and the infinitive of zár (to close): the usual word for turning off water" }
+  - id: s7
+    hu: "A mosogató alatt van egy csap."
+    en: "There's a stop tap under the sink."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "mosogató", g: "sink", lemma: "mosogató" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csap", g: "tap, stop tap", lemma: "csap" }
+  - id: s8
+    hu: "Egy pillanat... Megvan! Már nem folyik."
+    en: "One moment... Found it! It's not running any more."
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanat", g: "moment", lemma: "pillanat" }
+      - { t: "Megvan", g: "found it", lemma: "megvan" }
+      - { t: "Már", g: "(with nem: not any more)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "folyik", g: "flows", lemma: "folyik", parts: ["foly", "ik"] }
+  - id: s9
+    hu: "Nagyon jó. Egy óra múlva ott vagyok. Mi a címe?"
+    en: "Very good. I'll be there in an hour. What's your address?"
+    speaker: b
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "in (after)", lemma: "múlva" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címe", g: "your address (polite)", lemma: "cím", parts: ["cím", "e"] }
+  - id: s10
+    hu: "Kossuth utca nyolc, második emelet."
+    en: "Eight Kossuth Street, second floor."
+    speaker: a
+    tokens:
+      - { t: "Kossuth", g: "Kossuth", name: true }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s11
+    hu: "Kossuth utca nyolc? Én az első emeleten lakom!"
+    en: "Eight Kossuth Street? I live on the first floor!"
+    speaker: b
+    tokens:
+      - { t: "Kossuth", g: "Kossuth", name: true }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első", pos: "adj" }
+      - { t: "emeleten", g: "floor + on", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "lakom", g: "I live", lemma: "lakik", parts: ["lak", "om"] }
+  - id: s12
+    hu: "Tényleg? Ön a szomszédom?"
+    en: "Really? You're my neighbour?"
+    speaker: a
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédom", g: "my neighbour", lemma: "szomszéd", parts: ["szomszéd", "om"] }
+  - id: s13
+    hu: "Igen! És most már értem, miért vizes itt a fal!"
+    en: "Yes! And now I understand why the wall is wet here!"
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "már", g: "(with most: now)", lemma: "már" }
+      - { t: "értem", g: "I understand", lemma: "ért", parts: ["ért", "em"], pos: "verb", tags: [1sg, definite, present] }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "vizes", g: "wet", lemma: "vizes" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fal", g: "wall", lemma: "fal" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol folyik a víz?"
+      options: [ "A fürdőszobában", "A konyhában", "Az udvaron" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol van a csap?"
+      options: [ "A mosogató alatt", "Az ajtó mellett", "Az első emeleten" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor jön a vízszerelő?"
+      options: [ "Holnap reggel", "Két óra múlva", "Egy óra múlva" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A vízszerelő szerint miért vizes a fala?"
+      options: [ "Mert nála is folyik a csap.", "Mert Éva konyhájában folyt a víz.", "Mert esik az eső." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Vízszerelőt keresek.", en: "I'm looking for a plumber." }
+  - { n: 2, hu: "Folyik a víz a konyhában!", en: "There's water running in the kitchen!" }
+  - { n: 3, hu: "Hol kell elzárni?", en: "Where do I turn it off?" }
+  - { n: 4, hu: "Egy óra múlva ott vagyok.", en: "I'll be there in an hour." }
