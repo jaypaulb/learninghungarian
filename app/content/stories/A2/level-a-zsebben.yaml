@@ -1,0 +1,313 @@
+id: story-level-a-zsebben
+title: "Levél a zsebben"
+titleEn: "A letter in the pocket"
+level: A2
+series: single
+position: 0
+version: 2
+status: reviewed
+minutes: 4
+newWords: [ "zseb", "kávézó" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Réka a piacon vett egy régi kék kabátot."
+    en: "Réka bought an old blue coat at the market."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piacon", g: "market + at", lemma: "piac", parts: ["piac", "on"] }
+      - { t: "vett", g: "bought", lemma: "vesz", parts: ["ve", "tt"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+  - id: s2
+    hu: "Otthon talált egy levelet a zsebben."
+    en: "At home she found a letter in the pocket."
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "talált", g: "found", lemma: "talál", parts: ["talál", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél", parts: ["level", "et"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebben", g: "pocket + in", lemma: "zseb", parts: ["zseb", "ben"] }
+  - id: s3
+    hu: "„Kedves Vera! Vasárnap háromkor várok rád a kávézóban, a híd mellett. Piros virág lesz nálam. Feri”"
+    en: "\"Dear Vera, I'll be waiting for you in the café by the bridge on Sunday at three. I'll have a red flower with me. Feri\""
+    tokens:
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "háromkor", g: "at three", lemma: "három", parts: ["három", "kor"] }
+      - { t: "várok", g: "I'll be waiting", lemma: "vár", parts: ["vár", "ok"] }
+      - { t: "rád", g: "for you", lemma: "rá" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávézóban", g: "café + in", lemma: "kávézó", parts: ["kávézó", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "Piros", g: "red", lemma: "piros" }
+      - { t: "virág", g: "flower", lemma: "virág" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "nálam", g: "with me", lemma: "nála", parts: ["nál", "am"] }
+      - { t: "Feri", g: "Feri", name: true }
+  - id: s4
+    hu: "A levél nagyon régi volt."
+    en: "The letter was very old."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s5
+    hu: "– Ki az a Vera? – gondolta Réka. – És elment a kávézóba?"
+    en: "\"Who's this Vera?\" thought Réka. \"And did she go to the café?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: pron }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "elment", g: "went", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávézóba", g: "café + into", lemma: "kávézó", parts: ["kávézó", "ba"] }
+  - id: s6
+    hu: "Vasárnap Réka felvette a kabátot, és megkereste a kávézót."
+    en: "On Sunday Réka put on the coat and found the café."
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "felvette", g: "put on", lemma: "felvesz", parts: ["felve", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megkereste", g: "found (after looking)", lemma: "megkeres", parts: ["megkeres", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávézót", g: "café (object)", lemma: "kávézó", parts: ["kávézó", "t"] }
+  - id: s7
+    hu: "Az ablaknál egy idős férfi ült. Az asztalon egy piros virág volt."
+    en: "An old man was sitting by the window. There was a red flower on the table."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "old, elderly", lemma: "idős" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "virág", g: "flower", lemma: "virág" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s8
+    hu: "A férfi a kék kabátot nézte."
+    en: "The man was looking at the blue coat."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s9
+    hu: "– Vera? – kérdezte."
+    en: "\"Vera?\" he asked."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s10
+    hu: "– Nem, Réka vagyok – mondta a lány, és elővette a levelet. – Ön Feri?"
+    en: "\"No, I'm Réka,\" said the girl, and took out the letter. \"Are you Feri?\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővette", g: "took out", lemma: "elővesz", parts: ["előve", "tt", "e"], checked: "past tense of elővesz: elő + vette" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél", parts: ["level", "et"] }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "Feri", g: "Feri", name: true }
+  - id: s11
+    hu: "– Igen! – mondta a férfi. – Ezt én írtam, negyven éve!"
+    en: "\"Yes!\" said the man. \"I wrote this, forty years ago!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "írtam", g: "I wrote", lemma: "ír", parts: ["ír", "t", "am"] }
+      - { t: "negyven", g: "forty", lemma: "negyven" }
+      - { t: "éve", g: "years ago", lemma: "év", parts: ["év", "e"] }
+  - id: s12
+    hu: "– És Vera soha nem jött el? – kérdezte Réka szomorúan."
+    en: "\"And Vera never came?\" asked Réka sadly."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "el", g: "(part of the verb: came)", lemma: "el" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+  - id: s13
+    hu: "– De igen! – mondta Feri, és nevetett. – Ő a feleségem!"
+    en: "\"Oh yes, she did!\" said Feri, and laughed. \"She's my wife!\""
+    tokens:
+      - { t: "De", g: "(oh yes: contradicting)", lemma: "de" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségem", g: "my wife", lemma: "feleség", parts: ["feleség", "em"] }
+  - id: s14
+    hu: "Akkor jött egy idős nő, és megállt az asztalnál."
+    en: "Then an old woman came and stopped at the table."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "old, elderly", lemma: "idős" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megállt", g: "stopped", lemma: "megáll", parts: ["megáll", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "table + at", lemma: "asztal", parts: ["asztal", "nál"] }
+  - id: s15
+    hu: "– Az az én kabátom! – mondta."
+    en: "\"That's my coat!\" she said."
+    tokens:
+      - { t: "Az", g: "that", lemma: "az", pos: pron }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "I (my, stressed)", lemma: "én", pos: pron }
+      - { t: "kabátom", g: "my coat", lemma: "kabát", parts: ["kabát", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s16
+    hu: "Feri arca piros volt."
+    en: "Feri's face was red."
+    tokens:
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s17
+    hu: "– Tegnap eladtam a piacon – mondta Feri. – Nagyon régi volt."
+    en: "\"I sold it at the market yesterday,\" said Feri. \"It was very old.\""
+    tokens:
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "eladtam", g: "I sold (it)", lemma: "elad", parts: ["elad", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piacon", g: "market + at", lemma: "piac", parts: ["piac", "on"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Feri", g: "Feri", name: true }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s18
+    hu: "– De a levél a zsebben volt! – mondta Vera."
+    en: "\"But the letter was in the pocket!\" said Vera."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebben", g: "pocket + in", lemma: "zseb", parts: ["zseb", "ben"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Vera", g: "Vera", name: true }
+  - id: s19
+    hu: "Réka mosolygott, és levette a kabátot."
+    en: "Réka smiled and took off the coat."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "levette", g: "took off", lemma: "levesz", parts: ["leve", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+  - id: s20
+    hu: "– Tessék! – mondta. – A levél is itt van."
+    en: "\"Here you are!\" she said. \"The letter is here too.\""
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s21
+    hu: "Vera a zsebbe tette a levelet."
+    en: "Vera put the letter in the pocket."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebbe", g: "pocket + into", lemma: "zseb", parts: ["zseb", "be"] }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél", parts: ["level", "et"] }
+  - id: s22
+    hu: "Azóta minden vasárnap hárman ülnek az ablaknál."
+    en: "Since then the three of them have sat by the window every Sunday."
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "hárman", g: "three of them (people)", lemma: "hárman" }
+      - { t: "ülnek", g: "sit", lemma: "ül", parts: ["ül", "nek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol vette Réka a kabátot?"
+      options: [ "Egy kávézóban", "A piacon", "Az állomáson" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a zsebben?"
+      options: [ "Egy levél", "Egy virág", "Egy kulcs" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki Vera?"
+      options: [ "Réka anyja", "Feri nővére", "Feri felesége" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki adta el a kabátot?"
+      options: [ "Vera", "Feri", "Réka" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ezt én írtam.", en: "I wrote this." }
+  - { n: 2, hu: "Az az én kabátom!", en: "That's my coat!" }
+  - { n: 3, hu: "Ő a feleségem!", en: "She's my wife!" }
+  - { n: 4, hu: "Piros virág lesz nálam.", en: "I'll have a red flower with me." }

@@ -59,6 +59,17 @@ describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge to
     expect(await cards(id)).toEqual([card(0), card(1), card(2)].sort());
   });
 
+  it('leaves a word that was set aside as it is', async () => {
+    const { id } = await learner();
+    await addToDeck(id, entry);
+    const suspendedAt = new Date(0);
+    await getDb().update(userSrsState).set({ suspendedAt }).where(eq(userSrsState.userId, id));
+    await add(id);
+    const rows = await getDb().select().from(userSrsState).where(eq(userSrsState.userId, id));
+    expect(rows.filter((r) => r.suspendedAt).map((r) => r.srsItemId)).toEqual([`dict:${entry.id}`]);
+    expect(await cards(id)).toEqual([`dict:${entry.id}`, card(1), card(2)].sort());
+  });
+
   it('has one card for a word that another tab adds from the dictionary while the topic’s words are being added', async () => {
     const { id } = await learner();
     let adding: Promise<Response>;

@@ -1,0 +1,81 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: pointing-words-and-clauses
+title: "There, where; so tired that: words in pairs"
+summary: "A pointing word in one half often announces the other half: Ott lakom, ahol a busz megáll, I live where the bus stops."
+level: B2
+skill: complex-sentences
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-complex-sentences, b2-proverbs]
+related: [that-clauses, who-which-where, why-and-what-for]
+drill: drill-pointing-words-and-clauses
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ott lakom, ahol a busz megáll"
+  - "Ott lakom, ahol a busz megáll."
+  - "Arra kérlek, hogy várj"
+  - "Attól függ, hogy mikor jössz"
+  - "Aki korán kel, aranyat lel"
+  - "Hol laksz?"
+  - "Nem tudom, hol lakik"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English joins two sentences with one word: I live where the bus stops. Hungarian often
+        uses a pair. A pointing word, such as ott (there), stands in the main half, and ahol
+        (where) opens the other: Ott lakom, ahol a busz megáll. The pointing word is often left
+        out when nothing depends on it.
+  - type: prose
+    payload:
+      text: >-
+        When the part with hogy belongs to the verb, the pointing word takes the ending that the
+        verb asks for. Kér, with a person as its object, takes -ra or -re: Arra kérlek, hogy várj
+        (I am asking you to wait). Függ (depend) takes -tól or -től: Attól függ, hogy mikor jössz
+        (It depends on when you are coming).
+  - type: prose
+    payload:
+      text: >-
+        Proverbs often begin with aki, here meaning whoever, without a pointing word: Aki korán
+        kel, aranyat lel (Whoever gets up early finds gold).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["The pair", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["there, where", "Ott lakom, ahol a busz megáll.", "I live where the bus stops."]
+        - ["then, when", "Akkor gyere, amikor ráérsz!", "Come when you are free!"]
+        - ["the way, as", "Úgy csináld, ahogy mondtam!", "Do it the way I told you!"]
+        - ["as much, as", "Annyit eszem, amennyit akarok.", "I eat as much as I want."]
+        - ["the one, who", "Az nyer, aki először célba ér.", "The one who reaches the finish first wins."]
+        - ["so, that", "Olyan fáradt vagyok, hogy mindjárt elalszom.", "I'm so tired that I'm about to fall asleep."]
+        - ["for it, that", "Arra kérlek, hogy várj egy kicsit.", "I am asking you to wait a little."]
+  - type: example
+    payload:
+      hungarian: "Aki korán kel, aranyat lel."
+      english: "Whoever gets up early finds gold. (The early bird catches the worm.)"
+  - type: example
+    payload:
+      hungarian: "Attól függ, hogy mikor érkezik a vonat."
+      english: "It depends on when the train arrives."
+  - type: example
+    payload:
+      hungarian: "Arról beszéltünk, hogy hova utazzunk nyáron."
+      english: "We talked about where to travel in the summer."
+  - type: callout
+    payload:
+      text: >-
+        In everyday Hungarian hol asks a question, and ahol joins: Hol laksz? (Where do you
+        live?), but Ott lakom, ahol … In a reported question the question word stays: Nem tudom,
+        hol lakik (I don't know where she lives).

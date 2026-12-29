@@ -1,0 +1,85 @@
+id: drill-pointing-words-and-clauses
+title: "There, where the bus stops"
+skill: complex-sentences
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: ask-you-to-wait
+    ask: choice
+    hu: "___ kérlek, hogy várj egy kicsit."
+    en: "I am asking you to wait a little."
+    options: ["Arra", "Azt", "Annak"]
+    answer: "Arra"
+    why: "Kérlek has you as its object, so what I ask for takes -ra or -re: arra."
+  - id: where-bus-stops
+    ask: choice
+    hu: "Ott lakom, ___ a busz megáll."
+    en: "I live where the bus stops."
+    options: ["honnan", "ahova", "ahol"]
+    answer: "ahol"
+    why: "Ott (there) goes with ahol (where)."
+  - id: come-when-free
+    ask: choice
+    hu: "___ gyere, amikor ráérsz!"
+    en: "Come when you are free!"
+    options: ["Akkor", "Ott", "Annyi"]
+    answer: "Akkor"
+    why: "Amikor (when) goes with akkor (then)."
+  - id: as-i-told-you
+    ask: choice
+    hu: "Úgy csináld, ___ mondtam!"
+    en: "Do it the way I told you!"
+    options: ["ahogy", "hogy", "ahol"]
+    answer: "ahogy"
+    why: "Úgy (in that way) goes with ahogy (as)."
+  - id: so-tired
+    ask: choice
+    hu: "___ fáradt vagyok, hogy mindjárt elalszom."
+    en: "I'm so tired that I'm about to fall asleep."
+    options: ["Olyan", "Nagyon", "Annyi"]
+    answer: "Olyan"
+    why: "So … that: olyan …, hogy."
+  - id: first-to-finish
+    ask: choice
+    hu: "Az nyer, ___ először célba ér."
+    en: "The one who reaches the finish first wins."
+    options: ["akit", "ami", "aki"]
+    answer: "aki"
+    why: "The one who: az, aki."
+  - id: depends-when
+    ask: choice
+    hu: "___ függ, hogy mikor érkezik a vonat."
+    en: "It depends on when the train arrives."
+    options: ["Attól", "Azt", "Arra"]
+    answer: "Attól"
+    why: "Függ (depend) takes -tól or -től: attól."
+  - id: as-much-as
+    ask: choice
+    hu: "Annyit eszem, ___ akarok."
+    en: "I eat as much as I want."
+    options: ["amennyi", "annyit", "amennyit"]
+    answer: "amennyit"
+    why: "Annyit (so much) goes with amennyit (as much as)."
+  - id: early-riser
+    ask: choice
+    hu: "___ korán kel, aranyat lel."
+    en: "Whoever gets up early finds gold."
+    options: ["Ami", "Akit", "Aki"]
+    answer: "Aki"
+    why: "Whoever, as the subject: aki."
+  - id: talked-about-where
+    ask: choice
+    hu: "Arról beszéltünk, ___ hova utazzunk nyáron."
+    en: "We talked about where to travel in the summer."
+    options: ["hogy", "ami", "mert"]
+    answer: "hogy"
+    why: "Arról (about it) points to the part with hogy."

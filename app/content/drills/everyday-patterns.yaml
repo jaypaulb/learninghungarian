@@ -1,0 +1,84 @@
+id: drill-everyday-patterns
+title: "You are right!"
+skill: idioms
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: anna-is-right
+    ask: choice
+    hu: "Teljesen ___ van, Anna."
+    en: "You are quite right, Anna."
+    options: ["igazad", "igaz", "igazam"]
+    answer: "igazad"
+    why: "You are right: igazad van, with the your ending."
+  - id: not-in-the-mood
+    ask: choice
+    hu: "Nincs ___ főzni."
+    en: "I don't feel like cooking."
+    options: ["kedve", "kedvem", "kedved"]
+    answer: "kedvem"
+    why: "I feel like it: kedvem van, with the my ending."
+  - id: need-a-pen
+    ask: choice
+    hu: "Szükségem van egy ___."
+    en: "I need a pen."
+    options: ["tollat", "toll", "tollra"]
+    answer: "tollra"
+    why: "With szükségem van, what you need takes -ra or -re."
+  - id: fed-up-with-rain
+    ask: choice
+    hu: "Elegem van ___."
+    en: "I am fed up with the rain."
+    options: ["az esőt", "az esőre", "az esőből"]
+    answer: "az esőből"
+    why: "With elegem van, what you are fed up with takes -ból or -ből."
+  - id: miss-you
+    ask: choice
+    hu: "Nagyon ___. Mikor jössz haza?"
+    en: "I miss you very much. When are you coming home?"
+    options: ["hiányzom", "hiányzik", "hiányzol"]
+    answer: "hiányzol"
+    why: "The one who is not there is the subject: you, so hiányzol."
+  - id: peter-likes
+    ask: choice
+    hu: "Péternek nagyon ___ ez a film."
+    en: "Péter likes this film very much."
+    options: ["tetszik", "szereti", "szeret"]
+    answer: "tetszik"
+    why: "With Péternek: tetszik. The film is the subject."
+  - id: passed-exam
+    ask: choice
+    hu: "Végre ___ a vizsga!"
+    en: "I have passed the exam at last!"
+    options: ["sikerültél", "sikerült", "sikerültem"]
+    answer: "sikerült"
+    why: "The exam is the subject: sikerült."
+  - id: racking-brains
+    ask: choice
+    hu: "Egész nap ezen ___ a fejem."
+    en: "I've been racking my brains over this all day."
+    options: ["töröm", "töri", "töröd"]
+    answer: "töröm"
+    why: "I am the one who does it: töröm a fejem."
+  - id: does-not-matter
+    ask: choice
+    hu: "___, hova megyünk, csak menjünk már!"
+    en: "It doesn't matter where we go, let's just go!"
+    options: ["Mindig", "Mindenki", "Mindegy"]
+    answer: "Mindegy"
+    why: "It doesn't matter: mindegy."
+  - id: lot-to-do
+    ask: choice
+    hu: "Ma sok ___ van, nem érek rá."
+    en: "I have a lot to do today; I'm not free."
+    options: ["dolga", "dolgom", "dolgod"]
+    answer: "dolgom"
+    why: "I have a lot to do: sok dolgom van, with the my ending."

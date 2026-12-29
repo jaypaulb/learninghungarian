@@ -194,6 +194,8 @@ A review card is one row of `user_srs_state`: a learner, an item, a skill, a mod
 
 Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first time it is reviewed, and keeps its old due date until then. Old rows all say `text`, although listening and speaking exercises wrote some of them. The two cannot be separated after the fact, so they stay as they are, and new audio answers get a row of their own. That happens only for items with audio to play: a grammar item in a listening exercise stays a `text` card.
 
+`scheduleReview` also sets a card aside (`suspended_at`) at a wrong answer from its eighth lapse on, and gives an item with audio a card by ear once its text card holds for a week. Whatever lists due cards must leave set-aside items out with `notSetAside`. A card by ear needs a recording of exactly its text (`heardAsWritten`), and the numbers Today and `/review` show come from `dueToday`.
+
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
@@ -225,7 +227,10 @@ If `app/drizzle/` conflicts:
 
 ## Pages and caching
 
-A page of a signed-in learner has their address in it (the root layout). `app/src/hooks.server.ts` therefore sends every HTML answer to a signed-in request with `Cache-Control: private, no-store`, unless the route sets that header itself. Do not set it page by page. An endpoint that answers with something about the learner sets it itself, as `/api/word` does.
+The root layout includes the learner's address. `app/src/hooks.server.ts` overrides route headers with
+`private, no-store` on signed-in responses and any response setting a cookie. Only successful visitor HTML
+for the lesson, story, dictionary and grammar routes in `PUBLIC_PAGES` gets shared caching, varying by cookie.
+Keep personalised routes out of that list. See the [runbook](runbooks/hal-deploy.md#caching-proxy-owner-step).
 
 ## Without a connection
 
@@ -261,6 +266,12 @@ So:
 - **Then the whole page is loaded again**, which also ends anything the old page had queued, unless a text field has been changed. In that case the learner gets a notice first, and loads the page themselves. If a page holds something else that is lost on a reload, such as a conversation, put `data-unsaved` on its element while it does.
 
 The endpoint still checks `locals.user`. Answer events keep their `accountId`, because they can be stored and sent from a later page.
+
+## Temporary test files
+
+Use `mkdtempSync(join(tmpdir(), 'descriptive-name-'))` for a test's files. Vitest and Playwright share a setup script that gives each run its own `lh-tests-*` directory under the system temporary directory. They remove it after the workers finish, including on test failure. Keep failure reports outside that directory.
+
+`scripts/verify.sh` puts all steps under one `lh-verify-*` directory in `$TMPDIR` (normally `/tmp`). It counts entries in its private temporary directory before and after the tests, fails if any remain, and removes its directory on exit, including on interrupt. A forced kill can leave that run's directory behind.
 
 ## Adding a test
 

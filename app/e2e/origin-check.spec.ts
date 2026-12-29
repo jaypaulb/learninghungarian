@@ -221,6 +221,16 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       return { ...c, body: { srsItemId, skill, modality, direction, result: 'correct' } };
     }
   ],
+  ['/account?/reviewCap', () => learner('/account?/reviewCap', form({ cap: '12' }))],
+  [
+    '/review?/retry',
+    async () => {
+      const c = await learner('/review?/retry', form({ id: 'vocab:szia' }), 303);
+      await own({ ...c, path: '/api/attempts', body: answer });
+      await sql('UPDATE user_srs_state SET suspended_at = now() WHERE user_id = $1', [(await exported(c.headers!)).user.id]);
+      return c;
+    }
+  ],
   [
     '/api/speech',
     () => {

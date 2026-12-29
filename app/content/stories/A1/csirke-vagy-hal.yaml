@@ -1,0 +1,201 @@
+id: story-csirke-vagy-hal
+title: "Csirke vagy hal?"
+titleEn: "Chicken or fish?"
+level: A1
+series: real-life
+register: formal
+position: 1
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "tessék", "étvágy" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Jó estét! Tessék, itt egy szabad asztal."
+    en: "Good evening! Here you are. Here's a free table."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+  - id: s2
+    hu: "Jó estét! Köszönöm. Van ma leves?"
+    en: "Good evening! Thank you. Is there any soup today?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+  - id: s3
+    hu: "Ma sajnos nincs leves. De van csirke és hal."
+    en: "Unfortunately there is no soup today. But there is chicken and fish."
+    speaker: b
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "csirke", g: "chicken", lemma: "csirke" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hal", g: "fish", lemma: "hal" }
+  - id: s4
+    hu: "Milyen a hal?"
+    en: "What is the fish like?"
+    speaker: a
+    tokens:
+      - { t: "Milyen", g: "what ... like", lemma: "milyen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal" }
+  - id: s5
+    hu: "Nagyon finom. És a csirke is jó."
+    en: "Very tasty. And the chicken is good too."
+    speaker: b
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csirke", g: "chicken", lemma: "csirke" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s6
+    hu: "Akkor halat kérek. És egy salátát."
+    en: "Then I'll have the fish. And a salad."
+    speaker: a
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "halat", g: "fish (object)", lemma: "hal", parts: ["hal", "at"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "salátát", g: "salad (object)", lemma: "saláta", parts: ["salátá", "t"] }
+  - id: s7
+    hu: "Mit iszik?"
+    en: "What would you like to drink?"
+    speaker: b
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "iszik", g: "you drink (polite)", lemma: "iszik", parts: ["isz", "ik"] }
+  - id: s8
+    hu: "Egy pohár vizet kérek."
+    en: "A glass of water, please."
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pohár", g: "glass", lemma: "pohár" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s9
+    hu: "Tessék, itt a hal, a saláta és a víz. Jó étvágyat!"
+    en: "Here you are: the fish, the salad and the water. Enjoy your meal!"
+    speaker: b
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "saláta", g: "salad", lemma: "saláta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
+  - id: s10
+    hu: "Köszönöm! Nagyon finom ez a hal!"
+    en: "Thank you! This fish is very tasty!"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hal", g: "fish", lemma: "hal" }
+  - id: s11
+    hu: "Kér egy sütit is?"
+    en: "Would you like some cake too?"
+    speaker: b
+    tokens:
+      - { t: "Kér", g: "would you like (polite)", lemma: "kér" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sütit", g: "cake (object)", lemma: "süti", parts: ["süti", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s12
+    hu: "Nem, köszönöm. Hm... Milyen süti van?"
+    en: "No, thank you. Hm... What cakes are there?"
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "Milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "süti", g: "cake", lemma: "süti" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s13
+    hu: "Almás süti és palacsinta."
+    en: "Apple cake and pancakes."
+    speaker: b
+    tokens:
+      - { t: "Almás", g: "apple (adj.)", lemma: "almás" }
+      - { t: "süti", g: "cake", lemma: "süti" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "palacsinta", g: "pancake", lemma: "palacsinta" }
+  - id: s14
+    hu: "Akkor két palacsintát kérek!"
+    en: "Then I'll have two pancakes!"
+    speaker: a
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "palacsintát", g: "pancake (object)", lemma: "palacsinta", parts: ["palacsintá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the woman order as her main course?"
+      options: [ "Chicken and soup", "Fish and a salad", "Soup and a salad" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does she not have soup?"
+      options: [ "There is none today.", "She does not like it.", "It is cold." ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does she order to drink?"
+      options: [ "Tea", "Coffee", "Water" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What happens at the end?"
+      options: [ "She pays and goes home.", "She says no to cake, then asks for two pancakes.", "The waiter brings the wrong cake." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Van ma leves?", en: "Is there any soup today?" }
+  - { n: 2, hu: "Egy pohár vizet kérek.", en: "A glass of water, please." }
+  - { n: 3, hu: "Jó étvágyat!", en: "Enjoy your meal!" }
+  - { n: 4, hu: "Milyen a hal?", en: "What is the fish like?" }

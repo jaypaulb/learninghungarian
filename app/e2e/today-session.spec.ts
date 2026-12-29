@@ -173,7 +173,9 @@ test('a summary that could not be fetched can be asked for again, and the wait i
   mode = 'lose';
   await bar(page).getByRole('link', { name: 'Finish' }).click();
   await expect(page.getByRole('alert')).toContainText('Your answers are saved');
-  const [{ activeMs }] = await daily(page);
+  // Summed: a session that crosses midnight (UTC) is two day rows.
+  const stored = async () => (await daily(page)).reduce((sum: number, d: { activeMs: number }) => sum + d.activeMs, 0);
+  const activeMs = await stored();
   await page.evaluate(() => {
     const now = Date.now;
     Date.now = () => now() + 3 * 60_000; // the learner waits
@@ -182,7 +184,8 @@ test('a summary that could not be fetched can be asked for again, and the wait i
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByTestId('session-summary')).toContainText('No answers this time');
   await expect(page.getByTestId('session-summary')).toContainText('5 minutes of study');
-  expect((await daily(page))[0]).toMatchObject({ minutes: 5, activeMs });
+  expect(await stored()).toBe(activeMs);
+  expect(Math.floor(activeMs / 60_000)).toBe(5);
 });
 
 test('a step in an area that is switched off since is left out', async ({ page }) => {

@@ -1,0 +1,81 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: everyday-patterns
+title: "You are right, I need it, I miss you: patterns to learn whole"
+summary: "Some everyday phrases are built in another way than in English: Igazad van (you are right), Szükségem van rá (I need it), Hiányzol (I miss you)."
+level: B2
+skill: idioms
+version: 1
+status: reviewed
+sources:
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-idioms, b2-sayings]
+related: [to-have, to-and-for-someone, possessive-endings]
+drill: drill-everyday-patterns
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Igazad van"
+  - "Szükségem van rá"
+  - "Igazam van"
+  - "Szükségem van"
+  - "elegem van"
+  - "Annának tetszik a film"
+  - "Töröm a fejem"
+  - "Töröd a fejed"
+  - "Hiányzol nekem"
+  - "Hiányzom neked?"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Where English uses be, need or feel like, Hungarian often says that you have something.
+        The ending on the noun shows who: Igazam van (I am right), Igazad van (You are right).
+        Szükségem van (I need) goes with -ra, -re, and elegem van (I am fed up) with -ból, -ből.
+  - type: prose
+    payload:
+      text: >-
+        Sometimes the sentence is turned round. With tetszik (please), sikerül (succeed) and
+        hiányzik (be missing) the thing is the subject, and the person takes -nak, -nek: Annának
+        tetszik a film (Anna likes the film).
+  - type: prose
+    payload:
+      text: >-
+        Many sayings also change with the person, both in the verb and in the ending of the noun:
+        Töröm a fejem (I am racking my brains, literally breaking my head), Töröd a fejed (you are
+        racking yours).
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["I", "You (te)", "Meaning of the first"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
+      rows:
+        - ["Igazam van.", "Igazad van.", "I am right."]
+        - ["Szükségem van segítségre.", "Szükséged van segítségre.", "I need help."]
+        - ["Elegem van ebből.", "Eleged van ebből.", "I am fed up with this."]
+        - ["Van kedvem táncolni.", "Van kedved táncolni.", "I feel like dancing."]
+        - ["Nekem tetszik ez a kép.", "Neked tetszik ez a kép.", "I like this picture."]
+        - ["Töröm a fejem.", "Töröd a fejed.", "I am racking my brains."]
+  - type: example
+    payload:
+      hungarian: "Nagyon hiányzol."
+      english: "I miss you very much."
+  - type: example
+    payload:
+      hungarian: "Nincs kedvem moziba menni."
+      english: "I don't feel like going to the cinema."
+  - type: example
+    payload:
+      hungarian: "Egész nap ezen töröm a fejem."
+      english: "I've been racking my brains over this all day."
+  - type: callout
+    payload:
+      text: >-
+        With hiányzik, the one who is not there is the subject: Hiányzol nekem (I miss you),
+        Hiányzom neked? (Do you miss me?)
