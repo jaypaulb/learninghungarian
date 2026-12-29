@@ -264,8 +264,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     const clip = (hu: string) => audioUrlFor(hu, 'f');
     await load((s) => (s.version = 200));
     const [one, two, three] = [
-      // No clip of its own: it plays the sentence that holds it.
-      { front: 'Kérek egy kávét.', back: 'A coffee, please.', audioUrl: clip('Kérek egy kávét és két almát.') },
+      { front: 'Kérek egy kávét.', back: 'A coffee, please.', audioUrl: clip('Kérek egy kávét.') },
       { front: 'Ez a kávé nagyon finom!', back: 'This coffee is very tasty!', audioUrl: clip('Ez a kávé nagyon finom!') },
       { front: 'Köszönöm szépen!', back: 'Thank you very much!', audioUrl: clip('Köszönöm szépen!') }
     ];
@@ -281,6 +280,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       1: one,
       2: { ...two, front: 'A kávé nagyon finom!' },
       3: { ...three, back: 'Thanks a lot!' },
+      // No clip of its own: it plays the sentence that holds it.
       4: { front: 'Két almát.', back: 'Two apples.', audioUrl: clip('Kérek egy kávét és két almát.') }
     };
     expect(await cards()).toEqual(now);

@@ -5,7 +5,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
-import { contentTypes } from './content-types.mjs';
+import { checkLessonLinks, contentTypes } from './content-types.mjs';
 import { loadManifest } from './audio-manifest.mjs';
 import { syncReviewItems } from './review-items.mjs';
 import { takeImportTurn } from './import-lock.mjs';
@@ -23,6 +23,8 @@ for (const dir of readdirSync(CONTENT_DIR).sort()) {
 }
 const includeDrafts = Boolean(process.env.IMPORT_DRAFTS);
 const found = contentTypes.map((type) => ({ type, docs: type.discover(CONTENT_DIR, { includeDrafts }) }));
+const docsOf = Object.fromEntries(found.map(({ type, docs }) => [type.name, docs]));
+checkLessonLinks(docsOf.course.lessons, docsOf);
 
 // ---- import in one transaction ----
 const pool = new pg.Pool({ connectionString });
