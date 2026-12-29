@@ -276,6 +276,7 @@ const course = {
 
     for (const l of lessons) {
       // Skill tags change nothing the learner sees, so they stay out of the hash: tagging needs no version bump.
+      // `links` are out as well: a new story must not make every lesson that names it a new version.
       const hashed = l.exercises.map((/** @type {{ skills?: string[] }} */ { skills, ...ex }) => ex);
       const hash = contentHash({ blocks: l.blocks, exercises: hashed, srsItems: l.srsItems });
       const existing = await client.query(
@@ -290,16 +291,16 @@ const course = {
       const provenance = { ...l.provenance, contentHash: hash };
       await client.query(
         `INSERT INTO lessons (id, module_id, position, title, objectives, prerequisites, skill_tags,
-                              status, content_version, sources, provenance, estimated_minutes)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+                              status, content_version, sources, provenance, estimated_minutes, links)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
          ON CONFLICT (id) DO UPDATE SET module_id=$2, position=$3, title=$4, objectives=$5,
            prerequisites=$6, skill_tags=$7, status=$8, content_version=$9, sources=$10,
-           provenance=$11, estimated_minutes=$12`,
+           provenance=$11, estimated_minutes=$12, links=$13`,
         [
           l.id, l.moduleId, l.position, l.title,
           JSON.stringify(l.objectives), JSON.stringify(l.prerequisites), JSON.stringify(l.skills),
           l.status, l.version, JSON.stringify(l.sources), JSON.stringify(provenance),
-          l.minutes ?? null
+          l.minutes ?? null, JSON.stringify(l.links)
         ]
       );
 
@@ -1550,6 +1551,27 @@ const writing = {
 
 /** @type {ContentType[]} */
 export const contentTypes = [course, cultural, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
+
+/**
+ * Throws on a lesson whose `links` name something that is not there, or, unless the lesson is a draft itself,
+ * something that is not published, or a drill of sound pairs. Checked on the files, so it also holds where drafts are not imported.
+ * @param {{ file: string, status: string, links: Record<string, string[]> }[]} lessons
+ * @param {Record<string, { id: string, status: string, retired?: boolean, frames?: { ask: string }[] }[]>} docs what each content type found, by its name
+ */
+export function checkLessonLinks(lessons, docs) {
+  for (const { file, status, links } of lessons) {
+    for (const [kind, ids] of Object.entries(links)) {
+      for (const id of ids) {
+        const target = docs[kind].find((d) => d.id === id);
+        if (!target) throw new Error(`${file}: links.${kind}: there is no "${id}"`);
+        if (status !== 'draft' && (target.status === 'draft' || target.retired))
+          throw new Error(`${file}: links.${kind}: "${id}" is not published (draft or retired)`);
+        if (target.frames?.some(hasPairs))
+          throw new Error(`${file}: links.${kind}: "${id}" is a drill of sound pairs, closed until native speakers have confirmed its clips`);
+      }
+    }
+  }
+}
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {

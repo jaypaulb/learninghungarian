@@ -12,6 +12,7 @@
   const grammar = !isSwitchedOff('/grammar');
   const dictionary = !isSwitchedOff('/dictionary');
   const read = !isSwitchedOff('/read');
+  const speaking = !isSwitchedOff('/speak');
 
   let { data } = $props();
   // Also needs the language service, which a site may run without.
@@ -20,6 +21,8 @@
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ...(read || grammar || practice || speaking ? [['keep-going', 'After a lesson']] : []),
+    ['downloads', 'Printing and downloads'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
@@ -40,7 +43,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['cultural-mock', 'Mock exams for the cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-writing', 'Writing in a mock exam'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -117,6 +120,35 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if read || grammar || practice || speaking}
+    {#snippet keepGoing()}
+      <p>
+        After its last exercise a lesson may have “Keep going”: what to do next on the same topic. A card is there
+        only when we have something that fits the lesson, so some lessons have fewer cards than others.
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        {#if read}<li><strong>Read</strong>: a story that uses what the lesson taught.</li>{/if}
+        {#if grammar}<li><strong>Look it up</strong>: the page of the grammar guide with the rule.</li>{/if}
+        {#if practice}<li><strong>Practise</strong>: a short round of questions on the point.</li>{/if}
+        {#if speaking}<li><strong>Speak</strong>: an everyday situation to act out.</li>{/if}
+      </ul>
+    {/snippet}
+    <!-- The picture has all four cards, so it is shown only where all four can appear. -->
+    {@render section('keep-going', read && grammar && practice && speaking ? 'keep-going' : '', 'The end of the lesson on the accusative: cards with a story, a grammar page, a drill and a conversation.', keepGoing)}
+  {/if}
+
+  {#snippet downloads()}
+    <p>
+      Press “Print” on a lesson{#if grammar} or a grammar page{/if} to print it or save it as a PDF.
+      The exercises have space for your answers. The answer key starts on a page of its own.
+    </p>
+    <p>
+      Open <a href="/data" class={link}>Downloads</a> for word lists, example sentences and course guides.
+      The <a href="/data/anki" class={link}>Anki decks</a> have vocabulary cards for each level from A1 to B2.
+    </p>
+  {/snippet}
+  {@render section('downloads', '', '', downloads)}
 
   {#if $page.data.dictionary}
     {#snippet words()}
@@ -558,8 +590,21 @@
       <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
       Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
       in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
-      account for any of this. The mock exams at the end of the page are sat signed in, against the clock and in Hungarian only. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
-      plan is for this exam, the Today page leads you to the next topic.
+      account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      plan is for this exam, the Today page leads you to the next topic, and to the mock exams once you have read every story.
+    </p>
+  {/snippet}
+  {#snippet culturalMock()}
+    <p>
+      There are five <a href="/exams/cultural-knowledge#mocks" class={link}>mock exams</a> for the cultural knowledge exam,
+      sat signed in. As in the real exam, you have 60 minutes for 12 questions, two on each topic, and pass with 16 of 30
+      points. The types of question are our own choice, because the official ones are not published.
+    </p>
+    <p>
+      While you sit one, everything in it is in Hungarian and nothing tells you whether an answer is right. Finish with
+      “<span lang="hu">Befejezem a vizsgát</span>” (I finish the exam), then “<span lang="hu">Igen, befejezem</span>” (yes, I
+      finish). The result is in English: your points, whether you passed, and why each answer is right. No question comes
+      up in two of the mocks.
     </p>
     {#if data.citizenship}
       <p>
@@ -573,7 +618,7 @@
       reach and your exam date, and save. The lessons, stories, grammar pages and mock exams that are left are spread
       over the weeks until then, with the last two weeks kept for mocks while any is left (the date can be at most 1,095
       days ahead), and the page says about how many minutes a day
-      that takes. After a placement test, only the lessons from your starting level on are counted. You can change or remove
+      that takes. If that is more than an hour a day, it names the first date that would do. After a placement test, only the lessons from your starting level on are counted. You can change or remove
       the plan at any time.
     </p>
   {/snippet}
@@ -586,6 +631,7 @@
   {#if !isSwitchedOff('/exams')}
     {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
     {@render section('cultural-knowledge', 'cultural-topic', 'A topic of the cultural knowledge exam: its stories and its word list.', culturalKnowledge)}
+    {@render section('cultural-mock', 'cultural-mock', 'A cultural knowledge mock exam being sat: the time left and the first questions, in Hungarian.', culturalMock)}
     {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
     <div class="mt-3 leading-relaxed">{@render examPace()}</div>
     <picture>
@@ -598,8 +644,20 @@
     <p>
       <a href="/exams" class={link}>Mock exams</a> are timed practice papers, sat signed in. Each section has its
       own countdown, which keeps running if you close the page. Answers are saved as you give them, and at zero
-      the section is handed in as it stands.
+      the section is handed in as it stands. A finished section cannot be opened again.
     </p>
+    <p>
+      There are three papers each at A2, B1 and B2 in the format of the ECL exam, with reading, writing, listening and
+      speaking, and two short samples that show how it works. They are our own texts: Magyarul is not connected to ECL.
+      A recording plays only as often as it says beside it, and a short answer needs its accents right.
+    </p>
+    <p>
+      You see which answers were right only at the end. The result gives your points for each section, says whether each
+      pass rule is met, and explains every question. The exam’s own page keeps your past attempts. A result is practice, not proof of a
+      level.
+    </p>
+  {/snippet}
+  {#snippet examWriting()}
     <p>
       In a writing section, type each text under the list of points to cover; the letter buttons give the accents,
       and the word count shows how far you are. When AI marking is on, your texts are sent to an AI provider after
@@ -609,14 +667,15 @@
     </p>
   {/snippet}
   {#if !isSwitchedOff('/exams')}
-    {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
+    {@render section('exams', 'exam-hub', 'The exams page: links to the exam guide and the study plan, then the mock exams with their levels.', exams)}
+    {@render section('exam-writing', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', examWriting)}
   {/if}
 
   {#snippet speakingExam()}
     <p>
       A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
       and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
-      type; what was heard is put in the box for you to correct first. Only what you type, correct or confirm as what
+      type; what was heard is put in the box for you to correct first. {#if data.recordingNotice}{data.recordingNotice}{/if} Only what you type, correct or confirm as what
       you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
       your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
       When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself

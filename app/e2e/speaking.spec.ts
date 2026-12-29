@@ -76,10 +76,10 @@ for (const provider of ['whisper', 'elevenlabs']) {
         await page.goto(`${url}/${path}`);
         const notice = page.getByText('We send your recording to ElevenLabs to turn it into text and do not keep it.');
         if (provider === 'elevenlabs') {
-          await expect(notice).toHaveCount(path === 'about' ? 2 : 1);
+          await expect(notice).toHaveCount(2); // About: lessons and mock exams. Help: speaking and the mock exam's speaking part.
           await expect(notice.first()).toBeVisible();
           await expect(page.getByText('text on this site’s own server')).toHaveCount(0);
-          if (path === 'help') await shots(page, '419', 'privacy', notice);
+          if (path === 'help') await shots(page, '419', 'privacy', notice.first());
         } else {
           await expect(notice).toHaveCount(0);
           if (path === 'about') {

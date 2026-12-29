@@ -1,6 +1,6 @@
 # What the site may say about exams, and what it may not
 
-Last checked: 2026-12-28
+Last checked: 2026-12-29
 
 Pages about exams use only statements from the first list. Copy the sense, keep the date where one is given, and link the source. Tags point to the source lists in `cultural-knowledge-exam.md` (C), `ecl.md` (E), `origo.md` (O) and `citizenship.md` (Z), where every address has the date it was read.
 
