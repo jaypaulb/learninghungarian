@@ -1,0 +1,184 @@
+id: story-hol-a-jegy
+title: "Hol a jegy?"
+titleEn: "Where is the ticket?"
+level: A1
+series: real-life
+register: formal
+position: 5
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "vágány", "balra", "jobbra", "oda-vissza" ]
+newGrammar: [ "sublative" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Egy jegyet kérek Szegedre."
+    en: "Good afternoon! A ticket to Szeged, please."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "jegyet", g: "ticket (object)", lemma: "jegy", parts: ["jegy", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "Szegedre", g: "Szeged + to", name: true }
+  - id: s2
+    hu: "Jó napot! Oda-vissza?"
+    en: "Good afternoon! A return ticket?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Oda-vissza", g: "there and back", lemma: "oda-vissza" }
+  - id: s3
+    hu: "Nem, csak oda. Mikor indul a vonat?"
+    en: "No, just one way. When does the train leave?"
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "oda", g: "there", lemma: "oda" }
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "indul", g: "leaves", lemma: "indul" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+  - id: s4
+    hu: "Tíz perc múlva."
+    en: "In ten minutes."
+    speaker: b
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "in (after)", lemma: "múlva" }
+  - id: s5
+    hu: "Tíz perc? Jaj! És hol van a vonat?"
+    en: "Ten minutes? Oh no! And where is the train?"
+    speaker: a
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonat", g: "train", lemma: "vonat" }
+  - id: s6
+    hu: "Második vágány. Itt balra."
+    en: "Platform two. To your left."
+    speaker: b
+    tokens:
+      - { t: "Második", g: "second", lemma: "második" }
+      - { t: "vágány", g: "track", lemma: "vágány" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "balra", g: "to the left", lemma: "balra" }
+  - id: s7
+    hu: "Második vágány, balra. Köszönöm szépen!"
+    en: "Platform two, to the left. Thank you very much!"
+    speaker: a
+    tokens:
+      - { t: "Második", g: "second", lemma: "második" }
+      - { t: "vágány", g: "track", lemma: "vágány" }
+      - { t: "balra", g: "to the left", lemma: "balra" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "szépen", g: "very much", lemma: "szépen" }
+  - id: s8
+    hu: "Elnézést! És a jegy?"
+    en: "Excuse me! And the ticket?"
+    speaker: b
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jegy", g: "ticket", lemma: "jegy" }
+  - id: s9
+    hu: "Ó, a jegy! Köszönöm!"
+    en: "Oh, the ticket! Thank you!"
+    speaker: a
+    tokens:
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jegy", g: "ticket", lemma: "jegy" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s10
+    hu: "Szívesen. Jó utat!"
+    en: "You're welcome. Have a good journey!"
+    speaker: b
+    tokens:
+      - { t: "Szívesen", g: "you're welcome", lemma: "szívesen" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "utat", g: "journey (object)", lemma: "út", parts: ["ut", "at"] }
+  - id: s11
+    hu: "Köszönöm! Második vágány, jobbra!"
+    en: "Thank you! Platform two, to the right!"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Második", g: "second", lemma: "második" }
+      - { t: "vágány", g: "track", lemma: "vágány" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+  - id: s12
+    hu: "Nem jobbra! Balra! És itt van egy táska is!"
+    en: "Not to the right! To the left! And there's a bag here too!"
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+      - { t: "Balra", g: "to the left", lemma: "balra" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "táska", g: "bag", lemma: "táska" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s13
+    hu: "Jaj, a táska! Ön nagyon kedves!"
+    en: "Oh, the bag! You are very kind!"
+    speaker: a
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táska", g: "bag", lemma: "táska" }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What kind of ticket does the woman want?"
+      options: [ "One way", "Return", "A monthly pass" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "When does the train leave?"
+      options: [ "In two minutes", "In ten minutes", "At ten o'clock" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which way is the train?"
+      options: [ "Left", "Right", "Straight on" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What two things does she almost leave behind?"
+      options: [ "The ticket and the bag", "The bag and the phone", "The ticket and the coat" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Egy jegyet kérek Szegedre.", en: "A ticket to Szeged, please." }
+  - { n: 2, hu: "Mikor indul a vonat?", en: "When does the train leave?" }
+  - { n: 3, hu: "Oda-vissza?", en: "A return ticket?" }
+  - { n: 4, hu: "Jó utat!", en: "Have a good journey!" }
