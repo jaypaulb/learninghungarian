@@ -21,6 +21,19 @@ describe('check-config.mjs', () => {
     expect(stdout).not.toContain('admin@example.com');
   });
 
+  it('checks speech settings without printing the key', () => {
+    const check = (settings: Record<string, string>) => run({ ...nyolc, environment: { ...nyolc.environment, ...settings } });
+    const paid = { STT_PROVIDER: 'elevenlabs', ELEVENLABS_API_KEY: 'test-only', STT_MONTHLY_SECONDS: '10' };
+    const { status, stdout } = check(paid);
+    expect(status, stdout).toBe(0);
+    expect(stdout).not.toContain('test-only');
+    expect(check({ ...paid, STT_MONTHLY_SECONDS: '0' }).status).toBe(0);
+    expect(check({ ...paid, STT_MONTHLY_SECONDS: '-1' }).status).toBe(1);
+    expect(check({ ...paid, ELEVENLABS_API_KEY: '' }).status).toBe(1);
+    expect(check({ STT_PROVIDER: 'mock' }).status).toBe(1);
+    expect(check({ STT_BASE_URL: 'http://localhost' }).status).toBe(0);
+  });
+
   it.each([
     'http://magyarul.example.com',
     `${SITE}/`,

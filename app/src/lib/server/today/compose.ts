@@ -65,7 +65,7 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
     steps.push({ ...step, minutes: seconds / 60 });
     left -= seconds;
   };
-  const speech = speechAvailable();
+  const speech = await speechAvailable();
 
   const { today } = await dueToday(userId);
   const due = Math.min(today, Math.floor((left * REVIEW_SHARE) / REVIEW));

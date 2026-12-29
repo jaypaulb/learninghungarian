@@ -1,0 +1,186 @@
+id: story-elso-osztaly
+title: "Első osztály"
+titleEn: "First grade"
+level: A2
+series: real-life
+register: formal
+position: 8
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "beiratkozik", "kerület", "szünet", "óvoda" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! A fiam szeptemberben kezdi az iskolát. Itt lehet beiratkozni?"
+    en: "Good afternoon! My son starts school in September. Can we enrol here?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fiam", g: "my son", lemma: "fiú", parts: ["fi", "am"] }
+      - { t: "szeptemberben", g: "September + in", lemma: "szeptember", parts: ["szeptember", "ben"] }
+      - { t: "kezdi", g: "starts it", lemma: "kezd", parts: ["kezd", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolát", g: "school (object)", lemma: "iskola", parts: ["iskolá", "t"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "lehet", g: "it is possible", lemma: "lehet", pos: "verb" }
+      - { t: "beiratkozni", g: "to enrol", lemma: "beiratkozik", parts: ["beiratkoz", "ni"], checked: "the infinitive of beiratkozik (to enrol), the usual word for signing up for a school" }
+  - id: s2
+    hu: "Jó napot! Igen, itt. Mi a fia neve?"
+    en: "Good afternoon! Yes, here. What is your son's name?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fia", g: "your son (polite)", lemma: "fiú", parts: ["fi", "a"] }
+      - { t: "neve", g: "his name", lemma: "név", parts: ["nev", "e"] }
+  - id: s3
+    hu: "Nagy Bence."
+    en: "Bence Nagy."
+    speaker: a
+    tokens:
+      - { t: "Nagy", g: "Nagy", name: true }
+      - { t: "Bence", g: "Bence", name: true }
+  - id: s4
+    hu: "Hány éves?"
+    en: "How old is he?"
+    speaker: b
+    tokens:
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+  - id: s5
+    hu: "Hat. Márciusban volt a születésnapja."
+    en: "Six. His birthday was in March."
+    speaker: a
+    tokens:
+      - { t: "Hat", g: "six", lemma: "hat" }
+      - { t: "Márciusban", g: "March + in", lemma: "március", parts: ["Március", "ban"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "születésnapja", g: "his birthday", lemma: "születésnap", parts: ["születésnap", "ja"] }
+  - id: s6
+    hu: "Itt laknak a kerületben?"
+    en: "Do you live here in the district?"
+    speaker: b
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "laknak", g: "you live (polite, plural)", lemma: "lakik", parts: ["lak", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kerületben", g: "district + in", lemma: "kerület", parts: ["kerület", "ben"] }
+  - id: s7
+    hu: "Igen, a Virág utcában, az iskola mellett."
+    en: "Yes, in Virág Street, next to the school."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Virág", g: "Virág", name: true, checked: "the name of a street, Virág utca (Flower Street)" }
+      - { t: "utcában", g: "street + in", lemma: "utca", parts: ["utcá", "ban"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+      - { t: "mellett", g: "next to", lemma: "mellett" }
+  - id: s8
+    hu: "Nagyon jó. Beszél már magyarul?"
+    en: "Very good. Does he speak Hungarian yet?"
+    speaker: b
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Beszél", g: "he speaks", lemma: "beszél" }
+      - { t: "már", g: "yet, already", lemma: "már" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyarul" }
+  - id: s9
+    hu: "Igen, az óvodában tanult magyarul."
+    en: "Yes, he learned Hungarian at nursery school."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "óvodában", g: "nursery school + in", lemma: "óvoda", parts: ["óvodá", "ban"] }
+      - { t: "tanult", g: "he learned", lemma: "tanul", parts: ["tanul", "t"] }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyarul" }
+  - id: s10
+    hu: "Nagyszerű. Van még kérdése?"
+    en: "Great. Do you have any more questions?"
+    speaker: b
+    tokens:
+      - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
+      - { t: "Van", g: "is", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "kérdése", g: "your question (polite)", lemma: "kérdés", parts: ["kérdés", "e"] }
+  - id: s11
+    hu: "Igen. A fiam azt kérdezi, mikor kezdődik a nyári szünet."
+    en: "Yes. My son wants to know when the summer holidays start."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fiam", g: "my son", lemma: "fiú", parts: ["fi", "am"] }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "kérdezi", g: "asks it", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "mikor", g: "when", lemma: "mikor" }
+      - { t: "kezdődik", g: "begins", lemma: "kezdődik", parts: ["kezdőd", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyári", g: "summer (adj.)", lemma: "nyári" }
+      - { t: "szünet", g: "break", lemma: "szünet" }
+  - id: s12
+    hu: "A nyári szünet? De még el sem kezdődött az iskola!"
+    en: "The summer holidays? But school hasn't even started yet!"
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nyári", g: "summer (adj.)", lemma: "nyári" }
+      - { t: "szünet", g: "break", lemma: "szünet" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "el", g: "(part of the verb: start)", lemma: "el" }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor kezdi Bence az iskolát?"
+      options: [ "Márciusban", "Szeptemberben", "Nyáron" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány éves Bence?"
+      options: [ "Hat", "Hét", "Nyolc" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol tanult Bence magyarul?"
+      options: [ "Otthon", "Az iskolában", "Az óvodában" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kérdez Bence?"
+      options: [ "Hol van az iskola?", "Mikor kezdődik a nyári szünet?", "Ki lesz a tanár?" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Itt lehet beiratkozni?", en: "Can we enrol here?" }
+  - { n: 2, hu: "A fiam szeptemberben kezdi az iskolát.", en: "My son starts school in September." }
+  - { n: 3, hu: "Van még kérdése?", en: "Do you have any more questions?" }
+  - { n: 4, hu: "Mi a fia neve?", en: "What is your son's name?" }
