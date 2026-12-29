@@ -71,10 +71,9 @@ export async function answerWhich(page: Page, address: string) {
   await expect(page.getByTestId('solution')).toBeVisible();
 }
 
-/** The same, and then says the word: a tone, because the browser of the test may have no microphone. */
-export async function sayWord(page: Page, address: string) {
-  await answerWhich(page, address);
-  await page.evaluate(() => {
+/** The open page hears a tone, because the browser of the test may have no microphone. */
+export const toneMicrophone = (page: Page) =>
+  page.evaluate(() => {
     navigator.mediaDevices.getUserMedia = async () => {
       const audio = new AudioContext();
       const tone = audio.createOscillator();
@@ -84,6 +83,11 @@ export async function sayWord(page: Page, address: string) {
       return out.stream;
     };
   });
+
+/** The same as `answerWhich`, and then says the word. */
+export async function sayWord(page: Page, address: string) {
+  await answerWhich(page, address);
+  await toneMicrophone(page);
   const step = page.getByTestId('say-it');
   await step.getByRole('button', { name: '● Record' }).click();
   await page.waitForTimeout(700); // record something

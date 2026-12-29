@@ -11,7 +11,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
-import { fakePron, sayItDrill, sayWord } from './helpers/say-it';
+import { fakePron, sayItDrill, sayWord, toneMicrophone } from './helpers/say-it';
 import { shots } from './helpers/screens';
 import { startedEarlier } from './helpers/session';
 import { rightAnswer } from './helpers/drill';
@@ -312,6 +312,7 @@ test('manual: a hint on a sentence', async ({ page }) => {
     await page.goto(`${url}/help`);
     await expect(page.getByText('The only sounds it knows in a sentence are e/é.')).toBeVisible();
     await page.goto(url + LESSON);
+    await toneMicrophone(page);
     await exercise(page, 10).getByTestId('record').click();
     await page.waitForTimeout(700); // record something
     await exercise(page, 10).getByTestId('stop').click();
