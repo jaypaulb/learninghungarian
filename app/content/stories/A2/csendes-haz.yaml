@@ -1,0 +1,201 @@
+id: story-csendes-haz
+title: "Csendes ház"
+titleEn: "A quiet building"
+level: A2
+series: real-life
+register: formal
+position: 5
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "bútor", "rezsi", "külön", "csendes", "dobol", "gitározik", "kivesz" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Tegnap telefonáltam a lakás miatt."
+    en: "Good afternoon! I phoned yesterday about the flat."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "telefonáltam", g: "I phoned", lemma: "telefonál", parts: ["telefonál", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakás", g: "flat", lemma: "lakás" }
+      - { t: "miatt", g: "about", lemma: "miatt" }
+  - id: s2
+    hu: "Jó napot! Igen, tessék. Ez a nappali."
+    en: "Good afternoon! Yes, please come in. This is the living room."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "tessék", g: "please come in", lemma: "tessék" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nappali", g: "living room", lemma: "nappali", pos: "noun" }
+  - id: s3
+    hu: "Szép nagy! Hány szoba van?"
+    en: "Nice and big! How many rooms are there?"
+    speaker: b
+    tokens:
+      - { t: "Szép", g: "nice and", lemma: "szép" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "szoba", g: "room", lemma: "szoba" }
+      - { t: "van", g: "are there", lemma: "van" }
+  - id: s4
+    hu: "Kettő. Ott a hálószoba, itt pedig a konyha."
+    en: "Two. The bedroom is over there, and the kitchen is here."
+    speaker: a
+    tokens:
+      - { t: "Kettő", g: "two", lemma: "kettő" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hálószoba", g: "bedroom", lemma: "hálószoba" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyha", g: "kitchen", lemma: "konyha" }
+  - id: s5
+    hu: "A bútor is marad?"
+    en: "Does the furniture stay too?"
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bútor", g: "furniture", lemma: "bútor" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "marad", g: "stays", lemma: "marad" }
+  - id: s6
+    hu: "Igen, az ágy, az asztal és a szekrény is marad."
+    en: "Yes, the bed, the table and the wardrobe all stay."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágy", g: "bed", lemma: "ágy" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szekrény", g: "wardrobe", lemma: "szekrény" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "marad", g: "stays", lemma: "marad" }
+  - id: s7
+    hu: "Nagyon jó. A rezsi benne van az árban?"
+    en: "Very good. Are the bills included in the price?"
+    speaker: b
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "rezsi", g: "bills", lemma: "rezsi" }
+      - { t: "benne", g: "in it (included)", lemma: "ő" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "árban", g: "price + in", lemma: "ár", parts: ["ár", "ban"] }
+  - id: s8
+    hu: "Nem, azt külön kell fizetni."
+    en: "No, you have to pay those separately."
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "külön", g: "separately", lemma: "külön" }
+      - { t: "kell", g: "have to", lemma: "kell" }
+      - { t: "fizetni", g: "to pay", lemma: "fizet", parts: ["fizet", "ni"] }
+  - id: s9
+    hu: "Értem. És csendes a ház?"
+    en: "I see. And is the building quiet?"
+    speaker: b
+    tokens:
+      - { t: "Értem", g: "I see", lemma: "ért", parts: ["Ért", "em"], pos: "verb", tags: [1sg, definite, present] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "csendes", g: "quiet", lemma: "csendes" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "ház", g: "building", lemma: "ház" }
+  - id: s10
+    hu: "Nagyon csendes. A szomszéd néni nyolcvanéves."
+    en: "Very quiet. The lady next door is eighty."
+    speaker: a
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "csendes", g: "quiet", lemma: "csendes" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "néni", g: "lady (older)", lemma: "néni" }
+      - { t: "nyolcvanéves", g: "eighty years old", lemma: "nyolcvanéves", checked: "nyolcvan (eighty) and éves (years old): two simple words, so they are written as one" }
+  - id: s11
+    hu: "De mi ez a zene?"
+    en: "But what's that music?"
+    speaker: b
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zene", g: "music", lemma: "zene" }
+  - id: s12
+    hu: "Ó, ő az. Minden délután dobol."
+    en: "Oh, that's her. She plays the drums every afternoon."
+    speaker: a
+    tokens:
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "délután", g: "afternoon", lemma: "délután", pos: "noun" }
+      - { t: "dobol", g: "plays the drums", lemma: "dobol" }
+  - id: s13
+    hu: "Dobol? Nagyszerű! Én gitározom. Kiveszem a lakást!"
+    en: "The drums? Great! I play the guitar. I'll take the flat!"
+    speaker: b
+    tokens:
+      - { t: "Dobol", g: "plays the drums", lemma: "dobol" }
+      - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "gitározom", g: "I play the guitar", lemma: "gitározik", parts: ["gitároz", "om"] }
+      - { t: "Kiveszem", g: "I'll rent it", lemma: "kivesz", parts: ["Kivesz", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakást", g: "flat (object)", lemma: "lakás", parts: ["lakás", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány szoba van a lakásban?"
+      options: [ "Egy", "Kettő", "Három" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi marad a lakásban?"
+      options: [ "A bútor", "A zongora", "Semmi" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kell külön fizetni?"
+      options: [ "A bútort", "A konyhát", "A rezsit" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért örül a férfi a végén?"
+      options: [ "Mert a szomszéd is zenél.", "Mert a ház nagyon csendes.", "Mert a lakás olcsó." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Tegnap telefonáltam a lakás miatt.", en: "I phoned yesterday about the flat." }
+  - { n: 2, hu: "A bútor is marad?", en: "Does the furniture stay too?" }
+  - { n: 3, hu: "A rezsi benne van az árban?", en: "Are the bills included in the price?" }
+  - { n: 4, hu: "Kiveszem a lakást!", en: "I'll take the flat!" }
