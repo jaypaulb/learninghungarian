@@ -80,12 +80,12 @@
         </ul>
         {#if f.places.length === 0}<p class="mt-2 text-sm text-text-muted">The content no longer has this sentence.</p>{/if}
         <div class="mt-2 flex flex-wrap gap-2">
-          <form method="POST" action="?/settle" use:enhance>
+          <form method="POST" action="?/settle" {@attach enhance()}>
             <input type="hidden" name="id" value={f.id} />
             <button class="min-h-11 rounded-md border border-line px-3 text-sm">Settled (take off this list)</button>
           </form>
           {#if f.places.length}
-            <form method="POST" action="?/again" use:enhance>
+            <form method="POST" action="?/again" {@attach enhance()}>
               <input type="hidden" name="hash" value={f.hash} />
               <input type="hidden" name="state" value={f.state} />
               <button class="min-h-11 rounded-md border border-line px-3 text-sm">Ask again (set the answers aside)</button>
@@ -116,7 +116,7 @@
           {#if a.audioUrl}<span class="block break-all text-sm text-text-muted">clip {a.audioUrl}</span>{/if}
           <span class="text-xs font-semibold uppercase text-text-muted">{a.verdict === 'ok' ? 'confirmed' : 'flagged'}</span>
         </span>
-        <form method="POST" action="?/again" use:enhance>
+        <form method="POST" action="?/again" {@attach enhance()}>
           <input type="hidden" name="hash" value={a.hash} />
           <input type="hidden" name="state" value={a.state} />
           <button class="min-h-11 rounded-md border border-line px-3 text-sm">Ask again</button>

@@ -26,7 +26,7 @@
 
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { isSwitchedOff } from '$lib/features';
 
   let {
@@ -50,10 +50,10 @@
   async function look() {
     // A word of a learner's own text is never put into an address.
     if (ready) return void (answer = ready);
-    if (!$page.data.dictionary) return;
+    if (!page.data.dictionary) return;
     const query = new URLSearchParams({ form: word, context, offset: String(offset) }).toString();
     // Per account, though a change of account loads the page anew.
-    const key = `${$page.data.user?.id ?? ''} ${query}`;
+    const key = `${page.data.user?.id ?? ''} ${query}`;
     failure = '';
     answer = cache.get(key) ?? null;
     if (answer) return;
@@ -171,7 +171,7 @@
   {#if reading.level}
     <p><span class="rounded-full bg-info-tint px-2 py-0.5 text-xs font-semibold text-info-strong">Level {reading.level}</span> <span class="text-xs">our estimate</span></p>
   {/if}
-  {#if $page.data.user && reading.entryId !== null && !reading.formOf}
+  {#if page.data.user && reading.entryId !== null && !reading.formOf}
     <WordActions entryId={reading.entryId} hasMeaning={reading.glosses.length > 0} />
   {/if}
   {#if reading.entryPath && !isSwitchedOff(reading.entryPath)}
@@ -203,7 +203,7 @@
   {#if gloss}
     <span id="{id}-gloss" class="block text-base text-text-strong" data-testid="story-gloss">Here: <strong>{gloss}</strong></span>
   {/if}
-  {#if $page.data.dictionary || ready}
+  {#if page.data.dictionary || ready}
   <span class="block {gloss ? 'mt-2 border-t border-line pt-2' : ''}" aria-live="polite">
     {#if failure}
       <p class="text-error">{failure}</p>

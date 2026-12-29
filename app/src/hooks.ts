@@ -1,4 +1,4 @@
-import type { Reroute } from '@sveltejs/kit';
+import type { Reroute } from '@sveltejs/kit/hooks';
 import { isSwitchedOff } from '$lib/features';
 
 // The one guard for areas that are switched off: their address, and everything under it, answers

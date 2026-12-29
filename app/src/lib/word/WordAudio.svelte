@@ -10,7 +10,7 @@
 
 {#if media.audio}<HeadwordAudio {word} audio={media.audio} />{/if}
 {#if media.example}
-  {@const e = media.example}
+  {const e = $derived(media.example)}
   <div class="space-y-1 border-l-2 border-line pl-2" data-testid="example">
     <p class="text-text-strong"><span lang="hu">{e.hu}</span></p>
     {#if e.audio}<p><AudioButton src={e.audio} label="Hear the example" /></p>{/if}

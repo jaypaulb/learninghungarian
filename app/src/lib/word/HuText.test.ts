@@ -1,9 +1,8 @@
 import { render } from 'svelte/server';
-import { readable } from 'svelte/store';
 import { describe, expect, it, vi } from 'vitest';
 import HuText from './HuText.svelte';
 
-vi.mock('$app/stores', () => ({ page: readable({ data: { dictionary: true } }) }));
+vi.mock('$app/state', () => ({ page: { data: { dictionary: true } } }));
 vi.mock('$app/navigation', () => ({ beforeNavigate: () => {} }));
 
 const text = 'A korona 1978 óta van itt.';

@@ -68,6 +68,19 @@ const held = (page: Page) =>
     return all;
   });
 
+test('a browser that refuses the service worker explains why saving failed', async ({ page }) => {
+  const errors: Error[] = [];
+  page.on('pageerror', (error) => errors.push(error));
+  await page.addInitScript(() => {
+    navigator.serviceWorker.register = async () => { throw new Error('registration blocked'); };
+  });
+  await page.goto(LESSON);
+  await box(page).getByRole('button', { name: /Save for offline/ }).click();
+  await expect(box(page)).toContainText('This browser cannot save pages.');
+  await expect(box(page).getByRole('button', { name: /Save for offline/ })).toBeEnabled();
+  expect(errors).toEqual([]);
+});
+
 test('a visitor saves a story, and reads and hears it without a connection', { tag: '@a11y' }, async ({ page, context }) => {
   await page.goto(STORY);
   await expect(box(page).getByRole('button', { name: /^Save for offline \(\d+\.\d MB\)$/ })).toBeEnabled();

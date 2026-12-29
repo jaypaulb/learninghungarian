@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { t } from '$lib/i18n';
   import Verdict from './Verdict.svelte';
   import HuText from '$lib/word/HuText.svelte';
@@ -8,8 +9,9 @@
   type Gap = { before: string; answer: string; after: string; translation?: string };
   let { payload, langs = {}, help, onResult }: { payload: { intro?: string; gaps: Gap[] }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
-  let values = $state<string[]>(payload.gaps.map(() => ''));
-  let results = $state<(AnswerClass | null)[]>(payload.gaps.map(() => null));
+  const initialGaps = untrack(() => payload.gaps);
+  let values = $state<string[]>(initialGaps.map(() => ''));
+  let results = $state<(AnswerClass | null)[]>(initialGaps.map(() => null));
 
   function check(i: number) {
     results[i] = classifyAnswer(values[i], payload.gaps[i].answer);
@@ -41,7 +43,7 @@
         <!-- The finished line, to tap its words: only once every gap is right, as a line can hold the
              answer to another gap. A gap can split a word (almá + t), so the halves are never tappable. -->
         {#if results.every((r) => r === 'correct')}
-          {@const [, speaker = '', said] = /^([A-Z]: )?(.*)$/s.exec(dialogueSentence(gap))!}
+          {const [, speaker = '', said] = $derived(/^([A-Z]: )?(.*)$/s.exec(dialogueSentence(gap))!)}
           <p class="mt-1" data-testid="line">{speaker}<span lang="hu"><HuText text={said} /></span></p>
         {/if}
         {#if gap.translation}<p lang={help} class="text-xs italic text-text-muted">{gap.translation}</p>{/if}

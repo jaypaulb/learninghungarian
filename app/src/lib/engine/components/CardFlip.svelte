@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import { tick } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import type { AnswerClass } from '$lib/engine/validate';
   import type { SelfGrade } from '$lib/engine/scheduler';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
@@ -18,7 +18,7 @@
   let saved = $state<HTMLParagraphElement>();
   async function grade(result: AnswerClass, selfGraded?: SelfGrade) {
     graded = true;
-    onResult?.(result, { ...newAnswerEvent($page.data.user?.id), selfGraded });
+    onResult?.(result, { ...newAnswerEvent(page.data.user?.id), selfGraded });
     await tick();
     saved?.focus();
   }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import StatusBadge from '$lib/content/StatusBadge.svelte';
   import { address, LENGTHS, SERIES, STRETCH_BELOW, type Filters } from '$lib/read/library';
   import Meta from '$lib/seo/Meta.svelte';
@@ -34,11 +34,11 @@
             '@type': 'Course',
             name: s.title,
             description: `A Hungarian story at level ${s.level}: ${s.titleEn}`,
-            url: new URL(`/read/${s.id}`, $page.url.origin).href,
+            url: new URL(`/read/${s.id}`, page.url.origin).href,
             inLanguage: 'hu',
             educationalLevel: s.level,
             isAccessibleForFree: true,
-            provider: { '@type': 'Organization', name: 'Magyarul', url: $page.url.origin }
+            provider: { '@type': 'Organization', name: 'Magyarul', url: page.url.origin }
           }
         }))
       }
@@ -81,7 +81,7 @@
         <div class="flex flex-wrap items-center gap-2 text-sm">
           <span class="w-14 text-text-muted">{row.label}</span>
           {#each [[null, 'All'] as const, ...row.choices] as [value, label] (label)}
-            {@const on = data.filters[row.key] === value}
+            {const on = $derived(data.filters[row.key] === value)}
             <a
               href={address({ ...data.filters, [row.key]: value })}
               aria-current={on ? 'true' : undefined}

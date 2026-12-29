@@ -2,8 +2,7 @@
   import { isSwitchedOff } from '$lib/features';
   import { ACCOUNT_COOKIE } from '$lib/account-marker';
   import Meta from '$lib/seo/Meta.svelte';
-  import { enhance } from '$app/forms';
-  import type { SubmitFunction } from '@sveltejs/kit';
+  import { enhance, type SubmitFunction } from '$app/forms';
   import { invalidateAll } from '$app/navigation';
   import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
   import { onMount, tick } from 'svelte';
@@ -103,7 +102,7 @@
     <p class="mt-1 text-sm text-text-muted">
       The most review cards you are asked in one day. The longest overdue come first, and the rest wait.
     </p>
-    <form method="POST" action="?/reviewCap" use:enhance={() => ({ update }) => update({ reset: false })} class="mt-4 flex flex-wrap items-end gap-3">
+    <form method="POST" action="?/reviewCap" {@attach enhance(() => ({ update }) => update({ reset: false }))} class="mt-4 flex flex-wrap items-end gap-3">
       <label class="block text-sm font-semibold text-text">
         Reviews a day
         <input
@@ -139,11 +138,11 @@
         <form
           method="POST"
           action="?/confirm"
-          use:enhance={() => async ({ update }) => {
+          {@attach enhance(() => async ({ update }) => {
             confirmProblem = '';
             await update();
             await focusNote();
-          }}
+          })}
           class="mt-4 flex flex-wrap items-end gap-3"
         >
           <input type="hidden" name="username" autocomplete="username" value={data.user.email} />
@@ -192,7 +191,7 @@
               >
             </span>
             {#if data.confirmed}
-              <form method="POST" action="?/removePasskey" use:enhance={reload}>
+              <form method="POST" action="?/removePasskey" {@attach enhance(reload)}>
                 <input type="hidden" name="id" value={p.id} />
                 <button
                   aria-label="Remove {p.name}"
@@ -254,7 +253,7 @@
         {data.codesLeft ? `You have ${data.codesLeft} unused ${data.codesLeft === 1 ? 'code' : 'codes'}. Creating new ones stops the old ones.` : 'You have no codes yet.'}
       </p>
       {#if data.confirmed}
-        <form method="POST" action="?/recoveryCodes" use:enhance={reload} class="mt-4">
+        <form method="POST" action="?/recoveryCodes" {@attach enhance(reload)} class="mt-4">
           <button class="min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint"
             >Create recovery codes</button
           >
@@ -269,7 +268,7 @@
     <p class="mt-1 text-sm text-text-muted">
       The Today page shows your minutes against the goal. <a href="/progress" class="text-action underline">Your progress</a>
     </p>
-    <form method="POST" action="?/goal" use:enhance={() => async ({ update }) => update({ reset: false })} class="mt-4 flex flex-wrap items-end gap-3">
+    <form method="POST" action="?/goal" {@attach enhance(() => async ({ update }) => update({ reset: false }))} class="mt-4 flex flex-wrap items-end gap-3">
       <label class="block text-sm font-semibold text-text">
         Minutes a day
         <select name="minutes" value={data.goal} class="mt-1 block min-h-11 rounded-md border border-line bg-card px-3 text-base font-normal">

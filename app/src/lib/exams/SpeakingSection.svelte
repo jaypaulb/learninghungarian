@@ -258,7 +258,7 @@
 <svelte:window onkeydown={(e) => e.key === 'Escape' && confirming && confirmFinish(false)} />
 
 {#snippet microphone()}
-  {@const recording = phase === 'recording'}
+  {const recording = $derived(phase === 'recording')}
   <button
     type="button"
     class={recording ? `${button} bg-error text-on-action` : secondary}

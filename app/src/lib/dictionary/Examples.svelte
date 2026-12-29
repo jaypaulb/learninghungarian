@@ -1,6 +1,6 @@
 <!-- Example sentences of a word. The licence asks for the whole credit beside every one, in both languages. -->
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import type { WordSection } from '$lib/server/dict/page';
@@ -23,13 +23,13 @@
       <p class="italic text-text">{example.en}</p>
       {#if i === 0 && example.audio}<p class="mt-1"><AudioButton src={example.audio} label="Hear the example" /></p>{/if}
       <SentenceCredit {example} />
-      {#if $page.data.user}
+      {#if page.data.user}
         <FeedbackForm small label="Report this sentence" context="About the example {example.sourceUrl} on {entryPath(lemma)}: " />
       {/if}
     </li>
   {/each}
 </ul>
-{#if !$page.data.user}
+{#if !page.data.user}
   <p class="text-sm text-text-muted">
     Volunteers wrote these sentences. Is one wrong or unsuitable? <a href="/login" class="font-semibold text-action underline">Sign in</a> to report it.
   </p>

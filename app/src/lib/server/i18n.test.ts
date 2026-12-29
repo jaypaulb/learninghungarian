@@ -7,7 +7,7 @@ import { passwordError } from './auth/credentials';
 import { PASSWORD_MIN } from './auth/password';
 import { chosenLanguage, contentTexts, courseTexts, languageChoice, pageLanguage, titlesOf, translatorFor } from './i18n';
 
-vi.mock('$env/dynamic/public', () => ({ env: { PUBLIC_FEATURES: 'languages' } }));
+vi.mock('$app/env/public', () => ({ PUBLIC_FEATURES: 'languages' }));
 
 describe('the interface', () => {
   const t = translator('xx', { Send: 'S!', 'Step {n} of {total}': '{total}/{n}', '{n} reviews': { one: '{n} one', other: '{n} many' } });

@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { enhance } from '$app/forms';
-  import type { SubmitFunction } from '@sveltejs/kit';
+  import { enhance, type SubmitFunction } from '$app/forms';
   import Meta from '$lib/seo/Meta.svelte';
-  import { env } from '$env/dynamic/public';
+  import * as env from '$app/env/public';
 
   let { data, form } = $props();
   let busy = $state(false);
@@ -95,7 +94,7 @@
         {/if}
       </div>
 
-      <form method="POST" {action} use:enhance={send} class="mt-4">
+      <form method="POST" {action} {@attach enhance(send)} class="mt-4">
         <input type="hidden" name="item" value={data.item.id} />
         <input type="hidden" name="state" value={data.item.state} />
         <button name="verdict" value="ok" disabled={busy} class="{big} bg-success text-on-action hover:bg-success-strong">
@@ -109,7 +108,7 @@
       </form>
 
       {#if isClip}
-      <form method="POST" {action} use:enhance={send} class="mt-3 space-y-3">
+      <form method="POST" {action} {@attach enhance(send)} class="mt-3 space-y-3">
         <input type="hidden" name="item" value={data.item.id} />
         <input type="hidden" name="state" value={data.item.state} />
         <button name="verdict" value="fix" disabled={busy} class="{big} border-2 border-action-line bg-card text-action-hover">
@@ -126,7 +125,7 @@
         <summary class="{big} cursor-pointer list-none border-2 border-action-line bg-card text-center text-action-hover">
           {@render label('Javítás kell', 'Needs a correction')}
         </summary>
-        <form method="POST" {action} use:enhance={send} class="mt-3 space-y-3">
+        <form method="POST" {action} {@attach enhance(send)} class="mt-3 space-y-3">
           <input type="hidden" name="item" value={data.item.id} />
           <input type="hidden" name="state" value={data.item.state} />
           <input type="hidden" name="verdict" value="fix" />
@@ -158,7 +157,7 @@
   {/if}
 
   {#if data.last}
-    <form method="POST" action="?/undo{query}" use:enhance={send} class="mt-6 border-t border-line pt-3 text-sm">
+    <form method="POST" action="?/undo{query}" {@attach enhance(send)} class="mt-6 border-t border-line pt-3 text-sm">
       <input type="hidden" name="id" value={data.last.id} />
       <p class="text-text-muted">
         <span lang="hu">Utolsó válasza</span> (your last answer): {#if data.last.choice}<span lang="hu">{USUAL[data.last.choice]}</span> ({data.last.choice}){:else}<span lang="hu">{data.last.verdict === 'ok' ? 'Jó' : 'Javítás kell'}</span>{/if},

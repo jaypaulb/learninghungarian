@@ -1,5 +1,5 @@
-import type { Readable } from 'svelte/store';
-import { page } from '$app/stores';
+import { toStore, type Readable } from 'svelte/store';
+import { page } from '$app/state';
 import { english, translator, type Translate } from './translator';
 
 export * from './translator';
@@ -18,7 +18,7 @@ export const isTranslated = ({ route, error }: { route: { id: string | null }; e
 export const t: Readable<Translate> = {
   subscribe(run) {
     let last: unknown = NaN;
-    return page.subscribe(({ data }) => {
+    return toStore(() => page.data).subscribe((data) => {
       if (data.messages !== last) run((last = data.messages) ? translator(data.lang, data.messages) : english);
     });
   }

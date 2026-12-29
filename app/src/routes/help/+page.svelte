@@ -2,7 +2,7 @@
   // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { isSwitchedOff, LANGUAGES, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
@@ -24,10 +24,10 @@
     ...(data.hints?.sentences.length ? [['say-sentence', 'A hint on a sentence you said']] : []),
     ...(read || grammar || practice || speaking ? [['keep-going', 'After a lesson']] : []),
     ['downloads', 'Printing and downloads'],
-    ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
+    ...(page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
     ['theme', 'Light and dark themes'],
-    ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
+    ...(page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ...(LANGUAGES ? [['language', 'Explanations in another language']] : []),
@@ -172,7 +172,7 @@
   {/snippet}
   {@render section('downloads', 'downloads', 'The Downloads page: a link to the Anki decks, then the files with words and example sentences and their licences.', downloads)}
 
-  {#if $page.data.dictionary}
+  {#if page.data.dictionary}
     {#snippet words()}
       <p>
         In a lesson, tap a Hungarian word with a dotted line under it: in the examples, in the word tables, and in
@@ -245,7 +245,7 @@
     </p>
   {/snippet}
   {@render section('theme', 'theme', 'The Theme menu at the bottom of the page, set to Dark.', theme)}
-  {#if $page.data.dictionary}
+  {#if page.data.dictionary}
     {#snippet saveWord()}
       <p>
         Signed in, the box of a tapped word{#if dictionary} and a word’s page in the dictionary have{:else} has{/if} two

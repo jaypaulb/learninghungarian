@@ -59,13 +59,13 @@
       {:else}
         <p class="mt-4">That date has passed. Choose a new one below, or remove the plan.</p>
       {/if}
-      <form method="POST" action="?/remove" use:enhance class="mt-4">
+      <form method="POST" action="?/remove" {@attach enhance()} class="mt-4">
         <button class="text-sm text-action underline">Remove the plan</button>
       </form>
     </section>
   {/if}
 
-  <form method="POST" action="?/save" use:enhance={() => ({ update }) => update({ reset: false })} class="mt-8 max-w-sm space-y-4">
+  <form method="POST" action="?/save" {@attach enhance(() => ({ update }) => update({ reset: false }))} class="mt-8 max-w-sm space-y-4">
     <h2 class="text-lg font-semibold text-text-strong">{data.plan ? 'Change the plan' : 'Make a plan'}</h2>
     <div>
       <label for="exam">Exam</label>

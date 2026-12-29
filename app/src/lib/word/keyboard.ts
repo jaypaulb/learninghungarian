@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Whether words are buttons, one Tab stop each. Off by default: a page then reads and tabs as plain

@@ -1,7 +1,7 @@
 <script lang="ts">
   // After a sound pair: the learner says the word, and may get one hint. No mark, and nothing is kept.
   import { onDestroy } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
@@ -79,7 +79,7 @@
 
 <section aria-label="Say it" class="mt-4 rounded-lg border border-line p-4" data-testid="say-it">
   <p bind:this={heading} tabindex="-1" class="font-semibold text-text-strong">Now say it: <span lang="hu">{word.hu}</span></p>
-  {#if !$page.data.user}
+  {#if !page.data.user}
     {@render needsAccount()}
   {:else}
     <div class="mt-2 flex flex-wrap items-center gap-3">

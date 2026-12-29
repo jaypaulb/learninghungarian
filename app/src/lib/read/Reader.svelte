@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { SvelteSet } from 'svelte/reactivity';
   import { EVENTS, track } from '$lib/analytics';
   import { blocksOf, defaultMode, paragraphsOf, repeatedDash, senseKey, wordKey, type Mode } from '$lib/engine/reader';
@@ -160,7 +160,7 @@
     );
     node.dataset.sentence = String(index);
     observer.observe(node);
-    return { destroy: () => observer?.unobserve(node) };
+    return () => observer?.unobserve(node);
   }
 
   // ---- looking at a hidden meaning ----
@@ -199,7 +199,7 @@
 
   /** The looks first, as they would have been sent. Throws if this browser keeps nothing. */
   async function keepForLater(end: Record<string, unknown>) {
-    const accountId = $page.data.user!.id;
+    const accountId = page.data.user!.id;
     let at = Date.now();
     for (const body of unsent) await keep({ eventId: body.eventId, accountId, url: '/api/words/reveal', body, at: at++ });
     unsent.length = 0;
@@ -280,7 +280,7 @@
 
 {#snippet listen(index: number, inText = false)}
   {#if sentences[index].audioUrl}
-    {@const playing = audio.playing && audio.current === index}
+    {const playing = $derived(audio.playing && audio.current === index)}
     <button
       type="button"
       class="{inText ? 'absolute -top-1 left-0' : 'relative mr-2'} grid h-8 w-8 place-items-center rounded-full bg-action-tint text-action after:absolute after:-inset-1.5 after:content-[''] hover:bg-action-line disabled:opacity-60"
@@ -405,7 +405,7 @@
       <li
         id={sentence.sid}
         tabindex="-1"
-        use:watch={sentence.index}
+        {@attach (node) => watch(node, sentence.index)}
         aria-current={audio.current === sentence.index || undefined}
         class="relative -mx-4 scroll-mb-8 scroll-mt-4 px-4 py-4 first:rounded-t-xl last:rounded-b-xl aria-[current]:bg-action-line/50 md:-mx-6 md:px-6"
       >
@@ -414,8 +414,8 @@
           {@render listen(sentence.index)}
           {#if sentence.speaker}<span class="pt-1">{@render speaker(sentence.speaker)}</span>{/if}
           {#each sentence.blocks as block, n}
-            {@const id = `${sentence.sid}-w${n}`}
-            {@const g = block.token.g}
+            {const id = $derived(`${sentence.sid}-w${n}`)}
+            {const g = $derived(block.token.g)}
             {#if hides(block)}
               <button
                 type="button"
@@ -454,11 +454,11 @@
     {#each paragraphsOf(sentences) as paragraph (paragraph[0].sid)}
       {@render picture(paragraph[0].image)}
       <p>
-        {#each paragraph as sentence, i (sentence.sid)}{@const skip = repeatedDash(sentence, paragraph[i - 1])}{#if sentence.speaker !== paragraph[i - 1]?.speaker}{@render speaker(sentence.speaker)}{/if}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
+        {#each paragraph as sentence, i (sentence.sid)}{const skip = $derived(repeatedDash(sentence, paragraph[i - 1]))}{#if sentence.speaker !== paragraph[i - 1]?.speaker}{@render speaker(sentence.speaker)}{/if}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
             id={sentence.sid}
             tabindex="-1"
             lang="hu"
-            use:watch={sentence.index}
+            {@attach (node) => watch(node, sentence.index)}
             aria-current={audio.current === sentence.index || undefined}
             class="scroll-mb-8 scroll-mt-4 rounded aria-[current]:bg-action-line/50 {covered(sentence.index) ? 'bg-line [&>*]:invisible' : ''}"
             ><HuText text={sentence.hu.slice(skip)} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at + skip)?.token.g} spoken={spokenStretch(sentence.index, skip)} /></span></span

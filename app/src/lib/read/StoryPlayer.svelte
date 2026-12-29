@@ -25,7 +25,7 @@
 
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { env } from '$env/dynamic/public';
+  import * as env from '$app/env/public';
   import { savedHere } from '$lib/offline/status';
   import type { Times } from '$lib/server/stories/timings';
   import { spokenAt } from './timings';

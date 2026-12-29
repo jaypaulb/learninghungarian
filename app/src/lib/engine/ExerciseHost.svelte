@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import InEnglish from '$lib/content/InEnglish.svelte';
   import { textLangs } from '../../../scripts/i18n.mjs';
   import type { AnswerClass } from '$lib/engine/validate';
@@ -57,7 +57,7 @@
   const langs = $derived(textLangs(exercise));
   const help = $derived($t.of(exercise.textLang));
   // `answer` is what the learner gave. A flashcard has none, so it is never explained.
-  function report(r: AnswerClass, event = newAnswerEvent($page.data.user?.id), answer?: string) {
+  function report(r: AnswerClass, event = newAnswerEvent(page.data.user?.id), answer?: string) {
     const saved = Promise.resolve(onResult?.(exercise.id, r, event));
     mistake = r === 'correct' || answer === undefined ? null : { answer, result: r, saved };
   }

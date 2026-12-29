@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import InEnglish from '$lib/content/InEnglish.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
@@ -23,7 +23,7 @@
     inLanguage: 'en',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', category: 'Free' },
-    provider: { '@type': 'Organization', name: 'Magyarul', url: $page.url.origin }
+    provider: { '@type': 'Organization', name: 'Magyarul', url: page.url.origin }
   }}
 />
 
@@ -43,8 +43,8 @@
   </p>
 
   {#each data.tiers as tier}
-    {@const all = tier.modules.flatMap((m) => m.lessons)}
-    {@const done = all.filter((l) => l.progress === 'completed').length}
+    {const all = $derived(tier.modules.flatMap((m) => m.lessons))}
+    {const done = $derived(all.filter((l) => l.progress === 'completed').length)}
     <section class="mt-8 scroll-mt-4" id={tier.tier}>
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text">{tier.tier}</h2>

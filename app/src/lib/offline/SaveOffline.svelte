@@ -2,8 +2,8 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import { onMount, untrack } from 'svelte';
-  import { page } from '$app/stores';
-  import { env } from '$env/dynamic/public';
+  import { page } from '$app/state';
+  import * as env from '$app/env/public';
   import { NOBODY } from '$lib/account-marker';
   import { OFFLINE } from '$lib/features';
   import { voice, type Voice } from '$lib/voice';
@@ -28,7 +28,7 @@
   let saved = $state.raw<SavedPage>();
   let progress = $state('');
   let failure = $state('');
-  const owner = $derived($page.data.accountMarker ?? NOBODY);
+  const owner = $derived(page.data.accountMarker ?? NOBODY);
   // In the other voice it is saved again. `f` keeps every address as it is stored, which is what a page with fixed voices plays.
   const asked = $derived<Voice>(oneVoice ? 'f' : $voice);
   /** This page is that copy, shown by the worker, which says above it that it is in another language (fallback.ts). */

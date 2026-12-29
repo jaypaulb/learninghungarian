@@ -5,7 +5,7 @@ import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { POST } from '../../routes/language/+server';
 import { chosenLanguage, syncShownLanguage } from './i18n';
 
-vi.mock('$env/dynamic/public', () => ({ env: { PUBLIC_FEATURES: 'languages' } }));
+vi.mock('$app/env/public', () => ({ PUBLIC_FEATURES: 'languages' }));
 
 describe.skipIf(!process.env.DATABASE_URL)('POST /language', () => {
   let user: { id: string };

@@ -1,11 +1,7 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-
 // Serves the pages the learner saved (src/lib/offline) when there is no connection. Nothing else is kept
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
-import { build, version } from '$service-worker';
+import { version } from '$app/env';
+import { immutable } from '$app/manifest';
 import { all, FILES, SHELL } from '$lib/offline/db';
 import { askPage, fallbackPage, SAVED_ANSWER, SAVED_FOR, SAVED_IN, savedPage } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
@@ -14,7 +10,7 @@ const worker = self as unknown as ServiceWorkerGlobalScope;
 
 const MINE = SHELL + version;
 // Not the pictures of the manual, which are ten times the rest.
-const shell = build.filter((file) => /\.(js|css|woff2)$/.test(file));
+const shell = immutable.map(({ path }) => '/' + path).filter((file) => /\.(js|css|woff2)$/.test(file));
 const icons = ['/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png'];
 /** A saved page is shown when the site takes longer than this, as on a train. */
 const PATIENCE = 5000;

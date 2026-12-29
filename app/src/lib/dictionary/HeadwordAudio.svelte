@@ -10,7 +10,7 @@
 <span class="flex flex-wrap items-center gap-2">
   <AudioButton src={audio.src} label="Hear {word}" />
   {#if audio.credit}
-    {@const c = audio.credit}
+    {const c = $derived(audio.credit)}
     <span class="text-xs text-text-muted" data-testid="recording-credit">
       Recording: <a href={c.sourceUrl} class="underline">{c.author}</a>,
       {#if licenceUrl(c.licence)}<a href={licenceUrl(c.licence)} rel="license" class="underline">{c.licence}</a>{:else}{c.licence}{/if}

@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
 const env: Record<string, string> = {};
-vi.mock('$env/dynamic/public', () => ({ env }));
+vi.mock('$app/env/public', () => ({
+  get PUBLIC_UMAMI_URL() { return env.PUBLIC_UMAMI_URL; },
+  get PUBLIC_UMAMI_SITE_ID() { return env.PUBLIC_UMAMI_SITE_ID; }
+}));
 const { track, lessonCounter, EVENTS } = await import('./analytics');
 
 function browser(doNotTrack: string | null = null) {

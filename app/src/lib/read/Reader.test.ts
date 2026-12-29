@@ -1,9 +1,8 @@
 import { render } from 'svelte/server';
-import { readable } from 'svelte/store';
 import { describe, expect, it, vi } from 'vitest';
 import Reader from './Reader.svelte';
 
-vi.mock('$app/stores', () => ({ page: readable({ data: {}, url: new URL('http://localhost/read/x') }) }));
+vi.mock('$app/state', () => ({ page: { data: {}, url: new URL('http://localhost/read/x') } }));
 vi.mock('$app/navigation', () => ({ beforeNavigate: () => {}, afterNavigate: () => {}, goto: () => {}, invalidateAll: () => {} }));
 // The player stands before the text, so what it says here is what the text is rendered with.
 vi.mock('./StoryPlayer.svelte', () => ({

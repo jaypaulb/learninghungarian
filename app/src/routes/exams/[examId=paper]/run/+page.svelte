@@ -2,7 +2,7 @@
   import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import LateNotice from '$lib/exams/LateNotice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { minutesLabel } from '$lib/engine/exam-rules';
   import { EXAM_NOTES } from '$lib/exams/labels';
   import ExamSection from '$lib/exams/ExamSection.svelte';
@@ -45,18 +45,18 @@
     {/if}
     <div class="mt-4">
       {#key data.attempt.sectionId}
-        {@const running = data.attempt.running}
+        {const running = $derived(data.attempt.running)}
         {#if running.talk}
           <SpeakingSection
             examId={data.paper.id}
             attemptId={data.attempt.id}
-            accountId={$page.data.user!.id}
+            accountId={page.data.user!.id}
             section={running.section}
             remainingMs={running.remainingMs}
             talk={running.talk}
           />
         {:else}
-          <ExamSection examId={data.paper.id} attemptId={data.attempt.id} accountId={$page.data.user!.id} {...running} lang={hungarian ? 'hu' : undefined} />
+          <ExamSection examId={data.paper.id} attemptId={data.attempt.id} accountId={page.data.user!.id} {...running} lang={hungarian ? 'hu' : undefined} />
         {/if}
       {/key}
     </div>

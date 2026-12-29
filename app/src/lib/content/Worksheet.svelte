@@ -18,7 +18,7 @@
 
 <div lang={$t.own} class="hidden print:block">
   {#if (printing.current || preview) && exercises.length}
-    {@const questions = exercises.map((e) => ({ ...question(e, $t), textLang: e.textLang, help: $t.of(e.textLang) }))}
+    {const questions = $derived(exercises.map((e) => ({ ...question(e, $t), textLang: e.textLang, help: $t.of(e.textLang) })))}
     <h2 class="mt-5 text-lg font-semibold">{$t('Practice')}</h2>
     <ol class="list-decimal pl-6">
       {#each questions as q}

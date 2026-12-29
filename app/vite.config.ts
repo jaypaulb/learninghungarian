@@ -1,9 +1,12 @@
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { readdirSync, readFileSync } from 'node:fs';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
 import { parse } from 'yaml';
 import { interfaceTexts } from './scripts/i18n.mjs';
 
+const browserTargets = ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'];
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 /** What the service worker says without a connection, by language: only the texts of that one file. */
 const fallbackMessages = Object.fromEntries(
@@ -13,14 +16,41 @@ const fallbackMessages = Object.fromEntries(
   })
 );
 
+let workerEnvFound = false;
+
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [sveltekit({
+    adapter: adapter(),
+    preprocess: vitePreprocess(),
+    alias: { '$lib': 'src/lib' },
+    version: { pollInterval: 0 },
+    // Offline.svelte registers it after the page loads.
+    serviceWorker: { register: false }
+  }), {
+    // Kit injects a module import even though this worker needs no public runtime settings.
+    name: 'classic-service-worker',
+    applyToEnvironment: (environment) => environment.name === 'serviceWorker',
+    buildStart() {
+      workerEnvFound = false;
+    },
+    transform(code, id) {
+      if (!id.endsWith('/env/service-worker.js')) return;
+      const statement = "import { env } from '/_app/env.js';";
+      if (!code.includes(statement)) this.error('Classic service worker: Kit changed the runtime env import in ' + id);
+      workerEnvFound = true;
+      return code.replace(statement, 'const env = {};');
+    },
+    generateBundle() {
+      if (!workerEnvFound) this.error('Classic service worker: Kit did not supply the expected env/service-worker.js module');
+    }
+  }],
   define: { FALLBACK_MESSAGES: JSON.stringify(fallbackMessages) },
   environments: {
+    serviceWorker: { build: { target: browserTargets } },
     client: {
       build: {
         // Keep Vite 5's browser targets across the new Baseline defaults.
-        target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+        target: browserTargets,
         rolldownOptions: {
           output: {
             // The framework in one file instead of a dozen tiny ones: every page needs it, and each
@@ -36,13 +66,17 @@ export default defineConfig({
             // the speaking exercise reads its size limit, and the story reader loads the exercises.
             codeSplitting: {
               groups: [
+                // Kit sets the payload before dynamically importing the client runtime.
+                { name: 'payload', test: /@sveltejs\/kit\/src\/runtime\/client\/payload\.js$|vite\/preload-helper|rolldown\/runtime\.js$/, priority: 1 },
                 {
                   name: 'framework',
-                  test: /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|features|i18n|translator|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/
+                  test: /node_modules\/(svelte|esm-env)\/|@sveltejs\/kit\/src\/runtime\/client\/client-entry\.js$|env\/public|src\/lib\/(voice|features|i18n|translator|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte|content\/(Endings|InEnglish)\.svelte/
                 },
+                // A step name is always rendered with its formatter.
+                { name: 'session', test: /src\/lib\/session\/(session\.ts|StepName\.svelte)$/ },
                 {
                   name: 'hungarian',
-                  test: /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio|speech\/record)/
+                  test: /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence|entry)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio|speech\/record)/
                 }
               ]
             }

@@ -181,7 +181,7 @@
       {:else}
         <div class="mt-6 rounded-xl border border-panel-line bg-card p-6 text-center shadow-md" data-testid="review-{current.type}">
           {#if current.type === 'gap'}
-            {@const gap = current.gap}
+            {const gap = $derived(current.gap)}
             <p lang="hu" class="text-xl font-semibold text-text-strong" data-testid="gap-sentence">
               {gap.before}{#if result}<mark class="rounded bg-success-tint px-1">{gap.answer}</mark>{:else}<span aria-hidden="true">_____</span><span lang="en" class="sr-only">(gap)</span>{/if}{gap.after}
             </p>
@@ -218,7 +218,7 @@
           {/if}
           <div role="status" aria-atomic="true">
             {#if result}
-              {@const message = FEEDBACK[result]}
+              {const message = $derived(FEEDBACK[result])}
               <p class="mt-3 text-sm font-semibold" data-testid="feedback">
                 {#if message.hu}<span lang="hu">{message.hu}</span>{' '}{/if}{message.en.replace(': try again', '')}
               </p>

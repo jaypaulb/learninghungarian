@@ -5,7 +5,7 @@
 
 <script lang="ts">
   import { t } from '$lib/i18n';
-  import { env } from '$env/dynamic/public';
+  import * as env from '$app/env/public';
   import { voice, forVoice, withBase } from '$lib/voice';
   import { savedHere } from '$lib/offline/status';
   import AudioFailed from './AudioFailed.svelte';

@@ -1,14 +1,14 @@
 <!-- For a learner who chose another language: that a machine translated what is in it, and what is still in English. In the root layout. -->
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { isTranslated, t } from '$lib/i18n';
 
   // The menu and the controls are translated on every page, so the first line is always true.
   const said = $derived([
     /* i18n */ 'Machine-translated, not yet checked by a native speaker.',
-    ...($page.data.translated === false
+    ...(page.data.translated === false
       ? [/* i18n */ 'This part of the course is not translated yet. Its explanations are in English.']
-      : isTranslated($page)
+      : isTranslated(page)
         ? []
         : [/* i18n */ 'This page is not translated yet.'])
   ]);

@@ -2,7 +2,7 @@
   import { isTranslated, t } from '$lib/i18n';
   import '../app.css';
   import { afterNavigate } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { startAnalytics, reportSignup } from '$lib/analytics';
   import { voice, restoreVoice, type Voice } from '$lib/voice';
@@ -39,8 +39,8 @@
     reportSignup(!!data.user);
   });
 
-  const path = $derived($page.url.pathname);
-  const inSession = $derived($page.url.searchParams.has('session'));
+  const path = $derived(page.url.pathname);
+  const inSession = $derived(page.url.searchParams.has('session'));
   const overflowing = $derived(MENU.overflow.some((d) => isCurrent(d.href, path)));
   // On a phone the account and About are reached through More as well.
   const underMore = $derived(overflowing || ['/more', '/account', '/about', '/offline'].includes(path));
@@ -132,12 +132,12 @@
   <AccountCheck marker={data.accountMarker} email={data.user?.email} />
   <Offline marker={data.accountMarker} userId={data.user?.id} />
   <GuestMerge userId={data.user?.id} />
-  {#if !data.user && $page.route.id === '/'}
+  {#if !data.user && page.route.id === '/'}
     <!-- For someone who has just arrived. Here and not in the page, which would give every page one more file to load. -->
     <div class="mx-auto max-w-3xl px-4 pt-4 md:px-8 {$t.lang === 'en' ? '-mb-4' : ''}"><LanguageChoice at="top" /></div>
   {/if}
   <TranslationNote />
-  <div lang={$t.lang === 'en' || isTranslated($page) ? undefined : 'en'}>{@render children()}</div>
+  <div lang={$t.lang === 'en' || isTranslated(page) ? undefined : 'en'}>{@render children()}</div>
   {#if data.user && inSession}
     <!-- Loaded only here: other pages do without it. -->
     {#await import('$lib/session/SessionBar.svelte') then { default: SessionBar }}<SessionBar userId={data.user.id} />{/await}

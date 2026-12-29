@@ -17,7 +17,7 @@ vi.mock('./budget', async (original) => {
   return { ...(await original<typeof import('./budget')>()), reserve: vi.fn(free) };
 });
 
-vi.mock('$env/dynamic/public', () => ({ env: { PUBLIC_FEATURES: 'read,languages' } }));
+vi.mock('$app/env/public', () => ({ PUBLIC_FEATURES: 'read,languages' }));
 
 const made: string[] = [];
 async function newUser() {

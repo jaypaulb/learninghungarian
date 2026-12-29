@@ -1,6 +1,7 @@
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
-import { error, json, type Handle, type RequestEvent, type ServerInit } from '@sveltejs/kit';
+import { error, json, type RequestEvent } from '@sveltejs/kit';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';

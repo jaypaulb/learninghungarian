@@ -67,7 +67,7 @@
 
   <section tabindex="-1" id="join" class={panel}>
     {#if form?.invite}
-      {@const invite = form.invite}
+      {const invite = $derived(form.invite)}
       <h2 bind:this={notice} tabindex="-1" class="text-lg font-semibold text-text-strong">Join {invite.group.name}?</h2>
       {@render work(invite.work)}
       <p class="mt-3">Your teacher will see only your nickname, completion and first-try accuracy for lessons and stories assigned to this class. This includes earlier results and work assigned later.</p>
@@ -91,7 +91,7 @@
 
   <h2 tabindex="-1" id="teach" class="mt-8 text-xl font-bold text-action">Teach a class</h2>
   {#each data.teaching as group}
-    {@const members = [...new Set(group.results.map((r) => r.nickname))]}
+    {const members = $derived([...new Set(group.results.map((r) => r.nickname))])}
     <section tabindex="-1" id="class-{group.id}" class={panel}>
       <h3 class="text-lg font-semibold text-text-strong">{group.name}</h3>
       <p class="mt-1">Join code <code class="select-all break-all rounded bg-action-tint px-2 py-1" data-testid="code">{group.code}</code></p>
@@ -106,7 +106,7 @@
             <select class={field} name="item" required>
               <option value="">Choose work</option>
               {#each ['lessons', 'stories'] as kind}
-                {@const items = kind === 'lessons' ? data.choices.lessons : data.choices.stories}
+                {const items = $derived(kind === 'lessons' ? data.choices.lessons : data.choices.stories)}
                 {#if items.length}
                   <optgroup label={kind === 'lessons' ? 'Lessons' : 'Stories'}>
                     {#each items as item}

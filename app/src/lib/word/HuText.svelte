@@ -22,7 +22,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { beforeNavigate } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { t } from '$lib/i18n';
   import { keyboardWords } from './keyboard';
   import { lookupFor, pieces } from './split';
@@ -106,7 +106,7 @@
 <!-- No white space between the tags: the text shown must be exactly the text given. -->
 <!-- A span is focusable only when it is a button. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
-{#if !$page.data.dictionary && !gloss && !known}{text}{:else}<span
+{#if !page.data.dictionary && !gloss && !known}{text}{:else}<span
     onpointerdown={(e) => ((down = e.timeStamp), (pointer = e.pointerType))}
     onmousedown={(e) => {
       // The second press of a double click selects the word: call the first tap off now, as the
@@ -132,7 +132,7 @@
       e.preventDefault();
       tap(word, 0);
     }}
-    >{#each pieces(text) as piece}{#if piece.word}{@const open = openKey === `${id}:${piece.at}`}<span
+    >{#each pieces(text) as piece}{#if piece.word}{const open = $derived(openKey === `${id}:${piece.at}`)}<span
           data-at={piece.at}
           data-open={open || undefined}
           data-speaking={(spoken && piece.at >= spoken[0] && piece.at < spoken[1]) || undefined}

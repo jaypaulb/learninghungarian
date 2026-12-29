@@ -7,7 +7,7 @@
   import { t } from '$lib/i18n';
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { answersSent } from '$lib/engine/send-answer';
   import { extend, readSession, report, retitle, saveSession, stepAt, stepHref, type Session } from './session';
   import StepName from './StepName.svelte';
@@ -49,8 +49,8 @@
 
   async function arrive() {
     const kept = readSession(userId);
-    session = kept && !kept.summary && kept.id === $page.url.searchParams.get('session') ? kept : null;
-    index = session ? stepAt(session, $page.url.pathname) : -1;
+    session = kept && !kept.summary && kept.id === page.url.searchParams.get('session') ? kept : null;
+    index = session ? stepAt(session, page.url.pathname) : -1;
     if (!session || index < 0) return;
     session = { ...session, at: index, ended: false }; // back from a summary that could not be fetched
     note();
@@ -74,7 +74,7 @@
 <svelte:document onvisibilitychange={visibility} />
 
 {#if session && index >= 0}
-  {@const next = session.steps[index + 1]}
+  {const next = $derived(session.steps[index + 1])}
   <nav aria-label={$t('Today’s session')} class="sticky bottom-14 z-10 mt-8 border-t border-action-line bg-action-tint md:bottom-0" data-session-bar data-testid="session-bar">
     <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-2 md:px-8">
       <p class="min-w-0 text-sm text-text-strong">

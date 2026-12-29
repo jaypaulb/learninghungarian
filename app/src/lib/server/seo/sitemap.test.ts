@@ -3,7 +3,7 @@ import { registerSitemapSource, sitemap, type SitemapEntry } from './sitemap';
 
 // These tests decide which areas are on, whatever PUBLIC_FEATURES says outside: dictionary on, read off.
 // vi.mock is hoisted above the imports.
-vi.mock('$env/dynamic/public', () => ({ env: { PUBLIC_FEATURES: 'dictionary' } }));
+vi.mock('$app/env/public', () => ({ PUBLIC_FEATURES: 'dictionary' }));
 
 const origin = 'https://example.com';
 function register(name: string, under: string, entries: SitemapEntry[]) {

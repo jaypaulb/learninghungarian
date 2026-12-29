@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import Verdict from './Verdict.svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { invalidateAll } from '$app/navigation';
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
@@ -35,7 +35,7 @@
     }
     // A visitor's voice stays on the device. The server is asked, because this page may still think
     // someone is signed in who has signed out in another tab.
-    if (!$page.data.user) return void (phase = 'signin');
+    if (!page.data.user) return void (phase = 'signin');
     phase = 'starting';
     said = undefined;
     const session = await fetch('/api/progress/merge').catch(() => null);
@@ -70,7 +70,7 @@
       unavailable = TOO_LARGE;
       return void (phase = 'unavailable');
     }
-    if ($page.data.pronunciation) {
+    if (page.data.pronunciation) {
       said = blob;
       import('./SoundHint.svelte').then((m) => (SoundHint = m.default), () => {});
     }

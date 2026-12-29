@@ -19,7 +19,7 @@
     {#if form?.error}<p class="mt-4 rounded-md bg-warning-tint p-3 text-warning-strong">{form.error}</p>{/if}
   </div>
 
-  <form method="POST" action="?/grant" use:enhance class="mt-4 flex flex-wrap items-end gap-2">
+  <form method="POST" action="?/grant" {@attach enhance()} class="mt-4 flex flex-wrap items-end gap-2">
     <label class="grow text-sm font-semibold">
       Email address of the account
       <input type="email" name="email" required autocomplete="off" value={form?.email ?? ''} class="mt-1 min-h-11 w-full rounded-md border border-line bg-card px-3 text-base font-normal" />
@@ -31,7 +31,7 @@
     {#each data.reviewers as email (email)}
       <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-2" data-testid="reviewer">
         <span class="break-all">{email}</span>
-        <form method="POST" action="?/remove" use:enhance>
+        <form method="POST" action="?/remove" {@attach enhance()}>
           <input type="hidden" name="email" value={email} />
           <button class="min-h-11 rounded-md border border-line px-3 text-sm" aria-label="Remove {email}">Remove</button>
         </form>
