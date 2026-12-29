@@ -121,7 +121,7 @@ async function call(route: Route, messages: ChatMessage[], job: Job): Promise<Re
             ? mockMarking(last)
             : job === 'conversation_turn' && messages[0].content.includes('the PARTNER')
               ? mockExamTurn(messages)
-              : `MOCK_REPLY job=${job}\n${last}`;
+              : `MOCK_REPLY job=${job}\n${last}${job === 'explain_mistake' ? `\n${/Explain in \w+/.exec(messages[0].content) ?? ''}` : ''}`;
     return { text, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
   }
 

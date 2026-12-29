@@ -87,7 +87,8 @@ export const exercisePayloads = {
 
 export const exerciseTypes = Object.keys(exercisePayloads);
 
-// Which language a field is in, for `content:qa` (scripts/content-strings.mjs). Learners never see it,
+// Which language a field is in, for `content:qa` (scripts/content-strings.mjs). The import also stores it, for the
+// `lang` of the text on the page. It is not something a learner reads,
 // so it is left out of the content hash and changing it needs no version bump.
 const language = z.enum(['hu', 'en', 'quoted']);
 const marks = z

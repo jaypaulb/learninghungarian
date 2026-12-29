@@ -5,6 +5,7 @@ import { STATE_CHANGING } from '../e2e/helpers/state-changing';
 import { handle } from './hooks.server';
 
 vi.mock('$lib/server/auth/resolve-user', () => ({ resolveUser: vi.fn(async () => null) }));
+vi.mock('$lib/server/settings', () => ({ getSetting: async (_user: string, _key: string, fallback: unknown) => fallback })); // the learners here are in no database
 
 const SITE = 'https://magyarul.example.com';
 const JSON_TYPE = 'application/json';

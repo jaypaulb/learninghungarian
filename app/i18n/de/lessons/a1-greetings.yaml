@@ -1,0 +1,159 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Greet people formally and informally at any time of day
+    de: Menschen zu jeder Tageszeit formell und informell begrüßen
+  objectives[1]:
+    en: Say please, thank you, sorry, and you're welcome
+    de: Bitte, danke, Entschuldigung und gern geschehen sagen
+  objectives[2]:
+    en: Choose between szia and jó napot by situation
+    de: Je nach Situation zwischen szia und jó napot wählen
+  blocks[0].headers:
+    en:
+      - Hungarian
+      - English
+      - Register
+    de:
+      - Ungarisch
+      - Deutsch
+      - Stil
+  blocks[0].rows:
+    en:
+      - - Szia! / Sziasztok!
+        - Hi! (one person / several)
+        - informal
+      - - Jó reggelt (kívánok)!
+        - Good morning!
+        - formal
+      - - Jó napot (kívánok)!
+        - Good day! (daytime default)
+        - formal
+      - - Jó estét (kívánok)!
+        - Good evening!
+        - formal
+      - - Jó éjszakát!
+        - Good night! (when leaving/bed)
+        - any
+      - - Viszontlátásra! / Viszlát!
+        - Goodbye! (formal / shortened)
+        - formal
+      - - Szervusz!
+        - Hello/goodbye (friendly, a bit old-fashioned)
+        - informal
+    de:
+      - - Szia! / Sziasztok!
+        - Hallo! (zu einer Person / zu mehreren)
+        - informell
+      - - Jó reggelt (kívánok)!
+        - Guten Morgen!
+        - formell
+      - - Jó napot (kívánok)!
+        - Guten Tag! (tagsüber die Standardform)
+        - formell
+      - - Jó estét (kívánok)!
+        - Guten Abend!
+        - formell
+      - - Jó éjszakát!
+        - Gute Nacht! (beim Gehen oder vor dem Schlafen)
+        - beides
+      - - Viszontlátásra! / Viszlát!
+        - Auf Wiedersehen! (formell / verkürzt)
+        - formell
+      - - Szervusz!
+        - Hallo/Tschüs (freundlich, etwas altmodisch)
+        - informell
+  blocks[1].headers:
+    en:
+      - Hungarian
+      - English
+    de:
+      - Ungarisch
+      - Deutsch
+  blocks[1].rows:
+    en:
+      - - Köszönöm (szépen).
+        - Thank you (very much).
+      - - Kérem.
+        - You're welcome. / Please (formal).
+      - - Légy szíves.
+        - Please (informal).
+      - - Bocsánat!
+        - Sorry! / Excuse me!
+      - - Elnézést!
+        - Excuse me! (getting attention, formal)
+      - - Szívesen.
+        - You're welcome. (gladly)
+    de:
+      - - Köszönöm (szépen).
+        - Danke (schön).
+      - - Kérem.
+        - Bitte (als Antwort auf „Danke“). / Bitte (formelle Bitte).
+      - - Légy szíves.
+        - Bitte (informell).
+      - - Bocsánat!
+        - Tut mir leid! / Entschuldigung!
+      - - Elnézést!
+        - Entschuldigen Sie! (um jemanden anzusprechen, formell)
+      - - Szívesen.
+        - "Gern geschehen. (wörtlich: „gern“)"
+  blocks[2].text:
+    en: "Rule of thumb: 'szia' with friends, family, children, and peers who offered it; 'jó napot kívánok' with
+      strangers, officials, shop staff, and anyone older. When unsure, formal is never rude."
+    de: "Faustregel: „szia“ sagst du zu Freunden, zur Familie, zu Kindern und zu Gleichaltrigen, die dir
+      das Du angeboten haben; „jó napot kívánok“ zu Fremden, auf dem Amt, im Geschäft und zu allen, die älter sind.
+      Wenn du unsicher bist: Formell ist nie unhöflich."
+  blocks[3].english:
+    en: Good day! A coffee, please. Thank you very much!
+    de: Guten Tag! Einen Kaffee, bitte. Vielen Dank!
+  exercises[ex1].prompt:
+    en: You enter a shop at 2pm. What do you say?
+    de: Du betrittst um 14 Uhr ein Geschäft. Was sagst du?
+  exercises[ex2].prompt:
+    en: ___ szépen! (Thank you very much!)
+    de: ___ szépen! (Vielen Dank!)
+  exercises[ex3].prompt:
+    en: ___! Hol van a WC? (Sorry! Where is the toilet?)
+    de: ___! Hol van a WC? (Entschuldigung! Wo ist die Toilette?)
+  exercises[ex3].translation:
+    en: Sorry! Where is the toilet?
+    de: Entschuldigung! Wo ist die Toilette?
+  exercises[ex4].back:
+    en: goodbye (formal, short for viszontlátásra)
+    de: auf Wiedersehen (formell, kurz für viszontlátásra)
+  exercises[ex5].prompt:
+    en: A friend says 'Köszönöm!' — the natural reply?
+    de: Ein Freund sagt „Köszönöm!“ — was antwortest du?
+  exercises[ex6].intro:
+    en: In a café.
+    de: Im Café.
+  exercises[ex6].gaps[0].translation:
+    en: Good day! A tea, please.
+    de: Guten Tag! Einen Tee, bitte.
+  exercises[ex6].gaps[1].translation:
+    en: Here you are. — Thank you very much!
+    de: Bitte sehr. — Vielen Dank!
+  exercises[ex7].options:
+    en:
+      - Good day!
+      - Good night!
+      - Goodbye!
+    de:
+      - Guten Tag!
+      - Gute Nacht!
+      - Auf Wiedersehen!
+  exercises[ex8].translation:
+    en: Thank you very much!
+    de: Vielen Dank!
+  srsItems[vocab:koszonom].back:
+    en: thank you
+    de: danke
+  srsItems[vocab:bocsanat].back:
+    en: sorry / excuse me
+    de: tut mir leid / Entschuldigung
+  srsItems[vocab:jo-napot].back:
+    en: good day (formal daytime greeting)
+    de: guten Tag (formeller Gruß am Tag)
+  srsItems[vocab:viszlat].back:
+    en: goodbye (formal, shortened)
+    de: auf Wiedersehen (formell, verkürzt)

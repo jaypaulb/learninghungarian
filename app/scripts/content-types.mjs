@@ -73,7 +73,9 @@ let manifest;
 function withAudio(/** @type {string} */ text, /** @type {string} */ context, /** @type {import('./audio-lib.mjs').VoiceKind} */ kind = 'paired') {
   return requireAudio((manifest ??= loadManifest()), text, kind, context);
 }
-function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /** @type {string} */ context) {
+/** An exercise as it is stored: its clip's address, and which of its texts are Hungarian where the file says so. */
+function enrichPayload(/** @type {{ type: string, payload?: any, lang?: object }} */ { type, payload: plain, lang }, /** @type {string} */ context) {
+  const payload = lang ? { ...plain, lang } : plain;
   if (type === 'card_flip') return { ...payload, audioUrl: withAudio(payload.front, context) };
   if (type === 'listening') return { ...payload, audioUrl: withAudio(payload.audioText, context) };
   if (type === 'speaking') return { ...payload, audioUrl: withAudio(payload.promptText, context) };
@@ -81,7 +83,8 @@ function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /
 }
 
 /** A teaching block as it is stored: an example and the audio columns of a table get their clips' addresses. */
-function enrichBlock(/** @type {{ type: string, payload: any }} */ { type, payload }, /** @type {string} */ context) {
+function enrichBlock(/** @type {{ type: string, payload: any, lang?: string[] }} */ { type, payload: plain, lang }, /** @type {string} */ context) {
+  const payload = lang ? { ...plain, lang } : plain;
   if (type === 'example' && payload.hungarian) return { ...payload, audioUrl: withAudio(payload.hungarian, context) };
   if (type === 'table' && payload.audioColumns) {
     const audio = payload.rows.map((/** @type {string[]} */ row) =>
@@ -338,7 +341,7 @@ const course = {
            VALUES ($1,$2,NULL,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET lesson_id=$2, position=$3, type=$4,
              payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL`,
-          [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `${l.file} ${ex.id}`)), l.version]
+          [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex, `${l.file} ${ex.id}`)), l.version]
         );
         tagsById.set(globalId, ex.skills ?? l.defaultSkills ?? []);
         await client.query('DELETE FROM exercise_srs_items WHERE exercise_id=$1', [globalId]);
@@ -367,7 +370,7 @@ const course = {
            VALUES ($1,NULL,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET assessment_id=$2, position=$3, type=$4,
              payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL`,
-          [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `assessment ${a.id} ${ex.id}`)), a.version]
+          [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex, `assessment ${a.id} ${ex.id}`)), a.version]
         );
         tagsById.set(globalId, ex.skills ?? []);
       }
@@ -1065,7 +1068,7 @@ const stories = {
            VALUES ($1,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET position=$3, type=$4,
              payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL WHERE exercises.story_id=$2`,
-          [id, s.id, i, q.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(q.payload), s.version]
+          [id, s.id, i, q.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(q, `${s.file} ${q.id}`)), s.version]
         );
         // Learners' answers hang on the exercise, so it never changes hands.
         if (!rowCount) throw new Error(`${s.file}: the exercise ${id} exists and is not this story's`);

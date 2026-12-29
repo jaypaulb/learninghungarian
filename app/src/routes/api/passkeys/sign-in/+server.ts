@@ -22,7 +22,7 @@ export const PUT: RequestHandler = async ({ request, cookies, getClientAddress }
   const body = await request.json().catch(() => null);
   const userId = await userIdForPasskey(body?.response, null);
   const ok = userId && (await createSession(userId, cookies, (_, tx) => hasPasskey(tx, userId, body.response.id)));
-  if (!ok) throw error(400, 'That passkey did not work here. Use your password or a recovery code.');
+  if (!ok) throw error(400, /* i18n */ 'That passkey did not work here. Use your password or a recovery code.');
   unrecord(key);
   return json({ ok: true });
 };

@@ -2,6 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { explainMistake, findMistake, MAX_ANSWER } from '$lib/server/ai/explain';
 import { aiAvailable, AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
+import { isLang } from '$lib/server/i18n';
 import { metered, QuotaError } from '$lib/server/ai/metering';
 
 /** The explanation is returned and not stored. */
@@ -9,6 +10,8 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
   const { exerciseId, answer, result } = body ?? {};
+  // What the page was in, which a tab from before the language was changed is not in any more.
+  const lang = isLang(body?.lang) ? body.lang : 'en';
   if (
     typeof exerciseId !== 'string' ||
     exerciseId.length > 200 ||
@@ -24,9 +27,9 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 
   try {
     const userId = locals.user.id;
-    const mistake = await findMistake(userId, exerciseId, answer, result);
+    const mistake = await findMistake(userId, exerciseId, answer, result, lang);
     if (!mistake) throw error(403, 'Answer the exercise first.');
-    const reply = await metered(userId, 'explain_mistake', () => explainMistake(userId, mistake));
+    const reply = await metered(userId, 'explain_mistake', () => explainMistake(userId, mistake, lang));
     return json({ explanation: reply.text, followUp: await aiAvailable('tutor_chat') });
   } catch (e) {
     if (e instanceof QuotaError) throw error(429, e.message);

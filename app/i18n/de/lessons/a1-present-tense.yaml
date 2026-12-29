@@ -1,0 +1,89 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Conjugate regular verbs in the present indefinite (all six persons)
+    de: Regelmäßige Verben im Präsens unbestimmt konjugieren (in allen sechs Personen)
+  objectives[1]:
+    en: Apply vowel harmony to verb endings (-ok/-ek/-ök etc.)
+    de: Die Vokalharmonie auf Verbendungen anwenden (-ok/-ek/-ök usw.)
+  objectives[2]:
+    en: Say what you do, want, and know
+    de: Sagen, was du tust, willst und weißt
+  blocks[0].text:
+    en: "Hungarian verbs are listed by their 3rd-person singular form — for the regular verbs here, that is the stem
+      with no ending: tanul (he/she learns), beszél (he/she speaks). Endings attach to this stem and harmonise with its vowels."
+    de: "Ungarische Verben stehen im Wörterbuch in der 3. Person Singular — bei den regelmäßigen Verben
+      hier ist das der Stamm ohne Endung: tanul (er/sie lernt), beszél (er/sie spricht). An diesen Stamm kommen die Endungen, und sie
+      richten sich nach seinen Vokalen."
+  blocks[1].headers:
+    en:
+      - Person
+      - tanul (back)
+      - beszél (front)
+      - ül (front rounded)
+    de:
+      - Person
+      - tanul (hinten)
+      - beszél (vorn)
+      - ül (vorn, gerundet)
+  blocks[2].text:
+    en: This is the INDEFINITE conjugation — used with no object or an indefinite one ('I'm reading a book').
+      Hungarian has a second, definite conjugation for definite objects ('I'm reading THE book') — that's an
+      A2 lesson, and the endings differ.
+    de: Das ist die UNBESTIMMTE Konjugation — man benutzt sie ohne Objekt oder mit einem unbestimmten Objekt („Ich
+      lese ein Buch“). Das Ungarische hat noch eine zweite, die bestimmte Konjugation, für bestimmte Objekte
+      („Ich lese DAS Buch“) — sie kommt in einer A2-Lektion, und ihre Endungen sind andere.
+  blocks[3].english:
+    en: I'm learning Hungarian, and I speak a little.
+    de: Ich lerne Ungarisch und spreche ein bisschen.
+  exercises[ex1].prompt:
+    en: Magyarul ___. (I am learning Hungarian.)
+    de: Magyarul ___. (Ich lerne Ungarisch.)
+  exercises[ex1].translation:
+    en: I am learning Hungarian.
+    de: Ich lerne Ungarisch.
+  exercises[ex2].prompt:
+    en: Te jól ___ magyarul! (You speak Hungarian well!)
+    de: Te jól ___ magyarul! (Du sprichst gut Ungarisch!)
+  exercises[ex3].instruction:
+    en: Change to 'we'
+    de: Setze den Satz in die Wir-Form
+  exercises[ex3].translation:
+    en: I learn. -> We learn.
+    de: Ich lerne. -> Wir lernen.
+  exercises[ex4].prompt:
+    en: Why 'ülök' but 'tanulok'?
+    de: Warum „ülök“, aber „tanulok“?
+  exercises[ex4].options:
+    en:
+      - "vowel harmony: ü is front rounded (-ök), a/u are back (-ok)"
+      - they are irregular verbs
+      - ülök is past tense
+    de:
+      - "Vokalharmonie: ü ist vorn und gerundet (-ök), a/u sind hinten (-ok)"
+      - das sind unregelmäßige Verben
+      - ülök ist Vergangenheit
+  exercises[ex5].prompt:
+    en: Ők nem ___ angolul. (They don't speak English.)
+    de: Ők nem ___ angolul. (Sie sprechen kein Englisch.)
+  exercises[ex5].translation:
+    en: They don't speak English.
+    de: Sie sprechen kein Englisch.
+  exercises[ex6].translation:
+    en: I'm learning and speaking Hungarian.
+    de: Ich lerne und spreche Ungarisch.
+  exercises[ex7].back:
+    en: to speak (beszélek, beszélsz, beszél…)
+    de: sprechen (beszélek, beszélsz, beszél…)
+  exercises[ex8].translation:
+    en: I am learning Hungarian.
+    de: Ich lerne Ungarisch.
+  srsItems[vocab:tanul].back:
+    en: to learn (stem; tanulok = I learn)
+    de: lernen (Stamm; tanulok = ich lerne)
+  srsItems[vocab:beszel].back:
+    en: to speak (stem; beszélek = I speak)
+    de: sprechen (Stamm; beszélek = ich spreche)
+  srsItems[vocab:magyarul].back:
+    en: in Hungarian (language adverb)
+    de: auf Ungarisch (Adverb für die Sprache)

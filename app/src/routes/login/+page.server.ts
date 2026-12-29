@@ -17,7 +17,7 @@ export const actions: Actions = {
     const password = String(form.get('password') ?? '');
     const keys = [`login:ip:${getClientAddress()}`, `login:email:${email}`];
     if (keys.some((k) => tooMany(k))) {
-      return fail(429, { email, error: 'Too many attempts. Wait 15 minutes and try again.' });
+      return fail(429, { email, error: /* i18n */ 'Too many attempts. Wait 15 minutes and try again.' });
     }
     keys.forEach(record); // before the check, or a burst of guesses would all get past the limit
     const user = await findByEmail(email);
@@ -26,7 +26,7 @@ export const actions: Actions = {
       user &&
       (await createSession(user.id, cookies, (now) => now.passwordHash === user.passwordHash));
     if (!ok) {
-      return fail(400, { email, error: 'Email or password is not right.' });
+      return fail(400, { email, error: /* i18n */ 'Email or password is not right.' });
     }
     keys.forEach(unrecord);
     throw redirect(303, '/learn');

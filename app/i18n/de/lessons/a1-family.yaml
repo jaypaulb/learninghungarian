@@ -1,0 +1,148 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Name family members
+    de: Familienmitglieder benennen
+  objectives[1]:
+    en: Say 'my mother / your brother' with possessive endings (first taste)
+    de: „Meine Mutter / dein Bruder“ mit Besitzendungen sagen (ein erster Einblick)
+  objectives[2]:
+    en: Introduce your family in three sentences
+    de: Deine Familie in drei Sätzen vorstellen
+  blocks[0].headers:
+    en:
+      - Hungarian
+      - English
+      - "'my …'"
+    de:
+      - Ungarisch
+      - Deutsch
+      - „mein/meine …“
+  blocks[0].rows:
+    en:
+      - - anya
+        - mum / mother
+        - anyám
+      - - apa
+        - dad / father
+        - apám
+      - - testvér
+        - sibling
+        - testvérem
+      - - báty
+        - older brother
+        - bátyám
+      - - öcs
+        - younger brother
+        - öcsém
+      - - nővér
+        - older sister
+        - nővérem
+      - - húg
+        - younger sister
+        - húgom
+      - - feleség
+        - wife
+        - feleségem
+      - - férj
+        - husband
+        - férjem
+      - - gyerek
+        - child
+        - gyerekem
+    de:
+      - - anya
+        - Mama / Mutter
+        - anyám
+      - - apa
+        - Papa / Vater
+        - apám
+      - - testvér
+        - Bruder oder Schwester
+        - testvérem
+      - - báty
+        - älterer Bruder
+        - bátyám
+      - - öcs
+        - jüngerer Bruder
+        - öcsém
+      - - nővér
+        - ältere Schwester
+        - nővérem
+      - - húg
+        - jüngere Schwester
+        - húgom
+      - - feleség
+        - Ehefrau
+        - feleségem
+      - - férj
+        - Ehemann
+        - férjem
+      - - gyerek
+        - Kind
+        - gyerekem
+  blocks[1].text:
+    en: "Hungarian splits siblings by age: báty/öcs (older/younger brother), nővér/húg (older/younger sister).
+      Possession is an ENDING, not a word: anyám = my mother (anya + -m). The full possessive system is an A2
+      topic — here, just learn the 'my' forms as vocabulary."
+    de: "Das Ungarische unterscheidet Geschwister nach dem Alter: báty/öcs (älterer/jüngerer Bruder), nővér/húg
+      (ältere/jüngere Schwester). Besitz ist eine ENDUNG, kein eigenes Wort: anyám = meine Mutter (anya + -m).
+      Das ganze System der Besitzendungen ist ein Thema für A2 — hier lernst du die „mein“-Formen einfach als
+      Vokabeln."
+  blocks[2].english:
+    en: My wife is Hungarian, and we have a little son.
+    de: Meine Frau ist Ungarin, und wir haben einen kleinen Sohn.
+  exercises[ex1].prompt:
+    en: "'húg' is your…"
+    de: „húg“ ist deine …
+  exercises[ex1].options:
+    en:
+      - younger sister
+      - older sister
+      - mother
+    de:
+      - jüngere Schwester
+      - ältere Schwester
+      - Mutter
+  exercises[ex2].prompt:
+    en: Az ___ tanár. (My mother is a teacher.)
+    de: Az ___ tanár. (Meine Mutter ist Lehrerin.)
+  exercises[ex2].translation:
+    en: My mother is a teacher.
+    de: Meine Mutter ist Lehrerin.
+  exercises[ex3].back:
+    en: "wife — feleségem: my wife"
+    de: "Ehefrau — feleségem: meine Frau"
+  exercises[ex4].prompt:
+    en: My brother is older than me. He is my ___.
+    de: Mein Bruder ist älter als ich. Er ist mein ___.
+  exercises[ex5].options:
+    en:
+      - I have a sibling.
+      - I have a child.
+      - I have a wife.
+    de:
+      - Ich habe einen Bruder oder eine Schwester.
+      - Ich habe ein Kind.
+      - Ich habe eine Frau.
+  exercises[ex6].translation:
+    en: My wife is Hungarian.
+    de: Meine Frau ist Ungarin.
+  exercises[ex7].back:
+    en: child (gyerekem = my child)
+    de: Kind (gyerekem = mein Kind)
+  exercises[ex8].translation:
+    en: My wife is Hungarian.
+    de: Meine Frau ist Ungarin.
+  srsItems[vocab:anya].back:
+    en: mother (anyám = my mother)
+    de: Mutter (anyám = meine Mutter)
+  srsItems[vocab:testver].back:
+    en: sibling
+    de: Bruder oder Schwester
+  srsItems[vocab:feleseg].back:
+    en: wife (feleségem = my wife)
+    de: Ehefrau (feleségem = meine Frau)
+  srsItems[vocab:gyerek].back:
+    en: child
+    de: Kind

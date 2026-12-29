@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   // Everything about working without a connection that belongs to no page: the service worker, answers
   // that wait, saved pages that are out of date, and saying what is going on. In the root layout.
   import { onMount } from 'svelte';
@@ -34,7 +35,8 @@
 
   const refresh = () => refreshPages(marker ?? NOBODY, version, env.PUBLIC_AUDIO_BASE_URL).catch(() => {}).then(() => refreshed.update((n) => n + 1));
 
-  afterNavigate(async () => {
+  afterNavigate(async ({ type }) => {
+    if (type !== 'enter') document.getElementById('saved-in')?.remove(); // it is about the page the worker showed (fallback.ts)
     notice = '';
     warned = false;
     // Asked with the switch off too: asking is what removes the pages of an account that signed out.
@@ -102,7 +104,7 @@
     };
     if ($offline) {
       stop();
-      notice = `${NEEDS_CONNECTION} Nothing was sent.`;
+      notice = `${$t(NEEDS_CONNECTION)} ${$t('Nothing was sent.')}`;
     } else if (userId && !warned && (mayWait() || $unsaved) && new URL(form.action).pathname === '/logout') {
       stop();
       signOut(form, userId);
@@ -113,7 +115,7 @@
     warned = true;
     await Promise.race([sendWaiting(id), new Promise((resolve) => setTimeout(resolve, 5000))]);
     const left = $unsaved + (await waiting(id).catch(() => [])).length; // [] where this browser keeps nothing
-    if (left) notice = `${left} of your answers could not be sent yet, and signing out removes them from this device. To go ahead, sign out again.`;
+    if (left) notice = $t('{n} of your answers could not be sent yet, and signing out removes them from this device. To go ahead, sign out again.', { n: left });
     else form.requestSubmit();
   }
 
@@ -131,27 +133,27 @@
 
 {#if update}
   <div class={line} role="status" data-testid="update">
-    <p>A new version is ready.</p>
-    <button type="button" onclick={reload} class="min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">Reload</button>
+    <p>{$t('A new version is ready.')}</p>
+    <button type="button" onclick={reload} class="min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">{$t('Reload')}</button>
   </div>
 {/if}
 {#if needsServer}
   <div class={line} role="status" data-testid="needs-connection">
-    <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong"><span class="font-semibold">This needs a connection.</span> What is on this page stays here until you are online again.</p>
+    <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong"><span class="font-semibold">{$t('This needs a connection.')}</span> {$t('What is on this page stays here until you are online again.')}</p>
   </div>
 {/if}
 {#if $unsaved}
   <!-- data-unsaved: AccountCheck.svelte does not load the page again by itself. -->
   <div class={line} role="alert" data-testid="unsaved" data-unsaved>
     <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong">
-      <span class="font-semibold">{$unsaved === 1 ? 'Your last answer is' : `${$unsaved} of your answers are`} not saved.</span> Keep this page open: we keep trying to send {$unsaved === 1 ? 'it' : 'them'}.
+      <span class="font-semibold">{$unsaved === 1 ? $t('Your last answer is not saved.') : $t('{n} of your answers are not saved.', { n: $unsaved })}</span> {$unsaved === 1 ? $t('Keep this page open: we keep trying to send it.') : $t('Keep this page open: we keep trying to send them.')}
     </p>
   </div>
 {/if}
 {#if $guestFull}
   <div class={line} role="alert" data-testid="guest-full">
     <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong">
-      <span class="font-semibold">Your last answer is not saved.</span> This device has no room to keep the progress of someone who is not signed in.
+      <span class="font-semibold">{$t('Your last answer is not saved.')}</span> {$t('This device has no room to keep the progress of someone who is not signed in.')}
     </p>
   </div>
 {/if}

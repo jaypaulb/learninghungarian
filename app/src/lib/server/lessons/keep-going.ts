@@ -9,8 +9,8 @@ const CARDS: { kind: keyof LessonLinks; area: string; title: string; about: stri
   {
     kind: 'stories',
     area: '/read',
-    title: 'Read',
-    about: 'What this lesson taught, in a story',
+    title: /* i18n */ 'Read',
+    about: /* i18n */ 'What this lesson taught, in a story',
     find: (ids) =>
       getDb()
         .select({ id: stories.id, title: stories.title, titleEn: stories.titleEn })
@@ -20,8 +20,8 @@ const CARDS: { kind: keyof LessonLinks; area: string; title: string; about: stri
   {
     kind: 'grammar',
     area: '/grammar',
-    title: 'Look it up',
-    about: 'The rule on one page, with examples',
+    title: /* i18n */ 'Look it up',
+    about: /* i18n */ 'The rule on one page, with examples',
     find: (ids) =>
       getDb()
         .select({ id: grammarTopics.id, title: grammarTopics.title })
@@ -31,8 +31,8 @@ const CARDS: { kind: keyof LessonLinks; area: string; title: string; about: stri
   {
     kind: 'drills',
     area: '/practice',
-    title: 'Practise',
-    about: 'A short round of questions',
+    title: /* i18n */ 'Practise',
+    about: /* i18n */ 'A short round of questions',
     find: (ids) =>
       getDb()
         .select({ id: drills.id, title: drills.title })
@@ -42,8 +42,8 @@ const CARDS: { kind: keyof LessonLinks; area: string; title: string; about: stri
   {
     kind: 'scenarios',
     area: '/speak',
-    title: 'Speak',
-    about: 'A conversation to act out',
+    title: /* i18n */ 'Speak',
+    about: /* i18n */ 'A conversation to act out',
     find: (ids) => getDb().select({ id: scenarios.id, title: scenarios.title }).from(scenarios).where(inArray(scenarios.id, ids))
   }
 ];

@@ -7,7 +7,7 @@
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
 import { build, version } from '$service-worker';
 import { all, FILES, SHELL } from '$lib/offline/db';
-import { askPage, fallbackPage, SAVED_ANSWER, SAVED_FOR } from '$lib/offline/fallback';
+import { askPage, fallbackPage, SAVED_ANSWER, SAVED_FOR, SAVED_IN, savedPage } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
 
 const worker = self as unknown as ServiceWorkerGlobalScope;
@@ -45,13 +45,13 @@ const html = (body: string, status = 200, headers = {}) =>
 
 const stored = () => all('pages').catch(() => []);
 
-/** The owner's copy of a page, or else the list of what they saved. */
-async function savedFor(owner: string | null, path: string): Promise<Response> {
+/** The owner's copy of a page, or else the list of what they saved. `lang`: the language chosen now. */
+async function savedFor(owner: string | null, lang: string, path: string): Promise<Response> {
   const mine = (await stored()).filter((p) => p.owner === owner);
   const copy = mine.find((p) => p.path === path);
   return copy
-    ? html(copy.html, 200, { [SAVED_ANSWER]: 'copy' })
-    : html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css'))), 503, { [SAVED_ANSWER]: 'list' });
+    ? html(savedPage(copy, lang), 200, { [SAVED_ANSWER]: 'copy' })
+    : html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css')), lang), 503, { [SAVED_ANSWER]: 'list' });
 }
 
 async function page(request: Request, path: string): Promise<Response> {
@@ -86,7 +86,7 @@ worker.addEventListener('fetch', (event) => {
   } else if (url.origin !== location.origin) return;
   else if (request.destination === 'image' && url.pathname.startsWith('/img/')) event.respondWith(savedFile(request).then((file) => file ?? fetch(request)));
   else if (request.headers.has(SAVED_FOR)) // from askPage
-    event.respondWith(savedFor(request.headers.get(SAVED_FOR), url.pathname));
+    event.respondWith(savedFor(request.headers.get(SAVED_FOR), request.headers.get(SAVED_IN) ?? 'en', url.pathname));
   else if (request.mode === 'navigate') event.respondWith(page(request, url.pathname));
   else if (url.pathname.startsWith('/_app/immutable/')) event.respondWith(kept(request).then((file) => file ?? fetch(request)));
   else if (icons.includes(url.pathname)) event.respondWith(fetch(request).catch(async () => (await kept(request)) ?? Response.error()));

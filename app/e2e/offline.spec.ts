@@ -1,9 +1,11 @@
+import type { ChildProcess } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createServer, request as forward, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { BrowserContext, Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { startApp } from './helpers/app';
+import { WITH_LANGUAGES } from './helpers/languages';
 import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
@@ -35,10 +37,11 @@ async function signUp(page: Page, address = email()) {
   return address;
 }
 
-async function save(page: Page, path: string) {
+const SAVE = { en: ['Save for offline', '✓ Saved for offline'], de: ['Für offline speichern', '✓ Offline gespeichert'] };
+async function save(page: Page, path: string, lang: 'en' | 'de' = 'en') {
   await page.goto(path);
-  await box(page).getByRole('button', { name: 'Save for offline' }).click();
-  await expect(box(page).getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
+  await box(page).getByRole('button', { name: SAVE[lang][0] }).click();
+  await expect(box(page).getByRole('button', { name: SAVE[lang][1] })).toBeVisible({ timeout: 40_000 });
 }
 
 /** No connection, for the pages and for the service worker. */
@@ -584,14 +587,28 @@ test.describe('a site that changes', () => {
   let url: string;
   let slow: boolean;
   let down: boolean;
+  /** An address the site answers with an error, and how often it was asked for. */
+  let broken: { path: string; asked: number };
   let change: (path: string, body: string) => string;
+  let own: ChildProcess | undefined;
+  /** Puts a copy of the app behind the proxy that offers a choice of language. */
+  const withLanguages = async () => {
+    const site = await startApp(WITH_LANGUAGES);
+    own = site.app;
+    app = new URL(site.url);
+  };
   test.beforeEach(async ({ baseURL }) => {
     slow = down = false;
+    broken = { path: '', asked: 0 };
     change = (_, body) => body;
     app = new URL(baseURL!);
     proxy = createServer((req, res) => {
       if (down) return void res.destroy();
       if (slow) return; // never answers
+      if (req.url === broken.path) {
+        broken.asked++;
+        return void res.writeHead(500).end();
+      }
       const headers = { ...req.headers, host: app.host, 'accept-encoding': 'identity' };
       req.pipe(
         forward({ host: app.hostname, port: app.port, path: req.url, method: req.method, headers }, async (answer) => {
@@ -611,6 +628,8 @@ test.describe('a site that changes', () => {
   test.afterEach(() => {
     proxy.closeAllConnections();
     proxy.close();
+    own?.kill();
+    own = undefined;
   });
 
   test('a saved page is shown when the site does not answer in time', async ({ page }) => {
@@ -655,114 +674,136 @@ test.describe('a site that changes', () => {
     expect(await page.content()).not.toContain(address);
   });
 
-  test('a saved review and its queued grade stay with the original account', async ({ page, context }) => {
-    const site = await startApp({ PUBLIC_FEATURES: 'offline,offline-reviews', ORIGIN: url });
-    app = new URL(site.url);
-    try {
-      await signUp(page);
-      const other = await context.cookies();
-      await context.clearCookies();
-      const address = await signUp(page);
-      const owner = await context.cookies();
-      await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
-      await save(page, url + '/review');
-      const savedAnswer = async () => {
-        const marker = (await context.cookies(url)).find((c) => c.name === 'lh_account')!.value;
-        return page.evaluate(async (owner) => {
-          const answer = await fetch('/review', { headers: { 'x-saved-for': owner } });
-          return answer.headers.get('x-saved-answer');
-        }, marker);
-      };
-      down = true;
-      await page.goto(url + '/review');
-      expect(await savedAnswer()).toBe('copy');
-      await page.getByRole('button', { name: 'flip review card' }).click();
-      await page.getByRole('button', { name: 'Knew it' }).click();
-      await expect.poll(async () => (await held(page)).events).toBe(1);
+  for (const [lang, where, heading, tryAgain, knewIt] of [
+    ['en', '', 'This needs a connection', 'Try again', 'Knew it'],
+    ['de', ', in German', 'Dafür brauchst du eine Verbindung', 'Noch einmal versuchen', 'Gewusst']
+  ] as const) {
+    /** As if the language had been chosen in another tab. */
+    const chosen = () => ({ name: 'lh_lang', value: lang, url });
 
-      // Session replaced in another tab without an explicit sign-out or a storage wipe.
-      await page.goto('about:blank', { waitUntil: 'load' });
-      await context.addCookies(other);
-      await page.goto(url + '/review', { waitUntil: 'load' });
-      await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
-      expect(await savedAnswer()).toBe('list');
-      expect(await page.content()).not.toContain(address);
-      let sent = 0;
-      page.on('request', (req) => { if (req.url() === url + '/api/review') sent++; });
-      down = false;
-      await page.goto(url + '/offline');
-      await expect(page.getByText('Nothing is saved yet')).toBeVisible();
-      await expect(page.getByTestId('unsent')).toHaveCount(0);
-      expect((await exported(page)).reviewLog).toEqual([]);
-      expect((await held(page)).events).toBe(1);
-      expect(sent).toBe(0);
+    test(`a saved review and its queued grade stay with the original account${where}`, async ({ page, context }) => {
+      const site = await startApp({ PUBLIC_FEATURES: 'offline,offline-reviews,languages', ORIGIN: url });
+      app = new URL(site.url);
+      try {
+        await signUp(page);
+        const other = await context.cookies();
+        await context.clearCookies();
+        const address = await signUp(page);
+        const owner = await context.cookies();
+        await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
+        await context.addCookies([{ ...chosen(), name: 'lang' }]);
+        await save(page, url + '/review', lang);
+        const savedAnswer = async () => {
+          const marker = (await context.cookies(url)).find((c) => c.name === 'lh_account')!.value;
+          return page.evaluate(async (owner) => {
+            const answer = await fetch('/review', { headers: { 'x-saved-for': owner } });
+            return answer.headers.get('x-saved-answer');
+          }, marker);
+        };
+        down = true;
+        await page.goto(url + '/review');
+        expect(await savedAnswer()).toBe('copy');
+        await page.getByRole('button', { name: 'flip review card' }).click();
+        await page.getByRole('button', { name: knewIt, exact: true }).click();
+        await expect.poll(async () => (await held(page)).events).toBe(1);
 
-      await context.addCookies(owner);
-      await page.goto(url + '/review');
-      await expect.poll(async () => (await held(page)).events).toBe(0);
-      expect((await exported(page)).reviewLog).toHaveLength(2);
-    } finally {
-      site.app.kill();
-    }
-  });
+        // Session replaced in another tab without an explicit sign-out or a storage wipe.
+        await page.goto('about:blank', { waitUntil: 'load' });
+        await context.addCookies(other);
+        await page.goto(url + '/review', { waitUntil: 'load' });
+        await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+        expect(await savedAnswer()).toBe('list');
+        expect(await page.content()).not.toContain(address);
+        let sent = 0;
+        page.on('request', (req) => { if (req.url() === url + '/api/review') sent++; });
+        down = false;
+        await page.goto(url + '/offline');
+        await expect(page.getByText('Nothing is saved yet')).toBeVisible();
+        await expect(page.getByTestId('unsent')).toHaveCount(0);
+        expect((await exported(page)).reviewLog).toEqual([]);
+        expect((await held(page)).events).toBe(1);
+        expect(sent).toBe(0);
 
-  test('the list of saved pages goes when the account changes in another tab', async ({ page, context }) => {
-    await signUp(page);
-    const mine = (await context.cookies(url)).find((c) => c.name === 'lh_account')!.value;
-    await save(page, url + LESSON);
-    down = true;
-    await page.goto(`${url}/about`, { waitUntil: 'load' });
-    const title = page.getByText('Pipeline smoke test');
-    await expect(title).toBeVisible();
-    for (const event of ['focus', 'pageshow', 'visibilitychange'])
-      for (const [value, titles] of [['someone-else', 0], [mine, 1]] as const) {
-        await context.addCookies([{ name: 'lh_account', value, url }]);
-        await page.evaluate((name) => void (name === 'visibilitychange' ? document : window).dispatchEvent(new Event(name)), event);
-        await expect(title).toHaveCount(titles);
-        await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+        await context.addCookies(owner);
+        await page.goto(url + '/review');
+        await expect.poll(async () => (await held(page)).events).toBe(0);
+        expect((await exported(page)).reviewLog).toHaveLength(2);
+      } finally {
+        site.app.kill();
       }
-  });
-
-  test('an address with two slashes does not bring in the page of another site', async ({ page, browser }) => {
-    const asked: string[] = [];
-    const other = createServer((req, res) => {
-      asked.push(`${req.method} ${req.url}`);
-      res.writeHead(200, { 'content-type': 'text/html', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'x-saved-for' });
-      res.end("<h1>Another site</h1><script>window.name = 'was here'</script>");
     });
-    await new Promise<void>((resolve) => other.listen(0, '127.0.0.1', resolve));
-    try {
-      const path = `//127.0.0.1:${(other.address() as AddressInfo).port}/x`;
-      await save(page, url + LESSON);
-      down = true;
-      const ask = await (await page.goto(url + path, { waitUntil: 'load' }))!.text();
-      await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
-      expect(await page.evaluate(() => window.name)).toBe('');
-      expect(asked).toEqual([]);
 
-      // The same page where no worker answers it: what comes from the network is not written either.
-      const context = await browser.newContext({ serviceWorkers: 'block' });
-      const alone = await context.newPage();
-      for (const answer of ['unmarked', 'none']) {
-        await alone.route('**/*', (route) =>
-          route.request().isNavigationRequest()
-            ? route.fulfill({ contentType: 'text/html', body: ask })
-            : answer === 'none'
-              ? route.abort()
-              : route.fulfill({ contentType: 'text/html', body: "<h1>Another site</h1><script>window.name = 'was here'</script>" })
-        );
-        await alone.goto(`${url}/about`);
-        await expect(alone.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
-        await expect(alone.getByRole('link', { name: 'Try again' })).toBeVisible();
-        expect(await alone.evaluate(() => window.name)).toBe('');
-        await alone.unrouteAll();
+    test(`the list of saved pages goes when the account changes in another tab${where}`, async ({ page, context }) => {
+      if (lang === 'de') await withLanguages();
+      await signUp(page);
+      const mine = (await context.cookies(url)).find((c) => c.name === 'lh_account')!.value;
+      await save(page, url + LESSON);
+      await context.addCookies([chosen()]);
+      down = true;
+      await page.goto(`${url}/about`, { waitUntil: 'load' });
+      const title = page.getByText('Pipeline smoke test');
+      await expect(title).toBeVisible();
+      for (const event of ['focus', 'pageshow', 'visibilitychange'])
+        for (const [value, titles] of [['someone-else', 0], [mine, 1]] as const) {
+          // Both at once, a moment later: an event of the browser's own also makes the page load itself again, which must not cut off this call.
+          await page.evaluate(
+            ([name, value]) =>
+              void setTimeout(() => {
+                document.cookie = `lh_account=${value}; path=/`;
+                (name === 'visibilitychange' ? document : window).dispatchEvent(new Event(name));
+              }),
+            [event, value]
+          );
+          await expect(title).toHaveCount(titles);
+          await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+        }
+    });
+
+    test(`an address with two slashes does not bring in the page of another site${where}`, async ({ page, context, browser }) => {
+      if (lang === 'de') await withLanguages();
+      const asked: string[] = [];
+      const other = createServer((req, res) => {
+        asked.push(`${req.method} ${req.url}`);
+        res.writeHead(200, { 'content-type': 'text/html', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'x-saved-for, x-saved-in' });
+        res.end("<h1>Another site</h1><script>window.name = 'was here'</script>");
+      });
+      await new Promise<void>((resolve) => other.listen(0, '127.0.0.1', resolve));
+      try {
+        const path = `//127.0.0.1:${(other.address() as AddressInfo).port}/x`;
+        await save(page, url + LESSON);
+        await context.addCookies([chosen()]);
+        down = true;
+        const ask = await (await page.goto(url + path, { waitUntil: 'load' }))!.text();
+        await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+        expect(await page.evaluate(() => window.name)).toBe('');
+        expect(asked).toEqual([]);
+
+        // The same page where no worker answers it: what comes from the network is not written either.
+        const without = await browser.newContext({ serviceWorkers: 'block' });
+        await without.addCookies([chosen()]);
+        const alone = await without.newPage();
+        for (const answer of ['unmarked', 'none']) {
+          await alone.route('**/*', (route) =>
+            route.request().isNavigationRequest()
+              ? route.fulfill({ contentType: 'text/html', body: ask })
+              : answer === 'none'
+                ? route.abort()
+                : route.fulfill({ contentType: 'text/html', body: "<h1>Another site</h1><script>window.name = 'was here'</script>" })
+          );
+          await alone.goto(`${url}/about`);
+          await expect(alone.getByRole('heading', { name: heading })).toBeVisible();
+          await expect(alone.getByRole('link', { name: tryAgain })).toBeVisible();
+          await expect(alone.locator('html')).toHaveAttribute('lang', lang);
+          expect(await alone.evaluate(() => window.name)).toBe('');
+          await alone.unrouteAll();
+        }
+        await without.close();
+      } finally {
+        other.closeAllConnections();
+        other.close();
       }
-      await context.close();
-    } finally {
-      other.closeAllConnections();
-      other.close();
-    }
-  });
+    });
+  }
 
   test('a saved lesson is saved again when its content has a new version', async ({ page, context }) => {
     await save(page, url + LESSON);
@@ -790,6 +831,175 @@ test.describe('a site that changes', () => {
     await goOffline(context, page);
     await page.goto(url + LESSON);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(changed);
+  });
+
+  const ALPHABET = '/learn/a1-alphabet';
+  const [GERMAN, ENGLISH] = ['Das ungarische Alphabet und seine Laute', 'The Hungarian alphabet & sounds'];
+  /** The title of a visitor's copy of a page. */
+  const titleOf = (page: Page, path: string) =>
+    page.evaluate(
+      (path) =>
+        new Promise((resolve) => {
+          const open = indexedDB.open('lh-offline', 1);
+          open.onsuccess = () => {
+            const asked = open.result.transaction('pages').objectStore('pages').get(['none', path]);
+            asked.onsuccess = () => {
+              open.result.close();
+              resolve(asked.result?.title);
+            };
+          };
+        }),
+      path
+    );
+  /** What the worker says above a saved page in another language. */
+  const savedIn = (page: Page) => page.locator('#saved-in');
+  /** What a screen reader takes this text to be in. */
+  const langOf = (page: Page, text: string) => page.getByText(text, { exact: true }).evaluate((el) => el.closest('[lang]')!.getAttribute('lang'));
+
+  test('a saved page keeps its language and says so, until it is saved again in the one chosen', async ({ page, context }) => {
+    await withLanguages();
+    const speak = (lang: string) => context.addCookies([{ name: 'lang', value: lang, url }]);
+    const saved = page.getByTestId('saved');
+    await speak('de');
+    await save(page, url + ALPHABET, 'de');
+    await page.goto(`${url}/offline`);
+    await expect(saved).toContainText(GERMAN);
+    await expect(saved).not.toContainText(/saved in|gespeichert/i); // the list itself is a page in English
+    await expect(saved.getByRole('link').locator('span')).toHaveAttribute('lang', 'de');
+
+    // English from now on. The site says what there is to save again, and then fails to send the lesson.
+    await speak('en');
+    broken = { path: ALPHABET, asked: 0 };
+    await page.goto(`${url}/offline`);
+    await expect.poll(() => broken.asked).toBeGreaterThan(0);
+    await expect(saved).toContainText(GERMAN);
+    await expect(saved).toContainText('saved in German');
+    await expect(saved.getByRole('link').locator('span')).toHaveAttribute('lang', 'de');
+    await expect(savedIn(page)).toHaveCount(0); // this page came from the site
+    down = true;
+    await page.goto(url + ALPHABET);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
+    await expect(savedIn(page)).toContainText('This page was saved in German.');
+    await expect(savedIn(page)).toHaveAttribute('lang', 'en');
+    await waitForHydration(page);
+    await expect(savedIn(page)).toHaveCount(1);
+    await expect(box(page).getByRole('link', { name: 'Deine gespeicherten Seiten' })).toBeVisible();
+    await expect(box(page).getByRole('button')).toHaveText('✓ Offline gespeichert');
+    await page.goto(`${url}/offline`);
+    await expect(saved).toContainText('saved in German');
+    await page.goto(`${url}/about`, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('listitem')).toContainText('Saved in German');
+    expect(await langOf(page, GERMAN)).toBe('de');
+
+    // The connection comes back while the German copy is open: it is saved again in English, title and all, and the open page stays.
+    await page.goto(url + ALPHABET);
+    await waitForHydration(page);
+    await goOffline(context, page);
+    await expect(box(page).getByRole('button')).toHaveText('✓ Offline gespeichert');
+    down = false;
+    broken.path = '';
+    const again = page.waitForResponse(url + ALPHABET);
+    await context.setOffline(false); // the browser's own `online` event
+    await again;
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
+    await expect.poll(() => titleOf(page, ALPHABET)).toBe(ENGLISH);
+    down = true; // so that nothing below can save it again
+    await page.goto(`${url}/offline`);
+    await expect(saved).toContainText(ENGLISH);
+    await expect(saved).not.toContainText(GERMAN);
+    await page.goto(url + ALPHABET);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ENGLISH);
+    await expect(savedIn(page)).toHaveCount(0);
+  });
+
+  test('without a connection, someone who chose German is told so in German', { tag: '@a11y' }, async ({ page, context }) => {
+    await withLanguages();
+    await context.addCookies([{ name: 'lang', value: 'de', url }]);
+    await save(page, url + ALPHABET, 'de');
+    down = true;
+    await page.goto(`${url}/about`, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dafür brauchst du eine Verbindung');
+    await expect(page).toHaveTitle('Dafür brauchst du eine Verbindung · Magyarul');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.getByRole('complementary')).toContainText(/Maschinell übersetzt.*\(Machine-translated, not yet checked by a native speaker\.\)/s);
+    expect(await langOf(page, GERMAN)).toBe('de');
+    await expect(page.getByRole('listitem')).not.toContainText('gespeichert');
+    await expect(page.getByRole('main')).not.toContainText(/connection|saved/i);
+    // The list follows a choice made in another tab. The event is sent a moment later, as the page goes at once when it comes.
+    for (const [lang, heading] of [['en', 'This needs a connection'], ['de', 'Dafür brauchst du eine Verbindung']]) {
+      await context.addCookies([{ name: 'lh_lang', value: lang, url }]);
+      await page.evaluate(() => void setTimeout(() => window.dispatchEvent(new Event('focus'))));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+    }
+    await shots(page, 'Z05', 'not-saved');
+    await expectNoA11yViolations(page);
+    await page.getByRole('link', { name: GERMAN }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
+    await expect(savedIn(page)).toHaveCount(0);
+  });
+
+  test('a page saved in English says so in German, until another page is opened', { tag: '@a11y' }, async ({ page, context }) => {
+    await withLanguages();
+    await save(page, url + ALPHABET);
+    change = (path, body) => (path === '/api/offline' ? 'no' : body);
+    await context.addCookies([{ name: 'lh_lang', value: 'de', url }]);
+    down = true;
+    await page.goto(url + ALPHABET);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ENGLISH);
+    await expect(savedIn(page)).toContainText('Diese Seite wurde auf Englisch gespeichert.');
+    await expect(savedIn(page)).toContainText('Machine-translated, not yet checked by a native speaker.');
+    await expect(savedIn(page)).toHaveAttribute('lang', 'de');
+    await waitForHydration(page);
+    await expect(box(page).getByRole('link', { name: 'Your saved pages' })).toBeVisible();
+    await expect(box(page).getByRole('button')).toHaveText('✓ Saved for offline');
+    await shots(page, 'Z05', 'saved-in-english');
+    await expectNoA11yViolations(page);
+    down = false;
+    await page.getByTestId('next-lesson').click();
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(ENGLISH);
+    await expect(savedIn(page)).toHaveCount(0);
+  });
+
+  test('an account that changes its language in another tab is told in that one, and only of its own pages', async ({ page, context }) => {
+    await withLanguages();
+    await signUp(page);
+    await save(page, url + LESSON); // in English, and this tab stays open
+    const other = await context.newPage();
+    await other.goto(new URL('/about', app).href);
+    await other.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' }).click();
+    await expect(other.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' })).toHaveAttribute('aria-pressed', 'true');
+    down = true;
+    await page.getByTestId('next-lesson').click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dafür brauchst du eine Verbindung');
+    await expect(page.getByRole('listitem')).toContainText('Auf Englisch gespeichert');
+    expect(await langOf(page, 'Pipeline smoke test')).toBe('en');
+    await page.goto(url + LESSON);
+    await expect(exercise(page, 1)).toBeVisible();
+    await expect(savedIn(page)).toContainText('Diese Seite wurde auf Englisch gespeichert.');
+
+    await context.addCookies([{ name: 'lh_account', value: 'someone-else', url }]);
+    await page.goto(url + LESSON, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dafür brauchst du eine Verbindung');
+    await expect(page.getByRole('listitem')).toHaveCount(0);
+    expect(await page.content()).not.toContain('Pipeline smoke test');
+  });
+
+  test('a tab from before the language was changed saves what the site shows now', async ({ page, context }) => {
+    await withLanguages();
+    await context.addCookies([{ name: 'lang', value: 'de', url }]);
+    await page.goto(url + ALPHABET);
+    const save = box(page).getByRole('button', { name: 'Für offline speichern' });
+    await expect(save).toBeEnabled();
+    const other = await context.newPage();
+    await context.addCookies([{ name: 'lang', value: 'en', url }]);
+    await other.goto(`${url}/about`);
+    await save.click();
+    await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
+    await other.goto(`${url}/offline`);
+    await expect(other.getByTestId('saved')).toContainText(ENGLISH);
+    await expect(other.getByTestId('saved')).not.toContainText(GERMAN);
   });
 
   test('a new version of the site is offered, and saved pages keep working in it', async ({ page, context }) => {

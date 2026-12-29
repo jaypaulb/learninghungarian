@@ -4,11 +4,12 @@
   It also notes when the learner is at work: that is what the minutes are counted from.
 -->
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/stores';
   import { answersSent } from '$lib/engine/send-answer';
-  import { extend, readSession, report, saveSession, stepAt, stepHref, type Session } from './session';
+  import { extend, readSession, report, retitle, saveSession, stepAt, stepHref, type Session } from './session';
   import StepName from './StepName.svelte';
 
   let { userId }: { userId: string } = $props();
@@ -46,7 +47,7 @@
     if (session && index >= 0) send();
   }
 
-  function arrive() {
+  async function arrive() {
     const kept = readSession(userId);
     session = kept && !kept.summary && kept.id === $page.url.searchParams.get('session') ? kept : null;
     index = session ? stepAt(session, $page.url.pathname) : -1;
@@ -54,11 +55,13 @@
     session = { ...session, at: index, ended: false }; // back from a summary that could not be fetched
     note();
     send();
+    const steps = await retitle(session, $t.lang);
+    if (session) session = { ...session, steps };
   }
-  afterNavigate(arrive);
+  afterNavigate(() => void arrive());
   // The learner left the session by another link: what they did here is sent, and the time stops.
   onMount(() => {
-    if (index < 0) arrive(); // this is loaded late: the navigation that brought it may be over
+    if (index < 0) void arrive(); // this is loaded late: the navigation that brought it may be over
     return () => {
       if (index < 0 || !session) return;
       note();
@@ -72,16 +75,16 @@
 
 {#if session && index >= 0}
   {@const next = session.steps[index + 1]}
-  <nav aria-label="Today’s session" class="sticky bottom-14 z-10 mt-8 border-t border-action-line bg-action-tint md:bottom-0" data-session-bar data-testid="session-bar">
+  <nav aria-label={$t('Today’s session')} class="sticky bottom-14 z-10 mt-8 border-t border-action-line bg-action-tint md:bottom-0" data-session-bar data-testid="session-bar">
     <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-2 md:px-8">
       <p class="min-w-0 text-sm text-text-strong">
-        <span class="font-semibold">Step {index + 1} of {session.steps.length}</span>
+        <span class="font-semibold">{$t('Step {n} of {total}', { n: index + 1, total: session.steps.length })}</span>
         <span class="block"><StepName step={session.steps[index]} /></span>
       </p>
       <a
         href={stepHref(session, index + 1)}
         class="inline-flex min-h-11 shrink-0 items-center rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover"
-        >{next ? 'Next' : 'Finish'} &rarr;</a
+        >{next ? $t('Next') : $t('Finish')} &rarr;</a
       >
     </div>
   </nav>

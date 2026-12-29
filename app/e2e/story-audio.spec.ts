@@ -435,8 +435,9 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
     await page.evaluate(() => scrollTo(0, 0));
     await finish.focus();
     await expect.poll(() => clear(finish)).toBe(true);
-    // The end of the page can be scrolled clear of the bar too.
-    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    // The end of the page can be scrolled clear of the bar too. With the key: after a scrollTo(), Firefox goes back to
+    // the button that has the focus, on any page.
+    await page.keyboard.press('End');
     await expect.poll(() => clear(page.getByRole('contentinfo').getByRole('link', { name: 'Source code' }))).toBe(true);
   });
 }

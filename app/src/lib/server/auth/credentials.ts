@@ -1,4 +1,5 @@
 import { eq } from 'drizzle-orm';
+import { english } from '$lib/i18n';
 import { getDb } from '$lib/server/db';
 import { users, type User } from '$lib/server/db/schema';
 import { hashPassword, PASSWORD_MAX, PASSWORD_MIN } from './password';
@@ -8,11 +9,11 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const cleanEmail = (v: FormDataEntryValue | null) => String(v ?? '').trim().toLowerCase();
 
 export function emailError(email: string): string | null {
-  return email.length <= 254 && EMAIL.test(email) ? null : 'Enter a valid email address.';
+  return email.length <= 254 && EMAIL.test(email) ? null : /* i18n */ 'Enter a valid email address.';
 }
-export function passwordError(pw: string): string | null {
-  if (pw.length < PASSWORD_MIN) return `Use at least ${PASSWORD_MIN} characters.`;
-  if (pw.length > PASSWORD_MAX) return `Use at most ${PASSWORD_MAX} characters.`;
+export function passwordError(pw: string, t = english): string | null {
+  if (pw.length < PASSWORD_MIN) return t('Use at least {n} characters.', { n: PASSWORD_MIN });
+  if (pw.length > PASSWORD_MAX) return t('Use at most {n} characters.', { n: PASSWORD_MAX });
   return null;
 }
 

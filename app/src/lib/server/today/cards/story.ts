@@ -5,8 +5,8 @@ import type { TodayCardSource } from '..';
 export default {
   area: 'read',
   order: 40,
-  async load(_db, userId) {
+  async load(_db, userId, t) {
     const story = startHere(await listStories(userId));
-    return story && { title: 'A story for you', action: `Read: ${story.title}`, href: `/read/${story.id}` };
+    return story && { title: t('A story for you'), action: t('Read: {story}', { story: story.title }), course: { text: story.title, lang: 'hu' }, href: `/read/${story.id}` };
   }
 } satisfies TodayCardSource;
