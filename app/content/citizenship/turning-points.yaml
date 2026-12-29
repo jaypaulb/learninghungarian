@@ -1,0 +1,282 @@
+id: turning-points
+title: { en: "Turning points in Hungarian history", hu: "A magyar történelem fordulópontjai" }
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-az-elso-kiraly
+  - story-egy-esos-nap-marciusban
+  - story-nagymama-doboza
+words:
+  - { hu: "honfoglalás", en: "the Hungarian conquest of the Carpathian Basin" }
+  - { hu: "törzs", en: "tribe" }
+  - { hu: "vándorlás", en: "migration, wandering" }
+  - { hu: "fejedelem", en: "ruling prince" }
+  - { hu: "király", en: "king" }
+  - { hu: "trón", en: "throne" }
+  - { hu: "államalapítás", en: "the founding of the state" }
+  - { hu: "kereszténység", en: "Christianity" }
+  - { hu: "tatárjárás", en: "the Mongol invasion (1241–42)" }
+  - { hu: "török", en: "Turk, Turkish" }
+  - { hu: "uralom", en: "rule, reign" }
+  - { hu: "ostrom", en: "siege" }
+  - { hu: "csata", en: "battle" }
+  - { hu: "győzelem", en: "victory" }
+  - { hu: "vereség", en: "defeat" }
+  - { hu: "visszafoglal", en: "to retake, to recapture" }
+  - { hu: "felkelés", en: "uprising" }
+  - { hu: "reformkor", en: "the Reform Era (1825–48)" }
+  - { hu: "forradalom", en: "revolution" }
+  - { hu: "szabadságharc", en: "war of independence, fight for freedom" }
+  - { hu: "megtorlás", en: "reprisals" }
+  - { hu: "kiegyezés", en: "compromise; the Compromise of 1867" }
+  - { hu: "monarchia", en: "monarchy" }
+  - { hu: "világháború", en: "world war" }
+  - { hu: "békeszerződés", en: "peace treaty" }
+  - { hu: "terület", en: "territory, area" }
+  - { hu: "határ", en: "border" }
+  - { hu: "elveszít", en: "to lose" }
+  - { hu: "megszállás", en: "occupation (by an army)" }
+  - { hu: "deportálás", en: "deportation" }
+  - { hu: "áldozat", en: "victim" }
+  - { hu: "diktatúra", en: "dictatorship" }
+  - { hu: "egypártrendszer", en: "one-party system" }
+  - { hu: "tüntetés", en: "demonstration, protest" }
+  - { hu: "rendszerváltás", en: "the change of regime (1989–90)" }
+  - { hu: "szabad választás", en: "free election" }
+sources:
+  guide-p12: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 12", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12" }
+  guide-p15: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 15", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=15" }
+  guide-p14: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 14", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=14" }
+  guide-p20: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 20", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=20" }
+  guide-p13: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 13", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=13" }
+  guide-p21: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 21", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=21" }
+  guide-p24: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 24", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=24" }
+  guide-p23: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 23", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=23" }
+  guide-p16: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 16", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=16" }
+  guide-p26: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 26", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=26" }
+  guide-p27: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 27", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=27" }
+  guide-p28: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 28", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=28" }
+  guide-p22: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 22", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=22" }
+questions:
+  - id: turning-points-01
+    type: mcq
+    points: 2
+    sources: [guide-p12]
+    explanation: "The seven Hungarian tribes took the Carpathian Basin at the end of the 9th century."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor történt a honfoglalás?"
+      translation: "When did the Hungarian conquest of the Carpathian Basin take place? (in 895–896 / in 1000–1001 / in 1241–1242 / in 1526)"
+      options: ["895–896-ban", "1000–1001-ben", "1241–1242-ben", "1526-ban"]
+      correctIndex: 0
+  - id: turning-points-02
+    type: mcq
+    points: 2
+    sources: [guide-p12]
+    explanation: "The study guide dates the coronation of Stephen I to 1001. He founded dioceses and organised the counties."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit tett Szent István király?"
+      translation: "What did King Saint Stephen do? (He signed the Compromise. / He won the battle of Mohács. / He issued the Golden Bull. / He organised a Christian state.)"
+      options: ["Aláírta a kiegyezést.", "Megnyerte a mohácsi csatát.", "Kiadta az Aranybullát.", "Keresztény államot szervezett."]
+      correctIndex: 3
+  - id: turning-points-03
+    type: dropdown
+    points: 2
+    sources: [guide-p15]
+    explanation: "For almost 150 years the country was divided into three parts."
+    payload:
+      prompt: "Buda 1541-es elfoglalása után az ország ___ részre szakadt."
+      translation: "After Buda was taken in 1541, the country split into ___ parts. (two / three / seven)"
+      options: ["két", "három", "hét"]
+      correct: "három"
+  - id: turning-points-04
+    type: mcq
+    points: 2
+    sources: [guide-p14]
+    explanation: "Renaissance Hungary flourished under King Mátyás."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki uralkodott Magyarországon 1458 és 1490 között?"
+      translation: "Who ruled Hungary between 1458 and 1490? (Franz Joseph / Saint Ladislaus / Andrew II / Mátyás Hunyadi)"
+      options: ["Ferenc József", "Szent László", "II. András", "Hunyadi Mátyás"]
+      correctIndex: 3
+  - id: turning-points-05
+    type: mcq
+    points: 2
+    sources: [guide-p20]
+    explanation: "General Artúr Görgei laid down his weapons before the army of the Russian tsar at Világos on 13 August 1849."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik ország hadserege segített a Habsburgoknak leverni a magyar szabadságharcot 1849-ben?"
+      translation: "The army of which country helped the Habsburgs to put down the Hungarian war of independence in 1849? (Russia's / France's / England's / Turkey's)"
+      options: ["Oroszországé", "Franciaországé", "Angliáé", "Törökországé"]
+      correctIndex: 0
+  - id: turning-points-06
+    type: match
+    points: 3
+    sources: [guide-p12, guide-p13, guide-p21]
+    explanation: "Béla IV is called the second founder of the country, and Ferenc Deák 'the wise man of the nation'."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki melyik eseményhez kapcsolódik? Párosítsa össze!"
+      translation: "Who is connected with which event? Match them. Árpád / Béla IV / Ferenc Deák. Choices: the revolution of 1956 / the conquest of the Carpathian Basin / the Compromise / rebuilding the country after the Mongol invasion."
+      left: ["Árpád", "IV. Béla", "Deák Ferenc"]
+      right: ["az 1956-os forradalom", "a honfoglalás", "a kiegyezés", "az ország újjáépítése a tatárjárás után"]
+      pairs: [[0, 1], [1, 3], [2, 2]]
+  - id: turning-points-07
+    type: fill_blank
+    points: 3
+    sources: [guide-p15]
+    explanation: "The city had been under Turkish rule for almost 150 years."
+    payload:
+      prompt: "Melyik várost foglalták vissza a keresztény seregek a törököktől 1686. szeptember 2-án? ___"
+      translation: "Which city did the Christian armies retake from the Turks on 2 September 1686? ___"
+      answer: "Budát"
+      accept: ["Buda", "Buda városa", "Buda városát", "Buda vára", "Buda várát", "a budai vár", "a budai várat", "budai vár", "budai várat"]
+  - id: turning-points-08
+    type: match
+    points: 3
+    sources: [guide-p15, guide-p24]
+    explanation: "The siege of Eger took place in 1552. Rákóczi's uprising against the Habsburgs lasted from 1703 to 1711."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik évben mi történt? Párosítsa össze!"
+      translation: "What happened in which year? Match them. 1552 / 1703 / 1941. Choices: Hungary's entry into the Second World War / the conquest of the Carpathian Basin / the siege of Eger / the beginning of Rákóczi's uprising."
+      left: ["1552", "1703", "1941"]
+      right: ["Magyarország belépése a második világháborúba", "a honfoglalás", "Eger ostroma", "a Rákóczi-féle felkelés kezdete"]
+      pairs: [[0, 2], [1, 3], [2, 0]]
+  - id: turning-points-09
+    type: fill_blank
+    points: 3
+    sources: [guide-p21]
+    explanation: "The Compromise created the Austro-Hungarian Monarchy."
+    payload:
+      prompt: "Egészítse ki a kiegyezéssel létrejött állam nevét! Osztrák–Magyar ___"
+      translation: "Complete the name of the state that the Compromise created. Austro-Hungarian ___"
+      answer: "Monarchia"
+  - id: turning-points-10
+    type: match
+    points: 3
+    sources: [guide-p20, guide-p21, guide-p23]
+    explanation: "The Compromise brought significant economic development. The peace treaty left millions of Hungarians outside the borders. After the defeat of the war of independence the country's constitutional system was abolished."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik eseménynek mi lett a következménye? Párosítsa össze!"
+      translation: "What was the result of which event? Match them. the Compromise / the peace that closed the First World War / the defeat of the war of independence of 1848–49. Choices: the country's constitutional system was abolished / the communist one-party system ended / significant economic development / many Hungarians found themselves outside the borders."
+      left: ["a kiegyezés", "az első világháborút lezáró béke", "az 1848–49-es szabadságharc leverése"]
+      right: ["felszámolták az ország alkotmányos rendszerét", "megszűnt a kommunista egypártrendszer", "jelentős gazdasági fejlődés", "sok magyar került az ország határain kívülre"]
+      pairs: [[0, 2], [1, 3], [2, 0]]
+  - id: turning-points-11
+    type: mcq
+    points: 2
+    sources: [guide-p24]
+    explanation: "German troops occupied Hungary on that day."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi történt Magyarországon 1944. március 19-én?"
+      translation: "What happened in Hungary on 19 March 1944? (Germany occupied the country. / The Soviet army left the country. / The peace treaty was signed. / The revolution broke out.)"
+      options: ["Németország megszállta az országot.", "A szovjet hadsereg elhagyta az országot.", "Aláírták a békeszerződést.", "Kitört a forradalom."]
+      correctIndex: 0
+  - id: turning-points-12
+    type: mcq
+    points: 2
+    sources: [guide-p16]
+    explanation: "Reformers also wanted to defend the country's constitutional institutions and to end feudal relations."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a reformkor egyik fő célja?"
+      translation: "What was one of the main aims of the Reform Era? (that Hungarian should be the official language / that the country should join NATO / that the Turks should leave Buda / that the one-party system should end)"
+      options: ["hogy a magyar legyen a hivatalos nyelv", "hogy az ország belépjen a NATO-ba", "hogy a törökök elhagyják Budát", "hogy megszűnjön az egypártrendszer"]
+      correctIndex: 0
+  - id: turning-points-13
+    type: dropdown
+    points: 2
+    sources: [guide-p20]
+    explanation: "They are called the thirteen martyrs of Arad. Prime Minister Lajos Batthyány was executed in Pest on the same day."
+    payload:
+      prompt: "1849. október 6-án ___ tizenhárom honvédtisztet végeztek ki."
+      translation: "On 6 October 1849 thirteen officers of the Hungarian army were executed ___. (in Eger / in Arad / in Mohács)"
+      options: ["Egerben", "Aradon", "Mohácson"]
+      correct: "Aradon"
+  - id: turning-points-14
+    type: mcq
+    points: 2
+    sources: [guide-p26]
+    explanation: "The Soviet Union supported the communists, who took all power. People with other views were persecuted."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen politikai rendszer volt Magyarországon Rákosi Mátyás idején?"
+      translation: "What political system did Hungary have in the time of Mátyás Rákosi? (a multi-party democracy / Turkish rule / a communist one-party system / a constitutional monarchy)"
+      options: ["többpárti demokrácia", "török uralom", "kommunista egypártrendszer", "alkotmányos királyság"]
+      correctIndex: 2
+  - id: turning-points-15
+    type: mcq
+    points: 2
+    sources: [guide-p26]
+    explanation: "Students marched peacefully on 23 October. Later that day there was fighting at the building of the Hungarian Radio."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mivel kezdődött Budapesten az 1956-os forradalom?"
+      translation: "How did the revolution of 1956 begin in Budapest? (with the resignation of the king / with a peaceful demonstration by students in Budapest / with an attack by German troops / with a national referendum)"
+      options: ["a király lemondásával", "a budapesti diákok békés tüntetésével", "a német csapatok támadásával", "egy országos népszavazással"]
+      correctIndex: 1
+  - id: turning-points-16
+    type: fill_blank
+    points: 3
+    sources: [guide-p23]
+    explanation: "Hungary lost about two thirds of its territory in the Treaty of Trianon."
+    payload:
+      prompt: "Mi az 1920. június 4-én aláírt magyar békeszerződés közismert neve? ___"
+      translation: "What is the well-known name of the Hungarian peace treaty signed on 4 June 1920? ___"
+      answer: "trianoni békeszerződés"
+      accept: ["a trianoni békeszerződés", "trianoni béke", "a trianoni béke", "Trianon", "trianoni", "trianoni békediktátum", "a trianoni békediktátum"]
+  - id: turning-points-17
+    type: match
+    points: 3
+    sources: [guide-p26, guide-p27, guide-p28]
+    explanation: "Imre Nagy was executed after the revolution and was reburied with honours in 1989."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki milyen szerepet töltött be? Párosítsa össze!"
+      translation: "What role did each person play? Match them. Imre Nagy / János Kádár / József Antall. Choices: prime minister in 1848 / the leader of the country after the revolution was crushed / the head of the government formed under the first freely elected Parliament / the head of the revolutionary government of 1956."
+      left: ["Nagy Imre", "Kádár János", "Antall József"]
+      right: ["miniszterelnök 1848-ban", "az ország vezetője a forradalom leverése után", "az első szabadon választott Országgyűlés idején alakult kormány vezetője", "az 1956-os forradalmi kormány vezetője"]
+      pairs: [[0, 3], [1, 1], [2, 2]]
+  - id: turning-points-18
+    type: fill_blank
+    points: 3
+    sources: [guide-p28]
+    explanation: "The elections, held in the spring, were part of the peaceful change from a one-party system to a parliamentary democracy."
+    payload:
+      prompt: "Melyik évben tartották a rendszerváltás első szabad országgyűlési választásait? ___"
+      translation: "In which year were the first free parliamentary elections of the change of regime held? ___"
+      answer: "1990"
+      accept: ["1990-ben", "1990 tavaszán", "ezerkilencszázkilencven", "ezerkilencszázkilencvenben"]
+  - id: turning-points-19
+    type: match
+    points: 3
+    sources: [guide-p13, guide-p15, guide-p22]
+    explanation: "Andrew II issued the Golden Bull. The House of Árpád ended with the death of Andrew III."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik évszámhoz melyik esemény tartozik? Párosítsa össze!"
+      translation: "Which event belongs to which year? Match them. 1222 / 1526 / 1301. Choices: the issue of the Golden Bull / the battle of Mohács / the beginning of the First World War / the end of the House of Árpád."
+      left: ["1222", "1526", "1301"]
+      right: ["az Aranybulla kiadása", "a mohácsi csata", "az első világháború kezdete", "az Árpád-ház kihalása"]
+      pairs: [[0, 0], [1, 1], [2, 3]]
+  - id: turning-points-20
+    type: fill_blank
+    points: 3
+    sources: [guide-p24]
+    explanation: "Between 500,000 and 600,000 people from Hungary were killed in the Holocaust, according to the study guide."
+    payload:
+      prompt: "A német megszállás után megkezdődött a főként vidéki ___ tömeges deportálása."
+      translation: "After the German occupation the mass deportation of the ___, mainly from the countryside, began."
+      answer: "zsidóság"
+      accept: ["zsidók", "zsidó lakosság", "zsidó népesség", "magyar zsidóság", "magyar zsidók", "zsidó emberek", "zsidó családok", "zsidó közösségek"]

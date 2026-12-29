@@ -1,0 +1,271 @@
+id: administration
+title: { en: "Public administration and local government", hu: "A közigazgatás és a helyi önkormányzatok" }
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-a-sotet-utca
+words:
+  - { hu: "közigazgatás", en: "public administration" }
+  - { hu: "minisztérium", en: "ministry" }
+  - { hu: "irányít", en: "to direct, to manage" }
+  - { hu: "kormányhivatal", en: "government office (in Budapest and each county)" }
+  - { hu: "járás", en: "district (part of a county)" }
+  - { hu: "önkormányzat", en: "local government" }
+  - { hu: "képviselő-testület", en: "local council (the elected body)" }
+  - { hu: "polgármester", en: "mayor" }
+  - { hu: "főpolgármester", en: "mayor of the whole of Budapest" }
+  - { hu: "polgármesteri hivatal", en: "mayor's office" }
+  - { hu: "jegyző", en: "chief clerk of a local government" }
+  - { hu: "közgyűlés", en: "general assembly" }
+  - { hu: "település", en: "settlement (a town or village)" }
+  - { hu: "község", en: "village (as a unit of local government)" }
+  - { hu: "kerület", en: "district (of a city)" }
+  - { hu: "közterület", en: "public space" }
+  - { hu: "közvilágítás", en: "street lighting" }
+  - { hu: "helyi adó", en: "local tax" }
+  - { hu: "hatóság", en: "authority (a public body)" }
+  - { hu: "hivatal", en: "office (a public body)" }
+  - { hu: "ügy", en: "matter, case" }
+  - { hu: "ügyfél", en: "client, customer" }
+  - { hu: "ügyintéző", en: "clerk, case officer" }
+  - { hu: "eljárás", en: "procedure" }
+  - { hu: "kérelem", en: "application, request" }
+  - { hu: "benyújt", en: "to submit" }
+  - { hu: "nyomtatvány", en: "form (to fill in)" }
+  - { hu: "aláírás", en: "signature" }
+  - { hu: "igazolás", en: "certificate, proof" }
+  - { hu: "okmány", en: "official document" }
+  - { hu: "határidő", en: "deadline" }
+  - { hu: "határozat", en: "decision (a formal one), resolution" }
+  - { hu: "indokol", en: "to give reasons for" }
+  - { hu: "jogorvoslat", en: "legal remedy" }
+  - { hu: "fellebbezés", en: "appeal" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  local-government-act: { title: "Act CLXXXIX of 2011 on local government", url: "https://njt.jog.gov.hu/jogszabaly/2011-189-00-00" }
+  notice: { title: "Notice of the exam in basic constitutional knowledge, 2026 (Budapest Government Office)", url: "https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tajekoztato-2026.pdf" }
+  guide-p47: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 47", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=47" }
+  procedure-act: { title: "Act CL of 2016 on general public administration procedures", url: "https://njt.jog.gov.hu/jogszabaly/2016-150-00-00" }
+questions:
+  - id: administration-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The voters elect the mayor, who leads the local council."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki vezeti egy város képviselő-testületét?"
+      translation: "Who leads the council of a town? (the mayor / a minister / the chief clerk / the police chief)"
+      options: ["a polgármester", "egy miniszter", "a jegyző", "a rendőrkapitány"]
+      correctIndex: 0
+  - id: administration-02
+    type: mcq
+    points: 2
+    sources: [local-government-act]
+    explanation: "Local governments also deal with public cleaning, preschools, libraries and local public transport."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Az alábbiak közül mi a helyi önkormányzat feladata?"
+      translation: "Which of these is a task of the local government? (deciding criminal cases / adopting laws / directing the army / looking after local roads and parks)"
+      options: ["a büntetőügyek eldöntése", "törvények elfogadása", "a hadsereg irányítása", "a helyi utak és parkok fenntartása"]
+      correctIndex: 3
+  - id: administration-03
+    type: dropdown
+    points: 2
+    sources: [local-government-act]
+    explanation: "The office helps to prepare the decisions of the local government and to carry them out."
+    payload:
+      prompt: "A polgármesteri hivatalt ___ vezeti."
+      translation: "The mayor's office is headed by ___. (the prosecutor / the chief clerk / the minister)"
+      options: ["az ügyész", "a jegyző", "a miniszter"]
+      correct: "a jegyző"
+  - id: administration-04
+    type: mcq
+    points: 2
+    sources: [fundamental-law, notice]
+    explanation: "The citizenship exam is held at the government office of Budapest."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hogy hívják a Kormány általános hatáskörű területi államigazgatási szervét Budapesten és a megyékben?"
+      translation: "What is the Government's regional administrative body with general powers called in Budapest and in the counties? (State Audit Office / local council / Constitutional Court / government office)"
+      options: ["Állami Számvevőszék", "képviselő-testület", "Alkotmánybíróság", "kormányhivatal"]
+      correctIndex: 3
+  - id: administration-05
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Local councillors and mayors are elected every five years, on the same day as the members of the European Parliament."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány évenként tartanak általános polgármester-választást?"
+      translation: "How often is there a general election of mayors? (every five years / every two years / every seven years / every three years)"
+      options: ["ötévenként", "kétévenként", "hétévenként", "háromévenként"]
+      correctIndex: 0
+  - id: administration-06
+    type: match
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The highest judicial body is the Curia."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szervnek mi a szerepe? Párosítsa össze!"
+      translation: "What is the role of each body? Match them. the Government / Parliament / the local government. Choices: the highest body representing the people / the highest judicial body / manages local public affairs / the general body of executive power."
+      left: ["a Kormány", "az Országgyűlés", "a helyi önkormányzat"]
+      right: ["a legfőbb népképviseleti szerv", "a legfőbb bírósági szerv", "a helyi közügyeket intézi", "a végrehajtó hatalom általános szerve"]
+      pairs: [[0, 3], [1, 0], [2, 2]]
+  - id: administration-07
+    type: fill_blank
+    points: 3
+    sources: [local-government-act, guide-p47]
+    explanation: "Budapest has a two-level local government: the city as a whole and the 23 districts."
+    payload:
+      prompt: "Budapest egészének a vezetője a ___, a kerületeket polgármesterek vezetik."
+      translation: "The head of the whole of Budapest is the ___; the districts are led by mayors."
+      answer: "főpolgármester"
+      accept: ["a főpolgármester"]
+  - id: administration-08
+    type: match
+    points: 3
+    sources: [procedure-act, fundamental-law]
+    explanation: "An administrative case can begin with an application. An authority can also begin one of its own accord."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mit jelentenek ezek a szavak? Párosítsa össze!"
+      translation: "What do these words mean? Match them. application / formal decision / legal remedy. Choices: With this the authority decides the case. / This can be used by someone whose rights the decision violates. / With this the client asks for the authority's decision. / On this day the mayor is elected."
+      left: ["kérelem", "határozat", "jogorvoslat"]
+      right: ["A hatóság ezzel dönt az ügyben.", "Ezzel élhet az, akinek a jogát a döntés sérti.", "Az ügyfél ezzel kéri a hatóság döntését.", "Ezen a napon választják a polgármestert."]
+      pairs: [[0, 2], [1, 0], [2, 1]]
+  - id: administration-09
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law gives local governments the right to make such legislation on local public affairs."
+    payload:
+      prompt: "A helyi önkormányzat önkormányzati ___ alkot, amely nem lehet ellentétes más jogszabállyal."
+      translation: "The local government makes a local government ___, which cannot conflict with other legislation."
+      answer: "rendeletet"
+      accept: ["rendeleteket", "rendelet", "rendeletek"]
+  - id: administration-10
+    type: match
+    points: 3
+    sources: [fundamental-law, local-government-act]
+    explanation: "The prosecution service is headed by the prosecutor general."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kinek mi a feladata? Párosítsa össze!"
+      translation: "What is whose task? Match them. the prime minister / the chief clerk / the mayor. Choices: Reports every year on the work of the office. / Appoints the chief clerk. / Heads the prosecution service. / Sets the general policy of the Government."
+      left: ["a miniszterelnök", "a jegyző", "a polgármester"]
+      right: ["Évente beszámol a hivatal munkájáról.", "Kinevezi a jegyzőt.", "Vezeti az ügyészséget.", "Meghatározza a Kormány általános politikáját."]
+      pairs: [[0, 3], [1, 0], [2, 1]]
+  - id: administration-11
+    type: mcq
+    points: 2
+    sources: [procedure-act]
+    explanation: "The general limit is sixty days in a full procedure and eight days in a simplified ('sommás') one. Other laws can set other limits."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Általában legfeljebb hány napja van a hatóságnak dönteni a teljes eljárásban?"
+      translation: "As a rule, how many days at most does the authority have to decide in a full procedure? (8 / 30 / 60 / 365)"
+      options: ["8", "30", "60", "365"]
+      correctIndex: 2
+  - id: administration-12
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The council decides on the types and rates of the local taxes, within the limits of the law."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miről dönthet a helyi önkormányzat?"
+      translation: "What can the local government decide about? (war and peace / local taxes / amending the Fundamental Law / the appointment of ministers)"
+      options: ["a háborúról és a békéről", "a helyi adókról", "az Alaptörvény módosításáról", "a miniszterek kinevezéséről"]
+      correctIndex: 1
+  - id: administration-13
+    type: dropdown
+    points: 2
+    sources: [procedure-act]
+    explanation: "'Ügyfél' is the client. The 'ügyintéző' is the official who deals with the case."
+    payload:
+      prompt: "Hogy hívják azt, akinek a jogáról vagy kötelezettségéről a hatóság dönt? Ő az ___."
+      translation: "What do we call the person whose right or obligation the authority decides on? They are the ___. (client / case officer / prosecutor)"
+      options: ["ügyfél", "ügyintéző", "ügyész"]
+      correct: "ügyfél"
+  - id: administration-14
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The Government must see to it that local governments act lawfully."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik szerven keresztül felügyeli a Kormány, hogy az önkormányzatok betartják-e a törvényeket?"
+      translation: "Through which body does the Government supervise whether local governments obey the law? (through the government office / through the armed forces / through the National Bank / through the trade union)"
+      options: ["a kormányhivatalon keresztül", "a honvédségen keresztül", "a nemzeti bankon keresztül", "a szakszervezeten keresztül"]
+      correctIndex: 0
+  - id: administration-15
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Everyone has the right to fair treatment by the authorities within a reasonable time, and to know the reasons for a decision."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kell tennie a hatóságnak a döntésével a törvényben meghatározottak szerint?"
+      translation: "What must the authority do with its decision, as laid down by law? (it must keep it secret / it must put it to a vote / it must send it to Parliament / it must give reasons for it)"
+      options: ["titokban kell tartania", "szavazásra kell bocsátania", "el kell küldenie az Országgyűlésnek", "meg kell indokolnia"]
+      correctIndex: 3
+  - id: administration-16
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "It can set up bodies of the state administration, as laid down by law."
+    payload:
+      prompt: "Magyarországon a közigazgatás legfőbb szerve a ___."
+      translation: "In Hungary the highest body of the public administration is the ___."
+      answer: "Kormány"
+      accept: ["a Kormány", "Magyarország Kormánya"]
+  - id: administration-17
+    type: match
+    points: 3
+    sources: [fundamental-law, local-government-act]
+    explanation: "Local governments provide public lighting, Parliament adopts the laws, and the Government directs the police."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Kinek a feladata? Párosítsa össze!"
+      translation: "Whose task is it? Match them. street lighting in a town / adopting laws / directing the work of the police. Choices: the Curia's / Parliament's / the local government's / the Government's."
+      left: ["a közvilágítás egy városban", "a törvények elfogadása", "a rendőrség működésének irányítása"]
+      right: ["a Kúriáé", "az Országgyűlésé", "a helyi önkormányzaté", "a Kormányé"]
+      pairs: [[0, 2], [1, 1], [2, 3]]
+  - id: administration-18
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "A local referendum can only be about a matter that belongs to the local government."
+    payload:
+      prompt: "Egy város saját ügyeiről helyi ___ is lehet tartani, amelyen a helyi választók szavaznak."
+      translation: "A local ___, in which the local voters vote, can also be held on a town's own affairs."
+      answer: "népszavazást"
+      accept: ["népszavazás", "helyi népszavazást", "helyi népszavazás", "referendumot", "referendum"]
+  - id: administration-19
+    type: match
+    points: 3
+    sources: [local-government-act, fundamental-law]
+    explanation: "Budapest, the counties and the cities with county rights have a 'közgyűlés' (general assembly). A village has a 'képviselő-testület' (council)."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Milyen néven működik az önkormányzat választott testülete? Párosítsa össze!"
+      translation: "Under what name does the elected body of the local government work? Match them. in a village / in the whole of Budapest / in a county government. Choices: the county assembly / the village council / the Constitutional Court / the General Assembly of Budapest."
+      left: ["egy községben", "Budapest egészében", "egy megyei önkormányzatban"]
+      right: ["a megyei közgyűlés", "a községi képviselő-testület", "az Alkotmánybíróság", "a fővárosi közgyűlés"]
+      pairs: [[0, 1], [1, 3], [2, 0]]
+  - id: administration-20
+    type: fill_blank
+    points: 3
+    sources: [procedure-act]
+    explanation: "If the authority does not work on the last day, the time for handing something in ends on the next working day."
+    payload:
+      prompt: "Egy kérelmet csak egy bizonyos ideig lehet benyújtani. Ez a beadási ___."
+      translation: "An application can be submitted only within a certain time. This is the submission ___."
+      answer: "határidő"

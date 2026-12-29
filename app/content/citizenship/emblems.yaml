@@ -1,0 +1,278 @@
+id: emblems
+title: { en: "National symbols and holidays", hu: "Nemzeti jelképek és nemzeti ünnepek" }
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-a-ferde-kereszt
+  - story-ket-vers-ket-dal
+  - story-harom-piros-nap
+words:
+  - { hu: "jelkép", en: "symbol" }
+  - { hu: "nemzeti", en: "national" }
+  - { hu: "címer", en: "coat of arms" }
+  - { hu: "zászló", en: "flag" }
+  - { hu: "lobogó", en: "flag (especially one on a mast)" }
+  - { hu: "Szent Korona", en: "the Holy Crown" }
+  - { hu: "himnusz", en: "national anthem, hymn" }
+  - { hu: "megzenésít", en: "to set to music" }
+  - { hu: "versszak", en: "verse, stanza" }
+  - { hu: "nemzeti ünnep", en: "national holiday" }
+  - { hu: "munkaszüneti nap", en: "public holiday (a day off work)" }
+  - { hu: "ünnepel", en: "to celebrate" }
+  - { hu: "megemlékezés", en: "commemoration" }
+  - { hu: "kettős kereszt", en: "double cross" }
+  - { hu: "hármas halom", en: "triple hill (on the coat of arms)" }
+  - { hu: "pajzs", en: "shield" }
+  - { hu: "sáv", en: "band, stripe" }
+  - { hu: "ezüst", en: "silver" }
+  - { hu: "arany", en: "gold" }
+  - { hu: "erő", en: "strength" }
+  - { hu: "hűség", en: "loyalty" }
+  - { hu: "remény", en: "hope" }
+  - { hu: "koronázás", en: "coronation" }
+  - { hu: "jogar", en: "sceptre" }
+  - { hu: "országalma", en: "orb (of a king)" }
+  - { hu: "palást", en: "robe, cloak" }
+  - { hu: "kard", en: "sword" }
+  - { hu: "kokárda", en: "cockade (a round ribbon in the national colours)" }
+  - { hu: "hungarikum", en: "something regarded as uniquely Hungarian" }
+  - { hu: "hagyomány", en: "tradition" }
+  - { hu: "érték", en: "value" }
+  - { hu: "megáld", en: "to bless" }
+  - { hu: "bőség", en: "plenty, abundance" }
+  - { hu: "jókedv", en: "good cheer, high spirits" }
+  - { hu: "ellenség", en: "enemy" }
+  - { hu: "balsors", en: "misfortune (a literary word)" }
+sources:
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  symbols-act: { title: "Act CCII of 2011 on the coat of arms, the flag and state awards", url: "https://njt.jog.gov.hu/jogszabaly/2011-202-00-00" }
+  guide-p8: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 8", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=8" }
+  guide-p48: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 48", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=48" }
+  guide-p6: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 6", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=6" }
+  guide-p18: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 18", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=18" }
+  guide-p49: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 49", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=49" }
+  guide-p26: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 26", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=26" }
+  guide-p9: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 9", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=9" }
+  guide-p12: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 12", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12" }
+  guide-p32: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 32", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=32" }
+questions:
+  - id: emblems-01
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The double cross is silver, on a red field."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi áll a magyar címerben a hármas halom középső részén lévő aranykoronán?"
+      translation: "What stands on the golden crown on the middle part of the triple hill on the Hungarian coat of arms? (a white horse / a double cross / a red star / a golden sword)"
+      options: ["egy fehér ló", "egy kettős kereszt", "egy piros csillag", "egy arany kard"]
+      correctIndex: 1
+  - id: emblems-02
+    type: mcq
+    points: 2
+    sources: [symbols-act]
+    explanation: "The law says that the flag is raised in front of the Parliament building on the national holidays, with military honours."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor vonják fel ünnepélyesen Magyarország lobogóját az Országház előtt?"
+      translation: "When is the flag of Hungary raised ceremonially in front of the Parliament building? (only on election days / on the first day of every month / every Sunday / on the national holidays)"
+      options: ["csak a választások napján", "minden hónap első napján", "minden vasárnap", "a nemzeti ünnepeken"]
+      correctIndex: 3
+  - id: emblems-03
+    type: dropdown
+    points: 2
+    sources: [guide-p8]
+    explanation: "The first verse ends 'Megbűnhődte már e nép / A múltat s jövendőt!' (This people has already paid for the past and the future)."
+    payload:
+      prompt: "A Himnusz első versszaka szerint a magyar nép már megbűnhődte a múltat és ___."
+      translation: "According to the first verse of the Himnusz, the Hungarian people have already paid for the past and for ___. (the present / the war / the future)"
+      options: ["a jelent", "a háborút", "a jövendőt"]
+      correct: "a jövendőt"
+  - id: emblems-04
+    type: mcq
+    points: 2
+    sources: [guide-p48]
+    explanation: "A 'hungarikum' is something typically Hungarian, such as a dish, a craft or a custom. The word comes from the Latin name of the country."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit nevezünk hungarikumnak?"
+      translation: "What do we call a hungarikum? (every food bought in Hungary / a foreigner who works in Hungary / old Hungarian money / something special that is typical of the Hungarians)"
+      options: ["minden Magyarországon vásárolt ételt", "Magyarországon dolgozó külföldit", "régi magyar pénzt", "különleges, a magyarokra jellemző értéket"]
+      correctIndex: 3
+  - id: emblems-05
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The national holidays are 15 March, 20 August and 23 October. The Fundamental Law makes 20 August the official state holiday."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Magyarországnak három nemzeti ünnepe van. Melyik a hivatalos állami ünnep?"
+      translation: "Hungary has three national holidays. Which one is the official state holiday? (15 March / 1 May / 23 October / 20 August)"
+      options: ["március 15.", "május 1.", "október 23.", "augusztus 20."]
+      correctIndex: 3
+  - id: emblems-06
+    type: match
+    points: 3
+    sources: [guide-p6]
+    explanation: "The sceptre, the robe and the orb are coronation symbols together with the Holy Crown and the sword."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mik ezek a koronázási jelvények? Párosítsa össze!"
+      translation: "What are these coronation symbols? Match them. the sceptre / the robe / the orb. Choices: a decorated weapon / a long decorated cloak / a decorated staff / a decorated ball with a cross on top."
+      left: ["a jogar", "a palást", "az országalma"]
+      right: ["díszes fegyver", "hosszú, díszes köpeny", "díszes bot", "díszes gömb, kereszttel a tetején"]
+      pairs: [[0, 2], [1, 1], [2, 3]]
+  - id: emblems-07
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "From top to bottom the bands are red, white and green."
+    payload:
+      prompt: "A magyar zászló középső sávja ___ színű."
+      translation: "The middle band of the Hungarian flag is ___."
+      answer: "fehér"
+  - id: emblems-08
+    type: match
+    points: 3
+    sources: [guide-p18, guide-p49, guide-p26]
+    explanation: "The cockade is a symbol of the revolution of 15 March. The procession on 20 August carries the relic of King Saint Stephen. The hole in the flag is where the communist coat of arms was cut out."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik ünnephez mi kapcsolódik? Párosítsa össze!"
+      translation: "What belongs to which holiday? Match them. 15 March / 20 August / 23 October. Choices: the flag with a hole / the cockade / the procession with the Holy Right Hand / Easter watering."
+      left: ["március 15.", "augusztus 20.", "október 23."]
+      right: ["a lyukas zászló", "a kokárda", "a Szent Jobb-körmenet", "a húsvéti locsolás"]
+      pairs: [[0, 1], [1, 2], [2, 0]]
+  - id: emblems-09
+    type: fill_blank
+    points: 3
+    sources: [guide-p8]
+    explanation: "The poem was written in 1823."
+    payload:
+      prompt: "Melyik évben született a Himnusz szövege? ___"
+      translation: "In which year were the words of the Himnusz written? ___"
+      answer: "1823"
+      accept: ["1823-ban", "ezernyolcszázhuszonhárom", "ezernyolcszázhuszonháromban"]
+  - id: emblems-10
+    type: match
+    points: 3
+    sources: [guide-p48]
+    explanation: "Hungarikums can be food and drink, animals or crafts."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mik ezek a hungarikumok? Párosítsa össze!"
+      translation: "What are these hungarikums? Match them. Tokaj aszú / the komondor / Halas lace. Choices: a folk instrument / traditional craft work / a Hungarian wine / a sheepdog."
+      left: ["a tokaji aszú", "a komondor", "a halasi csipke"]
+      right: ["népi hangszer", "népi iparművészet", "magyar bor", "pásztorkutya"]
+      pairs: [[0, 2], [1, 3], [2, 1]]
+  - id: emblems-11
+    type: mcq
+    points: 2
+    sources: [guide-p8]
+    explanation: "'Jó kedvvel, bőséggel' means 'with good cheer and plenty'. The poet also asks for protection against the enemy."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kér a költő a magyaroknak a Himnusz első versszakában?"
+      translation: "What does the poet ask for the Hungarians in the first verse of the Himnusz? (rain and a good harvest / a new king and an army / land and gold / good cheer and plenty)"
+      options: ["esőt és jó termést", "új királyt és hadsereget", "földet és aranyat", "jókedvet és bőséget"]
+      correctIndex: 3
+  - id: emblems-12
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law uses the word 'vörös' for this red."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen színű sávok vannak a magyar címer egyik felén?"
+      translation: "What colour are the bands on one half of the Hungarian coat of arms? (blue and white / black and yellow / red and silver / green and gold)"
+      options: ["kék és fehér", "fekete és sárga", "vörös és ezüst", "zöld és arany"]
+      correctIndex: 2
+  - id: emblems-13
+    type: dropdown
+    points: 2
+    sources: [guide-p6]
+    explanation: "The coronation symbols stood for the power of the king. Today they are national symbols."
+    payload:
+      prompt: "A jogar és az országalma az egykori ___ hatalom jelképe."
+      translation: "The sceptre and the orb are symbols of the former ___ power. (municipal / royal / judicial)"
+      options: ["városi", "királyi", "bírói"]
+      correct: "királyi"
+  - id: emblems-14
+    type: mcq
+    points: 2
+    sources: [guide-p9, fundamental-law]
+    explanation: "The Szózat was written in 1836. The official anthem of Hungary is the Himnusz."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik mondat igaz a Szózatra?"
+      translation: "Which sentence is true of the Szózat? (It is the official anthem of Hungary. / We often sing it on national holidays together with the Himnusz. / Ferenc Erkel wrote its words. / It was written during the revolution of 1956.)"
+      options: ["Ez Magyarország hivatalos himnusza.", "Nemzeti ünnepeken gyakran énekeljük a Himnusz mellett.", "Erkel Ferenc írta a szövegét.", "Az 1956-os forradalom idején született."]
+      correctIndex: 1
+  - id: emblems-15
+    type: mcq
+    points: 2
+    sources: [fundamental-law]
+    explanation: "Red stands for strength, white for loyalty and green for hope."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit jelképez a fehér szín a magyar zászlón?"
+      translation: "What does white stand for on the Hungarian flag? (victory / strength / hope / loyalty)"
+      options: ["a győzelmet", "az erőt", "a reményt", "a hűséget"]
+      correctIndex: 3
+  - id: emblems-16
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The word 'hasított' means that the shield is divided vertically into two halves."
+    payload:
+      prompt: "Az Alaptörvény így kezdi a címer leírását: „Magyarország címere hegyes talpú, hasított ___.”"
+      translation: "The Fundamental Law begins its description of the coat of arms like this: 'The coat of arms of Hungary is a vertically divided ___ with a pointed base.'"
+      answer: "pajzs"
+  - id: emblems-17
+    type: match
+    points: 3
+    sources: [fundamental-law, guide-p12]
+    explanation: "15 March recalls the revolution of 1848, 20 August King Saint Stephen, who was crowned at the beginning of the 11th century, and 23 October the revolution of 1956."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik nemzeti ünnep melyik történelmi időponthoz kapcsolódik? Párosítsa össze!"
+      translation: "Which historical date belongs to which national holiday? Match them. 15 March / 20 August / 23 October. Choices: the beginning of the 11th century / 1848 / 1920 / 1956."
+      left: ["március 15.", "augusztus 20.", "október 23."]
+      right: ["a 11. század eleje", "1848", "1920", "1956"]
+      pairs: [[0, 1], [1, 0], [2, 3]]
+  - id: emblems-18
+    type: fill_blank
+    points: 3
+    sources: [guide-p8]
+    explanation: "The first line is 'Isten, áldd meg a magyart'. Here 'a magyar' means the Hungarian people."
+    payload:
+      prompt: "Így kezdődik a Himnusz: „Isten, áldd meg a ___”."
+      translation: "The Himnusz begins like this: 'God, bless the ___'."
+      answer: "magyart"
+  - id: emblems-19
+    type: match
+    points: 3
+    sources: [guide-p8, guide-p9, guide-p32, fundamental-law]
+    explanation: "The Nemzeti dal is a poem by Sándor Petőfi."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Ki mit alkotott? Párosítsa össze!"
+      translation: "Who created what? Match them. Ferenc Kölcsey / Ferenc Erkel / Mihály Vörösmarty. Choices: the music of the Himnusz / the words of the Nemzeti dal / the words of the Himnusz / the words of the Szózat."
+      left: ["Kölcsey Ferenc", "Erkel Ferenc", "Vörösmarty Mihály"]
+      right: ["a Himnusz zenéje", "a Nemzeti dal szövege", "a Himnusz szövege", "a Szózat szövege"]
+      pairs: [[0, 2], [1, 0], [2, 3]]
+  - id: emblems-20
+    type: fill_blank
+    points: 3
+    sources: [guide-p6]
+    explanation: "The crown is kept in the Parliament building, the 'Országház'."
+    payload:
+      prompt: "Hol látható ma Budapesten a Szent Korona? ___"
+      translation: "Where in Budapest can the Holy Crown be seen today? ___"
+      answer: "az Országházban"
+      accept: ["Országházban", "Országház", "az Országház", "az Országház épületében", "Országház épületében", "Parlament", "a Parlament", "Parlamentben", "a Parlamentben", "a Parlament épületében", "az Országház kupolacsarnokában", "a Parlament kupolacsarnokában", "kupolacsarnokban", "a kupolacsarnokban"]

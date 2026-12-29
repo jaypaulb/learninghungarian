@@ -1,0 +1,283 @@
+id: europe
+title: { en: "Hungary in the Carpathian Basin, in Europe and in international organisations", hu: "Magyarország a Kárpát-medencében, Európában és a nemzetközi szervezetekben" }
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+readers:
+  - story-utlevel-a-fiokban
+  - story-orszag-az-asztalon
+words:
+  - { hu: "Kárpát-medence", en: "the Carpathian Basin" }
+  - { hu: "főváros", en: "capital city" }
+  - { hu: "megye", en: "county" }
+  - { hu: "folyó", en: "river" }
+  - { hu: "tó", en: "lake" }
+  - { hu: "hegység", en: "mountain range" }
+  - { hu: "síkság", en: "plain, lowland" }
+  - { hu: "szomszédos", en: "neighbouring" }
+  - { hu: "népesség", en: "population" }
+  - { hu: "pénznem", en: "currency" }
+  - { hu: "hivatalos nyelv", en: "official language" }
+  - { hu: "tag", en: "member" }
+  - { hu: "tagság", en: "membership" }
+  - { hu: "tagállam", en: "member state" }
+  - { hu: "csatlakozik", en: "to join" }
+  - { hu: "nemzetközi", en: "international" }
+  - { hu: "szervezet", en: "organisation" }
+  - { hu: "szövetség", en: "alliance, association" }
+  - { hu: "együttműködés", en: "cooperation" }
+  - { hu: "béke", en: "peace" }
+  - { hu: "biztonság", en: "safety, security" }
+  - { hu: "cél", en: "aim, goal" }
+  - { hu: "közös", en: "common, shared" }
+  - { hu: "szerződés", en: "treaty; contract" }
+  - { hu: "javaslat", en: "proposal, suggestion" }
+  - { hu: "intézmény", en: "institution" }
+  - { hu: "övezet", en: "zone, area" }
+  - { hu: "bővítés", en: "enlargement" }
+  - { hu: "Európai Unió", en: "the European Union" }
+  - { hu: "Európai Bizottság", en: "the European Commission" }
+  - { hu: "Európai Parlament", en: "the European Parliament" }
+  - { hu: "Európai Tanács", en: "the European Council (the leaders of the EU countries)" }
+  - { hu: "Európa Tanács", en: "the Council of Europe (not part of the EU)" }
+  - { hu: "ENSZ", en: "the UN (United Nations)" }
+sources:
+  guide-p12: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 12", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12" }
+  nato: { title: "NATO member countries", url: "https://www.nato.int/en/about-us/organization/nato-member-countries" }
+  fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
+  eu-hungary: { title: "Hungary in the European Union", url: "https://european-union.europa.eu/principles-countries-history/eu-countries/hungary_hu" }
+  eu-parliament: { title: "The European Parliament (European Union)", url: "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-parliament_hu" }
+  eu-commission: { title: "The European Commission (European Union)", url: "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-commission_hu" }
+  eu-summit: { title: "The European Council (European Union)", url: "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-council_hu" }
+  eu-court: { title: "The Court of Justice of the European Union", url: "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/court-justice-european-union-cjeu_hu" }
+  un-hu: { title: "A United Nations publication in Hungarian", url: "https://www.un.org/disabilities/documents/natl/hungary-ez.pdf#page=9" }
+  un: { title: "Growth in United Nations membership", url: "https://www.un.org/en/about-us/growth-in-un-membership" }
+  guide-p51: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 51", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=51" }
+  guide-p37: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 37", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=37" }
+  convention-act: { title: "Act XXXI of 1993 on the European Convention on Human Rights", url: "https://njt.jog.gov.hu/jogszabaly/1993-31-00-00" }
+  eu-council: { title: "The Council of the European Union", url: "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/council-european-union_hu" }
+  eu-aims: { title: "Aims and values of the European Union", url: "https://european-union.europa.eu/principles-countries-history/principles-and-values/aims-and-values_hu" }
+  guide-p45: { title: "Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 45", url: "https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=45" }
+  nato-defence: { title: "NATO: collective defence and Article 5", url: "https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5" }
+questions:
+  - id: europe-01
+    type: mcq
+    points: 2
+    sources: [guide-p12]
+    explanation: "The Hungarian tribes settled in the Carpathian Basin ('Kárpát-medence') at the end of the 9th century."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik medencében telepedtek le a magyarok a honfoglalás idején?"
+      translation: "In which basin did the Hungarians settle at the time of the conquest? (in the Bohemian Basin / in the Congo Basin / in the Paris Basin / in the Carpathian Basin)"
+      options: ["a Cseh-medencében", "a Kongó-medencében", "a Párizsi-medencében", "a Kárpát-medencében"]
+      correctIndex: 3
+  - id: europe-02
+    type: mcq
+    points: 2
+    sources: [nato]
+    explanation: "Canada was one of the twelve founding members."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik ország alapító tagja a NATO-nak?"
+      translation: "Which country is a founding member of NATO? (Hungary / Romania / Poland / Canada)"
+      options: ["Magyarország", "Románia", "Lengyelország", "Kanada"]
+      correctIndex: 3
+  - id: europe-03
+    type: dropdown
+    points: 2
+    sources: [fundamental-law, eu-hungary]
+    explanation: "The Fundamental Law names the forint as Hungary's official currency."
+    payload:
+      prompt: "Magyarország hivatalos pénzneme ___."
+      translation: "The official currency of Hungary is ___. (the forint / the euro / the crown)"
+      options: ["a forint", "az euró", "a korona"]
+      correct: "a forint"
+  - id: europe-04
+    type: mcq
+    points: 2
+    sources: [nato]
+    explanation: "Twelve countries founded NATO in 1949."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik évben alapították a NATO-t?"
+      translation: "In which year was NATO founded? (1914 / 1949 / 1989 / 2004)"
+      options: ["1914", "1949", "1989", "2004"]
+      correctIndex: 1
+  - id: europe-05
+    type: mcq
+    points: 2
+    sources: [eu-parliament]
+    explanation: "The citizens of the EU elect the European Parliament every five years."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik uniós intézmény tagjait választják közvetlenül a polgárok?"
+      translation: "Which EU institution has members who are elected directly by the citizens? (the European Council / the Court of Justice of the European Union / the European Commission / the European Parliament)"
+      options: ["az Európai Tanács", "az Európai Unió Bírósága", "az Európai Bizottság", "az Európai Parlament"]
+      correctIndex: 3
+  - id: europe-06
+    type: match
+    points: 3
+    sources: [eu-commission, eu-summit, eu-court]
+    explanation: "The Commission proposes laws, the European Council (the leaders of the countries) sets the direction, and the Court says what EU law means."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mi a feladata ezeknek az uniós intézményeknek? Párosítsa össze!"
+      translation: "What is the task of these EU institutions? Match them. the European Commission / the European Council / the Court of Justice of the European Union. Choices: sets the political direction of the Union / proposes new EU laws / elects the governments of the member states / interprets EU law when the courts of the member states ask it to."
+      left: ["az Európai Bizottság", "az Európai Tanács", "az Európai Unió Bírósága"]
+      right: ["kijelöli az Unió politikai irányát", "javaslatot tesz az új uniós jogszabályokra", "megválasztja a tagállamok kormányait", "a tagállami bíróságok kérésére értelmezi az uniós jogot"]
+      pairs: [[0, 1], [1, 0], [2, 3]]
+  - id: europe-07
+    type: fill_blank
+    points: 3
+    sources: [un-hu]
+    explanation: "ENSZ stands for 'Egyesült Nemzetek Szervezete', the United Nations Organization."
+    payload:
+      prompt: "Az ENSZ teljes magyar neve: Egyesült Nemzetek ___."
+      translation: "Complete the full Hungarian name of the UN: Egyesült Nemzetek ___."
+      answer: "Szervezete"
+  - id: europe-08
+    type: match
+    points: 3
+    sources: [un, nato, eu-hungary]
+    explanation: "UN 1955, NATO 1999, European Union 2004."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik évben mi történt? Párosítsa össze!"
+      translation: "What happened in which year? Match them. 1955 / 1999 / 2004. Choices: Hungary became a member of the European Union. / Hungary became a member of NATO. / Hungary became a member of the UN. / Hungary introduced the euro."
+      left: ["1955", "1999", "2004"]
+      right: ["Magyarország az Európai Unió tagja lett.", "Magyarország a NATO tagja lett.", "Magyarország az ENSZ tagja lett.", "Magyarország bevezette az eurót."]
+      pairs: [[0, 2], [1, 1], [2, 0]]
+  - id: europe-09
+    type: fill_blank
+    points: 3
+    sources: [eu-commission]
+    explanation: "The European Commission has one commissioner from each member state."
+    payload:
+      prompt: "Melyik uniós intézménynek van minden tagállamból egy biztosa? ___"
+      translation: "Which EU institution has one commissioner from each member state? ___"
+      answer: "Európai Bizottság"
+      accept: ["az Európai Bizottság", "Bizottság", "a Bizottság", "Európai Bizottságnak", "az Európai Bizottságnak", "Bizottságnak", "a Bizottságnak"]
+  - id: europe-10
+    type: match
+    points: 3
+    sources: [guide-p51, guide-p37, eu-hungary]
+    explanation: "The Hungarian Parliament has 199 members. In the European Parliament Hungary has 21, and the EU has 27 member states."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szám mit jelent? Párosítsa össze!"
+      translation: "What does each number stand for? Match them. 21 / 27 / 199. Choices: the number of members of the Hungarian Parliament / the number of Hungarian members of the European Parliament / the number of member states of the European Union / the number of Hungary's neighbouring countries."
+      left: ["21", "27", "199"]
+      right: ["a magyar Országgyűlés tagjainak száma", "a magyar képviselők száma az Európai Parlamentben", "az Európai Unió tagállamainak száma", "Magyarország szomszédos országainak száma"]
+      pairs: [[0, 1], [1, 2], [2, 0]]
+  - id: europe-11
+    type: mcq
+    points: 2
+    sources: [convention-act, eu-council]
+    explanation: "The Convention was signed by governments that belonged to the Council of Europe, which is independent of the EU."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik szervezet tagjai kötötték meg az Emberi Jogok Európai Egyezményét?"
+      translation: "The members of which organisation concluded the European Convention on Human Rights? (of the Olympic Committee / of NATO / of the Schengen Area / of the Council of Europe)"
+      options: ["az Olimpiai Bizottságé", "a NATO-é", "a schengeni övezeté", "az Európa Tanácsé"]
+      correctIndex: 3
+  - id: europe-12
+    type: mcq
+    points: 2
+    sources: [eu-aims]
+    explanation: "The EU aims to promote peace, its values and the well-being of its peoples. It also protects the variety of languages and cultures."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi az Európai Unió egyik célja?"
+      translation: "What is one of the aims of the European Union? (to introduce a common religion / to introduce one common language / to abolish the national governments / to promote peace and well-being)"
+      options: ["egy közös vallás bevezetése", "egyetlen közös nyelv bevezetése", "a nemzeti kormányok megszüntetése", "a béke és a jólét előmozdítása"]
+      correctIndex: 3
+  - id: europe-13
+    type: dropdown
+    points: 2
+    sources: [eu-council]
+    explanation: "The ministers of the member states meet in the Council of the European Union. Each country sends the minister who is responsible for the subject being discussed."
+    payload:
+      prompt: "Az Európai Unió Tanácsában a tagállamok ___ tárgyalnak az uniós jogszabályokról."
+      translation: "In the Council of the European Union the ___ of the member states discuss EU laws. (mayors / judges / ministers)"
+      options: ["polgármesterei", "bírái", "miniszterei"]
+      correct: "miniszterei"
+  - id: europe-14
+    type: mcq
+    points: 2
+    sources: [guide-p45]
+    explanation: "The Danube and the Tisza are among the largest rivers of the country."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Melyik két nagy folyó folyik át Magyarországon?"
+      translation: "Which two large rivers flow through Hungary? (the Rhine and the Elbe / the Danube and the Tisza / the Volga and the Don / the Seine and the Thames)"
+      options: ["a Rajna és az Elba", "a Duna és a Tisza", "a Volga és a Don", "a Szajna és a Temze"]
+      correctIndex: 1
+  - id: europe-15
+    type: mcq
+    points: 2
+    sources: [nato-defence]
+    explanation: "Each ally must help, and each decides what action is necessary."
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit vállalnak a NATO tagjai, ha a szerződés 5. cikke szerinti fegyveres támadás éri valamelyik tagállamot, és az segítséget kér?"
+      translation: "What do the members of NATO undertake if one of the member states suffers an armed attack under Article 5 of the treaty and asks for help? (They expel it from the alliance. / They help it. / They close its embassy. / They elect a new government for it.)"
+      options: ["Kizárják a szövetségből.", "Segítenek neki.", "Bezárják a nagykövetségét.", "Új kormányt választanak neki."]
+      correctIndex: 1
+  - id: europe-16
+    type: fill_blank
+    points: 3
+    sources: [fundamental-law]
+    explanation: "The Fundamental Law now says 'megye' (county). The name 'vármegye' may still be used too."
+    payload:
+      prompt: "Az Alaptörvény szerint Magyarország területe fővárosra, ___, városokra és községekre tagozódik."
+      translation: "According to the Fundamental Law the territory of Hungary is divided into the capital, ___, towns and villages."
+      answer: "megyékre"
+      accept: ["vármegyékre"]
+  - id: europe-17
+    type: match
+    points: 3
+    sources: [eu-parliament, eu-commission, eu-hungary]
+    explanation: "The European Parliament normally holds its full sittings in Strasbourg. The Commission is in Brussels."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Mi hol van? Párosítsa össze!"
+      translation: "What is where? Match them. the place where the European Parliament holds its regular full sittings / the seat of the European Commission / the capital of Hungary. Choices: Vienna / Strasbourg / Brussels / Budapest."
+      left: ["az Európai Parlament rendes plenáris üléseinek helye", "az Európai Bizottság székhelye", "Magyarország fővárosa"]
+      right: ["Bécs", "Strasbourg", "Brüsszel", "Budapest"]
+      pairs: [[0, 1], [1, 2], [2, 3]]
+  - id: europe-18
+    type: fill_blank
+    points: 3
+    sources: [eu-council, eu-hungary]
+    explanation: "The presidency of the Council changes every six months. Hungary held it in 2011 and in 2024."
+    payload:
+      prompt: "Az Unió országai felváltva töltik be a Tanács elnökségét, mindegyik ___ hónapig."
+      translation: "The countries of the Union take turns at the presidency of the Council, each for ___ months."
+      answer: "hat"
+      accept: ["6"]
+  - id: europe-19
+    type: match
+    points: 3
+    sources: [un, nato, guide-p51]
+    explanation: "Austria is in the UN and the EU but not in NATO. Hungary is a member of all three."
+    lang: { left: hu, right: hu }
+    payload:
+      prompt: "Melyik szervezetre melyik leírás illik? Párosítsa össze!"
+      translation: "Which description fits which organisation? Match them. the UN / NATO / the European Union. Choices: Most countries of the world are its members. / Only the countries of the Carpathian Basin are its members. / A military alliance of European and North American countries. / Austria is a member, but Canada is not."
+      left: ["az ENSZ", "a NATO", "az Európai Unió"]
+      right: ["A világ legtöbb országa a tagja.", "Csak a Kárpát-medence országai a tagjai.", "Európai és észak-amerikai országok katonai szövetsége.", "Ausztria tagja, Kanada viszont nem."]
+      pairs: [[0, 0], [1, 2], [2, 3]]
+  - id: europe-20
+    type: fill_blank
+    points: 3
+    sources: [guide-p45]
+    explanation: "The neighbours are Slovakia, Ukraine, Romania, Serbia, Croatia, Slovenia and Austria."
+    payload:
+      prompt: "Magyarországnak ___ szomszédos országa van."
+      translation: "Hungary has ___ neighbouring countries."
+      answer: "hét"
+      accept: ["7"]
