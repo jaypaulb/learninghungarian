@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { loadTimings, withTimes } from './timings';
 import { clipUrl } from '../../../../scripts/clip-url.mjs';
+import { unusedTimings } from '../../../../scripts/audio-manifest.mjs';
 
 const ID = 'a'.repeat(20);
 const dir = mkdtempSync(join(tmpdir(), 'timings-'));
@@ -62,10 +63,20 @@ describe('times that make no sense', () => {
     ['an end before its start', '{"sha256":"1","ms":[100,0,200,300]}'],
     ['a word before the one before it', '{"sha256":"1","ms":[200,300,0,100]}'],
     ['a start without an end', '{"sha256":"1","ms":[0,100,200]}'],
+    ['two words with one start', '{"sha256":"1","ms":[400,800,400,500]}'],
     ['too few words', '{"sha256":"1","ms":[0,100]}'],
     ['too many words', '{"sha256":"1","ms":[0,1,2,3,4,5]}']
   ])('leaves the sentence alone for %s', (_, entry) => {
     expect(read({ 'one.json': `{"f/${ID}":${entry}}` })).toBeUndefined();
+  });
+
+  it('passes over a key that names what every object has, and reads the other clips', () => {
+    const file = JSON.stringify({ 'f/constructor': {}, 'f/__proto__': {}, constructor: {}, [`f/${ID}`]: good });
+    expect(read({ 'one.json': file })).toEqual({ f: good.ms });
+    const folder = mkdtempSync(join(dir, 'keys-'));
+    writeFileSync(join(folder, 'one.json'), file);
+    const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+    expect(unusedTimings(manifest, folder)).toEqual(['f/constructor', 'f/__proto__', 'constructor']);
   });
 
   it.each([['cut short', '{"f/'], ['null', 'null'], ['empty', '']])('passes over a file that is %s, and reads the others', (_, text) => {

@@ -50,8 +50,10 @@ export function wordTimes(words, heard) {
     } else if (d[i][j] === d[i - 1][j] + 1) i--;
     else j--;
   }
-  const trusted = same >= 0.8 * want.length && spans.every((s, n) => s.all && s.same >= s.all / 2 && (!n || s.start >= spans[n - 1].start));
-  return trusted ? spans.flatMap((s) => [Math.round(s.start * 1000), Math.round(s.end * 1000)]) : null;
+  const trusted = same >= 0.8 * want.length && spans.every((s) => s.all && s.same >= s.all / 2);
+  const ms = spans.flatMap((s) => [Math.round(s.start * 1000), Math.round(s.end * 1000)]);
+  // never saved if the reader would refuse it
+  return trusted && validTimes(ms, words.length) ? ms : null;
 }
 
 /**
@@ -65,5 +67,5 @@ export const validTimes = (ms, words) =>
   ms.length > 0 &&
   ms.length % 2 === 0 &&
   (words === undefined || ms.length === 2 * words) &&
-  // a start not before the start before it, an end not before its own start
-  ms.every((t, i) => Number.isFinite(t) && t >= 0 && (i % 2 ? t >= ms[i - 1] : i < 2 || t >= ms[i - 2]));
+  // nothing goes back (no reversed or overlapping interval), and each start is after the start before it
+  ms.every((t, i) => Number.isFinite(t) && t >= 0 && (i === 0 || t >= ms[i - 1]) && (i % 2 === 1 || i === 0 || t > ms[i - 2]));

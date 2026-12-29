@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fromAlignment, wordTimes } from '../../../../scripts/audio-timings-lib.mjs';
+import { fromAlignment, validTimes, wordTimes } from '../../../../scripts/audio-timings-lib.mjs';
 
 /** One timed unit for each character, 100 ms each from `from` seconds. */
 const chars = (text: string, from = 0) => [...text].map((c, i) => ({ text: c, start: from + i / 10, end: from + (i + 1) / 10 }));
@@ -25,6 +25,25 @@ describe('wordTimes', () => {
 
   it('gives nothing when the times are not in order', () => {
     expect(wordTimes(['a', 'b'], [{ text: 'a', start: 1, end: 1.1 }, { text: 'b', start: 0.2, end: 0.3 }])).toBeNull();
+  });
+});
+
+describe('validTimes', () => {
+  it.each([
+    ['the same start twice', [400, 800, 400, 500]],
+    ['an end that goes back', [400, 800, 500, 600]],
+    ['an end before its start', [400, 300, 500, 600]],
+    ['two words from one moment', [400, 400, 400, 500]]
+  ])('refuses %s', (_, ms) => {
+    expect(validTimes(ms, 2)).toBe(false);
+  });
+
+  it('takes a word that starts where the one before it ends', () => {
+    expect(validTimes([400, 500, 500, 800], 2)).toBe(true);
+  });
+
+  it('is asked before new times are given out', () => {
+    expect(wordTimes(['a', 'b'], [{ text: 'a', start: 0.4, end: 0.8 }, { text: 'b', start: 0.5, end: 0.9 }])).toBeNull();
   });
 });
 

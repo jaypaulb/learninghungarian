@@ -25,7 +25,8 @@ export function loadTimings(dir = 'audio-timings', manifestPath = 'audio-manifes
     }
     for (const [clip, entry] of Object.entries(file)) {
       const [voice, id] = clip.split('/');
-      if (manifest[id]?.files.some((f) => f.voice === voice && f.sha256 === entry?.sha256) && validTimes(entry!.ms)) {
+      // its own: `f/constructor` must not find what every object has
+      if (Object.hasOwn(manifest, id) && manifest[id].files.some((f) => f.voice === voice && f.sha256 === entry?.sha256) && validTimes(entry!.ms)) {
         timings.set(clip, entry!.ms as number[]);
       }
     }

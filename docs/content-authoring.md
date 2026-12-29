@@ -505,7 +505,8 @@ ELEVENLABS_API_KEY="$(pass show elevenlabs/claude-code-api-key | head -n 1)" npm
 - They are kept in `app/audio-timings/<bundle>.json` and **committed to git**. `audio:push`, `audio:pull` and the manifest are unaffected.
 - Each entry names the checksum of the clip it was made from. A clip bought again loses its highlighting until it is timed again; `audio:verify` lists such entries.
 - The server sends a clip's times only when the checksum they were made from equals the one in `audio-manifest.json`, without reading any clip: the clips may live on another host (`PUBLIC_AUDIO_BASE_URL`). That a browser or saved page never plays an older take under the same name relies on every clip's address changing with its bytes (package X05).
-- A file that does not parse, or a clip with times that make no sense (not finite, negative, out of order, not one start and end for each word), costs that file or clip its highlighting and nothing else; running `audio:timings` again times such a clip afresh.
+- A clip with times that make no sense (not finite, negative, starts not strictly rising, an end before its start or after the next start, not one start and end for each word) plays with its sentence highlighted only; the content import and `audio:verify` name such records, and running `audio:timings` again times the clip afresh.
+- A timing file that does not parse costs its own clips their highlighting and no story fails for it, but `audio:timings` stops on it: restore it from git (`audio:verify` names the file).
 - A clip whose words cannot be found in the alignment (mostly digits) is left without times.
 - The text-to-speech "with timestamps" endpoint is not used: on ten sentences it counted the pause before a word as part of it, up to 0.5 s early (issue 196).
 
