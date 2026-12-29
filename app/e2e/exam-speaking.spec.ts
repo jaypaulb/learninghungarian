@@ -126,6 +126,7 @@ test('with no AI the stages are self-practice and nothing is marked or sent', as
     await start(page, url);
     await expect(page.getByTestId('speaking-practice')).toContainText('not scored');
     await page.getByRole('button', { name: /^Go on to stage 2/ }).click();
+    await expect(page.getByRole('heading', { name: /^Stage 2/ })).toBeFocused();
     const record = page.getByRole('button', { name: '🎤 Record yourself' });
     await record.press('Space');
     await expect(page.getByRole('button', { name: '■ Stop recording' })).toBeFocused();

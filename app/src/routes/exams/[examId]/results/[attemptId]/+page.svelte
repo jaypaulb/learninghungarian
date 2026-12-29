@@ -115,10 +115,10 @@
   </ul>
 
   <h2 class="mt-6 text-lg font-semibold text-text-strong">Points by section</h2>
-  <ul aria-live="polite" class="mt-2 divide-y divide-line rounded-lg border border-line bg-card">
-    {#each data.scores.sections as s}
-      <li class="flex flex-wrap justify-between gap-2 px-4 py-3" data-section={s.id}>
-        <span class="font-semibold">{s.title}</span>
+  <ul class="mt-2 divide-y divide-line rounded-lg border border-line bg-card">
+    {#each data.scores.sections as s (s.id)}
+      <li class="flex flex-wrap justify-between gap-2 px-4 py-3" data-section={s.id} aria-live={writing.some((section) => section.id === s.id) ? 'polite' : undefined} aria-atomic="true">
+        <span class="font-semibold">{s.title}<span class="sr-only">: </span></span>
         <span>
           {s.available
             ? `${points(s.got)} of ${points(s.max)} points (${share(s.got, s.max)}%)`

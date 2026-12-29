@@ -302,7 +302,7 @@
       {#each shown as line}
         <li class="flex {line.role === 'learner' ? 'justify-end' : 'justify-start'}" data-role={line.role}>
           <div class="max-w-[85%] rounded-xl px-3 py-2 {line.role === 'learner' ? 'bg-action text-on-action' : 'border border-line bg-card'}">
-            <span class="block text-xs font-semibold {line.role === 'learner' ? '' : 'text-text-muted'}">{SPEAKERS[line.role]}</span>
+            <span class="block text-xs font-semibold {line.role === 'learner' ? '' : 'text-text-muted'}">{SPEAKERS[line.role]}<span class="sr-only">: </span></span>
             <span lang="hu">{line.text}</span>
             {#if line.role !== 'learner'}
               <button type="button" class="ml-1 inline-flex min-h-9 min-w-9 items-center justify-center rounded-full border border-action-line align-middle hover:bg-action-tint" aria-label="Play: {line.text}" onclick={() => play(line)}>🔉</button>

@@ -17,7 +17,7 @@ const screens: Record<string, string> = { '/': 'home', '/learn/a1-smoke-test': '
 // The [area=unbuilt] fallback is shadowed by a concrete page for every current destination.
 const publicPages = [
   '/', '/about', '/changelog', '/data', '/data/anki', '/credits', '/help', '/more', '/offline', '/login', '/login/recovery', '/signup', '/forgot',
-  '/learn', '/learn/a1-smoke-test', '/learn/a1-alphabet', '/placement', '/dictionary', '/dictionary/ház',
+  '/learn', '/learn/a1-smoke-test', '/learn/a1-alphabet', '/learn/a1-accusative', '/placement', '/dictionary', '/dictionary/ház',
   '/conjugate?q=olvas', '/grammar', '/grammar/past-tense', '/read', '/practice', '/exams', '/exams/about/ecl', '/exams/sample-how-it-works',
   '/exams/cultural-knowledge'
 ];
@@ -77,6 +77,7 @@ test.describe('signed-in pages', () => {
     const question = page.locator('[data-question]').first();
     const status = question.getByRole('status');
     await expect(status).toBeEmpty();
+    await expect(status).toHaveAttribute('aria-atomic', 'true');
     await question.getByRole('radio').first().press('Space');
     await question.locator('summary').press('Enter');
     await question.getByRole('button', { name: 'Check' }).press('Space');
@@ -111,9 +112,9 @@ test.describe('signed-in pages', () => {
     }
     await expect(page.getByRole('main')).toHaveAttribute('lang', 'hu');
     await expect(page.getByRole('main').getByRole('alert')).toHaveText(hu.late);
-    const warning = page.locator('main [role="status"]:visible').filter({ hasNotText: hu.loading });
+    const warning = page.getByRole('main').getByRole('status');
     await expect(warning).toBeEmpty();
-    await expect(timer).toHaveAttribute('role', 'timer');
+    expect(await timer.evaluate((e) => e.closest('[aria-live], [role=status]'))).toBeNull();
     await expectPhoneReflow(page);
     await expectNoA11yViolations(page);
     for (const [seconds, message] of [[295, hu.fiveMinutes], [55, hu.oneMinute]] as const) {
@@ -150,6 +151,13 @@ test.describe('signed-in pages', () => {
         await expectPhoneReflow(page);
         await expectNoA11yViolations(page);
         await shots(page, 'X07', 'speaking-focus', page.locator('#stage'));
+        await finish.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Shift+Tab');
+        const record = page.getByRole('button', { name: /Speak your reply/ });
+        await expect(record).toBeFocused();
+        const clock = await page.getByTestId('clock').boundingBox();
+        expect((await record.boundingBox())!.y).toBeGreaterThanOrEqual(clock!.y + clock!.height);
         await finish.press('Enter');
         await expect(page.getByRole('button', { name: 'Yes, finish this section' })).toBeFocused();
         await page.keyboard.press('Escape');
@@ -159,6 +167,7 @@ test.describe('signed-in pages', () => {
       await page.getByRole('button', { name: 'Yes, finish this section' }).press('Enter');
     }
     await page.waitForURL(/\/results\//);
+    await expect(page.locator('[data-section="writing"]')).toHaveAttribute('aria-live', 'polite');
   });
 
   test('exam section and result', { tag: '@a11y' }, async ({ page }) => {

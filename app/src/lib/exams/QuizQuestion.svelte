@@ -46,14 +46,14 @@
     aria-disabled={empty}
     class="mt-2 min-h-11 rounded-md bg-action px-5 font-semibold text-on-action hover:bg-action-hover disabled:opacity-60 aria-disabled:opacity-60">{score ? 'Try again' : 'Check'}</button
   >
-  <div role="status">
+  <div role="status" aria-atomic="true">
     {#if score}
       <div class="mt-3 text-sm" data-testid="feedback">
         <p class="font-semibold {score.result === 'correct' ? 'text-success' : 'text-error'}">
           {score.result === 'correct' ? '✓ Right' : score.result === 'accent' ? 'Almost: check the accents' : score.got ? 'Partly right' : 'Not right'}
-        </p>
-        {#if score.result !== 'correct'}<p class="mt-1">Right answer: <span lang="hu" class="font-semibold">{score.right}</span></p>{/if}
-        <p class="mt-1">{question.explanation}</p>
+        </p>{' '}
+        {#if score.result !== 'correct'}<p class="mt-1">Right answer: <span lang="hu" class="font-semibold">{score.right}</span></p>{' '}{/if}
+        <p class="mt-1">{question.explanation}</p>{' '}
         <p class="mt-1 text-text-muted">
           Checked in:
           {#each question.sources as source, i}{i ? ', ' : ' '}<a href={source.url} rel="external" class="text-action underline">{source.title}</a>{/each}
