@@ -452,6 +452,8 @@ The release operator installs `deploy/hal/backup-nyolc.sh` as an executable in t
 Run as the stack operator with Docker access, GNU date and rclone. Configure an encrypted rclone remote
 on independent storage. Keep its credentials and encryption keys separately available for disaster recovery.
 Set `BACKUP_REMOTE='<remote>:<dedicated-folder>'` in `secrets/backup.env` (mode 600, shell syntax).
+If the storage is Google Drive, add `export RCLONE_DRIVE_USE_TRASH=false`: a removed copy would otherwise stay in its
+trash for another 30 days, longer than the About page says.
 Test the destination with that account. Allow temporary space for a full compressed database dump.
 Add this line to that operator's crontab, replacing the path, and route cron failures to the owner.
 
