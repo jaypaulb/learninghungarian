@@ -1,5 +1,6 @@
 import { test, expect, waitForHydration } from './helpers/test';
 import type { Page } from '@playwright/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
@@ -88,10 +89,9 @@ test.describe('signed-in pages', () => {
   });
 
   test('/review has no serious accessibility violations, on either side of the card', { tag: '@a11y' }, async ({ page, request, baseURL }) => {
-    // A phrase always flips. A vocabulary card may become a sentence gap with the full dictionary.
-    const added = await request.post('/read/story-ending-test/review', {
+    const added = await request.post('/api/attempts', {
       headers: { Origin: baseURL! },
-      data: { cardId: 'phrase:story-ending-test:1' }
+      data: { exerciseId: FLIP_EXERCISE, result: 'wrong' }
     });
     expect(added.ok()).toBe(true);
     await page.goto('/review');
