@@ -128,7 +128,7 @@ describe.skipIf(!process.env.DATABASE_URL)('a lesson and its label', () => {
     const body = new FormData();
     body.set('audio', new Blob(['x']));
     body.set('exerciseId', retired);
-    const request = new Request('http://localhost/api/speech', { method: 'POST', body });
+    const request = new Request('http://localhost/api/speech', { method: 'POST', body, headers: { 'content-length': '512' } });
     await expect(speech({ locals: { user }, request } as never)).rejects.toMatchObject({ status: 404 });
   });
 

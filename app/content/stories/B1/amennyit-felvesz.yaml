@@ -1,0 +1,415 @@
+id: story-amennyit-felvesz
+title: "Amennyit felvesz"
+titleEn: "As much as it takes"
+level: B1
+series: budapest
+position: 59
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["leves", "liszt", "só", "tészta", "recept"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Január van. Kati néni beteg, és nem kelhet fel az ágyból."
+    en: "It is January. Auntie Kati is ill, and she must not get out of bed."
+    tokens:
+      - { t: "Január", g: "January", lemma: "január" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "beteg", g: "ill", lemma: "beteg" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kelhet", g: "may get up", lemma: "kel", parts: ["kel", "het"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyból", g: "out of bed", lemma: "ágy", parts: ["ágy", "ból"] }
+  - id: s2
+    hu: "– Majd én főzök egy jó levest! – mondja David a telefonba. – Csak a receptet kérem. – Egyszerű – feleli Kati néni. – Vegyél egy kis húst!"
+    en: "\"I'll cook a good soup!\" says David into the phone. \"I only need the recipe.\" \"It's simple,\" answers Auntie Kati. \"Take a little meat!\""
+    tokens:
+      - { t: "Majd", g: "(shows the future)", lemma: "majd" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "főzök", g: "I'll cook", lemma: "főz", parts: ["főz", "ök"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonba", g: "into the phone", lemma: "telefon", parts: ["telefon", "ba"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "receptet", g: "recipe (object)", lemma: "recept", parts: ["recept", "et"] }
+      - { t: "kérem", g: "I'm asking for", lemma: "kér", parts: ["kér", "em"] }
+      - { t: "Egyszerű", g: "simple", lemma: "egyszerű" }
+      - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "Vegyél", g: "take!", lemma: "vesz", parts: ["Ve", "gy", "él"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+  - id: s3
+    hu: "– Mennyit? – Nem sokat, de ne is keveset. David ezt írja a papírra: „Hús: nem sok, nem kevés.”"
+    en: "\"How much?\" \"Not a lot, but not too little, either.\" David writes this on the paper: \"Meat: not too much, not too little.\""
+    tokens:
+      - { t: "Mennyit", g: "how much (object)", lemma: "mennyi", parts: ["Mennyi", "t"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "is", g: "either (also)", lemma: "is" }
+      - { t: "keveset", g: "little", lemma: "kevés", parts: ["keves", "et"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "írja", g: "writes", lemma: "ír" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papírra", g: "on the paper", lemma: "papír", parts: ["papír", "ra"] }
+      - { t: "Hús", g: "meat", lemma: "hús" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "sok", g: "much", lemma: "sok" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kevés", g: "little", lemma: "kevés" }
+  - id: s4
+    hu: "– És mennyi vizet? – Amennyi kell. – És mennyi kell? – Hát, látod!"
+    en: "\"And how much water?\" \"As much as it needs.\" \"And how much does it need?\" \"Well, you can see that!\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mennyi", g: "how much", lemma: "mennyi" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "Amennyi", g: "as much as", lemma: "amennyi" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mennyi", g: "how much", lemma: "mennyi" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "Hát", g: "well", lemma: "hát" }
+      - { t: "látod", g: "you see", lemma: "lát", parts: ["lát", "od"] }
+  - id: s5
+    hu: "– Én látom – mondja David –, de nem értem. Emma is bejön a konyhába. – Nincs recept az interneten? – kérdezi halkan."
+    en: "\"I can see it,\" says David, \"but I don't understand it.\" Emma comes into the kitchen, too. \"Isn't there a recipe on the internet?\" she asks quietly."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "látom", g: "I see", lemma: "lát", parts: ["lát", "om"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értem", g: "I understand", lemma: "ért" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "bejön", g: "comes in", lemma: "bejön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhába", g: "kitchen + into", lemma: "konyha", parts: ["konyhá", "ba"] }
+      - { t: "Nincs", g: "isn't there", lemma: "nincs" }
+      - { t: "recept", g: "recipe", lemma: "recept" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "interneten", g: "on the internet", lemma: "internet", parts: ["internet", "en"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s6
+    hu: "– Ezt hallottam! – kiabálja Kati néni a telefonból. – És most jön a tészta: egy tojás, egy kis só és liszt."
+    en: "\"I heard that!\" shouts Auntie Kati from the phone. \"And now comes the dough: one egg, a little salt and flour.\""
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "hallottam", g: "I heard", lemma: "hall", parts: ["hall", "ott", "am"] }
+      - { t: "kiabálja", g: "shouts", lemma: "kiabál", parts: ["kiabál", "ja"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefonból", g: "from the phone", lemma: "telefon", parts: ["telefon", "ból"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tészta", g: "dough", lemma: "tészta" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "liszt", g: "flour", lemma: "liszt" }
+  - id: s7
+    hu: "– Mennyi liszt? – kérdezi David. – Amennyit felvesz."
+    en: "\"How much flour?\" asks David. \"As much as it takes.\""
+    tokens:
+      - { t: "Mennyi", g: "how much", lemma: "mennyi" }
+      - { t: "liszt", g: "flour", lemma: "liszt" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Amennyit", g: "as much as (object)", lemma: "amennyi", parts: ["Amennyi", "t"] }
+      - { t: "felvesz", g: "takes up (absorbs)", lemma: "felvesz" }
+  - id: s8
+    hu: "– Ki veszi fel? – A tészta! David ezt a szótárban is megnézi. Felvesz: kabátot, telefont, pénzt. Lisztről nem ír semmit."
+    en: "\"Who takes it?\" \"The dough!\" David looks this up in the dictionary, too. Felvesz: to put on a coat, to pick up the phone, to take out money. It says nothing about flour."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "veszi", g: "takes", lemma: "vesz", parts: ["vesz", "i"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tészta", g: "dough", lemma: "tészta" }
+      - { t: "David", g: "David", name: true }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szótárban", g: "in the dictionary", lemma: "szótár", parts: ["szótár", "ban"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megnézi", g: "looks up (looks at)", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "Felvesz", g: "puts on (picks up, takes out)", lemma: "felvesz" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "Lisztről", g: "about flour", lemma: "liszt", parts: ["Liszt", "ről"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ír", g: "writes", lemma: "ír" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s9
+    hu: "David lisztet tesz a tojáshoz. Egy kanállal, két kanállal, öt kanállal. A tészta mindent felvesz."
+    en: "David adds flour to the egg. One spoonful, two spoonfuls, five spoonfuls. The dough takes it all."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "lisztet", g: "flour (object)", lemma: "liszt", parts: ["liszt", "et"] }
+      - { t: "tesz", g: "puts", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tojáshoz", g: "to the egg", lemma: "tojás", parts: ["tojás", "hoz"] }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kanállal", g: "spoonful(s)", lemma: "kanál", parts: ["kanál", "lal"] }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kanállal", g: "spoonful(s)", lemma: "kanál", parts: ["kanál", "lal"] }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "kanállal", g: "spoonful(s)", lemma: "kanál", parts: ["kanál", "lal"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tészta", g: "dough", lemma: "tészta" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "felvesz", g: "takes up (absorbs)", lemma: "felvesz" }
+  - id: s10
+    hu: "– Puha már? – kérdezi Kati néni. – Olyan, mint a füled? David megfogja a fülét. Most már a füle is fehér."
+    en: "\"Is it soft yet?\" asks Auntie Kati. \"Is it like your ear?\" David touches his ear. Now his ear is white, too."
+    tokens:
+      - { t: "Puha", g: "soft", lemma: "puha" }
+      - { t: "már", g: "yet", lemma: "már" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "Olyan", g: "(is it) like", lemma: "olyan" }
+      - { t: "mint", g: "(as)", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füled", g: "your ear", lemma: "fül", parts: ["fül", "ed"], pos: "noun" }
+      - { t: "David", g: "David", name: true }
+      - { t: "megfogja", g: "takes hold of", lemma: "megfog", parts: ["megfog", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fülét", g: "his ear (object)", lemma: "fül", parts: ["fül", "é", "t"] }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "now (with most)", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füle", g: "his ear", lemma: "fül", parts: ["fül", "e"], pos: "noun" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+  - id: s11
+    hu: "– Igen! – mondja boldogan. – És meddig főzzem a levest? – Amíg kész nem lesz. – És mikor lesz kész? – Amikor jó."
+    en: "\"Yes!\" he says happily. \"And how long should I cook the soup?\" \"Until it's ready.\" \"And when will it be ready?\" \"When it's good.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "meddig", g: "how long", lemma: "meddig" }
+      - { t: "főzzem", g: "should I cook", lemma: "főz", parts: ["főz", "z", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "Amíg", g: "until", lemma: "amíg" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "nem", g: "(not, with amíg)", lemma: "nem" }
+      - { t: "lesz", g: "is (will be)", lemma: "lesz" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mikor", g: "when", lemma: "mikor" }
+      - { t: "lesz", g: "is (will be)", lemma: "lesz" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "Amikor", g: "when", lemma: "amikor" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s12
+    hu: "David leül a konyhában, és nézi a levest. Egy óra múlva nagyon jó illat van a lakásban."
+    en: "David sits down in the kitchen and watches the soup. An hour later there is a very good smell in the flat."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nézi", g: "watches", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "illat", g: "smell", lemma: "illat" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakásban", g: "in the flat", lemma: "lakás", parts: ["lakás", "ban"] }
+  - id: s13
+    hu: "Átviszi a levest Kati néninek. Kati néni eszik egy kanállal, és sokáig nem szól semmit."
+    en: "He takes the soup over to Auntie Kati. Auntie Kati eats a spoonful and says nothing for a long time."
+    tokens:
+      - { t: "Átviszi", g: "takes over", lemma: "átvisz", parts: ["Átvisz", "i"], checked: "át (across) and visz (to take), third person singular, definite" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néninek", g: "to Auntie (Kati)", lemma: "néni", parts: ["néni", "nek"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kanállal", g: "spoonful", lemma: "kanál", parts: ["kanál", "lal"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szól", g: "says", lemma: "szól" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s14
+    hu: "– Kevés benne a só – mondja aztán. – És a tészta túl nagy. David szomorúan néz a tányérra."
+    en: "\"There isn't enough salt in it,\" she says then. \"And the pasta is too big.\" David looks sadly at the plate."
+    tokens:
+      - { t: "Kevés", g: "too little", lemma: "kevés" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tészta", g: "pasta", lemma: "tészta" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "David", g: "David", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tányérra", g: "at the plate", lemma: "tányér", parts: ["tányér", "ra"] }
+  - id: s15
+    hu: "De a tányér már üres. – Van még? – kérdezi Kati néni. – És holnap is ilyet kérek!"
+    en: "But the plate is already empty. \"Is there any more?\" asks Auntie Kati. \"And tomorrow I'd like the same again!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "még", g: "(any) more", lemma: "még" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ilyet", g: "one like this (object)", lemma: "ilyen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s16
+    hu: "A harmadik nap Kati néni már nem beteg. De ezt csak a negyedik nap mondja el."
+    en: "On the third day Auntie Kati is not ill any more. But she doesn't say so until the fourth day."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "már", g: "any more (with nem)", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beteg", g: "ill", lemma: "beteg" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "negyedik", g: "fourth", lemma: "negyedik" }
+      - { t: "nap", g: "(on the) day", lemma: "nap" }
+      - { t: "mondja", g: "she tells", lemma: "mond" }
+      - { t: "el", g: "(part of the verb: tell)", lemma: "el" }
+  - id: s17
+    hu: "Este lejön Péter a negyedik emeletről. – Az egész ház a levesedről beszél. Megkaphatom a receptet?"
+    en: "In the evening Péter comes down from the fourth floor. \"The whole building is talking about your soup. Can I have the recipe?\""
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "lejön", g: "comes down", lemma: "lejön" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "negyedik", g: "fourth", lemma: "negyedik" }
+      - { t: "emeletről", g: "from the floor", lemma: "emelet", parts: ["emelet", "ről"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levesedről", g: "about your soup", lemma: "leves", parts: ["leves", "ed", "ről"] }
+      - { t: "beszél", g: "is talking", lemma: "beszél" }
+      - { t: "Megkaphatom", g: "can I have", lemma: "megkap", parts: ["Megkap", "hat", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "receptet", g: "recipe (object)", lemma: "recept", parts: ["recept", "et"] }
+  - id: s18
+    hu: "– Persze – mondja David. – Egyszerű! Vegyél egy kis húst! – Mennyit? – kérdezi Péter."
+    en: "\"Of course,\" says David. \"It's simple! Take a little meat!\" \"How much?\" asks Péter."
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Egyszerű", g: "simple", lemma: "egyszerű" }
+      - { t: "Vegyél", g: "take!", lemma: "vesz", parts: ["Ve", "gy", "él"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+      - { t: "Mennyit", g: "how much (object)", lemma: "mennyi", parts: ["Mennyi", "t"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Péter", g: "Péter", name: true }
+  - id: s19
+    hu: "David mosolyog. – Nem sokat – mondja –, de ne is keveset."
+    en: "David smiles. \"Not a lot,\" he says, \"but not too little, either.\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "is", g: "either (also)", lemma: "is" }
+      - { t: "keveset", g: "little", lemma: "kevés", parts: ["keves", "et"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért főz David levest?"
+      options: ["Mert Kati néni beteg.", "Mert Emma éhes.", "Mert Péter megkéri rá."]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "A tésztába annyi liszt kell, ___."
+      options: ["amennyi a levesbe", "amennyit felvesz", "amennyi a boltban van"]
+      correct: "amennyit felvesz"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mit csinál Kati néni a levessel?"
+      options: ["Nem eszi meg.", "Péternek adja.", "Mindet megeszi."]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért mosolyog David a végén?"
+      options: ["Mert most ő beszél úgy, mint Kati néni.", "Mert Péter nem tud főzni.", "Mert a leves nem volt jó."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Amennyi kell.", en: "As much as it needs." }
+  - { n: 2, hu: "Van még?", en: "Is there any more?" }
+  - { n: 3, hu: "Megkaphatom a receptet?", en: "Can I have the recipe?" }
