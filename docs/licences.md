@@ -61,6 +61,12 @@ Reading (ours, not legal advice): serving the clips on the site is covered. Publ
 
 **Jaypaul chose option 1 on 2026-12-28.** [NOTICE.md](../NOTICE.md) and [CONTENT-LICENSE.md](../CONTENT-LICENSE.md) exclude generated audio from MIT, reserve all rights and prohibit model training. The committed clips stay in place. New audio stays out of git, in the private repository `jaypaulb/learninghungarian-assets`.
 
+### Podcast feed
+
+Read both pages again on **2026-12-29**. The [EEA terms](https://elevenlabs.io/terms-of-use-eu) §4(a) permit downloaded clips to be used “outside of the Services but always subject to these Terms and our Prohibited Use Policy”. Under §1(c) paid users “may use the Services for commercial purposes”. The [policy](https://elevenlabs.io/use-policy) §12 forbids “Making our Services or Output available to your own end users or other third parties on terms more permissive than those that apply to you”.
+
+Reading (ours, not legal advice) — a public feed for listening appears covered for these paid-plan downloads. Keep the stories and audio all rights reserved, identify the synthetic voices and forbid redistribution and model training in the channel copyright and each episode description. Neither page specifically addresses podcasts or whether a notice suffices when an app caches or republishes files. Check any directory’s terms separately. Publication needs the owner’s approval.
+
 ### Options for the committed clips
 
 1. Say in `LICENSE` or `NOTICE.md` that the audio is not covered by MIT: ElevenLabs output, all rights reserved, no model training. The smallest step.

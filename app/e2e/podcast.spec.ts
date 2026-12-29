@@ -1,0 +1,85 @@
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import pg from 'pg';
+import { test, expect } from './helpers/test';
+import { startApp } from './helpers/app';
+import { expectNoA11yViolations } from './helpers/a11y';
+import { expectWithinBudget } from './helpers/perf';
+import { shots } from './helpers/screens';
+
+let site: Awaited<ReturnType<typeof startApp>>;
+let dir: string;
+test.beforeAll(async () => {
+  dir = mkdtempSync(join(tmpdir(), 'podcast-'));
+  // Clean checkouts have only the committed clips. Give each test enclosure real MP3 bytes.
+  const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await db.connect();
+  const { rows } = await db.query("SELECT id, content_version AS version FROM stories WHERE status='reviewed' AND retired_at IS NULL ORDER BY id LIMIT 5")
+    .finally(() => db.end());
+  function track(voice: string) {
+    const bytes = readFileSync(`static/audio/${voice}/009751dfa0bca197ad3c.mp3`);
+    const file = createHash('sha256').update(bytes).digest('hex') + '.mp3';
+    writeFileSync(join(dir, file), bytes);
+    return { file, bytes: bytes.length, seconds: 2 };
+  }
+  const f = track('f'), m = track('m');
+  writeFileSync(join(dir, 'episodes.json'), JSON.stringify(rows.map((r) => ({ ...r, f, m }))));
+  site = await startApp({ PUBLIC_FEATURES: 'read,podcast', PODCAST_DIR: dir });
+});
+test.afterAll(() => {
+  site?.app.kill();
+  if (dir) rmSync(dir, { recursive: true, force: true });
+});
+
+test('subscription links, story text, XML and both voices', async ({ page, request }) => {
+  await page.goto(site.url + '/podcast');
+  await expectWithinBudget(page);
+  await shots(page, 'Z01', 'podcast');
+  expect(await (await request.get(site.url + '/sitemap.xml')).text()).toContain('/podcast</loc>');
+  const links = await page.locator('a[type="application/rss+xml"]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+  expect(links).toEqual([site.url + '/podcast.xml', site.url + '/podcast.xml?voice=m']);
+  const voices = new Set<string>();
+  for (const link of links) {
+    const response = await request.get(link);
+    expect(response.headers()['content-type']).toContain('application/rss+xml');
+    const feed = await page.evaluate((xml) => {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      return {
+        version: doc.documentElement.getAttribute('version'),
+        rights: doc.querySelector('channel > copyright')?.textContent,
+        items: [...doc.querySelectorAll('item')].map((item) => ({
+          title: item.querySelector('title')?.textContent,
+          description: item.querySelector('description')?.textContent,
+          link: item.querySelector('link')?.textContent,
+          duration: item.getElementsByTagName('itunes:duration')[0]?.textContent,
+          url: item.querySelector('enclosure')!.getAttribute('url')!,
+          length: Number(item.querySelector('enclosure')!.getAttribute('length'))
+        }))
+      };
+    }, await response.text());
+    expect(feed.version).toBe('2.0');
+    expect(feed.rights).toContain('All rights reserved');
+    expect(feed.items).toHaveLength(5);
+    voices.add(feed.items[0].url);
+    for (const item of feed.items) {
+      expect(item.title).toMatch(/^[AB][12] · .+ — .+/);
+      expect(item.link).toContain(site.url + '/read/story-');
+      expect(item.description).toContain(feed.rights!);
+      expect(Number(item.duration)).toBeGreaterThan(0);
+      const audio = await request.get(item.url);
+      expect(audio.headers()['content-type']).toBe('audio/mpeg');
+      expect((await audio.body()).length).toBe(item.length);
+    }
+    const sample = await request.get(feed.items[0].url, { headers: { Range: 'bytes=0-9' } });
+    expect(sample.status()).toBe(206);
+    expect((await sample.body()).length).toBe(10);
+  }
+  expect(voices.size).toBe(2);
+});
+
+test('the subscription page is accessible', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto(site.url + '/podcast');
+  await expectNoA11yViolations(page);
+});

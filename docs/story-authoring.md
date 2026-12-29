@@ -397,3 +397,22 @@ picture is not listed. The shape alone is `illustrationSchema` in
 ```bash
 uv run --no-project --with pillow --with pyyaml python -m unittest discover -s tools/illustrate
 ```
+
+## Story podcast (draft, off by default)
+
+Wait for release 6 (#186), the listening check and the owner’s approval before publishing. See [the terms and open questions](licences.md#podcast-feed). No directory submission is part of this build.
+
+After the reviewed stories have been imported, from the checkout root, build a **local sample** in a fresh directory.
+
+```bash
+source scripts/dev-env.sh
+cd app
+npm run audio:pull
+PODCAST_DIR=dist-audio/sample npm run podcast:build -- 5
+```
+
+For a complete build use `npm run podcast:build -- --all`. This offline build needs the imported database, ffmpeg and ffprobe. It reads sentence URLs in story order, verifies each clip against the audio manifest and inserts 400 ms between sentences. Dialogue speakers keep their original voices. The result is a separate `episodes.json` and checksum-named MP3s under `PODCAST_DIR` (default `dist-audio/podcast`). Each run replaces that directory’s episode list. Keep samples separate. Rebuild after importing new stories or replacing clips.
+
+For an approved release, mount the complete directory read-only at `/app/dist-audio/podcast` in the app container, outside static files. Add `podcast` to `NYOLC_PUBLIC_FEATURES` alongside `read` and restart. Without `read`, story links are omitted. Removing `podcast` and restarting hides the page, feeds and enclosures. Copies listeners already downloaded cannot be recalled.
+
+`/podcast.xml` defaults to the female voice. Use `?voice=m` for the male voice. Above 100 stories the subscription page also lists each level, for example `/podcast.xml?voice=m&level=A2`. Both all-level feeds remain available. Episodes use the review date because stories have no publication timestamp. Story IDs break ties. Retired, draft and stale versions are excluded.

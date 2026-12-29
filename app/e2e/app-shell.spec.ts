@@ -36,6 +36,15 @@ test.describe('nothing switched on', () => {
     expect((await request.get(`${site.url}/read`)).status()).toBe(404);
   });
 
+  test('the podcast has no menu link, sitemap entry, feed or audio when off', async ({ page, request }) => {
+    await page.goto(site.url + '/more');
+    await expect(page.locator('a[href^="/podcast"]')).toHaveCount(0);
+    for (const path of ['/podcast', '/podcast.xml', '/podcast.xml?voice=m', '/podcast/' + 'a'.repeat(64) + '.mp3']) {
+      expect((await request.get(site.url + path)).status()).toBe(404);
+    }
+    expect(await (await request.get(site.url + '/sitemap.xml')).text()).not.toContain('/podcast');
+  });
+
   test('saving for offline is off too: no list, no button on a lesson, no section in the manual', async ({ page, request }) => {
     expect((await request.get(`${site.url}/offline`)).status()).toBe(404);
     await page.goto(`${site.url}/learn/a1-smoke-test`);
