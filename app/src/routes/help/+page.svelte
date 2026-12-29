@@ -3,7 +3,7 @@
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
-  import { isSwitchedOff, MENU, OFFLINE } from '$lib/features';
+  import { isSwitchedOff, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 
@@ -21,6 +21,7 @@
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ...(data.hints?.sentences.length ? [['say-sentence', 'A hint on a sentence you said']] : []),
     ...(read || grammar || practice || speaking ? [['keep-going', 'After a lesson']] : []),
     ['downloads', 'Printing and downloads'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
@@ -29,6 +30,7 @@
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ...(OFFLINE ? [['offline', 'Without a connection']] : []),
+    ...(OFFLINE_REVIEWS ? [['offline-reviews', 'Offline reviews']] : []),
     ...(data.placement ? [['placement', 'Placement test']] : []),
     ['today', 'Today'],
     ['session', 'The steps of a session'],
@@ -39,6 +41,7 @@
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
+    ...(practice && data.hints?.words.length ? [['say-it', 'Saying the words of a sound pair']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
@@ -120,6 +123,23 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if data.hints?.sentences.length}
+    {#snippet saySentence()}
+      <p>
+        After a speaking exercise you may see a hint on one sound: which word it was in, and what it sounded like. The
+        only sounds it knows in a sentence are <span lang="hu">{data.hints?.sentences.join(', ')}</span>. Only one sound of the
+        sentence is checked, always the same one.
+      </p>
+      <p>
+        A computer listens, and it can be wrong. We tested it on recordings of Hungarian speakers, by comparing correct
+        speech with a wrong text. We have not yet tested it on learners’ own mistakes, so it may miss some. It never
+        changes the result of the exercise. The hint is not saved, unless you press “Report this hint”: then the word and
+        the sound are saved with your report, never the recording.
+      </p>
+    {/snippet}
+    {@render section('say-sentence', 'say-sentence', 'A speaking exercise with its result, and below it a hint that one sound came out as another.', saySentence)}
+  {/if}
 
   {#if read || grammar || practice || speaking}
     {#snippet keepGoing()}
@@ -257,8 +277,7 @@
       <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it, and a real-life dialogue is kept in both voices.{/if}
     </p>
     <p>
-      Answers you give without a connection are kept on the device and sent when you are connected again. Review,
-      looking up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
+      Answers you give without a connection are kept on the device and sent when you are connected again. {OFFLINE_REVIEWS ? 'Looking' : 'Review, looking'} up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
       any answers that have not been sent.{#if read}{' '}On Wi-Fi without internet your browser may think it is online. Then “I have finished the story”
       is not kept for later: the page tells you, and you can press it again once you are connected.{/if}
     </p>
@@ -270,6 +289,22 @@
     </p>
   {/snippet}
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
+  {/if}
+
+  {#if OFFLINE_REVIEWS}
+    <section aria-labelledby="offline-reviews" class="mt-10 border-t border-line pt-6">
+      <h2 id="offline-reviews" class="scroll-mt-4 text-lg font-semibold text-text-strong">Offline reviews</h2>
+      <p class="mt-3 leading-relaxed">
+        Before you leave, open <a href="/review" class={link}>Review</a> while signed in and press “Save for offline”.
+        That saves the cards due now, up to your daily limit, with their recordings. Open Review from
+        <a href="/offline" class={link}>Saved for offline</a> to practise without a connection.
+      </p>
+      <p class="mt-3 leading-relaxed">
+        Your device works out when each card comes back. Reconnect before signing out so your answers reach your account.
+        If you used two devices, the site puts both sets of answers in time order. Open Review online for the updated cards.
+        You need a connection to bring back a word that was set aside.
+      </p>
+    </section>
   {/if}
 
   {#snippet placement()}
@@ -540,6 +575,22 @@
       </p>
     {/snippet}
     {@render section('by-ear', 'by-ear', 'A price heard and typed in digits, with the Hungarian words shown below it.', byEar)}
+
+    {#if data.hints?.words.length}
+      {#snippet sayIt()}
+        <p>
+          In the drills on sounds, after you say which word you heard, you can say it yourself. Press “Record”, say the
+          word, and press “Stop”. If one sound came out as the other of the pair, you see which word it sounded like, and
+          can play both. You need an account and a microphone.
+        </p>
+        <p>
+          <strong>It is a hint, not a mark.</strong> A computer listens, and it can be wrong. No hint does not mean that
+          everything was right. The only sounds it knows are <span lang="hu">{data.hints.words.join(', ')}</span>. On other words
+          there is nothing to record. Nothing you say here is kept or counted, unless you press “Report this hint”: then the two words are saved with your report, never the recording.
+        </p>
+      {/snippet}
+      {@render section('say-it', 'say-it', 'A word said aloud, with a hint that it sounded like the other word of the pair, and both clips to compare.', sayIt)}
+    {/if}
   {/if}
 
   {#if grammar}
@@ -619,6 +670,14 @@
       finish). The result is in English: your points, whether you passed, and why each answer is right. No question comes
       up in two of the mocks.
     </p>
+    {#if data.citizenship}
+      <p>
+        <a href="/exams/citizenship" class={link}>Study for the citizenship exam</a> has the same parts: a word list{#if read}, stories{/if} and a practice quiz
+        for each of that exam’s nine topics, and five mock exams, which you sit like the ones above. Only the 60 minutes
+        are official there: the 18 questions, their types, the points and the pass mark are our own choice.
+        {#if speaking}Its page also lists ten practice conversations for the oral part, which cover all 20 published pairs of questions.{/if}
+      </p>
+    {/if}
   {/snippet}
   {#snippet examPlan()}
     <p>

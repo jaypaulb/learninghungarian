@@ -4,7 +4,7 @@
   // stages are self-practice: a recording that stays on this device, and a list to check it against.
   import { onDestroy, onMount, tick } from 'svelte';
   import { invalidateAll } from '$app/navigation';
-  import { startRecording, type Recording } from '$lib/speech/record';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
   import { voice as chosen } from '$lib/voice';
   import { HUNGARIAN_LETTERS, MAX_LEARNER_CHARS } from '$lib/conversation';
   import {
@@ -221,6 +221,10 @@
   }
 
   async function transcribe(audio: Blob) {
+    if (audio.size > MAX_AUDIO_BYTES) {
+      problem = TOO_LARGE;
+      return void (phase = 'idle');
+    }
     phase = 'transcribing';
     const body = new FormData();
     body.append('audio', audio, 'speech.webm');

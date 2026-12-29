@@ -1,0 +1,441 @@
+id: story-kie-a-macska
+title: "Kié a macska?"
+titleEn: "Whose cat is it?"
+level: B1
+series: hungary
+position: 26
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["polgármester", "jegyző", "hivatal", "képviselő", "ügyfél", "megye", "képviselő-testület", "ülésezik"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), Articles 17, 33 and 35 (the government office is the government's body in the county; the body of representatives, led by the mayor, exercises the powers of the local government; voters elect the representatives and the mayor directly): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Act CLXXXIX of 2011 on Local Governments, §81 (the notary, the jegyző, heads the mayor's office): https://njt.jog.gov.hu/jogszabaly/2011-189-00-00"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Olga egy kisvárosban dolgozik, a polgármesteri hivatalban. Reggel egy fekete macskát talál az ablakban."
+    en: "Olga works in a small town, in the mayor's office. In the morning she finds a black cat in the window."
+    tokens:
+      - { t: "Olga", g: "Olga", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisvárosban", g: "in a small town", lemma: "kisváros", parts: ["kisváros", "ban"] }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármesteri", g: "mayor's", lemma: "polgármesteri" }
+      - { t: "hivatalban", g: "in the office", lemma: "hivatal", parts: ["hivatal", "ban"] }
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "macskát", g: "cat (object)", lemma: "macska", parts: ["macská", "t"] }
+      - { t: "talál", g: "finds", lemma: "talál" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "in the window", lemma: "ablak", parts: ["ablak", "ban"] }
+  - id: s2
+    hu: "– Kié ez a macska? – kérdezi a kollégáit. Senki sem tudja."
+    en: "\"Whose cat is this?\" she asks her colleagues. Nobody knows."
+    paragraph: true
+    tokens:
+      - { t: "Kié", g: "whose", lemma: "ki", parts: ["Ki", "é"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kollégáit", g: "her colleagues (object)", lemma: "kolléga", parts: ["kollégá", "i", "t"] }
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(with senki: nobody)", lemma: "sem" }
+      - { t: "tudja", g: "knows", lemma: "tud" }
+  - id: s3
+    hu: "A macska ásít egyet, és elalszik a nyomtatón."
+    en: "The cat yawns and falls asleep on the printer."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+      - { t: "egyet", g: "once (one)", lemma: "egy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elalszik", g: "falls asleep", lemma: "elalszik", parts: ["elalsz", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyomtatón", g: "on the printer", lemma: "nyomtató", parts: ["nyomtató", "n"] }
+  - id: s4
+    hu: "Olga felmegy a polgármesterhez. – Polgármester úr, van egy macskánk."
+    en: "Olga goes up to the mayor. \"Mr Mayor, we have a cat.\""
+    paragraph: true
+    tokens:
+      - { t: "Olga", g: "Olga", name: true }
+      - { t: "felmegy", g: "goes up", lemma: "felmegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármesterhez", g: "to the mayor", lemma: "polgármester", parts: ["polgármester", "hez"] }
+      - { t: "Polgármester", g: "mayor", lemma: "polgármester" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "van", g: "we have (there is)", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "macskánk", g: "cat (ours)", lemma: "macska", parts: ["macská", "nk"] }
+  - id: s5
+    hu: "– Engem az emberek választottak meg, nem a macskák – feleli a polgármester."
+    en: "\"I was elected by the people, not by the cats,\" answers the mayor."
+    paragraph: true
+    tokens:
+      - { t: "Engem", g: "me", lemma: "én" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "választottak", g: "they elected (chose)", lemma: "választ" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskák", g: "cats", lemma: "macska", parts: ["macská", "k"] }
+      - { t: "feleli", g: "answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármester", g: "mayor", lemma: "polgármester" }
+  - id: s6
+    hu: "– A hivatalt a jegyző vezeti. Kérdezze meg őt!"
+    en: "\"The office is run by the notary. Ask her!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hivatalt", g: "office (object)", lemma: "hivatal", parts: ["hivatal", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jegyző", g: "notary (head of the office)", lemma: "jegyző" }
+      - { t: "vezeti", g: "runs", lemma: "vezet", parts: ["vezet", "i"] }
+      - { t: "Kérdezze", g: "ask (polite)", lemma: "kérdez", parts: ["Kérdez", "z", "e"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "őt", g: "her", lemma: "ő", parts: ["ő", "t"] }
+  - id: s7
+    hu: "A jegyző komoly nő, és nagyon szereti a szabályokat."
+    en: "The notary is a serious woman, and she is very fond of rules."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "jegyző", g: "notary (head of the office)", lemma: "jegyző" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szereti", g: "likes", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szabályokat", g: "rules (object)", lemma: "szabály", parts: ["szabály", "ok", "at"] }
+  - id: s8
+    hu: "– Van a macskának valamilyen papírja? – kérdezi."
+    en: "\"Has the cat got any papers?\" she asks."
+    paragraph: true
+    tokens:
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskának", g: "the cat (possessor)", lemma: "macska", parts: ["macská", "nak"] }
+      - { t: "valamilyen", g: "some kind of", lemma: "valamilyen" }
+      - { t: "papírja", g: "its paperwork", lemma: "papír", parts: ["papír", "ja"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s8b
+    hu: "– Nincs – feleli Olga. – Csak bajusza van."
+    en: "\"No,\" answers Olga. \"It's only got whiskers.\""
+    paragraph: true
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "feleli", g: "she answers", lemma: "felel", parts: ["felel", "i"] }
+      - { t: "Olga", g: "Olga", name: true }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "bajusza", g: "whiskers (its)", lemma: "bajusz", parts: ["bajusz", "a"] }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s9
+    hu: "– Akkor én sem tudok segíteni. Hívja fel a kormányhivatalt!"
+    en: "\"Then I can't help either. Ring the government office!\""
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "tudok", g: "I can", lemma: "tud", parts: ["tud", "ok"] }
+      - { t: "segíteni", g: "to help", lemma: "segít", parts: ["segít", "eni"] }
+      - { t: "Hívja", g: "call (polite, with fel)", lemma: "hív" }
+      - { t: "fel", g: "(part of the verb: ring)", lemma: "fel", pos: "adv" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kormányhivatalt", g: "government office (object)", lemma: "kormányhivatal", checked: "kormány (government) and hivatal (office), object" }
+  - id: s10
+    hu: "Olga telefonál. – Mi itt a megyében a kormányt képviseljük – mondja egy hang. – Ebben az ügyben sajnos nem tudunk segíteni."
+    en: "Olga makes a call. \"We represent the government here in the county,\" says a voice. \"I'm afraid we can't help with this matter.\""
+    paragraph: true
+    tokens:
+      - { t: "Olga", g: "Olga", name: true }
+      - { t: "telefonál", g: "makes a call", lemma: "telefonál" }
+      - { t: "Mi", g: "we", lemma: "mi" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "megyében", g: "in the county", lemma: "megye", parts: ["megyé", "ben"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kormányt", g: "government (object)", lemma: "kormány", parts: ["kormány", "t"] }
+      - { t: "képviseljük", g: "we represent", lemma: "képvisel" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hang", g: "voice", lemma: "hang" }
+      - { t: "Ebben", g: "in this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ügyben", g: "in (this) matter", lemma: "ügy", parts: ["ügy", "ben"] }
+      - { t: "sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudunk", g: "we can", lemma: "tud", pos: "verb" }
+      - { t: "segíteni", g: "to help", lemma: "segít", parts: ["segít", "eni"] }
+  - id: s11
+    hu: "Délután ülésezik a képviselő-testület. A képviselőket is az emberek választották meg."
+    en: "In the afternoon the town council meets. The councillors were elected by the people too."
+    paragraph: true
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "ülésezik", g: "meets", lemma: "ülésezik", parts: ["ülésez", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képviselő-testület", g: "town council", lemma: "képviselő-testület" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "képviselőket", g: "councillors (object)", lemma: "képviselő", parts: ["képviselő", "k", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "választották", g: "they elected (chose)", lemma: "választ", parts: ["választ", "ott", "ák"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+  - id: s12
+    hu: "Ők döntenek a város dolgairól. Először az új játszótérről beszélnek, aztán a rossz utakról."
+    en: "They make decisions about the town's affairs. First they talk about the new playground, then about the bad roads."
+    tokens:
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "döntenek", g: "they decide", lemma: "dönt", parts: ["dönt", "enek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "város", g: "town", lemma: "város" }
+      - { t: "dolgairól", g: "about the affairs of", lemma: "dolog" }
+      - { t: "Először", g: "first", lemma: "először" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "játszótérről", g: "about the playground", lemma: "játszótér", parts: ["játszótér", "ről"] }
+      - { t: "beszélnek", g: "they talk", lemma: "beszél", parts: ["beszél", "nek"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+      - { t: "utakról", g: "about the roads", lemma: "út" }
+  - id: s13
+    hu: "Az utolsó kérdés ez: mi legyen a macskával?"
+    en: "The last question is this: what should happen to the cat?"
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "kérdés", g: "question", lemma: "kérdés" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "legyen", g: "should be", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskával", g: "with the cat", lemma: "macska", parts: ["macská", "val"] }
+  - id: s14
+    hu: "– Vigyük el innen! – mondja egy képviselő. – Egy hivatalban nincs szükség macskára."
+    en: "\"Let's take it away from here!\" says one councillor. \"An office doesn't need a cat.\""
+    paragraph: true
+    tokens:
+      - { t: "Vigyük", g: "let us take", lemma: "visz" }
+      - { t: "el", g: "away", lemma: "el" }
+      - { t: "innen", g: "from here", lemma: "innen" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képviselő", g: "councillor", lemma: "képviselő" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hivatalban", g: "in an office", lemma: "hivatal", parts: ["hivatal", "ban"] }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "szükség", g: "need", lemma: "szükség" }
+      - { t: "macskára", g: "for a cat", lemma: "macska", parts: ["macská", "ra"] }
+  - id: s15
+    hu: "– Tegnap egeret láttam a régi papírok között – mondja halkan a jegyző."
+    en: "\"Yesterday I saw a mouse among the old papers,\" says the notary quietly."
+    paragraph: true
+    tokens:
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "egeret", g: "mouse (object)", lemma: "egér", parts: ["eger", "et"] }
+      - { t: "láttam", g: "I saw", lemma: "lát", parts: ["lát", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "papírok", g: "papers", lemma: "papír", parts: ["papír", "ok"] }
+      - { t: "között", g: "among", lemma: "között" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jegyző", g: "notary (head of the office)", lemma: "jegyző" }
+  - id: s16
+    hu: "Nagy csend lesz. Aztán minden képviselő a macskára szavaz."
+    en: "There is a great silence. Then every councillor votes for the cat."
+    paragraph: true
+    tokens:
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "lesz", g: "comes about (becomes)", lemma: "lesz" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "képviselő", g: "councillor", lemma: "képviselő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskára", g: "for the cat", lemma: "macska", parts: ["macská", "ra"] }
+      - { t: "szavaz", g: "votes", lemma: "szavaz" }
+  - id: s17
+    hu: "– A macska marad – mondja a polgármester. – De legyen neve!"
+    en: "\"The cat stays,\" says the mayor. \"But it should have a name!\""
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "marad", g: "stays", lemma: "marad" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármester", g: "mayor", lemma: "polgármester" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "legyen", g: "there should be", lemma: "lesz" }
+      - { t: "neve", g: "its name", lemma: "név" }
+  - id: s18
+    hu: "Másnap reggel hosszú sor áll a hivatal előtt. Az emberek csendben várnak."
+    en: "The next morning there is a long queue in front of the office. People are waiting quietly."
+    paragraph: true
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "sor", g: "queue", lemma: "sor" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hivatal", g: "office", lemma: "hivatal" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "csendben", g: "quietly (in silence)", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "várnak", g: "they are waiting", lemma: "vár", parts: ["vár", "nak"] }
+  - id: s19
+    hu: "– Miért nem megyünk be? – kérdezi egy férfi."
+    en: "\"Why aren't we going in?\" asks a man."
+    paragraph: true
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "megyünk", g: "are we going", lemma: "megy", parts: ["megy", "ünk"] }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s20
+    hu: "– Mert kint van egy tábla – mondja egy néni. – Az áll rajta: „Csend! Bent alszik Ügyfél.”"
+    en: "\"Because there's a sign outside,\" says an old lady. \"It says: Quiet! Client is asleep inside.\""
+    paragraph: true
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "kint", g: "outside", lemma: "kint" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tábla", g: "sign", lemma: "tábla" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "néni", g: "old lady", lemma: "néni" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+      - { t: "Csend", g: "silence", lemma: "csend" }
+      - { t: "Bent", g: "inside", lemma: "bent" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "Ügyfél", g: "Client (someone being served at an office)", lemma: "ügyfél" }
+  - id: s21
+    hu: "A férfi benéz az ablakon. Bent csak egy fekete macska fekszik a széken."
+    en: "The man looks in through the window. Inside there is only a black cat lying on the chair."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "benéz", g: "looks in", lemma: "benéz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakon", g: "through the window", lemma: "ablak", parts: ["ablak", "on"] }
+      - { t: "Bent", g: "inside", lemma: "bent" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "fekszik", g: "lies", lemma: "fekszik", parts: ["feksz", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "széken", g: "on the chair", lemma: "szék", parts: ["szék", "en"] }
+  - id: s22
+    hu: "– De hát ez egy macska!"
+    en: "\"But that's a cat!\""
+    paragraph: true
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hát", g: "well", lemma: "hát", pos: "intj" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s23
+    hu: "Olga kinyitja az ajtót. – Igen, Ügyfélnek hívják. Jöjjenek be nyugodtan!"
+    en: "Olga opens the door. \"Yes, the cat is called Client. Do come in!\""
+    paragraph: true
+    tokens:
+      - { t: "Olga", g: "Olga", name: true }
+      - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Ügyfélnek", g: "Client (as a name)", lemma: "ügyfél", parts: ["Ügyfél", "nek"] }
+      - { t: "hívják", g: "they call (it)", lemma: "hív" }
+      - { t: "Jöjjenek", g: "come (polite, plural)", lemma: "jön" }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "nyugodtan", g: "by all means (calmly)", lemma: "nyugodtan" }
+  - id: s24
+    hu: "– És ki a következő? – kérdezi a férfi."
+    en: "\"And who's next?\" asks the man."
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "következő", g: "next", lemma: "következő" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s25
+    hu: "A macska kinyitja az egyik szemét. – Még mindig ő – mondja Olga."
+    en: "The cat opens one eye. \"Still the cat,\" says Olga."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "szemét", g: "its eye (object)", lemma: "szem", parts: ["szem", "é", "t"] }
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "ő", g: "he, she or it (here: the cat)", lemma: "ő" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Olga", g: "Olga", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki vezeti a polgármesteri hivatalt?"
+      options: ["A képviselő", "A jegyző", "Olga"]
+      correctIndex: 1
+  - id: q2
+    type: dropdown
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A képviselő-testület a ___ dolgairól dönt."
+      options: ["város", "megye", "kormány"]
+      correct: "város"
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért marad a macska a hivatalban?"
+      options: ["Mert van papírja.", "Mert a polgármesteré.", "Mert egér van az épületben."]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hogy hívják a macskát?"
+      options: ["Ügyfélnek", "Olgának", "Jegyzőnek"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Kié ez a macska?", en: "Whose cat is this?" }
+  - { n: 2, hu: "Ki a következő?", en: "Who's next?" }
+  - { n: 3, hu: "Jöjjenek be nyugodtan!", en: "Do come in!" }

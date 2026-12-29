@@ -22,6 +22,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
+import type { CardState } from '../../engine/scheduler';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
@@ -467,6 +468,8 @@ export const reviewLog = pgTable(
     eventId: uuid('event_id').notNull(), // the answer in attempt_log
     reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
     elapsedDays: real('elapsed_days'), // since the card's last review; null for the first
+    // Server checkpoint for replay when a grade arrives out of order.
+    beforeCard: jsonb('before_card').$type<Omit<CardState, 'lastReviewAt'> & { lastReviewAt: string | null }>(),
     scheduledDays: real('scheduled_days').notNull() // the interval this review set
   },
   (t) => [unique().on(t.userId, t.eventId, t.srsItemId)]
@@ -504,7 +507,7 @@ export const userSkillState = pgTable(
 // of the paper in `state`, so a past result still matches what was sat after the paper changes.
 export const exams = pgTable('exams', {
   id: text('id').primaryKey(),
-  exam: text('exam', { enum: ['cultural', 'ecl'] }).notNull(),
+  exam: text('exam', { enum: ['cultural', 'citizenship', 'ecl'] }).notNull(),
   level: cefrTier('level'),
   title: text('title').notNull(),
   description: text('description'),
@@ -923,3 +926,29 @@ export const speechMonths = pgTable('speech_months', {
   month: text('month').primaryKey(),
   characters: bigint('characters', { mode: 'number' }).notNull()
 });
+
+export const classes = pgTable('classes', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  joinCode: text('join_code').notNull().unique()
+}, (t) => [index().on(t.userId)]);
+
+export const classMembers = pgTable('class_members', {
+  classId: uuid('class_id').notNull().references(() => classes.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  nickname: text('nickname').notNull()
+}, (t) => [primaryKey({ columns: [t.classId, t.userId] }), unique().on(t.classId, t.nickname), index().on(t.userId)]);
+
+export const classAssignments = pgTable('class_assignments', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  classId: uuid('class_id').notNull().references(() => classes.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  lessonId: text('lesson_id').references(() => lessons.id, { onDelete: 'cascade' }),
+  storyId: text('story_id').references(() => stories.id, { onDelete: 'cascade' }),
+  due: date('due').notNull()
+}, (t) => [
+  check('class_assignment_one_item', sql`num_nonnulls(${t.lessonId}, ${t.storyId}) = 1`),
+  unique().on(t.classId, t.lessonId),
+  unique().on(t.classId, t.storyId)
+]);

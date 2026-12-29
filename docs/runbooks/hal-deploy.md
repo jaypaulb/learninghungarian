@@ -185,6 +185,13 @@ the pinned copy), then the sentence corpus (section 11), and only then restart t
 Between the switch and the import the site is not wrong, only as before: the word pages say "the more usual one comes
 first" and mark another word's forms only where the rows of revision 9 say so.
 
+**The release that brings the hints on sounds** (issue 189) needs two things on the host that an image alone does not bring:
+
+- the new `nyolc.yml`, put in place in step 4 before the switch: it converts recordings in memory
+  ([why](#where-recordings-are-converted)). Step 5 says `FAILED` while the old file is there;
+- the [pronunciation service](#pronunciation-service-off-until-the-owner-decides), installed, started and healthy before
+  `NYOLC_PRON_BASE_URL` names it. Without that setting the release runs with the hints off, and needs only the new file.
+
 ### Going back
 
 Migrations only add, so an older image can usually run on the newer database and nobody loses an answer.
@@ -403,6 +410,46 @@ compose up -d nyolc-nlp
 
 Set `NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in the stack's `.env` and recreate the site
 (`compose up -d --pull never nyolc`).
+
+## Pronunciation service (off until the owner decides)
+
+`deploy/hal/nyolc-pron.yml` runs two speech models on the processor, on the internal network only. It gives a hint on
+one sound of a recording ([findings](../pron-lab/findings-2026-12-29.md)). **Leave it off until the listening check
+(issue 468) and the test with learners are decided.**
+
+```bash
+docker build -t nyolc-pron:latest services/pron
+docker save nyolc-pron:latest | on 'docker load'
+put deploy/hal/nyolc-pron.yml "$SERVICES/nyolc-pron.yml"
+on "bash -s -- '$COMPOSE_FILE' nyolc-pron" < deploy/hal/add-include.sh
+compose up -d nyolc-pron
+```
+
+- **The switch** is `NYOLC_PRON_BASE_URL=http://nyolc-pron:8002` in the stack's `.env`. Recreate the site
+  (`compose up -d --pull never nyolc`). Empty means off: no hint, no text about it on Help, About or Credits.
+- **Which contrasts are judged** is set by `NYOLC_PRON_WORDS` (single words) and `NYOLC_PRON_SENTENCES` in the same file,
+  for example `e-é s-sz gy`. Empty means the lists at the top of `services/pron/app.py`; `none` means none. `a-á`, `gy`
+  and `ny`, and `s-sz` in sentences, can be named but miss the bar in the findings. Recreate
+  `nyolc-pron` after a change. The site notices within a minute.
+- **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory. This was measured on a desktop, not on hal.
+- **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded, and 2.0 GB of memory is enough.
+- If the service stops, is busy or answers nonsense, the site goes on, and says that it could not check. The site works on four recordings at
+  a time and so does the service. It keeps no access log.
+
+## Where recordings are converted
+
+A learner's recording is turned into a WAV before a speech service gets it: in lessons with ElevenLabs, for replies spoken
+in a conversation or a mock exam, and for the hints on sounds. `nyolc.yml` gives the site a small file system in memory
+for that, `/run/speech` (64 MB, `noexec`), and names it in `SPEECH_TMPDIR`. So no recording is written to the disk. Keep the two together: with the setting alone, recordings
+fail; without either, they go through the container's `/tmp`, which is on the disk. After an upgrade that changes the file,
+check it:
+
+```bash
+on 'docker exec nyolc sh -c "echo \$SPEECH_TMPDIR; grep /run/speech /proc/mounts"'   # /run/speech, and a line with tmpfs
+```
+
+A conversion removes its files when it ends. When the site starts, it removes what a killed one left, if it is older
+than five minutes. Memory can be swapped out: if hal has swap, a recording could reach the disk that way.
 
 ## Speech to text
 

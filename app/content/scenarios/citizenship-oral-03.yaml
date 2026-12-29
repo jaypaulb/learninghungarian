@@ -1,0 +1,56 @@
+id: citizenship-oral-03
+title: 'Citizenship oral 3: Early history, how laws are made, the Government'
+level: B2
+register: formal
+setting: The oral part of the exam in basic constitutional studies. The examiner asks about each of the candidate's goals in turn, one question at a time.
+aiRole: a member of the examining board, polite and patient
+learnerRole: a candidate for Hungarian citizenship
+goals:
+- talk about the origin and migration of the Hungarians and the conquest of the Carpathian Basin
+- explain lawmaking in general and how Parliament passes a law, from proposal to publication
+- talk about the founding of the state and the centuries after King Stephen
+- explain how the Government is formed, how it ends, what it does and how it works
+opening:
+  hu: Jó napot kívánok! Kezdjük a magyarság korai történetével. Mit tud a magyar nép eredetéről, vándorlásáról és a honfoglalásról?
+  en: Good morning. Let's start with the early history of the Hungarians. What do you know about the origin and migration of the Hungarian people and the conquest of the Carpathian Basin?
+phrases:
+- hu: A magyar nyelv a finnugor nyelvek közé tartozik.
+  en: Hungarian belongs to the Finno-Ugric languages.
+- hu: A magyar törzsek hosszú ideig vándoroltak a sztyeppén, mielőtt a Kárpát-medencébe értek.
+  en: The Hungarian tribes travelled across the steppe for a long time before they reached the Carpathian Basin.
+- hu: A honfoglalás Árpád vezetésével, a 9. század végén történt.
+  en: The conquest took place at the end of the 9th century, led by Árpád.
+- hu: Törvényt a köztársasági elnök, a Kormány, országgyűlési bizottság vagy országgyűlési képviselő kezdeményezhet.
+  en: A law can be proposed by the president, the Government, a parliamentary committee or a member of Parliament.
+- hu: Az elfogadott törvényt az Országgyűlés elnöke és a köztársasági elnök írja alá.
+  en: The adopted law is signed by the speaker of Parliament and the president.
+- hu: Ha a köztársasági elnök nem ért egyet a törvénnyel, egyszer visszaküldheti az Országgyűlésnek.
+  en: If the president does not agree with a law, they can send it back to Parliament once.
+- hu: Szent István keresztény államot szervezett, egyházmegyéket és vármegyéket hozott létre.
+  en: Saint Stephen organised a Christian state and set up dioceses and counties.
+- hu: II. András 1222-ben kiadta az Aranybullát, amely többek között a nemesek jogait foglalta össze.
+  en: In 1222 Andrew II issued the Golden Bull, which set out, among other things, the rights of the nobles.
+- hu: A tatárjárás után IV. Béla építette újjá az országot.
+  en: After the Mongol invasion Béla IV rebuilt the country.
+- hu: A miniszterelnököt a köztársasági elnök javaslatára az Országgyűlés választja meg.
+  en: Parliament elects the prime minister on the president's proposal.
+- hu: A Kormány a végrehajtó hatalom általános szerve, és az Országgyűlésnek felelős.
+  en: The Government is the general body of executive power and is responsible to Parliament.
+- hu: A miniszterelnök megbízatásának megszűnésével a Kormány megbízatása is megszűnik.
+  en: When the prime minister's term ends, the Government's term ends too.
+maxTurns: 16
+version: 1
+status: reviewed
+sources:
+- Published questions of the citizenship exam, pairs 5 and 6, https://kormanyhivatalok.hu/sites/default/files/2026-02/alkotmanyos-alapismeretek-vizsga-tetelsor.pdf (read 2026-12-29; topics only, own wording)
+- "Goal 1 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 12, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12"
+- "Goal 1: Hungarian language (Hungarian Wikipedia), https://hu.wikipedia.org/wiki/Magyar_nyelv"
+- "Goal 2 (state-institutions): The Fundamental Law of Hungary, Article 6(1), 6(3) and 6(5), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 12, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=12"
+- "Goal 3 (turning-points): Official study guide for the cultural knowledge exam (Budapest Government Office, September 2026), page 13, https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf#page=13"
+- "Goal 4 (state-institutions): The Fundamental Law of Hungary, Articles 15(1), 16(3) and 20(1), https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: claude-opus-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: '2026-12-29'
+  moeVerdict: pass-with-fixes

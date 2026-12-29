@@ -1,4 +1,4 @@
-// What a paper says while it is being sat. The cultural knowledge exam is only in Hungarian, and so are its mocks.
+// What a paper says while it is being sat. The exams with a study track are only in Hungarian, and so are their mocks.
 const count = (n: string, one: string, many: string) => `${n} ${n === '1' ? one : many}`;
 
 export const RUN_TEXT = {

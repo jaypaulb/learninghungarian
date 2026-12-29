@@ -4,6 +4,7 @@
 #   scripts/dev-setup.sh             tools, Postgres, database, packages, content, dictionary sample, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
 #   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
+#   scripts/dev-setup.sh --with-pron also builds and starts the pronunciation service (port: LH_PORT + 6000)
 #   scripts/dev-setup.sh --with-dictionary  imports the full dictionary (44 MB, from the private assets repository)
 #   scripts/dev-setup.sh --raw-dictionary   the same from the raw 3 GB extract, for a newer source
 set -euo pipefail
@@ -18,13 +19,15 @@ step() { printf '\n==> %s\n' "$*"; }
 reset=0
 dictionary=sample
 with_nlp=0
+with_pron=0
 for option in "$@"; do
   case "$option" in
     --reset-db) reset=1 ;;
     --with-dictionary) dictionary=full ;;
     --raw-dictionary) dictionary=raw ;;
     --with-nlp) with_nlp=1 ;;
-    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--raw-dictionary] [--with-nlp]" ;;
+    --with-pron) with_pron=1 ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--raw-dictionary] [--with-nlp] [--with-pron]" ;;
   esac
 done
 
@@ -141,6 +144,17 @@ If the port is taken, choose another: LH_NLP_PORT=8950 scripts/dev-setup.sh --wi
   source scripts/dev-env.sh
 fi
 
+# ---- pronunciation service ----
+if [ "$with_pron" = 1 ]; then
+  step "Pronunciation service (the first build downloads about 3 GB)"
+  LH_PRON_PORT="${LH_PRON_PORT:-$((LH_PORT + 6000))}" docker compose -p "lh-nlp-$LH_SLUG" \
+    -f docker-compose.yml -f docker-compose.nlp-local.yml up -d --build --wait pron ||
+    die "the pronunciation service did not start. Look at: docker logs lh-nlp-$LH_SLUG-pron-1
+If the port is taken, choose another: LH_PRON_PORT=9950 scripts/dev-setup.sh --with-pron"
+  # shellcheck source=scripts/dev-env.sh
+  source scripts/dev-env.sh
+fi
+
 # ---- app ----
 cd app
 step "npm ci"
@@ -193,5 +207,6 @@ Setup finished.
   Database: $LH_DB (container pg-dev, port 5433)
   Port:     $LH_PORT ($ORIGIN)
   Language: ${NLP_BASE_URL:-mock (start the service with --with-nlp)}
+  Sounds:   $PRON_BASE_URL (start the service with --with-pron)
 Next: scripts/verify.sh
 MSG
