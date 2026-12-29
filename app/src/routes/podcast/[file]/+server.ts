@@ -4,12 +4,13 @@ import { join } from 'node:path';
 import { directory, episodes } from '$lib/server/podcast';
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = async ({ params, request }) => {
+export const GET: RequestHandler = async ({ params, request, url }) => {
   const { file } = params;
   if (!/^[a-f0-9]{64}\.mp3$/.test(file) || !(await episodes()).some((e) => e.f.file === file || e.m.file === file)) error(404);
   const audio = await openAsBlob(join(directory, file));
   const size = audio.size;
   const headers = new Headers({ 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes' });
+  if (url.searchParams.get('v') === file.slice(0, 12)) headers.set('cache-control', 'public, max-age=31536000, immutable');
   const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') ?? '');
   let start = 0, end = size - 1;
   if (range) {

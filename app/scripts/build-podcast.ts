@@ -21,7 +21,7 @@ const { rows } = await db.query<{ id: string; version: number; clips: string[] }
 
 function render(urls: string[], voice: string) {
   const inputs = urls.map((url) => {
-    const match = /^\/audio\/([fmn])\/([a-f0-9]{20})\.mp3$/.exec(url);
+    const match = /^\/audio\/([fmn])\/([a-f0-9]{20})\.mp3(?:\?v=[a-f0-9]{12}(?:-[a-f0-9]{12})?)?$/.exec(url);
     if (!match) throw Error(`Invalid story clip: ${url}`);
     const [, original, id] = match;
     // The reader swaps f/m only for narration. Dialogue speakers keep their own clips.

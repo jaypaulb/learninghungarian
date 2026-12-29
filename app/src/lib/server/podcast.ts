@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { and, eq, isNull } from 'drizzle-orm';
+import { clipUrl } from '../../../scripts/clip-url.mjs';
 import { getDb } from './db';
 import { stories } from './db/schema';
 
@@ -43,7 +44,7 @@ async function loadEpisodes() {
   }).from(stories).where(and(eq(stories.status, 'reviewed'), isNull(stories.retiredAt)));
   return rows.flatMap(({ provenance, ...story }) => {
     const episode = byId.get(story.id);
-    return episode?.version === story.version ? [{ ...story, ...episode, date: provenance.validatedOn }] : [];
+    return episode?.version === story.version && episode.f?.file && episode.m?.file ? [{ ...story, ...episode, date: provenance.validatedOn }] : [];
   }).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.id.localeCompare(b.id));
 }
 
@@ -78,13 +79,16 @@ export function rss(origin: string, items: Awaited<ReturnType<typeof episodes>>,
 <itunes:image href="${site}/icons/podcast.png"/>
 ${items.map((e) => {
     const track = e[voice];
+    // Each joined MP3 is named by its own checksum, even when both feeds share a dialogue.
+    const sha256 = track.file.slice(0, -4);
+    const enclosure = clipUrl({ [sha256]: { files: [{ voice, sha256 }] } }, sha256, voice, '/podcast');
     return `<item>
 <title>${e.level} · ${xml(e.title)} — ${xml(e.titleEn)}</title>
 <description>${e.level} · ${xml(e.titleEn)}. ${xml(rights)}</description>
 ${read ? `<link>${site}/read/${e.id}</link>` : ''}
 <guid isPermaLink="false">magyarul-${e.id}-${voice}</guid>
 ${Number.isFinite(Date.parse(e.date)) ? `<pubDate>${new Date(e.date).toUTCString()}</pubDate>` : ''}
-<enclosure url="${site}/podcast/${track.file}" length="${track.bytes}" type="audio/mpeg"/>
+<enclosure url="${site}${xml(enclosure)}" length="${track.bytes}" type="audio/mpeg"/>
 <itunes:duration>${track.seconds}</itunes:duration>
 </item>`;
   }).join('\n')}

@@ -56,6 +56,7 @@ test('subscription links, story text, XML and both voices', async ({ page, reque
           link: item.querySelector('link')?.textContent,
           duration: item.getElementsByTagName('itunes:duration')[0]?.textContent,
           url: item.querySelector('enclosure')!.getAttribute('url')!,
+          type: item.querySelector('enclosure')!.getAttribute('type'),
           length: Number(item.querySelector('enclosure')!.getAttribute('length'))
         }))
       };
@@ -74,8 +75,13 @@ test('subscription links, story text, XML and both voices', async ({ page, reque
       expect(item.description).toContain(feed.rights!);
       expect(Number(item.duration)).toBeGreaterThan(0);
       const audio = await request.get(item.url);
-      expect(audio.headers()['content-type']).toBe('audio/mpeg');
-      expect((await audio.body()).length).toBe(item.length);
+      expect(item.type).toBe('audio/mpeg');
+      expect(audio.headers()['content-type']).toBe(item.type);
+      expect(audio.headers()['cache-control']).toContain('max-age=31536000');
+      const bytes = await audio.body();
+      expect(bytes.length).toBe(item.length);
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      expect(item.url).toBe(`${site.url}/podcast/${digest}.mp3?v=${digest.slice(0, 12)}`);
     }
     const sample = await request.get(feed.items[0].url, { headers: { Range: 'bytes=0-9' } });
     expect(sample.status()).toBe(206);
