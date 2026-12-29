@@ -64,7 +64,8 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 # Count only this run's files. Other worktrees create and remove theirs at the same time.
-export TMPDIR="$tmp/work" NODE_COMPILE_CACHE="$tmp/node-cache" PWTEST_CACHE_DIR="$tmp/playwright-cache"
+export TMPDIR="$tmp/work"
+export NODE_COMPILE_CACHE="$tmp/node-cache" PWTEST_CACHE_DIR="$tmp/playwright-cache" JITI_CACHE="$tmp/jiti-cache"
 mkdir "$TMPDIR"
 entries() { find "$TMPDIR" -mindepth 1 -maxdepth 1 -printf . | wc -c; }
 before="$(entries)"
