@@ -37,6 +37,8 @@ test('the ten screens of the launch kit', async ({ page, context }) => {
   const popover = page.getByTestId('word-popover');
   const kulcs = page.locator('[data-at]').getByText('kulcs', { exact: true }).first();
   await shot(page, 'story', kulcs, async () => {
+    // Leave room to show the whole entry without scrolling inside the popover.
+    await kulcs.evaluate(e => window.scrollBy(0, e.getBoundingClientRect().top - 160));
     if (!(await popover.count())) await kulcs.click();
     await expect(popover).toContainText('key');
     await expect(popover).not.toContainText('Looking up');
