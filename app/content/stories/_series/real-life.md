@@ -42,3 +42,9 @@ Short conversations that somebody living in Hungary really has: at the market, a
 16. Calling a plumber (`A2/folyik-a-viz`).
 17. Registering an address (`A2/uj-cim`).
 18. Enrolling a child at school (`A2/elso-osztaly`).
+19. Returning a faulty kettle (`A2/rossz-vizforralo`).
+20. Lost property (`A2/taska-a-villamoson`).
+21. Joining a library (`A2/uj-olvaso`).
+22. Buying a SIM card (`A2/uj-telefonszam`).
+23. Querying an electricity bill (`B1/tul-magas-szamla`).
+24. Talking to a teacher (`B1/fogadoora`).

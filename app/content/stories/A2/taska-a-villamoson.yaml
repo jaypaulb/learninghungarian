@@ -1,0 +1,197 @@
+id: story-taska-a-villamoson
+title: "Táska a villamoson"
+titleEn: "A bag on the tram"
+level: A2
+series: real-life
+register: formal
+position: 10
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "tárgy", "hatos", "csillag", "rántott", "kolléga" ]
+newGrammar: [ "possessive-with-case", "past-participle" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Talált tárgyak, jó napot kívánok!"
+    en: "Lost property, good afternoon!"
+    speaker: a
+    tokens:
+      - { t: "Talált", g: "found", lemma: "talál", parts: ["Talál", "t"], tags: [past-participle] }
+      - { t: "tárgyak", g: "objects", lemma: "tárgy", parts: ["tárgy", "ak"] }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+  - id: s2
+    hu: "Jó napot! Ma reggel a villamoson hagytam a táskámat."
+    en: "Good afternoon! I left my bag on the tram this morning."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villamoson", g: "tram + on", lemma: "villamos", parts: ["villamos", "on"] }
+      - { t: "hagytam", g: "I left", lemma: "hagy", parts: ["hagy", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskámat", g: "my bag (object)", lemma: "táska", parts: ["táská", "m", "at"] }
+  - id: s3
+    hu: "Melyik villamoson?"
+    en: "On which tram?"
+    speaker: a
+    tokens:
+      - { t: "Melyik", g: "which", lemma: "melyik" }
+      - { t: "villamoson", g: "tram + on", lemma: "villamos", parts: ["villamos", "on"] }
+  - id: s4
+    hu: "A hatoson, nyolc óra körül."
+    en: "On the number six, at about eight o'clock."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hatoson", g: "number six + on", lemma: "hatos", parts: ["hatos", "on"] }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "körül", g: "around", lemma: "körül" }
+  - id: s5
+    hu: "Milyen a táska?"
+    en: "What is the bag like?"
+    speaker: a
+    tokens:
+      - { t: "Milyen", g: "what ... like", lemma: "milyen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táska", g: "bag", lemma: "táska" }
+  - id: s6
+    hu: "Kék, és van rajta egy fehér csillag."
+    en: "Blue, with a white star on it."
+    speaker: b
+    tokens:
+      - { t: "Kék", g: "blue", lemma: "kék" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "csillag", g: "star", lemma: "csillag" }
+  - id: s7
+    hu: "És mi van benne?"
+    en: "And what's in it?"
+    speaker: a
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "benne", g: "inside it", lemma: "ő" }
+  - id: s8
+    hu: "Egy könyv, egy kulcs és az ebédem."
+    en: "A book, a key and my lunch."
+    speaker: b
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ebédem", g: "my lunch", lemma: "ebéd", parts: ["ebéd", "em"] }
+  - id: s9
+    hu: "Egy pillanat... Igen, itt van egy kék táska. A könyv és a kulcs is megvan."
+    en: "One moment... Yes, there's a blue bag here. The book and the key are both there."
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanat", g: "moment", lemma: "pillanat" }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "táska", g: "bag", lemma: "táska" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megvan", g: "is still there", lemma: "megvan" }
+  - id: s10
+    hu: "Nagyszerű! És az ebéd?"
+    en: "Great! And what about my lunch?"
+    speaker: b
+    tokens:
+      - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ebéd", g: "lunch", lemma: "ebéd" }
+  - id: s11
+    hu: "Hm. Mi volt az ebéd?"
+    en: "Hm. What was for lunch?"
+    speaker: a
+    tokens:
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ebéd", g: "lunch", lemma: "ebéd" }
+  - id: s12
+    hu: "Két rántott húsos szendvics."
+    en: "Two schnitzel sandwiches."
+    speaker: b
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "rántott", g: "fried in breadcrumbs", lemma: "rántott" }
+      - { t: "húsos", g: "with meat", lemma: "húsos" }
+      - { t: "szendvics", g: "sandwich", lemma: "szendvics" }
+  - id: s13
+    hu: "Sajnos az nincs itt. De a kollégám ma nem éhes..."
+    en: "Unfortunately that's not here. But my colleague isn't hungry today..."
+    speaker: a
+    tokens:
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kollégám", g: "my colleague", lemma: "kolléga", parts: ["kollégá", "m"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol hagyta a férfi a táskáját?"
+      options: [ "A villamoson", "A buszon", "Az irodában" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen színű a táska?"
+      options: [ "Fehér", "Fekete", "Kék" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi nincs már a táskában?"
+      options: [ "A könyv", "Az ebéd", "A kulcs" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mond a nő a kollégájáról?"
+      options: [ "Ma nem éhes.", "Ma beteg.", "Ma nem dolgozik." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "A villamoson hagytam a táskámat.", en: "I left my bag on the tram." }
+  - { n: 2, hu: "Mi van benne?", en: "What's in it?" }
+  - { n: 3, hu: "Milyen a táska?", en: "What is the bag like?" }
+  - { n: 4, hu: "Nyolc óra körül.", en: "At about eight o'clock." }
