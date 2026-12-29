@@ -131,6 +131,8 @@ export const modules = pgTable('modules', {
   position: integer('position').notNull()
 });
 
+export type LessonLinks = Partial<Record<'stories' | 'grammar' | 'drills' | 'scenarios', string[]>>;
+
 export const lessons = pgTable('lessons', {
   id: text('id').primaryKey(),
   moduleId: text('module_id')
@@ -145,7 +147,8 @@ export const lessons = pgTable('lessons', {
   contentVersion: integer('content_version').notNull().default(1),
   sources: jsonb('sources').$type<string[]>().notNull().default([]),
   provenance: jsonb('provenance').$type<Record<string, string>>().notNull().default({}),
-  estimatedMinutes: integer('estimated_minutes')
+  estimatedMinutes: integer('estimated_minutes'),
+  links: jsonb('links').$type<LessonLinks>().notNull().default({}) // ids; what they name may be retired since
 });
 
 export const contentBlocks = pgTable(

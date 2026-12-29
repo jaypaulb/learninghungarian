@@ -77,6 +77,23 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }
     expect(await tags()).toEqual(['greetings', 'to-be']);
   });
 
+  it('imports changed links without a version bump, and refuses one that leads nowhere', async () => {
+    runImport('content');
+    const dir = mkdtempSync(join(tmpdir(), 'content-links-'));
+    cpSync('content', dir, { recursive: true });
+    const lessonPath = join(dir, 'A1/foundation/smoke-test.yaml');
+    const lesson = readFileSync(lessonPath, 'utf8');
+    const stored = async () => (await getDb().execute(sql`SELECT links FROM lessons WHERE id = 'a1-smoke-test'`)).rows[0].links;
+    expect(await stored()).toEqual({});
+    writeFileSync(lessonPath, `${lesson}links:\n  drills: [drill-accusative]\n`);
+    expect(runImport(dir)).toContain('Content import OK');
+    expect(await stored()).toEqual({ drills: ['drill-accusative'] });
+    writeFileSync(lessonPath, `${lesson}links:\n  drills: [drill-nowhere]\n`);
+    expect(() => runImport(dir)).toThrow(/links\.drills: there is no "drill-nowhere"/);
+    runImport('content');
+    expect(await stored()).toEqual({});
+  });
+
   it('rejects invalid exercise payloads with a useful error', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'content-invalid-'));
     cpSync('content', dir, { recursive: true });

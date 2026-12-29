@@ -143,6 +143,11 @@ export const srsItemSchema = z.object({
   lang: marks
 });
 
+// "Keep going" at the end of a lesson: what to read, look up, practise and act out next. checkLessonLinks
+// (content-types.mjs) finds out whether they exist.
+const linkIds = z.array(z.string().min(1)).min(1).refine((ids) => unique(ids), 'an id is listed twice').optional();
+export const lessonLinksSchema = z.object({ stories: linkIds, grammar: linkIds, drills: linkIds, scenarios: linkIds }).strict();
+
 export const lessonSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -159,7 +164,8 @@ export const lessonSchema = z.object({
   blocks: z.array(contentBlockSchema).default([]),
   hungarianInEnglish: z.array(z.string().min(1)).default([]),
   srsItems: z.array(srsItemSchema).default([]),
-  exercises: z.array(exerciseSchema).default([])
+  exercises: z.array(exerciseSchema).default([]),
+  links: lessonLinksSchema.default({})
 });
 
 export const assessmentSchema = z.object({

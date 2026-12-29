@@ -12,6 +12,7 @@
   const grammar = !isSwitchedOff('/grammar');
   const dictionary = !isSwitchedOff('/dictionary');
   const read = !isSwitchedOff('/read');
+  const speaking = !isSwitchedOff('/speak');
 
   let { data } = $props();
   // Also needs the language service, which a site may run without.
@@ -20,6 +21,7 @@
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ...(read || grammar || practice || speaking ? [['keep-going', 'After a lesson']] : []),
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
@@ -110,6 +112,22 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if read || grammar || practice || speaking}
+    {#snippet keepGoing()}
+      <p>
+        After its last exercise a lesson has “Keep going”: what to do next on the same topic. A card is there only
+        when we have something that fits the lesson, so some lessons have fewer cards than others.
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        {#if read}<li><strong>Read</strong>: a story that uses what the lesson taught.</li>{/if}
+        {#if grammar}<li><strong>Look it up</strong>: the page of the grammar guide with the rule.</li>{/if}
+        {#if practice}<li><strong>Practise</strong>: a short round of questions on the point.</li>{/if}
+        {#if speaking}<li><strong>Speak</strong>: an everyday situation to act out.</li>{/if}
+      </ul>
+    {/snippet}
+    {@render section('keep-going', 'keep-going', 'The end of the lesson on the accusative: cards with a story, a grammar page, a drill and a conversation.', keepGoing)}
+  {/if}
 
   {#if $page.data.dictionary}
     {#snippet words()}
