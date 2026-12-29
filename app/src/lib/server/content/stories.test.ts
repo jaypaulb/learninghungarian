@@ -439,6 +439,29 @@ describe('the level check', () => {
     for (const lemma of lemmas) expect((await run([{ t, g, lemma }], twins, { level })).text, lemma).toMatch(message);
   });
 
+  it('grades the tense of the form even when the lemma first glosses the future', async () => {
+    const dictionary = {
+      ...twins,
+      Holnap: [word('holnap', 'adv', ['tomorrow'])],
+      otthon: [word('otthon', 'adv', ['at home'])],
+      Tanár: [word('tanár', 'noun', ['teacher'])],
+      lett: [word('lesz', 'verb', twins.leszek[1].glosses, ['3sg', 'indefinite', 'past'])]
+    };
+    // Holnap otthon leszek. (I will be at home tomorrow.)
+    const future = await run([
+      { t: 'Holnap', lemma: 'holnap', g: 'tomorrow' },
+      { t: 'otthon', lemma: 'otthon', g: 'at home' },
+      { t: 'leszek', lemma: 'lesz', g: 'I will be' }
+    ], dictionary, { level: 'A2' });
+    expect(future.errors).toEqual([{ at: 's1 "leszek"', message: expect.stringContaining('uses future (B1') }]);
+    // Tanár lett. (He became a teacher.)
+    const past = await run([
+      { t: 'Tanár', lemma: 'tanár', g: 'teacher' },
+      { t: 'lett', lemma: 'lesz', g: 'became' }
+    ], dictionary, { level: 'A2' });
+    expect(past.errors).toEqual([]);
+  });
+
   it('refuses an unsuitable word unless it is declared, and then warns', async () => {
     const [bad] = lists.excluded;
     const token = { t: bad, g: 'x', lemma: bad };

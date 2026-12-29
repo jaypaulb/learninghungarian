@@ -102,6 +102,18 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     }
   });
 
+  it('requires an explanation and versions notes with the reader text', async () => {
+    await expect(load((s) => (s.notes = [{ hu: 'néni' }]))).rejects.toThrow(/notes\.0\.en/);
+    const notes = [{ hu: 'néni', en: 'a polite word for an older woman' }];
+    await load();
+    await load((s) => (s.notes = [])); // same version as an omitted list
+    await load((s) => Object.assign(s, { version: 3, notes }));
+    expect((await getStory(ID))?.notes).toEqual(notes);
+    await expect(load((s) => (s.version = 3))).rejects.toThrow(/bump 'version:'/);
+    await load((s) => (s.version = 4));
+    expect((await getStory(ID))?.notes).toEqual([]);
+  });
+
   it('stores the exam topic, and takes it away when it leaves the file', async () => {
     const topic = () => rows('SELECT exam_topic FROM stories WHERE id=$1');
     await load((s) => (s.examTopic = 'rights-duties'));

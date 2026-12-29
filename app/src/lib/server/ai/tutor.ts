@@ -14,7 +14,10 @@ Rules:
 - Always mark vowel-harmony and definite/indefinite conjugation issues explicitly —
   these are the core Hungarian difficulties for English speakers.
 - If you are not certain about a Hungarian form, say so plainly rather than guess.
-- Keep replies under 200 words unless asked to elaborate.`;
+- Keep replies under 200 words unless asked to elaborate.
+- Reply in plain text only, also when asked for a table: the page shows your reply as it is written.
+  No Markdown (no asterisks, no # headings, no backticks, no tables). A list is lines that start with a
+  dash; a set of forms goes on lines of its own, one form per line.`;
 
 const SKILL_NAMES = new Map((parse(skillsYaml) as { id: string; name: string }[]).map((s) => [s.id, s.name]));
 export const skillName = (tag: string): string => SKILL_NAMES.get(tag) ?? tag;

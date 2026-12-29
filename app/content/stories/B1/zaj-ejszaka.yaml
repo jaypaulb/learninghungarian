@@ -1,0 +1,227 @@
+id: story-zaj-ejszaka
+title: "Zaj éjszaka"
+titleEn: "Noise at night"
+level: B1
+series: real-life
+register: informal
+position: 8
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "halk", "kopog", "éjfél", "nyúl", "dobol", "aranyos", "fogalom" ]
+newGrammar: [ "object-2nd" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Szia! Ne haragudj, hogy zavarlak. Van egy perced?"
+    en: "Hi! Sorry to bother you. Do you have a minute?"
+    speaker: a
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "haragudj", g: "be angry", lemma: "haragszik" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "zavarlak", g: "I disturb you", lemma: "zavar", parts: ["zavar", "lak"], tags: [1sg, object-2nd, present] }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "perced", g: "your minute", lemma: "perc", parts: ["perc", "ed"] }
+  - id: s2
+    hu: "Szia! Persze, gyere be! Baj van?"
+    en: "Hi! Of course, come in! Is something wrong?"
+    speaker: b
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "gyere", g: "come", lemma: "jön" }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "Baj", g: "problem", lemma: "baj" }
+      - { t: "van", g: "is there", lemma: "van" }
+  - id: s3
+    hu: "Csak azt szeretném kérni, hogy éjszaka legyél egy kicsit halkabb."
+    en: "I'd just like to ask you to be a bit quieter at night."
+    speaker: a
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "szeretném", g: "I'd like", lemma: "szeret", parts: ["szeret", "né", "m"] }
+      - { t: "kérni", g: "to ask", lemma: "kér", parts: ["kér", "ni"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "éjszaka", g: "at night", lemma: "éjszaka" }
+      - { t: "legyél", g: "be", lemma: "lesz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little, bit", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "halkabb", g: "quieter", lemma: "halk", parts: ["halk", "abb"] }
+  - id: s4
+    hu: "Halkabb? Miért, mit hallasz?"
+    en: "Quieter? Why, what do you hear?"
+    speaker: b
+    tokens:
+      - { t: "Halkabb", g: "quieter", lemma: "halk", parts: ["Halk", "abb"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "hallasz", g: "you hear", lemma: "hall", parts: ["hall", "asz"] }
+  - id: s5
+    hu: "Éjfél után mindig kopog valami. Tegnap éjjel kettőig nem tudtam elaludni."
+    en: "After midnight there's always something knocking. I couldn't get to sleep until two last night."
+    speaker: a
+    tokens:
+      - { t: "Éjfél", g: "midnight", lemma: "éjfél" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "kopog", g: "knocks", lemma: "kopog" }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "éjjel", g: "at night", lemma: "éjjel" }
+      - { t: "kettőig", g: "two + until", lemma: "kettő", parts: ["kettő", "ig"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudtam", g: "I could", lemma: "tud", parts: ["tud", "t", "am"] }
+      - { t: "elaludni", g: "to fall asleep", lemma: "elalszik" }
+  - id: s6
+    hu: "Nagyon sajnálom! De én tízkor már alszom."
+    en: "I'm really sorry! But I'm asleep by ten."
+    speaker: b
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sajnálom", g: "I'm sorry", lemma: "sajnál", parts: ["sajnál", "om"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "tízkor", g: "ten + at", lemma: "tíz", parts: ["tíz", "kor"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "alszom", g: "I sleep", lemma: "alszik", parts: ["alsz", "om"] }
+  - id: s7
+    hu: "Tényleg? Akkor ki kopog?"
+    en: "Really? Then who's knocking?"
+    speaker: a
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "kopog", g: "knocks", lemma: "kopog" }
+  - id: s8
+    hu: "Fogalmam sincs. Milyen hang ez pontosan?"
+    en: "I've no idea. What does it sound like exactly?"
+    speaker: b
+    tokens:
+      - { t: "Fogalmam", g: "my idea", lemma: "fogalom" }
+      - { t: "sincs", g: "there is not even", lemma: "sincs" }
+      - { t: "Milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "hang", g: "sound", lemma: "hang" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "pontosan", g: "exactly", lemma: "pontosan" }
+  - id: s9
+    hu: "Mintha valaki táncolna. Kopp, kopp, aztán csend."
+    en: "As if somebody were dancing. Knock, knock, then silence."
+    speaker: a
+    tokens:
+      - { t: "Mintha", g: "as if", lemma: "mintha" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "táncolna", g: "were dancing", lemma: "táncol", parts: ["táncol", "na"] }
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+  - id: s10
+    hu: "Várj csak! Ezt a hangot ismerem. Gyere, megmutatom!"
+    en: "Wait a moment! I know that sound. Come on, I'll show you!"
+    speaker: b
+    tokens:
+      - { t: "Várj", g: "wait", lemma: "vár", parts: ["Vár", "j"] }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hangot", g: "sound (object)", lemma: "hang", parts: ["hang", "ot"] }
+      - { t: "ismerem", g: "I know it", lemma: "ismer", parts: ["ismer", "em"] }
+      - { t: "Gyere", g: "come", lemma: "jön" }
+      - { t: "megmutatom", g: "I'll show it", lemma: "megmutat", parts: ["megmutat", "om"] }
+  - id: s11
+    hu: "Egy nyúl? Te nyulat tartasz a lakásban?"
+    en: "A rabbit? You keep a rabbit in the flat?"
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "nyulat", g: "rabbit (object)", lemma: "nyúl", parts: ["nyul", "at"] }
+      - { t: "tartasz", g: "you keep", lemma: "tart", parts: ["tart", "asz"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakásban", g: "flat + in", lemma: "lakás", parts: ["lakás", "ban"] }
+  - id: s12
+    hu: "Igen, ő Tódor. Amikor éhes, a lábával dobol."
+    en: "Yes, this is Tódor. When he's hungry, he drums with his foot."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "Tódor", g: "Tódor", name: true }
+      - { t: "Amikor", g: "when", lemma: "amikor" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lábával", g: "his foot + with", lemma: "láb", parts: ["láb", "á", "val"] }
+      - { t: "dobol", g: "drums", lemma: "dobol" }
+  - id: s13
+    hu: "De aranyos! Akkor kérlek, késő este adj neki vacsorát!"
+    en: "He's so sweet! Then please give him his dinner late in the evening!"
+    speaker: a
+    tokens:
+      - { t: "De", g: "how, so", lemma: "de" }
+      - { t: "aranyos", g: "sweet, cute", lemma: "aranyos" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "kérlek", g: "please", lemma: "kér", parts: ["kér", "lek"] }
+      - { t: "késő", g: "late", lemma: "késő", pos: "adj" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "adj", g: "give", lemma: "ad", parts: ["ad", "j"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "vacsorát", g: "dinner (object)", lemma: "vacsora", parts: ["vacsorá", "t"] }
+  - id: s14
+    hu: "Megígérem. És ha mégis kopog, te is kapsz egy répát!"
+    en: "I promise. And if he still knocks, you'll get a carrot too!"
+    speaker: b
+    tokens:
+      - { t: "Megígérem", g: "I promise it", lemma: "megígér", parts: ["Megígér", "em"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "mégis", g: "still", lemma: "mégis" }
+      - { t: "kopog", g: "knocks", lemma: "kopog" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kapsz", g: "you'll get", lemma: "kap", parts: ["kap", "sz"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "répát", g: "carrot (object)", lemma: "répa", parts: ["répá", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kér a nő?"
+      options: [ "Hogy a férfi csendesebb legyen éjszaka.", "Hogy a férfi költözzön el.", "Hogy kapjon egy répát." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Meddig nem tudott elaludni a nő tegnap?"
+      options: [ "Tízig", "Éjfélig", "Kettőig" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki kopog éjszaka?"
+      options: [ "A férfi", "Egy nyúl", "Egy másik szomszéd" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor kopog a nyúl?"
+      options: [ "Amikor éhes.", "Amikor fél.", "Amikor alszik." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ne haragudj, hogy zavarlak.", en: "Sorry to bother you." }
+  - { n: 2, hu: "Van egy perced?", en: "Do you have a minute?" }
+  - { n: 3, hu: "Nem tudtam elaludni.", en: "I couldn't get to sleep." }
+  - { n: 4, hu: "Fogalmam sincs.", en: "I've no idea." }

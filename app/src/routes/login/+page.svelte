@@ -66,7 +66,7 @@
     >
     {#if passkeyError}<p role="alert" class="mt-2 text-sm text-error">{passkeyError}</p>{/if}
   {/if}
-  <p class="mt-4 text-sm text-text-muted"><a href="/forgot" class="text-action underline">Forgot your password?</a></p>
+  <p class="mt-4 text-sm text-text-muted"><a href="/forgot" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Forgot your password?</a></p>
   <p class="mt-2 text-sm text-text-muted">Have recovery codes? <a href="/login/recovery" class="text-action underline">Use a recovery code</a></p>
   <p class="mt-2 text-sm text-text-muted">New here? <a href="/signup" class="text-action underline">Create an account</a></p>
 </main>

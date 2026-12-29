@@ -151,7 +151,7 @@ export async function deckItem(word: Word, db: Tx | ReturnType<typeof getDb> = g
 }
 
 /** Cards of dictionary words: ours, and those conversations made before them. */
-export const isDictionaryCard = (srsItemId: string) => /^(vocab:)?dict:/.test(srsItemId);
+const isDictionaryCard = (srsItemId: string) => /^(vocab:)?dict:/.test(srsItemId);
 
 /**
  * Give the learner a card, due now: the only way one of a dictionary word is added, so that
