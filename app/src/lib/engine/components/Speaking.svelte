@@ -5,8 +5,6 @@
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import type { SentenceRemark } from '$lib/server/pron/client';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = { promptText: string; expected: string; audioUrl?: string; translation?: string };
@@ -22,9 +20,9 @@
   let result = $state<AnswerClass | null>(null);
   let recorder: MediaRecorder | null = null;
   let chunks: BlobPart[] = [];
-  // A hint on one sound, beside the result and never part of it. It may come later, or not at all.
-  let remark = $state<SentenceRemark | null>(null);
-  let attempt = 0;
+  // A hint on one sound, beside the result and never part of it. Loaded only while the site gives such hints.
+  let SoundHint = $state<typeof import('./SoundHint.svelte').default>();
+  let said = $state<Blob>();
 
   async function start() {
     if (!['idle', 'done', 'unavailable', 'error'].includes(phase)) return;
@@ -36,8 +34,7 @@
     // someone is signed in who has signed out in another tab.
     if (!$page.data.user) return void (phase = 'signin');
     phase = 'starting';
-    remark = null;
-    attempt++;
+    said = undefined;
     const session = await fetch('/api/progress/merge').catch(() => null);
     if (session?.status === 401) return void (phase = 'signin');
     if (!session?.ok) return void (phase = 'error');
@@ -65,18 +62,11 @@
     phase = 'uploading';
   }
 
-  async function askForRemark(blob: Blob) {
-    const mine = attempt;
-    const form = new FormData();
-    form.append('audio', blob, 'speech.webm');
-    form.append('exerciseId', exerciseId);
-    const res = await fetch('/api/pronounce', { method: 'POST', body: form }).catch(() => null);
-    const body = res?.ok ? await res.json().catch(() => null) : null;
-    if (mine === attempt) remark = body?.remark ?? null;
-  }
-
   async function upload(blob: Blob, accountId: string) {
-    if ($page.data.pronunciation) void askForRemark(blob);
+    if ($page.data.pronunciation) {
+      said = blob;
+      import('./SoundHint.svelte').then((m) => (SoundHint = m.default), () => {});
+    }
     try {
       // /api/speech records the answer; reporting it with the same event keeps it counted once.
       const event = newAnswerEvent(accountId); // the account it was recorded in
@@ -141,18 +131,6 @@
     {:else if phase === 'error'}
       <p class="mt-2 text-sm text-error">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
     {/if}
-    {#if phase === 'done' && remark}
-      <div class="mt-3" data-testid="sound-hint">
-        <p>
-          In <span lang="hu" class="font-semibold">{remark.word}</span>, the <span lang="hu" class="font-semibold">{remark.sound}</span>
-          sounded like <span lang="hu" class="font-semibold">{remark.heard}</span>. {payload.audioUrl ? 'Listen to the model again and compare.' : ''}
-        </p>
-        {#if payload.audioUrl}<div class="mt-2"><AudioButton src={payload.audioUrl} label="Compare with the model" /></div>{/if}
-        <p class="mt-2 text-xs text-text-muted">Automatic feedback, may be wrong. It is not a mark: only one sound was checked.</p>
-      </div>
-    {/if}
   </div>
-  {#if phase === 'done' && remark}
-    <FeedbackForm small label="Report this hint" context="Pronunciation hint in {exerciseId}: “{remark.sound}” in “{remark.word}” was heard as “{remark.heard}”. " />
-  {/if}
+  {#if SoundHint && said}<SoundHint audio={said} {exerciseId} model={payload.audioUrl} shown={phase === 'done'} />{/if}
 </div>

@@ -40,7 +40,7 @@ type Answers = { other?: boolean; remark?: object | null };
 
 /**
  * A stand-in for the pronunciation service, for a copy of the app. `hang`: it says what it judges, and then never
- * answers about a recording. `asked` lists every request: the path, its words, and how the recording began.
+ * answers about a recording. `asked` lists every request: the address, its words, and how the recording began.
  */
 export async function fakePron(answers: Answers = {}, { hang = false } = {}) {
   const asked: { path: string; words: Record<string, string>; starts: string }[] = [];
@@ -48,9 +48,11 @@ export async function fakePron(answers: Answers = {}, { hang = false } = {}) {
     const parts: Buffer[] = [];
     for await (const part of request) parts.push(part);
     const url = new URL(request.url!, 'http://x');
-    asked.push({ path: url.pathname, words: Object.fromEntries(url.searchParams), starts: Buffer.concat(parts).toString('latin1', 0, 4) });
+    const sent = Buffer.concat(parts);
+    const line = sent.indexOf('\n'); // the words, then the recording
+    asked.push({ path: request.url!, words: JSON.parse(sent.toString('utf8', 0, Math.max(line, 0)) || '{}'), starts: sent.toString('latin1', line + 1, line + 5) });
     if (hang && url.pathname !== '/health') return;
-    const body = url.pathname === '/health' ? { judged: { e: ['é'], é: ['e'] }, words: ['e/é', 's/sz'], sentences: ['e/é', 's/sz'] } : { other: false, remark: null, ...answers };
+    const body = url.pathname === '/health' ? { judged: { e: ['é'], é: ['e'] }, words: ['e/é', 's/sz'], sentences: ['e/é'] } : { other: false, remark: null, ...answers };
     response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));

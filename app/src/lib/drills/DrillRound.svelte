@@ -1,13 +1,12 @@
 <script lang="ts">
   // One round of a drill, an item at a time. For another round pass new items inside a {#key} block.
-  import { tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { page } from '$app/stores';
   import { EVENTS, track } from '$lib/analytics';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import HuText from '$lib/word/HuText.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
-  import SayIt from './SayIt.svelte';
   import type { DrillItem } from './types';
 
   let { drillId, items, onAgain }: { drillId: string; items: DrillItem[]; onAgain: () => Promise<unknown> } = $props();
@@ -18,6 +17,12 @@
   let loading = $state(false);
   let next = $state<HTMLButtonElement>();
   let summary = $state<HTMLElement>();
+  // Loaded only when the server offers the step. Without it the round goes on as usual.
+  let SayIt = $state<typeof import('./SayIt.svelte').default>();
+  let step = $state<{ focus: () => void }>();
+  onMount(() => {
+    if (items.some((i) => i.say)) import('./SayIt.svelte').then((m) => (SayIt = m.default), () => {});
+  });
   const sending: Promise<void>[] = [];
 
   const item = $derived(items[index]);
@@ -41,7 +46,7 @@
     const endsRound = index === items.length - 1;
     if ($page.data.user) sending.push(sendAnswer('/api/attempts', { ref, result, endsRound, ...event }));
     // Not at once: the Enter that checked the answer would go on to press the button.
-    setTimeout(() => next?.focus());
+    setTimeout(() => (step ?? next)?.focus());
   }
 
   let progress = $state<HTMLParagraphElement>();
@@ -99,7 +104,7 @@
       {/if}
     </div>
     {#if answered}
-      {#if item.say}{#key index}<SayIt {...item.say} />{/key}{/if}
+      {#if item.say && SayIt}{#key index}<SayIt bind:this={step} {...item.say} />{/key}{/if}
       <button bind:this={next} onclick={goOn} class="{button} mt-4">{index + 1 < items.length ? 'Next' : 'See your score'}</button>
     {/if}
   </div>

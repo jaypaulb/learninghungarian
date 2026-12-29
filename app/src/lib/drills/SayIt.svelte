@@ -4,6 +4,7 @@
   import { page } from '$app/stores';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
+  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
   import { startRecording, type Recording } from '$lib/speech/record';
   import type { DrillItem } from './types';
 
@@ -11,10 +12,14 @@
 
   const SECONDS = 4;
   let phase = $state<'idle' | 'starting' | 'recording' | 'checking' | 'done'>('idle');
+  let signedOut = $state(false);
   let saidOther = $state(false);
   let problem = $state('');
   let recording: Recording | null = null;
   let gone = false;
+  let heading: HTMLElement;
+  /** For the page, when this step comes next. */
+  export const focus = () => heading.focus();
   onDestroy(() => {
     gone = true;
     recording?.cancel();
@@ -24,7 +29,16 @@
     if (phase === 'recording') return recording?.stop();
     if (phase === 'starting' || phase === 'checking') return;
     problem = '';
+    signedOut = false;
     phase = 'starting';
+    // The server is asked, because this page may still think someone is signed in who has signed out in another tab.
+    const session = await fetch('/api/progress/merge').catch(() => null);
+    if (gone) return;
+    if (!session?.ok) {
+      if (session?.status === 401) signedOut = true;
+      else problem = $offline ? NEEDS_CONNECTION : "Couldn't start. Try again!";
+      return void (phase = 'idle');
+    }
     try {
       recording = await startRecording(SECONDS, check, () => !gone);
       if (recording) phase = 'recording';
@@ -40,23 +54,28 @@
     form.append('audio', audio, 'speech.webm');
     form.append('word', word.hu);
     form.append('other', other.hu);
-    const res = await fetch('/api/pronounce', { method: 'POST', body: form }).catch(() => null);
+    const res = await fetch('/api/pronounce', { method: 'POST', body: form, signal: AbortSignal.timeout(20_000) }).catch(() => null);
     const body = await res?.json().catch(() => null);
+    signedOut = res?.status === 401;
     if (res?.status === 429) problem = body?.message ?? 'Wait a minute and try again.';
     // Without an answer there is simply no remark: the learner can still compare by ear.
     saidOther = body?.other === true;
-    phase = problem ? 'idle' : 'done';
+    phase = problem || signedOut ? 'idle' : 'done';
   }
 </script>
+
+{#snippet needsAccount()}
+  <p class="mt-2 text-sm">A hint on how you said it needs an account. <a href="/signup" class="font-semibold text-action underline">Create a free account</a>.</p>
+{/snippet}
 
 {#snippet clip(w: typeof word)}
   <span class="inline-flex items-center gap-2"><AudioButton src={w.url} label={w.hu} oneVoice /> <span><span lang="hu" class="font-semibold">{w.hu}</span> ({w.en})</span></span>
 {/snippet}
 
 <section aria-label="Say it" class="mt-4 rounded-lg border border-line p-4" data-testid="say-it">
-  <p class="font-semibold text-text-strong">Now say it: <span lang="hu">{word.hu}</span></p>
+  <p bind:this={heading} tabindex="-1" class="font-semibold text-text-strong">Now say it: <span lang="hu">{word.hu}</span></p>
   {#if !$page.data.user}
-    <p class="mt-2 text-sm">A hint on how you said it needs an account. <a href="/signup" class="font-semibold text-action underline">Create a free account</a>.</p>
+    {@render needsAccount()}
   {:else}
     <div class="mt-2 flex flex-wrap items-center gap-3">
       <AudioButton src={word.url} label={word.hu} oneVoice />
@@ -69,6 +88,7 @@
       </button>
     </div>
     <div aria-live="polite">
+      {#if signedOut}{@render needsAccount()}{/if}
       {#if problem}<p class="mt-2 text-sm text-warning-strong">{problem}</p>{/if}
       {#if phase === 'done'}
         <div data-testid="say-it-hint">

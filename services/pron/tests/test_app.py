@@ -65,12 +65,16 @@ def recording(seconds=1.0, rate=16_000, channels=1, loud=True):
     return out.getvalue()
 
 
+def body(audio=None, **words):
+    return json.dumps(words).encode() + b"\n" + (audio or recording())
+
+
 def word(client, expected, other, audio=None):
-    return client.post("/word", params={"expected": expected, "other": other}, content=audio or recording())
+    return client.post("/word", content=body(audio, expected=expected, other=other))
 
 
 def sentence(client, text):
-    return client.post("/sentence", params={"text": text}, content=recording()).json()["remark"]
+    return client.post("/sentence", content=body(text=text)).json()["remark"]
 
 
 @pytest.mark.parametrize("expected,other", [("bal", "bál"), ("bál", "bal"), ("fel", "fél"), ("fél", "fel"), ("agya", "anya"), ("anya", "agya"), ("hegy", "hely"), ("kés", "kész"), ("kész", "kés")])
@@ -90,8 +94,15 @@ def test_silence_or_another_word_gets_no_remark(all_measured, say, said):
     assert word(client, "kés", "kész").json() == {"other": False}
 
 
-def test_the_default_lists():
-    assert service.WORDS == service.SENTENCES == [("e", "é"), ("s", "sz")]
+# The rule for a default, for both sounds of a contrast: the upper end of the 95% interval of wrong remarks on correct
+# speech is under 5%, and at least 80% of wrong clips are caught. Measure again before you change a list
+# (docs/pron-lab/findings-2026-12-29.md, "The bar, as the service really behaves").
+def test_the_default_list_of_single_words():
+    assert service.WORDS == [("e", "é"), ("s", "sz")]
+
+
+def test_the_default_list_of_sentences():
+    assert service.SENTENCES == [("e", "é")]
 
 
 @pytest.mark.parametrize("pair", OUTSIDE)
@@ -115,7 +126,7 @@ def test_a_sentence_gets_a_remark_on_the_chosen_sound(say):
     assert sentence(say("Itt fél volt."), "Itt fél volt.") is None
 
 
-@pytest.mark.parametrize("text,said", [("Itt a ház.", "Itt a haz."), ("Gyönyörű nyúl.", "Dönörű núl."), ("Tíz kör, kór, őr.", "Tiz kőr, kor, ör."), ("Jó tyúk.", "Jó túk."), ("3 500", "")])
+@pytest.mark.parametrize("text,said", [("Itt a ház.", "Itt a haz."), ("Gyönyörű nyúl.", "Dönörű núl."), ("Tíz kör, kór, őr.", "Tiz kőr, kor, ör."), ("Jó tyúk.", "Jó túk."), ("Húsz kis kos.", "Hús kisz kosz."), ("3 500", "")])
 def test_a_sentence_with_only_other_contrasts_gets_nothing(say, text, said):
     assert judge.place_in_sentence(text, service.SENTENCES) is None
     assert sentence(say(said), text) is None
@@ -124,13 +135,14 @@ def test_a_sentence_with_only_other_contrasts_gets_nothing(say, text, said):
 def test_in_a_sentence_no_sound_outside_the_list_is_ever_chosen():
     texts = ["Gyönyörű nyáron tyúkot látni.", "A nagy anya gyúrta a tésztát.", "Őrült kör, tűz, úr, óra, ír, este.", "Három kávét kérek.", "Szép kis ház, és nagyon szeretem."]
     chosen = {p[0][p[1]][p[2]][0] for t in texts for k in range(20) if (p := judge.place_in_sentence(t + "!" * k, service.SENTENCES))}
-    assert chosen and chosen <= {"e", "é", "s", "sz"}
+    assert chosen == {"e", "é"}
 
 
 def test_the_contrasts_of_a_sentence_share_the_choice():
-    chosen = [judge.place_in_sentence("Szép kis ház, és nagyon szeretem" + "!" * k, service.SENTENCES) for k in range(60)]
+    both = [("e", "é"), ("s", "sz")]
+    chosen = [judge.place_in_sentence("Szép kis ház, és nagyon szeretem" + "!" * k, both) for k in range(60)]
     sounds = [words[w][i][0] for words, w, i in chosen]
-    assert min(sum(s in c for s in sounds) for c in service.SENTENCES) > 5
+    assert min(sum(s in c for s in sounds) for c in both) > 5
 
 
 def test_names_are_not_judged():
@@ -138,10 +150,10 @@ def test_names_are_not_judged():
 
 
 def test_health_says_what_is_judged(say):
-    body = say("bal").get("/health").json()
-    assert body["models"] == ["letters", "phones"]
-    assert body["judged"] == {"e": ["é"], "é": ["e"], "s": ["sz"], "sz": ["s"]}
-    assert body["words"] == body["sentences"] == ["e/é", "s/sz"]
+    got = say("bal").get("/health").json()
+    assert got["models"] == ["letters", "phones"]
+    assert got["judged"] == {"e": ["é"], "é": ["e"], "s": ["sz"], "sz": ["s"]}
+    assert (got["words"], got["sentences"]) == (["e/é", "s/sz"], ["e/é"])
 
 
 def test_health_calls_ly_what_it_is(all_measured, say):
@@ -180,6 +192,16 @@ def test_only_the_recordings_the_app_makes(say):
         assert word(client, "fel", "fél", quiet).json() == {"other": False}
 
 
+@pytest.mark.parametrize("sent", [b"", recording(), b'{"expected": "fel"}\n' + recording(), b'{"expected": "titkos", "other": 1}\n' + recording(), body(expected="titkos" * 60, other="b")])
+def test_a_body_without_its_words_is_refused_and_not_quoted(say, sent):
+    got = say("fel").post("/word", content=sent)
+    assert got.status_code == 422 and "titkos" not in got.text
+
+
+def test_the_server_keeps_no_access_log():
+    assert '"--no-access-log"' in (service.HERE / "Dockerfile").read_text().splitlines()[-1]
+
+
 def test_a_failure_logs_nothing_of_the_text(say, monkeypatch, caplog):
     client = say("fél")
 
@@ -201,6 +223,18 @@ def test_a_busy_service_says_so(say, monkeypatch):
     monkeypatch.setattr(service, "WAIT_SECONDS", 0.01)
     with service.one_at_a_time:
         assert word(client, "fel", "fél").status_code == 503
+
+
+def test_one_recording_too_many_is_told_at_once(say):
+    client = say("fél")
+    for _ in range(service.MOST_IN_HAND):
+        assert service.in_hand.acquire(blocking=False)
+    try:
+        assert word(client, "fel", "fél").status_code == 503
+    finally:
+        for _ in range(service.MOST_IN_HAND):
+            service.in_hand.release()
+    assert word(client, "fel", "fél").json() == {"other": True}
 
 
 def test_the_limits_name_their_findings():

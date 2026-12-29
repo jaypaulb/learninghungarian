@@ -7,6 +7,10 @@ import { pronunciationOn, saidOther, sentenceRemark } from '$lib/server/pron/cli
 import { toWav } from '$lib/server/speech/audio';
 import { recordingForm, recordingIn, refuseLargeRecording } from '$lib/server/speech/recording';
 
+// Of this process: recordings being converted, or waiting for the service. One more gets no hint.
+const MOST_AT_ONCE = 4;
+let atOnce = 0;
+
 const WORD = /^\p{L}{1,40}$/u;
 
 /**
@@ -30,8 +34,14 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     throw error(400, 'expected multipart { audio, word, other } or { audio, exerciseId }');
   }
 
-  const wav = await toWav(audio);
-  if (!wav) throw error(415, 'That is not a recording this page can read.');
-  if (text !== undefined) return json({ remark: await sentenceRemark(wav, text) });
-  return json({ other: await saidOther(wav, word as string, other as string) });
+  if (atOnce >= MOST_AT_ONCE) throw error(503, 'Busy');
+  atOnce++;
+  try {
+    const wav = await toWav(audio);
+    if (!wav) throw error(415, 'That is not a recording this page can read.');
+    if (text !== undefined) return json({ remark: await sentenceRemark(wav, text) });
+    return json({ other: await saidOther(wav, word as string, other as string) });
+  } finally {
+    atOnce--;
+  }
 };

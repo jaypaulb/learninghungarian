@@ -33,6 +33,15 @@ async function withApp(pronUrl: string | undefined, run: (url: string) => Promis
   }
 }
 
+/** The scripts and the page data loaded so far that have anything of the hints in them. */
+function loadedHints(page: Page) {
+  const found: Promise<string | false>[] = [];
+  page.on('response', (r) => {
+    if (r.request().resourceType() === 'script') found.push(r.text().then((t) => /say-it-hint|sound-hint|Report this hint/.test(t) && r.url(), () => false));
+  });
+  return async () => (await Promise.all(found)).filter(Boolean);
+}
+
 const speak = async (page: Page, url: string) => {
   await page.goto(`${url}/learn/a1-alphabet`);
   const ex = page.locator('[data-exercise-id="a1-alphabet-ex10"]');
@@ -103,18 +112,24 @@ for (const [name, address] of [['switched off', undefined], ['unreachable', 'htt
   test(`with the service ${name}, the drill and the speaking exercise are as before`, async ({ page }) => {
     await withApp(address, async (url) => {
       const headers = await signIn(page);
+      const hints = loadedHints(page);
       await answerWhich(page, url + drill.path);
-      await expect(page.getByRole('button', { name: /^(Next|See your score)$/ })).toBeVisible();
+      await expect(page.getByRole('button', { name: /^(Next|See your score)$/ })).toBeFocused();
       await expect(page.getByTestId('say-it')).toHaveCount(0);
       const ex = await speak(page, url);
       await expect(ex).toContainText('I heard:');
       await expect(ex.getByTestId('sound-hint')).toHaveCount(0);
       if (address) return;
+      expect(await hints()).toEqual([]);
+      expect(await page.content()).not.toContain('pronunciation:');
       expect((await page.request.post(`${url}/api/pronounce`, { multipart: { word: 'fel', other: 'fél' }, headers: { ...headers, Origin: url } })).status()).toBe(404);
       await page.goto(`${url}/help`);
       await expect(page.getByRole('heading', { name: 'Saying the words of a sound pair' })).toHaveCount(0);
       await page.goto(`${url}/about`);
       await expect(page.getByText('a second speech model')).toHaveCount(0);
+      await page.goto(`${url}/credits`);
+      await expect(page.getByRole('row', { name: /Common Voice/ })).toBeVisible();
+      await expect(page.getByRole('main')).not.toContainText(/wav2vec2|FLEURS|hints/i);
     });
   });
 }
@@ -136,15 +151,51 @@ test('a speaking exercise shows the hint beside its result, and the result stays
   const pron = await fakePron({ remark: { word: 'kilenc', sound: 'e', heard: 'é' } });
   await withApp(pron.url, async (url) => {
     await signIn(page);
+    const hints = loadedHints(page);
     const ex = await speak(page, url);
     await expect(ex.getByTestId('sound-hint')).toContainText('In kilenc, the e sounded like é.');
     await expect(ex.getByTestId('sound-hint')).toContainText('Automatic feedback, may be wrong.');
     await expect(ex).toContainText('MOCK_TRANSCRIPT');
+    expect(await hints()).not.toEqual([]); // so the same look at a site with the switch off proves something
     expect(pron.asked.filter((a) => a.path !== '/health')).toEqual([{ path: '/sentence', words: { text: 'Nyolc, kilenc, tíz.' }, starts: 'RIFF' }]);
     await expectNoA11yViolations(page);
     await shots(page, 'Z03', 'sentence-hint', ex);
     await page.goto(`${url}/about`);
     await expect(page.getByText('a second speech model')).toBeVisible();
+    await expect(page.getByText('that recording is not turned into text')).toContainText('is saved with your report');
+    await page.goto(`${url}/credits`);
+    for (const name of [/letter model/, /phoneme model/, /FLEURS/]) await expect(page.getByRole('row', { name })).toBeVisible();
+  });
+  pron.close();
+});
+
+test('the step comes before Next, keeps the focus on its one button, and asks who is signed in before the microphone', async ({ page }) => {
+  const pron = await fakePron();
+  await withApp(pron.url, async (url) => {
+    await signIn(page);
+    await answerWhich(page, url + drill.path);
+    const step = page.getByTestId('say-it');
+    await expect(step.getByText('Now say it:')).toBeFocused();
+    await page.keyboard.press('Tab'); // the clip
+    await page.keyboard.press('Tab');
+    await expect(step.getByRole('button', { name: '● Record' })).toBeFocused();
+
+    await page.evaluate(() => {
+      const ask = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = (what) => ((document.body.dataset.asked = 'yes'), ask(what));
+    });
+    await page.route('**/api/progress/merge', (route) => route.fulfill({ status: 401, json: {} }), { times: 1 });
+    await page.keyboard.press('Enter');
+    await expect(step.getByRole('link', { name: 'Create a free account' })).toBeVisible();
+    await expect(page.locator('body')).not.toHaveAttribute('data-asked');
+    await expect(step.getByRole('button', { name: '● Record' })).toBeFocused();
+
+    await page.keyboard.press('Enter');
+    await expect(step.getByRole('button', { name: '■ Stop' })).toBeFocused();
+    await page.waitForTimeout(700); // record something
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('say-it-hint')).toBeVisible();
+    await expect(step.getByRole('button', { name: '● Say it again' })).toBeFocused();
   });
   pron.close();
 });

@@ -412,14 +412,15 @@ compose up -d nyolc-pron
 ```
 
 - **The switch** is `NYOLC_PRON_BASE_URL=http://nyolc-pron:8002` in the stack's `.env`. Recreate the site
-  (`compose up -d --pull never nyolc`). Empty means off: no hint, no text about it on Help or About.
+  (`compose up -d --pull never nyolc`). Empty means off: no hint, no text about it on Help, About or Credits.
 - **Which contrasts are judged** is set by `NYOLC_PRON_WORDS` (single words) and `NYOLC_PRON_SENTENCES` in the same file,
   for example `e-é s-sz gy`. Empty means the lists at the top of `services/pron/app.py`; `none` means none. `a-á`, `gy`
-  and `ny` can be named but miss the bar in the findings. Recreate
+  and `ny`, and `s-sz` in sentences, can be named but miss the bar in the findings. Recreate
   `nyolc-pron` after a change. The site notices within a minute.
 - **What it needs:** 3.8 GB of disk (2.3 GB to send) and up to 3.2 GB of memory. This was measured on a desktop, not on hal.
 - **On a small host**, leave `s-sz` out of both lists. The second model is then not loaded, and 2.0 GB of memory is enough.
-- If the service stops, the site goes on without hints.
+- If the service stops, is busy or answers nonsense, the site goes on without hints. The site works on four recordings at
+  a time and so does the service. It keeps no access log.
 
 ## Speech to text
 

@@ -389,17 +389,18 @@ def site():
         got = [(text, decide(c, words[text][0], 0, words[text][1]) == other) for (voice, text), c in said.items() if text in words and voice != "Panda10"]
         print(f"- `{sound}`: {show((sum(hit for _, hit in got), len(got)), 1)}", dict(collections.Counter(text for text, hit in got if hit)))
 
-    print("\nSentences: the one sound the text itself chooses, both contrasts of the default list together\n")
-    asked, flagged = collections.Counter(), collections.Counter()
-    for clip in clips:
-        place = clip["set"] in ("cv", "fleurs") and core.place_in_sentence(clip["text"], [("e", "é"), ("s", "sz")])
-        if place:
-            words, w, i = place
-            asked[words[w][i][0]] += 1
-            flagged[words[w][i][0]] += decide(clip, words, w, i) is not None
-    for sound, n in sorted(asked.items()):
-        print(f"- `{sound}`: remark on correct speech {show((flagged[sound], n), 1)}")
-    print("- all:", show((flagged.total(), asked.total()), 1))
+    for contrasts in ([("e", "é")], [("e", "é"), ("s", "sz")]):
+        print("\nSentences: the one sound the text itself chooses, with", " and ".join("/".join(c) for c in contrasts), "in the list\n")
+        asked, flagged = collections.Counter(), collections.Counter()
+        for clip in clips:
+            place = clip["set"] in ("cv", "fleurs") and core.place_in_sentence(clip["text"], contrasts)
+            if place:
+                words, w, i = place
+                asked[words[w][i][0]] += 1
+                flagged[words[w][i][0]] += decide(clip, words, w, i) is not None
+        for sound, n in sorted(asked.items()):
+            print(f"- `{sound}`: remark on correct speech {show((flagged[sound], n), 1)}")
+        print("- all:", show((flagged.total(), asked.total()), 1))
 
 
 if __name__ == "__main__":

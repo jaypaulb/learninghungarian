@@ -13,7 +13,8 @@ from typing import Annotated
 os.environ["CUDA_VISIBLE_DEVICES"] = ""  # before torch: this runs on the processor only
 import numpy as np
 import torch
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from pydantic import BaseModel, StringConstraints, ValidationError
 
 import judge
 
@@ -22,6 +23,7 @@ MODELS = Path(os.environ.get("PRON_MODELS", HERE / "models"))
 LIMITS = json.loads((HERE / "limits.json").read_text())  # from tools/pron-lab: lab.py limits
 MAX_SECONDS = 22
 WAIT_SECONDS = 3  # for the recordings before this one; the caller gives up soon after
+MOST_IN_HAND = 4  # the recording being judged and those waiting for it; one more is told "busy" at once
 
 
 def contrasts(name, default):
@@ -36,13 +38,15 @@ def contrasts(name, default):
 
 
 # The bar, for both sounds of a contrast, as this service really behaves: the 95% interval of wrong remarks on correct
-# speech stays under 5%, and at least 80% of wrong clips are caught. a-á, gy and ny have limits but miss it (LIMITS["findings"]).
+# speech stays under 5%, and at least 80% of wrong clips are caught. a-á, gy and ny have limits but miss it. So does s-sz
+# in sentences, where the text picks between it and e-é (LIMITS["findings"]).
 WORDS = contrasts("PRON_WORDS", "e-é s-sz")  # in single words
-SENTENCES = contrasts("PRON_SENTENCES", "e-é s-sz")  # in whole sentences
+SENTENCES = contrasts("PRON_SENTENCES", "e-é")  # in whole sentences
 IN_WORDS = {s for c in WORDS for s in c}
 
 heard_by = {}
 one_at_a_time = threading.Lock()
+in_hand = threading.BoundedSemaphore(MOST_IN_HAND)
 
 
 def kind_of(sound):
@@ -81,15 +85,41 @@ async def health():
     }
 
 
-async def recording(request: Request):
-    """The body: a WAV of 16 kHz, 16 bit, one channel, which is what the app makes of every upload."""
-    body = b""
-    async for part in request.stream():
-        body += part
-        if len(body) > MAX_SECONDS * 32_000 + 1000:
-            raise HTTPException(413, "the recording is too long")
+Text = Annotated[str, StringConstraints(min_length=1, max_length=300)]
+
+
+class Pair(BaseModel):
+    expected: Text
+    other: Text
+
+
+class Sentence(BaseModel):
+    text: Text
+
+
+def upload(shape):
+    """The body: a line of JSON with the words, then the recording. In the address, the words would end up in logs."""
+
+    async def read(request: Request):
+        body = b""
+        async for part in request.stream():
+            body += part
+            if len(body) > MAX_SECONDS * 32_000 + 4000:
+                raise HTTPException(413, "the recording is too long")
+        line, _, wav = body.partition(b"\n")
+        try:
+            words = shape.model_validate_json(line)
+        except ValidationError:  # its message quotes the words
+            raise HTTPException(422, "expected a line of JSON, then a WAV") from None
+        return words, samples(wav)
+
+    return read
+
+
+def samples(wav):
+    """Of a WAV of 16 kHz, 16 bit, one channel, which is what the app makes of every upload."""
     try:
-        with wave.open(io.BytesIO(body)) as wav:
+        with wave.open(io.BytesIO(wav)) as wav:
             if (wav.getframerate(), wav.getsampwidth(), wav.getnchannels()) != (16_000, 2, 1):
                 raise ValueError
             return np.frombuffer(wav.readframes(wav.getnframes()), "<i2").astype(np.float32) / 32768
@@ -98,7 +128,16 @@ async def recording(request: Request):
 
 
 def listen(audio, words, w, i):
-    """The sound said instead of words[w][i], or None."""
+    """The sound said instead of words[w][i], or None. "Busy" when too many recordings are waiting."""
+    if not in_hand.acquire(blocking=False):
+        raise HTTPException(503, "busy")
+    try:
+        return heard(audio, words, w, i)
+    finally:
+        in_hand.release()
+
+
+def heard(audio, words, w, i):
     sound = words[w][i][0]
     kind = kind_of(sound)
     if len(audio) < 3200 or audio.std() < 1e-4:  # under 0.2 s, or nothing on the microphone
@@ -119,15 +158,12 @@ def listen(audio, words, w, i):
         one_at_a_time.release()
 
 
-Text = Annotated[str, Query(min_length=1, max_length=300)]
-Audio = Annotated[np.ndarray, Depends(recording)]
-
-
 # Plain `def`: FastAPI runs these in a thread pool.
 @app.post("/word")
-def word(expected: Text, other: Text, audio: Audio):
+def word(sent: Annotated[tuple, Depends(upload(Pair))]):
     """Whether `other`, which differs from `expected` in one sound, was said instead."""
-    place = judge.place_in_word(expected, other)
+    pair, audio = sent
+    place = judge.place_in_word(pair.expected, pair.other)
     if not place or place[0][0][place[1]][0] not in IN_WORDS:
         raise HTTPException(422, "not a pair this service judges")
     words, i, wanted = place
@@ -136,9 +172,10 @@ def word(expected: Text, other: Text, audio: Audio):
 
 
 @app.post("/sentence")
-def sentence(text: Text, audio: Audio):
+def sentence(sent: Annotated[tuple, Depends(upload(Sentence))]):
     """The remark on the one sound that is judged in this sentence, or null."""
-    place = judge.place_in_sentence(text, SENTENCES)
+    asked, audio = sent
+    place = judge.place_in_sentence(asked.text, SENTENCES)
     said = place and listen(audio, *place)
     if not said:
         return {"remark": None}
