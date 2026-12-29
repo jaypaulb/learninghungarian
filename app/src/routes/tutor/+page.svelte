@@ -69,7 +69,7 @@
   {#if data.aiAvailable}
     <p class="text-sm text-text-muted">Ask anything about Hungarian: corrections, explanations, or just chat.</p>
 
-    <div class="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-white p-4 shadow-md" data-testid="chat-log" data-unsaved={history.length ? '' : undefined}>
+    <div class="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-white p-4 shadow-md" role="log" aria-label="Conversation" data-testid="chat-log" data-unsaved={history.length ? '' : undefined}>
       {#if history.length === 0}
         <p class="text-sm text-text-muted">Try one of these to start:</p>
         <div class="flex flex-wrap gap-2">
@@ -85,10 +85,10 @@
               : 'bg-slate-100 text-slate-700'}">{msg.content}</div>
         </div>
       {/each}
-      {#if busy}<p class="text-sm text-text-muted" data-testid="thinking">gondolkodom…</p>{/if}
+      {#if busy}<p class="text-sm text-text-muted" lang="hu" data-testid="thinking">gondolkodom…</p>{/if}
     </div>
 
-    {#if errorText}<p class="mt-2 text-sm text-error" data-testid="tutor-error">{errorText}</p>{/if}
+    {#if errorText}<p class="mt-2 text-sm text-error" role="alert" data-testid="tutor-error">{errorText}</p>{/if}
     <form
       class="mt-3 flex gap-2"
       onsubmit={(e) => {
@@ -100,7 +100,7 @@
         bind:value={input}
         disabled={busy}
         placeholder="Írj valamit… (write something)"
-        class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm"
+        class="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm"
         aria-label="message"
       />
       <button type="submit" disabled={busy || !input.trim()} class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-40">Send</button>

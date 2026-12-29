@@ -190,5 +190,5 @@ test('a card by ear offers four meanings', async ({ page }) => {
   const saved = graded(page);
   await card.getByRole('button', { name: 'eight' }).click();
   await saved;
-  await expect(page.getByTestId('feedback')).toContainText('Correct');
+  await expect(page.getByTestId('feedback')).toContainText('! Correct!');
 });
