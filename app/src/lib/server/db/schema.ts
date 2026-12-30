@@ -952,3 +952,19 @@ export const classAssignments = pgTable('class_assignments', {
   unique().on(t.classId, t.lessonId),
   unique().on(t.classId, t.storyId)
 ]);
+
+// The owner's list of things to check or decide, answered with Yes or No at /admin/checks. The rows are
+// added with SQL on the host and never from this repository, which is public (docs/runbooks/hal-deploy.md).
+export const ownerChecks = pgTable('owner_checks', {
+  id: text('id').primaryKey(),
+  section: text('section').notNull(),
+  position: integer('position').notNull().default(0),
+  question: text('question').notNull(),
+  detail: text('detail').notNull().default(''),
+  /** A path on the site or an https address. */
+  link: text('link'),
+  /** `y` or `n`; empty until answered. */
+  answer: text('answer'),
+  note: text('note').notNull().default(''),
+  answeredAt: timestamp('answered_at', { withTimezone: true })
+});
