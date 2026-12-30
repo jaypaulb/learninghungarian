@@ -52,4 +52,4 @@ All dated 2026-12-29.
 - A lesson explains a topic and checks answers: https://magyarul.nyolc.cc/help, "Learn".
 - Saving words for review needs an account: https://magyarul.nyolc.cc/changelog, release 1.
 - Code public under MIT, content and audio reserved: `LICENSE`, `CONTENT-LICENSE.md`; the repository's visibility is public (`gh repo view`).
-- capacity: to add from the load test report when issue 182 closes.
+- capacity: the probe against the live site on 30 December 2026 (comment on issue 186): from one address, 90 visitors at once (81 requests a second) with no failed request and a 95th percentile of 13 ms; the site's own limit was not reached.

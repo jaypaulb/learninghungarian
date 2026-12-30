@@ -60,4 +60,4 @@ All dated 2026-12-29.
 - No native review: `grep -rl 'status: native_verified\|status: community_verified' app/content` finds no file, and the project owner's status of 2026-12-29 says no Hungarian speaker has reviewed anything. The live coverage page `/admin/reviews` needs an admin sign-in and was not opened.
 - What needs an account, what is sent where: https://magyarul.nyolc.cc/about; sign-in redirects in `app/src/routes/`.
 - Checking sentences takes an account that the owner switches to reviewer: `app/src/routes/admin/reviewers/+page.server.ts`.
-- capacity: to add from the load test report when issue 182 closes.
+- capacity: the probe against the live site on 30 December 2026 (comment on issue 186): from one address, 90 visitors at once (81 requests a second) with no failed request and a 95th percentile of 13 ms; the site's own limit was not reached.

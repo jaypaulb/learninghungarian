@@ -44,4 +44,4 @@ All dated 2026-12-29.
 - Printable lessons and grammar pages with answer key: `app/src/lib/content/Worksheet.svelte`, `app/e2e/exports.spec.ts`.
 - Notice on printed sheets: `app/src/lib/content/notice.ts`.
 - Correction form on lessons, stories and grammar pages: `FeedbackForm` in `app/src/routes/{learn,read,grammar}`; sign-in needed: `app/src/routes/api/feedback/+server.ts`.
-- capacity: to add from the load test report when issue 182 closes.
+- capacity: the probe against the live site on 30 December 2026 (comment on issue 186): from one address, 90 visitors at once (81 requests a second) with no failed request and a 95th percentile of 13 ms; the site's own limit was not reached.

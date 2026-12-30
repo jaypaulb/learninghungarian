@@ -49,4 +49,4 @@ All dated 2026-12-29.
 - Screen, buttons, usual-form and sound-clip items: `app/src/routes/review-queue/+page.svelte`.
 - When a lesson gets the label: https://magyarul.nyolc.cc/about.
 - What is kept: https://magyarul.nyolc.cc/about, "What we store".
-- capacity: to add from the load test report when issue 182 closes.
+- capacity: the probe against the live site on 30 December 2026 (comment on issue 186): from one address, 90 visitors at once (81 requests a second) with no failed request and a 95th percentile of 13 ms; the site's own limit was not reached.
