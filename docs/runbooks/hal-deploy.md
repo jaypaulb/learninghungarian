@@ -967,10 +967,16 @@ Record their response times separately. The local mixed workload's numbers are n
 comparable. Start with the first command below. Ctrl-C stops the probe immediately. A non-200
 aborts it. Check the end summary, host and alerts before choosing another step.
 
+The visitors arrive over ten seconds and then stay for thirty: when they all start in the same
+instant, the host's request limit for one address answers 429 to the first requests. On
+30 December 2026, from one address, ninety visitors arriving this way passed and a hundred
+starting at once did not. A 429 there is the limit, not the site's capacity; to go higher, send
+the visitors from several addresses.
+
 ```bash
 source ~/.config/magyarul-deploy.env
 launch_step() {
-  k6 run --no-usage-report --vus "$1" --duration 30s --graceful-stop 0s -e SITE="$SITE" - <<'JS'
+  k6 run --no-usage-report --stage "10s:$1" --stage "30s:$1" -e SITE="$SITE" - <<'JS'
 import http from 'k6/http';
 import exec from 'k6/execution';
 import { sleep } from 'k6';
