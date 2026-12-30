@@ -798,7 +798,8 @@ Run from `app/`:
 Use a new bundle name for each batch: a push replaces that release's archive.
 Push before you merge, or nobody else can get the clips. Never make a bundle public.
 
-**Merging audio from main.** From the repository root on your content branch,
+**Merging audio from main.** Only when your branch conflicts with `main`, and then once
+(`build-agent-handbook.md`, "The pull request", step 2). From the repository root on your content branch,
 run `git fetch origin && git merge origin/main`. If Git stops on
 `app/audio-manifest.json`, leave the file unstaged and run:
 
