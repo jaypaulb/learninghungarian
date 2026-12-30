@@ -27,11 +27,12 @@ export const actions: Actions = {
     requireAdmin(locals.user);
     const form = await request.formData();
     const answer = String(form.get('answer') ?? '');
-    if (answer !== 'y' && answer !== 'n') throw error(400, 'bad form');
+    // Empty is Enter in the note field: the note is saved and the answer stays as it is.
+    if (answer !== 'y' && answer !== 'n' && answer !== '') throw error(400, 'bad form');
     const note = String(form.get('note') ?? '').trim().slice(0, MAX_NOTE);
     const changed = await getDb()
       .update(ownerChecks)
-      .set({ answer, note, answeredAt: new Date() })
+      .set(answer ? { answer, note, answeredAt: new Date() } : { note })
       .where(eq(ownerChecks.id, String(form.get('id') ?? '')))
       .returning({ id: ownerChecks.id });
     if (!changed.length) throw error(404, 'No such check');
