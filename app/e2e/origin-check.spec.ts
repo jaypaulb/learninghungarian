@@ -595,6 +595,20 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       await own({ ...c, path: '/exams/plan?/save', body: form(PLAN) });
       return c;
     }
+  ],
+  [
+    '/admin/checks?/answer',
+    async () => {
+      const id = `e2e-origin-${crypto.randomUUID()}`;
+      await sql(`INSERT INTO owner_checks (id, section, question) VALUES ($1, 'e2e', 'Is a cross-site answer refused?')`, [id]);
+      return {
+        path: '/admin/checks?/answer',
+        headers: as(ADMIN_EMAIL),
+        body: form({ id, answer: 'y' }),
+        ok: 200,
+        state: () => sql('SELECT answer, note, answered_at FROM owner_checks WHERE id = $1', [id])
+      };
+    }
   ]
 ];
 

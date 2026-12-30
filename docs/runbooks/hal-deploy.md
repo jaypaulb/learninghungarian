@@ -805,6 +805,36 @@ the site is released with it, make the missing clips on the workstation (`docs/w
 "Audio and coverage": `dict:audio` with a new bundle name, `audio:qa`, `audio:push`, commit the manifest),
 then deploy, copy the files (6.5), import (sections 10 and 11) and run the command above.
 
+## The owner's checklist
+
+`/admin/checks` lists what the owner has to check or decide. Each row has a Yes and a No button and an
+optional note. The page is for administrators only, and no page links to it. The rows are in the table
+`owner_checks`. Add them with SQL on the host, from a file kept outside this repository: the repository
+is public and the list is not.
+
+```bash
+on 'docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<'SQL'
+INSERT INTO owner_checks (id, section, position, question, detail, link) VALUES
+  ('safari-audio', 'Try it yourself', 10, 'Do the recordings play in Safari?',
+   'Open a lesson on an iPhone and play two recordings.', '/learn')
+ON CONFLICT (id) DO UPDATE SET section = EXCLUDED.section, position = EXCLUDED.position,
+  question = EXCLUDED.question, detail = EXCLUDED.detail, link = EXCLUDED.link;
+SQL
+```
+
+- `id` is yours to choose and never changes. Loading the same file again keeps the answers.
+- Sections appear in the order of their first row, and rows in the order of `position`.
+- Write `question` so that Yes and No are both clear answers. `detail` is plain text, and its line breaks are kept.
+- `link` is a path on the site or an `https://` address. Anything else is not shown as a link.
+
+Read the answers:
+
+```bash
+on 'docker exec postgresql psql -U nyolc -d nyolc -c "SELECT id, answer, note, answered_at FROM owner_checks ORDER BY answered_at NULLS LAST, position"'
+```
+
+`answer` is `y`, `n` or empty. A row that is settled can be deleted: nothing else refers to it.
+
 ## Watching
 
 Set `KUMA_LOOPBACK` to the IPv4 loopback address in the stack environment. Choose a free
