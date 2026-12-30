@@ -17,7 +17,8 @@ Closes #
 ## Checklist
 
 - [ ] The title is a Conventional Commit, and the branch is `type/short-description`
-- [ ] `main` is merged into this branch (not rebased), and `scripts/verify.sh` passes after that
+- [ ] `scripts/verify.sh` passes, and `main` was merged into this branch only if the two conflicted (once, never rebased)
+- [ ] The base is `main`, not another pull request's branch
 - [ ] New logic has a test
 - [ ] Migrations only add, and each new user table is registered and described in the privacy text
 - [ ] Hungarian follows `docs/content-authoring.md`, `version` is bumped where content changed, and it is written here as `magyar szó` (english meaning)

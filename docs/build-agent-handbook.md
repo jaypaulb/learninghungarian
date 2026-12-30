@@ -160,6 +160,7 @@ Audio and images are not mocked. The app serves them from `app/static/`. Audio o
 
 ## Merging a content branch
 
+Only when your branch conflicts with `main` (see [The pull request](#the-pull-request), step 2), and then once.
 From the repository root, run `git fetch origin && git merge origin/main`.
 If Git stops on `app/audio-manifest.json`, run `(cd app && npm run audio:merge)`
 before staging the file. Check the counts. A clash leaves the file untouched.
@@ -217,7 +218,7 @@ Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first
 
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
-**Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
+**Merge `main` into your branch only when the two conflict, once, just before the pull request merges. Never rebase.** Migrations are numbered, so two branches that each add one will conflict. The check in [The pull request](#the-pull-request), step 2, tells you. If it prints `1`:
 
 ```bash
 git fetch origin && git merge origin/main
@@ -467,7 +468,13 @@ A public page is one a visitor can open without signing in and that search engin
 One issue, one worktree, one branch, one pull request. New pull requests start from `.github/pull_request_template.md`.
 
 1. Do exactly the package. Fix small problems in files you are already changing, and list them under "Also fixed". List anything bigger under "Needs a new issue", and do not start it.
-2. Merge `main` into your branch, run `scripts/dev-setup.sh`, then `scripts/verify.sh`. It must pass.
+2. Run `scripts/verify.sh`. It must pass. Then check whether your branch conflicts with `main`:
+
+   ```bash
+   git fetch -q origin && git merge-tree --write-tree origin/main HEAD > /dev/null; echo $?
+   ```
+
+   `0`: leave your branch as it is. **Do not merge `main` into it to keep it current**, here or in a later fix round. The merge check tests your branch together with `main`, and the pull request is squash-merged, so those merges add nothing but commits. `1`: merge `main` once, now (`git fetch origin && git merge origin/main`, see "Adding a migration" and "Merging a content branch" for the two files that usually conflict), then run `scripts/dev-setup.sh` and `scripts/verify.sh` again. Merge `main` as well if your work needs something that landed there after you branched, and say what in the pull request.
 3. Check that GitHub Actions is off, **before every push**:
 
    ```bash
@@ -482,7 +489,8 @@ One issue, one worktree, one branch, one pull request. New pull requests start f
    - the body starts with `Closes #<issue>`;
    - it contains the summary that `verify.sh` printed, and the screenshots;
    - it ends with the issue's "Done when" list, each item ticked with its evidence.
-6. Do not merge it yourself unless you were told to.
+6. Do not merge it yourself unless you were told to. Whoever merges uses the squash method, the only one the repository allows: one pull request becomes one commit on `main`, with the pull request's title as its subject. After that `git branch -d` no longer sees the branch as merged; check the pull request's state on GitHub instead.
+7. Never open a pull request against another pull request's branch. A squash merge breaks every branch built on top of it, so if you need another package's work, wait until it is on `main`.
 
 ## Never
 
